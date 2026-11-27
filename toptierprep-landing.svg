@@ -1,0 +1,258 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 2240" width="1440" height="2240" role="img" aria-labelledby="t d">
+  <title id="t">TopTierPrep — SAT prep platform landing page concept</title>
+  <desc id="d">Landing page with hero, learning paths, student dashboard preview and call to action, using midnight navy, electric blue, mint and slate.</desc>
+  <defs>
+    <style>
+      text{font-family:Inter,Manrope,"Segoe UI",system-ui,-apple-system,Arial,sans-serif}
+      .h1{font-size:76px;font-weight:800;letter-spacing:-2.5px}
+      .h2{font-size:44px;font-weight:800;letter-spacing:-1.2px}
+      .h3{font-size:24px;font-weight:700;letter-spacing:-.4px}
+      .b{font-size:18px;font-weight:400}
+      .s{font-size:14px;font-weight:500}
+      .xs{font-size:12px;font-weight:600}
+      .eyebrow{font-size:12px;font-weight:700;letter-spacing:1.6px}
+      .nav{font-size:15px;font-weight:600;fill:#4A5870}
+    </style>
+    <linearGradient id="navy" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#16264A"/><stop offset="1" stop-color="#0B1428"/></linearGradient>
+    <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5B8BFF"/><stop offset="1" stop-color="#356BFA"/></linearGradient>
+    <linearGradient id="violet" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9B7CFF"/><stop offset="1" stop-color="#6B4DF0"/></linearGradient>
+    <linearGradient id="arc" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#356BFA"/><stop offset="1" stop-color="#28B889"/></linearGradient>
+    <radialGradient id="glow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#356BFA" stop-opacity=".22"/><stop offset="1" stop-color="#356BFA" stop-opacity="0"/></radialGradient>
+    <filter id="sh" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="18" stdDeviation="20" flood-color="#101C35" flood-opacity=".14"/></filter>
+    <filter id="sh2" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="8" stdDeviation="9" flood-color="#101C35" flood-opacity=".10"/></filter>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><circle cx="1.5" cy="1.5" r="1.5" fill="#101C35" opacity=".07"/></pattern>
+    <clipPath id="ctaclip"><rect x="80" y="1992" width="1280" height="180" rx="36"/></clipPath>
+    <clipPath id="winclip"><rect x="80" y="1400" width="1280" height="520" rx="28"/></clipPath>
+  </defs>
+
+  <!-- page background -->
+  <rect width="1440" height="2240" fill="#F7F9FC"/>
+  <rect width="1440" height="820" fill="url(#grid)"/>
+  <circle cx="1150" cy="380" r="460" fill="url(#glow)"/>
+
+  <!-- NAV -->
+  <g>
+    <rect x="80" y="26" width="40" height="40" rx="12" fill="url(#blue)"/>
+    <path d="M91 52 L100 38 L109 52 M100 38 V56" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="132" y="53" font-size="22" font-weight="800" fill="#101C35" letter-spacing="-.5">TopTierPrep</text>
+    <text class="nav" x="560" y="52">Courses</text>
+    <text class="nav" x="650" y="52">How it works</text>
+    <text class="nav" x="770" y="52">Pricing</text>
+    <text class="nav" x="846" y="52">FAQ</text>
+    <rect x="936" y="30" width="72" height="34" rx="17" fill="#fff" stroke="#DDE4F0"/>
+    <text x="954" y="52" font-size="14" font-weight="700" fill="#101C35">EN ▾</text>
+    <text x="1056" y="52" class="nav" fill="#101C35" style="fill:#101C35">Sign in</text>
+    <rect x="1142" y="24" width="138" height="44" rx="22" fill="#356BFA"/>
+    <text x="1211" y="52" text-anchor="middle" font-size="15" font-weight="700" fill="#fff">Start learning</text>
+  </g>
+
+  <!-- HERO LEFT -->
+  <g>
+    <rect x="80" y="150" width="196" height="34" rx="17" fill="#E8EFFF"/>
+    <circle cx="100" cy="167" r="5" fill="#356BFA"/>
+    <text class="eyebrow" x="114" y="172" fill="#356BFA">YOUR NEXT SCORE</text>
+    <text class="h1" x="80" y="274" fill="#101C35">Prepare smarter.</text>
+    <text class="h1" x="80" y="356" fill="#356BFA">Reach higher.</text>
+    <text class="b" x="80" y="412" fill="#4A5870">A focused SAT study system with expert-style lessons,</text>
+    <text class="b" x="80" y="440" fill="#4A5870">realistic practice, and clear progress tracking — in</text>
+    <text class="b" x="80" y="468" fill="#4A5870">English, Русский and Oʻzbekcha.</text>
+
+    <rect x="80" y="506" width="196" height="60" rx="30" fill="#356BFA" filter="url(#sh2)"/>
+    <text x="178" y="543" text-anchor="middle" font-size="17" font-weight="700" fill="#fff">Start learning  →</text>
+    <rect x="292" y="506" width="196" height="60" rx="30" fill="#fff" stroke="#DDE4F0" stroke-width="1.5"/>
+    <circle cx="326" cy="536" r="13" fill="#E8EFFF"/>
+    <path d="M322 530 L332 536 L322 542 Z" fill="#356BFA"/>
+    <text x="414" y="543" text-anchor="middle" font-size="17" font-weight="700" fill="#101C35">Watch preview</text>
+
+    <!-- language chips -->
+    <g font-size="13" font-weight="700" fill="#71809A">
+      <rect x="80" y="604" width="86" height="34" rx="17" fill="#fff" stroke="#DDE4F0"/><text x="123" y="626" text-anchor="middle" fill="#101C35">English</text>
+      <rect x="176" y="604" width="92" height="34" rx="17" fill="#fff" stroke="#DDE4F0"/><text x="222" y="626" text-anchor="middle">Русский</text>
+      <rect x="278" y="604" width="104" height="34" rx="17" fill="#fff" stroke="#DDE4F0"/><text x="330" y="626" text-anchor="middle">Oʻzbekcha</text>
+    </g>
+
+    <!-- trust row -->
+    <line x1="80" y1="690" x2="640" y2="690" stroke="#DDE4F0"/>
+    <g>
+      <text x="80" y="736" font-size="30" font-weight="800" fill="#101C35" letter-spacing="-.8">2,300+</text><text x="80" y="760" class="s" fill="#71809A">practice questions</text>
+      <text x="270" y="736" font-size="30" font-weight="800" fill="#101C35" letter-spacing="-.8">8 + 8</text><text x="270" y="760" class="s" fill="#71809A">full mock modules</text>
+      <text x="460" y="736" font-size="30" font-weight="800" fill="#101C35" letter-spacing="-.8">3</text><text x="460" y="760" class="s" fill="#71809A">full languages</text>
+    </g>
+  </g>
+
+  <!-- HERO RIGHT: main dark card -->
+  <g filter="url(#sh)">
+    <rect x="800" y="130" width="540" height="500" rx="36" fill="url(#navy)"/>
+  </g>
+  <text class="eyebrow" x="840" y="180" fill="#8FA3C9">YOUR SAT JOURNEY</text>
+  <rect x="1050" y="160" width="124" height="30" rx="15" fill="#28B889" opacity=".16"/>
+  <text x="1112" y="180" text-anchor="middle" class="xs" fill="#28B889">▲ +90 this month</text>
+
+  <!-- score arc -->
+  <path d="M 900 390 A 170 170 0 0 1 1240 390" fill="none" stroke="#243557" stroke-width="20" stroke-linecap="round"/>
+  <path d="M 900 390 A 170 170 0 0 1 1240 390" pathLength="100" fill="none" stroke="url(#arc)" stroke-width="20" stroke-linecap="round" stroke-dasharray="71 100"/>
+  <circle cx="1189" cy="263" r="11" fill="#fff" stroke="#28B889" stroke-width="5"/>
+  <text x="1070" y="360" text-anchor="middle" font-size="76" font-weight="800" fill="#fff" letter-spacing="-3">1380</text>
+  <text x="1070" y="390" text-anchor="middle" class="s" fill="#8FA3C9">Predicted score</text>
+  <text x="900" y="424" text-anchor="middle" class="xs" fill="#8FA3C9">400</text>
+  <text x="1240" y="424" text-anchor="middle" class="xs" fill="#8FA3C9">1600</text>
+  <rect x="1005" y="404" width="130" height="28" rx="14" fill="#1E3058"/>
+  <text x="1070" y="423" text-anchor="middle" class="xs" fill="#fff">Target 1450</text>
+
+  <!-- subject bars -->
+  <rect x="840" y="470" width="460" height="130" rx="22" fill="#1A2A4D"/>
+  <text x="866" y="504" font-size="15" font-weight="700" fill="#fff">Math</text>
+  <text x="1274" y="504" text-anchor="end" font-size="15" font-weight="800" fill="#28B889">82%</text>
+  <rect x="866" y="514" width="408" height="10" rx="5" fill="#2C3E66"/><rect x="866" y="514" width="335" height="10" rx="5" fill="#356BFA"/>
+  <text x="866" y="558" font-size="15" font-weight="700" fill="#fff">Reading &amp; Writing</text>
+  <text x="1274" y="558" text-anchor="end" font-size="15" font-weight="800" fill="#28B889">74%</text>
+  <rect x="866" y="568" width="408" height="10" rx="5" fill="#2C3E66"/><rect x="866" y="568" width="302" height="10" rx="5" fill="url(#violet)"/>
+
+  <!-- floating: question card -->
+  <g filter="url(#sh)">
+    <rect x="716" y="540" width="330" height="214" rx="26" fill="#fff"/>
+  </g>
+  <text class="eyebrow" x="742" y="576" fill="#71809A">SAT MATH · QUESTION 12</text>
+  <text x="742" y="606" font-size="17" font-weight="700" fill="#101C35">If 5(x − 2) = 3x + 10, what is x?</text>
+  <g font-size="14" font-weight="600" fill="#101C35">
+    <rect x="742" y="622" width="130" height="38" rx="12" fill="#F2F5FA"/><text x="758" y="646" fill="#71809A">A</text><text x="790" y="646">5</text>
+    <rect x="882" y="622" width="138" height="38" rx="12" fill="#F2F5FA"/><text x="898" y="646" fill="#71809A">B</text><text x="930" y="646">8</text>
+    <rect x="742" y="668" width="130" height="38" rx="12" fill="#E7F8F2" stroke="#28B889" stroke-width="1.8"/><text x="758" y="692" fill="#28B889" font-weight="800">C</text><text x="790" y="692" font-weight="800">10</text>
+    <circle cx="848" cy="687" r="9" fill="#28B889"/><path d="M843.5 687 l3.4 3.4 6-6.4" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="882" y="668" width="138" height="38" rx="12" fill="#F2F5FA"/><text x="898" y="692" fill="#71809A">D</text><text x="930" y="692">12</text>
+  </g>
+  <text x="742" y="734" class="xs" fill="#28B889">Correct · Step-by-step explanation →</text>
+
+  <!-- floating: streak card -->
+  <g filter="url(#sh2)">
+    <rect x="1190" y="86" width="190" height="96" rx="22" fill="#fff"/>
+  </g>
+  <text class="eyebrow" x="1210" y="116" fill="#71809A">STUDY STREAK</text>
+  <text x="1210" y="150" font-size="26" font-weight="800" fill="#101C35" letter-spacing="-.8">12 days</text>
+  <g>
+    <rect x="1324" y="130" width="8" height="24" rx="4" fill="#CFE0FF"/><rect x="1336" y="122" width="8" height="32" rx="4" fill="#CFE0FF"/>
+    <rect x="1348" y="114" width="8" height="40" rx="4" fill="#356BFA"/><rect x="1360" y="126" width="8" height="28" rx="4" fill="#CFE0FF"/>
+  </g>
+
+  <!-- floating: video lesson -->
+  <g filter="url(#sh)">
+    <rect x="1086" y="616" width="274" height="168" rx="26" fill="#0B1428"/>
+  </g>
+  <rect x="1086" y="616" width="274" height="168" rx="26" fill="none" stroke="#2C3E66"/>
+  <text class="eyebrow" x="1110" y="648" fill="#8FA3C9">LESSON 04 · LINEAR EQUATIONS</text>
+  <text x="1110" y="684" font-size="19" font-weight="700" fill="#fff">4(2x − 3) = 3x + 13</text>
+  <text x="1110" y="710" font-size="16" font-weight="600" fill="#8FA3C9">5x = 25</text>
+  <text x="1110" y="738" font-size="22" font-weight="800" fill="#28B889">x = 5  ✓</text>
+  <circle cx="1310" cy="696" r="26" fill="#356BFA"/><path d="M1303 684 L1322 696 L1303 708 Z" fill="#fff"/>
+  <rect x="1110" y="758" width="226" height="5" rx="2.5" fill="#2C3E66"/><rect x="1110" y="758" width="124" height="5" rx="2.5" fill="#356BFA"/>
+
+  <!-- LEARNING PATHS -->
+  <g>
+    <text class="eyebrow" x="80" y="880" fill="#356BFA">LEARNING PATHS</text>
+    <text class="h2" x="80" y="934" fill="#101C35">Two sections. One clear plan.</text>
+    <text class="b" x="80" y="972" fill="#4A5870">Every lesson links to practice, every mistake links back to a lesson.</text>
+
+    <!-- Math card -->
+    <g filter="url(#sh2)"><rect x="80" y="1020" width="624" height="300" rx="30" fill="#fff"/></g>
+    <rect x="112" y="1052" width="64" height="64" rx="20" fill="url(#blue)"/>
+    <text x="144" y="1094" text-anchor="middle" font-size="30" font-weight="800" fill="#fff">∑</text>
+    <text class="h3" x="196" y="1080" fill="#101C35">SAT Math</text>
+    <text class="s" x="196" y="1104" fill="#71809A">Algebra · Advanced Math · Data · Geometry</text>
+    <g class="s" font-size="14" font-weight="600">
+      <rect x="112" y="1148" width="150" height="34" rx="17" fill="#E8EFFF"/><text x="187" y="1170" text-anchor="middle" fill="#356BFA">Linear equations</text>
+      <rect x="272" y="1148" width="122" height="34" rx="17" fill="#E8EFFF"/><text x="333" y="1170" text-anchor="middle" fill="#356BFA">Quadratics</text>
+      <rect x="404" y="1148" width="150" height="34" rx="17" fill="#E8EFFF"/><text x="479" y="1170" text-anchor="middle" fill="#356BFA">Ratios &amp; rates</text>
+      <rect x="564" y="1148" width="108" height="34" rx="17" fill="#F2F5FA"/><text x="618" y="1170" text-anchor="middle" fill="#71809A">+ 14 more</text>
+    </g>
+    <line x1="112" y1="1214" x2="672" y2="1214" stroke="#EEF2F8"/>
+    <text x="112" y="1262" font-size="28" font-weight="800" fill="#101C35">64</text><text x="112" y="1286" class="s" fill="#71809A">video lessons</text>
+    <text x="262" y="1262" font-size="28" font-weight="800" fill="#101C35">1,100</text><text x="262" y="1286" class="s" fill="#71809A">practice questions</text>
+    <rect x="552" y="1244" width="120" height="44" rx="22" fill="#101C35"/><text x="612" y="1272" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">Explore  →</text>
+
+    <!-- R&W card -->
+    <g filter="url(#sh2)"><rect x="736" y="1020" width="624" height="300" rx="30" fill="#fff"/></g>
+    <rect x="768" y="1052" width="64" height="64" rx="20" fill="url(#violet)"/>
+    <text x="800" y="1094" text-anchor="middle" font-size="30" font-weight="800" fill="#fff" font-family="Georgia,serif">Aa</text>
+    <text class="h3" x="852" y="1080" fill="#101C35">Reading &amp; Writing</text>
+    <text class="s" x="852" y="1104" fill="#71809A">Craft · Information · Conventions · Expression</text>
+    <g class="s" font-size="14" font-weight="600">
+      <rect x="768" y="1148" width="140" height="34" rx="17" fill="#EFE9FF"/><text x="838" y="1170" text-anchor="middle" fill="#6B4DF0">Main idea</text>
+      <rect x="918" y="1148" width="132" height="34" rx="17" fill="#EFE9FF"/><text x="984" y="1170" text-anchor="middle" fill="#6B4DF0">Vocabulary</text>
+      <rect x="1060" y="1148" width="124" height="34" rx="17" fill="#EFE9FF"/><text x="1122" y="1170" text-anchor="middle" fill="#6B4DF0">Grammar</text>
+      <rect x="1194" y="1148" width="108" height="34" rx="17" fill="#F2F5FA"/><text x="1248" y="1170" text-anchor="middle" fill="#71809A">+ 11 more</text>
+    </g>
+    <line x1="768" y1="1214" x2="1328" y2="1214" stroke="#EEF2F8"/>
+    <text x="768" y="1262" font-size="28" font-weight="800" fill="#101C35">52</text><text x="768" y="1286" class="s" fill="#71809A">video lessons</text>
+    <text x="918" y="1262" font-size="28" font-weight="800" fill="#101C35">1,200</text><text x="918" y="1286" class="s" fill="#71809A">practice questions</text>
+    <rect x="1208" y="1244" width="120" height="44" rx="22" fill="#101C35"/><text x="1268" y="1272" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">Explore  →</text>
+  </g>
+
+  <!-- DASHBOARD PREVIEW -->
+  <text class="eyebrow" x="80" y="1362" fill="#356BFA">INSIDE THE APP</text>
+  <g filter="url(#sh)"><rect x="80" y="1400" width="1280" height="520" rx="28" fill="#fff"/></g>
+  <g clip-path="url(#winclip)">
+    <rect x="80" y="1400" width="1280" height="520" fill="#F7F9FC"/>
+    <!-- sidebar -->
+    <rect x="80" y="1400" width="230" height="520" fill="#101C35"/>
+    <text x="108" y="1446" font-size="17" font-weight="800" fill="#fff" letter-spacing="-.3">TopTierPrep</text>
+    <rect x="96" y="1476" width="198" height="40" rx="12" fill="#22345C"/>
+    <g font-size="14" font-weight="600" fill="#8FA3C9">
+      <text x="118" y="1501" fill="#fff">Overview</text>
+      <text x="118" y="1543">My courses</text><text x="118" y="1581">Practice</text><text x="118" y="1619">Mock tests</text>
+      <text x="118" y="1657">Video lessons</text><text x="118" y="1695">Study planner</text><text x="118" y="1733">Analytics</text><text x="118" y="1771">Settings</text>
+    </g>
+    <!-- header -->
+    <text x="346" y="1456" font-size="26" font-weight="800" fill="#101C35" letter-spacing="-.6">Good morning, Alex</text>
+    <text x="346" y="1480" class="s" fill="#71809A">Here’s your learning progress this week.</text>
+    <!-- target card -->
+    <rect x="346" y="1508" width="300" height="130" rx="22" fill="#fff" stroke="#E6ECF5"/>
+    <text class="eyebrow" x="368" y="1538" fill="#71809A">TARGET SCORE</text>
+    <text x="368" y="1596" font-size="48" font-weight="800" fill="#101C35" letter-spacing="-2">1450</text>
+    <text x="490" y="1578" class="s" fill="#71809A">Latest mock</text><text x="490" y="1600" font-size="16" font-weight="800" fill="#28B889">1380 · On track</text>
+    <!-- weekly -->
+    <rect x="662" y="1508" width="330" height="130" rx="22" fill="#fff" stroke="#E6ECF5"/>
+    <text class="eyebrow" x="684" y="1538" fill="#71809A">WEEKLY STUDY TIME</text>
+    <text x="684" y="1596" font-size="34" font-weight="800" fill="#101C35" letter-spacing="-1">6h 40m</text>
+    <g fill="#D9E4FF"><rect x="830" y="1580" width="14" height="36" rx="7"/><rect x="852" y="1560" width="14" height="56" rx="7"/><rect x="874" y="1572" width="14" height="44" rx="7"/><rect x="896" y="1548" width="14" height="68" rx="7"/></g>
+    <rect x="918" y="1540" width="14" height="76" rx="7" fill="#356BFA"/>
+    <g fill="#D9E4FF"><rect x="940" y="1556" width="14" height="60" rx="7"/><rect x="962" y="1584" width="14" height="32" rx="7"/></g>
+    <!-- continue -->
+    <rect x="346" y="1654" width="646" height="236" rx="22" fill="#fff" stroke="#E6ECF5"/>
+    <text x="370" y="1690" font-size="17" font-weight="800" fill="#101C35">Continue learning</text>
+    <rect x="370" y="1708" width="598" height="82" rx="18" fill="#EEF3FF"/>
+    <rect x="388" y="1722" width="54" height="54" rx="16" fill="url(#blue)"/><text x="415" y="1755" text-anchor="middle" font-size="14" font-weight="800" fill="#fff">SAT</text>
+    <text x="458" y="1744" font-size="17" font-weight="800" fill="#101C35">Linear equations</text>
+    <text x="458" y="1766" class="s" fill="#71809A">Math · Lesson 4 of 12</text>
+    <rect x="620" y="1760" width="200" height="8" rx="4" fill="#D5DEF0"/><rect x="620" y="1760" width="70" height="8" rx="4" fill="#28B889"/>
+    <rect x="862" y="1724" width="88" height="42" rx="21" fill="#356BFA"/><text x="906" y="1750" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">Resume</text>
+    <text x="370" y="1826" class="xs" fill="#71809A" letter-spacing="1">RECOMMENDED NEXT</text>
+    <g class="s" font-size="13" font-weight="700" fill="#101C35">
+      <rect x="370" y="1840" width="190" height="38" rx="12" fill="#F2F5FA"/><text x="386" y="1864">Systems · 12 min</text>
+      <rect x="570" y="1840" width="190" height="38" rx="12" fill="#F2F5FA"/><text x="586" y="1864">Main idea · 15 min</text>
+      <rect x="770" y="1840" width="198" height="38" rx="12" fill="#F2F5FA"/><text x="786" y="1864">Timed mini quiz · 8 min</text>
+    </g>
+    <!-- progress -->
+    <rect x="1008" y="1508" width="320" height="382" rx="22" fill="#fff" stroke="#E6ECF5"/>
+    <text x="1032" y="1544" font-size="17" font-weight="800" fill="#101C35">Your progress</text>
+    <text x="1032" y="1584" class="s" fill="#4A5870">Math</text><text x="1304" y="1584" text-anchor="end" font-size="14" font-weight="800" fill="#28B889">82%</text>
+    <rect x="1032" y="1594" width="272" height="10" rx="5" fill="#E6ECF5"/><rect x="1032" y="1594" width="223" height="10" rx="5" fill="#356BFA"/>
+    <text x="1032" y="1642" class="s" fill="#4A5870">Reading &amp; Writing</text><text x="1304" y="1642" text-anchor="end" font-size="14" font-weight="800" fill="#28B889">74%</text>
+    <rect x="1032" y="1652" width="272" height="10" rx="5" fill="#E6ECF5"/><rect x="1032" y="1652" width="201" height="10" rx="5" fill="url(#violet)"/>
+    <line x1="1032" y1="1700" x2="1304" y2="1700" stroke="#EEF2F8"/>
+    <text class="xs" x="1032" y="1730" fill="#71809A" letter-spacing="1">WEAKEST SKILL</text>
+    <text x="1032" y="1760" font-size="17" font-weight="800" fill="#101C35">Advanced word problems</text>
+    <rect x="1032" y="1778" width="272" height="44" rx="22" fill="#101C35"/><text x="1168" y="1806" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">Practice this skill  →</text>
+    <rect x="1032" y="1834" width="272" height="40" rx="20" fill="#E7F8F2"/><text x="1168" y="1859" text-anchor="middle" font-size="13" font-weight="700" fill="#1E9A72">Next mock test in 5 days</text>
+  </g>
+
+  <!-- CTA BAND -->
+  <rect x="80" y="1992" width="1280" height="180" rx="36" fill="url(#navy)"/>
+  <circle cx="1240" cy="1992" r="220" fill="#356BFA" opacity=".18" clip-path="url(#ctaclip)"/>
+  <text x="128" y="2064" font-size="38" font-weight="800" fill="#fff" letter-spacing="-1">Start with a free diagnostic.</text>
+  <text x="128" y="2102" class="b" fill="#9FB2D6">Get a personalised plan in under 20 minutes. Install it on your phone — no app store needed.</text>
+  <rect x="1088" y="2050" width="224" height="60" rx="30" fill="#356BFA"/>
+  <text x="1200" y="2087" text-anchor="middle" font-size="17" font-weight="700" fill="#fff">Start learning  →</text>
+
+  <text x="80" y="2214" class="s" fill="#71809A">© TopTierPrep · Privacy · Terms · Support</text>
+  <text x="1360" y="2214" text-anchor="end" class="s" fill="#71809A">English · Русский · Oʻzbekcha</text>
+</svg>
