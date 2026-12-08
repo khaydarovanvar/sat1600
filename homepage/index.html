@@ -1,0 +1,422 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SAT1600 — Prepare for the Digital SAT</title>
+<meta name="description" content="Video lessons, practice, full mock tests and an AI tutor for the Digital SAT, in English, Russian and Uzbek.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@600;700;800&display=swap">
+<style>
+/* Design tokens — SAT1600 brand (deep green / emerald / mint / gold) */
+:root{
+  --green-900:#06452F; --green-600:#078443; --mint:#EAF7EF; --bg:#F5F8F6;
+  --ink:#14231C; --ink-2:#68766F; --gold:#E5A927; --white:#fff;
+  --line:#DCE8E1; --green-800:#05382A;
+  --radius:24px; --radius-sm:14px;
+  --font-head:Manrope,Inter,"Segoe UI",system-ui,-apple-system,Arial,sans-serif;
+  --font-body:Inter,"Segoe UI",system-ui,-apple-system,Arial,sans-serif;
+  --shadow:0 18px 50px -18px rgba(6,69,47,.35);
+  --shadow-sm:0 6px 18px -8px rgba(6,69,47,.25);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0B1712; --white:#10201A; --mint:#0F2A20; --ink:#EAF3EE; --ink-2:#9BB0A5; --line:#1E3A2E;
+    --green-900:#0A5A3D; --green-800:#074830; --green-600:#19B864;
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.6 var(--font-body);-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:8px}
+.wrap{width:min(1200px,100%);margin-inline:auto;padding-inline:max(20px,env(safe-area-inset-left,0px)) max(20px,env(safe-area-inset-right,0px))}
+h1,h2,h3{line-height:1.15;font-family:var(--font-head);margin:0;letter-spacing:-.02em;text-wrap:balance}
+.eyebrow{font:700 12px/1 var(--font-head);letter-spacing:.14em;text-transform:uppercase;color:var(--green-600)}
+
+/* Header */
+header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:20px;height:72px}
+.logo{display:flex;align-items:center;gap:10px;font:800 22px/1 var(--font-head);letter-spacing:-.03em}
+.logo img{width:40px;height:40px;border-radius:12px;background:var(--green-900);object-fit:cover;object-position:50% 30%}
+.logo b{color:var(--green-600);font-weight:800}
+nav.main{display:flex;gap:6px;margin-left:28px}
+nav.main a{padding:10px 14px;border-radius:999px;font-weight:600;font-size:15px;color:var(--ink-2)}
+nav.main a:hover{background:var(--mint);color:var(--green-900)}
+.spacer{flex:1}
+.lang{position:relative}
+.lang button{display:flex;align-items:center;gap:8px;height:44px;padding:0 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--white);color:var(--ink);font:600 14px var(--font-body);cursor:pointer}
+.lang ul{position:absolute;right:0;top:52px;min-width:170px;margin:0;padding:6px;list-style:none;background:var(--white);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow)}
+.lang ul[hidden]{display:none}
+.lang li button{width:100%;border:0;height:42px;justify-content:space-between;border-radius:10px}
+.lang li button:hover,.lang li button[aria-checked="true"]{background:var(--mint);color:var(--green-900)}
+.btn{white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 24px;border-radius:999px;font:700 15px var(--font-head);border:2px solid transparent;cursor:pointer;transition:transform .15s,box-shadow .15s,background .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn-primary{background:var(--green-600);color:#fff;box-shadow:0 10px 24px -10px rgba(7,132,67,.7)}
+.btn-primary:hover{background:#06733B}
+.btn-gold{background:var(--gold);color:#2B1E00}
+.btn-ghost{background:transparent;border-color:var(--line);color:var(--ink)}
+.btn-ghost:hover{border-color:var(--green-600);color:var(--green-600)}
+.signin{font-weight:700;padding:10px 6px;color:var(--ink)}
+.menu-btn{display:none;width:44px;height:44px;border-radius:12px;border:1.5px solid var(--line);background:var(--white);cursor:pointer}
+.menu-btn span,.menu-btn span::before,.menu-btn span::after{display:block;width:18px;height:2px;background:var(--ink);position:relative;margin:auto;content:""}
+.menu-btn span::before{position:absolute;top:-6px}.menu-btn span::after{position:absolute;top:6px}
+
+/* Hero */
+.hero{position:relative;overflow:hidden;padding:56px 0 24px;background:
+  radial-gradient(900px 500px at 85% 20%,var(--mint),transparent 60%),var(--bg)}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:24px;align-items:center}
+.hero h1{font-size:clamp(40px,6vw,74px);font-weight:800;line-height:1.02;margin:18px 0 20px}
+.hero h1 em{font-style:normal;color:var(--green-600);position:relative;white-space:nowrap}
+.hero h1 em::after{content:"";position:absolute;left:0;right:0;bottom:2px;height:.16em;background:var(--gold);border-radius:99px;z-index:-1;opacity:.85}
+.hero p.lead{font-size:clamp(17px,2vw,20px);color:var(--ink-2);max-width:34em;margin:0 0 30px}
+.cta{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.hero small{display:block;margin-top:16px;color:var(--ink-2);font-size:14px}
+.stage{position:relative;min-height:580px;display:grid;place-items:center}
+.disc{position:absolute;inset:30px 10px 10px;border-radius:44% 56% 52% 48%/52% 46% 54% 48%;background:linear-gradient(160deg,var(--green-600),var(--green-900));box-shadow:var(--shadow)}
+.ring{position:absolute;width:86%;aspect-ratio:1;border-radius:50%;border:2px dashed color-mix(in srgb,var(--gold) 70%,transparent);animation:spin 60s linear infinite}
+.mascot{position:relative;width:auto;height:auto;max-height:520px;max-width:80%;filter:drop-shadow(0 24px 28px rgba(0,0,0,.35));animation:bob 5s ease-in-out infinite}
+.bubble{position:absolute;top:34px;left:2%;background:#fff;color:#14231C;border-radius:20px 20px 20px 4px;padding:10px 16px;font:700 15px var(--font-head);box-shadow:var(--shadow-sm);display:flex;gap:10px}
+.bubble span+span{color:var(--green-600)}
+.chip{position:absolute;background:var(--white);border:1px solid var(--line);border-radius:18px;padding:14px 16px;box-shadow:var(--shadow-sm);font-size:13px}
+.chip b{display:block;font:800 22px/1.1 var(--font-head)}
+.chip .lab{color:var(--ink-2);font-weight:600}
+.chip.goal{right:0;top:84px;width:200px}
+.chip.score{left:0;bottom:46px;width:190px}
+.bar-s{height:8px;border-radius:99px;background:var(--mint);margin-top:10px;overflow:hidden}
+.bar-s i{display:block;height:100%;width:60%;background:linear-gradient(90deg,var(--green-600),var(--gold));border-radius:99px}
+.tag{position:absolute;right:14px;bottom:0;font-size:12px;font-weight:600;color:var(--ink-2)}
+@keyframes bob{50%{transform:translateY(-12px)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* Sections */
+section{padding:84px 0}
+.sec-head{max-width:640px;margin-bottom:40px}
+.sec-head h2{font-size:clamp(30px,4vw,44px);font-weight:800;margin:14px 0 12px}
+.sec-head p{color:var(--ink-2);margin:0;font-size:18px}
+.benefits{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.card{background:var(--white);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow-sm);transition:transform .2s,box-shadow .2s}
+.card:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.card .art{aspect-ratio:248/172;background:var(--green-900)}
+.card .art img{width:100%;height:100%;object-fit:cover}
+.card .body{padding:20px 20px 24px}
+.card h3{font-size:20px;font-weight:800;margin-bottom:6px}
+.card p{margin:0;color:var(--ink-2);font-size:15px}
+
+/* Preview */
+.preview{background:var(--green-900);color:#EAF7EF;border-radius:36px;padding:clamp(24px,5vw,56px);display:grid;grid-template-columns:.9fr 1.4fr;gap:40px;align-items:center;overflow:hidden;position:relative}
+.preview .eyebrow{color:var(--gold)}
+.preview h2{font-size:clamp(28px,3.6vw,42px);font-weight:800;margin:14px 0 14px;color:#fff}
+.preview p{color:#BFD9CB;margin:0 0 20px}
+.preview ul{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+.preview li{display:flex;gap:10px;align-items:flex-start;color:#DDEEE5;font-size:15px}
+.preview li::before{content:"";flex:none;margin-top:6px;width:10px;height:10px;border-radius:50%;background:var(--gold)}
+.app{background:#fff;color:#14231C;border-radius:20px;box-shadow:0 30px 60px -20px rgba(0,0,0,.5);overflow:hidden;font-size:14px}
+.app-top{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;background:#F5F8F6;border-bottom:1px solid #DCE8E1;font-weight:700;font-family:var(--font-head)}
+.timer{background:#06452F;color:#fff;border-radius:99px;padding:4px 12px;font-variant-numeric:tabular-nums}
+.app-body{display:grid;grid-template-columns:1.15fr 1fr;min-height:300px}
+.q{padding:18px}
+.q .n{color:#68766F;font-weight:600;font-size:12px;margin-bottom:8px}
+.q p{margin:0 0 14px;font-weight:600;font-size:16px;color:#14231C}
+.opt{display:flex;gap:10px;align-items:center;border:1.5px solid #DCE8E1;border-radius:12px;padding:10px 12px;margin-bottom:8px;font-weight:600}
+.opt b{width:24px;height:24px;border-radius:50%;background:#EAF7EF;color:#06452F;display:grid;place-items:center;font-size:12px}
+.opt.sel{border-color:#078443;background:#EAF7EF}.opt.sel b{background:#078443;color:#fff}
+.tools{border-left:1px solid #DCE8E1;background:#FAFCFB}
+.tabs{display:flex;gap:4px;padding:8px;border-bottom:1px solid #DCE8E1}
+.tabs span{padding:6px 12px;border-radius:99px;font-weight:700;font-size:12px;color:#68766F}
+.tabs span.on{background:#06452F;color:#fff}
+.graph{margin:12px;border:1px solid #DCE8E1;border-radius:12px;background:#fff;height:160px;position:relative;overflow:hidden}
+.graph svg{width:100%;height:100%}
+.tutor{margin:0 12px 12px;background:#EAF7EF;border-radius:12px;padding:10px 12px;font-size:13px;color:#14231C}
+.tutor b{color:#078443}
+
+/* Paths */
+.paths{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.path{border:2px solid var(--line);background:var(--white);border-radius:var(--radius);padding:24px;display:flex;flex-direction:column;gap:10px;transition:border-color .15s,transform .15s;cursor:pointer;text-align:left;font:inherit;color:inherit}
+.path:hover,.path[aria-pressed="true"]{border-color:var(--green-600);transform:translateY(-3px)}
+.path[aria-pressed="true"]{background:var(--mint)}
+.path .ico{min-width:48px;padding:0 6px;height:48px;width:fit-content;border-radius:14px;display:grid;place-items:center;font:800 20px var(--font-head);color:#fff;background:var(--green-600)}
+.path:nth-child(2) .ico{background:var(--gold);color:#2B1E00}.path:nth-child(3) .ico{background:var(--green-900)}
+.path h3{font-size:22px}.path p{margin:0;color:var(--ink-2);font-size:15px}.path .sub{font-size:13px;color:var(--ink-2)}
+
+/* Steps */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;counter-reset:s}
+.step{background:var(--white);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;position:relative}
+.step .art{aspect-ratio:248/172;background:var(--green-900)}.step .art img{width:100%;height:100%;object-fit:cover}
+.step .body{padding:18px 20px 22px}
+.step .num{position:absolute;top:12px;left:12px;width:34px;height:34px;border-radius:50%;background:var(--gold);color:#2B1E00;display:grid;place-items:center;font:800 15px var(--font-head)}
+.step h3{font-size:18px;font-weight:800;margin-bottom:4px}.step p{margin:0;color:var(--ink-2);font-size:14px}
+
+/* Languages + proof */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.panel{background:var(--white);border:1px solid var(--line);border-radius:var(--radius);padding:32px;display:flex;gap:24px;align-items:center}
+.panel img{width:140px;border-radius:20px;flex:none;background:var(--green-900)}
+.panel h3{font-size:24px;font-weight:800;margin-bottom:8px}.panel p{margin:0 0 14px;color:var(--ink-2)}
+.pills{display:flex;gap:8px;flex-wrap:wrap}.pills span{padding:6px 14px;border-radius:99px;background:var(--mint);color:var(--green-900);font-weight:700;font-size:14px}
+.proof{border-style:dashed;background:transparent;flex-direction:column;align-items:flex-start;justify-content:center}
+
+/* Final CTA */
+.final{background:linear-gradient(135deg,var(--green-900),var(--green-800));border-radius:40px;padding:clamp(28px,6vw,64px);display:grid;grid-template-columns:1.3fr .7fr;gap:20px;align-items:center;color:#fff;overflow:hidden;position:relative}
+.final h2{font-size:clamp(30px,4.4vw,52px);font-weight:800;margin-bottom:14px;color:#fff}
+.final p{color:#BFD9CB;margin:0 0 26px;font-size:18px}
+.final img{width:min(300px,100%);margin-inline:auto;filter:drop-shadow(0 20px 24px rgba(0,0,0,.35))}
+footer{padding:40px 0 56px;color:var(--ink-2);font-size:14px}
+.foot{display:flex;flex-wrap:wrap;gap:16px 32px;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding-top:28px}
+.foot nav{display:flex;gap:20px;flex-wrap:wrap}
+
+/* Responsive */
+@media (max-width:1000px){
+  .benefits,.steps{grid-template-columns:repeat(2,1fr)}
+  .preview,.final{grid-template-columns:1fr}
+  .hero-grid{grid-template-columns:1fr}
+  .stage{min-height:560px}
+}
+@media (max-width:860px){
+  nav.main{display:none;position:absolute;top:72px;left:0;right:0;flex-direction:column;margin:0;padding:12px 20px 20px;background:var(--bg);border-bottom:1px solid var(--line)}
+  nav.main.open{display:flex}
+  nav.main a{padding:14px;font-size:17px}
+  .menu-btn{display:block}
+  .signin{display:none}
+  .paths,.two{grid-template-columns:1fr}
+}
+@media (max-width:560px){
+  .benefits,.steps{grid-template-columns:1fr}
+  .app-body{grid-template-columns:1fr}.tools{border-left:0;border-top:1px solid #DCE8E1}
+  .bar{gap:8px}
+  .bar .btn-primary{padding:0 14px;min-height:44px;font-size:14px}
+  .lang button{padding:0 10px}
+  .logo{font-size:19px}.logo img{width:34px;height:34px}
+  .panel{flex-direction:column;align-items:flex-start}
+  .chip.goal{right:-4px;top:70px;width:170px}.chip.score{left:-4px;width:170px}
+  .cta .btn{flex:1 1 100%}
+  section{padding:60px 0}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap bar">
+    <a class="logo" href="#top" aria-label="SAT1600 home"><img src="assets/penguin-head.webp" alt="" width="40" height="40"><span>SAT<b>1600</b></span></a>
+    <nav class="main" id="nav" aria-label="Main">
+      <a href="#courses" data-i18n="nav_courses">Courses</a>
+      <a href="#how" data-i18n="nav_how">How it works</a>
+      <a href="#pricing" data-i18n="nav_pricing">Pricing</a>
+      <a href="#faq" data-i18n="nav_faq">FAQ</a>
+    </nav>
+    <span class="spacer"></span>
+    <div class="lang">
+      <button id="langBtn" aria-haspopup="listbox" aria-expanded="false" aria-label="Language"><span id="langCur">EN</span> <span aria-hidden="true">▾</span></button>
+      <ul id="langList" role="listbox" hidden>
+        <li role="none"><button role="option" data-l="en" aria-checked="true">English <span>EN</span></button></li>
+        <li role="none"><button role="option" data-l="ru" aria-checked="false">Русский <span>RU</span></button></li>
+        <li role="none"><button role="option" data-l="uz" aria-checked="false">Oʻzbekcha <span>UZ</span></button></li>
+      </ul>
+    </div>
+    <a class="signin" href="#signin" data-i18n="signin">Sign in</a>
+    <a class="btn btn-primary" href="#start" data-i18n="start">Get started</a>
+    <button class="menu-btn" id="menuBtn" aria-label="Menu" aria-expanded="false" aria-controls="nav"><span></span></button>
+  </div>
+</header>
+
+<main id="top">
+<!-- HERO -->
+<div class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow" data-i18n="eyebrow">Digital SAT prep</span>
+      <h1><span data-i18n="h1a">Your path to</span> <em>1600</em> <span data-i18n="h1b">starts here.</span></h1>
+      <p class="lead" data-i18n="lead">Video lessons, practice questions, full mock tests and an AI tutor — in English, Russian and Uzbek.</p>
+      <div class="cta">
+        <a class="btn btn-primary" id="start" href="#start" data-i18n="start2">Get started →</a>
+        <a class="btn btn-ghost" href="#how" data-i18n="see">See how it works</a>
+      </div>
+      <small data-i18n="note">Set your goal in about two minutes.</small>
+    </div>
+    <div class="stage" aria-hidden="false">
+      <div class="disc"></div><div class="ring"></div>
+      <div class="bubble" aria-hidden="true"><span>Hello!</span><span>Привет!</span><span>Salom!</span></div>
+      <img class="mascot" src="assets/penguin.webp" width="900" height="1229" alt="SAT1600 penguin mascot waving and holding a SAT1600 book" fetchpriority="high">
+      <div class="chip goal"><span class="lab" data-i18n="chip_goal">Today’s goal</span><b>12 / 20</b><div class="bar-s"><i></i></div></div>
+      <div class="chip score"><span class="lab" data-i18n="chip_target">Target score</span><b>1600</b></div>
+      <span class="tag" data-i18n="sample">Sample preview</span>
+    </div>
+  </div>
+</div>
+
+<!-- BENEFITS -->
+<section id="courses">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow" data-i18n="b_eyebrow">What you get</span>
+      <h2 data-i18n="b_title">Everything you need, in one place</h2>
+      <p data-i18n="b_sub">One account across web and mobile, with your progress always in sync.</p>
+    </div>
+    <div class="benefits">
+      <article class="card"><div class="art"><img src="assets/courses.webp" alt="" loading="lazy"></div><div class="body"><h3 data-i18n="b1t">Learn</h3><p data-i18n="b1p">Short video lessons by domain and skill.</p></div></article>
+      <article class="card"><div class="art"><img src="assets/practice.webp" alt="" loading="lazy"></div><div class="body"><h3 data-i18n="b2t">Practice</h3><p data-i18n="b2p">Question sets with step-by-step explanations.</p></div></article>
+      <article class="card"><div class="art"><img src="assets/mock.webp" alt="" loading="lazy"></div><div class="body"><h3 data-i18n="b3t">Mock tests</h3><p data-i18n="b3p">Timed tests with real module structure and a score estimate.</p></div></article>
+      <article class="card"><div class="art"><img src="assets/ai-tutor.webp" alt="" loading="lazy"></div><div class="body"><h3 data-i18n="b4t">AI tutor</h3><p data-i18n="b4p">Hints and explanations while you practice.</p></div></article>
+    </div>
+  </div>
+</section>
+
+<!-- PREVIEW -->
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="preview">
+      <div>
+        <span class="eyebrow" data-i18n="p_eyebrow">Learning preview</span>
+        <h2 data-i18n="p_title">Practice like the real thing</h2>
+        <p data-i18n="p_sub">Question on the left, tools on the right — the same split-screen flow you will see on test day.</p>
+        <ul>
+          <li data-i18n="p_l1">Graphing calculator beside every Math question</li>
+          <li data-i18n="p_l2">AI tutor in practice mode, switched off during timed mocks</li>
+          <li data-i18n="p_l3">Mark for review and a question navigator</li>
+        </ul>
+      </div>
+      <div class="app" role="img" aria-label="Preview of the SAT1600 practice screen with a question on the left and a graphing calculator and AI tutor tab on the right">
+        <div class="app-top"><span>Math · Module 1</span><span class="timer">24:18</span></div>
+        <div class="app-body">
+          <div class="q">
+            <div class="n">Question 6 of 22</div>
+            <p>If 3x + 5 = 20, what is the value of x?</p>
+            <div class="opt"><b>A</b>3</div>
+            <div class="opt sel"><b>B</b>5</div>
+            <div class="opt"><b>C</b>7</div>
+            <div class="opt"><b>D</b>15</div>
+          </div>
+          <div class="tools">
+            <div class="tabs"><span class="on">Calculator</span><span>AI Tutor</span></div>
+            <div class="graph"><svg viewBox="0 0 200 160" aria-hidden="true"><g stroke="#DCE8E1" stroke-width="1"><path d="M0 40H200M0 80H200M0 120H200M40 0V160M80 0V160M120 0V160M160 0V160"/></g><path d="M0 80H200M100 0V160" stroke="#9BB0A5"/><path d="M10 140 L190 20" stroke="#078443" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="100" cy="80" r="5" fill="#E5A927"/></svg></div>
+            <div class="tutor"><b>Tip:</b> isolate x by subtracting 5 from both sides first.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PATHS -->
+<section>
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow" data-i18n="s_eyebrow">Choose your focus</span>
+      <h2 data-i18n="s_title">Math, Reading &amp; Writing, or both</h2>
+      <p data-i18n="s_sub">You decide the scope before every practice set or mock test — nothing is added silently.</p>
+    </div>
+    <div class="paths" role="group" aria-label="Subject">
+      <button class="path" aria-pressed="false"><span class="ico">∑</span><h3 data-i18n="s1t">Math</h3><p data-i18n="s1p">Algebra, Advanced Math, Problem-Solving and Data Analysis, Geometry and Trigonometry.</p></button>
+      <button class="path" aria-pressed="false"><span class="ico">Aa</span><h3 data-i18n="s2t">Reading &amp; Writing</h3><p data-i18n="s2p">Information and Ideas, Craft and Structure, Expression of Ideas, Standard English Conventions.</p></button>
+      <button class="path" aria-pressed="true"><span class="ico">1600</span><h3 data-i18n="s3t">Both</h3><p data-i18n="s3p">A combined pool and the full SAT scope.</p></button>
+    </div>
+  </div>
+</section>
+
+<!-- HOW -->
+<section id="how" style="background:var(--mint)">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow" data-i18n="h_eyebrow">How it works</span>
+      <h2 data-i18n="h_title">A plan built around you</h2>
+      <p data-i18n="h_sub">Answer three quick questions and get a study routine you can actually keep.</p>
+    </div>
+    <div class="steps">
+      <article class="step"><span class="num">1</span><div class="art"><img src="assets/target.webp" alt="" loading="lazy"></div><div class="body"><h3 data-i18n="h1t">Set your target</h3><p data-i18n="h1p">Pick the score you are aiming for.</p></div></article>
+      <article class="step"><span class="num">2</span><div class="art"><img src="assets/exam-date.webp" alt="" loading="lazy"></div><div class="body"><h3 data-i18n="h2t">Choose your exam date</h3><p data-i18n="h2p">We count back from test day.</p></div></article>
+      <article class="step"><span class="num">3</span><div class="art"><img src="assets/daily-goal.webp" alt="" loading="lazy"></div><div class="body"><h3 data-i18n="h3t">Pick a daily goal</h3><p data-i18n="h3p">Small, steady sessions beat last-minute cramming.</p></div></article>
+      <article class="step"><span class="num">4</span><div class="art"><img src="assets/plan.webp" alt="" loading="lazy"></div><div class="body"><h3 data-i18n="h4t">Follow your plan</h3><p data-i18n="h4p">Lessons, practice and mock tests, in the right order.</p></div></article>
+    </div>
+  </div>
+</section>
+
+<!-- LANGUAGES + PROOF -->
+<section id="pricing" style="padding-bottom:40px">
+  <div class="wrap two">
+    <div class="panel"><img src="assets/language.webp" alt="" loading="lazy">
+      <div><h3 data-i18n="l_title">Learn in your language</h3><p data-i18n="l_p">Switch the interface and the lesson language independently — your progress stays put.</p><div class="pills"><span>English</span><span>Русский</span><span>Oʻzbekcha</span></div></div></div>
+    <div class="panel proof"><h3 data-i18n="r_title">Real results only</h3><p data-i18n="r_p">Student stories and score gains will appear here once they are verified. We never show made-up numbers.</p></div>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section id="faq" style="padding-top:40px">
+  <div class="wrap">
+    <div class="final">
+      <div>
+        <h2 data-i18n="f_title">Ready for your first lesson?</h2>
+        <p data-i18n="f_p">Create your account and set your goal. Your mascot will be right there with you.</p>
+        <div class="cta"><a class="btn btn-gold" href="#start" data-i18n="start2">Get started →</a><a class="btn btn-ghost" style="color:#fff;border-color:#2F7A5B" href="#signin" data-i18n="signin">Sign in</a></div>
+      </div>
+      <img src="assets/penguin.webp" alt="" loading="lazy" width="300" height="410">
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <span>© SAT1600</span>
+    <nav aria-label="Footer"><a href="#faq" data-i18n="nav_faq">FAQ</a><a href="#" data-i18n="support">Support</a><a href="#" data-i18n="privacy">Privacy</a><a href="#" data-i18n="terms">Terms</a></nav>
+    <span data-i18n="disc">SAT is a registered trademark of College Board. SAT1600 is not affiliated with it.</span>
+  </div>
+</footer>
+
+<script>
+const T={
+en:{nav_courses:"Courses",nav_how:"How it works",nav_pricing:"Pricing",nav_faq:"FAQ",signin:"Sign in",start:"Get started",start2:"Get started →",
+eyebrow:"Digital SAT prep",h1a:"Your path to",h1b:"starts here.",lead:"Video lessons, practice questions, full mock tests and an AI tutor — in English, Russian and Uzbek.",see:"See how it works",note:"Set your goal in about two minutes.",
+chip_goal:"Today’s goal",chip_target:"Target score",sample:"Sample preview",
+b_eyebrow:"What you get",b_title:"Everything you need, in one place",b_sub:"One account across web and mobile, with your progress always in sync.",
+b1t:"Learn",b1p:"Short video lessons by domain and skill.",b2t:"Practice",b2p:"Question sets with step-by-step explanations.",b3t:"Mock tests",b3p:"Timed tests with real module structure and a score estimate.",b4t:"AI tutor",b4p:"Hints and explanations while you practice.",
+p_eyebrow:"Learning preview",p_title:"Practice like the real thing",p_sub:"Question on the left, tools on the right — the same split-screen flow you will see on test day.",p_l1:"Graphing calculator beside every Math question",p_l2:"AI tutor in practice mode, switched off during timed mocks",p_l3:"Mark for review and a question navigator",
+s_eyebrow:"Choose your focus",s_title:"Math, Reading & Writing, or both",s_sub:"You decide the scope before every practice set or mock test — nothing is added silently.",s1t:"Math",s1p:"Algebra, Advanced Math, Problem-Solving and Data Analysis, Geometry and Trigonometry.",s2t:"Reading & Writing",s2p:"Information and Ideas, Craft and Structure, Expression of Ideas, Standard English Conventions.",s3t:"Both",s3p:"A combined pool and the full SAT scope.",
+h_eyebrow:"How it works",h_title:"A plan built around you",h_sub:"Answer three quick questions and get a study routine you can actually keep.",h1t:"Set your target",h1p:"Pick the score you are aiming for.",h2t:"Choose your exam date",h2p:"We count back from test day.",h3t:"Pick a daily goal",h3p:"Small, steady sessions beat last-minute cramming.",h4t:"Follow your plan",h4p:"Lessons, practice and mock tests, in the right order.",
+l_title:"Learn in your language",l_p:"Switch the interface and the lesson language independently — your progress stays put.",r_title:"Real results only",r_p:"Student stories and score gains will appear here once they are verified. We never show made-up numbers.",
+f_title:"Ready for your first lesson?",f_p:"Create your account and set your goal. Your mascot will be right there with you.",support:"Support",privacy:"Privacy",terms:"Terms",disc:"SAT is a registered trademark of College Board. SAT1600 is not affiliated with it."},
+ru:{nav_courses:"Курсы",nav_how:"Как это работает",nav_pricing:"Тарифы",nav_faq:"Вопросы",signin:"Войти",start:"Начать",start2:"Начать →",
+eyebrow:"Подготовка к Digital SAT",h1a:"Ваш путь к",h1b:"начинается здесь.",lead:"Видеоуроки, практика, полные пробные тесты и ИИ-репетитор — на английском, русском и узбекском.",see:"Как это работает",note:"Поставьте цель примерно за две минуты.",
+chip_goal:"Цель на сегодня",chip_target:"Целевой балл",sample:"Пример интерфейса",
+b_eyebrow:"Что внутри",b_title:"Всё нужное в одном месте",b_sub:"Один аккаунт в вебе и на телефоне, прогресс всегда синхронизирован.",
+b1t:"Уроки",b1p:"Короткие видеоуроки по разделам и навыкам.",b2t:"Практика",b2p:"Наборы вопросов с пошаговыми объяснениями.",b3t:"Пробные тесты",b3p:"Тесты на время со структурой модулей и оценкой баллов.",b4t:"ИИ-репетитор",b4p:"Подсказки и объяснения во время практики.",
+p_eyebrow:"Как это выглядит",p_title:"Практика как на реальном экзамене",p_sub:"Вопрос слева, инструменты справа — такой же экран, как в день теста.",p_l1:"Графический калькулятор рядом с каждым вопросом по математике",p_l2:"ИИ-репетитор в режиме практики, отключён во время пробных тестов",p_l3:"Отметка для проверки и навигатор по вопросам",
+s_eyebrow:"Выберите фокус",s_title:"Математика, Reading & Writing или всё вместе",s_sub:"Вы сами выбираете объём перед каждым набором или тестом — ничего не добавляется незаметно.",s1t:"Математика",s1p:"Алгебра, продвинутая математика, анализ данных, геометрия и тригонометрия.",s2t:"Reading & Writing",s2p:"Информация и идеи, структура текста, выражение идей, правила английского языка.",s3t:"Всё вместе",s3p:"Общий пул вопросов и полный объём SAT.",
+h_eyebrow:"Как это работает",h_title:"План под вас",h_sub:"Ответьте на три вопроса и получите режим учёбы, которому реально следовать.",h1t:"Поставьте цель",h1p:"Выберите балл, к которому стремитесь.",h2t:"Выберите дату экзамена",h2p:"Мы считаем от дня теста.",h3t:"Выберите дневную цель",h3p:"Небольшие регулярные занятия лучше зубрёжки в последний момент.",h4t:"Следуйте плану",h4p:"Уроки, практика и пробные тесты в правильном порядке.",
+l_title:"Учитесь на своём языке",l_p:"Язык интерфейса и язык уроков меняются независимо — прогресс сохраняется.",r_title:"Только реальные результаты",r_p:"Истории учеников и рост баллов появятся здесь после проверки. Мы не показываем выдуманных цифр.",
+f_title:"Готовы к первому уроку?",f_p:"Создайте аккаунт и поставьте цель. Талисман будет рядом.",support:"Поддержка",privacy:"Конфиденциальность",terms:"Условия",disc:"SAT — зарегистрированная торговая марка College Board. SAT1600 с ней не связан."},
+uz:{nav_courses:"Kurslar",nav_how:"Qanday ishlaydi",nav_pricing:"Narxlar",nav_faq:"Savollar",signin:"Kirish",start:"Boshlash",start2:"Boshlash →",
+eyebrow:"Digital SAT tayyorlov",h1a:"1600 sari",h1b:"yoʻl shu yerdan boshlanadi.",lead:"Video darslar, mashqlar, toʻliq sinov testlari va AI repetitor — ingliz, rus va oʻzbek tillarida.",see:"Qanday ishlashini koʻring",note:"Maqsadingizni taxminan ikki daqiqada belgilang.",
+chip_goal:"Bugungi maqsad",chip_target:"Maqsad ball",sample:"Namuna koʻrinish",
+b_eyebrow:"Nimalar bor",b_title:"Kerakli hamma narsa bir joyda",b_sub:"Veb va telefonda bitta hisob, natijalaringiz doim sinxron.",
+b1t:"Darslar",b1p:"Boʻlim va koʻnikmalar boʻyicha qisqa video darslar.",b2t:"Mashq",b2p:"Bosqichma-bosqich tushuntirishli savollar toʻplami.",b3t:"Sinov testlari",b3p:"Modul tuzilmasi va ball bahosi bilan vaqtli testlar.",b4t:"AI repetitor",b4p:"Mashq paytida maslahat va tushuntirishlar.",
+p_eyebrow:"Qanday koʻrinadi",p_title:"Haqiqiy imtihondagidek mashq qiling",p_sub:"Savol chapda, vositalar oʻngda — test kunidagi kabi ekran.",p_l1:"Har bir matematika savoli yonida grafik kalkulyator",p_l2:"AI repetitor mashq rejimida bor, sinov testida oʻchiq",p_l3:"Tekshirish uchun belgilash va savollar navigatori",
+s_eyebrow:"Yoʻnalishni tanlang",s_title:"Matematika, Reading & Writing yoki ikkalasi",s_sub:"Har bir mashq yoki test oldidan hajmni oʻzingiz tanlaysiz — hech narsa sezdirmay qoʻshilmaydi.",s1t:"Matematika",s1p:"Algebra, ilgʻor matematika, maʼlumotlar tahlili, geometriya va trigonometriya.",s2t:"Reading & Writing",s2p:"Maʼlumot va gʻoyalar, matn tuzilishi, fikr ifodasi, ingliz tili qoidalari.",s3t:"Ikkalasi",s3p:"Umumiy savollar bazasi va toʻliq SAT hajmi.",
+h_eyebrow:"Qanday ishlaydi",h_title:"Sizga moslangan reja",h_sub:"Uchta savolga javob bering va amal qilish mumkin boʻlgan oʻqish tartibini oling.",h1t:"Maqsadni belgilang",h1p:"Intilayotgan ballingizni tanlang.",h2t:"Imtihon sanasini tanlang",h2p:"Hisobni test kunidan boshlaymiz.",h3t:"Kunlik maqsadni tanlang",h3p:"Kichik, muntazam mashgʻulotlar oxirgi daqiqadagi tayyorgarlikdan yaxshi.",h4t:"Rejaga amal qiling",h4p:"Darslar, mashqlar va sinov testlari toʻgʻri tartibda.",
+l_title:"Oʻz tilingizda oʻrganing",l_p:"Interfeys va dars tilini alohida almashtiring — natijalaringiz saqlanadi.",r_title:"Faqat haqiqiy natijalar",r_p:"Oʻquvchilar hikoyalari va ball oʻsishi tasdiqlangach shu yerda paydo boʻladi. Biz uydirma raqamlarni koʻrsatmaymiz.",
+f_title:"Birinchi darsga tayyormisiz?",f_p:"Hisob yarating va maqsadingizni belgilang. Maskot sizga hamroh boʻladi.",support:"Yordam",privacy:"Maxfiylik",terms:"Shartlar",disc:"SAT — College Board ning roʻyxatdan oʻtgan savdo belgisi. SAT1600 u bilan bogʻliq emas."}};
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+function setLang(l){
+  const d=T[l]||T.en;
+  $$("[data-i18n]").forEach(e=>{const v=d[e.dataset.i18n];if(v!=null)e.textContent=v});
+  document.documentElement.lang=l;$("#langCur").textContent=l.toUpperCase();
+  $$("#langList button").forEach(b=>b.setAttribute("aria-checked",b.dataset.l===l));
+  try{localStorage.setItem("sat1600_lang",l)}catch(e){}
+}
+let saved="en";try{saved=localStorage.getItem("sat1600_lang")||"en"}catch(e){}
+setLang(saved);
+const lb=$("#langBtn"),ll=$("#langList");
+lb.onclick=()=>{const o=ll.hidden;ll.hidden=!o;lb.setAttribute("aria-expanded",o)};
+$$("#langList button").forEach(b=>b.onclick=()=>{setLang(b.dataset.l);ll.hidden=true;lb.setAttribute("aria-expanded",false);lb.focus()});
+document.addEventListener("click",e=>{if(!e.target.closest(".lang")){ll.hidden=true;lb.setAttribute("aria-expanded",false)}});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){ll.hidden=true;$("#nav").classList.remove("open")}});
+$("#menuBtn").onclick=e=>{const o=$("#nav").classList.toggle("open");e.currentTarget.setAttribute("aria-expanded",o)};
+$$("#nav a").forEach(a=>a.onclick=()=>$("#nav").classList.remove("open"));
+$$(".path").forEach(p=>p.onclick=()=>{$$(".path").forEach(x=>x.setAttribute("aria-pressed","false"));p.setAttribute("aria-pressed","true")});
+</script>
+</body>
+</html>
