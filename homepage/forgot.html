@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SAT1600 Password Reset</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@600;700;800&display=swap">
+<link rel="stylesheet" href="auth.css"><script src="auth.js"></script></head><body>
+<div class="shell"><aside class="side"><a class="logo" href="index.html" aria-label="SAT1600 home"><img src="assets/penguin-head.webp" alt="" width="40" height="40"><span>SAT<b>1600</b></span></a><h1 data-i18n="fp_left"></h1><p data-i18n="fp_left2"></p><img class="pg" src="assets/penguin.webp" alt="" width="300" height="410"></aside>
+<main class="main"><div class="top"><select id="topLang" aria-label="Language"><option value="en">EN · English</option><option value="ru">RU · Русский</option><option value="uz">UZ · Oʻzbekcha</option></select></div><form class="card" id="f" novalidate><h2 data-i18n="fp_title"></h2><p class="sub" data-i18n="fp_sub"></p>
+<label class="f" for="email" data-i18n="email"></label><div class="in"><input id="email" type="email" autocomplete="email" data-ph="email_ph"></div><p class="err" id="email-e" role="alert"></p>
+<button class="btn p" type="submit" data-i18n="send"></button>
+<div class="note" id="sent" hidden role="status"><span>✓</span><span data-i18n="fp_note"></span></div>
+<div class="note" id="demo" hidden><span>ℹ️</span><span data-i18n="demo"></span></div>
+<p class="foot"><a href="login.html">← <span data-i18n="back_login"></span></a></p></form>
+<script>document.addEventListener("DOMContentLoaded",()=>{
+ document.getElementById("f").onsubmit=e=>{e.preventDefault();const em=document.getElementById("email");
+  const ok=okEmail(em.value.trim());fieldErr(em,ok?"":t("e_email"));document.getElementById("sent").hidden=!ok;document.getElementById("demo").hidden=!ok;if(!ok)em.focus()}});</script></main></div></body></html>

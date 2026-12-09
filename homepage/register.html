@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SAT1600 Sign Up</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@600;700;800&display=swap">
+<link rel="stylesheet" href="auth.css"><script src="auth.js"></script></head><body>
+<div class="shell"><aside class="side"><a class="logo" href="index.html" aria-label="SAT1600 home"><img src="assets/penguin-head.webp" alt="" width="40" height="40"><span>SAT<b>1600</b></span></a><h1 data-i18n="r_left"></h1><ul class="perks"><li><i>1</i><div><b data-i18n="b1"></b><span data-i18n="b1d"></span></div></li><li><i>2</i><div><b data-i18n="b2"></b><span data-i18n="b2d"></span></div></li><li><i>3</i><div><b data-i18n="b3"></b><span data-i18n="b3d"></span></div></li></ul><img class="pg" src="assets/penguin.webp" alt="" width="300" height="410"></aside>
+<main class="main"><div class="top"><select id="topLang" aria-label="Language"><option value="en">EN · English</option><option value="ru">RU · Русский</option><option value="uz">UZ · Oʻzbekcha</option></select></div><form class="card" id="f" novalidate><h2 data-i18n="r_title"></h2><p class="sub" data-i18n="r_sub"></p>
+<label class="f" for="name" data-i18n="name"></label><div class="in"><input id="name" type="text" autocomplete="name" data-ph="name_ph"></div><p class="err" id="name-e" role="alert"></p>
+<label class="f" for="email" data-i18n="email"></label><div class="in"><input id="email" type="email" autocomplete="email" data-ph="email_ph"></div><p class="err" id="email-e" role="alert"></p>
+<label class="f" for="pw" data-i18n="pw"></label><div class="in"><input id="pw" type="password" autocomplete="new-password" data-ph="pw_ph"><button type="button" data-toggle="#pw" data-i18n="show"></button></div><p class="err" id="pw-e" role="alert"></p>
+<ul class="req" aria-live="polite"><li id="q1" data-i18n="q1"></li><li id="q2" data-i18n="q2"></li><li id="q3" data-i18n="q3"></li></ul>
+<label class="chk"><input type="checkbox" id="terms"><span data-i18n="agree"></span></label><p class="err" id="terms-e" role="alert"></p>
+<button class="btn p" type="submit" data-i18n="create"></button><div class="or" data-i18n="or">or continue with</div>
+<div class="two"><a class="btn g" role="link" aria-disabled="true" tabindex="-1" title="Coming soon">Google · <small data-i18n="soon">Coming soon</small></a><a class="btn g" role="link" aria-disabled="true" tabindex="-1" title="Coming soon">Apple · <small data-i18n="soon">Coming soon</small></a></div>
+<p class="foot"><span data-i18n="have"></span> <a href="login.html" data-i18n="signin"></a></p>
+<div class="note" id="demo" hidden role="status"><span>ℹ️</span><span data-i18n="demo"></span></div></form>
+<script>document.addEventListener("DOMContentLoaded",()=>{
+ const pw=document.getElementById("pw");
+ pw.oninput=()=>{const v=pw.value;document.getElementById("q1").classList.toggle("ok",v.length>=8);document.getElementById("q2").classList.toggle("ok",/[A-Za-z]/.test(v)&&/\d/.test(v));document.getElementById("q3").classList.toggle("ok",v.length>0&&!/\s/.test(v))};
+ document.getElementById("f").onsubmit=e=>{e.preventDefault();const n=document.getElementById("name"),em=document.getElementById("email"),tm=document.getElementById("terms");
+  fieldErr(n,n.value.trim().length<2?t("e_name"):"");fieldErr(em,okEmail(em.value.trim())?"":t("e_email"));fieldErr(pw,okPw(pw.value)?"":t("e_pw"));
+  document.getElementById("terms-e").textContent=tm.checked?"":t("e_terms");
+  const bad=document.querySelector("[aria-invalid=true]")||(!tm.checked&&tm);
+  document.getElementById("demo").hidden=!!bad;if(bad)bad.focus()}});</script></main></div></body></html>
