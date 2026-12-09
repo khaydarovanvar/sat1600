@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>SAT1600 — Diagnostic results</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap">
+<link rel="icon" href="assets/logo.webp">
+<link rel="stylesheet" href="app.css">
+<script src="app.js"></script>
+<script src="i18n-app.js"></script>
+<script src="diag-questions.js"></script>
+<script src="bank.js"></script>
+<script src="data.js"></script>
+<script src="shell.js"></script>
+<script src="ui.js"></script>
+</head>
+<body>
+<a class="sr" href="#m">Skip to content</a><header class="atop"><button class="icon-btn side-btn" type="button" data-side-btn aria-expanded="false" data-ta="menu"><i data-ic="menu"></i></button><a class="logo" href="dashboard.html" aria-label="SAT1600"><img src="assets/logo.webp" alt="" width="38" height="38">SAT1600</a><nav class="atop-nav" aria-label="Sections"><a href="dashboard.html" data-t="nav_home"></a><a href="learn.html" aria-current="page" data-t="nav_learn"></a><a href="practice.html" data-t="nav_practice"></a><a href="mock-tests.html" data-t="nav_mock"></a><a href="practice.html#bank" data-t="nav_bank"></a><a href="solution.html" data-t="nav_ai"></a></nav><div class="gsearch" role="search"><label class="inp"><i data-ic="search"></i><span class="sr" data-t="search"></span><input id="gsearch" type="search" autocomplete="off" data-tp="search_ph" aria-controls="gsres"></label><div class="gsres" id="gsres" role="listbox" hidden></div></div><span class="samp" data-sample hidden><i data-ic="info"></i><span data-t="sample_on"></span><button type="button" data-sample-clear data-t="clear"></button></span><div data-langmenu></div><div style="position:relative"><button class="iconbtn" type="button" data-popbtn="pop-n" aria-expanded="false" data-ta="notif"><i data-ic="bell"></i></button><div class="pop" id="pop-n" hidden><b data-t="notif"></b><span data-t="notif_empty"></span></div></div><div style="position:relative"><button class="ini" type="button" data-popbtn="pop-u" aria-expanded="false" data-ta="profile"><span data-uinit>S</span></button><div class="pop umenu" id="pop-u" hidden><div class="who"><b data-uname></b><small data-t="u_local"></small></div><a href="profile.html"><i data-ic="user"></i><span data-t="nav_profile"></span></a><a href="settings.html"><i data-ic="gear"></i><span data-t="nav_settings"></span></a><a href="screens.html"><i data-ic="grid"></i><span data-t="all_screens"></span></a><button type="button" data-signout><i data-ic="logout"></i><span data-t="signout"></span></button></div></div></header><div class="abody"><nav class="side" aria-label="App"><a href="dashboard.html"><i data-ic="home"></i><span data-t="nav_home"></span></a><a href="learn.html" aria-current="page"><i data-ic="book"></i><span data-t="nav_learn"></span></a><a href="practice.html"><i data-ic="target"></i><span data-t="nav_practice"></span></a><a href="mock-tests.html"><i data-ic="clip"></i><span data-t="nav_mock"></span></a><a href="practice.html#bank"><i data-ic="layers"></i><span data-t="nav_bank"></span></a><a href="solution.html"><i data-ic="bot"></i><span data-t="nav_ai"></span></a><hr><a href="planner.html"><i data-ic="cal"></i><span data-t="nav_plan"></span></a><a href="analytics.html"><i data-ic="line"></i><span data-t="nav_analytics"></span></a><a href="vocabulary.html"><i data-ic="aa"></i><span data-t="nav_vocab"></span></a><a href="bookmarks.html"><i data-ic="bookmark"></i><span data-t="nav_bm"></span></a><a href="mistakes.html"><i data-ic="xC"></i><span data-t="nav_mistakes"></span></a><hr><a href="profile.html"><i data-ic="user"></i><span data-t="nav_profile"></span></a><a href="#" aria-disabled="true" tabindex="-1"><i data-ic="crown"></i><span data-t="nav_sub"></span><small data-t="soon"></small></a><a href="settings.html"><i data-ic="gear"></i><span data-t="nav_settings"></span></a><button class="minb" type="button" data-side-min aria-pressed="false"><i data-ic="side"></i><span data-t="collapse"></span></button></nav><div class="scrim"></div><main class="amain" id="m" tabindex="-1"><div class="phead"><div><h1 data-t="r_t"></h1><p data-t="r_s"></p></div><img class="pm" src="assets/m-trophy.webp" alt="" width="300" height="420"></div>
+<div id="root"></div></main></div><script>
+
+document.addEventListener("DOMContentLoaded",()=>{
+ const D=SATD,t=SAT.t,$=id=>document.getElementById(id);let open=false;
+ function render(){
+  const dr=D.diagResult(),root=$("root");
+  if(!dr){root.innerHTML='<div class="card">'+UI.empty("clip",t("r_none_t"),t("r_none_d"),"diagnostic.html",t("r_take"))+'</div>';return}
+  const e=dr.est,n=dr.atts.length;let h='<div class="g2">';
+  const one=e.total?null:(e.math?"math":"rw");
+  h+='<div class="card est"><div class="lbl">'+t(one?"r_est_sec":"r_est")+' <span class="tip" tabindex="0">'+SAT.icon("info")+'<span>'+t("est_tip")+'</span></span></div>'+
+   '<div class="big">'+(one?e[one].est:e.total)+' <small>/ '+(one?800:1600)+'</small></div>'+UI.bar(one?(e[one].est-200)/600:(e.total-400)/1200)+
+   '<p class="note-s">'+t("r_basis",{n,m:D.METHOD})+'</p></div><div style="display:grid;gap:16px">';
+  ["math","rw"].forEach(s=>{if(!e[s])return;const x=e[s];h+='<div class="card sec-card"><div class="row"><span class="ib sm '+(s==="math"?"":"p")+'">'+SAT.icon(s==="math"?"calc":"book")+'</span><b>'+t(s==="math"?"math":"rw_short")+'</b><span class="sc">'+x.est+' <small>/ 800</small></span></div>'+UI.bar(x.acc,s==="math"?"":"p")+'<div class="row sb small" style="margin-top:8px"><span class="muted">'+t("acc_of",{p:D.pct(x.acc),c:x.c,n:x.n})+'</span>'+UI.conf(x.n)+'</div></div>'});
+  h+='</div></div>';
+  const ds=D.byDomain(dr.atts),doms=Object.keys(ds).map(id=>Object.assign({id},ds[id]));
+  const str=doms.filter(d=>d.acc>=.7).sort((a,b)=>b.acc-a.acc),imp=doms.filter(d=>d.acc<.7).sort((a,b)=>a.acc-b.acc);
+  const li=(d,ok)=>'<li>'+SAT.icon(ok?"checkC":"alert")+'<span><b>'+t("d_"+d.id)+'</b> — '+t(ok?"r_strong":"r_needs")+' ('+D.pct(d.acc)+', '+d.c+'/'+d.n+') <span class="muted small">· '+t("conf_"+D.conf(d.n))+'</span></span></li>';
+  h+='<div class="g2"><div class="card pad"><h2>'+SAT.icon("checkC")+t("r_str")+'</h2><ul class="chk">'+(str.map(d=>li(d,true)).join("")||'<li class="muted">'+t("none_yet")+'</li>')+'</ul></div>'+
+   '<div class="card pad" style="background:var(--err-bg);border-color:#F4D3CF"><h2 style="color:var(--err)">'+SAT.icon("alert")+t("r_imp")+'</h2><ul class="chk r">'+(imp.map(d=>li(d,false)).join("")||'<li class="muted">'+t("none_yet")+'</li>')+'</ul></div></div>';
+  const recs=imp.slice(0,3).map(d=>{const ws=D.weakSkills(D.DOM[d.id].sub).filter(s=>s.dom===d.id)[0]||D.DOM[d.id].skills.map(x=>D.SKILL[x[0]])[0];return'<li>'+SAT.icon("arrowR")+'<a href="topic.html?skill='+ws.id+'">'+t("r_rec_dom",{d:t("d_"+d.id),s:ws.name})+'</a></li>'});
+  recs.push('<li>'+SAT.icon("arrowR")+'<a href="planner.html">'+t(imp.length?"r_rec_plan":"r_rec_ok")+'</a></li>');
+  h+='<div class="card pad"><h2>'+SAT.icon("target")+t("r_rec")+'</h2><ul class="chk">'+recs.join("")+'</ul><p class="note" style="margin-top:14px">'+SAT.icon("info")+'<span>'+t("r_conf_note")+'</span></p></div>';
+  h+='<div class="foot-acts"><div class="acts"><button class="btn btn-o" type="button" id="rv" aria-expanded="'+open+'" aria-controls="rvl">'+SAT.icon("list")+t(open?"r_hide":"r_review")+'</button><a class="btn btn-o" href="diagnostic.html">'+SAT.icon("refresh")+t("r_retake")+'</a></div><a class="btn btn-p" href="planner.html">'+SAT.icon("cal")+t("r_build")+SAT.icon("arrowR")+'</a></div>';
+  h+='<div class="card" id="rvl"'+(open?'':' hidden')+'><div class="scroll-x"><table class="tbl"><thead><tr><th>#</th><th>'+t("questions")+'</th><th>'+t("r_your")+'</th><th>'+t("r_correct")+'</th><th></th></tr></thead><tbody>'+
+   dr.atts.map((a,i)=>{const q=BANK[a.qid];return'<tr><td>'+(i+1)+'</td><td>'+UI.subj(q.sub)+' <span class="small muted">'+t(q.d)+' · '+D.SKILL[q.k].name+'</span></td><td>'+(a.ok?'<span class="badge g">'+SAT.icon("check")+UI.letter(a.ch)+'</span>':'<span class="badge r">'+SAT.icon("x")+UI.letter(a.ch)+'</span>')+'</td><td><b>'+UI.letter(q.a)+'</b></td><td><a href="solution.html?q='+q.id+'">'+t("r_sol")+'</a></td></tr>'}).join("")+'</tbody></table></div></div>';
+  root.innerHTML=h;
+  $("rv").addEventListener("click",()=>{open=!open;render();if(open)$("rvl").scrollIntoView({behavior:"smooth",block:"start"})});
+ }
+ render();document.addEventListener("langchange",render);
+});
+</script>
+</body>
+</html>

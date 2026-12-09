@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>SAT1600 — Dashboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap">
+<link rel="icon" href="assets/logo.webp">
+<link rel="stylesheet" href="app.css">
+<script src="app.js"></script>
+<script src="i18n-app.js"></script>
+<script src="diag-questions.js"></script>
+<script src="bank.js"></script>
+<script src="data.js"></script>
+<script src="shell.js"></script>
+<script src="ui.js"></script>
+</head>
+<body>
+<a class="sr" href="#m">Skip to content</a><header class="atop"><button class="icon-btn side-btn" type="button" data-side-btn aria-expanded="false" data-ta="menu"><i data-ic="menu"></i></button><a class="logo" href="dashboard.html" aria-label="SAT1600"><img src="assets/logo.webp" alt="" width="38" height="38">SAT1600</a><nav class="atop-nav" aria-label="Sections"><a href="dashboard.html" aria-current="page" data-t="nav_home"></a><a href="learn.html" data-t="nav_learn"></a><a href="practice.html" data-t="nav_practice"></a><a href="mock-tests.html" data-t="nav_mock"></a><a href="practice.html#bank" data-t="nav_bank"></a><a href="solution.html" data-t="nav_ai"></a></nav><div class="gsearch" role="search"><label class="inp"><i data-ic="search"></i><span class="sr" data-t="search"></span><input id="gsearch" type="search" autocomplete="off" data-tp="search_ph" aria-controls="gsres"></label><div class="gsres" id="gsres" role="listbox" hidden></div></div><span class="samp" data-sample hidden><i data-ic="info"></i><span data-t="sample_on"></span><button type="button" data-sample-clear data-t="clear"></button></span><div data-langmenu></div><div style="position:relative"><button class="iconbtn" type="button" data-popbtn="pop-n" aria-expanded="false" data-ta="notif"><i data-ic="bell"></i></button><div class="pop" id="pop-n" hidden><b data-t="notif"></b><span data-t="notif_empty"></span></div></div><div style="position:relative"><button class="ini" type="button" data-popbtn="pop-u" aria-expanded="false" data-ta="profile"><span data-uinit>S</span></button><div class="pop umenu" id="pop-u" hidden><div class="who"><b data-uname></b><small data-t="u_local"></small></div><a href="profile.html"><i data-ic="user"></i><span data-t="nav_profile"></span></a><a href="settings.html"><i data-ic="gear"></i><span data-t="nav_settings"></span></a><a href="screens.html"><i data-ic="grid"></i><span data-t="all_screens"></span></a><button type="button" data-signout><i data-ic="logout"></i><span data-t="signout"></span></button></div></div></header><div class="abody"><nav class="side" aria-label="App"><a href="dashboard.html" aria-current="page"><i data-ic="home"></i><span data-t="nav_home"></span></a><a href="learn.html"><i data-ic="book"></i><span data-t="nav_learn"></span></a><a href="practice.html"><i data-ic="target"></i><span data-t="nav_practice"></span></a><a href="mock-tests.html"><i data-ic="clip"></i><span data-t="nav_mock"></span></a><a href="practice.html#bank"><i data-ic="layers"></i><span data-t="nav_bank"></span></a><a href="solution.html"><i data-ic="bot"></i><span data-t="nav_ai"></span></a><hr><a href="planner.html"><i data-ic="cal"></i><span data-t="nav_plan"></span></a><a href="analytics.html"><i data-ic="line"></i><span data-t="nav_analytics"></span></a><a href="vocabulary.html"><i data-ic="aa"></i><span data-t="nav_vocab"></span></a><a href="bookmarks.html"><i data-ic="bookmark"></i><span data-t="nav_bm"></span></a><a href="mistakes.html"><i data-ic="xC"></i><span data-t="nav_mistakes"></span></a><hr><a href="profile.html"><i data-ic="user"></i><span data-t="nav_profile"></span></a><a href="#" aria-disabled="true" tabindex="-1"><i data-ic="crown"></i><span data-t="nav_sub"></span><small data-t="soon"></small></a><a href="settings.html"><i data-ic="gear"></i><span data-t="nav_settings"></span></a><button class="minb" type="button" data-side-min aria-pressed="false"><i data-ic="side"></i><span data-t="collapse"></span></button></nav><div class="scrim"></div><main class="amain" id="m" tabindex="-1"><div class="phead"><div><h1 id="hi"></h1><p data-t="dash_s"></p></div><img class="pm" src="assets/m-wave.webp" alt="" width="320" height="430" style="width:110px"></div>
+<div id="root"></div></main></div><script>
+
+document.addEventListener("DOMContentLoaded",()=>{
+ const D=SATD,t=SAT.t,$=id=>document.getElementById(id);
+ function render(){
+  const u=D.user(),st=SAT.setup(),hr=new Date().getHours(),nm=(u.name||t("student")).split(" ")[0];
+  $("hi").textContent=t(hr<12?"g_morning":hr<18?"g_afternoon":"g_evening",{n:nm});
+  const atts=D.allAttempts(),le=D.latestEstimate(),dl=D.daysTo(st.examDate),sk=D.streak();let h="";
+  if(!atts.length&&!D.get("sample",false))h+='<div class="note">'+SAT.icon("info")+'<span style="flex:1">'+t("sample_hint")+'</span><button class="btn btn-o btn-sm" type="button" id="ls">'+t("sample_load")+'</button></div>';
+  h+='<div class="g4">'+
+   '<div class="card stat"><div class="lbl">'+SAT.icon("target")+t("k_target")+'</div><div class="v">'+(st.target||"–")+'</div><div class="s">'+(st.target?"":'<a href="target.html">'+t("set_now")+'</a>')+'</div></div>'+
+   '<div class="card stat"><div class="lbl">'+SAT.icon("bars")+t("k_latest")+'</div><div class="v">'+(le?le.v:"–")+'</div><div class="s">'+(le?t("est_unoff"):t("no_test"))+'</div></div>'+
+   '<div class="card stat"><div class="lbl">'+SAT.icon("cal")+t("k_date")+'</div><div class="v" style="font-size:22px">'+(st.examDate?D.fmtDate(st.examDate+"T00:00:00"):t("not_set"))+'</div><div class="s">'+(dl!=null&&dl>=0?t("days_left",{n:dl}):'<a href="exam-date.html">'+t("set_now")+'</a>')+'</div></div>'+
+   '<div class="card stat warm"><div class="lbl">'+SAT.icon("flame")+t("k_streak")+'</div><div class="v">'+(sk===1?t("streak_1"):t("streak_n",{n:sk}))+'</div><div class="s">'+t("streak_s")+'</div></div></div>';
+  const lid=D.lastLesson()||"a1-1",L=D.LES[lid],ls=D.lesState(lid),avail=D.LESSONS.filter(x=>x.skill===L.skill);
+  h+='<div class="card hero-c"><span class="play">'+SAT.icon("play")+'</span><div><h2>'+t(D.lastLesson()?"cont_l":"start_l")+'</h2><p><b>'+t("d_"+D.SKILL[L.skill].dom)+': '+D.SKILL[L.skill].name+'</b></p><p class="small muted">'+D.L3(L.title)+' · '+t("lesson_of",{n:L.n,t:avail.length})+' · ~'+t("min_short",{n:Math.max(1,Math.ceil((L.dur-ls.pos)/60))})+'</p></div><a class="btn btn-p" href="lesson.html?id='+lid+'">'+t(ls.pos?"resume":"start")+SAT.icon("arrowR")+'</a></div>';
+  h+='<div class="g4">'+[["practice.html","target","qa_prac"],["mock-tests.html","clip","qa_mock"],["practice.html#bank","layers","qa_bank"],["solution.html","spark","qa_ai"]].map(([hr,ic,k])=>'<a class="card qa" href="'+hr+'">'+SAT.icon(ic)+'<span>'+t(k)+'</span><small>'+t(k+"_s")+'</small></a>').join("")+'</div>';
+  const sm=D.skillMastery(atts),bs=D.bySub(atts);
+  const prog=s=>{const ids=Object.values(D.SKILL).filter(x=>x.sub===s),c=ids.filter(x=>sm[x.id].mastered).length,a=bs[s];return'<div class="card pad"><div class="row sb"><div class="row"><span class="ib sm '+(s==="math"?"":"p")+'">'+SAT.icon(s==="math"?"calc":"book")+'</span><b>'+t(s==="math"?"prog_math":"prog_rw")+'</b></div><b>'+(a?D.pct(a.acc):"–")+'</b></div>'+'<div style="margin-top:12px">'+UI.bar(a?a.acc:0,s==="math"?"":"p")+'</div>'+'<p class="small muted" style="margin-top:8px">'+t("skills_of",{c,n:ids.length})+(a?' · '+t("acc_of",{p:D.pct(a.acc),c:a.c,n:a.n}):'')+'</p></div>'};
+  const wk=D.weekMinutes(),tot=wk.reduce((x,d)=>x+d.min,0),lab=wk.map(d=>new Intl.DateTimeFormat(SAT.locale(),{weekday:"short"}).format(d.d));
+  const recs=[];const tdy=D.planWeek().find(x=>x.date===D.dkey(Date.now())&&!x.done);
+  if(!D.diagResult())recs.push(['diagnostic.html',t("rec_diag")]);
+  if(tdy)recs.push(['planner.html',t("rec_task",{x:tdy.sub==="both"?t("mixed"):(tdy.skill?D.SKILL[tdy.skill].name:t(tdy.sub==="math"?"math":"rw_short"))})]);
+  const wm=D.weakSkills("math")[0],wr=D.weakSkills("rw")[0];
+  if(wm)recs.push(['practice.html?skill='+wm.id,t("rec_weak",{x:wm.name})]);if(wr&&recs.length<3)recs.push(['practice.html?skill='+wr.id,t("rec_weak",{x:wr.name})]);
+  const vd=D.vdue().length;if(vd&&recs.length<4)recs.push(['flashcards.html',t("rec_vocab",{n:vd})]);
+  if(recs.length<3)recs.push(['mock-tests.html',t("rec_mock")]);
+  h+='<div class="g3" style="grid-template-columns:minmax(0,1fr) minmax(0,1.3fr) minmax(0,1fr)"><div style="display:grid;gap:16px">'+prog("math")+prog("rw")+'</div>'+
+   '<div class="card pad"><div class="row sb"><h2>'+SAT.icon("bars")+t("week_act")+'</h2><div style="text-align:right"><b>'+t("min_total",{n:tot})+'</b><div class="small muted">'+t("this_week")+'</div></div></div>'+UI.bars(wk.map(d=>d.min),lab,{label:t("week_act"),min:30})+'</div>'+
+   '<div class="card pad"><h2>'+SAT.icon("spark")+t("rec_next")+'</h2><ul class="chk">'+recs.slice(0,4).map(([hr,x])=>'<li>'+SAT.icon("checkO")+'<a href="'+hr+'">'+D.esc(x)+'</a></li>').join("")+'</ul><p style="margin-top:14px"><a href="planner.html">'+t("full_plan")+' →</a></p></div></div>';
+  $("root").innerHTML=h;
+  const ls2=$("ls");ls2&&ls2.addEventListener("click",()=>{D.loadSample();location.reload()});
+ }
+ render();document.addEventListener("langchange",render);
+});
+</script>
+</body>
+</html>

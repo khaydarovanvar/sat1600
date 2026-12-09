@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>SAT1600 — Bookmarks</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap">
+<link rel="icon" href="assets/logo.webp">
+<link rel="stylesheet" href="app.css">
+<script src="app.js"></script>
+<script src="i18n-app.js"></script>
+<script src="diag-questions.js"></script>
+<script src="bank.js"></script>
+<script src="data.js"></script>
+<script src="shell.js"></script>
+<script src="ui.js"></script>
+</head>
+<body>
+<a class="sr" href="#m">Skip to content</a><header class="atop"><button class="icon-btn side-btn" type="button" data-side-btn aria-expanded="false" data-ta="menu"><i data-ic="menu"></i></button><a class="logo" href="dashboard.html" aria-label="SAT1600"><img src="assets/logo.webp" alt="" width="38" height="38">SAT1600</a><nav class="atop-nav" aria-label="Sections"><a href="dashboard.html" data-t="nav_home"></a><a href="learn.html" data-t="nav_learn"></a><a href="practice.html" data-t="nav_practice"></a><a href="mock-tests.html" data-t="nav_mock"></a><a href="practice.html#bank" data-t="nav_bank"></a><a href="solution.html" data-t="nav_ai"></a></nav><div class="gsearch" role="search"><label class="inp"><i data-ic="search"></i><span class="sr" data-t="search"></span><input id="gsearch" type="search" autocomplete="off" data-tp="search_ph" aria-controls="gsres"></label><div class="gsres" id="gsres" role="listbox" hidden></div></div><span class="samp" data-sample hidden><i data-ic="info"></i><span data-t="sample_on"></span><button type="button" data-sample-clear data-t="clear"></button></span><div data-langmenu></div><div style="position:relative"><button class="iconbtn" type="button" data-popbtn="pop-n" aria-expanded="false" data-ta="notif"><i data-ic="bell"></i></button><div class="pop" id="pop-n" hidden><b data-t="notif"></b><span data-t="notif_empty"></span></div></div><div style="position:relative"><button class="ini" type="button" data-popbtn="pop-u" aria-expanded="false" data-ta="profile"><span data-uinit>S</span></button><div class="pop umenu" id="pop-u" hidden><div class="who"><b data-uname></b><small data-t="u_local"></small></div><a href="profile.html"><i data-ic="user"></i><span data-t="nav_profile"></span></a><a href="settings.html"><i data-ic="gear"></i><span data-t="nav_settings"></span></a><a href="screens.html"><i data-ic="grid"></i><span data-t="all_screens"></span></a><button type="button" data-signout><i data-ic="logout"></i><span data-t="signout"></span></button></div></div></header><div class="abody"><nav class="side" aria-label="App"><a href="dashboard.html"><i data-ic="home"></i><span data-t="nav_home"></span></a><a href="learn.html"><i data-ic="book"></i><span data-t="nav_learn"></span></a><a href="practice.html"><i data-ic="target"></i><span data-t="nav_practice"></span></a><a href="mock-tests.html"><i data-ic="clip"></i><span data-t="nav_mock"></span></a><a href="practice.html#bank"><i data-ic="layers"></i><span data-t="nav_bank"></span></a><a href="solution.html"><i data-ic="bot"></i><span data-t="nav_ai"></span></a><hr><a href="planner.html"><i data-ic="cal"></i><span data-t="nav_plan"></span></a><a href="analytics.html"><i data-ic="line"></i><span data-t="nav_analytics"></span></a><a href="vocabulary.html"><i data-ic="aa"></i><span data-t="nav_vocab"></span></a><a href="bookmarks.html" aria-current="page"><i data-ic="bookmark"></i><span data-t="nav_bm"></span></a><a href="mistakes.html"><i data-ic="xC"></i><span data-t="nav_mistakes"></span></a><hr><a href="profile.html"><i data-ic="user"></i><span data-t="nav_profile"></span></a><a href="#" aria-disabled="true" tabindex="-1"><i data-ic="crown"></i><span data-t="nav_sub"></span><small data-t="soon"></small></a><a href="settings.html"><i data-ic="gear"></i><span data-t="nav_settings"></span></a><button class="minb" type="button" data-side-min aria-pressed="false"><i data-ic="side"></i><span data-t="collapse"></span></button></nav><div class="scrim"></div><main class="amain" id="m" tabindex="-1"><div class="phead"><div><h1 data-t="bm_t"></h1><p data-t="bm_s"></p></div></div>
+<div class="tabs" role="tablist" id="bt"><button role="tab" type="button" data-k="q"></button><button role="tab" type="button" data-k="lesson"></button><button role="tab" type="button" data-k="word"></button></div>
+<div class="filters"><label class="inp"><i data-ic="search"></i><span class="sr" data-t="search"></span><input id="q" type="search" data-tp="bm_search"></label>
+<div class="tabs" id="bs" role="group"><button type="button" data-s="" aria-selected="true" data-t="all"></button><button type="button" data-s="math" data-t="math"></button><button type="button" data-s="rw" data-t="rw_short"></button></div>
+<label><span class="sr" data-t="sort"></span><select class="sel" id="so"><option value="new" data-t="recent_saved"></option><option value="old" data-t="oldest"></option><option value="az" data-t="az"></option></select></label>
+<label><span class="sr" data-t="date"></span><select class="sel" id="dt"><option value="" data-t="all_time"></option><option value="7" data-t="last7"></option><option value="30" data-t="last30"></option></select></label></div>
+<div class="card" id="root"></div><p class="small muted" data-t="bm_sync"></p></main></div><script>
+
+document.addEventListener("DOMContentLoaded",()=>{
+ const D=SATD,t=SAT.t,$=id=>document.getElementById(id);let k="q",sb="",sel=new Set();
+ const info=b=>{if(b.type==="q"){const q=BANK[b.id];return q?{t:D.SKILL[q.k].name,s:q.id.toUpperCase()+' · '+(q.p?q.p.replace(/<[^>]+>/g,"").slice(0,70):q.s.replace(/<[^>]+>/g,"").slice(0,70))+"…",sub:q.sub,ic:q.sub==="math"?"calc":"book",h:"solution.html?q="+q.id,f:q.f}:null}
+  if(b.type==="lesson"){const l=D.LES[b.id];return l?{t:D.L3(l.title),s:D.SKILL[l.skill].name,sub:D.SKILL[l.skill].sub,ic:"play",h:"lesson.html?id="+l.id}:null}
+  const v=D.VW[b.id];return v?{t:v.w,s:v.pos+' · '+v.def,sub:v.topic==="math"?"math":"rw",ic:"aa",h:"vocabulary.html?q="+encodeURIComponent(v.w)}:null};
+ function render(){const all=D.bms();
+  document.querySelectorAll("#bt button").forEach(b=>{b.setAttribute("aria-selected",b.dataset.k===k);b.textContent=t(b.dataset.k==="q"?"bm_q":b.dataset.k==="lesson"?"bm_l":"bm_w",{n:all.filter(x=>x.type===b.dataset.k).length})});
+  document.querySelectorAll("#bs button").forEach(b=>b.setAttribute("aria-selected",b.dataset.s===sb));
+  const q=$("q").value.trim().toLowerCase(),dt=+$("dt").value,so=$("so").value;
+  let l=all.filter(b=>b.type===k).map(b=>Object.assign({},b,{i:info(b)})).filter(b=>b.i&&(!sb||b.i.sub===sb)&&(!q||(b.i.t+" "+b.i.s).toLowerCase().includes(q))&&(!dt||Date.now()-b.at<=dt*864e5));
+  l.sort((a,b)=>so==="az"?a.i.t.localeCompare(b.i.t):so==="old"?a.at-b.at:b.at-a.at);
+  sel=new Set([...sel].filter(id=>l.some(b=>b.id===id)));
+  if(!l.length){$("root").innerHTML=UI.empty("bookmark",t("bm_none_t"),t("bm_none_d"));return}
+  $("root").innerHTML='<div class="pad row sb" style="padding-bottom:8px"><label class="cb"><input type="checkbox" id="sa"'+(sel.size===l.length?" checked":"")+'><span>'+t("sel_all")+'</span></label><button class="btn btn-o btn-sm" type="button" id="rs"'+(sel.size?"":" disabled")+'>'+SAT.icon("trash")+t("rm_sel",{n:sel.size})+'</button></div>'+
+   l.map(b=>'<div class="drow" style="grid-template-columns:auto auto minmax(0,1fr) auto"><label class="cb"><input type="checkbox" data-s="'+b.id+'"'+(sel.has(b.id)?" checked":"")+'><span class="sr">'+D.esc(b.i.t)+'</span></label><span class="ib sm '+(b.i.sub==="math"?"":"p")+'">'+SAT.icon(b.i.ic)+'</span><div><b>'+D.esc(b.i.t)+'</b><small>'+D.esc(b.i.s)+'</small><div class="meta">'+UI.subj(b.i.sub)+(b.i.f?UI.diff(b.i.f):"")+'<span>'+D.fmtDate(b.at)+'</span></div></div><div class="acts"><a class="btn btn-o green btn-sm" href="'+b.i.h+'">'+SAT.icon("play")+t("open")+'</a><button class="icon-btn" type="button" data-rm="'+b.id+'" aria-label="'+t("remove")+'">'+SAT.icon("trash")+'</button></div></div>').join("");
+  $("sa").addEventListener("change",e=>{sel=e.target.checked?new Set(l.map(b=>b.id)):new Set();render()});
+  document.querySelectorAll("[data-s]").forEach(c=>c.addEventListener("change",()=>{c.checked?sel.add(c.dataset.s):sel.delete(c.dataset.s);render()}));
+  document.querySelectorAll("[data-rm]").forEach(b=>b.addEventListener("click",()=>{D.toggleBm(k,b.dataset.rm);UI.toast(t("removed"));render()}));
+  $("rs").addEventListener("click",()=>{D.set("bm",D.bms().filter(b=>!(b.type===k&&sel.has(b.id))));sel.clear();UI.toast(t("removed"));render()});
+ }
+ document.querySelectorAll("#bt button").forEach(b=>b.addEventListener("click",()=>{k=b.dataset.k;sel.clear();render()}));
+ document.querySelectorAll("#bs button").forEach(b=>b.addEventListener("click",()=>{sb=b.dataset.s;render()}));
+ ["q","so","dt"].forEach(id=>$(id).addEventListener("input",render));
+ render();document.addEventListener("langchange",render);
+});
+</script>
+</body>
+</html>
