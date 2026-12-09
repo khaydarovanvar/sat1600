@@ -1,80 +1,18 @@
 <!doctype html>
 <html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>SAT1600 — Digital SAT Preparation</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap">
-<link rel="icon" href="assets/logo.webp">
-<link rel="stylesheet" href="app.css">
-<script src="app.js"></script>
-</head>
-<body>
-<header class="topbar"><div class="wrap"><a class="logo" href="index.html" aria-label="SAT1600 home"><img src="assets/logo.webp" alt="" width="38" height="38">SAT1600</a>
-<nav class="topnav" id="topnav" aria-label="Main">
- <a href="#path" data-t="nav_learn">Learn</a><a href="#path" data-t="nav_practice">Practice</a><a href="#features" data-t="nav_mock">Mock Tests</a>
- <a href="#features" data-t="nav_bank">Question Bank</a><a href="#plans" data-t="nav_pricing">Pricing</a>
- <a class="m-only" href="login.html" data-t="signin">Sign In</a><a class="m-only" href="language.html" data-t="start">Start Preparing</a></nav>
-<span class="grow"></span>
-<div data-langmenu></div>
-<a class="btn btn-o signin" href="login.html" data-t="signin">Sign In</a>
-<a class="btn btn-p" href="language.html" data-t="start">Start Preparing</a>
-<button class="menu-btn" type="button" aria-controls="topnav" aria-expanded="false" data-ta="menu"><i data-ic="menu"></i></button>
-</div></header>
-<main>
-<section class="hero"><div class="wrap">
- <div>
-  <h1><span data-th="h1_1"></span><br><span data-t="h1_2"></span><br><span data-t="h1_3"></span></h1>
-  <p class="lead" data-t="hero_sub"></p>
-  <div class="cta"><a class="btn btn-p btn-lg" href="language.html"><span data-t="start"></span><i data-ic="arrowR"></i></a>
-   <a class="btn btn-o btn-lg green" href="#path" data-t="explore"></a></div>
- </div>
- <div class="scene" aria-hidden="true">
-  <div class="blob"></div>
-  <div class="bars"><i style="height:34px"></i><i style="height:56px"></i><i style="height:80px"></i><i style="height:110px"></i>
-   <svg viewBox="0 0 170 120"><path d="M8 104 C50 92 90 70 150 16" fill="none" stroke="#9AD9B3" stroke-width="5" stroke-linecap="round"/><path d="M134 12 L156 10 L152 32" fill="none" stroke="#9AD9B3" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-  <img class="mascot" src="assets/m-gradcap.webp" alt="" width="328" height="445">
-  <div class="books"><span>SAT</span><span>Math</span><span>R&amp;W</span></div>
- </div>
-</div></section>
-
-<div class="wrap">
- <div class="subjects">
-  <a href="language.html"><span class="si m"><i data-ic="calc"></i></span><span><h3 data-t="math"></h3><p data-t="math_sub"></p></span><span class="go"><i data-ic="chevR"></i></span></a>
-  <a href="language.html"><span class="si r"><i data-ic="book"></i></span><span><h3 data-t="rw"></h3><p data-t="rw_sub"></p></span><span class="go"><i data-ic="chevR"></i></span></a>
- </div>
-
- <section class="sec" id="path"><h2 data-t="path_t"></h2>
-  <div class="path">
-   <div class="st"><span class="pi"><i data-ic="play"></i></span><div><h3 data-t="learn"></h3><p data-t="learn_d"></p></div></div><span class="ar"><i data-ic="arrowR"></i></span>
-   <div class="st"><span class="pi"><i data-ic="target"></i></span><div><h3 data-t="practice"></h3><p data-t="practice_d"></p></div></div><span class="ar"><i data-ic="arrowR"></i></span>
-   <div class="st"><span class="pi"><i data-ic="bars"></i></span><div><h3 data-t="improve"></h3><p data-t="improve_d"></p></div></div>
-  </div></section>
-
- <section class="sec" id="features"><h2 data-t="feat_t"></h2>
-  <div class="feats">
-   <div class="card feat"><span class="pi"><i data-ic="clip"></i></span><div><h3 data-t="f_mock"></h3><p data-t="f_mock_d"></p></div></div>
-   <div class="card feat"><span class="pi"><i data-ic="layers"></i></span><div><h3 data-t="f_bank"></h3><p data-t="f_bank_d"></p></div></div>
-   <div class="card feat"><span class="pi p"><i data-ic="spark"></i></span><div><h3 data-t="f_ai"></h3><p data-t="f_ai_d"></p></div></div>
-  </div>
-  <div class="duo" id="plans">
-   <div class="card plan"><h3><i data-ic="crown"></i><span data-t="plan_t"></span></h3><p data-t="plan_d"></p>
-    <button class="btn btn-p" type="button" id="pricingBtn" aria-controls="pricingNote" aria-expanded="false"><span data-t="view_pricing"></span><i data-ic="arrowR"></i></button>
-    <p class="note" id="pricingNote" hidden style="margin-top:14px"><i data-ic="info"></i><span data-t="pricing_soon"></span></p></div>
-   <div class="card faq" id="faq"><h3 data-t="faq_t"></h3>
-    <details><summary><i data-ic="help"></i><span data-t="q1"></span><i data-ic="chevD" class="chev"></i></summary><p data-t="a1"></p></details>
-    <details><summary><i data-ic="help"></i><span data-t="q2"></span><i data-ic="chevD" class="chev"></i></summary><p data-t="a2"></p></details>
-    <details><summary><i data-ic="help"></i><span data-t="q3"></span><i data-ic="chevD" class="chev"></i></summary><p data-t="a3"></p></details>
-   </div>
-  </div></section>
-</div>
-</main>
-<footer class="site-foot"><div class="wrap"><span>© SAT1600 · <span data-t="tm"></span></span>
- <nav aria-label="Footer"><a href="#faq" data-t="faq_t"></a><a href="screens.html">Screens</a></nav></div></footer>
-<script>
-document.addEventListener("DOMContentLoaded",()=>{const b=document.getElementById("pricingBtn"),n=document.getElementById("pricingNote");
- b.addEventListener("click",()=>{n.hidden=!n.hidden;b.setAttribute("aria-expanded",!n.hidden)})});
-</script>
-</body>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <title>SAT1600 — Digital SAT Preparation</title>
+    <meta name="description" content="Prepare for the Digital SAT with lessons, practice, mock tests and a study plan — in English, Russian and Uzbek." />
+    <link rel="icon" href="./assets/logo.webp" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" />
+    <script type="module" crossorigin src="./assets/index-BbqpF6wW.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-DRlW1cXj.css">
+  </head>
+  <body>
+    <div id="root"></div>
+  </body>
 </html>

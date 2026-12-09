@@ -1,0 +1,7 @@
+node_modules/
+apps/web/dist/
+apps/api/dist/
+*.tsbuildinfo
+.env
+.env.*
+!.env.example

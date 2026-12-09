@@ -1,0 +1,17 @@
+{
+  "name": "sat1600",
+  "private": true,
+  "packageManager": "pnpm@10.28.0",
+  "scripts": {
+    "dev": "pnpm --filter @sat1600/web dev",
+    "dev:api": "pnpm --filter @sat1600/api dev",
+    "build": "pnpm -r build",
+    "typecheck": "pnpm -r typecheck",
+    "pages": "pnpm --filter @sat1600/web build && node scripts/publish-pages.mjs"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "esbuild"
+    ]
+  }
+}
