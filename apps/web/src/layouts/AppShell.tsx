@@ -1,0 +1,185 @@
+import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { Link, NavLink, Outlet, useLocation, useNavigate } from "react-router-dom";
+import {
+  Bell, Bookmark, BookOpen, Bot, CalendarDays, ClipboardList, Crown, Home, Info, LayoutGrid, Layers, LineChart, LogOut,
+  Menu, PanelLeftClose, PanelLeftOpen, Search, Settings, Target, Type, User, XCircle,
+} from "lucide-react";
+import { LESSONS, SKILL, VOCAB } from "@sat1600/shared";
+import { cn } from "@/lib/utils";
+import { useT } from "@/lib/hooks";
+import { kv, useEngine } from "@/lib/store";
+import { LanguageMenu, Logo } from "@/components/common";
+import { Button } from "@/components/ui/button";
+import { Dialog, SheetContent, DialogTitle } from "@/components/ui/dialog";
+import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
+
+type Item = { to: string; icon: ReactNode; key: string; soon?: boolean; end?: boolean } | null;
+const SIDE: Item[] = [
+  { to: "/dashboard", icon: <Home />, key: "nav_home" },
+  { to: "/learn", icon: <BookOpen />, key: "nav_learn" },
+  { to: "/practice", icon: <Target />, key: "nav_practice", end: true },
+  { to: "/mock-tests", icon: <ClipboardList />, key: "nav_mock" },
+  { to: "/practice?view=bank", icon: <Layers />, key: "nav_bank" },
+  { to: "/solution", icon: <Bot />, key: "nav_ai" },
+  null,
+  { to: "/planner", icon: <CalendarDays />, key: "nav_plan" },
+  { to: "/analytics", icon: <LineChart />, key: "nav_analytics" },
+  { to: "/vocabulary", icon: <Type />, key: "nav_vocab" },
+  { to: "/bookmarks", icon: <Bookmark />, key: "nav_bm" },
+  { to: "/mistakes", icon: <XCircle />, key: "nav_mistakes" },
+  null,
+  { to: "/profile", icon: <User />, key: "nav_profile" },
+  { to: "#", icon: <Crown />, key: "nav_sub", soon: true },
+  { to: "/settings", icon: <Settings />, key: "nav_settings" },
+];
+const TOP = [
+  { to: "/dashboard", key: "nav_home" }, { to: "/learn", key: "nav_learn" }, { to: "/practice", key: "nav_practice" },
+  { to: "/mock-tests", key: "nav_mock" }, { to: "/practice?view=bank", key: "nav_bank" }, { to: "/solution", key: "nav_ai" },
+];
+
+/** Which nav item a route belongs to. */
+function section(path: string, search: string) {
+  if (path.startsWith("/learn") || path.startsWith("/topic") || path.startsWith("/lesson")) return "/learn";
+  if (path.startsWith("/practice")) return search.includes("view=bank") ? "/practice?view=bank" : "/practice";
+  if (path.startsWith("/mock")) return "/mock-tests";
+  if (path === "/flashcards") return "/vocabulary";
+  if (path === "/results") return "/dashboard";
+  return path;
+}
+
+function SideNav({ onNavigate, mini }: { onNavigate?: () => void; mini?: boolean }) {
+  const { t } = useT();
+  const loc = useLocation();
+  const active = section(loc.pathname, loc.search);
+  return (
+    <nav aria-label="App" className="flex flex-col gap-0.5 p-3">
+      {SIDE.map((it, i) =>
+        it == null ? <hr key={i} className="mx-2 my-2 border-line" /> : it.soon ? (
+          <span key={it.key} aria-disabled="true" className="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-semibold text-ink-2/70 [&_svg]:size-[18px]" title={mini ? t(it.key) : undefined}>
+            {it.icon}{!mini && <><span className="flex-1">{t(it.key)}</span><small className="text-[11px] font-medium">{t("soon")}</small></>}
+          </span>
+        ) : (
+          <Link key={it.key} to={it.to} onClick={onNavigate} aria-current={active === it.to ? "page" : undefined} title={mini ? t(it.key) : undefined}
+            className={cn("flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-semibold text-ink no-underline hover:bg-mint [&_svg]:size-[18px] [&_svg]:text-ink-2",
+              active === it.to && "bg-mint text-deep [&_svg]:text-green", mini && "justify-center px-0")}>
+            {it.icon}{!mini && t(it.key)}
+          </Link>
+        ),
+      )}
+    </nav>
+  );
+}
+
+function GlobalSearch() {
+  const { t, l3 } = useT();
+  const nav = useNavigate();
+  const [q, setQ] = useState("");
+  const [open, setOpen] = useState(false);
+  const res = useMemo(() => {
+    const s = q.trim().toLowerCase();
+    if (s.length < 2) return [];
+    const out: { to: string; label: string; kind: string }[] = [];
+    Object.values(SKILL).forEach((k) => k.name.toLowerCase().includes(s) && out.push({ to: `/topic/${k.id}`, label: k.name, kind: t("skill") }));
+    LESSONS.forEach((l) => !l.soon && l3(l.title).toLowerCase().includes(s) && out.push({ to: `/lesson/${l.id}`, label: l3(l.title), kind: t("lesson") }));
+    VOCAB.forEach((v) => v.w.includes(s) && out.push({ to: `/vocabulary?q=${v.w}`, label: v.w, kind: t("vocab") }));
+    return out.slice(0, 8);
+  }, [q, t, l3]);
+  return (
+    <Popover open={open && q.trim().length >= 2} onOpenChange={setOpen}>
+      <PopoverTrigger asChild>
+        <div role="search" className="relative ml-auto w-[min(240px,22vw)] max-lg:w-[min(320px,40vw)] max-md:hidden">
+          <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-ink-2" aria-hidden />
+          <label htmlFor="gsearch" className="sr-only">{t("search")}</label>
+          <input id="gsearch" type="search" autoComplete="off" placeholder={t("search_ph")} value={q}
+            onChange={(e) => { setQ(e.target.value); setOpen(true); }}
+            onKeyDown={(e) => { if (e.key === "Enter" && res[0]) { nav(res[0].to); setQ(""); } }}
+            className="h-10 w-full rounded-xl border border-line-2 bg-white pl-9 pr-3 text-sm placeholder:text-ink-2/80 focus-visible:border-green focus-visible:outline-none" />
+        </div>
+      </PopoverTrigger>
+      <PopoverContent align="start" className="w-[var(--radix-popover-trigger-width)] min-w-[280px] p-1.5" onOpenAutoFocus={(e) => e.preventDefault()}>
+        {res.length ? res.map((r) => (
+          <Link key={r.to} to={r.to} onClick={() => { setQ(""); setOpen(false); }} className="flex items-center justify-between gap-3 rounded-lg px-2.5 py-2 text-sm text-ink no-underline hover:bg-mint">
+            <span className="truncate">{r.label}</span><small className="shrink-0 text-ink-2">{r.kind}</small>
+          </Link>
+        )) : <p className="px-2.5 py-2 text-sm text-ink-2">{t("no_results")}</p>}
+      </PopoverContent>
+    </Popover>
+  );
+}
+
+export function AppShell() {
+  const { t, lang } = useT();
+  const e = useEngine();
+  const loc = useLocation();
+  const nav = useNavigate();
+  const [drawer, setDrawer] = useState(false);
+  const [mini, setMini] = useState(() => kv.get("sidemin", false));
+  const mainRef = useRef<HTMLElement>(null);
+  const u = e.user();
+  const name = u.name || t("student");
+  const initial = (name.trim()[0] || "S").toUpperCase();
+  const active = section(loc.pathname, loc.search);
+
+  useEffect(() => { window.scrollTo(0, 0); }, [loc.pathname]);
+
+  return (
+    <div className="min-h-dvh">
+      <a href="#main" className="sr-only-focusable fixed left-3 top-3 z-[60] rounded-lg bg-white px-3 py-2 shadow-lift">Skip to content</a>
+      <header className="sticky top-0 z-40 flex h-[68px] items-center gap-3.5 border-b border-line bg-white px-5 max-md:gap-2 max-md:px-3">
+        <Button variant="outline" size="icon" className="lg:hidden" aria-label={t("menu")} aria-expanded={drawer} onClick={() => setDrawer(true)}><Menu /></Button>
+        <Button variant="outline" size="icon" className="max-lg:hidden" aria-label={t("collapse")} aria-pressed={mini} onClick={() => { setMini(!mini); kv.set("sidemin", !mini); }}>
+          {mini ? <PanelLeftOpen /> : <PanelLeftClose />}
+        </Button>
+        <Logo to="/dashboard" compact />
+        <nav aria-label="Sections" className={cn("ml-4 flex gap-0.5", lang === "en" ? "max-[1280px]:hidden" : "max-[1700px]:hidden")}>
+          {TOP.map((x) => (
+            <Link key={x.key} to={x.to} aria-current={active === x.to ? "page" : undefined}
+              className={cn("whitespace-nowrap px-2.5 py-2 text-sm font-semibold text-ink no-underline hover:text-green", active === x.to && "text-green shadow-[inset_0_-2px_0_#078443]")}>{t(x.key)}</Link>
+          ))}
+        </nav>
+        <GlobalSearch />
+        {e.isSample() && (
+          <span className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border border-warn-line bg-warn-bg px-2.5 py-1 text-xs font-bold text-warn-ink max-md:ml-auto">
+            <Info className="size-3.5" aria-hidden /><span className="max-sm:hidden">{t("sample_on")}</span>
+            <button type="button" className="font-bold text-green underline" onClick={() => e.clearProgress()}>{t("clear")}</button>
+          </span>
+        )}
+        <LanguageMenu className={cn(!e.isSample() && "max-md:ml-auto")} />
+        <Popover>
+          <PopoverTrigger asChild><Button variant="ghost" size="icon" aria-label={t("notif")}><Bell className="!size-5" /></Button></PopoverTrigger>
+          <PopoverContent><b className="block">{t("notif")}</b><p className="mt-1 text-sm text-ink-2">{t("notif_empty")}</p></PopoverContent>
+        </Popover>
+        <DropdownMenu>
+          <DropdownMenuTrigger asChild>
+            <button type="button" aria-label={t("profile")} className="grid size-10 shrink-0 place-items-center rounded-full bg-green font-display text-base font-extrabold text-white">{initial}</button>
+          </DropdownMenuTrigger>
+          <DropdownMenuContent>
+            <DropdownMenuLabel>{name}<small className="block font-normal text-ink-2">{t("u_local")}</small></DropdownMenuLabel>
+            <DropdownMenuSeparator />
+            <DropdownMenuItem onSelect={() => nav("/profile")}><User />{t("nav_profile")}</DropdownMenuItem>
+            <DropdownMenuItem onSelect={() => nav("/settings")}><Settings />{t("nav_settings")}</DropdownMenuItem>
+            <DropdownMenuItem onSelect={() => nav("/screens")}><LayoutGrid />{t("all_screens")}</DropdownMenuItem>
+            <DropdownMenuSeparator />
+            <DropdownMenuItem onSelect={() => nav("/")}><LogOut />{t("signout")}</DropdownMenuItem>
+          </DropdownMenuContent>
+        </DropdownMenu>
+      </header>
+
+      <Dialog open={drawer} onOpenChange={setDrawer}>
+        <SheetContent aria-describedby={undefined}>
+          <DialogTitle className="sr-only">{t("menu")}</DialogTitle>
+          <div className="flex h-[68px] items-center border-b border-line px-4"><Logo to="/dashboard" /></div>
+          <div className="overflow-y-auto"><SideNav onNavigate={() => setDrawer(false)} /></div>
+        </SheetContent>
+      </Dialog>
+
+      <div className={cn("grid min-h-[calc(100dvh-68px)] lg:grid-cols-[248px_minmax(0,1fr)]", mini && "lg:grid-cols-[76px_minmax(0,1fr)]")}>
+        <aside className="sticky top-[68px] h-[calc(100dvh-68px)] overflow-y-auto border-r border-line bg-white max-lg:hidden"><SideNav mini={mini} /></aside>
+        <main id="main" ref={mainRef} className="min-w-0 px-7 pb-16 pt-6 max-md:px-4">
+          <div className="mx-auto flex max-w-[1280px] flex-col gap-5"><Outlet /></div>
+        </main>
+      </div>
+    </div>
+  );
+}

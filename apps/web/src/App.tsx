@@ -1,0 +1,98 @@
+import { lazy, Suspense, useEffect } from "react";
+import { createHashRouter, Navigate, RouterProvider, useLocation, Outlet } from "react-router-dom";
+import { Toaster } from "sonner";
+import { TooltipProvider } from "@/components/ui/tooltip";
+import { AppShell } from "@/layouts/AppShell";
+import { engine } from "@/lib/store";
+import Landing from "@/pages/public/Landing";
+import { Forgot, LanguagePage, Login, Register } from "@/pages/public/Auth";
+import { DiagnosticIntro, ExamDatePage, RoutinePage, TargetPage } from "@/pages/onboarding/Onboarding";
+
+const DiagnosticTest = lazy(() => import("@/pages/onboarding/DiagnosticTest"));
+const Results = lazy(() => import("@/pages/app/Results"));
+const Dashboard = lazy(() => import("@/pages/app/Dashboard"));
+const Learn = lazy(() => import("@/pages/app/Learn"));
+const Course = lazy(() => import("@/pages/app/Course"));
+const Topic = lazy(() => import("@/pages/app/Topic"));
+const Lesson = lazy(() => import("@/pages/app/Lesson"));
+const Practice = lazy(() => import("@/pages/app/Practice"));
+const Solution = lazy(() => import("@/pages/app/Solution"));
+const Mistakes = lazy(() => import("@/pages/app/Mistakes"));
+const Bookmarks = lazy(() => import("@/pages/app/Bookmarks"));
+const Planner = lazy(() => import("@/pages/app/Planner"));
+const MockTests = lazy(() => import("@/pages/app/MockTests"));
+const MockTest = lazy(() => import("@/pages/app/MockTest"));
+const MockResults = lazy(() => import("@/pages/app/MockResults"));
+const Vocabulary = lazy(() => import("@/pages/app/Vocabulary"));
+const Flashcards = lazy(() => import("@/pages/app/Flashcards"));
+const Analytics = lazy(() => import("@/pages/app/Analytics"));
+const Profile = lazy(() => import("@/pages/app/Profile"));
+const Settings = lazy(() => import("@/pages/app/Settings"));
+const Screens = lazy(() => import("@/pages/Screens"));
+
+/** ?sample=1 loads the clearly labelled sample data once, then removes the parameter. */
+function Root() {
+  const loc = useLocation();
+  useEffect(() => {
+    const p = new URLSearchParams(loc.search);
+    if (p.get("sample") === "1" && !engine.isSample()) engine.loadSample();
+  }, [loc.search]);
+  return (
+    <Suspense fallback={<div className="grid min-h-[50vh] place-items-center text-ink-2" role="status">…</div>}>
+      <Outlet />
+    </Suspense>
+  );
+}
+
+const router = createHashRouter([
+  {
+    element: <Root />,
+    children: [
+      { path: "/", element: <Landing /> },
+      { path: "/language", element: <LanguagePage /> },
+      { path: "/register", element: <Register /> },
+      { path: "/login", element: <Login /> },
+      { path: "/forgot", element: <Forgot /> },
+      { path: "/onboarding/target", element: <TargetPage /> },
+      { path: "/onboarding/exam-date", element: <ExamDatePage /> },
+      { path: "/onboarding/routine", element: <RoutinePage /> },
+      { path: "/diagnostic", element: <DiagnosticIntro /> },
+      { path: "/diagnostic/test", element: <DiagnosticTest /> },
+      { path: "/mock-test/:type", element: <MockTest /> },
+      { path: "/screens", element: <Screens /> },
+      {
+        element: <AppShell />,
+        children: [
+          { path: "/results", element: <Results /> },
+          { path: "/dashboard", element: <Dashboard /> },
+          { path: "/learn", element: <Learn /> },
+          { path: "/learn/:sub", element: <Course /> },
+          { path: "/topic/:skill", element: <Topic /> },
+          { path: "/lesson/:id", element: <Lesson /> },
+          { path: "/practice", element: <Practice /> },
+          { path: "/solution", element: <Solution /> },
+          { path: "/mistakes", element: <Mistakes /> },
+          { path: "/bookmarks", element: <Bookmarks /> },
+          { path: "/planner", element: <Planner /> },
+          { path: "/mock-tests", element: <MockTests /> },
+          { path: "/mock-results", element: <MockResults /> },
+          { path: "/vocabulary", element: <Vocabulary /> },
+          { path: "/flashcards", element: <Flashcards /> },
+          { path: "/analytics", element: <Analytics /> },
+          { path: "/profile", element: <Profile /> },
+          { path: "/settings", element: <Settings /> },
+        ],
+      },
+      { path: "*", element: <Navigate to="/" replace /> },
+    ],
+  },
+]);
+
+export default function App() {
+  return (
+    <TooltipProvider delayDuration={200}>
+      <RouterProvider router={router} />
+      <Toaster position="bottom-center" toastOptions={{ className: "font-sans" }} />
+    </TooltipProvider>
+  );
+}
