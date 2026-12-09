@@ -99,7 +99,7 @@ en:{
  exit:"Save and exit",
  sub_t:"Submit your diagnostic?",sub_d:"You answered {a} of {t} questions. {m} marked for review. After submitting you can't change your answers.",
  sub_btn:"Submit",keep:"Keep working",timeup_t:"Time is up",timeup_d:"Your answers were saved and submitted.",
- done_t:"Diagnostic submitted",done_d:"Your results screen is coming in the next batch of pages. Your answers are kept on this device until then.",
+ done_t:"Diagnostic submitted",done_d:"Your answers are saved on this device. See your unofficial estimate, strengths and next steps.",see_res:"See my results",to_dash:"Go to dashboard",
  done_ans:"Answered",done_mk:"Marked",done_time:"Time used",home:"Back to home",restart:"Start over",
  jump:"Go to question",choice:"Answer choices",
  d_alg:"Algebra",d_adv:"Advanced Math",d_psda:"Problem Solving & Data",d_geo:"Geometry & Trig",
@@ -190,7 +190,7 @@ ru:{
  exit:"Сохранить и выйти",
  sub_t:"Отправить диагностику?",sub_d:"Вы ответили на {a} из {t} вопросов. Отмечено для проверки: {m}. После отправки ответы изменить нельзя.",
  sub_btn:"Отправить",keep:"Продолжить работу",timeup_t:"Время вышло",timeup_d:"Ваши ответы сохранены и отправлены.",
- done_t:"Диагностика отправлена",done_d:"Экран с результатами появится в следующем наборе страниц. До тех пор ответы хранятся на этом устройстве.",
+ done_t:"Диагностика отправлена",done_d:"Ответы сохранены на этом устройстве. Посмотрите неофициальную оценку, сильные стороны и следующие шаги.",see_res:"Мои результаты",to_dash:"Перейти в кабинет",
  done_ans:"Отвечено",done_mk:"Отмечено",done_time:"Затрачено",home:"На главную",restart:"Начать заново",
  jump:"Перейти к вопросу",choice:"Варианты ответа",
  d_alg:"Алгебра",d_adv:"Продвинутая математика",d_psda:"Задачи и данные",d_geo:"Геометрия и тригонометрия",
@@ -281,7 +281,7 @@ uz:{
  exit:"Saqlash va chiqish",
  sub_t:"Diagnostikani yuborasizmi?",sub_d:"{t} ta savoldan {a} tasiga javob berdingiz. Tekshirish uchun belgilangan: {m}. Yuborgandan keyin javoblarni oʻzgartirib boʻlmaydi.",
  sub_btn:"Yuborish",keep:"Ishlashda davom etish",timeup_t:"Vaqt tugadi",timeup_d:"Javoblaringiz saqlandi va yuborildi.",
- done_t:"Diagnostika yuborildi",done_d:"Natijalar ekrani keyingi sahifalar toʻplamida qoʻshiladi. Ungacha javoblaringiz shu qurilmada saqlanadi.",
+ done_t:"Diagnostika yuborildi",done_d:"Javoblaringiz shu qurilmada saqlandi. Norasmiy bahoingiz, kuchli tomonlaringiz va keyingi qadamlarni koʻring.",see_res:"Natijalarimni koʻrish",to_dash:"Kabinetga oʻtish",
  done_ans:"Javob berilgan",done_mk:"Belgilangan",done_time:"Sarflangan vaqt",home:"Bosh sahifaga",restart:"Boshidan boshlash",
  jump:"Savolga oʻtish",choice:"Javob variantlari",
  d_alg:"Algebra",d_adv:"Ilgʻor matematika",d_psda:"Masalalar va maʼlumotlar",d_geo:"Geometriya va trigonometriya",
@@ -391,7 +391,7 @@ const pwRules=v=>[v.length>=8,/[A-Za-zЀ-ӿ]/.test(v)&&/\d/.test(v),v.length>0&&
 function fieldErr(inp,msg){const w=inp.closest(".inp");if(w)w.classList.toggle("bad",!!msg);inp.setAttribute("aria-invalid",msg?"true":"false");
  const e=document.getElementById(inp.id+"-e");if(e)e.textContent=msg||""}
 
-window.SAT={D,t,icon,setLang,get lang(){return L},locale:()=>LOCALE[L],store,setup,okEmail,pwRules,fieldErr,paintIcons,apply};
+window.SAT={P,D,t,icon,setLang,get lang(){return L},locale:()=>LOCALE[L],store,setup,okEmail,pwRules,fieldErr,paintIcons,apply};
 
 document.addEventListener("DOMContentLoaded",()=>{paintIcons();buildLangMenus();wirePops();wireEyes();apply()});
 })();

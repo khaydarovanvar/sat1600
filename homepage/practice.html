@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>SAT1600 — Practice</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap">
+<link rel="icon" href="assets/logo.webp">
+<link rel="stylesheet" href="app.css">
+<script src="app.js"></script>
+<script src="i18n-app.js"></script>
+<script src="diag-questions.js"></script>
+<script src="bank.js"></script>
+<script src="data.js"></script>
+<script src="shell.js"></script>
+<script src="ui.js"></script>
+</head>
+<body>
+<a class="sr" href="#m">Skip to content</a><header class="atop"><button class="icon-btn side-btn" type="button" data-side-btn aria-expanded="false" data-ta="menu"><i data-ic="menu"></i></button><a class="logo" href="dashboard.html" aria-label="SAT1600"><img src="assets/logo.webp" alt="" width="38" height="38">SAT1600</a><nav class="atop-nav" aria-label="Sections"><a href="dashboard.html" data-t="nav_home"></a><a href="learn.html" data-t="nav_learn"></a><a href="practice.html" aria-current="page" data-t="nav_practice"></a><a href="mock-tests.html" data-t="nav_mock"></a><a href="practice.html#bank" data-t="nav_bank"></a><a href="solution.html" data-t="nav_ai"></a></nav><div class="gsearch" role="search"><label class="inp"><i data-ic="search"></i><span class="sr" data-t="search"></span><input id="gsearch" type="search" autocomplete="off" data-tp="search_ph" aria-controls="gsres"></label><div class="gsres" id="gsres" role="listbox" hidden></div></div><span class="samp" data-sample hidden><i data-ic="info"></i><span data-t="sample_on"></span><button type="button" data-sample-clear data-t="clear"></button></span><div data-langmenu></div><div style="position:relative"><button class="iconbtn" type="button" data-popbtn="pop-n" aria-expanded="false" data-ta="notif"><i data-ic="bell"></i></button><div class="pop" id="pop-n" hidden><b data-t="notif"></b><span data-t="notif_empty"></span></div></div><div style="position:relative"><button class="ini" type="button" data-popbtn="pop-u" aria-expanded="false" data-ta="profile"><span data-uinit>S</span></button><div class="pop umenu" id="pop-u" hidden><div class="who"><b data-uname></b><small data-t="u_local"></small></div><a href="profile.html"><i data-ic="user"></i><span data-t="nav_profile"></span></a><a href="settings.html"><i data-ic="gear"></i><span data-t="nav_settings"></span></a><a href="screens.html"><i data-ic="grid"></i><span data-t="all_screens"></span></a><button type="button" data-signout><i data-ic="logout"></i><span data-t="signout"></span></button></div></div></header><div class="abody"><nav class="side" aria-label="App"><a href="dashboard.html"><i data-ic="home"></i><span data-t="nav_home"></span></a><a href="learn.html"><i data-ic="book"></i><span data-t="nav_learn"></span></a><a href="practice.html" aria-current="page"><i data-ic="target"></i><span data-t="nav_practice"></span></a><a href="mock-tests.html"><i data-ic="clip"></i><span data-t="nav_mock"></span></a><a href="practice.html#bank"><i data-ic="layers"></i><span data-t="nav_bank"></span></a><a href="solution.html"><i data-ic="bot"></i><span data-t="nav_ai"></span></a><hr><a href="planner.html"><i data-ic="cal"></i><span data-t="nav_plan"></span></a><a href="analytics.html"><i data-ic="line"></i><span data-t="nav_analytics"></span></a><a href="vocabulary.html"><i data-ic="aa"></i><span data-t="nav_vocab"></span></a><a href="bookmarks.html"><i data-ic="bookmark"></i><span data-t="nav_bm"></span></a><a href="mistakes.html"><i data-ic="xC"></i><span data-t="nav_mistakes"></span></a><hr><a href="profile.html"><i data-ic="user"></i><span data-t="nav_profile"></span></a><a href="#" aria-disabled="true" tabindex="-1"><i data-ic="crown"></i><span data-t="nav_sub"></span><small data-t="soon"></small></a><a href="settings.html"><i data-ic="gear"></i><span data-t="nav_settings"></span></a><button class="minb" type="button" data-side-min aria-pressed="false"><i data-ic="side"></i><span data-t="collapse"></span></button></nav><div class="scrim"></div><main class="amain" id="m" tabindex="-1"><div id="setup"><div class="phead"><div><h1 data-t="pq_t"></h1><p data-t="pq_s"></p></div><img class="pm" src="assets/m-thumbs.webp" alt="" width="340" height="430"></div>
+<div class="tabs big" role="tablist" id="subj" style="margin-top:18px"><button role="tab" data-s="math" type="button"><i data-ic="calc"></i><span data-t="math"></span></button><button role="tab" data-s="rw" type="button"><i data-ic="book"></i><span data-t="rw_short"></span></button><button role="tab" data-s="both" type="button"><i data-ic="layers"></i><span data-t="both"></span></button></div>
+<div class="g4" style="margin-top:16px"><label><span class="lbl-f small" data-t="topic"></span><select class="sel" id="tp" style="width:100%"></select></label>
+<label><span class="lbl-f small" data-t="difficulty"></span><select class="sel" id="df" style="width:100%"><option value="" data-t="any"></option><option value="e" data-t="diff_e"></option><option value="m" data-t="diff_m"></option><option value="h" data-t="diff_h"></option></select></label>
+<label><span class="lbl-f small" data-t="mode"></span><select class="sel" id="md" style="width:100%"><option value="u" data-t="untimed"></option><option value="t" id="mdt"></option></select></label>
+<label><span class="lbl-f small" data-t="count"></span><select class="sel" id="ct" style="width:100%"><option>5</option><option selected>10</option><option>20</option></select></label></div>
+<div class="card pad" style="margin-top:16px"><div class="g2" style="align-items:center"><div><h2 data-t="pset"></h2><ul class="chk" id="ps"></ul><p class="note warn" id="pn" hidden style="margin-top:12px"><i data-ic="info"></i><span id="pnt"></span></p></div>
+<ul class="chk"><li><i data-ic="checkC"></i><span data-t="b_real"></span></li><li><i data-ic="checkC"></i><span data-t="b_fb"></span></li><li><i data-ic="checkC"></i><span data-t="b_ex"></span></li><li><i data-ic="checkC"></i><span data-t="b_tr"></span></li></ul></div>
+<button class="btn btn-p btn-lg btn-block" type="button" id="go" style="margin-top:18px"><span data-t="start_prac"></span><i data-ic="arrowR"></i></button></div>
+<section class="card" id="bank" style="margin-top:18px" aria-labelledby="bkh"><div class="pad" style="padding-bottom:6px"><h2 id="bkh"><i data-ic="layers"></i><span data-t="bank_t"></span></h2><p class="small muted" id="bks"></p></div><div id="bkl"></div></section></div>
+<div id="sess" hidden></div>
+<div class="modal" id="lv" hidden role="dialog" aria-modal="true" aria-labelledby="lvt"><div class="card"><h2 id="lvt" data-t="leave"></h2><p data-t="leave_q"></p><div class="acts end" style="margin-top:18px"><button class="btn btn-o" type="button" id="lvn" data-t="keep"></button><button class="btn btn-p" type="button" id="lvy" data-t="leave"></button></div></div></div></main></div><script>
+
+document.addEventListener("DOMContentLoaded",()=>{
+ const D=SATD,t=SAT.t,$=id=>document.getElementById(id),P=UI.params();
+ let sub=D.get("psub","math"),S=null,tick=null,qT0=0;
+ const pre=P.get("skill");if(pre&&D.SKILL[pre])sub=D.SKILL[pre].sub;
+ function topicOpts(){const subs=sub==="both"?["math","rw"]:[sub];let h='<option value="">'+t("all_topics")+'</option>';
+  subs.forEach(s=>D.DOMAINS[s].forEach(d=>{h+='<optgroup label="'+t("d_"+d.id)+'"><option value="d:'+d.id+'">'+t("d_"+d.id)+' ('+D.qsFor(q=>D.qDom(q)===d.id).length+')</option>'+d.skills.filter(([id])=>D.qsFor(q=>q.k===id).length).map(([id,n])=>'<option value="s:'+id+'">'+n+' ('+D.qsFor(q=>q.k===id).length+')</option>').join("")+'</optgroup>'}));
+  const v=$("tp").value;$("tp").innerHTML=h;if(pre&&!v&&D.SKILL[pre].sub!==undefined&&(sub==="both"||D.SKILL[pre].sub===sub))$("tp").value="s:"+pre;else $("tp").value=[...$("tp").options].some(o=>o.value===v)?v:""}
+ function pool(){const v=$("tp").value,df=$("df").value,subs=sub==="both"?["math","rw"]:[sub];
+  return D.qsFor(q=>subs.includes(q.sub)&&(!df||q.f===df)&&(!v||(v[0]==="d"?D.qDom(q)===v.slice(2):q.k===v.slice(2))))}
+ function renderSetup(){document.querySelectorAll("#subj button").forEach(b=>b.setAttribute("aria-selected",b.dataset.s===sub));
+  const p=pool(),n=Math.min(+$("ct").value,p.length),mins=Math.max(1,Math.round(n*1.2));$("mdt").textContent=t("timed_m",{m:mins});
+  const v=$("tp").value,tl=v?(v[0]==="d"?t("d_"+v.slice(2)):D.SKILL[v.slice(2)].name):t("all_topics");
+  $("ps").innerHTML='<li>'+SAT.icon("help")+'<span>'+UI.qn(n)+'</span></li><li>'+SAT.icon("clock")+'<span>'+($("md").value==="t"?t("min_short",{n:mins}):t("untimed"))+'</span></li><li>'+SAT.icon("bars")+'<span>'+($("df").value?t("diff_"+$("df").value):t("any"))+'</span></li><li>'+SAT.icon("layers")+'<span>'+tl+'</span></li>';
+  $("pn").hidden=p.length>=+$("ct").value;$("pnt").textContent=p.length?t("only_n",{n:p.length}):t("none_match");$("go").disabled=!p.length;
+  const last={};D.allAttempts().forEach(a=>last[a.qid]=a);
+  $("bks").textContent=t("bank_s",{n:p.length});
+  $("bkl").innerHTML=p.map(q=>{const l=last[q.id];return'<div class="drow"><span class="ib sm '+(q.sub==="math"?"":"p")+'">'+SAT.icon(q.sub==="math"?"calc":"book")+'</span><div><b>'+D.SKILL[q.k].name+'</b><small>'+t(q.d)+' · '+q.id.toUpperCase()+'</small><div class="meta">'+UI.diff(q.f)+(l?(l.ok?'<span class="badge g">'+t("st_ok")+'</span>':'<span class="badge r">'+t("st_bad")+'</span>'):'<span class="badge">'+t("st_new")+'</span>')+'</div></div><div class="acts"><button class="icon-btn" type="button" data-bm="'+q.id+'" aria-pressed="'+D.isBm("q",q.id)+'" aria-label="'+t("bookmark")+'">'+SAT.icon("bookmark")+'</button><button class="btn btn-o green btn-sm" type="button" data-one="'+q.id+'">'+t("practice_this")+'</button></div></div>'}).join("")||'<p class="empty-s" style="padding:0 20px 18px">'+t("none_match")+'</p>';
+  $("bkl").querySelectorAll("[data-bm]").forEach(b=>b.addEventListener("click",()=>{b.setAttribute("aria-pressed",D.toggleBm("q",b.dataset.bm))}));
+  $("bkl").querySelectorAll("[data-one]").forEach(b=>b.addEventListener("click",()=>start([b.dataset.one],false,"practice")));
+ }
+ function start(ids,timed,src){S={ids,i:0,ans:{},done:{},mk:{},timed,left:timed?Math.round(ids.length*1.2)*60000:0,el:0,src:src||"practice",label:$("tp").value?$("tp").selectedOptions[0].textContent.replace(/ \(\d+\)$/,""):t("all_topics")};D.set("prac",S);openSess()}
+ $("go").addEventListener("click",()=>{const p=pool().sort(()=>Math.random()-.5).slice(0,+$("ct").value);start(p.map(q=>q.id),$("md").value==="t")});
+ document.querySelectorAll("#subj button").forEach(b=>b.addEventListener("click",()=>{sub=b.dataset.s;D.set("psub",sub);topicOpts();renderSetup()}));
+ ["tp","df","md","ct"].forEach(id=>$(id).addEventListener("change",renderSetup));
+ /* ---------- session ---------- */
+ const fmt=ms=>D.fmtMin(Math.max(0,ms/1000));
+ function save(){D.set("prac",S)}
+ function openSess(){$("setup").hidden=true;$("sess").hidden=false;qT0=Date.now();clearInterval(tick);tick=setInterval(()=>{if(!S||S.fin)return;S.el+=1000;if(S.timed){S.left-=1000;if(S.left<=0){S.left=0;finish(true);return}}const e=$("ptm");if(e)e.textContent=fmt(S.timed?S.left:S.el);if(S.el%10000===0)save()},1000);renderSess();window.scrollTo(0,0)}
+ function finish(tu){S.fin=true;S.tu=!!tu;clearInterval(tick);save();renderSess()}
+ function renderSess(){const root=$("sess");
+  if(S.fin){const a=Object.keys(S.done).length,c=S.ids.filter(id=>S.done[id]&&S.ans[id]===BANK[id].a).length;
+   root.innerHTML='<div class="card pad fin" style="max-width:640px;margin:20px auto;text-align:center"><h1 style="font-size:28px">'+t("sum_t")+'</h1>'+(S.tu?'<p class="note warn" style="margin-top:12px;text-align:left">'+SAT.icon("clock")+'<span>'+t("time_up_p")+'</span></p>':'')+'<p class="muted" style="margin-top:10px">'+t("sum_d",{a,n:S.ids.length,c,p:a?D.pct(c/a):"–"})+'</p><div class="stats"><div><b>'+c+' / '+a+'</b><span>'+t("st_ok")+'</span></div><div><b>'+fmt(S.el)+'</b><span>'+t("time_used")+'</span></div></div>'+
+    '<div class="acts" style="justify-content:center"><a class="btn btn-o" href="mistakes.html">'+t("rev_mist")+'</a><button class="btn btn-o" type="button" id="ag">'+t("again")+'</button><button class="btn btn-p" type="button" id="ns">'+t("new_set")+'</button></div></div>';
+   $("ag").addEventListener("click",()=>start(S.ids.slice(),S.timed,S.src));$("ns").addEventListener("click",()=>{D.del("prac");S=null;$("sess").hidden=true;$("setup").hidden=false;renderSetup()});return}
+  const id=S.ids[S.i],q=BANK[id],sub2=S.done[id],ch=S.ans[id],n=S.ids.length;
+  const okN=S.ids.filter(x=>S.done[x]&&S.ans[x]===BANK[x].a).length,badN=Object.keys(S.done).length-okN;
+  let h='<div class="pbar card"><span class="badge g">'+t("practice_lbl")+' · '+D.esc(S.label)+'</span><span class="row small"><b>'+(S.i+1)+' / '+n+'</b><span class="bar" style="width:140px">'+'<i style="width:'+((S.i+1)/n*100)+'%"></i></span></span><span class="grow"></span><span class="row">'+SAT.icon("timer")+'<b id="ptm">'+fmt(S.timed?S.left:S.el)+'</b></span>'+(q.sub==="math"?'<div style="position:relative"><button class="btn btn-o btn-sm" type="button" id="cb" aria-expanded="false">'+SAT.icon("calc")+t("calc")+'</button><div class="pop calc" id="cp" hidden></div></div>':'')+'<button class="btn btn-o btn-sm" type="button" id="lvb">'+SAT.icon("logout")+t("leave")+'</button></div>';
+  h+='<div class="pgrid"><aside class="card pad qnav"><h2>'+t("q_list")+'</h2><div class="qgrid">'+S.ids.map((x,i)=>{const dn=S.done[x],ok=dn&&S.ans[x]===BANK[x].a;return'<button type="button" data-i="'+i+'" class="'+(i===S.i?"cur ":"")+(dn?(ok?"ans ":"bad "):"")+(S.mk[x]?"mk":"")+'" aria-label="'+t("q_of",{n:i+1,t:n})+'"'+(i===S.i?' aria-current="true"':'')+'>'+(i+1)+'</button>'}).join("")+'</div>'+
+   '<ul class="qleg"><li>'+SAT.icon("check")+'<span>'+t("l_ok",{n:okN})+'</span></li><li>'+SAT.icon("x")+'<span>'+t("l_bad",{n:badN})+'</span></li><li><span class="dot"></span><span>'+t("l_cur",{n:S.i+1})+'</span></li></ul></aside>';
+  h+='<section class="card qmain"><div class="qbody"><div class="qtop"><h1 tabindex="-1" id="qh">'+t("q_of",{n:S.i+1,t:n})+'</h1>'+UI.subj(q.sub)+UI.diff(q.f)+'<span class="tag">'+D.SKILL[q.k].name+'</span><span class="grow"></span><button class="mark" type="button" id="mk" aria-pressed="'+!!S.mk[id]+'">'+SAT.icon("flag")+t(S.mk[id]?"marked":"mark")+'</button><button class="icon-btn" type="button" id="bmb" aria-pressed="'+D.isBm("q",id)+'" aria-label="'+t("bookmark")+'">'+SAT.icon("bookmark")+'</button></div>'+
+   (q.p?'<div class="passage">'+q.p+'</div>':'')+'<div class="stem">'+q.s+'</div><fieldset class="opts" id="op"'+(sub2?' disabled':'')+'><legend class="sr">'+t("choice")+'</legend>'+q.c.map((c,i)=>'<label class="opt'+(sub2?(i===q.a?" ok":i===ch?" no":""):"")+'"><input type="radio" name="a" value="'+i+'"'+(ch===i?" checked":"")+'><span class="L">'+"ABCD"[i]+'</span><span>'+c+'</span></label>').join("")+'</fieldset>';
+  if(sub2){const ok=ch===q.a;h+='<div class="fb '+(ok?"ok":"no")+'" role="status"><b>'+SAT.icon(ok?"checkC":"xC")+t(ok?"correct_t":"wrong_t")+'</b> '+(ok?"":t("correct_is",{l:"ABCD"[q.a]}))+'<h3>'+t("explanation")+'</h3><ol>'+q.e.map(s=>'<li>'+s+'</li>').join("")+'</ol><a href="solution.html?q='+id+'">'+t("tutor_link")+' →</a></div>'}
+  else h+='<button class="btn btn-p" type="button" id="sbm" style="margin-top:18px"'+(ch==null?" disabled":"")+'>'+t("submit_a")+'</button>';
+  h+='</div><div class="qfoot"><button class="btn btn-o" type="button" id="pv"'+(S.i===0?" disabled":"")+'>'+SAT.icon("arrowL")+'<span>'+t("prev")+'</span></button><span class="small muted">'+t("q_of",{n:S.i+1,t:n})+'</span><button class="btn btn-p" type="button" id="nx">'+(S.i===n-1?t("finish_set"):t("next"))+SAT.icon("arrowR")+'</button></div></section></div>';
+  root.innerHTML=h;
+  root.querySelectorAll(".qgrid button").forEach(b=>b.addEventListener("click",()=>go(+b.dataset.i)));
+  root.querySelectorAll("#op input").forEach(r=>r.addEventListener("change",()=>{S.ans[id]=+r.value;save();const sb=$("sbm");if(sb)sb.disabled=false}));
+  const sb=$("sbm");sb&&sb.addEventListener("click",()=>{if(S.ans[id]==null)return;S.done[id]=true;D.addAttempt({qid:id,ch:S.ans[id],ms:Date.now()-qT0,src:S.src});save();renderSess();$("qh").focus()});
+  $("pv").addEventListener("click",()=>go(S.i-1));$("nx").addEventListener("click",()=>{if(S.i===n-1)finish(false);else go(S.i+1)});
+  $("mk").addEventListener("click",()=>{S.mk[id]=!S.mk[id];save();renderSess()});
+  $("bmb").addEventListener("click",()=>{$("bmb").setAttribute("aria-pressed",D.toggleBm("q",id))});
+  $("lvb").addEventListener("click",()=>{$("lv").hidden=false;$("lvn").focus()});
+  const cbt=$("cb");if(cbt)wireCalc(cbt,$("cp"));
+ }
+ function go(i){S.i=Math.max(0,Math.min(S.ids.length-1,i));qT0=Date.now();save();renderSess();$("qh").focus()}
+ function wireCalc(btn,pop){pop.innerHTML='<label class="sr" for="cx">'+t("calc")+'</label><input id="cx" class="cx" inputmode="decimal" autocomplete="off"><div class="ck">'+["7","8","9","÷","4","5","6","×","1","2","3","−","0",".","(",")","C","⌫","+","="].map(k=>'<button type="button">'+k+'</button>').join("")+'</div>';
+  btn.addEventListener("click",e=>{e.stopPropagation();pop.hidden=!pop.hidden;btn.setAttribute("aria-expanded",!pop.hidden);if(!pop.hidden)$("cx").focus()});
+  pop.addEventListener("click",e=>e.stopPropagation());
+  const x=$("cx"),ev=()=>{const s=x.value.replace(/×/g,"*").replace(/÷/g,"/").replace(/−/g,"-");if(!/^[0-9+\-*/().\s]*$/.test(s)){x.value="Error";return}try{const v=Function('"use strict";return ('+s+')')();x.value=Number.isFinite(v)?String(+v.toFixed(10)):"Error"}catch(e){x.value="Error"}};
+  pop.querySelectorAll(".ck button").forEach(b=>b.addEventListener("click",()=>{const k=b.textContent;if(x.value==="Error")x.value="";if(k==="C")x.value="";else if(k==="⌫")x.value=x.value.slice(0,-1);else if(k==="=")ev();else x.value+=k;x.focus()}));
+  x.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();ev()}});
+ }
+ $("lvn").addEventListener("click",()=>{$("lv").hidden=true});
+ $("lvy").addEventListener("click",()=>{$("lv").hidden=true;if(S&&!S.fin){S.fin=true;save()}clearInterval(tick);D.del("prac");S=null;$("sess").hidden=true;$("setup").hidden=false;renderSetup()});
+ document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("lv").hidden)$("lv").hidden=true});
+ topicOpts();renderSetup();
+ const rt=P.get("retry");
+ if(rt&&BANK[rt])start([rt],false,"retry");
+ else{const old=D.get("prac",null);if(old&&!old.fin&&old.ids&&old.ids.length){S=old;openSess()}}
+ if(location.hash==="#bank")setTimeout(()=>$("bank").scrollIntoView({block:"start"}),60);
+ document.addEventListener("langchange",()=>{topicOpts();renderSetup();if(S)renderSess()});
+});
+</script>
+</body>
+</html>

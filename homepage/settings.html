@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>SAT1600 — Settings</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap">
+<link rel="icon" href="assets/logo.webp">
+<link rel="stylesheet" href="app.css">
+<script src="app.js"></script>
+<script src="i18n-app.js"></script>
+<script src="diag-questions.js"></script>
+<script src="bank.js"></script>
+<script src="data.js"></script>
+<script src="shell.js"></script>
+<script src="ui.js"></script>
+</head>
+<body>
+<a class="sr" href="#m">Skip to content</a><header class="atop"><button class="icon-btn side-btn" type="button" data-side-btn aria-expanded="false" data-ta="menu"><i data-ic="menu"></i></button><a class="logo" href="dashboard.html" aria-label="SAT1600"><img src="assets/logo.webp" alt="" width="38" height="38">SAT1600</a><nav class="atop-nav" aria-label="Sections"><a href="dashboard.html" data-t="nav_home"></a><a href="learn.html" data-t="nav_learn"></a><a href="practice.html" data-t="nav_practice"></a><a href="mock-tests.html" data-t="nav_mock"></a><a href="practice.html#bank" data-t="nav_bank"></a><a href="solution.html" data-t="nav_ai"></a></nav><div class="gsearch" role="search"><label class="inp"><i data-ic="search"></i><span class="sr" data-t="search"></span><input id="gsearch" type="search" autocomplete="off" data-tp="search_ph" aria-controls="gsres"></label><div class="gsres" id="gsres" role="listbox" hidden></div></div><span class="samp" data-sample hidden><i data-ic="info"></i><span data-t="sample_on"></span><button type="button" data-sample-clear data-t="clear"></button></span><div data-langmenu></div><div style="position:relative"><button class="iconbtn" type="button" data-popbtn="pop-n" aria-expanded="false" data-ta="notif"><i data-ic="bell"></i></button><div class="pop" id="pop-n" hidden><b data-t="notif"></b><span data-t="notif_empty"></span></div></div><div style="position:relative"><button class="ini" type="button" data-popbtn="pop-u" aria-expanded="false" data-ta="profile"><span data-uinit>S</span></button><div class="pop umenu" id="pop-u" hidden><div class="who"><b data-uname></b><small data-t="u_local"></small></div><a href="profile.html"><i data-ic="user"></i><span data-t="nav_profile"></span></a><a href="settings.html"><i data-ic="gear"></i><span data-t="nav_settings"></span></a><a href="screens.html"><i data-ic="grid"></i><span data-t="all_screens"></span></a><button type="button" data-signout><i data-ic="logout"></i><span data-t="signout"></span></button></div></div></header><div class="abody"><nav class="side" aria-label="App"><a href="dashboard.html"><i data-ic="home"></i><span data-t="nav_home"></span></a><a href="learn.html"><i data-ic="book"></i><span data-t="nav_learn"></span></a><a href="practice.html"><i data-ic="target"></i><span data-t="nav_practice"></span></a><a href="mock-tests.html"><i data-ic="clip"></i><span data-t="nav_mock"></span></a><a href="practice.html#bank"><i data-ic="layers"></i><span data-t="nav_bank"></span></a><a href="solution.html"><i data-ic="bot"></i><span data-t="nav_ai"></span></a><hr><a href="planner.html"><i data-ic="cal"></i><span data-t="nav_plan"></span></a><a href="analytics.html"><i data-ic="line"></i><span data-t="nav_analytics"></span></a><a href="vocabulary.html"><i data-ic="aa"></i><span data-t="nav_vocab"></span></a><a href="bookmarks.html"><i data-ic="bookmark"></i><span data-t="nav_bm"></span></a><a href="mistakes.html"><i data-ic="xC"></i><span data-t="nav_mistakes"></span></a><hr><a href="profile.html"><i data-ic="user"></i><span data-t="nav_profile"></span></a><a href="#" aria-disabled="true" tabindex="-1"><i data-ic="crown"></i><span data-t="nav_sub"></span><small data-t="soon"></small></a><a href="settings.html" aria-current="page"><i data-ic="gear"></i><span data-t="nav_settings"></span></a><button class="minb" type="button" data-side-min aria-pressed="false"><i data-ic="side"></i><span data-t="collapse"></span></button></nav><div class="scrim"></div><main class="amain" id="m" tabindex="-1"><div class="phead"><div><h1 data-t="st_t"></h1><p data-t="st_s"></p></div></div>
+<div class="split" style="grid-template-columns:260px minmax(0,1fr)"><nav class="card pad snav" aria-label="Settings" id="sn"></nav><div style="display:grid;gap:16px;min-width:0"><section class="card pad" id="sp" aria-live="polite"></section>
+<div class="card pad"><h2 data-t="quick"></h2><div class="g3" style="margin-top:12px"><label><span class="lbl-f small" data-t="se_ui"></span><select class="sel" id="qu" style="width:100%"><option value="en">English</option><option value="ru">Русский</option><option value="uz">Oʻzbekcha</option></select></label>
+<label><span class="lbl-f small" data-t="se_ct"></span><select class="sel" id="qc" style="width:100%"><option value="en">English</option><option value="ru">Русский</option><option value="uz">Oʻzbekcha</option></select></label>
+<label><span class="lbl-f small" data-t="theme"></span><select class="sel" id="qt" style="width:100%"><option value="light" data-t="light"></option><option value="dark" disabled data-t="dark_soon"></option></select></label></div></div>
+<div class="foot-acts"><span class="badge w" id="dirty" hidden data-t="unsaved"></span><span class="grow"></span><div class="acts"><button class="btn btn-o" type="button" id="cn" data-t="cancel"></button><button class="btn btn-p" type="button" id="sv"><span data-t="save_ch"></span><i data-ic="check"></i></button></div></div></div></div>
+<div class="modal" id="dm" hidden role="dialog" aria-modal="true" aria-labelledby="dmt"><div class="card"><h2 id="dmt" data-t="del_acc"></h2><p data-t="del_d"></p><label class="lbl-f" for="dx" style="margin-top:12px" data-t="del_type"></label><div class="inp"><input id="dx" autocomplete="off"></div>
+<div class="acts end" style="margin-top:18px"><button class="btn btn-o" type="button" id="dn" data-t="cancel"></button><button class="btn btn-d" type="button" id="dy" disabled data-t="del_btn"></button></div></div></div></main></div><script>
+
+document.addEventListener("DOMContentLoaded",()=>{
+ const D=SATD,t=SAT.t,$=id=>document.getElementById(id);
+ const SECS=[["acc","user","se_acc"],["ui","globe","se_ui"],["ct","book","se_ct"],["app","sun","se_app"],["not","bell","se_not"],["priv","shield","se_priv"],["a11y","access","se_a11y"],["pw","lock","se_pw"],["con","link","se_con"],["data","download","se_data"]];
+ let cur=location.hash.slice(1)||"acc";if(!SECS.some(s=>s[0]===cur))cur="acc";
+ const load=()=>({name:D.user().name||"",nick:D.user().nick||"",vis:Object.assign({show:true},D.get("privacy",{})).show,ui:SAT.lang,ct:SAT.setup().contentLang||SAT.lang,prefs:Object.assign({study:true,exam:true,week:false,time:SAT.setup().reminderTime||"19:00",largeText:false,reduceMotion:false},D.get("prefs",{}))});
+ let F=load(),dirty=false;
+ const mark=()=>{dirty=true;$("dirty").hidden=false};
+ const sw=(k,l)=>'<label class="tgl"><span>'+t(l)+'</span><span class="switch"><input type="checkbox" data-p="'+k+'"'+(F.prefs[k]?" checked":"")+'><i></i></span></label>';
+ const langSel=(id,v)=>'<select class="sel" id="'+id+'" style="width:100%;max-width:360px"><option value="en"'+(v==="en"?" selected":"")+'>English</option><option value="ru"'+(v==="ru"?" selected":"")+'>Русский</option><option value="uz"'+(v==="uz"?" selected":"")+'>Oʻzbekcha (Lotin)</option></select>';
+ function render(){
+  $("sn").innerHTML=SECS.map(([k,ic,l])=>'<a href="#'+k+'"'+(k===cur?' aria-current="page"':'')+' data-s="'+k+'">'+SAT.icon(ic)+'<span>'+t(l)+'</span></a>').join("");
+  $("sn").querySelectorAll("[data-s]").forEach(a=>a.addEventListener("click",e=>{e.preventDefault();cur=a.dataset.s;history.replaceState(null,"","#"+cur);render();$("sp").focus()}));
+  let h='<h2 tabindex="-1">'+t(SECS.find(s=>s[0]===cur)[2])+'</h2>';
+  if(cur==="acc"){const ini=((F.name||"S").trim()[0]||"S").toUpperCase();h+='<p class="small muted">'+t("se_acc_d")+'</p><div class="row wrapf" style="align-items:flex-start;gap:24px;margin-top:14px"><div style="flex:1;min-width:240px"><div class="field"><label class="lbl-f" for="fn">'+t("display_name")+'</label><div class="inp"><input id="fn" value="'+D.esc(F.name)+'" maxlength="60"></div></div>'+
+   '<div class="field"><label class="lbl-f" for="fk">'+t("nickname")+'</label><div class="inp"><span aria-hidden="true">@</span><input id="fk" value="'+D.esc(F.nick)+'" maxlength="20" aria-describedby="fk-h fk-e"></div><p class="small muted" id="fk-h">'+t("nick_tip")+'</p><p class="err" id="fk-e" role="alert"></p></div>'+
+   '<div class="field"><label class="lbl-f" for="fv">'+t("pf_vis")+'</label><select class="sel" id="fv" style="width:100%"><option value="1"'+(F.vis?" selected":"")+'>'+t("vis_on")+'</option><option value="0"'+(F.vis?"":" selected")+'>'+t("vis_off")+'</option></select></div></div><div class="pav" style="width:110px;height:110px;font-size:44px">'+ini+'</div></div>'+
+   '<p class="note warn" style="margin-top:16px">'+SAT.icon("info")+'<span>'+t("lang_note")+'</span></p>'}
+  else if(cur==="ui")h+='<div style="margin-top:12px">'+langSel("fu",F.ui)+'</div><p class="note warn" style="margin-top:16px">'+SAT.icon("info")+'<span>'+t("lang_note")+'</span></p>';
+  else if(cur==="ct")h+='<div style="margin-top:12px">'+langSel("fc",F.ct)+'</div><p class="small muted" style="margin-top:12px">'+t("ct_note")+'</p><p class="note warn" style="margin-top:12px">'+SAT.icon("info")+'<span>'+t("lang_note")+'</span></p>';
+  else if(cur==="app")h+='<div class="g2" style="margin-top:12px"><label class="opt"><input type="radio" name="th" checked><span class="L">'+SAT.icon("sun")+'</span><span>'+t("light")+'</span></label><label class="opt" style="opacity:.55"><input type="radio" name="th" disabled><span class="L">'+SAT.icon("monitor")+'</span><span>'+t("dark_soon")+'</span></label></div>';
+  else if(cur==="not")h+='<div class="tgl-list">'+sw("study","n_study")+sw("exam","n_exam")+sw("week","n_week")+'</div><label class="lbl-f" for="ft" style="margin-top:12px">'+t("rem_at")+'</label><input class="inp-raw" type="time" id="ft" value="'+F.prefs.time+'"><p class="small muted" style="margin-top:12px">'+t("n_note")+'</p>';
+  else if(cur==="priv"){const p=Object.assign({show:true,prog:true,streak:true},D.get("privacy",{}));h+='<div class="tgl-list">'+[["show","pv1"],["prog","pv2"],["streak","pv3"]].map(([k,l])=>'<label class="tgl"><span>'+t(l)+'</span><span class="switch"><input type="checkbox" data-pv="'+k+'"'+(p[k]?" checked":"")+'><i></i></span></label>').join("")+'</div><p class="small muted" style="margin-top:10px">'+t("nick_tip")+'</p>'}
+  else if(cur==="a11y")h+='<div class="tgl-list">'+sw("largeText","a_lg")+sw("reduceMotion","a_rm")+'</div><p class="small muted" style="margin-top:10px">'+t("a_note")+'</p>';
+  else if(cur==="pw")h+='<form id="pf" novalidate style="max-width:420px;margin-top:12px">'+[["p0","cur_pw","current-password"],["p1","new_pw","new-password"],["p2","conf_pw","new-password"]].map(([id,l,ac])=>'<div class="field"><label class="lbl-f" for="'+id+'">'+t(l)+'</label><div class="inp">'+SAT.icon("lock")+'<input type="password" id="'+id+'" autocomplete="'+ac+'"></div></div>').join("")+'<p class="err" id="pe" role="alert"></p><button class="btn btn-p" type="submit" style="margin-top:10px">'+t("pw_upd")+'</button><p class="note" id="po" hidden style="margin-top:12px">'+SAT.icon("info")+'<span>'+t("pw_prev")+'</span></p></form>';
+  else if(cur==="con")h+='<div style="display:grid;gap:10px;margin-top:12px">'+[["google","Google"],["apple","Apple"]].map(([ic,n])=>'<div class="lrow">'+SAT.icon(ic)+'<span style="flex:1">'+n+'<small>'+t("coming")+'</small></span><button class="btn btn-o btn-sm" type="button" disabled>'+t("connect")+'</button></div>').join("")+'</div>';
+  else h+='<div style="display:grid;gap:14px;margin-top:12px"><div class="lrow"><span style="flex:1">'+t("export")+'<small>'+t("export_d")+'</small></span><button class="btn btn-o btn-sm" type="button" id="xp">'+SAT.icon("download")+t("export")+'</button></div><div class="lrow"><span style="flex:1">'+t("reset_prog")+'<small>'+t("reset_d")+'</small></span><button class="btn btn-o btn-sm" type="button" id="rp">'+SAT.icon("refresh")+t("reset_prog")+'</button></div><div class="lrow" style="border-color:#F4C7C2"><span style="flex:1;color:var(--err)">'+t("del_acc")+'<small>'+t("del_d")+'</small></span><button class="btn btn-d btn-sm" type="button" id="da">'+SAT.icon("trash")+t("del_acc")+'</button></div></div>';
+  $("sp").innerHTML=h;$("sp").tabIndex=-1;
+  const on=(id,ev,fn)=>{const e=$(id);e&&e.addEventListener(ev,fn)};
+  on("fn","input",e=>{F.name=e.target.value;mark()});on("fk","input",e=>{F.nick=e.target.value;mark()});on("fv","change",e=>{F.vis=e.target.value==="1";mark()});
+  on("fu","change",e=>{F.ui=e.target.value;$("qu").value=F.ui;mark()});on("fc","change",e=>{F.ct=e.target.value;$("qc").value=F.ct;mark()});on("ft","change",e=>{F.prefs.time=e.target.value;mark()});
+  document.querySelectorAll("[data-p]").forEach(c=>c.addEventListener("change",()=>{F.prefs[c.dataset.p]=c.checked;mark()}));
+  document.querySelectorAll("[data-pv]").forEach(c=>c.addEventListener("change",()=>{const p=Object.assign({show:true,prog:true,streak:true},D.get("privacy",{}));p[c.dataset.pv]=c.checked;D.set("privacy",p);F.vis=p.show;UI.toast(t("saved_t"))}));
+  on("pf","submit",e=>{e.preventDefault();const p0=$("p0").value,p1=$("p1").value,p2=$("p2").value,r=SAT.pwRules(p1);$("po").hidden=true;
+   if(!p0){$("pe").textContent=t("pw_cur");return}if(!r.every(Boolean)){$("pe").textContent=t("pw_weak");return}if(p1!==p2){$("pe").textContent=t("pw_mis");return}$("pe").textContent="";$("po").hidden=false;e.target.reset()});
+  on("xp","click",()=>{const o={};for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k.startsWith("sat1600_"))o[k]=SAT.store(k)}const b=new Blob([JSON.stringify({exported:new Date().toISOString(),data:o},null,2)],{type:"application/json"});const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="sat1600-data.json";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)});
+  on("rp","click",()=>{D.clearProgress();UI.toast(t("reset_ok"))});
+  on("da","click",()=>{$("dx").value="";$("dy").disabled=true;$("dm").hidden=false;$("dx").focus()});
+  $("qu").value=F.ui;$("qc").value=F.ct;
+ }
+ $("qu").addEventListener("change",()=>{F.ui=$("qu").value;mark();render()});$("qc").addEventListener("change",()=>{F.ct=$("qc").value;mark();render()});
+ $("cn").addEventListener("click",()=>{F=load();dirty=false;$("dirty").hidden=true;render()});
+ $("sv").addEventListener("click",()=>{if(cur==="acc"&&F.nick&&!/^[A-Za-z0-9_]{3,20}$/.test(F.nick)){const e=$("fk-e");if(e)e.textContent=t("nick_err");return}
+  const u=D.user();u.name=F.name.trim();if(F.nick)u.nick=F.nick.trim();D.set("user",u);const p=Object.assign({show:true,prog:true,streak:true},D.get("privacy",{}));p.show=F.vis;D.set("privacy",p);
+  const pr=Object.assign(D.get("prefs",{}),F.prefs);D.set("prefs",pr);document.documentElement.classList.toggle("pref-lg",!!pr.largeText);document.documentElement.classList.toggle("pref-calm",!!pr.reduceMotion);
+  SAT.setup({contentLang:F.ct,uiLang:F.ui,reminderTime:F.prefs.time});dirty=false;$("dirty").hidden=true;document.dispatchEvent(new Event("userchange"));
+  if(F.ui!==SAT.lang)SAT.setLang(F.ui);else render();UI.toast(t("saved_t"))});
+ $("dn").addEventListener("click",()=>{$("dm").hidden=true});$("dx").addEventListener("input",()=>{$("dy").disabled=$("dx").value.trim()!=="DELETE"});
+ $("dy").addEventListener("click",()=>{const ks=[];for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k.startsWith("sat1600_"))ks.push(k)}ks.forEach(k=>localStorage.removeItem(k));location.href="index.html"});
+ document.addEventListener("keydown",e=>{if(e.key==="Escape")$("dm").hidden=true});
+ window.addEventListener("beforeunload",e=>{if(dirty){e.preventDefault();e.returnValue=""}});
+ render();document.addEventListener("langchange",()=>{F.ui=SAT.lang;render()});
+});
+</script>
+</body>
+</html>
