@@ -1,25 +1,47 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>SAT1600 Language</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@600;700;800&display=swap">
-<link rel="stylesheet" href="auth.css"><script src="auth.js"></script></head><body>
-<div class="center"><a class="logo" href="index.html" aria-label="SAT1600 home"><img src="assets/penguin-head.webp" alt="" width="40" height="40"><span>SAT<b>1600</b></span></a>
-<div class="steps" aria-label="Progress"><div class="s on" aria-current="step"><span class="n">1</span><span data-i18n="s_lang"></span></div><span class="ln"></span><div class="s"><span class="n">2</span><span data-i18n="s_acc"></span></div><span class="ln"></span><div class="s"><span class="n">3</span><span data-i18n="s_prof"></span></div></div>
-<h1 data-i18n="l_title"></h1><p class="lead" data-i18n="l_sub"></p>
-<fieldset class="langs"><legend class="sr" style="position:absolute;left:-9999px" data-i18n="ui_lang"></legend>
-<label class="lc"><input type="radio" name="ui" value="en"><span class="code">EN</span><b>English</b><span class="d" data-i18n="en_d"></span></label>
-<label class="lc"><input type="radio" name="ui" value="ru"><span class="code">RU</span><b>Русский</b><span class="d" data-i18n="ru_d"></span></label>
-<label class="lc"><input type="radio" name="ui" value="uz"><span class="code">UZ</span><b>Oʻzbekcha (Lotin)</b><span class="d" data-i18n="uz_d"></span></label></fieldset>
-<div class="prefs"><div class="p"><label for="uiSel" data-i18n="ui_lang"></label><select class="sel" id="uiSel"><option value="en">English</option><option value="ru">Русский</option><option value="uz">Oʻzbekcha</option></select></div>
-<div class="p"><label for="ctSel" data-i18n="ct_lang"></label><select class="sel" id="ctSel"><option value="en">English</option><option value="ru">Русский</option><option value="uz">Oʻzbekcha</option></select></div></div>
-<div class="tip"><img src="assets/penguin-head.webp" alt=""><p data-i18n="tip"></p></div>
-<div class="nav"><a class="btn g" href="index.html">← <span data-i18n="back"></span></a><small data-i18n="stepof"></small><a class="btn p" id="go" href="register.html"><span data-i18n="cont"></span> →</a></div></div>
-<script>document.addEventListener("DOMContentLoaded",()=>{
- const radios=[...document.querySelectorAll('input[name=ui]')],ui=document.getElementById('uiSel'),ct=document.getElementById('ctSel');
- let ctTouched=false;try{ctTouched=!!localStorage.getItem("sat1600_content")}catch(e){}
- const sync=()=>{radios.forEach(r=>r.checked=r.value===L);ui.value=L;if(!ctTouched)ct.value=L;else try{ct.value=localStorage.getItem("sat1600_content")}catch(e){}};
- sync();radios.forEach(r=>r.onchange=()=>{setLang(r.value);sync()});
- ui.onchange=()=>{setLang(ui.value);sync()};
- ct.onchange=()=>{ctTouched=true;try{localStorage.setItem("sat1600_content",ct.value)}catch(e){}};
- document.getElementById('go').onclick=()=>{try{localStorage.setItem("sat1600_content",ct.value)}catch(e){}};
-});</script></body></html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>SAT1600 — Language</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap">
+<link rel="icon" href="assets/logo.webp">
+<link rel="stylesheet" href="app.css">
+<script src="app.js"></script>
+</head>
+<body>
+<main class="center"><div class="panel">
+<div class="panel-head"><a class="logo" href="index.html" aria-label="SAT1600 home"><img src="assets/logo.webp" alt="" width="38" height="38">SAT1600</a>
+ <ol class="stepper" aria-label="Sign-up progress"><li class="cur" aria-current="step"><span class="n">1</span><span data-t="st_lang"></span></li><li><span class="n">2</span><span data-t="st_acc"></span></li><li><span class="n">3</span><span data-t="st_prof"></span></li></ol>
+ <div><h1 data-t="lang_t"></h1><p class="sub"><span data-t="lang_s1"></span><br><span data-t="lang_s2"></span></p></div>
+</div>
+<fieldset class="langs"><legend class="sr" data-t="ui_lang"></legend>
+ <label class="lc"><input type="radio" name="ui" value="en"><span class="code">EN</span><b>English</b><span class="d">Use the platform in English.</span><span class="tick"><i data-ic="check"></i></span></label>
+ <label class="lc"><input type="radio" name="ui" value="ru"><span class="code">RU</span><b>Русский</b><span class="d">Использовать платформу на русском языке.</span><span class="tick"><i data-ic="check"></i></span></label>
+ <label class="lc"><input type="radio" name="ui" value="uz"><span class="code">UZ</span><b>Oʻzbekcha (Lotin)</b><span class="d">Platformadan oʻzbek tilida foydalaning (lotin alifbosida).</span><span class="tick"><i data-ic="check"></i></span></label>
+</fieldset>
+<div class="prefs">
+ <div class="row"><div><i data-ic="globe"></i><label for="uiSel" data-t="ui_lang"></label><span class="tip" tabindex="0"><i data-ic="info"></i><span data-t="ui_lang_i"></span></span></div>
+  <select class="sel" id="uiSel"><option value="en">English</option><option value="ru">Русский</option><option value="uz">Oʻzbekcha</option></select></div>
+ <div class="row"><div><i data-ic="book"></i><label for="ctSel" data-t="ct_lang"></label><span class="tip" tabindex="0"><i data-ic="info"></i><span data-t="ct_lang_i"></span></span></div>
+  <select class="sel" id="ctSel"><option value="en">English</option><option value="ru">Русский</option><option value="uz">Oʻzbekcha</option></select></div>
+</div>
+<div class="helper"><img src="assets/m-wave.webp" alt="" width="96" height="123"><p data-t="lang_tip"></p></div>
+<div class="panel-foot"><a class="btn btn-o" href="index.html"><i data-ic="arrowL"></i><span data-t="back"></span></a><small data-t="step_1_3"></small>
+ <a class="btn btn-p" id="go" href="register.html"><span data-t="cont"></span><i data-ic="arrowR"></i></a></div>
+</div></main>
+<script>
+document.addEventListener("DOMContentLoaded",()=>{
+ const R=[...document.querySelectorAll("input[name=ui]")],ui=document.getElementById("uiSel"),ct=document.getElementById("ctSel");
+ const st=SAT.setup();
+ function sync(){const l=SAT.lang;R.forEach(r=>r.checked=r.value===l);ui.value=l;ct.value=SAT.setup().contentLang||l}
+ R.forEach(r=>r.addEventListener("change",()=>{SAT.setLang(r.value);sync()}));
+ ui.addEventListener("change",()=>{SAT.setLang(ui.value);sync()});
+ ct.addEventListener("change",()=>SAT.setup({contentLang:ct.value}));
+ document.getElementById("go").addEventListener("click",()=>SAT.setup({contentLang:ct.value,uiLang:SAT.lang}));
+ document.addEventListener("langchange",sync);sync();
+});
+</script>
+</body>
+</html>

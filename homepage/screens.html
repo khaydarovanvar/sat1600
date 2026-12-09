@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>SAT1600 Screens</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap">
+<link rel="icon" href="assets/logo.webp">
+<link rel="stylesheet" href="app.css">
+<script src="app.js"></script>
+</head>
+<body>
+<main class="wrap" style="padding-top:28px;padding-bottom:40px"><div style="display:flex;align-items:center;justify-content:space-between;gap:12px"><a class="logo" href="index.html" aria-label="SAT1600 home"><img src="assets/logo.webp" alt="" width="38" height="38">SAT1600</a><div data-langmenu></div></div>
+<h1 style="font-size:30px;font-weight:800;margin:24px 0 6px">Screens W-S01 to W-S10</h1><p style="color:var(--ink-2);margin-bottom:20px">Batch 1 and 2 of the SAT1600 web app. Open any screen, or follow the full flow from the landing page.</p>
+<div class="feats"><a class="card feat" href="index.html" style="text-decoration:none;color:inherit"><span class="pi" style="font:800 13px var(--fh)">01</span><div><h3>Welcome / Landing</h3><p>W-S01</p></div></a><a class="card feat" href="language.html" style="text-decoration:none;color:inherit"><span class="pi" style="font:800 13px var(--fh)">02</span><div><h3>Language Selection</h3><p>W-S02</p></div></a><a class="card feat" href="register.html" style="text-decoration:none;color:inherit"><span class="pi" style="font:800 13px var(--fh)">03</span><div><h3>Registration</h3><p>W-S03</p></div></a><a class="card feat" href="login.html" style="text-decoration:none;color:inherit"><span class="pi" style="font:800 13px var(--fh)">04</span><div><h3>Login</h3><p>W-S04</p></div></a><a class="card feat" href="forgot.html" style="text-decoration:none;color:inherit"><span class="pi" style="font:800 13px var(--fh)">05</span><div><h3>Password Recovery</h3><p>W-S05</p></div></a><a class="card feat" href="target.html" style="text-decoration:none;color:inherit"><span class="pi" style="font:800 13px var(--fh)">06</span><div><h3>Target Score Setup</h3><p>W-S06</p></div></a><a class="card feat" href="exam-date.html" style="text-decoration:none;color:inherit"><span class="pi" style="font:800 13px var(--fh)">07</span><div><h3>Exam Date Setup</h3><p>W-S07</p></div></a><a class="card feat" href="routine.html" style="text-decoration:none;color:inherit"><span class="pi" style="font:800 13px var(--fh)">08</span><div><h3>Daily Study Goal</h3><p>W-S08</p></div></a><a class="card feat" href="diagnostic.html" style="text-decoration:none;color:inherit"><span class="pi" style="font:800 13px var(--fh)">09</span><div><h3>Diagnostic Introduction</h3><p>W-S09</p></div></a><a class="card feat" href="diagnostic-test.html?scope=both" style="text-decoration:none;color:inherit"><span class="pi" style="font:800 13px var(--fh)">10</span><div><h3>Diagnostic Test</h3><p>W-S10</p></div></a></div>
+<p style="margin-top:20px"><button class="btn btn-o" type="button" id="clr">Reset saved preview data</button> <span id="clrd" style="color:var(--ink-2);font-size:14px"></span></p></main>
+<script>document.addEventListener("DOMContentLoaded",()=>{document.getElementById("clr").addEventListener("click",()=>{["sat1600_setup","sat1600_diag"].forEach(k=>SAT.store(k,null));document.getElementById("clrd").textContent="Cleared."})});</script>
+</body>
+</html>
