@@ -13,7 +13,7 @@
 <button class="btn p" type="submit" data-i18n="create"></button><div class="or" data-i18n="or">or continue with</div>
 <div class="two"><a class="btn g" role="link" aria-disabled="true" tabindex="-1" title="Coming soon">Google · <small data-i18n="soon">Coming soon</small></a><a class="btn g" role="link" aria-disabled="true" tabindex="-1" title="Coming soon">Apple · <small data-i18n="soon">Coming soon</small></a></div>
 <p class="foot"><span data-i18n="have"></span> <a href="login.html" data-i18n="signin"></a></p>
-<div class="note" id="demo" hidden role="status"><span>ℹ️</span><span data-i18n="demo"></span></div></form>
+<div class="note" id="demo" hidden role="status"><span>ℹ️</span><span><span data-i18n="demo"></span> <a href="onboarding.html" data-i18n="cont"></a> →</span></div></form>
 <script>document.addEventListener("DOMContentLoaded",()=>{
  const pw=document.getElementById("pw");
  pw.oninput=()=>{const v=pw.value;document.getElementById("q1").classList.toggle("ok",v.length>=8);document.getElementById("q2").classList.toggle("ok",/[A-Za-z]/.test(v)&&/\d/.test(v));document.getElementById("q3").classList.toggle("ok",v.length>0&&!/\s/.test(v))};
