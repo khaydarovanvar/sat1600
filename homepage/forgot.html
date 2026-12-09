@@ -1,15 +1,27 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>SAT1600 Password Reset</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@600;700;800&display=swap">
-<link rel="stylesheet" href="auth.css"><script src="auth.js"></script></head><body>
-<div class="shell"><aside class="side"><a class="logo" href="index.html" aria-label="SAT1600 home"><img src="assets/penguin-head.webp" alt="" width="40" height="40"><span>SAT<b>1600</b></span></a><h1 data-i18n="fp_left"></h1><p data-i18n="fp_left2"></p><img class="pg" src="assets/penguin.webp" alt="" width="300" height="410"></aside>
-<main class="main"><div class="top"><select id="topLang" aria-label="Language"><option value="en">EN · English</option><option value="ru">RU · Русский</option><option value="uz">UZ · Oʻzbekcha</option></select></div><form class="card" id="f" novalidate><h2 data-i18n="fp_title"></h2><p class="sub" data-i18n="fp_sub"></p>
-<label class="f" for="email" data-i18n="email"></label><div class="in"><input id="email" type="email" autocomplete="email" data-ph="email_ph"></div><p class="err" id="email-e" role="alert"></p>
-<button class="btn p" type="submit" data-i18n="send"></button>
-<div class="note" id="sent" hidden role="status"><span>✓</span><span data-i18n="fp_note"></span></div>
-<div class="note" id="demo" hidden><span>ℹ️</span><span data-i18n="demo"></span></div>
-<p class="foot"><a href="login.html">← <span data-i18n="back_login"></span></a></p></form>
-<script>document.addEventListener("DOMContentLoaded",()=>{
- document.getElementById("f").onsubmit=e=>{e.preventDefault();const em=document.getElementById("email");
-  const ok=okEmail(em.value.trim());fieldErr(em,ok?"":t("e_email"));document.getElementById("sent").hidden=!ok;document.getElementById("demo").hidden=!ok;if(!ok)em.focus()}});</script></main></div></body></html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>SAT1600 — Reset password</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap">
+<link rel="icon" href="assets/logo.webp">
+<link rel="stylesheet" href="app.css">
+<script src="app.js"></script>
+</head>
+<body>
+<main class="auth"><div class="auth-box"><aside class="auth-side"><a class="logo" href="index.html" aria-label="SAT1600 home"><img src="assets/logo.webp" alt="" width="38" height="38">SAT1600</a><h1 data-t="fp_side"></h1><p class="lead" data-t="fp_side_s"></p>
+<img class="mascot" src="assets/m-glasses.webp" alt="" width="299" height="435"></aside><section class="auth-main"><div class="auth-top"><div data-langmenu></div></div><form id="f" novalidate><h2 data-t="fp_t"></h2><p class="sub" data-t="fp_s"></p>
+<div class="field"><label for="email" data-t="email"></label><div class="inp"><i data-ic="mail"></i><input id="email" type="email" autocomplete="email" data-tp="email_ph" aria-describedby="email-e"></div><p class="err" id="email-e" role="alert"></p></div>
+<button class="btn btn-p btn-block btn-lg" type="submit" style="margin-top:18px" data-t="send"></button>
+<div class="note" id="ok" hidden role="status" style="margin-top:16px"><i data-ic="checkO"></i><div><span data-t="fp_ok"></span><br><small style="color:var(--ink-2)" data-t="fp_prev"></small></div></div>
+<p class="foot-link"><a href="login.html"><span aria-hidden="true">← </span><span data-t="back_login"></span></a></p></form></section></div></main>
+<script>
+document.addEventListener("DOMContentLoaded",()=>{
+ const f=document.getElementById("f"),em=document.getElementById("email");
+ f.addEventListener("submit",e=>{e.preventDefault();const ok=SAT.okEmail(em.value);SAT.fieldErr(em,ok?"":SAT.t("e_email"));
+  document.getElementById("ok").hidden=!ok;if(!ok)em.focus()});
+});</script>
+</body>
+</html>

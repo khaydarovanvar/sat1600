@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>SAT1600 — Study routine</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap">
+<link rel="icon" href="assets/logo.webp">
+<link rel="stylesheet" href="app.css">
+<script src="app.js"></script>
+</head>
+<body class="ghost-bg">
+<header class="appbar"><div class="wrap"><a class="logo" href="index.html" aria-label="SAT1600 home"><img src="assets/logo.webp" alt="" width="38" height="38">SAT1600</a><nav class="appnav" aria-label="Main"><a href="index.html" data-t="nav_home">Home</a><a href="index.html#path" data-t="nav_learn">Learn</a><a href="index.html#path" data-t="nav_practice">Practice</a><a href="index.html#features" data-t="nav_mock">Mock Tests</a><a href="index.html#features" data-t="nav_bank">Question Bank</a></nav><div data-langmenu></div><div style="position:relative"><button class="iconbtn" type="button" data-popbtn="pop-n" aria-expanded="false" data-ta="notif"><i data-ic="bell"></i></button><div class="pop" id="pop-n" hidden><b data-t="notif">Notifications</b><span data-t="notif_empty"></span></div></div><div style="position:relative"><button class="avatar" type="button" data-popbtn="pop-p" aria-expanded="false" data-ta="profile"><i data-ic="userF"></i></button><div class="pop" id="pop-p" hidden><b data-t="profile_t">Preview account</b><span data-t="profile_d"></span></div></div></div></header>
+<main class="ob"><div class="wrap"><ol class="stepper" aria-label="Setup progress"><li class="done"><span class="n"><i data-ic="check"></i><span class="sr">1</span></span><span data-t="s_goal"></span></li><li class="done"><span class="n"><i data-ic="check"></i><span class="sr">2</span></span><span data-t="s_date"></span></li><li class="cur" aria-current="step"><span class="n">3</span><span data-t="s_routine"></span></li><li><span class="n">4</span><span data-t="s_diag"></span></li></ol><div class="ob-shell">
+<div class="ob-head"><h1 data-t="rt_t"></h1><p data-t="rt_s"></p></div>
+<div class="ob-grid" style="grid-template-columns:minmax(0,1.5fr) minmax(0,.5fr)">
+ <div>
+  <fieldset style="border:0;padding:0;margin:0"><legend class="lbl"><span data-t="days_t"></span><span class="tip" tabindex="0"><i data-ic="info"></i><span data-t="days_i"></span></span></legend>
+   <div class="days" id="days"></div>
+   <div class="legend"><span id="ls"></span><span class="rest" id="lr"></span></div><p class="err" id="days-e" role="alert"></p></fieldset>
+  <fieldset class="block" style="border:0;padding:0;margin-top:22px"><legend class="lbl"><span data-t="time_t"></span><span class="tip" tabindex="0"><i data-ic="info"></i><span data-t="time_i"></span></span></legend>
+   <div class="days" id="mins"></div></fieldset>
+  <div class="block inline"><label class="lbl" for="rt" style="margin:0" data-t="pref_rem"></label><select class="sel" id="rt" style="min-width:160px"></select></div>
+  <div class="weekly"><i data-ic="cal"></i><div><b data-t="weekly"></b><span id="wf"></span><em id="wt"></em></div></div>
+ </div>
+ <img class="ob-mascot" src="assets/m-cheer.webp" alt="" width="361" height="424" style="width:190px;justify-self:center;align-self:end">
+</div>
+<div class="ob-foot"><a class="btn btn-o" href="exam-date.html"><i data-ic="arrowL"></i><span data-t="back"></span></a><a class="btn btn-p" href="diagnostic.html" id="go"><span data-t="cont"></span><i data-ic="arrowR"></i></a></div>
+</div></div></main>
+<script>function timeOpts(sel,val){const fmt=new Intl.DateTimeFormat(SAT.locale(),{hour:"numeric",minute:"2-digit"});sel.innerHTML="";
+ for(let h=6;h<=23;h++)for(const m of [0,30]){const v=String(h).padStart(2,"0")+":"+(m?"30":"00");const o=document.createElement("option");o.value=v;o.textContent=fmt.format(new Date(2000,0,1,h,m));sel.appendChild(o)}
+ sel.value=val||"19:00"}
+document.addEventListener("DOMContentLoaded",()=>{
+ const s=SAT.setup(),days=document.getElementById("days"),mins=document.getElementById("mins"),rt=document.getElementById("rt");
+ let chosen=Array.isArray(s.studyDays)?s.studyDays:[1,2,3,4,5],per=s.minutes||45;
+ function build(){const loc=SAT.locale();days.innerHTML="";
+  [1,2,3,4,5,6,0].forEach(d=>{const ref=new Date(2024,0,7+d);const lab=document.createElement("label");lab.className="chip";
+   lab.innerHTML='<input type="checkbox" value="'+d+'"'+(chosen.includes(d)?" checked":"")+'><span>'+new Intl.DateTimeFormat(loc,{weekday:"short"}).format(ref)+SAT.icon("check")+'</span>';
+   lab.querySelector("input").setAttribute("aria-label",new Intl.DateTimeFormat(loc,{weekday:"long"}).format(ref));days.appendChild(lab)});
+  mins.innerHTML="";[30,45,60,90,120].forEach(m=>{const lab=document.createElement("label");lab.className="chip solid";
+   lab.innerHTML='<input type="radio" name="m" value="'+m+'"'+(m===per?" checked":"")+'><span>'+m+" "+SAT.t("min")+'</span>';mins.appendChild(lab)});
+  days.querySelectorAll("input").forEach(i=>i.addEventListener("change",upd));mins.querySelectorAll("input").forEach(i=>i.addEventListener("change",upd));upd()}
+ function upd(){chosen=[...days.querySelectorAll("input:checked")].map(i=>+i.value);per=+(mins.querySelector("input:checked")||{value:45}).value;
+  const n=chosen.length,r=7-n;
+  document.getElementById("ls").textContent=n===1?SAT.t("leg_study1"):SAT.t("leg_study",{n});
+  document.getElementById("lr").textContent=r===1?SAT.t("leg_rest1"):SAT.t("leg_rest",{n:r});
+  document.getElementById("wf").textContent=n===1?SAT.t("weekly_f1",{m:per}):SAT.t("weekly_f",{d:n,m:per});
+  document.getElementById("wt").textContent=SAT.t("per_week",{n:n*per});
+  document.getElementById("days-e").textContent=n?"":SAT.t("need_day");
+  if(n)SAT.setup({studyDays:chosen,minutes:per,studyReminder:rt.value})}
+ rt.addEventListener("change",upd);
+ document.getElementById("go").addEventListener("click",e=>{if(!chosen.length){e.preventDefault();document.getElementById("days-e").textContent=SAT.t("need_day");days.querySelector("input").focus()}});
+ document.addEventListener("langchange",()=>{const v=rt.value;timeOpts(rt,v);build()});
+ timeOpts(rt,s.studyReminder||s.reminderTime);build();
+});</script>
+</body>
+</html>
