@@ -7,5 +7,5 @@ export default defineConfig({
   base: "./",
   plugins: [react()],
   resolve: { alias: { "@": path.resolve(__dirname, "src") } },
-  build: { outDir: "dist", chunkSizeWarningLimit: 900 },
+  build: { outDir: "dist", chunkSizeWarningLimit: 900, manifest: "sat-manifest.json" },
 });

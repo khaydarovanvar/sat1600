@@ -1,7 +1,7 @@
 /* Graphing tool used in the exam workspace (AI-03) and the graphing coach (AI-12).
    It plots what the student types. It is not Desmos: the official Desmos calculator needs a Desmos licence. */
 import { useEffect, useMemo, useRef, useState } from "react";
-import { Minus, Plus, RotateCcw, X } from "lucide-react";
+import { Minus, Plus, RotateCcw, X as XIcon } from "lucide-react";
 import { compile, extrema, fmtNum, roots } from "@/lib/expr";
 import { useT } from "@/lib/hooks";
 import { cn } from "@/lib/utils";
@@ -87,7 +87,7 @@ export function Grapher({ exprs, onChange, onPoints, className, compact }: {
               <input value={ex} onChange={(e) => onChange(exprs.map((x, k) => (k === i ? e.target.value : x)))} aria-label={t("g_expr_n", { n: i + 1 })} spellCheck={false} autoComplete="off"
                 placeholder={t("g_ph")} className={cn("h-9 min-w-0 flex-1 rounded-lg border bg-white px-2.5 font-mono text-[13px]", ex.trim() && !c.ok ? "border-err" : "border-line-2")} />
               {c.ok && !c.usesX && <span className="shrink-0 font-mono text-[13px] font-bold">= {fmtNum(c.f(0))}</span>}
-              <button type="button" onClick={() => onChange(exprs.filter((_, k) => k !== i))} aria-label={t("g_remove", { n: i + 1 })} className="grid size-7 shrink-0 place-items-center rounded-md text-ink-2 hover:bg-mint"><X className="size-4" /></button>
+              <button type="button" onClick={() => onChange(exprs.filter((_, k) => k !== i))} aria-label={t("g_remove", { n: i + 1 })} className="grid size-7 shrink-0 place-items-center rounded-md text-ink-2 hover:bg-mint"><XIcon className="size-4" /></button>
             </li>
           );
         })}

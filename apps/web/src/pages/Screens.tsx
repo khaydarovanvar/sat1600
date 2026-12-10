@@ -16,6 +16,8 @@ export const SCREENS: [string, string, string][] = [
   ["W-S19", "Explanation & AI Tutor", "/solution"], ["W-S20", "Mistake Review", "/mistakes"], ["W-S21", "Bookmarks", "/bookmarks"], ["W-S22", "Study Planner", "/planner"],
   ["W-S23", "Mock Test Selection", "/mock-tests"], ["W-S24", "Digital SAT Mock Test", "/mock-test/math"], ["W-S25", "Mock Test Results", "/mock-results"],
   ["W-S26", "Vocabulary", "/vocabulary"], ["W-S27", "Flashcards", "/flashcards"], ["W-S28", "Progress Analytics", "/analytics"], ["W-S38", "Profile", "/profile"], ["W-S39", "Settings", "/settings"],
+  ["W-S40", "Subscription", "/subscription"], ["W-S41", "Notifications", "/notifications"], ["W-S42", "Install / Offline Library", "/offline"],
+  ["W-S43", "Edit Profile", "/profile/edit"], ["W-S44", "Offline Downloads", "/downloads"],
 ];
 
 export default function Screens() {
@@ -25,7 +27,7 @@ export default function Screens() {
   return (
     <main className="mx-auto max-w-[1180px] px-5 py-7">
       <div className="flex items-center justify-between gap-3"><Logo /><LanguageMenu /></div>
-      <h1 className="mt-6 text-[30px] font-extrabold">Screens W-S01 to W-S28, W-S38, W-S39</h1>
+      <h1 className="mt-6 text-[30px] font-extrabold">Screens W-S01 to W-S28, W-S38 to W-S44</h1>
       <p className="mt-1.5 text-ink-2">Built with React, TypeScript, Tailwind CSS and shadcn/ui. Open any screen, or follow the full flow from the landing page.</p>
       <Card className="mt-5 flex flex-wrap items-center gap-3 p-5">
         <span className="flex-1">Try the app screens with demo numbers{E.isSample() ? " (sample data is on)" : ""}:</span>
@@ -35,7 +37,7 @@ export default function Screens() {
       <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
         {SCREENS.map(([id, name, to], i) => (
           <Link key={id} to={to} className="flex items-center gap-3.5 rounded-2xl border border-line bg-white p-4 shadow-card transition hover:-translate-y-0.5 hover:border-green">
-            <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-mint font-display text-[13px] font-extrabold text-green">{String(i < 28 ? i + 1 : i + 10).padStart(2, "0")}</span>
+            <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-mint font-display text-[13px] font-extrabold text-green">{String(i + 1).padStart(2, "0")}</span>
             <span><b className="block">{name}</b><small className="text-ink-2">{id}</small></span>
           </Link>
         ))}

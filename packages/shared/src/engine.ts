@@ -306,5 +306,17 @@ export type Engine = ReturnType<typeof createEngine>;
 export const pct = (x: number | null | undefined) => (x == null ? "–" : Math.round(x * 100) + "%");
 export const fmtClock = (s: number) => { s = Math.round(s); return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0"); };
 export const LOCALE: Record<string, string> = { en: "en-US", ru: "ru-RU", uz: "uz-Latn-UZ" };
-export const fmtDate = (d: Date | number | string, lang = "en", o: Intl.DateTimeFormatOptions = { month: "short", day: "numeric", year: "numeric" }) =>
-  new Intl.DateTimeFormat(LOCALE[lang] || "en-US", o).format(new Date(d));
+const UZ_MON = ["yan", "fev", "mar", "apr", "may", "iyun", "iyul", "avg", "sen", "okt", "noy", "dek"];
+const UZ_MON_L = ["yanvar", "fevral", "mart", "aprel", "may", "iyun", "iyul", "avgust", "sentabr", "oktabr", "noyabr", "dekabr"];
+const UZ_DAY = ["yakshanba", "dushanba", "seshanba", "chorshanba", "payshanba", "juma", "shanba"];
+/** Formats a date. Browsers lack Uzbek (Latin) month names, so those are filled in by hand. */
+export const fmtDate = (d: Date | number | string, lang = "en", o: Intl.DateTimeFormatOptions = { month: "short", day: "numeric", year: "numeric" }) => {
+  const x = new Date(d);
+  if (lang !== "uz") return new Intl.DateTimeFormat(LOCALE[lang] || "en-US", o).format(x);
+  return new Intl.DateTimeFormat("en-GB", { ...o, hourCycle: "h23" }).formatToParts(x).map((p) => {
+    if (p.type === "month" && (o.month === "short" || o.month === "long" || o.month === "narrow")) return (o.month === "long" ? UZ_MON_L : UZ_MON)[x.getMonth()];
+    if (p.type === "weekday") return o.weekday === "long" ? UZ_DAY[x.getDay()] : UZ_DAY[x.getDay()].slice(0, 2);
+    if (p.type === "dayPeriod") return "";
+    return p.value;
+  }).join("").replace(/\s+/g, " ").trim();
+};

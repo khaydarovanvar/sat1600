@@ -1,5 +1,6 @@
 /* W-S38 Profile */
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 import { toast } from "sonner";
 import { AtSign, Award, BarChart3, CheckCircle2, ClipboardList, Crown, Eye, Flame, Globe, Pencil, Shield, Target, User, Video } from "lucide-react";
 import { bySub, okNick, pct, secEst, type LessonState, type Privacy, type Subject } from "@sat1600/shared";
@@ -15,6 +16,7 @@ import { Label } from "@/components/ui/label";
 import { Switch } from "@/components/ui/switch";
 import { Dialog, DialogContent, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { cn } from "@/lib/utils";
+import { Avatar } from "@/components/account";
 
 export const privacy = (): Privacy => Object.assign({ show: true, prog: true, streak: true }, kv.get<Partial<Privacy>>("privacy", {}));
 export const nickOf = (name: string, nick?: string) => nick || name.toLowerCase().replace(/[^a-z0-9]+/g, "_").slice(0, 20) || "learner";
@@ -23,6 +25,7 @@ export default function Profile() {
   const { t } = useT();
   useTitle(t("pf_t"));
   const E = useEngine();
+  const nav = useNavigate();
   const u = E.user(), st = E.setup(), be = E.bestEstimate(), sk = E.streak(), atts = E.allAttempts(), p = privacy(), bs = bySub(atts);
   const lc = Object.values(kv.get<Record<string, LessonState>>("les", {})).filter((x) => x.done).length;
   const nm = u.name || t("student"), nick = nickOf(nm, u.nick), ini = (nm.trim()[0] || "S").toUpperCase();
@@ -39,10 +42,10 @@ export default function Profile() {
         <div className="grid min-w-0 gap-4">
           <Card className="p-6">
             <div className="flex flex-wrap items-center gap-4">
-              <div className="grid size-20 shrink-0 place-items-center rounded-full bg-green font-display text-3xl font-extrabold text-white">{ini}</div>
+              <Avatar name={nm} src={u.avatar} size={80} />
               <div className="min-w-0 flex-1"><div className="flex flex-wrap items-center gap-2.5"><h2 className="font-display text-2xl font-extrabold">{nm}</h2><Badge>{t("student")}</Badge></div>
                 <p className="text-ink-2">@{nick} · {t("learner")}</p></div>
-              <Button variant="outline" size="sm" onClick={() => { setFn(u.name || ""); setFk(u.nick || nick); setErr(""); setEdit(true); }}><Pencil />{t("edit_pf")}</Button>
+              <Button variant="outline" size="sm" onClick={() => nav("/profile/edit")}><Pencil />{t("edit_pf")}</Button>
             </div>
             <Grid cols={4} className="mt-5">
               <StatCard icon={<Target />} label={t("k_target")} value={st.target || "–"} />
@@ -72,7 +75,7 @@ export default function Profile() {
           <Card><CardHeader><CardTitle><Eye />{t("pub_prev")}</CardTitle></CardHeader>
             <CardContent>
               {p.show ? <>
-                <div className="flex items-center gap-3 rounded-xl bg-canvas p-3"><div className="grid size-11 place-items-center rounded-full bg-green font-display font-extrabold text-white">{ini}</div><div><b>@{nick}</b><small className="block text-ink-2">{t("learner")}</small></div></div>
+                <div className="flex items-center gap-3 rounded-xl bg-canvas p-3"><Avatar name={nm} src={u.avatar} size={44} /><div><b>@{nick}</b><small className="block text-ink-2">{t("learner")}</small></div></div>
                 <div className="mt-2.5 flex flex-wrap gap-2">
                   {p.prog && <><Badge><Target />{t("target_t")}: {st.target || "–"}</Badge><Badge><Crown />{t("est_s")}: {be ? be.v : "–"}</Badge></>}
                   {p.streak && <Badge variant="warn"><Flame />{streakTxt}</Badge>}

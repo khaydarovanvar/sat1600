@@ -2,8 +2,10 @@ import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { Link, NavLink, Outlet, useLocation, useNavigate } from "react-router-dom";
 import {
   Bell, Bookmark, BookOpen, Bot, CalendarDays, ClipboardList, Crown, Home, Info, LayoutGrid, Layers, LineChart, LogOut,
-  Menu, PanelLeftClose, PanelLeftOpen, Search, Settings, Target, Type, User, XCircle,
+  Menu, PanelLeftClose, PanelLeftOpen, Search, Settings, Target, Type, User, XCircle, CloudDownload,
 } from "lucide-react";
+import { markRead, notices, readMap } from "@sat1600/shared";
+import { Avatar, useNoticeText, useWhen } from "@/components/account";
 import { LESSONS, SKILL, VOCAB } from "@sat1600/shared";
 import { cn } from "@/lib/utils";
 import { useT } from "@/lib/hooks";
@@ -30,7 +32,8 @@ const SIDE: Item[] = [
   { to: "/mistakes", icon: <XCircle />, key: "nav_mistakes" },
   null,
   { to: "/profile", icon: <User />, key: "nav_profile" },
-  { to: "#", icon: <Crown />, key: "nav_sub", soon: true },
+  { to: "/subscription", icon: <Crown />, key: "nav_sub" },
+  { to: "/offline", icon: <CloudDownload />, key: "nav_offline" },
   { to: "/settings", icon: <Settings />, key: "nav_settings" },
 ];
 const TOP = [
@@ -45,6 +48,8 @@ function section(path: string, search: string) {
   if (path.startsWith("/mock")) return "/mock-tests";
   if (path === "/flashcards") return "/vocabulary";
   if (path === "/results") return "/dashboard";
+  if (path === "/downloads") return "/offline";
+  if (path.startsWith("/profile")) return "/profile";
   return path;
 }
 
@@ -108,6 +113,34 @@ function GlobalSearch() {
   );
 }
 
+function BellMenu() {
+  const { t } = useT();
+  const E = useEngine();
+  const nav = useNavigate();
+  const when = useWhen(), text = useNoticeText();
+  const [open, setOpen] = useState(false);
+  const all = notices(E), read = readMap(E), unread = all.filter((n) => !read[n.id]).length;
+  return (
+    <Popover open={open} onOpenChange={setOpen}>
+      <PopoverTrigger asChild>
+        <Button variant="ghost" size="icon" className="relative" aria-label={unread ? `${t("notif")}, ${t("nt_count", { n: unread })}` : t("notif")}>
+          <Bell className="!size-5" />
+          {unread > 0 && <span className="absolute right-1 top-1 grid min-w-[18px] place-items-center rounded-full bg-err px-1 text-[10px] font-bold leading-[18px] text-white" aria-hidden>{unread > 9 ? "9+" : unread}</span>}
+        </Button>
+      </PopoverTrigger>
+      <PopoverContent align="end" className="w-[340px] p-2">
+        <b className="block px-2 pb-1.5 pt-1">{t("notif")}</b>
+        {all.length ? all.slice(0, 4).map((n) => { const x = text(n); return (
+          <button key={n.id} type="button" onClick={() => { markRead(E, [n.id]); setOpen(false); nav(n.to); }} className="flex w-full items-start gap-2 rounded-lg px-2 py-2 text-left hover:bg-mint">
+            <span className={cn("mt-1.5 size-2 shrink-0 rounded-full", read[n.id] ? "bg-transparent" : "bg-green")} aria-hidden />
+            <span className="min-w-0"><span className="block truncate text-sm font-semibold">{x.title}</span><small className="text-xs text-ink-2">{when(n.at)}</small></span>
+          </button>); }) : <p className="px-2 py-1 text-sm text-ink-2">{t("notif_empty")}</p>}
+        <Link to="/notifications" onClick={() => setOpen(false)} className="mt-1 block rounded-lg px-2 py-2 text-center text-sm font-semibold text-green hover:bg-mint">{t("nt_all")}</Link>
+      </PopoverContent>
+    </Popover>
+  );
+}
+
 export function AppShell() {
   const { t, lang } = useT();
   const e = useEngine();
@@ -146,13 +179,10 @@ export function AppShell() {
           </span>
         )}
         <LanguageMenu className={cn(!e.isSample() && "max-md:ml-auto")} />
-        <Popover>
-          <PopoverTrigger asChild><Button variant="ghost" size="icon" aria-label={t("notif")}><Bell className="!size-5" /></Button></PopoverTrigger>
-          <PopoverContent><b className="block">{t("notif")}</b><p className="mt-1 text-sm text-ink-2">{t("notif_empty")}</p></PopoverContent>
-        </Popover>
+        <BellMenu />
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
-            <button type="button" aria-label={t("profile")} className="grid size-10 shrink-0 place-items-center rounded-full bg-green font-display text-base font-extrabold text-white">{initial}</button>
+            <button type="button" aria-label={t("profile")} className="shrink-0 rounded-full">{u.avatar ? <Avatar name={name} src={u.avatar} size={40} /> : <span className="grid size-10 place-items-center rounded-full bg-green font-display text-base font-extrabold text-white">{initial}</span>}</button>
           </DropdownMenuTrigger>
           <DropdownMenuContent>
             <DropdownMenuLabel>{name}<small className="block font-normal text-ink-2">{t("u_local")}</small></DropdownMenuLabel>

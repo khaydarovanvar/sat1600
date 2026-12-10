@@ -28,6 +28,11 @@ const Flashcards = lazy(() => import("@/pages/app/Flashcards"));
 const Analytics = lazy(() => import("@/pages/app/Analytics"));
 const Profile = lazy(() => import("@/pages/app/Profile"));
 const Settings = lazy(() => import("@/pages/app/Settings"));
+const Subscription = lazy(() => import("@/pages/account/Subscription"));
+const Notifications = lazy(() => import("@/pages/account/Notifications"));
+const OfflineLibrary = lazy(() => import("@/pages/account/OfflineLibrary"));
+const EditProfile = lazy(() => import("@/pages/account/EditProfile"));
+const Downloads = lazy(() => import("@/pages/account/Downloads"));
 const Screens = lazy(() => import("@/pages/Screens"));
 
 /** ?sample=1 loads the clearly labelled sample data once, then removes the parameter. */
@@ -81,6 +86,11 @@ const router = createHashRouter([
           { path: "/analytics", element: <Analytics /> },
           { path: "/profile", element: <Profile /> },
           { path: "/settings", element: <Settings /> },
+          { path: "/subscription", element: <Subscription /> },
+          { path: "/notifications", element: <Notifications /> },
+          { path: "/offline", element: <OfflineLibrary /> },
+          { path: "/profile/edit", element: <EditProfile /> },
+          { path: "/downloads", element: <Downloads /> },
         ],
       },
       { path: "*", element: <Navigate to="/" replace /> },
