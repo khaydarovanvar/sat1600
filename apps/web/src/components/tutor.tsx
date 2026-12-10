@@ -1,0 +1,61 @@
+/* Tutor pieces shared by Question Review (AI-07) and AI Practice (AI-09).
+   No AI server is connected: every answer is built from the question's verified solution, and says so. */
+import { AlertTriangle, CheckCircle2, Info } from "lucide-react";
+import type { AiMsg, Question } from "@sat1600/shared";
+import { useT } from "@/lib/hooks";
+import { LETTERS } from "@/components/common";
+import { MathText } from "@/components/MathText";
+
+/** A solution is usable only if it has steps and the keyed answer exists. Otherwise we show a content issue, never an invented solution. */
+export const verified = (q: Question) => q.steps.length > 0 && q.answer >= 0 && q.answer < q.choices.length;
+export const hintCount = (q: Question) => Math.max(1, q.steps.length - 1);
+
+export function ContentIssue({ onReport }: { onReport?: () => void }) {
+  const { t } = useT();
+  return (
+    <div className="rounded-xl border border-warn-line bg-warn-bg p-4 text-sm" role="status">
+      <b className="flex items-center gap-2"><AlertTriangle className="size-4 text-gold" />{t("tu_issue_t")}</b>
+      <p className="mt-1">{t("tu_issue_d")}</p>
+      {onReport && <button type="button" className="mt-2 font-semibold text-green hover:underline" onClick={onReport}>{t("hp_report")}</button>}
+    </div>
+  );
+}
+
+export function Steps({ q }: { q: Question }) {
+  const { t } = useT();
+  return (
+    <>
+      <ol className="grid gap-2.5">
+        {q.steps.map((s, k) => (
+          <li key={k} className="flex gap-2.5"><span className="grid size-6 shrink-0 place-items-center rounded-full bg-green text-xs font-bold text-white">{k + 1}</span><MathText text={s} className="min-w-0" /></li>
+        ))}
+      </ol>
+      <p className="mt-3 flex items-start gap-2 rounded-xl bg-mint p-3"><CheckCircle2 className="mt-0.5 size-4 shrink-0 text-green" /><span><b>{t("final")}:</b> {LETTERS[q.answer]}) <MathText text={q.choices[q.answer]} /></span></p>
+    </>
+  );
+}
+
+export function WhyOthers({ q, picked }: { q: Question; picked?: number }) {
+  const { t } = useT();
+  return (
+    <ul className="grid gap-2">
+      {q.choices.map((c, k) => k === q.answer ? null : (
+        <li key={k} className="rounded-lg border border-line p-2.5">
+          <b className="flex flex-wrap items-center gap-2">{LETTERS[k]}) <MathText text={c} />{picked === k && <span className="rounded-full bg-err-bg px-2 py-0.5 text-[11px] text-err">{t("your_ans")}</span>}</b>
+          <span className="mt-0.5 block text-ink-2">{q.whyWrong?.[k] ? <MathText text={q.whyWrong[k]} /> : t("wrong_gen")}</span>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+/** One tutor reply, grounded in the verified solution. */
+export function Reply({ m, q, picked }: { m: AiMsg; q: Question; picked?: number }) {
+  const { t } = useT();
+  if (m.kind === "hint") return <div><b className="text-purple-ink">{t("tu_hint_n", { n: (m.n ?? 0) + 1 })}</b><MathText as="p" text={q.steps[m.n ?? 0]} className="mt-1" /></div>;
+  if (m.kind === "explain") return <div><b>{t("key_idea")}</b><MathText as="p" text={q.steps[q.steps.length - 1]} className="mt-1" /></div>;
+  if (m.kind === "steps") return <Steps q={q} />;
+  if (m.kind === "why") return <WhyOthers q={q} picked={picked} />;
+  if (m.kind === "off") return <div><p className="flex items-start gap-1.5"><Info className="mt-0.5 size-4 shrink-0 text-purple" />{t("tu_off")}</p></div>;
+  return <p>{m.text}</p>;
+}

@@ -49,6 +49,7 @@ function section(path: string, search: string) {
   if (path.startsWith("/practice")) return search.includes("view=bank") ? "/practice?view=bank" : "/practice";
   if (path.startsWith("/mock") || path.startsWith("/exam")) return "/mock-lobby";
   if (path.startsWith("/support")) return "/help";
+  if (path.startsWith("/ai-practice")) return "/practice";
   if (path === "/flashcards") return "/vocabulary";
   if (path === "/results") return "/dashboard";
   if (path === "/downloads") return "/offline";
