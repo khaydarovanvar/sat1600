@@ -120,7 +120,7 @@ export default function ExamAnalysis() {
         </TabsContent>
 
         <TabsContent value="m" className="mt-4">
-          <Card className="min-w-0"><CardHeader><CardTitle>{t("an_tab_m")}</CardTitle><p className="text-sm text-ink-2">{t("an_m_d")}</p></CardHeader><CardContent>
+          <Card className="min-w-0"><CardHeader className="flex-row flex-wrap items-start justify-between gap-3 space-y-0"><div><CardTitle>{t("an_tab_m")}</CardTitle><p className="mt-1 text-sm text-ink-2">{t("an_m_d")}</p></div><Button variant="outline" size="sm" asChild><Link to="/mistake-intel">{t("mi_t")}<ArrowRight /></Link></Button></CardHeader><CardContent>
             {wrong.length ? <ul className="grid gap-2">{cats.map(({ r, cat, by }) => (
               <li key={r.id} className="flex flex-wrap items-center gap-3 rounded-xl border border-line p-3 text-sm">
                 <b className="w-12">{label(r)}</b><span className="min-w-0 flex-1">{SKILL[r.skill]?.name}<small className="block text-xs text-ink-2">{t("d_" + r.domain)} · {sec(r.ms)}</small></span>
@@ -143,7 +143,7 @@ export default function ExamAnalysis() {
                 </div>
                 <p className="mt-1.5 text-xs text-ink-2">{t("an_pace_split", { a: b("ok"), b: b("slow"), c: b("over") })}</p></div>); })}
           </CardContent></Card>
-          <Card className="min-w-0"><CardHeader><CardTitle>{t("an_slowest")}</CardTitle></CardHeader><CardContent>
+          <Card className="min-w-0"><CardHeader className="flex-row flex-wrap items-center justify-between gap-3 space-y-0"><CardTitle>{t("an_slowest")}</CardTitle><Button variant="outline" size="sm" asChild><Link to={`/time-analysis${q}`}>{t("tm_t")}<ArrowRight /></Link></Button></CardHeader><CardContent>
             {rep.slowest.length ? <ul className="grid gap-2 text-sm">{rep.slowest.map((r) => <li key={r.id} className="flex items-center gap-2"><Link to={qLink(r)} className="w-12 font-bold text-green hover:underline">{label(r)}</Link><span className="flex-1">{SKILL[r.skill]?.name}</span><b>{sec(r.ms)}</b>{r.st === "ok" ? <CheckCircle2 className="size-4 text-green" /> : r.st === "bad" ? <XCircle className="size-4 text-err" /> : <Circle className="size-4 text-ink-2" />}</li>)}</ul>
               : <p className="text-sm text-ink-2">{t("an_no_time")}</p>}</CardContent></Card>
         </TabsContent>

@@ -49,7 +49,10 @@ function section(path: string, search: string) {
   if (path.startsWith("/practice")) return search.includes("view=bank") ? "/practice?view=bank" : "/practice";
   if (path.startsWith("/mock") || path.startsWith("/exam")) return "/mock-lobby";
   if (path.startsWith("/support")) return "/help";
-  if (path.startsWith("/ai-practice")) return "/practice";
+  if (path.startsWith("/ai-practice") || path === "/similar") return "/practice";
+  if (path === "/mistake-intel") return "/mistakes";
+  if (path === "/time-analysis") return "/analytics";
+  if (path === "/graph-coach") return "/solution";
   if (path === "/flashcards") return "/vocabulary";
   if (path === "/results") return "/dashboard";
   if (path === "/downloads") return "/offline";
