@@ -2,25 +2,63 @@
 import { useEffect, useState, type ReactNode } from "react";
 import { Link, Outlet, useLocation } from "react-router-dom";
 import { toast } from "sonner";
-import { ArrowLeft, BookOpen, Clapperboard, FileQuestion, FolderTree, Info, LayoutDashboard, Lock, Menu, PanelLeftClose, PanelLeftOpen, ShieldCheck, Users } from "lucide-react";
-import { adminState, can, ROLES, saveAdmin, type AdminRole, type Perm } from "@sat1600/shared";
+import { ArrowLeft, BarChart3, BookmarkPlus, BookOpen, Clapperboard, ClipboardList, CreditCard, FileQuestion, FolderTree, Home, Info, Languages, LayoutDashboard, Lock, Menu, PanelLeftClose, PanelLeftOpen, ShieldCheck, Users } from "lucide-react";
+import { adminState, can, ROLES, saveAdmin, saveView, type AdminRole, type Perm } from "@sat1600/shared";
 import { useT } from "@/lib/hooks";
 import { kv, useEngine } from "@/lib/store";
 import { LanguageMenu } from "@/components/common";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
-import { Dialog, DialogTitle, SheetContent } from "@/components/ui/dialog";
+import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, SheetContent } from "@/components/ui/dialog";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { cn } from "@/lib/utils";
 
 export const ADMIN_NAV: { to: string; key: string; icon: ReactNode; perm: Perm }[] = [
+  { to: "/admin/center", key: "adn_center", icon: <Home />, perm: "dash.view" },
   { to: "/admin", key: "adn_dash", icon: <LayoutDashboard />, perm: "dash.view" },
   { to: "/admin/students", key: "adn_students", icon: <Users />, perm: "students.view" },
   { to: "/admin/questions", key: "adn_questions", icon: <FileQuestion />, perm: "content.view" },
   { to: "/admin/courses", key: "adn_courses", icon: <FolderTree />, perm: "content.view" },
   { to: "/admin/lessons", key: "adn_lessons", icon: <BookOpen />, perm: "content.view" },
   { to: "/admin/videos", key: "adn_videos", icon: <Clapperboard />, perm: "content.view" },
+  { to: "/admin/translations", key: "adn_translations", icon: <Languages />, perm: "content.view" },
+  { to: "/admin/mock-tests", key: "adn_mocks", icon: <ClipboardList />, perm: "content.view" },
+  { to: "/admin/subscriptions", key: "adn_subs", icon: <CreditCard />, perm: "billing.view" },
+  { to: "/admin/analytics", key: "adn_analytics", icon: <BarChart3 />, perm: "analytics.view" },
 ];
+/** The permission needed to open an admin path (used for saved views and alerts). */
+export const pathPerm = (path: string): Perm => {
+  const p = path.split("?")[0];
+  return [...ADMIN_NAV].sort((a, b) => b.to.length - a.to.length).find((x) => p === x.to || p.startsWith(x.to + "/"))?.perm || "dash.view";
+};
+
+/** Saves the current page with its filters as a named view (shown in the Admin Center). */
+export function SaveViewButton() {
+  const { t } = useT();
+  const E = useEngine();
+  const loc = useLocation();
+  const [open, setOpen] = useState(false), [name, setName] = useState(""), [err, setErr] = useState("");
+  const go = () => {
+    if (name.trim().length < 3) { setErr(t("acn_e_view")); return; }
+    saveView(E, name, loc.pathname + loc.search); setOpen(false); toast.success(t("acn_view_saved"));
+  };
+  return (
+    <>
+      <Button variant="outline" onClick={() => { setName(""); setErr(""); setOpen(true); }}><BookmarkPlus />{t("acn_save_view")}</Button>
+      <Dialog open={open} onOpenChange={setOpen}>
+        <DialogContent>
+          <DialogHeader><DialogTitle>{t("acn_save_view")}</DialogTitle><DialogDescription>{t("acn_save_view_d")}</DialogDescription></DialogHeader>
+          <div className="grid gap-1.5"><Label htmlFor="svn">{t("acn_view_name")}</Label>
+            <Input id="svn" value={name} maxLength={60} onChange={(e) => { setName(e.target.value); setErr(""); }} onKeyDown={(e) => e.key === "Enter" && go()} aria-invalid={!!err} aria-describedby={err ? "svne" : undefined} />
+            {err && <p id="svne" className="text-sm text-err">{err}</p>}</div>
+          <DialogFooter><Button variant="outline" onClick={() => setOpen(false)}>{t("cancel")}</Button><Button onClick={go}>{t("save")}</Button></DialogFooter>
+        </DialogContent>
+      </Dialog>
+    </>
+  );
+}
 
 export function useAdmin() {
   const E = useEngine();
@@ -50,7 +88,7 @@ function Side({ mini, onNav }: { mini?: boolean; onNav?: () => void }) {
   return (
     <nav aria-label="Admin" className="flex flex-col gap-0.5 p-3">
       {ADMIN_NAV.filter((x) => ok(x.perm)).map((x) => {
-        const on = x.to === "/admin" ? loc.pathname === "/admin" : loc.pathname.startsWith(x.to);
+        const on = x.to === "/admin" ? loc.pathname === "/admin" : loc.pathname === x.to || loc.pathname.startsWith(x.to + "/");
         return (
           <Link key={x.to} to={x.to} onClick={onNav} aria-current={on ? "page" : undefined} title={mini ? t(x.key) : undefined}
             className={cn("flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-semibold text-ink no-underline hover:bg-mint [&_svg]:size-[18px] [&_svg]:text-ink-2",

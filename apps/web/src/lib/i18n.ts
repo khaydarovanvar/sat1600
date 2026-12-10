@@ -1,6 +1,6 @@
 import i18n from "i18next";
 import { initReactI18next } from "react-i18next";
-import { MESSAGES, type Lang } from "@sat1600/shared";
+import { MESSAGES, approvedUi, type Engine, type Lang } from "@sat1600/shared";
 import { kv } from "./store";
 
 export const LANGS: { code: Lang; short: string; name: string }[] = [
@@ -19,6 +19,12 @@ void i18n.use(initReactI18next).init({
   interpolation: { escapeValue: false, prefix: "{", suffix: "}" },
   returnNull: false,
 });
+
+/** Interface text approved in Translation Management (W-A08) replaces the built-in text in this browser. */
+export function applyApproved(E: Pick<Engine, "get">) {
+  for (const a of approvedUi(E as Engine)) i18n.addResource(a.l, "translation", a.key, a.text);
+}
+applyApproved({ get: kv.get } as Pick<Engine, "get">);
 
 function applyHtmlLang(l: string) {
   document.documentElement.lang = l === "uz" ? "uz-Latn" : l;
