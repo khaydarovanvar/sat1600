@@ -2,7 +2,7 @@
 import { useEffect, useState, type ReactNode } from "react";
 import { Link, Outlet, useLocation } from "react-router-dom";
 import { toast } from "sonner";
-import { ArrowLeft, Info, LayoutDashboard, Lock, Menu, PanelLeftClose, PanelLeftOpen, ShieldCheck, Users } from "lucide-react";
+import { ArrowLeft, BookOpen, Clapperboard, FileQuestion, FolderTree, Info, LayoutDashboard, Lock, Menu, PanelLeftClose, PanelLeftOpen, ShieldCheck, Users } from "lucide-react";
 import { adminState, can, ROLES, saveAdmin, type AdminRole, type Perm } from "@sat1600/shared";
 import { useT } from "@/lib/hooks";
 import { kv, useEngine } from "@/lib/store";
@@ -16,6 +16,10 @@ import { cn } from "@/lib/utils";
 export const ADMIN_NAV: { to: string; key: string; icon: ReactNode; perm: Perm }[] = [
   { to: "/admin", key: "adn_dash", icon: <LayoutDashboard />, perm: "dash.view" },
   { to: "/admin/students", key: "adn_students", icon: <Users />, perm: "students.view" },
+  { to: "/admin/questions", key: "adn_questions", icon: <FileQuestion />, perm: "content.view" },
+  { to: "/admin/courses", key: "adn_courses", icon: <FolderTree />, perm: "content.view" },
+  { to: "/admin/lessons", key: "adn_lessons", icon: <BookOpen />, perm: "content.view" },
+  { to: "/admin/videos", key: "adn_videos", icon: <Clapperboard />, perm: "content.view" },
 ];
 
 export function useAdmin() {

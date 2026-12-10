@@ -16,3 +16,4 @@ export const MESSAGES = { en, ru, uz } as const;
 export type MessageKey = keyof typeof en;
 export * from "./learner";
 export * from "./admin";
+export * from "./admincontent";

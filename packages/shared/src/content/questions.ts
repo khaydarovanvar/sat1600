@@ -69,7 +69,7 @@ export const BANK: Record<string, Question> = {
  "m3": {
   "id": "m3",
   "sub": "math",
-  "domain": "alg",
+  "domain": "adv",
   "skill": "v2",
   "difficulty": "m",
   "stem": "If \\(\\frac{x}{x - 2} = 3\\), what is the value of \\(x\\)?",
