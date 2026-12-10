@@ -11,6 +11,7 @@ import { useTick } from "@/lib/exam";
 import { LanguageMenu, LETTERS, Logo, SubjectBadge } from "@/components/common";
 import { QuestionBody } from "@/components/Choices";
 import { Grapher } from "@/components/Grapher";
+import { DesmosCalc } from "@/components/Desmos";
 import { clock } from "@/components/exam";
 import { Bar } from "@/components/kit";
 import { hintCount, Reply, verified, ContentIssue } from "@/components/tutor";
@@ -153,7 +154,7 @@ function Workspace({ init }: { init: Sess }) {
           </form>
           <p className="px-4 pb-3 text-xs text-ink-2">{t("grounded")}</p>
         </TabsContent>
-        {tools && <TabsContent value="g" className="mt-0 overflow-y-auto p-4"><Grapher compact exprs={exprs} onChange={setExprs} /><p className="mt-2 text-xs text-ink-2">{t("ex_graph_note")}</p></TabsContent>}
+        {tools && <TabsContent value="g" className="mt-0 overflow-y-auto p-4"><DesmosCalc id="ai-session" compact className="h-[min(480px,62vh)]" fallback={<Grapher compact exprs={exprs} onChange={setExprs} />} /><p className="mt-2 text-xs text-ink-2">{t("ex_graph_note")}</p></TabsContent>}
         <TabsContent value="n" className="mt-0 p-4">
           <label htmlFor="ain" className="mb-1.5 block text-sm font-semibold">{t("ai_notes_l")}</label>
           <Textarea id="ain" rows={10} value={S.notes} onChange={(e) => upd({ notes: e.target.value })} placeholder={t("ai_notes_ph")} />

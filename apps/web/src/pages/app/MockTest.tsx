@@ -8,6 +8,7 @@ import { kv, useEngine } from "@/lib/store";
 import { LanguageMenu, Logo } from "@/components/common";
 import { QuestionBody } from "@/components/Choices";
 import { Calculator } from "@/components/Calculator";
+import { DesmosCalc } from "@/components/Desmos";
 import { clock, QuestionGrid, REF } from "@/components/exam";
 import { Bar } from "@/components/kit";
 import { Button } from "@/components/ui/button";
@@ -107,7 +108,7 @@ export default function MockTest() {
     );
   } else {
     body = (
-      <div className={cn("grid min-w-0 items-start gap-4", showTools && "lg:grid-cols-[minmax(0,1fr)_340px]")}>
+      <div className={cn("grid min-w-0 items-start gap-4", showTools && "lg:grid-cols-[minmax(0,1fr)_400px]")}>
         <Card className="min-w-0">
           <div className="flex items-center justify-between gap-3 border-b border-line px-6 py-3.5 max-sm:px-4">
             <h1 ref={headRef} tabIndex={-1} className="font-bold outline-none">{t("q_of", { n: S.i + 1, t: mod.length })}</h1>
@@ -121,7 +122,7 @@ export default function MockTest() {
             <div className="flex items-center gap-2 border-b border-line px-5 py-3.5 font-bold"><Settings2 className="size-[18px] text-green" />{t("tools")}</div>
             <Tabs value={S.tt === "r" ? "r" : "c"} onValueChange={(v) => upd({ tt: v as "c" | "r" })} className="p-4">
               <TabsList className="w-full"><TabsTrigger value="c" className="flex-1"><CalcIcon />{t("calc")}</TabsTrigger><TabsTrigger value="r" className="flex-1"><BookOpen />{t("reference")}</TabsTrigger></TabsList>
-              <TabsContent value="c" className="mt-4"><Calculator /></TabsContent>
+              <TabsContent value="c" className="mt-4"><DesmosCalc id="mock" compact className="h-[min(460px,60vh)]" fallback={<Calculator />} /></TabsContent>
               <TabsContent value="r" className="mt-4"><h3 className="mb-2 font-bold">{t("ref_t")}</h3>
                 <ul className="grid gap-1.5 text-sm">{REF.map(([k, v], i) => <li key={i}>{k && <b>{k} </b>}{v}</li>)}</ul></TabsContent>
             </Tabs>

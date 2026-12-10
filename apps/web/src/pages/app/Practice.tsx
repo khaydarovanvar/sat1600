@@ -9,6 +9,7 @@ import { DiffBadge, IconBox, LETTERS, Note, PageHeader, SubjectBadge, SubjectIco
 import { Bar, CheckList, Grid } from "@/components/kit";
 import { QuestionBody } from "@/components/Choices";
 import { Calculator } from "@/components/Calculator";
+import { DesmosCalc } from "@/components/Desmos";
 import { MathText } from "@/components/MathText";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -172,11 +173,11 @@ function Session({ S, setS, onExit, onRestart }: { S: PracSession; setS: (s: Pra
   return (
     <>
       <Card className="flex flex-wrap items-center gap-3 px-4 py-3">
-        <Badge>{t("practice_lbl")} · {S.label}</Badge>
+        <Badge className="max-w-full whitespace-normal">{t("practice_lbl")} · {S.label}</Badge>
         <span className="flex items-center gap-2 text-sm"><b>{S.i + 1} / {n}</b><Bar className="w-[140px]" value={(S.i + 1) / n} /></span>
         <span className="flex-1" />
         <span className="flex items-center gap-1.5 font-bold tabular-nums" aria-live="off"><Timer className="size-[18px] text-green" />{mmss(S.timed ? S.left : S.el)}</span>
-        {q.sub === "math" && <Popover><PopoverTrigger asChild><Button variant="outline" size="sm"><CalcIcon />{t("calc")}</Button></PopoverTrigger><PopoverContent className="w-72"><Calculator /></PopoverContent></Popover>}
+        {q.sub === "math" && <Popover><PopoverTrigger asChild><Button variant="outline" size="sm"><CalcIcon />{t("calc")}</Button></PopoverTrigger><PopoverContent align="end" className="w-[min(calc(100vw-24px),560px)] p-2"><DesmosCalc id="practice" compact className="h-[min(440px,60vh)]" fallback={<Calculator />} /></PopoverContent></Popover>}
         <Button variant="outline" size="sm" onClick={() => setLeave(true)}><LogOut />{t("leave")}</Button>
       </Card>
       <div className="grid min-w-0 items-start gap-4 lg:grid-cols-[240px_minmax(0,1fr)]">

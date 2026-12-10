@@ -1,8 +1,8 @@
-/* Graphing tool used in the exam workspace (AI-03) and the graphing coach (AI-12).
-   It plots what the student types. It is not Desmos: the official Desmos calculator needs a Desmos licence. */
+/* SAT1600's own graphing tool. The app uses the official Desmos calculator (components/Desmos.tsx);
+   this is the offline fallback when Desmos can't load. findPoints is also used to read points from Desmos graphs. */
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Minus, Plus, RotateCcw, X as XIcon } from "lucide-react";
-import { compile, extrema, fmtNum, roots } from "@/lib/expr";
+import { compile, extrema, fmtNum, roots, type Compiled } from "@/lib/expr";
 import { useT } from "@/lib/hooks";
 import { cn } from "@/lib/utils";
 
@@ -15,6 +15,22 @@ const HOME: View = { cx: 0, cy: 0, half: 8 };
 function step(range: number) {
   const raw = range / 8, p = Math.pow(10, Math.floor(Math.log10(raw))), m = raw / p;
   return (m < 1.5 ? 1 : m < 3.5 ? 2 : m < 7.5 ? 5 : 10) * p;
+}
+
+/** Zeros, minima/maxima and intersections of the given expressions between x = a and x = b. */
+export function findPoints(comp: Compiled[], a: number, b: number) {
+  const out: Point[] = [];
+  comp.forEach((c, i) => {
+    if (!c.ok || !c.usesX) return;
+    for (const r of roots(c.f, a, b)) out.push({ x: r, y: 0, kind: "zero", of: [i] });
+    for (const e of extrema(c.f, a, b)) out.push({ x: e.x, y: e.y, kind: e.kind, of: [i] });
+    comp.forEach((d, j) => {
+      if (j <= i || !d.ok) return;
+      const g = d.usesX ? d.f : () => d.f(0);
+      for (const r of roots((x) => c.f(x) - g(x), a, b)) out.push({ x: r, y: c.f(r), kind: "cross", of: [i, j] });
+    });
+  });
+  return out;
 }
 
 export function Grapher({ exprs, onChange, onPoints, className, compact }: {
@@ -40,20 +56,7 @@ export function Grapher({ exprs, onChange, onPoints, className, compact }: {
     return d;
   });
 
-  const points = useMemo(() => {
-    const a = v.cx - v.half, b = v.cx + v.half, out: Point[] = [];
-    comp.forEach((c, i) => {
-      if (!c.ok || !c.usesX) return;
-      for (const r of roots(c.f, a, b)) out.push({ x: r, y: 0, kind: "zero", of: [i] });
-      for (const e of extrema(c.f, a, b)) out.push({ x: e.x, y: e.y, kind: e.kind, of: [i] });
-      comp.forEach((d, j) => {
-        if (j <= i || !d.ok) return;
-        const g = d.usesX ? d.f : () => d.f(0);
-        for (const r of roots((x) => c.f(x) - g(x), a, b)) out.push({ x: r, y: c.f(r), kind: "cross", of: [i, j] });
-      });
-    });
-    return out;
-  }, [comp, v]);
+  const points = useMemo(() => findPoints(comp, v.cx - v.half, v.cx + v.half), [comp, v]);
   const sig = JSON.stringify(points.map((p) => [p.kind, fmtNum(p.x), fmtNum(p.y), p.of]));
   useEffect(() => { onPoints?.(points); }, [sig]); // eslint-disable-line react-hooks/exhaustive-deps
 
