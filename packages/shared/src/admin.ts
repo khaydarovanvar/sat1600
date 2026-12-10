@@ -10,12 +10,13 @@ export type AdminRole = "super" | "content" | "support" | "analyst";
 export const ROLES: AdminRole[] = ["super", "content", "support", "analyst"];
 export type Perm =
   | "dash.view" | "students.view" | "students.edit" | "students.export" | "students.pii"
-  | "content.view" | "content.edit" | "content.publish" | "analytics.view" | "settings.edit" | "audit.view" | "billing.view";
+  | "content.view" | "content.edit" | "content.publish" | "analytics.view" | "analytics.export" | "analytics.revenue" | "settings.edit" | "audit.view"
+  | "billing.view" | "billing.manage" | "billing.refund";
 export const PERMS: Record<AdminRole, Perm[]> = {
-  super: ["dash.view", "students.view", "students.edit", "students.export", "students.pii", "content.view", "content.edit", "content.publish", "analytics.view", "settings.edit", "audit.view", "billing.view"],
+  super: ["dash.view", "students.view", "students.edit", "students.export", "students.pii", "content.view", "content.edit", "content.publish", "analytics.view", "analytics.export", "analytics.revenue", "settings.edit", "audit.view", "billing.view", "billing.manage", "billing.refund"],
   content: ["dash.view", "content.view", "content.edit", "content.publish"],
-  support: ["dash.view", "students.view", "students.edit", "students.pii", "content.view", "audit.view"],
-  analyst: ["dash.view", "students.view", "students.export", "analytics.view", "content.view"],
+  support: ["dash.view", "students.view", "students.edit", "students.pii", "content.view", "audit.view", "billing.view"],
+  analyst: ["dash.view", "students.view", "students.export", "analytics.view", "analytics.export", "content.view"],
 };
 export const can = (r: AdminRole, p: Perm) => PERMS[r].includes(p);
 
@@ -81,3 +82,14 @@ export function contentStats() {
     lessons: LESSONS.length, lessonsLive: LESSONS.filter((l) => !l.soon).length, courses: 2,
   };
 }
+
+/** Sample admin team used for assignments until real admin accounts exist. Fictional people, labelled as sample in the UI. */
+export interface Staff { id: string; name: string; role: AdminRole; langs: ("en" | "ru" | "uz")[]; job: "translator" | "reviewer" | "support" | "analyst" }
+export const STAFF: Staff[] = [
+  { id: "ADM-002", name: "Maria K.", role: "content", langs: ["en", "ru"], job: "translator" },
+  { id: "ADM-003", name: "Ivan P.", role: "content", langs: ["en", "ru"], job: "reviewer" },
+  { id: "ADM-004", name: "Dilnoza R.", role: "content", langs: ["en", "uz"], job: "translator" },
+  { id: "ADM-005", name: "Jasur T.", role: "content", langs: ["en", "uz", "ru"], job: "reviewer" },
+  { id: "ADM-006", name: "Elena S.", role: "support", langs: ["en", "ru"], job: "support" },
+  { id: "ADM-007", name: "Timur A.", role: "analyst", langs: ["en", "uz"], job: "analyst" },
+];

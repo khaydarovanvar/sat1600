@@ -17,3 +17,4 @@ export type MessageKey = keyof typeof en;
 export * from "./learner";
 export * from "./admin";
 export * from "./admincontent";
+export * from "./adminops";

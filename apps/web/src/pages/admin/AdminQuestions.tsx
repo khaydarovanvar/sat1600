@@ -1,6 +1,6 @@
 /* W-A03 Question bank: real SAT1600 questions with versions, filters, bulk status changes and duplicate detection. */
 import { useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import { toast } from "sonner";
 import { Archive, ChevronLeft, ChevronRight, Copy, Eye, Pencil, Plus, RotateCcw, Search, ShieldCheck, Trash2, TriangleAlert, X } from "lucide-react";
 import { adminQuestions, CSTATUS, DOMAINS, duplicates, nextQuestionId, saveQuestion, setQuestionStatus, SKILL, type CStatus, type QRec } from "@sat1600/shared";
@@ -40,8 +40,9 @@ export default function AdminQuestions() {
   useTitle(t("aq_t"));
   const { E, can } = useAdmin();
   const nav = useNavigate();
+  const [sp] = useSearchParams(), st0 = sp.get("st");
   const [q, setQ] = useState(""), [page, setPage] = useState(0), [sel, setSel] = useState<Record<string, boolean>>({});
-  const [f, setFs] = useState({ sub: "all", dom: "all", skill: "all", diff: "all", loc: "all", st: "all", src: "all", ver: "all" });
+  const [f, setFs] = useState({ sub: "all", dom: "all", skill: "all", diff: "all", loc: "all", st: st0 && (CSTATUS as string[]).includes(st0) ? st0 : "all", src: "all", ver: "all" });
   const [bulk, setBulk] = useState<CStatus | null>(null), [note, setNote] = useState(""), [prev, setPrev] = useState<QRec | null>(null);
   const setF = (k: keyof typeof f, v: string) => { setFs({ ...f, [k]: v, ...(k === "sub" ? { dom: "all", skill: "all" } : k === "dom" ? { skill: "all" } : {}) }); setPage(0); };
   const all = adminQuestions(E), s = q.trim().toLowerCase();
@@ -88,7 +89,7 @@ export default function AdminQuestions() {
         </div>
         <div className="flex flex-wrap items-center justify-between gap-2">
           <p className="flex items-center gap-2 rounded-lg bg-mint px-3 py-1.5 text-sm text-deep"><ShieldCheck className="size-4 text-green" />{t("aq_rules")}</p>
-          <Button variant="ghost" size="sm" onClick={() => { setFs({ sub: "all", dom: "all", skill: "all", diff: "all", loc: "all", st: "all", src: "all", ver: "all" }); setQ(""); }}><RotateCcw />{t("aq_reset")}</Button>
+          <Button variant="ghost" size="sm" onClick={() => { setFs({ sub: "all", dom: "all", skill: "all", diff: "all", loc: "all", st: st0 && (CSTATUS as string[]).includes(st0) ? st0 : "all", src: "all", ver: "all" }); setQ(""); }}><RotateCcw />{t("aq_reset")}</Button>
         </div>
       </CardContent></Card>
 
