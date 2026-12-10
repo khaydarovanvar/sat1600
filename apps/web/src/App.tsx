@@ -44,6 +44,10 @@ const ExamAnalysis = lazy(() => import("@/pages/exam/ExamAnalysis"));
 const QuestionReview = lazy(() => import("@/pages/exam/QuestionReview"));
 const AiSetup = lazy(() => import("@/pages/ai/AiSetup"));
 const AiSession = lazy(() => import("@/pages/ai/AiSession"));
+const MistakeIntel = lazy(() => import("@/pages/ai/MistakeIntel"));
+const TimeAnalysis = lazy(() => import("@/pages/ai/TimeAnalysis"));
+const GraphCoach = lazy(() => import("@/pages/ai/GraphCoach"));
+const SimilarSet = lazy(() => import("@/pages/ai/SimilarSet"));
 const Screens = lazy(() => import("@/pages/Screens"));
 
 /** ?sample=1 loads the clearly labelled sample data once, then removes the parameter. */
@@ -113,6 +117,10 @@ const router = createHashRouter([
           { path: "/exam-analysis", element: <ExamAnalysis /> },
           { path: "/exam-question-review", element: <QuestionReview /> },
           { path: "/ai-practice", element: <AiSetup /> },
+          { path: "/mistake-intel", element: <MistakeIntel /> },
+          { path: "/time-analysis", element: <TimeAnalysis /> },
+          { path: "/graph-coach", element: <GraphCoach /> },
+          { path: "/similar", element: <SimilarSet /> },
         ],
       },
       { path: "*", element: <Navigate to="/" replace /> },

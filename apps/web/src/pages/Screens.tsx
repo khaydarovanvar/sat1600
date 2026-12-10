@@ -22,6 +22,7 @@ export const SCREENS: [string, string, string][] = [
   ["AI-02", "Exam Instructions & Check", "/exam-check/full"], ["AI-03", "Timed Exam Workspace", "/exam/full"], ["AI-04", "Review & Submit", "/exam-review"],
   ["AI-05", "Mock Results", "/exam-results"], ["AI-06", "AI Exam Analysis", "/exam-analysis"], ["AI-07", "Question Review + AI Tutor", "/exam-question-review"],
   ["AI-08", "AI Practice Setup", "/ai-practice"], ["AI-09", "AI Practice Session", "/ai-session"],
+  ["AI-10", "Mistake Intelligence", "/mistake-intel"], ["AI-11", "Time Management Analysis", "/time-analysis"], ["AI-12", "Graphing AI Coach", "/graph-coach"], ["AI-13", "Similar Question Set", "/similar"],
 ];
 
 export default function Screens() {
@@ -31,7 +32,7 @@ export default function Screens() {
   return (
     <main className="mx-auto max-w-[1180px] px-5 py-7">
       <div className="flex items-center justify-between gap-3"><Logo /><LanguageMenu /></div>
-      <h1 className="mt-6 text-[30px] font-extrabold">Screens W-S01 to W-S28, W-S38 to W-S46, AI-01 to AI-09</h1>
+      <h1 className="mt-6 text-[30px] font-extrabold">Screens W-S01 to W-S28, W-S38 to W-S46, AI-01 to AI-13</h1>
       <p className="mt-1.5 text-ink-2">Built with React, TypeScript, Tailwind CSS and shadcn/ui. Open any screen, or follow the full flow from the landing page.</p>
       <Card className="mt-5 flex flex-wrap items-center gap-3 p-5">
         <span className="flex-1">Try the app screens with demo numbers{E.isSample() ? " (sample data is on)" : ""}:</span>
