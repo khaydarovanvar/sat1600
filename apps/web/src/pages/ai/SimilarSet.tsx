@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { ArrowLeft, ArrowRight, BadgeCheck, CheckCircle2, Clock, FileQuestion, Languages, ShieldCheck, Sparkles, Target, Video, XCircle } from "lucide-react";
 import { BANK, LESSONS, SKILL, type Difficulty, type Question } from "@sat1600/shared";
+import { logAi } from "@sat1600/shared";
 import { useT, useTitle } from "@/lib/hooks";
 import { useEngine } from "@/lib/store";
 import { DiffBadge, EmptyState, LETTERS, Mascot } from "@/components/common";
@@ -44,7 +45,7 @@ export default function SimilarSet() {
   const src = BANK[srcId], set = similar(src, diff, n), q = set[i];
   const upd = (p: Record<string, string>) => setSp({ q: srcId, d: diff, n: String(n), ...p }, { replace: true });
   const opts = [...new Set([srcId, ...mistakes.map((m) => m.qid)])].slice(0, 12);
-  const check = () => { if (!q || pick[q.id] == null) return; E.addAttempt({ qid: q.id, ch: pick[q.id], src: "practice" }); setDone({ ...done, [q.id]: true }); };
+  const check = () => { if (!q || pick[q.id] == null) return; E.addAttempt({ qid: q.id, ch: pick[q.id], src: "practice" }); if (!Object.keys(done).length) logAi(E, { kind: "similar", qid: srcId, n: set.length }); setDone({ ...done, [q.id]: true }); };
   const score = set.filter((x) => done[x.id] && pick[x.id] === x.answer).length;
   const ls = LESSONS.filter((l) => l.skill === src.skill && !l.soon).slice(0, 2);
 

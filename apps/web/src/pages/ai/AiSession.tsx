@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { Link, Navigate, useNavigate } from "react-router-dom";
 import { ArrowLeft, ArrowRight, Bookmark, Bot, Calculator, CheckCircle2, ChevronUp, Clock, Flag, LineChart, ListChecks, Lightbulb, MessageSquare, NotebookPen, PanelRightClose, PanelRightOpen, Send, Sparkles, Target, Timer, XCircle } from "lucide-react";
 import { BANK, SKILL, type AiMsg, type AiSession as Sess } from "@sat1600/shared";
+import { logAi } from "@sat1600/shared";
 import { useT, useTitle } from "@/lib/hooks";
 import { kv, useEngine } from "@/lib/store";
 import { useTick } from "@/lib/exam";
@@ -54,7 +55,8 @@ function Workspace({ init }: { init: Sess }) {
     const r = { el: s.el + (now - t0.current), times: s.done[k] ? s.times : { ...s.times, [k]: (s.times[k] || 0) + (now - qT0.current) } };
     t0.current = now; qT0.current = now; return r;
   };
-  const say = (msgs: AiMsg[]) => { const s = Sref.current, k = s.ids[s.i]; upd({ chat: { ...s.chat, [k]: [...(s.chat[k] || []), ...msgs] } }); setView("ai"); setPanel(true); setPtab("ai"); };
+  const say = (msgs: AiMsg[]) => { const s = Sref.current, k = s.ids[s.i]; upd({ chat: { ...s.chat, [k]: [...(s.chat[k] || []), ...msgs] } }); setView("ai"); setPanel(true); setPtab("ai");
+    const ai = msgs.filter((m) => m.r === "ai"); if (ai.some((m) => m.kind === "hint")) logAi(E, { kind: "hint", qid: k }); else if (ai.some((m) => m.kind !== "off" && m.kind !== "text")) logAi(E, { kind: "explain", qid: k }); };
   const finish = () => { upd({ ...stamp(), finished: Date.now() }); window.scrollTo(0, 0); };
   useEffect(() => { if (limit && left <= 0) finish(); }); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => { const h = () => kv.set("aisess", { ...Sref.current, ...stamp() }); window.addEventListener("pagehide", h); return () => window.removeEventListener("pagehide", h); }, []); // eslint-disable-line react-hooks/exhaustive-deps
@@ -79,7 +81,7 @@ function Workspace({ init }: { init: Sess }) {
     if (done && ok) reply.push({ r: "ai", kind: "steps" });
     else if (hintOk) { reply.push({ r: "ai", kind: "hint", n: hintsUsed }); upd({ hints: { ...S.hints, [id]: hintsUsed + 1 } }); }
     else reply.push({ r: "ai", kind: "text", text: t("ai_after_submit") });
-    say([{ r: "me", kind: "text", text: v }, ...reply]);
+    say([{ r: "me", kind: "text", text: v }, ...reply]); logAi(E, { kind: "chat", qid: id, text: v });
   };
   const drag = (e: React.PointerEvent) => {
     const box = paneRef.current?.getBoundingClientRect(); if (!box) return;

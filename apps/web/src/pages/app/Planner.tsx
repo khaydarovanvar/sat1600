@@ -2,7 +2,7 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { toast } from "sonner";
-import { BarChart3, BookOpen, Calculator, Calendar, Check, ChevronLeft, ChevronRight, Clock, Pencil, Repeat, Target } from "lucide-react";
+import { Sparkles, BarChart3, BookOpen, Calculator, Calendar, Check, ChevronLeft, ChevronRight, Clock, Pencil, Repeat, Target } from "lucide-react";
 import { daysTo, dkey, LES, SKILL, weekStart, type PlanTask } from "@sat1600/shared";
 import { useT, useTitle } from "@/lib/hooks";
 import { useEngine } from "@/lib/store";
@@ -109,7 +109,7 @@ export default function Planner() {
 
   return (
     <>
-      <PageHeader title={t("pl_t")} sub={t("pl_s")} />
+      <PageHeader title={t("pl_t")} sub={t("pl_s")}><Button variant="outline" asChild><Link to="/study-plan"><Sparkles />{t("ps_open")}</Link></Button></PageHeader>
       <div className="flex flex-wrap items-center justify-between gap-3">
         <Tabs value={view} onValueChange={setView}><TabsList><TabsTrigger value="w">{t("week")}</TabsTrigger><TabsTrigger value="m">{t("month")}</TabsTrigger></TabsList></Tabs>
         <div className="flex items-center gap-2">

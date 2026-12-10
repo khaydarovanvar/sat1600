@@ -86,7 +86,7 @@ export function mockEstimates(m: MockRecord): Estimates {
   return o;
 }
 
-export const PROGRESS_KEYS = ["att", "act", "bm", "voc", "vrev", "mocks", "les", "plan", "viewed", "prac", "mocksess", "notes", "diag", "etag", "ts", "psub", "lcsub", "mcat", "examsess", "tickets", "nread", "aisess", "aicfg", "dl"];
+export const PROGRESS_KEYS = ["att", "act", "bm", "voc", "vrev", "mocks", "les", "plan", "viewed", "prac", "mocksess", "notes", "diag", "etag", "ts", "psub", "lcsub", "mcat", "examsess", "tickets", "nread", "aisess", "aicfg", "dl", "aiplan", "aihist"];
 
 /** Creates the engine bound to a storage backend. */
 export function createEngine(kv: KV) {
@@ -303,6 +303,15 @@ export function createEngine(kv: KV) {
     set<PlanState>("plan", { done: pd, moves: {}, extra: [] });
     set("tickets", [{ id: "SAT-1042", subject: "Mock test timer kept running after I closed the tab", cat: "tech", status: "open", created: now - 2 * DAY,
       msgs: [{ from: "you", text: "I closed the tab during Module 1 and the timer was lower when I came back. Is that expected?", at: now - 2 * DAY }] }]);
+    set("aihist", [
+      { id: "hs1", kind: "explain", at: now - 2 * 36e5, qid: "m7", sub: "math" },
+      { id: "hs2", kind: "hint", at: now - 5 * 36e5, qid: "r5", sub: "rw", n: 2 },
+      { id: "hs3", kind: "similar", at: now - DAY - 3e6, qid: "m3", sub: "math", n: 5 },
+      { id: "hs4", kind: "issue", at: now - DAY - 9e6, qid: "m12", sub: "math" },
+      { id: "hs5", kind: "chat", at: now - 2 * DAY, qid: "r13", sub: "rw", text: "Why is B wrong if it also mentions the bees?" },
+      { id: "hs6", kind: "session", at: now - 3 * DAY, sub: "both", n: 10 },
+      { id: "hs7", kind: "explain", at: now - 4 * DAY, qid: "r2", sub: "rw" },
+    ].map((h) => ({ ...h, ver: 1 })));
     set("sample", true);
   }
 

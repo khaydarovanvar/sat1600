@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { toast } from "sonner";
 import { newTicket } from "@sat1600/shared";
+import { logAi } from "@sat1600/shared";
 import { useT } from "@/lib/hooks";
 import { useEngine } from "@/lib/store";
 import { Note } from "@/components/common";
@@ -15,8 +16,8 @@ import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, D
 
 export const TCATS = ["account", "learning", "practice", "tech", "content"];
 
-export function TicketDialog({ open, onOpenChange, cat = "account", subject = "", context, report }: {
-  open: boolean; onOpenChange: (o: boolean) => void; cat?: string; subject?: string; context?: string; report?: boolean;
+export function TicketDialog({ open, onOpenChange, cat = "account", subject = "", context, report, qid }: {
+  open: boolean; onOpenChange: (o: boolean) => void; cat?: string; subject?: string; context?: string; report?: boolean; qid?: string;
 }) {
   const { t } = useT();
   const E = useEngine();
@@ -29,6 +30,7 @@ export function TicketDialog({ open, onOpenChange, cat = "account", subject = ""
     setErr(e);
     if (e.s || e.m) return;
     const tk = newTicket(E, { subject: s.trim(), cat: c, text: (context ? `[${context}]\n` : "") + m.trim() });
+    if (report && qid) logAi(E, { kind: "issue", qid, text: s.trim() });
     toast.success(t("hp_created", { id: tk.id }));
     onOpenChange(false); reset();
     nav(`/support/${tk.id}`);
