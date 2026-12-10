@@ -91,7 +91,7 @@ export interface ExamSession {
 
 export type MistakeCat = "concept" | "calc" | "misread" | "strategy" | "reasoning" | "time" | "guess" | "none";
 
-export interface TicketMsg { from: "you" | "system"; text: string; at: number; files?: { name: string; size: number; type: string }[]; queued?: boolean }
+export interface TicketMsg { from: "you" | "system" | "agent"; by?: string; text: string; at: number; files?: { name: string; size: number; type: string }[]; queued?: boolean }
 export interface Ticket { id: string; subject: string; cat: string; status: "open" | "resolved" | "closed"; created: number; msgs: TicketMsg[] }
 
 export interface AppNotice { id: string; cat: "learning" | "mock" | "account" | "billing"; key: string; vars?: Record<string, string | number>; at: number; to: string }

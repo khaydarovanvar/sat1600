@@ -39,7 +39,7 @@ export default function MockBuilder() {
   const [sp, setSp] = useSearchParams();
   const all = blueprints(E);
   const bp = all.find((b) => b.id === sp.get("bp")) || all[0];
-  const last = bpLatest(bp), active = bpActive(bp), locked = last.status !== "draft" || !can("content.edit");
+  const last = bpLatest(bp), active = bpActive(bp), locked = last.status !== "draft" || !can("exams.edit");
   const [d, setD] = useState<BpData>(last.data), [tab, setTab] = useState("bp");
   const [add, setAdd] = useState(false), [nn, setNn] = useState(""), [ns, setNs] = useState<MockType>("full"), [err, setErr] = useState("");
   useEffect(() => { setD(JSON.parse(JSON.stringify(last.data))); }, [bp.id, last.v, last.at]); // eslint-disable-line react-hooks/exhaustive-deps
@@ -128,13 +128,13 @@ export default function MockBuilder() {
   );
 
   return (
-    <Guard perm="content.view">
+    <Guard perm="exams.view">
       <AdminHead title={t("mb_t")} sub={t("mb_s")} crumb={t("adn_mocks")}>
         <Select value={bp.id} onValueChange={pick}>
           <SelectTrigger className="w-72 max-sm:w-full" aria-label={t("mb_blueprint")}><SelectValue /></SelectTrigger>
           <SelectContent>{all.map((b) => <SelectItem key={b.id} value={b.id}>{bpLatest(b).data.name} · v{bpLatest(b).v}</SelectItem>)}</SelectContent>
         </Select>
-        {can("content.edit") && <Button onClick={() => { setNn(""); setNs("full"); setErr(""); setAdd(true); }}><Plus />{t("mb_new")}</Button>}
+        {can("exams.edit") && <Button onClick={() => { setNn(""); setNs("full"); setErr(""); setAdd(true); }}><Plus />{t("mb_new")}</Button>}
       </AdminHead>
 
       <div className="flex flex-wrap items-center gap-2 text-sm">
@@ -148,9 +148,9 @@ export default function MockBuilder() {
         <div className="flex flex-wrap items-center gap-3 rounded-2xl border border-warn-line bg-warn-bg p-4 text-sm text-warn-ink">
           <Lock className="size-5 shrink-0" aria-hidden />
           <span className="min-w-0 flex-[1_1_16rem]"><b>{t("mb_locked_t", { v: last.v })}</b> {t("mb_locked_d")} {attempts ? t("mb_attempts", { n: attempts }) : ""}</span>
-          {can("content.edit") && <Button onClick={() => version()}><GitBranch />{t("mb_make_version", { v: last.v + 1 })}</Button>}
+          {can("exams.edit") && <Button onClick={() => version()}><GitBranch />{t("mb_make_version", { v: last.v + 1 })}</Button>}
         </div>)}
-      {!can("content.edit") && <Note>{t("mb_readonly")}</Note>}
+      {!can("exams.edit") && <Note>{t("mb_readonly")}</Note>}
 
       <Tabs value={tab} onValueChange={setTab}>
         <TabsList className="max-w-full flex-wrap justify-start">
@@ -223,9 +223,9 @@ export default function MockBuilder() {
               <li key={v.v} className="flex flex-wrap items-center gap-3 rounded-xl border border-line p-3 text-sm">
                 <b>v{v.v}</b><Badge variant={BV[v.status]}>{t("mb_st_" + v.status)}</Badge>
                 <span className="min-w-0 flex-1 text-ink-2">{v.data.name} · {t("mb_totals", { q: v.data.modules.reduce((a, m) => a + m.q, 0), m: v.data.modules.reduce((a, m) => a + m.min, 0) })} · {date(v.at, { dateStyle: "medium" })}{v.note ? ` · ${v.note}` : ""}</span>
-                {can("content.edit") && <Button variant="outline" size="sm" disabled={last.status === "draft"} onClick={() => version(v.v)}><Copy />{t("mb_from_version")}</Button>}
+                {can("exams.edit") && <Button variant="outline" size="sm" disabled={last.status === "draft"} onClick={() => version(v.v)}><Copy />{t("mb_from_version")}</Button>}
               </li>))}</ol>
-              {last.status === "draft" && can("content.edit") && <p className="mt-3 text-xs text-ink-2">{t("mb_draft_open")}</p>}</CardContent></Card>
+              {last.status === "draft" && can("exams.edit") && <p className="mt-3 text-xs text-ink-2">{t("mb_draft_open")}</p>}</CardContent></Card>
         </TabsContent>
       </Tabs>
 
@@ -234,7 +234,7 @@ export default function MockBuilder() {
           <span className="mr-auto text-sm text-ink-2">{t("mb_footer", { v: last.v })}</span>
           <Button variant="outline" onClick={save} disabled={!dirty}><Save />{t("mb_save")}</Button>
           <Button variant="outline" onClick={() => setTab("preview")}><Eye />{t("mb_preview")}</Button>
-          {can("content.publish") && <Button onClick={publish} disabled={fails > 0}><Upload />{t("mb_publish")}</Button>}
+          {can("exams.publish") && <Button onClick={publish} disabled={fails > 0}><Upload />{t("mb_publish")}</Button>}
         </div>)}
 
       <Dialog open={add} onOpenChange={setAdd}>
