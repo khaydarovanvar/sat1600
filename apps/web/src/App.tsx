@@ -39,6 +39,11 @@ const Lobby = lazy(() => import("@/pages/exam/Lobby"));
 const ExamCheck = lazy(() => import("@/pages/exam/ExamCheck"));
 const ExamWorkspace = lazy(() => import("@/pages/exam/ExamWorkspace"));
 const ReviewSubmit = lazy(() => import("@/pages/exam/ReviewSubmit"));
+const ExamResults = lazy(() => import("@/pages/exam/ExamResults"));
+const ExamAnalysis = lazy(() => import("@/pages/exam/ExamAnalysis"));
+const QuestionReview = lazy(() => import("@/pages/exam/QuestionReview"));
+const AiSetup = lazy(() => import("@/pages/ai/AiSetup"));
+const AiSession = lazy(() => import("@/pages/ai/AiSession"));
 const Screens = lazy(() => import("@/pages/Screens"));
 
 /** ?sample=1 loads the clearly labelled sample data once, then removes the parameter. */
@@ -71,6 +76,7 @@ const router = createHashRouter([
       { path: "/diagnostic/test", element: <DiagnosticTest /> },
       { path: "/mock-test/:type", element: <MockTest /> },
       { path: "/exam/:type", element: <ExamWorkspace /> },
+      { path: "/ai-session", element: <AiSession /> },
       { path: "/screens", element: <Screens /> },
       {
         element: <AppShell />,
@@ -103,6 +109,10 @@ const router = createHashRouter([
           { path: "/mock-lobby", element: <Lobby /> },
           { path: "/exam-check/:type", element: <ExamCheck /> },
           { path: "/exam-review", element: <ReviewSubmit /> },
+          { path: "/exam-results", element: <ExamResults /> },
+          { path: "/exam-analysis", element: <ExamAnalysis /> },
+          { path: "/exam-question-review", element: <QuestionReview /> },
+          { path: "/ai-practice", element: <AiSetup /> },
         ],
       },
       { path: "*", element: <Navigate to="/" replace /> },

@@ -74,6 +74,18 @@ export function estimates(atts: Attempt[]): Estimates {
   return o;
 }
 
+/** A timed test counts unanswered questions as incorrect, as the SAT does. */
+export function mockEstimates(m: MockRecord): Estimates {
+  const o: Estimates = {};
+  for (const k of ["math", "rw"] as Subject[]) {
+    const ids = m.items.filter((id) => BANK[id]?.sub === k); if (!ids.length) continue;
+    const c = ids.filter((id) => m.ans[id] != null && m.ans[id] === BANK[id].answer).length, acc = c / ids.length;
+    o[k] = { est: secEst(acc), n: ids.length, c, acc };
+  }
+  if (o.math && o.rw) o.total = o.math.est + o.rw.est;
+  return o;
+}
+
 export const PROGRESS_KEYS = ["att", "act", "bm", "voc", "vrev", "mocks", "les", "plan", "viewed", "prac", "mocksess", "notes", "diag", "etag", "ts", "psub", "lcsub", "mcat", "examsess", "tickets", "nread", "aisess", "aicfg", "dl"];
 
 /** Creates the engine bound to a storage backend. */
@@ -136,7 +148,7 @@ export function createEngine(kv: KV) {
   }
   function mockResults() {
     const all = allAttempts();
-    return get<MockRecord[]>("mocks", []).map((m) => { const atts = all.filter((a) => a.mid === m.id); return { ...m, atts, est: estimates(atts) }; }).sort((a, b) => b.at - a.at);
+    return get<MockRecord[]>("mocks", []).map((m) => { const atts = all.filter((a) => a.mid === m.id); return { ...m, atts, est: mockEstimates(m) }; }).sort((a, b) => b.at - a.at);
   }
   function latestEstimate() {
     const ms = mockResults().filter((m) => m.est.total);

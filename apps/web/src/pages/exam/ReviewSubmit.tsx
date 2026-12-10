@@ -31,7 +31,7 @@ export default function ReviewSubmit() {
     setTimeout(() => {
       const r = submitModule(E, s);
       if (r.next === "break") nav(`/exam/${s.t}`, { replace: true });
-      else nav(`/mock-results?id=${r.rid}`, { replace: true });
+      else nav(`/exam-results?id=${r.rid}`, { replace: true });
     }, 600);
   };
   // Time ran out while reviewing: the module is submitted automatically.

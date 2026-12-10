@@ -58,7 +58,7 @@ function Workspace({ init }: { init: ExamSession }) {
     const r = submitModule(E, s);
     busy.current = r.next === "break" ? false : true;
     if (r.next === "break") { const b = loadExam(); if (b) { Sref.current = b; setS(b); } }
-    else nav(`/mock-results?id=${r.rid}`, { replace: true });
+    else nav(`/exam-results?id=${r.rid}`, { replace: true });
   };
   const startNext = () => { const n = nextSection(Sref.current); Sref.current = n; setS(n); qT0.current = Date.now(); };
 
