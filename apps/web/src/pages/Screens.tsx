@@ -18,6 +18,8 @@ export const SCREENS: [string, string, string][] = [
   ["W-S26", "Vocabulary", "/vocabulary"], ["W-S27", "Flashcards", "/flashcards"], ["W-S28", "Progress Analytics", "/analytics"], ["W-S38", "Profile", "/profile"], ["W-S39", "Settings", "/settings"],
   ["W-S40", "Subscription", "/subscription"], ["W-S41", "Notifications", "/notifications"], ["W-S42", "Install / Offline Library", "/offline"],
   ["W-S43", "Edit Profile", "/profile/edit"], ["W-S44", "Offline Downloads", "/downloads"],
+  ["W-S45", "Help & Support", "/help"], ["W-S46", "Support Chat", "/support/SAT-1042"], ["AI-01", "Mock Test Lobby", "/mock-lobby"],
+  ["AI-02", "Exam Instructions & Check", "/exam-check/full"], ["AI-03", "Timed Exam Workspace", "/exam/full"], ["AI-04", "Review & Submit", "/exam-review"],
 ];
 
 export default function Screens() {
@@ -27,7 +29,7 @@ export default function Screens() {
   return (
     <main className="mx-auto max-w-[1180px] px-5 py-7">
       <div className="flex items-center justify-between gap-3"><Logo /><LanguageMenu /></div>
-      <h1 className="mt-6 text-[30px] font-extrabold">Screens W-S01 to W-S28, W-S38 to W-S44</h1>
+      <h1 className="mt-6 text-[30px] font-extrabold">Screens W-S01 to W-S28, W-S38 to W-S46, AI-01 to AI-04</h1>
       <p className="mt-1.5 text-ink-2">Built with React, TypeScript, Tailwind CSS and shadcn/ui. Open any screen, or follow the full flow from the landing page.</p>
       <Card className="mt-5 flex flex-wrap items-center gap-3 p-5">
         <span className="flex-1">Try the app screens with demo numbers{E.isSample() ? " (sample data is on)" : ""}:</span>

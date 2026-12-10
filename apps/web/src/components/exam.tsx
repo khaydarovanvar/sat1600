@@ -31,3 +31,8 @@ export function QuestionGrid({ ids, cur, answered, marked, onGo, cols = 5, hidde
 export function GridLegend({ items }: { items: { icon: ReactNode; label: string }[] }) {
   return <ul className="mt-4 grid gap-1.5 text-xs text-ink-2">{items.map((x, i) => <li key={i} className="flex items-center gap-2">{x.icon}{x.label}</li>)}</ul>;
 }
+
+/** Math reference sheet (formulas the SAT provides). */
+export const REF: [string, string][] = [["Circle", "A = πr², C = 2πr"], ["Rectangle", "A = ℓw"], ["Triangle", "A = ½bh"], ["Pythagorean theorem", "c² = a² + b²"],
+  ["Special right triangles", "30°-60°-90°: x, x√3, 2x · 45°-45°-90°: s, s, s√2"], ["Rectangular prism", "V = ℓwh"], ["Cylinder", "V = πr²h"],
+  ["Sphere", "V = 4/3 πr³"], ["Cone", "V = 1/3 πr²h"], ["Pyramid", "V = 1/3 ℓwh"], ["", "A circle has 360° (2π radians). The angles in a triangle add up to 180°."]];

@@ -4,6 +4,7 @@ export * from "./validate";
 export * from "./engine";
 export * from "./extras";
 export { HELP, COACH } from "./content/support";
+export type { HelpArticle, CoachProblem } from "./content/support";
 export { BANK, DIAGNOSTIC } from "./content/questions";
 export { DOMAINS, LESSONS, OBJECTIVES } from "./content/curriculum";
 export { VOCAB } from "./content/vocabulary";

@@ -8,7 +8,7 @@ import { kv, useEngine } from "@/lib/store";
 import { LanguageMenu, Logo } from "@/components/common";
 import { QuestionBody } from "@/components/Choices";
 import { Calculator } from "@/components/Calculator";
-import { clock, QuestionGrid } from "@/components/exam";
+import { clock, QuestionGrid, REF } from "@/components/exam";
 import { Bar } from "@/components/kit";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -21,10 +21,6 @@ interface MockSession {
   t: MockType; items: string[]; sec: number; i: number; ans: Record<string, number>; mk: Record<string, boolean>; times: Record<string, number>;
   left: number; phase: "q" | "review" | "break"; started: number; used: number; tools: boolean; big: boolean; tt?: "c" | "r"; done?: boolean;
 }
-
-const REF: [string, string][] = [["Circle", "A = πr², C = 2πr"], ["Rectangle", "A = ℓw"], ["Triangle", "A = ½bh"], ["Pythagorean theorem", "c² = a² + b²"],
-  ["Special right triangles", "30°-60°-90°: x, x√3, 2x · 45°-45°-90°: s, s, s√2"], ["Rectangular prism", "V = ℓwh"], ["Cylinder", "V = πr²h"],
-  ["Sphere", "V = 4/3 πr³"], ["Cone", "V = 1/3 πr²h"], ["Pyramid", "V = 1/3 ℓwh"], ["", "A circle has 360° (2π radians). The angles in a triangle add up to 180°."]];
 
 function fresh(T: MockType): MockSession {
   return { t: T, items: mockItems(T), sec: 0, i: 0, ans: {}, mk: {}, times: {}, left: MODULE[MOCK[T].sections[0]].min * 60000, phase: "q", started: Date.now(), used: 0, tools: true, big: false };

@@ -289,6 +289,8 @@ export function createEngine(kv: KV) {
     set<Viewed[]>("viewed", [{ type: "lesson", id: "a1-2" }, { type: "skill", id: "a1" }, { type: "skill", id: "i1" }, { type: "skill", id: "s2" }]);
     const pd: Record<string, boolean> = {}; for (let i = 1; i <= 6; i++) pd[dkey(now - i * DAY)] = true;
     set<PlanState>("plan", { done: pd, moves: {}, extra: [] });
+    set("tickets", [{ id: "SAT-1042", subject: "Mock test timer kept running after I closed the tab", cat: "tech", status: "open", created: now - 2 * DAY,
+      msgs: [{ from: "you", text: "I closed the tab during Module 1 and the timer was lower when I came back. Is that expected?", at: now - 2 * DAY }] }]);
     set("sample", true);
   }
 

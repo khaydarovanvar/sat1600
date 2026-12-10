@@ -33,6 +33,12 @@ const Notifications = lazy(() => import("@/pages/account/Notifications"));
 const OfflineLibrary = lazy(() => import("@/pages/account/OfflineLibrary"));
 const EditProfile = lazy(() => import("@/pages/account/EditProfile"));
 const Downloads = lazy(() => import("@/pages/account/Downloads"));
+const Help = lazy(() => import("@/pages/account/Help"));
+const SupportChat = lazy(() => import("@/pages/account/SupportChat"));
+const Lobby = lazy(() => import("@/pages/exam/Lobby"));
+const ExamCheck = lazy(() => import("@/pages/exam/ExamCheck"));
+const ExamWorkspace = lazy(() => import("@/pages/exam/ExamWorkspace"));
+const ReviewSubmit = lazy(() => import("@/pages/exam/ReviewSubmit"));
 const Screens = lazy(() => import("@/pages/Screens"));
 
 /** ?sample=1 loads the clearly labelled sample data once, then removes the parameter. */
@@ -64,6 +70,7 @@ const router = createHashRouter([
       { path: "/diagnostic", element: <DiagnosticIntro /> },
       { path: "/diagnostic/test", element: <DiagnosticTest /> },
       { path: "/mock-test/:type", element: <MockTest /> },
+      { path: "/exam/:type", element: <ExamWorkspace /> },
       { path: "/screens", element: <Screens /> },
       {
         element: <AppShell />,
@@ -91,6 +98,11 @@ const router = createHashRouter([
           { path: "/offline", element: <OfflineLibrary /> },
           { path: "/profile/edit", element: <EditProfile /> },
           { path: "/downloads", element: <Downloads /> },
+          { path: "/help", element: <Help /> },
+          { path: "/support/:id", element: <SupportChat /> },
+          { path: "/mock-lobby", element: <Lobby /> },
+          { path: "/exam-check/:type", element: <ExamCheck /> },
+          { path: "/exam-review", element: <ReviewSubmit /> },
         ],
       },
       { path: "*", element: <Navigate to="/" replace /> },
