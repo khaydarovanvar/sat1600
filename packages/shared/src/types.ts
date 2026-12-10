@@ -44,7 +44,7 @@ export interface Setup {
   diagScope?: "math" | "rw" | "both";
   uiLang?: Lang; contentLang?: Lang;
 }
-export interface User { name?: string; nick?: string; email?: string }
+export interface User { name?: string; nick?: string; email?: string; pendingEmail?: string; grade?: string; region?: string; avatar?: string }
 
 export interface DiagState {
   scope: "math" | "rw" | "both"; ans: Record<string, number>; mk: Record<string, boolean>;
@@ -55,6 +55,8 @@ export type MockType = "full" | "math" | "rw";
 export interface MockRecord {
   id: string; t: MockType; at: number; items: string[];
   ans: Record<string, number>; times: Record<string, number>; dur: number;
+  /** Recorded by the timed exam workspace (AI-03): answer changes, skips and review flags per question. */
+  chg?: Record<string, number>; skip?: Record<string, number>; mk?: Record<string, boolean>;
 }
 
 export interface Estimate { est: number; n: number; c: number; acc: number }
@@ -77,3 +79,19 @@ export interface VocabState { st: VocabStatus; box: number; due: number; last?: 
 
 export interface Prefs { study?: boolean; exam?: boolean; week?: boolean; time?: string; largeText?: boolean; reduceMotion?: boolean }
 export interface Privacy { show: boolean; prog: boolean; streak: boolean }
+
+/** Timed exam session (AI-01 to AI-04). The clock runs from endsAt; while paused it keeps `left`. */
+export interface ExamSession {
+  id: string; t: MockType; items: string[]; sec: number; i: number;
+  ans: Record<string, number>; mk: Record<string, boolean>; times: Record<string, number>;
+  chg: Record<string, number>; skip: Record<string, number>;
+  endsAt: number | null; left: number; phase: "q" | "break"; started: number; used: number;
+  split?: number; tools?: boolean; tt?: "g" | "r"; big?: boolean; submitting?: boolean;
+}
+
+export type MistakeCat = "concept" | "calc" | "misread" | "strategy" | "reasoning" | "time" | "guess" | "none";
+
+export interface TicketMsg { from: "you" | "system"; text: string; at: number; files?: { name: string; size: number; type: string }[]; queued?: boolean }
+export interface Ticket { id: string; subject: string; cat: string; status: "open" | "resolved" | "closed"; created: number; msgs: TicketMsg[] }
+
+export interface AppNotice { id: string; cat: "learning" | "mock" | "account" | "billing"; key: string; vars?: Record<string, string | number>; at: number; to: string }

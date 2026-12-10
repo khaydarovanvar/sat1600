@@ -1,0 +1,99 @@
+/* W-S41 Notification centre. Notices come from real activity; read state is saved separately. */
+import { useMemo, useState } from "react";
+import { Link, useNavigate } from "react-router-dom";
+import { BellOff, BarChart3, BookOpen, CalendarClock, CheckCheck, ClipboardList, CreditCard, Mail, MessageSquare, Settings2, Type } from "lucide-react";
+import { markRead, notices, readMap } from "@sat1600/shared";
+import { useT, useTitle } from "@/lib/hooks";
+import { useEngine } from "@/lib/store";
+import { EmptyState, PageHeader } from "@/components/common";
+import { Button } from "@/components/ui/button";
+import { Card } from "@/components/ui/card";
+import { Checkbox } from "@/components/ui/checkbox";
+import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { cn } from "@/lib/utils";
+import { useNoticeText, useWhen } from "@/components/account";
+
+const ICON: Record<string, JSX.Element> = {
+  nt_diag: <BarChart3 />, nt_mock: <ClipboardList />, nt_exam: <ClipboardList />, nt_study: <CalendarClock />, nt_vocab: <Type />,
+  nt_examday: <BookOpen />, nt_ticket: <MessageSquare />, nt_email: <Mail />,
+};
+
+
+export default function Notifications() {
+  const { t } = useT();
+  useTitle(t("notif"));
+  const E = useEngine();
+  const nav = useNavigate();
+  const when = useWhen(), text = useNoticeText();
+  const [cat, setCat] = useState("all"), [rf, setRf] = useState("all"), [sort, setSort] = useState("new");
+  const [sel, setSel] = useState<Record<string, boolean>>({});
+  const all = notices(E), read = readMap(E);
+  const count = (c: string) => all.filter((n) => c === "all" || n.cat === c).length;
+  const list = useMemo(() => {
+    const l = all.filter((n) => (cat === "all" || n.cat === cat) && (rf === "all" || (rf === "unread" ? !read[n.id] : read[n.id])));
+    return sort === "old" ? l.slice().reverse() : l;
+  }, [all, cat, rf, sort, read]);
+  const picked = list.filter((n) => sel[n.id]).map((n) => n.id);
+  const unread = all.filter((n) => !read[n.id]).length;
+
+  return (
+    <>
+      <PageHeader title={t("notif")} sub={t("nt_s")} />
+      <Tabs value={cat} onValueChange={(v) => { setCat(v); setSel({}); }}>
+        <TabsList>
+          {(["all", "learning", "mock", "account", "billing"] as const).map((c) => (
+            <TabsTrigger key={c} value={c}>{t("nt_c_" + c)} ({count(c)})</TabsTrigger>
+          ))}
+        </TabsList>
+      </Tabs>
+      <div className="flex flex-wrap items-center gap-2">
+        <Select value={rf} onValueChange={setRf}><SelectTrigger className="w-36" aria-label={t("nt_show")}><SelectValue /></SelectTrigger>
+          <SelectContent><SelectItem value="all">{t("all")}</SelectItem><SelectItem value="unread">{t("nt_unread")}</SelectItem><SelectItem value="read">{t("nt_read")}</SelectItem></SelectContent></Select>
+        <Select value={sort} onValueChange={setSort}><SelectTrigger className="w-40" aria-label={t("sort")}><SelectValue /></SelectTrigger>
+          <SelectContent><SelectItem value="new">{t("nt_newest")}</SelectItem><SelectItem value="old">{t("nt_oldest")}</SelectItem></SelectContent></Select>
+        <span className="flex-1" />
+        {picked.length > 0 ? (
+          <>
+            <span className="text-sm text-ink-2" aria-live="polite">{t("nt_sel", { n: picked.length })}</span>
+            <Button variant="outline" size="sm" onClick={() => { markRead(E, picked); setSel({}); }}><CheckCheck />{t("nt_mark_sel")}</Button>
+            <Button variant="ghost" size="sm" onClick={() => { markRead(E, picked, false); setSel({}); }}>{t("nt_mark_unsel")}</Button>
+          </>
+        ) : (
+          <Button variant="outline" size="sm" disabled={!unread} onClick={() => markRead(E, all.map((n) => n.id))}><CheckCheck />{t("nt_mark_all")}</Button>
+        )}
+        <Button variant="outline" size="sm" asChild><Link to="/settings?s=not"><Settings2 />{t("nt_prefs")}</Link></Button>
+      </div>
+
+      <Card>
+        {list.length ? (
+          <ul>
+            {list.map((n) => {
+              const r = read[n.id], tx = text(n);
+              return (
+                <li key={n.id} className={cn("flex items-start gap-3 border-b border-line px-4 py-4 last:border-0 max-sm:flex-wrap", !r && "bg-mint/30")}>
+                  <Checkbox checked={!!sel[n.id]} onCheckedChange={(v) => setSel({ ...sel, [n.id]: !!v })} aria-label={t("nt_select", { x: tx.title })} className="mt-2.5" />
+                  <span className={cn("grid size-10 shrink-0 place-items-center rounded-xl [&_svg]:size-5",
+                    n.cat === "mock" ? "bg-purple-bg text-purple" : n.cat === "account" ? "bg-warn-bg text-gold" : n.cat === "billing" ? "bg-err-bg text-err" : "bg-mint text-green")} aria-hidden>
+                    {n.cat === "billing" ? <CreditCard /> : ICON[n.key]}
+                  </span>
+                  <div className="min-w-0 flex-1">
+                    <p className="flex items-center gap-2 font-bold">{tx.title}{!r && <span className="size-2 rounded-full bg-green" aria-label={t("nt_unread")} />}</p>
+                    <p className="text-sm text-ink-2">{tx.desc}</p>
+                  </div>
+                  <div className="flex shrink-0 flex-col items-end gap-2 max-sm:w-full max-sm:flex-row max-sm:items-center max-sm:justify-between max-sm:pl-[88px]">
+                    <time className="text-xs text-ink-2" dateTime={new Date(n.at).toISOString()}>{when(n.at)}</time>
+                    <Button size="sm" variant="outline" onClick={() => { markRead(E, [n.id]); nav(n.to); }}>{t("open")}</Button>
+                  </div>
+                </li>
+              );
+            })}
+          </ul>
+        ) : (
+          <EmptyState icon={<BellOff />} title={t(all.length ? "nt_none_f" : "nt_none")} desc={t(all.length ? "nt_none_fd" : "nt_none_d")} />
+        )}
+      </Card>
+      <p className="text-xs text-ink-2">{t("nt_note")}</p>
+    </>
+  );
+}
