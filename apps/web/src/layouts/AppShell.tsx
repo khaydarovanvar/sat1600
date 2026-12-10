@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { Link, NavLink, Outlet, useLocation, useNavigate } from "react-router-dom";
 import {
+  LifeBuoy,
   Bell, Bookmark, BookOpen, Bot, CalendarDays, ClipboardList, Crown, Home, Info, LayoutGrid, Layers, LineChart, LogOut,
   Menu, PanelLeftClose, PanelLeftOpen, Search, Settings, Target, Type, User, XCircle, CloudDownload,
 } from "lucide-react";
@@ -21,7 +22,7 @@ const SIDE: Item[] = [
   { to: "/dashboard", icon: <Home />, key: "nav_home" },
   { to: "/learn", icon: <BookOpen />, key: "nav_learn" },
   { to: "/practice", icon: <Target />, key: "nav_practice", end: true },
-  { to: "/mock-tests", icon: <ClipboardList />, key: "nav_mock" },
+  { to: "/mock-lobby", icon: <ClipboardList />, key: "nav_mock" },
   { to: "/practice?view=bank", icon: <Layers />, key: "nav_bank" },
   { to: "/solution", icon: <Bot />, key: "nav_ai" },
   null,
@@ -35,17 +36,19 @@ const SIDE: Item[] = [
   { to: "/subscription", icon: <Crown />, key: "nav_sub" },
   { to: "/offline", icon: <CloudDownload />, key: "nav_offline" },
   { to: "/settings", icon: <Settings />, key: "nav_settings" },
+  { to: "/help", icon: <LifeBuoy />, key: "nav_help" },
 ];
 const TOP = [
   { to: "/dashboard", key: "nav_home" }, { to: "/learn", key: "nav_learn" }, { to: "/practice", key: "nav_practice" },
-  { to: "/mock-tests", key: "nav_mock" }, { to: "/practice?view=bank", key: "nav_bank" }, { to: "/solution", key: "nav_ai" },
+  { to: "/mock-lobby", key: "nav_mock" }, { to: "/practice?view=bank", key: "nav_bank" }, { to: "/solution", key: "nav_ai" },
 ];
 
 /** Which nav item a route belongs to. */
 function section(path: string, search: string) {
   if (path.startsWith("/learn") || path.startsWith("/topic") || path.startsWith("/lesson")) return "/learn";
   if (path.startsWith("/practice")) return search.includes("view=bank") ? "/practice?view=bank" : "/practice";
-  if (path.startsWith("/mock")) return "/mock-tests";
+  if (path.startsWith("/mock") || path.startsWith("/exam")) return "/mock-lobby";
+  if (path.startsWith("/support")) return "/help";
   if (path === "/flashcards") return "/vocabulary";
   if (path === "/results") return "/dashboard";
   if (path === "/downloads") return "/offline";
