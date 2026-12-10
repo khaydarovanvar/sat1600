@@ -54,6 +54,11 @@ const MultiTest = lazy(() => import("@/pages/ai/MultiTest"));
 const LearningHistory = lazy(() => import("@/pages/ai/LearningHistory"));
 const AdminDashboard = lazy(() => import("@/pages/admin/AdminDashboard"));
 const AdminStudents = lazy(() => import("@/pages/admin/AdminStudents"));
+const AdminQuestions = lazy(() => import("@/pages/admin/AdminQuestions"));
+const QuestionEditor = lazy(() => import("@/pages/admin/QuestionEditor"));
+const AdminCourses = lazy(() => import("@/pages/admin/AdminCourses"));
+const LessonEditor = lazy(() => import("@/pages/admin/LessonEditor"));
+const AdminVideos = lazy(() => import("@/pages/admin/AdminVideos"));
 const Screens = lazy(() => import("@/pages/Screens"));
 
 /** ?sample=1 loads the clearly labelled sample data once, then removes the parameter. */
@@ -137,6 +142,12 @@ const router = createHashRouter([
         children: [
           { path: "/admin", element: <AdminDashboard /> },
           { path: "/admin/students", element: <AdminStudents /> },
+          { path: "/admin/questions", element: <AdminQuestions /> },
+          { path: "/admin/questions/:id", element: <QuestionEditor /> },
+          { path: "/admin/courses", element: <AdminCourses /> },
+          { path: "/admin/lessons", element: <LessonEditor /> },
+          { path: "/admin/lessons/:id", element: <LessonEditor /> },
+          { path: "/admin/videos", element: <AdminVideos /> },
         ],
       },
       { path: "*", element: <Navigate to="/" replace /> },
