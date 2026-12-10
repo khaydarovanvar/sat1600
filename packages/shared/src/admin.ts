@@ -6,18 +6,34 @@ import { BANK } from "./content/questions";
 import { LESSONS } from "./content/curriculum";
 import { DAY, type Engine } from "./engine";
 
-export type AdminRole = "super" | "content" | "support" | "analyst";
-export const ROLES: AdminRole[] = ["super", "content", "support", "analyst"];
+export type AdminRole = "super" | "admin" | "instructor" | "content" | "editor" | "support" | "finance" | "analyst";
+export const ROLES: AdminRole[] = ["super", "admin", "instructor", "content", "editor", "support", "finance", "analyst"];
 export type Perm =
   | "dash.view" | "students.view" | "students.edit" | "students.export" | "students.pii"
-  | "content.view" | "content.edit" | "content.publish" | "analytics.view" | "analytics.export" | "analytics.revenue" | "settings.edit" | "audit.view"
-  | "billing.view" | "billing.manage" | "billing.refund";
+  | "content.view" | "content.edit" | "content.publish" | "exams.view" | "exams.edit" | "exams.publish"
+  | "analytics.view" | "analytics.export" | "analytics.revenue" | "settings.edit" | "audit.view" | "audit.export"
+  | "billing.view" | "billing.manage" | "billing.export" | "billing.refund"
+  | "support.view" | "support.reply" | "staff.view" | "staff.manage" | "roles.manage";
+export const ALL_PERMS: Perm[] = ["dash.view", "students.view", "students.edit", "students.export", "students.pii", "content.view", "content.edit", "content.publish",
+  "exams.view", "exams.edit", "exams.publish", "analytics.view", "analytics.export", "analytics.revenue", "settings.edit", "audit.view", "audit.export",
+  "billing.view", "billing.manage", "billing.export", "billing.refund", "support.view", "support.reply", "staff.view", "staff.manage", "roles.manage"];
+/** Default permissions per role. Admins can change these on Role Permissions (W-A15); Super admin always keeps everything. */
 export const PERMS: Record<AdminRole, Perm[]> = {
-  super: ["dash.view", "students.view", "students.edit", "students.export", "students.pii", "content.view", "content.edit", "content.publish", "analytics.view", "analytics.export", "analytics.revenue", "settings.edit", "audit.view", "billing.view", "billing.manage", "billing.refund"],
-  content: ["dash.view", "content.view", "content.edit", "content.publish"],
-  support: ["dash.view", "students.view", "students.edit", "students.pii", "content.view", "audit.view", "billing.view"],
-  analyst: ["dash.view", "students.view", "students.export", "analytics.view", "analytics.export", "content.view"],
+  super: ALL_PERMS,
+  admin: ["dash.view", "students.view", "students.edit", "students.export", "students.pii", "content.view", "content.edit", "content.publish", "exams.view", "exams.edit", "exams.publish",
+    "analytics.view", "analytics.export", "audit.view", "billing.view", "support.view", "support.reply", "staff.view", "staff.manage"],
+  instructor: ["dash.view", "students.view", "content.view", "exams.view", "analytics.view"],
+  content: ["dash.view", "content.view", "content.edit", "content.publish", "exams.view", "exams.edit", "exams.publish"],
+  editor: ["dash.view", "content.view", "content.edit", "exams.view"],
+  support: ["dash.view", "students.view", "students.edit", "students.pii", "content.view", "audit.view", "billing.view", "support.view", "support.reply"],
+  finance: ["dash.view", "students.view", "billing.view", "billing.manage", "billing.export", "billing.refund", "analytics.view", "analytics.revenue"],
+  analyst: ["dash.view", "students.view", "students.export", "analytics.view", "analytics.export", "content.view", "exams.view"],
 };
+/** Role permissions with this browser's saved changes (W-A15) applied. */
+export interface PermStore { roles: Partial<Record<AdminRole, Perm[]>>; v: number; at?: number }
+export const permStore = (E: Engine): PermStore => E.get<PermStore>("admperm", { roles: {}, v: 1 });
+export const permsOf = (E: Engine, r: AdminRole): Perm[] => (r === "super" ? ALL_PERMS : permStore(E).roles[r] || PERMS[r]);
+export const canE = (E: Engine, r: AdminRole, p: Perm) => permsOf(E, r).includes(p);
 export const can = (r: AdminRole, p: Perm) => PERMS[r].includes(p);
 
 export type StudentStatus = "active" | "suspended" | "pending";
@@ -53,11 +69,15 @@ export function sampleStudents(now = Date.now()): AdminStudent[] {
   return out;
 }
 
-export interface AuditEntry { id: string; at: number; role: AdminRole; action: string; target: string; reason?: string }
+export type AuditOutcome = "success" | "denied" | "failed";
+export interface AuditEntry {
+  id: string; at: number; role: AdminRole; action: string; target: string; reason?: string;
+  outcome?: AuditOutcome; before?: Record<string, string>; after?: Record<string, string>; sample?: boolean; actor?: string;
+}
 export interface AdminState { role: AdminRole; changes: Record<string, Partial<AdminStudent>>; added: AdminStudent[]; audit: AuditEntry[] }
 export const adminState = (E: Engine): AdminState => {
   const a = E.get<AdminState>("adm", { role: "super", changes: {}, added: [], audit: [] });
-  a.changes ||= {}; a.added ||= []; a.audit ||= []; a.role ||= "super"; return a;
+  a.changes ||= {}; a.added ||= []; a.audit ||= []; if (!ROLES.includes(a.role)) a.role = "super"; return a;
 };
 export const saveAdmin = (E: Engine, a: AdminState) => E.set("adm", a);
 /** Sample records with this browser's local admin changes applied. */
@@ -67,10 +87,21 @@ export function adminStudents(E: Engine): AdminStudent[] {
 }
 /** Sample dates are anchored to the start of today so they don't shift during a session. */
 export const dayAnchor = () => { const d = new Date(); d.setHours(0, 0, 0, 0); return d.getTime(); };
+/** Appends to the audit log. Entries are never edited or removed; values that look secret or personal are redacted on the way in. */
 export function audit(E: Engine, e: Omit<AuditEntry, "id" | "at" | "role">) {
   const a = adminState(E);
-  a.audit.unshift({ ...e, id: "AUD-" + Date.now().toString(36).toUpperCase(), at: Date.now(), role: a.role });
+  const n = a.audit.length + 1;
+  a.audit.unshift({ ...e, before: redact(e.before), after: redact(e.after), id: "EVT-" + String(200000 + n) + "-" + Date.now().toString(36).slice(-4).toUpperCase(), at: Date.now(), role: a.role });
   saveAdmin(E, a);
+}
+
+const SECRET = /pass|token|secret|key|card|pan|cvv|cvc|iban/i;
+/** Hides secrets entirely and masks emails, so the audit log never holds them in clear text. */
+export function redact(o?: Record<string, string>) {
+  if (!o) return o;
+  const out: Record<string, string> = {};
+  for (const [k, v] of Object.entries(o)) out[k] = SECRET.test(k) ? "[redacted]" : /@/.test(v) ? v.replace(/[^\s@,]+@[^\s,]+/g, (m) => maskEmail(m)) : v;
+  return out;
 }
 
 /** Real content figures from the app's own content. */
@@ -84,12 +115,18 @@ export function contentStats() {
 }
 
 /** Sample admin team used for assignments until real admin accounts exist. Fictional people, labelled as sample in the UI. */
-export interface Staff { id: string; name: string; role: AdminRole; langs: ("en" | "ru" | "uz")[]; job: "translator" | "reviewer" | "support" | "analyst" }
+export interface Staff { id: string; name: string; role: AdminRole; langs: ("en" | "ru" | "uz")[]; job: "translator" | "reviewer" | "support" | "analyst" | "owner" | "teacher" | "finance" | "editor" }
 export const STAFF: Staff[] = [
+  { id: "ADM-001", name: "Alex Johnson", role: "super", langs: ["en", "ru"], job: "owner" },
   { id: "ADM-002", name: "Maria K.", role: "content", langs: ["en", "ru"], job: "translator" },
   { id: "ADM-003", name: "Ivan P.", role: "content", langs: ["en", "ru"], job: "reviewer" },
   { id: "ADM-004", name: "Dilnoza R.", role: "content", langs: ["en", "uz"], job: "translator" },
   { id: "ADM-005", name: "Jasur T.", role: "content", langs: ["en", "uz", "ru"], job: "reviewer" },
   { id: "ADM-006", name: "Elena S.", role: "support", langs: ["en", "ru"], job: "support" },
   { id: "ADM-007", name: "Timur A.", role: "analyst", langs: ["en", "uz"], job: "analyst" },
+  { id: "ADM-008", name: "David Brown", role: "instructor", langs: ["en"], job: "teacher" },
+  { id: "ADM-009", name: "Daniel Kim", role: "finance", langs: ["en"], job: "finance" },
+  { id: "ADM-010", name: "Emily Wilson", role: "editor", langs: ["en"], job: "editor" },
+  { id: "ADM-011", name: "Sardor N.", role: "admin", langs: ["en", "uz", "ru"], job: "owner" },
+  { id: "ADM-012", name: "Noah Miller", role: "analyst", langs: ["en"], job: "analyst" },
 ];

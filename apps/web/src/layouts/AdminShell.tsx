@@ -2,8 +2,8 @@
 import { useEffect, useState, type ReactNode } from "react";
 import { Link, Outlet, useLocation } from "react-router-dom";
 import { toast } from "sonner";
-import { ArrowLeft, BarChart3, BookmarkPlus, BookOpen, Clapperboard, ClipboardList, CreditCard, FileQuestion, FolderTree, Home, Info, Languages, LayoutDashboard, Lock, Menu, PanelLeftClose, PanelLeftOpen, ShieldCheck, Users } from "lucide-react";
-import { adminState, can, ROLES, saveAdmin, saveView, type AdminRole, type Perm } from "@sat1600/shared";
+import { ArrowLeft, BarChart3, BookmarkPlus, BookOpen, Clapperboard, ClipboardList, CreditCard, FileQuestion, FolderTree, Home, Info, KeyRound, Languages, LifeBuoy, LayoutDashboard, Lock, Menu, PanelLeftClose, PanelLeftOpen, Receipt, ScrollText, ShieldCheck, UserCog, Users } from "lucide-react";
+import { adminState, canE, ROLES, saveAdmin, saveView, type AdminRole, type Perm } from "@sat1600/shared";
 import { useT } from "@/lib/hooks";
 import { kv, useEngine } from "@/lib/store";
 import { LanguageMenu } from "@/components/common";
@@ -24,9 +24,14 @@ export const ADMIN_NAV: { to: string; key: string; icon: ReactNode; perm: Perm }
   { to: "/admin/lessons", key: "adn_lessons", icon: <BookOpen />, perm: "content.view" },
   { to: "/admin/videos", key: "adn_videos", icon: <Clapperboard />, perm: "content.view" },
   { to: "/admin/translations", key: "adn_translations", icon: <Languages />, perm: "content.view" },
-  { to: "/admin/mock-tests", key: "adn_mocks", icon: <ClipboardList />, perm: "content.view" },
+  { to: "/admin/mock-tests", key: "adn_mocks", icon: <ClipboardList />, perm: "exams.view" },
   { to: "/admin/subscriptions", key: "adn_subs", icon: <CreditCard />, perm: "billing.view" },
+  { to: "/admin/payments", key: "adn_payments", icon: <Receipt />, perm: "billing.view" },
+  { to: "/admin/support", key: "adn_support", icon: <LifeBuoy />, perm: "support.view" },
   { to: "/admin/analytics", key: "adn_analytics", icon: <BarChart3 />, perm: "analytics.view" },
+  { to: "/admin/staff", key: "adn_staff", icon: <UserCog />, perm: "staff.view" },
+  { to: "/admin/roles", key: "adn_roles", icon: <KeyRound />, perm: "staff.view" },
+  { to: "/admin/audit", key: "adn_audit", icon: <ScrollText />, perm: "audit.view" },
 ];
 /** The permission needed to open an admin path (used for saved views and alerts). */
 export const pathPerm = (path: string): Perm => {
@@ -63,7 +68,7 @@ export function SaveViewButton() {
 export function useAdmin() {
   const E = useEngine();
   const a = adminState(E);
-  return { E, role: a.role, can: (p: Perm) => can(a.role, p) };
+  return { E, role: a.role, can: (p: Perm) => canE(E, a.role, p) };
 }
 
 /** Shows the page only if the current role has the permission. */

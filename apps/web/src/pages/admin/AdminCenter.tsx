@@ -27,7 +27,7 @@ export default function AdminCenter() {
     { to: "/admin/students", perm: "students.view", icon: <Users />, k: "students" },
     { to: "/admin/questions?st=review", perm: "content.view", icon: <FileQuestion />, k: "review" },
     { to: "/admin/translations", perm: "content.view", icon: <Languages />, k: "translations" },
-    { to: "/admin/mock-tests", perm: "content.view", icon: <ClipboardList />, k: "mocks" },
+    { to: "/admin/mock-tests", perm: "exams.view", icon: <ClipboardList />, k: "mocks" },
     { to: "/admin/subscriptions", perm: "billing.view", icon: <CreditCard />, k: "subs" },
     { to: "/admin/analytics", perm: "analytics.view", icon: <BarChart3 />, k: "analytics" },
   ];
@@ -41,7 +41,7 @@ export default function AdminCenter() {
     c.missing.uz && { to: "/admin/translations?lang=uz&status=missing", lv: "err", k: "acn_al_missing", p: { n: c.missing.uz, l: "UZ" }, perm: "content.view" as Perm },
     c.missing.ru && { to: "/admin/translations?lang=ru&status=missing", lv: "err", k: "acn_al_missing", p: { n: c.missing.ru, l: "RU" }, perm: "content.view" as Perm },
     c.machine.ru + c.machine.uz && { to: "/admin/translations?status=machine", lv: "warn", k: "acn_al_machine", p: { n: (c.machine.ru + c.machine.uz).toLocaleString() }, perm: "content.view" as Perm },
-    c.bpDrafts && { to: "/admin/mock-tests", lv: "warn", k: "acn_al_bp", p: { n: c.bpDrafts }, perm: "content.view" as Perm },
+    c.bpDrafts && { to: "/admin/mock-tests", lv: "warn", k: "acn_al_bp", p: { n: c.bpDrafts }, perm: "exams.view" as Perm },
     { to: "", lv: "info", k: "acn_al_services", p: {}, perm: "dash.view" as Perm },
   ].filter((x): x is { to: string; lv: string; k: string; p: Record<string, string | number>; perm: Perm } => !!x && can(x.perm));
   const services = [{ icon: <Database />, k: "db" }, { icon: <Sparkles />, k: "ai" }, { icon: <CreditCard />, k: "pay" }, { icon: <Mail />, k: "mail" }];

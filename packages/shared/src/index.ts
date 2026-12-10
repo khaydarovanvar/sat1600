@@ -18,3 +18,5 @@ export * from "./learner";
 export * from "./admin";
 export * from "./admincontent";
 export * from "./adminops";
+export * from "./adminsec";
+export * from "./adminsupport";

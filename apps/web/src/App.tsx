@@ -64,6 +64,11 @@ const MockBuilder = lazy(() => import("@/pages/admin/MockBuilder"));
 const AdminSubscriptions = lazy(() => import("@/pages/admin/AdminSubscriptions"));
 const AdminAnalytics = lazy(() => import("@/pages/admin/AdminAnalytics"));
 const AdminCenter = lazy(() => import("@/pages/admin/AdminCenter"));
+const AdminStaff = lazy(() => import("@/pages/admin/AdminStaff"));
+const AdminRoles = lazy(() => import("@/pages/admin/AdminRoles"));
+const AdminAudit = lazy(() => import("@/pages/admin/AdminAudit"));
+const AdminSupport = lazy(() => import("@/pages/admin/AdminSupport"));
+const AdminPayments = lazy(() => import("@/pages/admin/AdminPayments"));
 const Screens = lazy(() => import("@/pages/Screens"));
 
 /** ?sample=1 loads the clearly labelled sample data once, then removes the parameter. */
@@ -158,6 +163,11 @@ const router = createHashRouter([
           { path: "/admin/subscriptions", element: <AdminSubscriptions /> },
           { path: "/admin/analytics", element: <AdminAnalytics /> },
           { path: "/admin/center", element: <AdminCenter /> },
+          { path: "/admin/staff", element: <AdminStaff /> },
+          { path: "/admin/roles", element: <AdminRoles /> },
+          { path: "/admin/audit", element: <AdminAudit /> },
+          { path: "/admin/support", element: <AdminSupport /> },
+          { path: "/admin/payments", element: <AdminPayments /> },
         ],
       },
       { path: "*", element: <Navigate to="/" replace /> },

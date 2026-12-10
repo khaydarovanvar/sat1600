@@ -72,7 +72,7 @@ export default function SupportChat() {
               <li key={i} className="flex gap-3">
                 {m.from === "you" ? <Avatar name={me} src={u.avatar} size={36} /> : <span className="grid size-9 place-items-center rounded-full bg-deep text-xs font-bold text-white">S</span>}
                 <div className="min-w-0 flex-1">
-                  <div className="flex flex-wrap items-baseline justify-between gap-2"><b className="text-sm">{m.from === "you" ? t("sc_you") : t("sc_system")}</b><time className="text-xs text-ink-2">{when(m.at)}</time></div>
+                  <div className="flex flex-wrap items-baseline justify-between gap-2"><b className="text-sm">{m.from === "you" ? t("sc_you") : m.from === "agent" ? t("sc_agent", { n: m.by || "" }) : t("sc_system")}</b><time className="text-xs text-ink-2">{when(m.at)}</time></div>
                   <div className={cn("mt-1 rounded-xl px-3.5 py-2.5 text-sm", m.from === "you" ? "bg-mint/60" : "bg-canvas")}>
                     {m.text && <p className="whitespace-pre-wrap break-words">{m.text}</p>}
                     {!!m.files?.length && <ul className="mt-2 flex flex-wrap gap-1.5">{m.files.map((f, k) => <li key={k} className="flex items-center gap-1 rounded-lg border border-line bg-white px-2 py-1 text-xs"><Paperclip className="size-3" />{f.name} · {fmtBytes(f.size)}</li>)}</ul>}
