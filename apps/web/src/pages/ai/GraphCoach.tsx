@@ -1,6 +1,6 @@
-/* AI-12 Graphing coach. Desmos needs a licence and API key, so this uses SAT1600's own graphing tool.
+/* AI-12 Graphing coach, built on the official Desmos calculator (SAT1600's own tool if Desmos can't load).
    The coach only reports what it can read from the student's graph: matching expressions and computed points. */
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import { CheckCircle2, Circle, Eye, Info, LineChart, Plus, RotateCcw, Send, XCircle } from "lucide-react";
 import { COACH } from "@sat1600/shared";
@@ -9,7 +9,9 @@ import { useT, useTitle } from "@/lib/hooks";
 import { engine } from "@/lib/store";
 import { compile, fmtNum } from "@/lib/expr";
 import { Mascot, LETTERS } from "@/components/common";
-import { Grapher, PointList, type Point } from "@/components/Grapher";
+import { Grapher, PointList, findPoints, GCOLORS, type Point } from "@/components/Grapher";
+import { DesmosCalc } from "@/components/Desmos";
+import { latexToPlain, type DesmosCalculator } from "@/lib/desmos";
 import { MathText } from "@/components/MathText";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -33,13 +35,25 @@ export default function GraphCoach() {
   const [exprs, setExprs] = useState<string[]>([""]), [pts, setPts] = useState<Point[]>([]);
   const [pick, setPick] = useState<number | null>(null), [checked, setChecked] = useState(false), [tab, setTab] = useState("h");
   const [chat, setChat] = useState<string[]>([]), [ask, setAsk] = useState("");
-  useEffect(() => { setExprs([""]); setPick(null); setChecked(false); setTab("h"); setChat([]); }, [P.id]);
+  const dc = useRef<DesmosCalculator | null>(null);
+  useEffect(() => { setExprs([""]); setPick(null); setChecked(false); setTab("h"); setChat([]); dc.current = null; }, [P.id]);
+
+  /** Reads the student's Desmos expressions, keeps their colours in step with the point list, and finds the points in view. */
+  const readDesmos = useCallback((c: DesmosCalculator) => {
+    dc.current = c;
+    const list = c.getExpressions().filter((e) => e.type === "expression" || e.type === undefined);
+    list.forEach((e, i) => { const col = GCOLORS[i % GCOLORS.length]; if (e.id && e.color !== col) c.setExpression({ id: e.id, color: col }); });
+    const plain = list.map((e) => latexToPlain(e.latex || ""));
+    const b = c.graphpaperBounds?.mathCoordinates || { left: -10, right: 10 };
+    setExprs(plain.length ? plain : [""]);
+    setPts(findPoints(plain.map((x) => compile(x)), b.left, b.right));
+  }, []);
 
   const entered = P.exprs.map((e) => exprs.findIndex((x) => x.trim() && same(x, e.expr)));
   const allIn = entered.every((i) => i >= 0);
   const kinds = P.look === "zeros" ? ["zero"] : P.look === "intersections" ? ["cross"] : ["min", "max"];
   const relevant = pts.filter((p) => kinds.includes(p.kind) && p.of.every((k) => entered.includes(k)));
-  const reset = () => setExprs([""]);
+  const reset = () => { if (dc.current) dc.current.setBlank(); else setExprs([""]); };
 
   return (
     <>
@@ -76,10 +90,10 @@ export default function GraphCoach() {
         </Card>
 
         <Card className="min-w-0 p-4">
-          <Grapher exprs={exprs} onChange={setExprs} onPoints={setPts} />
+          <DesmosCalc id={"coach-" + P.id} className="h-[460px]" onChange={readDesmos} fallback={<Grapher exprs={exprs} onChange={setExprs} onPoints={setPts} />} />
           <div className="mt-3 flex flex-wrap gap-2">
             <Button variant="outline" size="sm" onClick={reset}><RotateCcw />{t("dc_reset")}</Button>
-            <Button variant="outline" size="sm" onClick={() => setExprs([...exprs.filter((x) => x.trim()), ""])}><Plus />{t("dc_add")}</Button>
+            <Button variant="outline" size="sm" onClick={() => { if (dc.current) dc.current.setExpression({ id: "s" + Date.now(), latex: "" }); else setExprs([...exprs.filter((x) => x.trim()), ""]); }}><Plus />{t("dc_add")}</Button>
           </div>
         </Card>
 

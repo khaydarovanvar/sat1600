@@ -2,6 +2,7 @@
 import { useEffect, useState } from "react";
 import { BANK, examLeft, MOCK, MODULE, newExam, type Engine, type ExamSession, type MockRecord, type MockType } from "@sat1600/shared";
 import { kv } from "./store";
+import { loadDesmos } from "./desmos";
 
 export const BREAK_MS = 10 * 60000;
 export const loadExam = () => kv.get<ExamSession | null>("examsess", null);
@@ -58,6 +59,13 @@ export function useTick(ms = 250) {
 export type Check = { key: string; st: "ok" | "warn" | "fail"; v: string };
 export function useChecks(math: boolean): Check[] {
   const [, set] = useState(0);
+  const [dsm, setDsm] = useState<"load" | "ok" | "err">(window.Desmos ? "ok" : "load");
+  useEffect(() => {
+    if (!math || window.Desmos) return;
+    let alive = true;
+    loadDesmos().then(() => alive && setDsm("ok"), () => alive && setDsm("err"));
+    return () => { alive = false; };
+  }, [math]);
   useEffect(() => {
     const f = () => set((x) => x + 1);
     window.addEventListener("resize", f); window.addEventListener("online", f); window.addEventListener("offline", f);
@@ -73,6 +81,6 @@ export function useChecks(math: boolean): Check[] {
     { key: "browser", st: modern ? "ok" : "fail", v: modern ? "ck_supported" : "ck_old" },
     { key: "save", st: store ? "ok" : "fail", v: store ? "ck_ready" : "ck_nosave" },
   ];
-  if (math) out.push({ key: "calc", st: "ok", v: "ck_graph" });
+  if (math) out.push(dsm === "ok" ? { key: "calc", st: "ok", v: "ck_ready" } : dsm === "load" ? { key: "calc", st: "warn", v: "ck_checking" } : { key: "calc", st: "warn", v: "ck_dsm_fallback" });
   return out;
 }

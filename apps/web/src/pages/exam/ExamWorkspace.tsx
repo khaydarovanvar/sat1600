@@ -9,6 +9,7 @@ import { loadExam, moduleItems, nextSection, pauseExam, resumeExam, saveExam, su
 import { LanguageMenu, Logo } from "@/components/common";
 import { QuestionBody } from "@/components/Choices";
 import { Grapher } from "@/components/Grapher";
+import { DesmosCalc } from "@/components/Desmos";
 import { clock, QuestionGrid, REF } from "@/components/exam";
 import { Bar } from "@/components/kit";
 import { Button } from "@/components/ui/button";
@@ -160,7 +161,7 @@ function Workspace({ init }: { init: ExamSession }) {
               </div>
               <Tabs value={S.tt === "r" ? "r" : "g"} onValueChange={(v) => upd({ tt: v as "g" | "r" })} className="p-4">
                 <TabsList className="w-full"><TabsTrigger value="g" className="flex-1"><LineChart />{t("ex_graph")}</TabsTrigger><TabsTrigger value="r" className="flex-1"><BookOpen />{t("reference")}</TabsTrigger></TabsList>
-                <TabsContent value="g" className="mt-4"><Grapher compact exprs={exprs} onChange={setExprs} /><p className="mt-2 text-xs text-ink-2">{t("ex_graph_note")}</p></TabsContent>
+                <TabsContent value="g" className="mt-4"><DesmosCalc id={"exam-" + S.t} compact className="h-[min(480px,62vh)]" fallback={<Grapher compact exprs={exprs} onChange={setExprs} />} /><p className="mt-2 text-xs text-ink-2">{t("ex_graph_note")}</p></TabsContent>
                 <TabsContent value="r" className="mt-4"><h3 className="mb-2 font-bold">{t("ref_t")}</h3>
                   <ul className="grid gap-1.5 text-sm">{REF.map(([k, v], i) => <li key={i}>{k && <b>{k} </b>}{v}</li>)}</ul></TabsContent>
               </Tabs>
