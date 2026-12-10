@@ -74,7 +74,7 @@ export function estimates(atts: Attempt[]): Estimates {
   return o;
 }
 
-export const PROGRESS_KEYS = ["att", "act", "bm", "voc", "vrev", "mocks", "les", "plan", "viewed", "prac", "mocksess", "notes", "diag", "etag", "ts", "psub", "lcsub"];
+export const PROGRESS_KEYS = ["att", "act", "bm", "voc", "vrev", "mocks", "les", "plan", "viewed", "prac", "mocksess", "notes", "diag", "etag", "ts", "psub", "lcsub", "mcat", "examsess", "tickets", "nread", "aisess", "aicfg", "dl"];
 
 /** Creates the engine bound to a storage backend. */
 export function createEngine(kv: KV) {
@@ -276,7 +276,9 @@ export function createEngine(kv: KV) {
     const mk = (t: MockType, ago: number, items: string[]): MockRecord => {
       const ans: Record<string, number> = {}, times: Record<string, number> = {};
       for (const id of items) { const q = BANK[id]; ans[id] = r() < P[q.domain] + 0.04 ? q.answer : (q.answer + 1) % 4; times[id] = 50000 + Math.floor(r() * 70000); }
-      return { id: "s" + t + ago, t, at: now - ago * DAY, items, ans, times, dur: items.length * 72000 };
+      const chg: Record<string, number> = {}, mkd: Record<string, boolean> = {};
+      for (const id of items) { const x = r(); if (x < 0.12) chg[id] = 1 + (x < 0.03 ? 1 : 0); if (r() < 0.08) mkd[id] = true; }
+      return { id: "s" + t + ago, t, at: now - ago * DAY, items, ans, times, dur: Object.values(times).reduce((a, b) => a + b, 0), chg, mk: mkd };
     };
     set("mocks", [mk("full", 17, mockItems("full")), mk("math", 9, mockItems("math")), mk("full", 3, mockItems("full"))]);
     set<Bookmark[]>("bm", [{ type: "q", id: "m3", at: now - 2 * DAY }, { type: "q", id: "r13", at: now - 5 * DAY }, { type: "q", id: "m27", at: now - 6 * DAY }, { type: "lesson", id: "a1-2", at: now - 3 * DAY }, { type: "word", id: "mitigate", at: now - DAY }, { type: "word", id: "corroborate", at: now - 4 * DAY }]);
