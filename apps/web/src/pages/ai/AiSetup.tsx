@@ -3,8 +3,9 @@ import { useMemo, useState } from "react";
 import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import { ArrowRight, BookOpen, Calculator, CheckCircle2, Info, Layers, Play, Sparkles } from "lucide-react";
 import { AI_DEFAULT, BANK, DOMAINS, planAi, SKILL, newAiSession, type AiCfg, type AiSession, type Difficulty, type Lang, type Subject } from "@sat1600/shared";
+import { logAi } from "@sat1600/shared";
 import { useT, useTitle } from "@/lib/hooks";
-import { kv } from "@/lib/store";
+import { engine, kv } from "@/lib/store";
 import { Mascot } from "@/components/common";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -42,7 +43,7 @@ export default function AiSetup() {
   const live = kv.get<AiSession | null>("aisess", null);
   const toggleSkill = (id: string) => upd({ skills: c.skills.includes(id) ? c.skills.filter((x) => x !== id) : [...c.skills, id] });
   const toggleDiff = (d: Difficulty) => upd({ diff: c.diff.includes(d) ? c.diff.filter((x) => x !== d) : [...c.diff, d] });
-  const start = () => { kv.set("aicfg", c); kv.set("aisess", newAiSession(c)); nav("/ai-session"); };
+  const start = () => { kv.set("aicfg", c); kv.set("aisess", newAiSession(c)); logAi(engine, { kind: "session", sub: c.sub, n: c.n }); nav("/ai-session"); };
   const skillNames = (s: Subject) => { const ids = c.skills.filter((k) => SKILL[k]?.sub === s); return ids.length ? ids.map((k) => SKILL[k].name).join(", ") : t("ap_all_skills"); };
 
   return (

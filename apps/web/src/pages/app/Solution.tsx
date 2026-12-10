@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { ArrowLeft, ArrowRight, Bot, CheckCircle2, Layers, Send, Video } from "lucide-react";
 import { BANK, LESSONS, questions, SKILL } from "@sat1600/shared";
+import { logAi } from "@sat1600/shared";
 import { useT, useTitle } from "@/lib/hooks";
 import { kv, useEngine } from "@/lib/store";
 import { DiffBadge, LETTERS, SubjectBadge } from "@/components/common";
@@ -70,7 +71,7 @@ export default function Solution() {
         </Card>
         <Card className="min-w-0 lg:col-span-2 2xl:col-span-1" aria-labelledby="tut">
           <h2 id="tut" className="flex items-center gap-2 px-5 pt-5 font-display text-[17px] font-bold [&_svg]:text-purple"><Bot />{t("tutor")}</h2>
-          <Tabs value={tab} onValueChange={setTab} className="px-5 pt-3">
+          <Tabs value={tab} onValueChange={(v) => { setTab(v); logAi(E, { kind: v === "s" ? "explain" : "hint", qid }); }} className="px-5 pt-3">
             <TabsList className="w-full"><TabsTrigger value="h" className="flex-1">{t("hint")}</TabsTrigger><TabsTrigger value="e" className="flex-1">{t("explain")}</TabsTrigger><TabsTrigger value="s" className="flex-1">{t("solution")}</TabsTrigger></TabsList>
             <div aria-live="polite" className="py-4 text-sm">
               <TabsContent value="h" className="grid gap-3">
@@ -102,7 +103,7 @@ export default function Solution() {
               <div ref={chatEnd} />
             </div>
           )}
-          <form className="flex gap-2 border-t border-line px-5 py-3" onSubmit={(e) => { e.preventDefault(); const v = ask.trim(); if (!v) return; setChat([...chat, { r: "me", text: v }, { r: "bot", text: "" }]); setAsk(""); }}>
+          <form className="flex gap-2 border-t border-line px-5 py-3" onSubmit={(e) => { e.preventDefault(); const v = ask.trim(); if (!v) return; setChat([...chat, { r: "me", text: v }, { r: "bot", text: "" }]); setAsk(""); logAi(E, { kind: "chat", qid, text: v }); }}>
             <label htmlFor="aq" className="sr-only">{t("ask_ph")}</label>
             <Input id="aq" placeholder={t("ask_ph")} value={ask} onChange={(e) => setAsk(e.target.value)} autoComplete="off" />
             <Button type="submit" size="icon" aria-label={t("send_btn")}><Send /></Button>

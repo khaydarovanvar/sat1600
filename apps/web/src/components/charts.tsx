@@ -68,3 +68,31 @@ export function Ring({ value, size = 64, label, className }: { value: number; si
     </div>
   );
 }
+
+/** Several lines on one chart. Missing values (null) leave a gap in that line. */
+export function MultiLine({ labels, series, lo, hi, label, height = 220, width = 600 }: {
+  labels: string[]; series: { name: string; color: string; values: (number | null)[] }[]; lo: number; hi: number; label: string; height?: number; width?: number;
+}) {
+  if (!labels.length) return null;
+  const pl = 44, pb = 26;
+  const x = (i: number) => (labels.length === 1 ? (pl + width) / 2 : pl + 24 + ((width - pl - 52) * i) / (labels.length - 1));
+  const y = (v: number) => 10 + (height - pb - 10) * (1 - (v - lo) / (hi - lo));
+  const desc = series.map((s) => `${s.name}: ${s.values.map((v, i) => `${labels[i]} ${v ?? "–"}`).join(", ")}`).join("; ");
+  return (
+    <svg viewBox={`0 0 ${width} ${height}`} className="mt-2 h-auto w-full text-[11px]" role="img" aria-label={`${label}. ${desc}`}>
+      {[0, 1, 2, 3, 4].map((i) => { const v = lo + ((hi - lo) * i) / 4; return (
+        <g key={i}><line x1={pl} x2={width} y1={y(v)} y2={y(v)} stroke="#E4ECE7" /><text x={pl - 6} y={y(v) + 4} textAnchor="end" fill="#68766F">{Math.round(v)}</text></g>); })}
+      {labels.map((l, i) => <text key={i} x={x(i)} y={height - 6} textAnchor="middle" fill="#68766F">{l}</text>)}
+      {series.map((s) => {
+        const segs: string[][] = [[]];
+        s.values.forEach((v, i) => { if (v == null) segs.push([]); else segs[segs.length - 1].push(`${x(i)},${y(v)}`); });
+        return (
+          <g key={s.name}>
+            {segs.filter((g) => g.length > 1).map((g, k) => <polyline key={k} fill="none" stroke={s.color} strokeWidth={2.5} points={g.join(" ")} />)}
+            {s.values.map((v, i) => v == null ? null : <g key={i}><circle cx={x(i)} cy={y(v)} r={4} fill="#fff" stroke={s.color} strokeWidth={2.5} /><text x={x(i)} y={y(v) - 9} textAnchor="middle" fontWeight={700} fill={s.color}>{v}</text></g>)}
+          </g>
+        );
+      })}
+    </svg>
+  );
+}

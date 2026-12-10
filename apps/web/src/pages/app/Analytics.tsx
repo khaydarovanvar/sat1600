@@ -1,7 +1,7 @@
 /* W-S28 Progress analytics */
 import { useEffect, useRef, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
-import { ArrowRight, ClipboardList, Clock, Crown, Layers, Lightbulb, LineChart as LineIcon, Target } from "lucide-react";
+import { ArrowRight, ClipboardList, Clock, Crown, Layers, Lightbulb, LineChart as LineIcon, Target, TrendingUp } from "lucide-react";
 import { BANK, byDomain, bySub, DOM, fmtClock, pct, weekStart } from "@sat1600/shared";
 import { useT, useTitle } from "@/lib/hooks";
 import { useEngine } from "@/lib/store";
@@ -23,7 +23,7 @@ export default function Analytics() {
   const mocksRef = useRef<HTMLDivElement>(null);
   useEffect(() => { if (sp.get("tab") === "mocks") setTimeout(() => mocksRef.current?.scrollIntoView({ block: "start" }), 60); }, [sp]);
   const all = E.allAttempts();
-  const head = <PageHeader title={t("an_t")} sub={t("an_s")} />;
+  const head = <PageHeader title={t("an_t")} sub={t("an_s")}><Button variant="outline" asChild><Link to="/progress"><TrendingUp />{t("mp_open")}</Link></Button></PageHeader>;
   if (!all.length) return <>{head}<Card><EmptyState icon={<LineIcon />} title={t("an_none_t")} desc={t("an_none_d")} action={<Button asChild><Link to="/practice">{t("start_prac")}</Link></Button>} /></Card></>;
 
   const days = +rg, now = Date.now();

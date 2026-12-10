@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { AlertTriangle, ArrowLeft, Bookmark, Bot, CheckCircle2, ChevronDown, ChevronLeft, ChevronRight, Circle, ClipboardList, Layers, Send, Video, XCircle } from "lucide-react";
 import { BANK, examReport, fmtClock, LESSONS, MCATS, mistakeCat, setMistakeCat, SKILL, type AiMsg, type ExamRow, type MistakeCat } from "@sat1600/shared";
+import { logAi } from "@sat1600/shared";
 import { useT, useTitle } from "@/lib/hooks";
 import { useEngine } from "@/lib/store";
 import { DiffBadge, EmptyState, LETTERS, SubjectBadge } from "@/components/common";
@@ -105,7 +106,7 @@ export default function QuestionReview() {
         <Card className="min-w-0 lg:col-span-2 2xl:col-span-1">
           <h2 className="flex items-center gap-2 px-5 pt-5 font-display text-[17px] font-bold"><Bot className="text-purple" />{t("tutor")}</h2>
           {ok ? (
-            <Tabs value={tab} onValueChange={setTab} className="px-5 pt-3">
+            <Tabs value={tab} onValueChange={(v) => { setTab(v); if (v === "h") logAi(E, { kind: "hint", qid: q.id }); }} className="px-5 pt-3">
               <TabsList className="w-full"><TabsTrigger value="s" className="flex-1">{t("solution")}</TabsTrigger><TabsTrigger value="h" className="flex-1">{t("qr_hints")}</TabsTrigger><TabsTrigger value="w" className="flex-1">{t("qr_why")}</TabsTrigger><TabsTrigger value="a" className="flex-1">{t("qr_ask")}</TabsTrigger></TabsList>
               <div aria-live="polite" className="py-4 text-sm">
                 <TabsContent value="s">
@@ -118,7 +119,7 @@ export default function QuestionReview() {
                 <TabsContent value="h" className="grid gap-3">
                   {Array.from({ length: Math.min(hints, hintCount(q)) }, (_, k) => <div key={k} className="rounded-xl border border-purple/20 bg-purple-bg p-3.5"><Reply q={q} m={{ r: "ai", kind: "hint", n: k }} /></div>)}
                   <div className="flex flex-wrap gap-2">
-                    {hints < hintCount(q) && <Button size="sm" variant="outline" onClick={() => setHints(hints + 1)}>{t("tu_next_hint")}</Button>}
+                    {hints < hintCount(q) && <Button size="sm" variant="outline" onClick={() => { setHints(hints + 1); logAi(E, { kind: "hint", qid: q.id }); }}>{t("tu_next_hint")}</Button>}
                     <Button size="sm" variant="secondary" onClick={() => setTab("s")}>{t("show_sol")}</Button>
                   </div>
                 </TabsContent>
@@ -131,7 +132,7 @@ export default function QuestionReview() {
                       : <div key={k} className="rounded-2xl rounded-bl-sm bg-canvas px-3.5 py-2.5"><Reply q={q} m={m} picked={cur.ch} /></div>)}
                     <div ref={endRef} />
                   </div>
-                  <form className="mt-3 flex gap-2" onSubmit={(e) => { e.preventDefault(); const v = ask.trim(); if (!v) return; setChat([...chat, { r: "me", kind: "text", text: v }, { r: "ai", kind: "off" }, { r: "ai", kind: "steps" }]); setAsk(""); }}>
+                  <form className="mt-3 flex gap-2" onSubmit={(e) => { e.preventDefault(); const v = ask.trim(); if (!v) return; setChat([...chat, { r: "me", kind: "text", text: v }, { r: "ai", kind: "off" }, { r: "ai", kind: "steps" }]); setAsk(""); logAi(E, { kind: "chat", qid: q.id, text: v }); }}>
                     <label htmlFor="qa" className="sr-only">{t("ask_ph")}</label>
                     <Input id="qa" placeholder={t("ask_ph")} value={ask} onChange={(e) => setAsk(e.target.value)} autoComplete="off" />
                     <Button type="submit" size="icon" aria-label={t("send_btn")}><Send /></Button>
@@ -146,7 +147,7 @@ export default function QuestionReview() {
           </div>
         </Card>
       </div>
-      <TicketDialog open={report} onOpenChange={setReport} report cat="content" subject={t("qr_report_subj", { id: q.id })} context={`${q.id} · ${R.id}`} />
+      <TicketDialog open={report} onOpenChange={setReport} report qid={q.id} cat="content" subject={t("qr_report_subj", { id: q.id })} context={`${q.id} · ${R.id}`} />
     </>
   );
 }

@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { Link, NavLink, Outlet, useLocation, useNavigate } from "react-router-dom";
 import {
-  LifeBuoy,
+  LifeBuoy, History, ShieldCheck,
   Bell, Bookmark, BookOpen, Bot, CalendarDays, ClipboardList, Crown, Home, Info, LayoutGrid, Layers, LineChart, LogOut,
   Menu, PanelLeftClose, PanelLeftOpen, Search, Settings, Target, Type, User, XCircle, CloudDownload,
 } from "lucide-react";
@@ -51,7 +51,9 @@ function section(path: string, search: string) {
   if (path.startsWith("/support")) return "/help";
   if (path.startsWith("/ai-practice") || path === "/similar") return "/practice";
   if (path === "/mistake-intel") return "/mistakes";
-  if (path === "/time-analysis") return "/analytics";
+  if (path === "/time-analysis" || path === "/progress") return "/analytics";
+  if (path === "/study-plan") return "/planner";
+  if (path === "/ai-history") return "/solution";
   if (path === "/graph-coach") return "/solution";
   if (path === "/flashcards") return "/vocabulary";
   if (path === "/results") return "/dashboard";
@@ -196,6 +198,8 @@ export function AppShell() {
             <DropdownMenuSeparator />
             <DropdownMenuItem onSelect={() => nav("/profile")}><User />{t("nav_profile")}</DropdownMenuItem>
             <DropdownMenuItem onSelect={() => nav("/settings")}><Settings />{t("nav_settings")}</DropdownMenuItem>
+            <DropdownMenuItem onSelect={() => nav("/ai-history")}><History />{t("lh_t")}</DropdownMenuItem>
+            <DropdownMenuItem onSelect={() => nav("/admin")}><ShieldCheck />{t("adm_open")}</DropdownMenuItem>
             <DropdownMenuItem onSelect={() => nav("/screens")}><LayoutGrid />{t("all_screens")}</DropdownMenuItem>
             <DropdownMenuSeparator />
             <DropdownMenuItem onSelect={() => nav("/")}><LogOut />{t("signout")}</DropdownMenuItem>

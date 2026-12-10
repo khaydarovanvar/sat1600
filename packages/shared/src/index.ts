@@ -14,3 +14,5 @@ import uz from "./i18n/uz.json";
 /** UI text in English, Russian and Uzbek (Latin). Placeholders use {name}. */
 export const MESSAGES = { en, ru, uz } as const;
 export type MessageKey = keyof typeof en;
+export * from "./learner";
+export * from "./admin";

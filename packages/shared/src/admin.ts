@@ -1,0 +1,83 @@
+/* Admin preview data (W-A01 onwards).
+   No server is connected, so student records are a fixed, clearly labelled SAMPLE set generated from a seed.
+   Content counts (questions, lessons, translations) are real: they come from the app's own content.
+   Role checks here only decide what the preview shows; real enforcement must happen on the server. */
+import { BANK } from "./content/questions";
+import { LESSONS } from "./content/curriculum";
+import { DAY, type Engine } from "./engine";
+
+export type AdminRole = "super" | "content" | "support" | "analyst";
+export const ROLES: AdminRole[] = ["super", "content", "support", "analyst"];
+export type Perm =
+  | "dash.view" | "students.view" | "students.edit" | "students.export" | "students.pii"
+  | "content.view" | "content.edit" | "content.publish" | "analytics.view" | "settings.edit" | "audit.view" | "billing.view";
+export const PERMS: Record<AdminRole, Perm[]> = {
+  super: ["dash.view", "students.view", "students.edit", "students.export", "students.pii", "content.view", "content.edit", "content.publish", "analytics.view", "settings.edit", "audit.view", "billing.view"],
+  content: ["dash.view", "content.view", "content.edit", "content.publish"],
+  support: ["dash.view", "students.view", "students.edit", "students.pii", "content.view", "audit.view"],
+  analyst: ["dash.view", "students.view", "students.export", "analytics.view", "content.view"],
+};
+export const can = (r: AdminRole, p: Perm) => PERMS[r].includes(p);
+
+export type StudentStatus = "active" | "suspended" | "pending";
+export type Plan = "free" | "plus" | "pro";
+export interface AdminStudent {
+  id: string; name: string; email: string; status: StudentStatus; school: string; plan: Plan;
+  joined: number; last: number; mocks: number; answered: number; lang: "en" | "ru" | "uz"; note?: string; added?: boolean;
+}
+export const SCHOOLS = ["Greenwood HS", "Riverside School", "West School", "Northfield Academy", "Lakeside Lyceum", "Independent learner"];
+const FIRST_F = ["Aziza", "Maria", "Sophia", "Dilnoza", "Elena", "Kamila", "Nodira", "Anna", "Laylo", "Olga", "Malika", "Zarina"];
+const FIRST_M = ["Timur", "Alex", "David", "James", "Rustam", "Sardor", "Ivan", "Bekzod", "Jasur", "Mark", "Sherzod", "Daniel"];
+const LAST = ["Karimov", "Rakhimov", "Johnson", "Garcia", "Kim", "Lee", "Wilson", "Usmonov", "Aliev", "Petrov", "Yusupov", "Tursunov", "Smirnov", "Saidov", "Nazarov", "Ivanov", "Ergashev", "Sobirov", "Brown", "Kuznetsov"];
+/** Slavic and Uzbek surnames take a feminine ending. */
+const surname = (l: string, f: boolean) => (f && /(ov|ev|in)$/.test(l) ? l + "a" : l);
+
+/** Masks an email so the preview never shows a full address: "alex***@example.com". */
+export const maskEmail = (e: string) => { const [u, d] = e.split("@"); return u.slice(0, Math.min(4, u.length)) + "***@" + d; };
+
+/** The fixed sample set (240 students). Same seed, same records, so screenshots and numbers stay consistent. */
+export function sampleStudents(now = Date.now()): AdminStudent[] {
+  let s = 77001; const r = () => (s = (s * 48271) % 2147483647) / 2147483647;
+  const out: AdminStudent[] = [];
+  for (let i = 0; i < 240; i++) {
+    const fem = r() < 0.5, f = (fem ? FIRST_F : FIRST_M)[Math.floor(r() * 12)], l = surname(LAST[Math.floor(r() * LAST.length)], fem);
+    const joinedAgo = Math.floor(Math.pow(r(), 1.6) * 150), lastAgo = Math.min(joinedAgo, Math.floor(Math.pow(r(), 2.2) * 40));
+    const x = r(), st: StudentStatus = x < 0.06 ? "suspended" : x < 0.13 ? "pending" : "active";
+    const y = r(), plan: Plan = y < 0.55 ? "free" : y < 0.85 ? "plus" : "pro";
+    const z = r(), lang = z < 0.45 ? "uz" : z < 0.75 ? "ru" : "en";
+    out.push({ id: "STU-" + String(1001 + i), name: `${f} ${l}`, email: `${f}.${l}${i}`.toLowerCase() + "@example.com", status: st,
+      school: SCHOOLS[Math.floor(r() * SCHOOLS.length)], plan, joined: now - joinedAgo * DAY - Math.floor(r() * DAY), last: now - lastAgo * DAY - Math.floor(r() * 20) * 36e5,
+      mocks: st === "pending" ? 0 : Math.floor(r() * 7), answered: st === "pending" ? 0 : Math.floor(r() * 900), lang });
+  }
+  return out;
+}
+
+export interface AuditEntry { id: string; at: number; role: AdminRole; action: string; target: string; reason?: string }
+export interface AdminState { role: AdminRole; changes: Record<string, Partial<AdminStudent>>; added: AdminStudent[]; audit: AuditEntry[] }
+export const adminState = (E: Engine): AdminState => {
+  const a = E.get<AdminState>("adm", { role: "super", changes: {}, added: [], audit: [] });
+  a.changes ||= {}; a.added ||= []; a.audit ||= []; a.role ||= "super"; return a;
+};
+export const saveAdmin = (E: Engine, a: AdminState) => E.set("adm", a);
+/** Sample records with this browser's local admin changes applied. */
+export function adminStudents(E: Engine): AdminStudent[] {
+  const a = adminState(E);
+  return [...a.added, ...sampleStudents(dayAnchor())].map((x) => ({ ...x, ...a.changes[x.id] }));
+}
+/** Sample dates are anchored to the start of today so they don't shift during a session. */
+export const dayAnchor = () => { const d = new Date(); d.setHours(0, 0, 0, 0); return d.getTime(); };
+export function audit(E: Engine, e: Omit<AuditEntry, "id" | "at" | "role">) {
+  const a = adminState(E);
+  a.audit.unshift({ ...e, id: "AUD-" + Date.now().toString(36).toUpperCase(), at: Date.now(), role: a.role });
+  saveAdmin(E, a);
+}
+
+/** Real content figures from the app's own content. */
+export function contentStats() {
+  const qs = Object.values(BANK);
+  return {
+    questions: qs.length, math: qs.filter((q) => q.sub === "math").length, rw: qs.filter((q) => q.sub === "rw").length,
+    noSolution: qs.filter((q) => !q.steps.length).length,
+    lessons: LESSONS.length, lessonsLive: LESSONS.filter((l) => !l.soon).length, courses: 2,
+  };
+}

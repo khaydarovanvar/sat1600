@@ -3,6 +3,7 @@ import { createHashRouter, Navigate, RouterProvider, useLocation, Outlet } from 
 import { Toaster } from "sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { AppShell } from "@/layouts/AppShell";
+import { AdminShell } from "@/layouts/AdminShell";
 import { engine } from "@/lib/store";
 import Landing from "@/pages/public/Landing";
 import { Forgot, LanguagePage, Login, Register } from "@/pages/public/Auth";
@@ -48,6 +49,11 @@ const MistakeIntel = lazy(() => import("@/pages/ai/MistakeIntel"));
 const TimeAnalysis = lazy(() => import("@/pages/ai/TimeAnalysis"));
 const GraphCoach = lazy(() => import("@/pages/ai/GraphCoach"));
 const SimilarSet = lazy(() => import("@/pages/ai/SimilarSet"));
+const StudyPlanAi = lazy(() => import("@/pages/ai/StudyPlanAi"));
+const MultiTest = lazy(() => import("@/pages/ai/MultiTest"));
+const LearningHistory = lazy(() => import("@/pages/ai/LearningHistory"));
+const AdminDashboard = lazy(() => import("@/pages/admin/AdminDashboard"));
+const AdminStudents = lazy(() => import("@/pages/admin/AdminStudents"));
 const Screens = lazy(() => import("@/pages/Screens"));
 
 /** ?sample=1 loads the clearly labelled sample data once, then removes the parameter. */
@@ -121,6 +127,16 @@ const router = createHashRouter([
           { path: "/time-analysis", element: <TimeAnalysis /> },
           { path: "/graph-coach", element: <GraphCoach /> },
           { path: "/similar", element: <SimilarSet /> },
+          { path: "/study-plan", element: <StudyPlanAi /> },
+          { path: "/progress", element: <MultiTest /> },
+          { path: "/ai-history", element: <LearningHistory /> },
+        ],
+      },
+      {
+        element: <AdminShell />,
+        children: [
+          { path: "/admin", element: <AdminDashboard /> },
+          { path: "/admin/students", element: <AdminStudents /> },
         ],
       },
       { path: "*", element: <Navigate to="/" replace /> },

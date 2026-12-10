@@ -4,7 +4,9 @@ import { useEffect, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import { CheckCircle2, Circle, Eye, Info, LineChart, Plus, RotateCcw, Send, XCircle } from "lucide-react";
 import { COACH } from "@sat1600/shared";
+import { logAi } from "@sat1600/shared";
 import { useT, useTitle } from "@/lib/hooks";
+import { engine } from "@/lib/store";
 import { compile, fmtNum } from "@/lib/expr";
 import { Mascot, LETTERS } from "@/components/common";
 import { Grapher, PointList, type Point } from "@/components/Grapher";
@@ -114,7 +116,7 @@ export default function GraphCoach() {
             <div className="justify-self-end rounded-2xl rounded-br-sm bg-green px-3.5 py-2 text-white">{m}</div>
             <div className="mt-2 rounded-2xl rounded-bl-sm bg-canvas px-3.5 py-2.5"><p>{t("tu_off")}</p><MathText as="p" text={P.hint} className="mt-1" />
               {allIn && relevant.length > 0 && <p className="mt-1">{t("dc_chat_pts", { p: relevant.map((p) => `(${fmtNum(p.x)}, ${fmtNum(p.y)})`).join(", ") })}</p>}</div></div>)}</div>}
-          <form className="flex gap-2 border-t border-line px-5 py-3" onSubmit={(e) => { e.preventDefault(); const v = ask.trim(); if (!v) return; setChat([...chat, v]); setAsk(""); }}>
+          <form className="flex gap-2 border-t border-line px-5 py-3" onSubmit={(e) => { e.preventDefault(); const v = ask.trim(); if (!v) return; setChat([...chat, v]); setAsk(""); logAi(engine, { kind: "chat", sub: "math", text: v }); }}>
             <label htmlFor="dca" className="sr-only">{t("ask_ph")}</label>
             <Input id="dca" placeholder={t("ask_ph")} value={ask} onChange={(e) => setAsk(e.target.value)} autoComplete="off" />
             <Button type="submit" size="icon" aria-label={t("send_btn")}><Send /></Button>
