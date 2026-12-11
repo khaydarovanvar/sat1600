@@ -107,7 +107,8 @@ export const PERM_GROUPS: { id: string; rows: PermRow[] }[] = [
   { id: "support", rows: [{ key: "support", cells: { view: "support.view", edit: "support.reply" } }] },
   { id: "reports", rows: [{ key: "reports", cells: { view: "analytics.view", export: "analytics.export" } }, { key: "revenue", cells: { view: "analytics.revenue" } }] },
   { id: "settings", rows: [{ key: "dash", cells: { view: "dash.view" } }, { key: "staff", cells: { view: "staff.view", edit: "staff.manage" } }, { key: "roles", cells: { edit: "roles.manage" } },
-    { key: "audit", cells: { view: "audit.view", export: "audit.export" } }, { key: "settings", cells: { edit: "settings.edit" } }] },
+    { key: "audit", cells: { view: "audit.view", export: "audit.export" } }, { key: "settings", cells: { view: "settings.view", edit: "settings.edit" } },
+    { key: "notify", cells: { view: "notify.view", publish: "notify.send" } }, { key: "system", cells: { view: "system.view" } }] },
 ];
 /** Permissions that only make sense together: you can't edit what you can't see. */
 export const NEEDS: Partial<Record<Perm, Perm>> = {
@@ -116,6 +117,7 @@ export const NEEDS: Partial<Record<Perm, Perm>> = {
   "billing.manage": "billing.view", "billing.export": "billing.view", "billing.refund": "billing.manage",
   "support.reply": "support.view", "analytics.export": "analytics.view", "analytics.revenue": "analytics.view",
   "staff.manage": "staff.view", "roles.manage": "staff.manage", "audit.export": "audit.view",
+  "settings.edit": "settings.view", "notify.send": "notify.view",
 };
 /** Turning a permission on also turns on what it needs; turning one off also turns off what depends on it. */
 export function togglePerm(list: Perm[], p: Perm, on: boolean): Perm[] {
@@ -149,7 +151,8 @@ export const staffCount = (E: Engine, r: AdminRole) => staffAccounts(E).filter((
 /* ---------- Audit log ---------- */
 export type AuditCat = "users" | "content" | "exams" | "billing" | "support" | "security" | "reports";
 export function auditCat(action: string): AuditCat {
-  if (/^(st_|rp_|login)/.test(action)) return "security";
+  if (/^(st_|rp_|login|ai_|dsm_|ps_|sys_|mw_)/.test(action)) return "security";
+  if (/^nm_/.test(action)) return "users";
   if (/^(suspend|reactivate|add|export)$/.test(action)) return "users";
   if (/^(bp_)/.test(action)) return "exams";
   if (/^(sub_|pay_)/.test(action)) return "billing";

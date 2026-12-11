@@ -1,7 +1,8 @@
 /* Small pieces shared by the admin tables. */
-import { ChevronLeft, ChevronRight } from "lucide-react";
+import { AlertTriangle, CheckCircle2, ChevronLeft, ChevronRight, XCircle } from "lucide-react";
 import { useT } from "@/lib/hooks";
 import { Button } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
 
 /** "Showing 1–10 of 56" with previous/next page buttons. */
 export function Pager({ n, pg, per, setPage }: { n: number; pg: number; per: number; setPage: (p: number) => void }) {
@@ -26,3 +27,18 @@ export function download(name: string, text: string, type = "text/csv") {
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 export const csv = (rows: (string | number)[][]) => rows.map((r) => r.map((c) => `"${String(c).replace(/"/g, '""')}"`).join(",")).join("\n");
+
+/** A list of validation results: pass, warning or blocking problem. */
+export function Checks({ items, label }: { items: { k: string; lv: "ok" | "warn" | "fail"; p?: Record<string, string | number> }[]; label?: string }) {
+  const { t } = useT();
+  return (
+    <ul className="grid gap-1.5 text-sm" aria-label={label}>
+      {items.map((c, i) => (
+        <li key={c.k + i} className="flex items-start gap-2">
+          {c.lv === "ok" ? <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-green" aria-label={t("chk_ok")} /> : c.lv === "warn" ? <AlertTriangle className="mt-0.5 size-4 shrink-0 text-gold" aria-label={t("chk_warn")} /> : <XCircle className="mt-0.5 size-4 shrink-0 text-err" aria-label={t("chk_fail")} />}
+          <span className={cn(c.lv === "fail" && "text-err")}>{t(c.k, c.p)}</span>
+        </li>
+      ))}
+    </ul>
+  );
+}

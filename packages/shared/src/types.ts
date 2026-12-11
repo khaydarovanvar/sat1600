@@ -94,4 +94,6 @@ export type MistakeCat = "concept" | "calc" | "misread" | "strategy" | "reasonin
 export interface TicketMsg { from: "you" | "system" | "agent"; by?: string; text: string; at: number; files?: { name: string; size: number; type: string }[]; queued?: boolean }
 export interface Ticket { id: string; subject: string; cat: string; status: "open" | "resolved" | "closed"; created: number; msgs: TicketMsg[] }
 
-export interface AppNotice { id: string; cat: "learning" | "mock" | "account" | "billing"; key: string; vars?: Record<string, string | number>; at: number; to: string }
+export interface AppNotice { id: string; cat: "learning" | "mock" | "account" | "billing"; key: string; vars?: Record<string, string | number>; at: number; to: string;
+  /** Admin-written messages carry their own text per language instead of a translation key. */
+  text?: { title: Record<Lang, string>; body: Record<Lang, string> } }

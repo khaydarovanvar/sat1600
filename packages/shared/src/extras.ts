@@ -76,6 +76,8 @@ export function notices(E: Engine): AppNotice[] {
   if (left != null && left >= 0 && left <= 7) out.push({ id: "examday" + st.examDate, cat: "learning", key: "nt_examday", vars: { n: left }, at: new Date(d).setHours(7, 0, 0, 0), to: "/planner" });
   for (const t of tickets(E)) out.push({ id: "tk" + t.id, cat: "account", key: "nt_ticket", vars: { id: t.id }, at: t.created, to: `/support/${t.id}` });
   const u = E.user();
+  for (const m of E.get<{ id: string; cat: string; title: Record<Lang, string>; body: Record<Lang, string>; at: number }[]>("inbox", []))
+    out.push({ id: m.id, cat: m.cat === "marketing" ? "learning" : (m.cat as AppNotice["cat"]), key: "nt_admin", at: m.at, to: "/notifications", text: { title: m.title, body: m.body } });
   if (u.pendingEmail) out.push({ id: "email" + u.pendingEmail, cat: "account", key: "nt_email", vars: { e: u.pendingEmail }, at: E.get("emailAt", now), to: "/profile/edit" });
   return out.filter((n) => n.at <= now + DAY).sort((a, b) => b.at - a.at);
 }
