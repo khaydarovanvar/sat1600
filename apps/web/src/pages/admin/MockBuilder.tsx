@@ -1,11 +1,11 @@
 /* W-A09 Mock test builder: versioned test blueprints built on the real question bank.
    Published versions are locked; changes go into a new draft version. Adaptive routing stays off until routing is verified. */
 import { useEffect, useState } from "react";
-import { useSearchParams } from "react-router-dom";
+import { useNavigate, useSearchParams } from "react-router-dom";
 import { toast } from "sonner";
 import { AlertTriangle, ArrowDown, ArrowUp, Calculator, CheckCircle2, Clock, Coffee, Copy, Eye, FileText, GitBranch, Lock, Plus, Save, Trash2, Upload, XCircle } from "lucide-react";
 import {
-  blueprints, bpActive, bpLatest, bpPool, createBlueprint, DOMAINS, MOCK, newBpData, newBpVersion, publishBp, saveBpDraft, scopeSubs, SKILL, validateBlueprint,
+  blueprints, bpActive, bpLatest, bpPool, createBlueprint, DOMAINS, MOCK, newBpData, newBpVersion, saveBpDraft, bpFlow, clearFlow, publishApproved, scopeSubs, SKILL, validateBlueprint,
   type BpData, type BpModule, type CheckLevel, type MockType, type Subject,
 } from "@sat1600/shared";
 import { useT, useTitle } from "@/lib/hooks";
@@ -37,6 +37,7 @@ export default function MockBuilder() {
   useTitle(t("mb_t"));
   const { E, can } = useAdmin();
   const [sp, setSp] = useSearchParams();
+  const nav = useNavigate();
   const all = blueprints(E);
   const bp = all.find((b) => b.id === sp.get("bp")) || all[0];
   const last = bpLatest(bp), active = bpActive(bp), locked = last.status !== "draft" || !can("exams.edit");
@@ -51,10 +52,13 @@ export default function MockBuilder() {
   const move = (i: number, k: number) => { const m = [...d.modules]; [m[i], m[i + k]] = [m[i + k], m[i]]; setD({ ...d, modules: m }); };
   const addMod = (s: Subject) => { const n = d.modules.filter((m) => m.sub === s).length + 1; setD({ ...d, modules: [...d.modules, { id: s + Date.now().toString(36), name: `${s === "rw" ? "Reading & Writing" : "Math"} — Module ${n}`, sub: s, q: 10, min: 15, calc: s === "math" }] }); };
   const pick = (id: string) => { const n = new URLSearchParams(sp); n.set("bp", id); setSp(n, { replace: true }); setTab("bp"); };
-  const save = () => { saveBpDraft(E, bp, d); toast.success(t("mb_saved")); };
+  const save = () => { clearFlow(E, saveBpDraft(E, bp, d)); toast.success(t("mb_saved")); };
+  /* Publishing goes through the blueprint review (AI-A01): a second role must approve a version before it goes live. */
   const publish = () => {
     if (fails) { toast.error(t("mb_e_fails", { n: fails })); setTab("bp"); return; }
-    const b = dirty ? saveBpDraft(E, bp, d) : bp; publishBp(E, b); toast.success(t("mb_published", { v: last.v }));
+    let b = bp; if (dirty) { b = saveBpDraft(E, bp, d); clearFlow(E, b); }
+    if (bpFlow(E, b, bpLatest(b)) === "approved") { publishApproved(E, b); toast.success(t("mb_published", { v: last.v })); }
+    else { toast.info(t("mb_needs_review")); nav(`/admin/blueprints?id=${b.id}`); }
   };
   const version = (from?: number) => { newBpVersion(E, bp, from); toast.success(t("mb_new_version", { v: last.v + 1 })); setTab("bp"); };
   const create = () => {

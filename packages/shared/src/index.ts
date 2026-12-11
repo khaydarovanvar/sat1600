@@ -21,3 +21,4 @@ export * from "./adminops";
 export * from "./adminsec";
 export * from "./adminsupport";
 export * from "./adminplatform";
+export * from "./adminai";

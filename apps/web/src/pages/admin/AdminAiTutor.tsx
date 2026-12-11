@@ -4,7 +4,7 @@
 import { useState } from "react";
 import { toast } from "sonner";
 import { Bot, FlaskConical, History, KeyRound, Lock, Plug, RotateCcw, Save, ShieldAlert, Sparkles, Upload } from "lucide-react";
-import { aiActive, aiChecks, aiDraft, aiTestRun, aiVersions, markAiTested, publishAi, rollbackAi, saveAiDraft, type AiConf, type AiTier, type Lang } from "@sat1600/shared";
+import { AI_MODES, AI_SOURCES, aiActive, aiChecks, aiDraft, aiTestRun, aiVersions, markAiTested, publishAi, rollbackAi, saveAiDraft, type AiConf, type AiTier, type Lang, type Plan } from "@sat1600/shared";
 import { useT, useTitle } from "@/lib/hooks";
 import { AdminHead, Guard, useAdmin } from "@/layouts/AdminShell";
 import { Checks } from "@/components/admin";
@@ -127,6 +127,36 @@ export default function AdminAiTutor() {
             <div role="tablist" aria-label={t("atc_fb_msg")} className="flex gap-1">{cfg.langs.map((l) => (
               <button key={l} type="button" role="tab" aria-selected={fl === l} onClick={() => setFl(l)} className={cn("rounded-md px-2 py-0.5 text-xs font-bold", fl === l ? "bg-green text-white" : "bg-canvas text-ink-2")}>{l.toUpperCase()}</button>))}</div></div>
           <Textarea rows={3} disabled={!edit || !cfg.fallback} aria-label={t("atc_fb_msg_l", { l: fl.toUpperCase() })} value={cfg.fbMsg[fl]} maxLength={300} onChange={(e) => set("fbMsg", { ...cfg.fbMsg, [fl]: e.target.value })} />
+        </CardContent></Card>
+      </div>
+
+      <div className="grid min-w-0 gap-4 lg:grid-cols-3">
+        <Card className="min-w-0"><CardContent className="grid gap-2 p-5"><b>{t("atc_modes")}</b>
+          {AI_MODES.map((m) => (
+            <label key={m} className="flex items-center gap-2 text-sm"><Checkbox checked={cfg.modes.includes(m)} disabled={!edit}
+              onCheckedChange={(v) => set("modes", v ? AI_MODES.filter((x) => x === m || cfg.modes.includes(x)) : cfg.modes.filter((x) => x !== m))} />{t("atc_mode_" + m)}</label>))}
+          <b className="mt-2">{t("atc_sources")}</b>
+          {AI_SOURCES.map((m) => (
+            <label key={m} className="flex items-center gap-2 text-sm"><Checkbox checked={cfg.sources.includes(m)} disabled={!edit}
+              onCheckedChange={(v) => set("sources", v ? AI_SOURCES.filter((x) => x === m || cfg.sources.includes(x)) : cfg.sources.filter((x) => x !== m))} />{t("atc_src_" + m)}</label>))}
+          <small className="text-xs text-ink-2">{t("atc_sources_d")}</small>
+        </CardContent></Card>
+
+        <Card className="min-w-0"><CardContent className="grid gap-3 p-5"><b>{t("atc_plan_quota")}</b>
+          <div className="grid grid-cols-3 gap-2">{(["free", "plus", "pro"] as Plan[]).map((pl) => (
+            <div key={pl} className="grid gap-1"><Label htmlFor={"atc-pq-" + pl} className="text-xs text-ink-2">{t("sb_p_" + pl)}</Label>
+              <Input id={"atc-pq-" + pl} type="number" inputMode="numeric" min={0} max={cfg.daily} disabled={!edit} value={cfg.planQuota[pl]} onChange={(e) => set("planQuota", { ...cfg.planQuota, [pl]: Math.round(+e.target.value) })} /></div>))}</div>
+          <small className="text-xs text-ink-2">{t("atc_plan_quota_d")}</small>
+          <div className="grid gap-1"><Label htmlFor="atc-ret">{t("atc_retention")}</Label>
+            <Input id="atc-ret" type="number" inputMode="numeric" min={30} max={730} disabled={!edit} value={cfg.retention} onChange={(e) => set("retention", Math.round(+e.target.value))} className="w-36" />
+            <small className="text-xs text-ink-2">{t("atc_retention_d")}</small></div>
+        </CardContent></Card>
+
+        <Card className="min-w-0"><CardContent className="grid gap-2 p-5"><b>{t("atc_safety")}</b>
+          {(["blockFinal", "scope", "log"] as const).map((k) => (
+            <label key={k} className="flex items-start gap-2 text-sm"><Checkbox className="mt-0.5" checked={cfg.safety[k]} disabled={!edit} onCheckedChange={(v) => set("safety", { ...cfg.safety, [k]: !!v })} />{t("atc_safe_" + k)}</label>))}
+          <label className="flex items-start gap-2 text-sm"><Checkbox className="mt-0.5" checked={cfg.backup} disabled={!edit} onCheckedChange={(v) => set("backup", !!v)} />{t("atc_backup")}</label>
+          <small className="text-xs text-ink-2">{t("atc_safety_d")}</small>
         </CardContent></Card>
       </div>
 
