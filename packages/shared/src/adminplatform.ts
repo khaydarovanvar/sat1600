@@ -118,15 +118,29 @@ export interface AiConf {
   enabled: boolean; tier: AiTier; langs: Lang[]; tone: "supportive" | "neutral" | "concise"; style: "socratic" | "direct"; hintDepth: 1 | 2 | 3;
   steps: boolean; independent: boolean; avail: "practice" | "post" | "both"; daily: number; rpm: number;
   fallback: boolean; fbMode: "hint" | "message"; fbMsg: Record<Lang, string>; prompt: string;
+  /* AI-A03 additions */
+  modes: AiMode[]; sources: AiSource[]; retention: number; planQuota: Record<Plan, number>; backup: boolean;
+  safety: { blockFinal: boolean; scope: boolean; log: boolean };
 }
+export type AiMode = "steps" | "hints" | "socratic" | "concept" | "similar";
+export const AI_MODES: AiMode[] = ["steps", "hints", "socratic", "concept", "similar"];
+export type AiSource = "solutions" | "lessons" | "vocab";
+export const AI_SOURCES: AiSource[] = ["solutions", "lessons", "vocab"];
 export interface AiVersion { v: number; status: "draft" | "active" | "archived"; at: number; by: string; cfg: AiConf; note: string; tested?: number }
 export const DEFAULT_AI: AiConf = {
   enabled: true, tier: "balanced", langs: ["en", "ru", "uz"], tone: "supportive", style: "socratic", hintDepth: 3, steps: true, independent: true, avail: "both",
   daily: 100, rpm: 1000, fallback: true, fbMode: "hint",
   fbMsg: L3("The AI tutor is not available right now. Here is a hint from the written solution.", "ИИ-репетитор сейчас недоступен. Вот подсказка из готового решения.", "AI repetitor hozir mavjud emas. Mana yozma yechimdan maslahat."),
+  modes: ["steps", "hints", "socratic", "concept", "similar"], sources: ["solutions", "lessons"], retention: 365, planQuota: { free: 5, plus: 50, pro: 100 }, backup: true,
+  safety: { blockFinal: true, scope: true, log: true },
   prompt: "You are the SAT1600 tutor. Guide the student step by step, ask one question at a time and do not give the final answer until they have tried. Use the student's language.",
 };
-const aiStore = (E: Engine) => E.get<{ versions: AiVersion[] }>("admai", { versions: [{ v: 1, status: "active", at: new Date().setHours(0, 0, 0, 0), by: "ADM-001", cfg: DEFAULT_AI, note: "Initial configuration" }] });
+const aiStore = (E: Engine) => {
+  const s = E.get<{ versions: AiVersion[] }>("admai", { versions: [{ v: 1, status: "active", at: new Date().setHours(0, 0, 0, 0), by: "ADM-001", cfg: DEFAULT_AI, note: "Initial configuration" }] });
+  /* Versions saved before a setting existed get its default. */
+  s.versions = s.versions.map((v) => ({ ...v, cfg: { ...DEFAULT_AI, ...v.cfg, safety: { ...DEFAULT_AI.safety, ...v.cfg.safety }, planQuota: { ...DEFAULT_AI.planQuota, ...v.cfg.planQuota } } }));
+  return s;
+};
 export const aiVersions = (E: Engine) => aiStore(E).versions.slice().sort((a, b) => b.v - a.v);
 export const aiActive = (E: Engine) => aiStore(E).versions.find((x) => x.status === "active") || aiStore(E).versions[0];
 export const aiDraft = (E: Engine) => aiStore(E).versions.find((x) => x.status === "draft") || null;
@@ -140,6 +154,11 @@ export function aiChecks(c: AiConf): { k: string; lv: "ok" | "fail" | "warn" }[]
     { k: "atc_ck_prompt", lv: c.prompt.trim().length >= 40 && c.prompt.length <= 4000 ? "ok" : "fail" },
     { k: "atc_ck_secret", lv: KEYLIKE.test(c.prompt) ? "fail" : "ok" },
     { k: "atc_ck_indep", lv: c.independent ? "ok" : "warn" },
+    { k: "atc_ck_modes", lv: c.modes.length ? "ok" : "fail" },
+    { k: "atc_ck_sources", lv: c.sources.includes("solutions") ? "ok" : "warn" },
+    { k: "atc_ck_ret", lv: c.retention >= 30 && c.retention <= 730 && Number.isInteger(c.retention) ? "ok" : "fail" },
+    { k: "atc_ck_plan", lv: (["free", "plus", "pro"] as Plan[]).every((p) => Number.isInteger(c.planQuota[p]) && c.planQuota[p] >= 0 && c.planQuota[p] <= c.daily) && c.planQuota.free <= c.planQuota.plus && c.planQuota.plus <= c.planQuota.pro ? "ok" : "fail" },
+    { k: "atc_ck_safety", lv: c.safety.blockFinal && c.safety.scope ? "ok" : "warn" },
   ];
 }
 export function saveAiDraft(E: Engine, cfg: AiConf, by: string) {
@@ -178,7 +197,7 @@ export function aiTestRun(c: AiConf, input: string, lang: Lang) {
   const s = input.trim().toLowerCase();
   const q = s.length >= 6 ? Object.values(BANK).find((x) => (x.stem + " " + (x.passage || "")).toLowerCase().includes(s) || s.includes(x.stem.toLowerCase().slice(0, 40))) : undefined;
   const request = { tier: c.tier, language: lang, tone: c.tone, style: c.style, hint_depth: c.hintDepth, step_by_step: c.steps, encourage_independence: c.independent,
-    mode: "practice", system_prompt: c.prompt, student_message: input.trim() };
+    mode: "practice", allowed_modes: c.modes, retrieval_sources: c.sources, safety: c.safety, system_prompt: c.prompt, student_message: input.trim() };
   const hints = q?.steps.slice(0, c.hintDepth) || [];
   return { request, q, hints, fallback: c.fallback ? (c.fbMode === "hint" && hints.length ? "hint" : "message") : "off" };
 }

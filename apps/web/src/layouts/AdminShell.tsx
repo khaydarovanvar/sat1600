@@ -2,7 +2,7 @@
 import { useEffect, useState, type ReactNode } from "react";
 import { Link, Outlet, useLocation } from "react-router-dom";
 import { toast } from "sonner";
-import { Activity, ArrowLeft, BarChart3, Bot, Calculator, Megaphone, Settings, BookmarkPlus, BookOpen, Clapperboard, ClipboardList, CreditCard, FileQuestion, FolderTree, Home, Info, KeyRound, Languages, LifeBuoy, LayoutDashboard, Lock, Menu, PanelLeftClose, PanelLeftOpen, Receipt, ScrollText, ShieldCheck, UserCog, Users } from "lucide-react";
+import { Activity, Plug, LayoutTemplate, ListChecks, ArrowLeft, BarChart3, Bot, Calculator, Megaphone, Settings, BookmarkPlus, BookOpen, Clapperboard, ClipboardList, CreditCard, FileQuestion, FolderTree, Home, Info, KeyRound, Languages, LifeBuoy, LayoutDashboard, Lock, Menu, PanelLeftClose, PanelLeftOpen, Receipt, ScrollText, ShieldCheck, UserCog, Users } from "lucide-react";
 import { adminState, canE, ROLES, saveAdmin, saveView, type AdminRole, type Perm } from "@sat1600/shared";
 import { useT } from "@/lib/hooks";
 import { kv, useEngine } from "@/lib/store";
@@ -37,6 +37,10 @@ export const ADMIN_NAV: { to: string; key: string; icon: ReactNode; perm: Perm }
   { to: "/admin/desmos", key: "adn_desmos", icon: <Calculator />, perm: "settings.view" },
   { to: "/admin/settings", key: "adn_platform", icon: <Settings />, perm: "settings.view" },
   { to: "/admin/system", key: "adn_system", icon: <Activity />, perm: "system.view" },
+  { to: "/admin/integrations", key: "adn_integrations", icon: <Plug />, perm: "settings.view" },
+  { to: "/admin/blueprints", key: "adn_blueprints", icon: <LayoutTemplate />, perm: "exams.view" },
+  { to: "/admin/assembly", key: "adn_assembly", icon: <ListChecks />, perm: "exams.view" },
+  { to: "/admin/ai-qa", key: "adn_ai_qa", icon: <ShieldCheck />, perm: "content.view" },
 ];
 /** The permission needed to open an admin path (used for saved views and alerts). */
 export const pathPerm = (path: string): Perm => {

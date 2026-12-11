@@ -151,10 +151,10 @@ export const staffCount = (E: Engine, r: AdminRole) => staffAccounts(E).filter((
 /* ---------- Audit log ---------- */
 export type AuditCat = "users" | "content" | "exams" | "billing" | "support" | "security" | "reports";
 export function auditCat(action: string): AuditCat {
-  if (/^(st_|rp_|login|ai_|dsm_|ps_|sys_|mw_)/.test(action)) return "security";
+  if (/^(st_|rp_|login|ai_|dsm_|ps_|sys_|mw_|int_)/.test(action)) return "security";
   if (/^nm_/.test(action)) return "users";
   if (/^(suspend|reactivate|add|export)$/.test(action)) return "users";
-  if (/^(bp_)/.test(action)) return "exams";
+  if (/^(bp_|form_)/.test(action)) return "exams";
   if (/^(sub_|pay_)/.test(action)) return "billing";
   if (/^(tk_)/.test(action)) return "support";
   if (/^(an_|view_save|au_export)/.test(action)) return "reports";
