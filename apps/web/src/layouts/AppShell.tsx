@@ -3,6 +3,7 @@ import { Link, NavLink, Outlet, useLocation, useNavigate } from "react-router-do
 import {
   LifeBuoy, History, ShieldCheck, Wrench,
   Bell, Bookmark, BookOpen, Bot, CalendarDays, ClipboardList, Crown, Home, Info, LayoutGrid, Layers, LineChart, LogOut,
+  Swords, Trophy, Medal,
   Menu, PanelLeftClose, PanelLeftOpen, Search, Settings, Target, Type, User, XCircle, CloudDownload,
 } from "lucide-react";
 import { markRead, notices, readMap, upcomingWindow } from "@sat1600/shared";
@@ -32,6 +33,10 @@ const SIDE: Item[] = [
   { to: "/bookmarks", icon: <Bookmark />, key: "nav_bm" },
   { to: "/mistakes", icon: <XCircle />, key: "nav_mistakes" },
   null,
+  { to: "/leaderboard", icon: <Trophy />, key: "nav_leaderboard" },
+  { to: "/competitions", icon: <Medal />, key: "nav_competitions" },
+  { to: "/battle", icon: <Swords />, key: "nav_battle" },
+  null,
   { to: "/profile", icon: <User />, key: "nav_profile" },
   { to: "/subscription", icon: <Crown />, key: "nav_sub" },
   { to: "/offline", icon: <CloudDownload />, key: "nav_offline" },
@@ -59,6 +64,8 @@ function section(path: string, search: string) {
   if (path === "/results") return "/dashboard";
   if (path === "/downloads") return "/offline";
   if (path.startsWith("/profile")) return "/profile";
+  if (path.startsWith("/competitions")) return "/competitions";
+  if (path.startsWith("/battle")) return "/battle";
   return path;
 }
 

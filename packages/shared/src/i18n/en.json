@@ -4423,5 +4423,8 @@
  "ldr_m_achv": "Achievement Collection",
  "ldr_m_achv_d": "Badges for academic milestones.",
  "ldr_foot": "Updated {d}. XP is counted on this device until accounts are connected.",
- "cmp_team_soon": "Team sign-up soon"
+ "cmp_team_soon": "Team sign-up soon",
+ "nav_leaderboard": "Leaderboard",
+ "nav_competitions": "Competitions",
+ "nav_battle": "Battle Arena"
 }
