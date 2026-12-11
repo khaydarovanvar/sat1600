@@ -2,7 +2,7 @@
 import { useEffect, useState, type ReactNode } from "react";
 import { Link, Outlet, useLocation } from "react-router-dom";
 import { toast } from "sonner";
-import { ArrowLeft, BarChart3, BookmarkPlus, BookOpen, Clapperboard, ClipboardList, CreditCard, FileQuestion, FolderTree, Home, Info, KeyRound, Languages, LifeBuoy, LayoutDashboard, Lock, Menu, PanelLeftClose, PanelLeftOpen, Receipt, ScrollText, ShieldCheck, UserCog, Users } from "lucide-react";
+import { Activity, ArrowLeft, BarChart3, Bot, Calculator, Megaphone, Settings, BookmarkPlus, BookOpen, Clapperboard, ClipboardList, CreditCard, FileQuestion, FolderTree, Home, Info, KeyRound, Languages, LifeBuoy, LayoutDashboard, Lock, Menu, PanelLeftClose, PanelLeftOpen, Receipt, ScrollText, ShieldCheck, UserCog, Users } from "lucide-react";
 import { adminState, canE, ROLES, saveAdmin, saveView, type AdminRole, type Perm } from "@sat1600/shared";
 import { useT } from "@/lib/hooks";
 import { kv, useEngine } from "@/lib/store";
@@ -32,6 +32,11 @@ export const ADMIN_NAV: { to: string; key: string; icon: ReactNode; perm: Perm }
   { to: "/admin/staff", key: "adn_staff", icon: <UserCog />, perm: "staff.view" },
   { to: "/admin/roles", key: "adn_roles", icon: <KeyRound />, perm: "staff.view" },
   { to: "/admin/audit", key: "adn_audit", icon: <ScrollText />, perm: "audit.view" },
+  { to: "/admin/notifications", key: "adn_notif", icon: <Megaphone />, perm: "notify.view" },
+  { to: "/admin/ai-tutor", key: "adn_ai", icon: <Bot />, perm: "settings.view" },
+  { to: "/admin/desmos", key: "adn_desmos", icon: <Calculator />, perm: "settings.view" },
+  { to: "/admin/settings", key: "adn_platform", icon: <Settings />, perm: "settings.view" },
+  { to: "/admin/system", key: "adn_system", icon: <Activity />, perm: "system.view" },
 ];
 /** The permission needed to open an admin path (used for saved views and alerts). */
 export const pathPerm = (path: string): Perm => {

@@ -1,7 +1,7 @@
 /* W-S41 Notification centre. Notices come from real activity; read state is saved separately. */
 import { useMemo, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { BellOff, BarChart3, BookOpen, CalendarClock, CheckCheck, ClipboardList, CreditCard, Mail, MessageSquare, Settings2, Type } from "lucide-react";
+import { BellOff, Megaphone, BarChart3, BookOpen, CalendarClock, CheckCheck, ClipboardList, CreditCard, Mail, MessageSquare, Settings2, Type } from "lucide-react";
 import { markRead, notices, readMap } from "@sat1600/shared";
 import { useT, useTitle } from "@/lib/hooks";
 import { useEngine } from "@/lib/store";
@@ -16,7 +16,7 @@ import { useNoticeText, useWhen } from "@/components/account";
 
 const ICON: Record<string, JSX.Element> = {
   nt_diag: <BarChart3 />, nt_mock: <ClipboardList />, nt_exam: <ClipboardList />, nt_study: <CalendarClock />, nt_vocab: <Type />,
-  nt_examday: <BookOpen />, nt_ticket: <MessageSquare />, nt_email: <Mail />,
+  nt_examday: <BookOpen />, nt_admin: <Megaphone />, nt_ticket: <MessageSquare />, nt_email: <Mail />,
 };
 
 

@@ -22,8 +22,9 @@ export function useWhen() {
   };
 }
 export function useNoticeText() {
-  const { t } = useT();
+  const { t, lang } = useT();
   return (n: AppNotice) => {
+    if (n.text) return { title: n.text.title[lang]?.trim() || n.text.title.en, desc: n.text.body[lang]?.trim() || n.text.body.en };
     const v = { ...n.vars, ...(n.vars?.t ? { t: t(TEST_NAME[n.vars.t as string] || "full_sat") } : {}) };
     return { title: t(n.key, v), desc: t(n.key + "_d", v) };
   };

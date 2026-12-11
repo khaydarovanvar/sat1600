@@ -1,11 +1,11 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { Link, NavLink, Outlet, useLocation, useNavigate } from "react-router-dom";
 import {
-  LifeBuoy, History, ShieldCheck,
+  LifeBuoy, History, ShieldCheck, Wrench,
   Bell, Bookmark, BookOpen, Bot, CalendarDays, ClipboardList, Crown, Home, Info, LayoutGrid, Layers, LineChart, LogOut,
   Menu, PanelLeftClose, PanelLeftOpen, Search, Settings, Target, Type, User, XCircle, CloudDownload,
 } from "lucide-react";
-import { markRead, notices, readMap } from "@sat1600/shared";
+import { markRead, notices, readMap, upcomingWindow } from "@sat1600/shared";
 import { Avatar, useNoticeText, useWhen } from "@/components/account";
 import { LESSONS, SKILL, VOCAB } from "@sat1600/shared";
 import { cn } from "@/lib/utils";
@@ -218,9 +218,25 @@ export function AppShell() {
       <div className={cn("grid min-h-[calc(100dvh-68px)] lg:grid-cols-[248px_minmax(0,1fr)]", mini && "lg:grid-cols-[76px_minmax(0,1fr)]")}>
         <aside className="sticky top-[68px] h-[calc(100dvh-68px)] overflow-y-auto border-r border-line bg-white max-lg:hidden"><SideNav mini={mini} /></aside>
         <main id="main" ref={mainRef} className="min-w-0 px-7 pb-16 pt-6 max-md:px-4">
-          <div className="mx-auto flex max-w-[1280px] flex-col gap-5"><Outlet /></div>
+          <div className="mx-auto flex max-w-[1280px] flex-col gap-5"><MaintenanceBanner /><Outlet /></div>
         </main>
       </div>
+    </div>
+  );
+}
+
+/** Announces a maintenance window scheduled in System & Maintenance (W-A23): running now, or within 48 hours. */
+function MaintenanceBanner() {
+  const { t, date } = useT();
+  useEngine();
+  const w = upcomingWindow(kv);
+  if (!w) return null;
+  const f = (at: number) => date(at, { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" });
+  const now = Date.now() >= w.from;
+  return (
+    <div role="status" className="flex items-start gap-2 rounded-xl border border-warn-line bg-warn-bg px-4 py-3 text-sm text-warn-ink">
+      <Wrench className="mt-0.5 size-4 shrink-0" aria-hidden />
+      <p><b>{t(now ? "mw_banner_now" : "mw_banner", { a: f(w.from), b: f(w.to) })}</b> {w.msg}</p>
     </div>
   );
 }

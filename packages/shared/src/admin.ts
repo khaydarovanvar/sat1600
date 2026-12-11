@@ -13,21 +13,24 @@ export type Perm =
   | "content.view" | "content.edit" | "content.publish" | "exams.view" | "exams.edit" | "exams.publish"
   | "analytics.view" | "analytics.export" | "analytics.revenue" | "settings.edit" | "audit.view" | "audit.export"
   | "billing.view" | "billing.manage" | "billing.export" | "billing.refund"
-  | "support.view" | "support.reply" | "staff.view" | "staff.manage" | "roles.manage";
+  | "support.view" | "support.reply" | "staff.view" | "staff.manage" | "roles.manage"
+  | "notify.view" | "notify.send" | "settings.view" | "system.view";
 export const ALL_PERMS: Perm[] = ["dash.view", "students.view", "students.edit", "students.export", "students.pii", "content.view", "content.edit", "content.publish",
   "exams.view", "exams.edit", "exams.publish", "analytics.view", "analytics.export", "analytics.revenue", "settings.edit", "audit.view", "audit.export",
-  "billing.view", "billing.manage", "billing.export", "billing.refund", "support.view", "support.reply", "staff.view", "staff.manage", "roles.manage"];
+  "billing.view", "billing.manage", "billing.export", "billing.refund", "support.view", "support.reply", "staff.view", "staff.manage", "roles.manage",
+  "notify.view", "notify.send", "settings.view", "system.view"];
 /** Default permissions per role. Admins can change these on Role Permissions (W-A15); Super admin always keeps everything. */
 export const PERMS: Record<AdminRole, Perm[]> = {
   super: ALL_PERMS,
   admin: ["dash.view", "students.view", "students.edit", "students.export", "students.pii", "content.view", "content.edit", "content.publish", "exams.view", "exams.edit", "exams.publish",
-    "analytics.view", "analytics.export", "audit.view", "billing.view", "support.view", "support.reply", "staff.view", "staff.manage"],
+    "analytics.view", "analytics.export", "audit.view", "billing.view", "support.view", "support.reply", "staff.view", "staff.manage",
+    "notify.view", "notify.send", "settings.view", "system.view"],
   instructor: ["dash.view", "students.view", "content.view", "exams.view", "analytics.view"],
-  content: ["dash.view", "content.view", "content.edit", "content.publish", "exams.view", "exams.edit", "exams.publish"],
+  content: ["dash.view", "content.view", "content.edit", "content.publish", "exams.view", "exams.edit", "exams.publish", "notify.view", "notify.send"],
   editor: ["dash.view", "content.view", "content.edit", "exams.view"],
-  support: ["dash.view", "students.view", "students.edit", "students.pii", "content.view", "audit.view", "billing.view", "support.view", "support.reply"],
+  support: ["dash.view", "students.view", "students.edit", "students.pii", "content.view", "audit.view", "billing.view", "support.view", "support.reply", "notify.view", "system.view"],
   finance: ["dash.view", "students.view", "billing.view", "billing.manage", "billing.export", "billing.refund", "analytics.view", "analytics.revenue"],
-  analyst: ["dash.view", "students.view", "students.export", "analytics.view", "analytics.export", "content.view", "exams.view"],
+  analyst: ["dash.view", "students.view", "students.export", "analytics.view", "analytics.export", "content.view", "exams.view", "notify.view", "settings.view", "system.view"],
 };
 /** Role permissions with this browser's saved changes (W-A15) applied. */
 export interface PermStore { roles: Partial<Record<AdminRole, Perm[]>>; v: number; at?: number }

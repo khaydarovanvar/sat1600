@@ -20,3 +20,4 @@ export * from "./admincontent";
 export * from "./adminops";
 export * from "./adminsec";
 export * from "./adminsupport";
+export * from "./adminplatform";
