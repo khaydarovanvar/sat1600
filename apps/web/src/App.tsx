@@ -76,6 +76,10 @@ const AdminIntegrations = lazy(() => import("@/pages/admin/AdminIntegrations"));
 const AdminBlueprints = lazy(() => import("@/pages/admin/AdminBlueprints"));
 const AdminAssembly = lazy(() => import("@/pages/admin/AdminAssembly"));
 const AdminAiQa = lazy(() => import("@/pages/admin/AdminAiQa"));
+const AdminTaxonomy = lazy(() => import("@/pages/admin/AdminTaxonomy"));
+const AdminSimilar = lazy(() => import("@/pages/admin/AdminSimilar"));
+const AdminAiUsage = lazy(() => import("@/pages/admin/AdminAiUsage"));
+const AdminIntegrity = lazy(() => import("@/pages/admin/AdminIntegrity"));
 const AdminSupport = lazy(() => import("@/pages/admin/AdminSupport"));
 const AdminPayments = lazy(() => import("@/pages/admin/AdminPayments"));
 const Screens = lazy(() => import("@/pages/Screens"));
@@ -184,6 +188,10 @@ const router = createHashRouter([
           { path: "/admin/blueprints", element: <AdminBlueprints /> },
           { path: "/admin/assembly", element: <AdminAssembly /> },
           { path: "/admin/ai-qa", element: <AdminAiQa /> },
+          { path: "/admin/taxonomy", element: <AdminTaxonomy /> },
+          { path: "/admin/similar", element: <AdminSimilar /> },
+          { path: "/admin/ai-usage", element: <AdminAiUsage /> },
+          { path: "/admin/integrity", element: <AdminIntegrity /> },
           { path: "/admin/support", element: <AdminSupport /> },
           { path: "/admin/payments", element: <AdminPayments /> },
         ],

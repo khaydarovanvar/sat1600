@@ -2,7 +2,7 @@
 import { useEffect, useState, type ReactNode } from "react";
 import { Link, Outlet, useLocation } from "react-router-dom";
 import { toast } from "sonner";
-import { Activity, Plug, LayoutTemplate, ListChecks, ArrowLeft, BarChart3, Bot, Calculator, Megaphone, Settings, BookmarkPlus, BookOpen, Clapperboard, ClipboardList, CreditCard, FileQuestion, FolderTree, Home, Info, KeyRound, Languages, LifeBuoy, LayoutDashboard, Lock, Menu, PanelLeftClose, PanelLeftOpen, Receipt, ScrollText, ShieldCheck, UserCog, Users } from "lucide-react";
+import { Activity, Network, GitCompare, Gauge, ShieldAlert, Plug, LayoutTemplate, ListChecks, ArrowLeft, BarChart3, Bot, Calculator, Megaphone, Settings, BookmarkPlus, BookOpen, Clapperboard, ClipboardList, CreditCard, FileQuestion, FolderTree, Home, Info, KeyRound, Languages, LifeBuoy, LayoutDashboard, Lock, Menu, PanelLeftClose, PanelLeftOpen, Receipt, ScrollText, ShieldCheck, UserCog, Users } from "lucide-react";
 import { adminState, canE, ROLES, saveAdmin, saveView, type AdminRole, type Perm } from "@sat1600/shared";
 import { useT } from "@/lib/hooks";
 import { kv, useEngine } from "@/lib/store";
@@ -41,6 +41,10 @@ export const ADMIN_NAV: { to: string; key: string; icon: ReactNode; perm: Perm }
   { to: "/admin/blueprints", key: "adn_blueprints", icon: <LayoutTemplate />, perm: "exams.view" },
   { to: "/admin/assembly", key: "adn_assembly", icon: <ListChecks />, perm: "exams.view" },
   { to: "/admin/ai-qa", key: "adn_ai_qa", icon: <ShieldCheck />, perm: "content.view" },
+  { to: "/admin/taxonomy", key: "adn_taxonomy", icon: <Network />, perm: "content.view" },
+  { to: "/admin/similar", key: "adn_similar", icon: <GitCompare />, perm: "content.view" },
+  { to: "/admin/ai-usage", key: "adn_ai_usage", icon: <Gauge />, perm: "analytics.view" },
+  { to: "/admin/integrity", key: "adn_integrity", icon: <ShieldAlert />, perm: "integrity.view" },
 ];
 /** The permission needed to open an admin path (used for saved views and alerts). */
 export const pathPerm = (path: string): Perm => {

@@ -35,6 +35,8 @@ export const SCREENS: [string, string, string][] = [
   ["W-A22", "Platform Settings", "/admin/settings"], ["W-A23", "System & Maintenance", "/admin/system"],
   ["W-A24", "Integrations", "/admin/integrations"], ["AI-A01", "Exam Blueprint Builder", "/admin/blueprints"], ["AI-A02", "Mock Test Assembly", "/admin/assembly"],
   ["AI-A03", "AI Tutor Configuration", "/admin/ai-tutor"], ["AI-A04", "AI Output QA Queue", "/admin/ai-qa"],
+  ["AI-A05", "Mistake Taxonomy & Skill Map", "/admin/taxonomy"], ["AI-A06", "Similar-Question Review", "/admin/similar"],
+  ["AI-A07", "AI Usage & Cost Dashboard", "/admin/ai-usage"], ["AI-A08", "Exam Integrity & Audit", "/admin/integrity"],
 ];
 
 export default function Screens() {
@@ -44,7 +46,7 @@ export default function Screens() {
   return (
     <main className="mx-auto max-w-[1180px] px-5 py-7">
       <div className="flex items-center justify-between gap-3"><Logo /><LanguageMenu /></div>
-      <h1 className="mt-6 text-[30px] font-extrabold">Screens W-S01 to W-S28, W-S38 to W-S46, AI-01 to AI-16, W-A01 to W-A24, AI-A01 to AI-A04</h1>
+      <h1 className="mt-6 text-[30px] font-extrabold">Screens W-S01 to W-S28, W-S38 to W-S46, AI-01 to AI-16, W-A01 to W-A24, AI-A01 to AI-A08</h1>
       <p className="mt-1.5 text-ink-2">Built with React, TypeScript, Tailwind CSS and shadcn/ui. Open any screen, or follow the full flow from the landing page.</p>
       <Card className="mt-5 flex flex-wrap items-center gap-3 p-5">
         <span className="flex-1">Try the app screens with demo numbers{E.isSample() ? " (sample data is on)" : ""}:</span>

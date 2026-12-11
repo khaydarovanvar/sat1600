@@ -5,7 +5,7 @@ import { ArrowLeft, ArrowRight, Bookmark, BookOpen, ChevronUp, CheckCircle2, Cof
 import { BANK, examLeft, MOCK, type ExamSession, type MockType } from "@sat1600/shared";
 import { useT, useTitle } from "@/lib/hooks";
 import { useEngine } from "@/lib/store";
-import { loadExam, moduleItems, nextSection, pauseExam, resumeExam, saveExam, submitModule, TEST_KEY, useTick } from "@/lib/exam";
+import { loadExam, logExamEv, moduleItems, nextSection, pauseExam, resumeExam, saveExam, submitModule, TEST_KEY, useTick } from "@/lib/exam";
 import { LanguageMenu, Logo } from "@/components/common";
 import { QuestionBody } from "@/components/Choices";
 import { Grapher } from "@/components/Grapher";
@@ -73,6 +73,13 @@ function Workspace({ init }: { init: ExamSession }) {
     window.addEventListener("pagehide", h);
     return () => window.removeEventListener("pagehide", h);
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
+  // Connection changes are recorded as objective events for the integrity console (AI-A08).
+  useEffect(() => {
+    const ev = (k: "offline" | "online") => () => { const s = Sref.current; logExamEv({ sid: s.id, k, sec: s.sec, q: s.i }); };
+    const off = ev("offline"), on = ev("online");
+    window.addEventListener("offline", off); window.addEventListener("online", on);
+    return () => { window.removeEventListener("offline", off); window.removeEventListener("online", on); };
+  }, []);
 
   const go = (i: number) => { upd({ ...track(), i: Math.max(0, Math.min(mod.length - 1, i)) }); setJump(false); setTimeout(() => headRef.current?.focus(), 0); };
   const choose = (id: string, v: number) => {
