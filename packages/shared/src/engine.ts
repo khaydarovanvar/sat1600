@@ -86,7 +86,7 @@ export function mockEstimates(m: MockRecord): Estimates {
   return o;
 }
 
-export const PROGRESS_KEYS = ["att", "act", "bm", "voc", "vrev", "mocks", "les", "plan", "viewed", "prac", "mocksess", "notes", "diag", "etag", "ts", "psub", "lcsub", "mcat", "examsess", "tickets", "nread", "aisess", "aicfg", "dl", "aiplan", "aihist"];
+export const PROGRESS_KEYS = ["att", "act", "bm", "voc", "vrev", "mocks", "les", "plan", "viewed", "prac", "mocksess", "notes", "diag", "etag", "ts", "psub", "lcsub", "mcat", "examsess", "tickets", "nread", "aisess", "aicfg", "dl", "aiplan", "aihist", "battles", "comps", "gm_sample_xp", "gm_invite"];
 
 /** Creates the engine bound to a storage backend. */
 export function createEngine(kv: KV) {

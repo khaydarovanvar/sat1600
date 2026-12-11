@@ -1,6 +1,6 @@
 /* W-S12 Student dashboard */
 import { Link } from "react-router-dom";
-import { ArrowRight, BarChart3, Calendar, CircleCheck, ClipboardList, Flame, Layers, Play, Sparkles, Target } from "lucide-react";
+import { ArrowRight, BarChart3, Calendar, CircleCheck, ClipboardList, Crown, Flame, Layers, Play, Sparkles, Swords, Target, Trophy } from "lucide-react";
 import { bySub, dkey, LES, LESSONS, pct, SKILL, type Subject } from "@sat1600/shared";
 import { greetingKey, useT, useTitle } from "@/lib/hooks";
 import { useEngine } from "@/lib/store";
@@ -80,6 +80,12 @@ export default function Dashboard() {
           </Link>
         ))}
       </Grid>
+      <Card className="flex flex-wrap items-center gap-3 p-4">
+        <b className="mr-2 font-display">{t("gm_dash_t")}</b>
+        {([["/leaderboard", <Crown />, "ldr_t"], ["/competitions", <Trophy />, "cmp_t"], ["/battle", <Swords />, "arn_t"]] as const).map(([to, ic, k]) => (
+          <Link key={to} to={to} className="inline-flex items-center gap-2 rounded-full border border-line bg-canvas px-4 py-2 text-sm font-semibold text-ink no-underline hover:border-green hover:bg-mint [&_svg]:size-4 [&_svg]:text-gold">{ic}{t(k)}</Link>
+        ))}
+      </Card>
       <div className="grid min-w-0 gap-4 xl:grid-cols-[1fr_1.3fr_1fr]">
         <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-1">{prog("math")}{prog("rw")}</div>
         <Card>

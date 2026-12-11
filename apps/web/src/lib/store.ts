@@ -1,5 +1,5 @@
 import { useSyncExternalStore } from "react";
-import { browserKV, createEngine, PREFIX } from "@sat1600/shared";
+import { browserKV, createEngine, loadGameSample, PREFIX } from "@sat1600/shared";
 
 /* One engine for the whole app. Every write bumps a version so components re-render. */
 let version = 0;
@@ -8,6 +8,9 @@ const notify = () => { version++; listeners.forEach((l) => l()); };
 
 export const kv = browserKV(window.localStorage, notify);
 export const engine = createEngine(kv);
+const baseSample = engine.loadSample;
+// Sample mode also fills the gamification pages (labelled the same way).
+engine.loadSample = () => { baseSample(); loadGameSample(engine); };
 
 // Keep tabs in sync when progress changes in another tab.
 window.addEventListener("storage", (e) => { if (!e.key || e.key.startsWith(PREFIX)) notify(); });

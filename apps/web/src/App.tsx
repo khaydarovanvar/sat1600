@@ -12,6 +12,12 @@ import { DiagnosticIntro, ExamDatePage, RoutinePage, TargetPage } from "@/pages/
 const DiagnosticTest = lazy(() => import("@/pages/onboarding/DiagnosticTest"));
 const Results = lazy(() => import("@/pages/app/Results"));
 const Dashboard = lazy(() => import("@/pages/app/Dashboard"));
+const Leaderboard = lazy(() => import("@/pages/game/Leaderboard"));
+const Competitions = lazy(() => import("@/pages/game/Competitions"));
+const CompPlay = lazy(() => import("@/pages/game/CompPlay"));
+const BattleArena = lazy(() => import("@/pages/game/Battle"));
+const BattlePlay = lazy(() => import("@/pages/game/BattlePlay"));
+const GameResult = lazy(() => import("@/pages/game/GameResult"));
 const Learn = lazy(() => import("@/pages/app/Learn"));
 const Course = lazy(() => import("@/pages/app/Course"));
 const Topic = lazy(() => import("@/pages/app/Topic"));
@@ -158,6 +164,13 @@ const router = createHashRouter([
           { path: "/study-plan", element: <StudyPlanAi /> },
           { path: "/progress", element: <MultiTest /> },
           { path: "/ai-history", element: <LearningHistory /> },
+          { path: "/leaderboard", element: <Leaderboard /> },
+          { path: "/competitions", element: <Competitions /> },
+          { path: "/competitions/play", element: <CompPlay /> },
+          { path: "/competitions/result", element: <GameResult /> },
+          { path: "/battle", element: <BattleArena /> },
+          { path: "/battle/play", element: <BattlePlay /> },
+          { path: "/battle/result", element: <GameResult /> },
         ],
       },
       {
