@@ -4423,5 +4423,8 @@
  "ldr_m_achv": "Yutuqlar to‘plami",
  "ldr_m_achv_d": "O‘quv bosqichlari uchun nishonlar.",
  "ldr_foot": "{d} yangilandi. Hisoblar ulanmaguncha XP shu qurilmada hisoblanadi.",
- "cmp_team_soon": "Jamoa ro‘yxati tez orada"
+ "cmp_team_soon": "Jamoa ro‘yxati tez orada",
+ "nav_leaderboard": "Reyting",
+ "nav_competitions": "Musobaqalar",
+ "nav_battle": "Jang maydoni"
 }
