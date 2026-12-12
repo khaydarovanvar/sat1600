@@ -52,14 +52,14 @@ const SAT_SIDE: Item[] = [
 ];
 const IELTS_SIDE: Item[] = [
   { to: "/ielts", icon: <Home />, key: "ie_nav_dash", end: true },
-  { to: "/ielts/hub", icon: <BookOpen />, key: "ie_nav_hub", soon: true },
+  { to: "/ielts/hub", icon: <BookOpen />, key: "ie_nav_hub" },
   { to: "/ielts/practice", icon: <Target />, key: "ie_pc_t", end: true },
-  { to: "/ielts/mock", icon: <ClipboardList />, key: "ie_nav_mock", soon: true },
+  { to: "/ielts/mock", icon: <ClipboardList />, key: "ie_nav_mock" },
   { to: "/ielts/practice?view=sets", icon: <Layers />, key: "ie_nav_bank" },
-  { to: "/ielts/tutor", icon: <Bot />, key: "ie_nav_ai", soon: true },
+  { to: "/ielts/tutor", icon: <Bot />, key: "ie_nav_ai" },
   null,
-  { to: "/ielts/plan", icon: <CalendarDays />, key: "ie_nav_plan", soon: true },
-  { to: "/ielts/analytics", icon: <LineChart />, key: "ie_nav_analytics", soon: true },
+  { to: "/ielts/plan", icon: <CalendarDays />, key: "ie_nav_plan" },
+  { to: "/ielts/analytics", icon: <LineChart />, key: "ie_nav_analytics" },
   { to: "/vocabulary", icon: <Type />, key: "nav_vocab" },
   { to: "/ielts/writing", icon: <PenLine />, key: "ie_ws_t" },
   { to: "/ielts/speaking", icon: <Mic />, key: "ie_sp_t" },
@@ -67,7 +67,7 @@ const IELTS_SIDE: Item[] = [
   ...ACCOUNT,
 ];
 const IELTS_TOP = [
-  { to: "/ielts", key: "ie_nav_dash" }, { to: "/ielts/practice", key: "ie_pc_t" }, { to: "/ielts/writing", key: "ie_ws_t" }, { to: "/ielts/speaking", key: "ie_sp_t" },
+  { to: "/ielts", key: "ie_nav_dash" }, { to: "/ielts/practice", key: "ie_pc_t" }, { to: "/ielts/mock", key: "ie_nav_mock" }, { to: "/ielts/writing", key: "ie_ws_t" }, { to: "/ielts/speaking", key: "ie_sp_t" },
 ];
 const TOP = [
   { to: "/dashboard", key: "nav_home" }, { to: "/learn", key: "nav_learn" }, { to: "/practice", key: "nav_practice" },
@@ -79,6 +79,11 @@ function section(path: string, search: string) {
   if (path.startsWith("/ielts/practice")) return search.includes("view=sets") ? "/ielts/practice?view=sets" : "/ielts/practice";
   if (path.startsWith("/ielts/reading") || path.startsWith("/ielts/listening")) return "/ielts/practice";
   if (path.startsWith("/ielts/writing")) return "/ielts/writing";
+  if (path.startsWith("/ielts/mock")) return "/ielts/mock";
+  if (path.startsWith("/ielts/hub")) return "/ielts/hub";
+  if (path.startsWith("/ielts/plan")) return "/ielts/plan";
+  if (path.startsWith("/ielts/analytics")) return "/ielts/analytics";
+  if (path.startsWith("/ielts/tutor")) return "/ielts/tutor";
   if (path.startsWith("/ielts/speaking")) return "/ielts/speaking";
   if (path.startsWith("/ielts")) return "/ielts";
   if (path.startsWith("/learn") || path.startsWith("/topic") || path.startsWith("/lesson")) return "/learn";

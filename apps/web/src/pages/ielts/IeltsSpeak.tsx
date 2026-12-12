@@ -20,7 +20,7 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 
 const mmss = (s: number) => `${Math.floor(Math.max(0, s) / 60)}:${String(Math.max(0, s) % 60).padStart(2, "0")}`;
-type Ans = { text: string; url: string | null; secs: number };
+export type Ans = { text: string; url: string | null; secs: number };
 
 export default function IeltsSpeak() {
   const { id = "" } = useParams();
@@ -39,7 +39,7 @@ function useTick(on: boolean) {
 }
 
 /** Record one answer: hear the question, record, play back and correct the transcript. */
-function AnswerBox({ q, value, set, maxSecs, noHear }: { q: string; value: Ans; set: (a: Ans) => void; maxSecs: number; noHear?: boolean }) {
+export function AnswerBox({ q, value, set, maxSecs, noHear }: { q: string; value: Ans; set: (a: Ans) => void; maxSecs: number; noHear?: boolean }) {
   const { t } = useT();
   const uid = useId();
   const [rec, setRec] = useState<Recording | null>(null);
