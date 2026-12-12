@@ -10,7 +10,7 @@ const FN = import.meta.env.VITE_AI_FUNCTION as string | undefined;
 export const aiOn = cloudOn && !!FN;
 
 export type AiFail = "signin" | "limit" | "busy";
-type Turn = { r: "me" | "ai"; text: string };
+export type Turn = { r: "me" | "ai"; text: string };
 
 /** The parts of a chat the AI should see again: what the student typed and earlier AI replies. */
 export const historyOf = (msgs: AiMsg[]): Turn[] =>
@@ -61,6 +61,23 @@ export async function askIelts(o: { task: "w1a" | "w1g" | "w2" | "s1" | "s2" | "
     }
     const fb = cleanFeedback(data?.feedback, o.crits);
     return fb ? { fb } : { fail: "busy" };
+  } catch {
+    return { fail: "busy" };
+  }
+}
+
+/** IELTS AI Tutor chat: general IELTS coaching (format, strategy, language). One reply counts as one message. */
+export async function askIeltsChat(o: { message: string; history: Turn[]; lang: Lang; module: "academic" | "general"; skill?: string }): Promise<{ text: string } | { fail: AiFail }> {
+  if (!aiOn || !sb) return { fail: "busy" };
+  if (!cloudState().session) return { fail: "signin" };
+  try {
+    const { data, error } = await sb.functions.invoke<{ text?: string }>(FN!, { body: { mode: "ielts_chat", message: o.message.slice(0, 2000), history: o.history.map((h) => ({ r: h.r, text: h.text.slice(0, 3000) })).slice(-10), lang: o.lang, module: o.module, skill: o.skill } });
+    if (error) {
+      const status = error instanceof FunctionsHttpError ? (error.context as Response).status : 0;
+      return { fail: status === 401 ? "signin" : status === 429 ? "limit" : "busy" };
+    }
+    const text = typeof data?.text === "string" ? tidy(data.text) : "";
+    return text ? { text } : { fail: "busy" };
   } catch {
     return { fail: "busy" };
   }

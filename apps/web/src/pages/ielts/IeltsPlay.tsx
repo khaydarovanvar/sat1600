@@ -16,8 +16,8 @@ import { Button } from "@/components/ui/button";
 import { RadioGroup, RadioCard } from "@/components/ui/radio-group";
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 
-type Mode = "test" | "practice";
-const mmss = (ms: number) => { const s = Math.max(0, Math.ceil(ms / 1000)); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`; };
+export type Mode = "test" | "practice";
+export const mmss = (ms: number) => { const s = Math.max(0, Math.ceil(ms / 1000)); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`; };
 
 /** Keyed by set id so moving from one set to another starts fresh. */
 export default function IeltsPlay({ kind }: { kind: "reading" | "listening" }) {
@@ -139,7 +139,7 @@ function Work({ set, mode, ans, setAns, startedAt, onSubmit }: { set: IeltsSet; 
   );
 }
 
-function Passage({ set, className }: { set: ReadingSet; className?: string }) {
+export function Passage({ set, className }: { set: ReadingSet; className?: string }) {
   const { t } = useT();
   return (
     <Card className={cn("lg:sticky lg:top-[140px] lg:max-h-[calc(100vh-156px)] lg:overflow-y-auto", className)}>
@@ -152,7 +152,7 @@ function Passage({ set, className }: { set: ReadingSet; className?: string }) {
 }
 
 /** Listening audio. Uses the browser's voices until recorded audio is uploaded; falls back to the transcript. */
-function Player({ set, mode }: { set: ListeningSet; mode: Mode }) {
+export function Player({ set, mode }: { set: ListeningSet; mode: Mode }) {
   const { t } = useT();
   const ok = useMemo(canSpeak, []);
   const [st, setSt] = useState<"idle" | "playing" | "paused" | "ended" | "failed">(ok ? "idle" : "failed");
@@ -196,7 +196,7 @@ function Player({ set, mode }: { set: ListeningSet; mode: Mode }) {
   );
 }
 
-function Transcript({ set, at = -1 }: { set: ListeningSet; at?: number }) {
+export function Transcript({ set, at = -1 }: { set: ListeningSet; at?: number }) {
   const { t } = useT();
   return (
     <div className="grid max-h-80 gap-1.5 overflow-y-auto rounded-xl bg-canvas p-3 text-sm" aria-label={t("ie_transcript")}>

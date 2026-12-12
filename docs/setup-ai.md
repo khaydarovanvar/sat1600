@@ -74,3 +74,13 @@ To switch it on, re-deploy the function once (Supabase → Edge Functions → ai
 Writing Studio and Speaking Practice show "The AI is busy right now" instead of an estimate.
 
 Speaking audio never leaves the browser: only the transcript the student can see and edit is sent.
+
+## IELTS AI Tutor chat
+
+The IELTS AI Tutor page (`#/ielts/tutor`) uses the same `ai-tutor` function with `mode: "ielts_chat"`.
+It answers questions about the IELTS format, strategy, grammar and vocabulary, in the language the
+student asks for (or writes in, or the app's language). Each reply counts as one message against the
+daily limit. Mock test results reuse the Writing/Speaking estimate (`mode: "ielts"`), one message per piece.
+
+After pulling this change, redeploy the function once: Supabase → Edge Functions → ai-tutor → Code,
+paste `supabase/functions/ai-tutor/index.ts`, Deploy. Until then the chat shows "The AI is busy right now".

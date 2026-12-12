@@ -123,6 +123,7 @@ export default function IeltsHome() {
             </ul>
             <Bar value={planDone / 4} className="mt-3" />
             <p className="mt-2 text-xs text-ink-2">{t("ie_week_d")}</p>
+            <Link to="/ielts/plan" className="mt-2 inline-block text-sm font-semibold text-green hover:underline">{t("ie_pl_open")}</Link>
           </CardContent>
         </Card>
         <Card>
@@ -139,7 +140,7 @@ export default function IeltsHome() {
             <ul className="grid gap-1 text-ink-2">
               <li>{t("ie_sk_listening")} · 30 min · 40</li><li>{t("ie_sk_reading")} · 60 min · 40</li><li>{t("ie_sk_writing")} · 60 min · 2</li><li>{t("ie_sk_speaking")} · 11–14 min</li>
             </ul>
-            <Badge variant="purple" className="w-fit">{t("ie_next_update")}</Badge>
+            <Button size="sm" className="w-fit" asChild><Link to="/ielts/mock">{t("ie_mk_start_cta")}<ArrowRight /></Link></Button>
             <Mascot name="ie-mock" className="absolute -bottom-3 right-1 h-[110px] w-auto opacity-90 max-sm:hidden" />
           </CardContent>
         </Card>
@@ -150,7 +151,7 @@ export default function IeltsHome() {
         <div className="min-w-0 flex-1"><b className="flex items-center gap-1.5 text-[17px]"><Sparkles className="size-5 text-green" />{t("ie_coach_t")}</b>
           <p className="text-sm text-ink-2">{bands[weakest] == null ? t("ie_coach_none", { s: t("ie_sk_" + weakest) }) : t("ie_coach_low", { s: t("ie_sk_" + weakest), b: fmtBand(bands[weakest]) })}</p>
           <p className="text-xs text-ink-2">{t("ie_coach_rule")}</p></div>
-        <Button asChild><Link to={GO[weakest]}>{t("ie_coach_go", { s: t("ie_sk_" + weakest) })}<ArrowRight /></Link></Button>
+        <div className="flex flex-wrap gap-2"><Button variant="outline" asChild><Link to="/ielts/tutor">{t("ie_nav_ai")}</Link></Button><Button asChild><Link to={GO[weakest]}>{t("ie_coach_go", { s: t("ie_sk_" + weakest) })}<ArrowRight /></Link></Button></div>
       </Card>
 
       <div className="grid gap-4 lg:grid-cols-2">
@@ -177,6 +178,9 @@ export default function IeltsHome() {
               { to: "/ielts/practice", icon: <Target />, k: "ie_pc_t", d: "ie_q_pc" },
               { to: "/ielts/writing", icon: <PenLine />, k: "ie_ws_t", d: "ie_q_ws" },
               { to: "/ielts/speaking", icon: <Mic />, k: "ie_sp_t", d: "ie_q_sp" },
+              { to: "/ielts/hub", icon: <BookOpen />, k: "ie_nav_hub", d: "ie_q_hub" },
+              { to: "/ielts/mock", icon: <ClipboardList />, k: "ie_nav_mock", d: "ie_q_mock" },
+              { to: "/ielts/analytics", icon: <TrendingUp />, k: "ie_nav_analytics", d: "ie_q_an" },
               { to: "/vocabulary", icon: <ClipboardList />, k: "nav_vocab", d: "ie_q_voc" },
             ].map((x) => (
               <Link key={x.to} to={x.to} className="flex items-start gap-3 rounded-xl border border-line p-3 hover:border-green">
