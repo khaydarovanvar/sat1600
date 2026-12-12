@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { ArrowRight, BarChart3, BookOpen, Calculator, ChevronDown, ChevronRight, ClipboardList, Crown, HelpCircle, Info, Layers, Menu, Play, Sparkles, Target, X } from "lucide-react";
 import { useT, useTitle } from "@/lib/hooks";
 import { cn } from "@/lib/utils";
+import { cloudOn } from "@/lib/cloud";
 import { IconBox, Jump, LanguageMenu, Logo, Mascot } from "@/components/common";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -126,7 +127,7 @@ export default function Landing() {
       <footer className="border-t border-line bg-canvas">
         <div className="container flex flex-wrap items-center justify-between gap-3 py-6 text-sm text-ink-2">
           <span>© SAT1600 · {t("tm")}</span>
-          <nav aria-label="Footer" className="flex flex-wrap gap-4"><Jump to="faq">{t("faq_t")}</Jump><a href={`privacy.html#${lang}`}>{t("legal_privacy")}</a><a href={`terms.html#${lang}`}>{t("legal_terms")}</a><Link to="/screens">Screens</Link></nav>
+          <nav aria-label="Footer" className="flex flex-wrap gap-4"><Jump to="faq">{t("faq_t")}</Jump><a href={`privacy.html#${lang}`}>{t("legal_privacy")}</a><a href={`terms.html#${lang}`}>{t("legal_terms")}</a>{!cloudOn && <Link to="/screens">Screens</Link>}</nav>
         </div>
       </footer>
     </div>

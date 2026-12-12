@@ -3,7 +3,7 @@ import { createClient, type Session, type SupabaseClient } from "@supabase/supab
 import { PREFIX, PROGRESS_KEYS } from "@sat1600/shared";
 import { applyPrefs, engine, kv, onKvChange } from "@/lib/store";
 import { currentLang, setLang } from "@/lib/i18n";
-import type { Lang } from "@sat1600/shared";
+import type { AdminRole, Lang } from "@sat1600/shared";
 
 /* Accounts and progress sync (Supabase).
    The project URL and publishable key are public by design; the secret key never reaches the browser.
@@ -47,8 +47,9 @@ export const appBase = () => location.origin + location.pathname;
 
 /* ---------- observable state ---------- */
 export type SyncState = "off" | "idle" | "syncing" | "offline" | "error";
-type State = { ready: boolean; session: Session | null; sync: SyncState; conflict: boolean };
-let st: State = { ready: !cloudOn, session: null, sync: "off", conflict: false };
+/** role: the account's admin role from the database (null = student). roleReady: false while it is being checked. */
+type State = { ready: boolean; session: Session | null; sync: SyncState; conflict: boolean; role: AdminRole | null; roleReady: boolean };
+let st: State = { ready: !cloudOn, session: null, sync: "off", conflict: false, role: null, roleReady: !cloudOn };
 const subs = new Set<() => void>();
 const put = (p: Partial<State>) => { st = { ...st, ...p }; subs.forEach((f) => f()); };
 const subscribe = (f: () => void) => { subs.add(f); return () => subs.delete(f); };
@@ -84,6 +85,7 @@ export function flush(): Promise<void> {
   if (flushing) return flushing;
   flushing = (async () => {
     const id = uid(), keys = dirty();
+    if (isSample() && st.sync === "syncing") put({ sync: "idle" }); // sample numbers are never uploaded
     if (!sb || !id || !keys.length || st.conflict || isSample()) return;
     if (!navigator.onLine) { put({ sync: "offline" }); return; }
     put({ sync: "syncing" });
@@ -190,7 +192,7 @@ export async function signOut() {
   applying = true;
   try { for (const k of [...SYNC_KEYS, "sample", "lastsync", "examsess", "mocksess"]) if (k !== "lang" && k !== "prefs") raw.set(k, null); } finally { applying = false; }
   ls.set(OWNER, null); setDirty([]); pending = [];
-  put({ session: null, sync: "off", conflict: false });
+  put({ session: null, sync: "off", conflict: false, role: null, roleReady: true });
   kv.del("lastsync");
 }
 
@@ -200,8 +202,9 @@ function takeReturn(): AuthReturn {
   const q = new URLSearchParams(location.search);
   if (!q.has("auth") && !q.has("error") && !q.has("code")) return null;
   const kind = q.get("auth"), err = q.get("error_description") || q.get("error");
-  if (err) { ls.set(PENDING_ERR, err); return { to: "/login" }; }
+  if (err) { ls.set(PENDING_ERR, err); return { to: kind === "admin" ? "/admin/login" : "/login" }; }
   if (kind === "recovery") return { to: "/reset-password" };
+  if (kind === "admin") return { to: "/admin" };
   return { to: engine.setup().target ? "/dashboard" : "/onboarding/target" };
 }
 /** An error the sign-in provider sent back, shown once on the sign-in page. */
@@ -219,20 +222,53 @@ export function startCloud() {
     if (ev === "PASSWORD_RECOVERY") location.hash = "#/reset-password";
     if (session && session.user.id !== before) {
       firstPull = new Promise<void>((done) => setTimeout(() => void pull(true).finally(done), 0));
-      void firstPull.then(() => { if (back) location.hash = "#" + (back.to === "/login" || back.to === "/reset-password" ? back.to : (engine.setup().target ? "/dashboard" : "/onboarding/target")); });
+      void firstPull.then(() => { if (back) location.hash = "#" + (back.to === "/login" || back.to === "/reset-password" || back.to.startsWith("/admin") ? back.to : (engine.setup().target ? "/dashboard" : "/onboarding/target")); });
     }
+    if (session?.user.id !== before) void loadRole();
   });
   void sb.auth.getSession().then(({ data }) => {
     // Supabase has read ?code= by now; tidy the address bar.
     if (back) history.replaceState(history.state, "", location.pathname + location.hash);
     put({ ready: true, session: data.session });
-    if (!data.session && back && back.to !== "/login" && back.to !== "/reset-password") location.hash = "#/login";
+    if (!data.session) put({ role: null, roleReady: true });
+    if (!data.session && back && back.to.startsWith("/admin")) location.hash = "#/admin/login";
+    else if (!data.session && back && back.to !== "/login" && back.to !== "/reset-password") location.hash = "#/login";
     else if (!data.session && back) location.hash = "#" + back.to;
   });
   window.addEventListener("online", () => void flush());
   const refresh = () => { if (document.visibilityState === "visible" && uid() && !st.conflict && Date.now() - lastPull > 60000) void pull(false); };
   document.addEventListener("visibilitychange", refresh);
   window.addEventListener("pagehide", () => { if (dirty().length) void flush(); });
+}
+
+/* ---------- admin role (checked by the database, not the browser) ---------- */
+let roleReq = 0;
+export async function loadRole(): Promise<AdminRole | null> {
+  const id = uid(), n = ++roleReq;
+  if (!sb || !id) { put({ role: null, roleReady: true }); return null; }
+  put({ roleReady: false });
+  let role: AdminRole | null = null;
+  try { const { data, error } = await sb.rpc("my_admin_role"); if (!error && typeof data === "string") role = data as AdminRole; } catch { /* offline: treat as student */ }
+  if (n === roleReq) put({ role, roleReady: true });
+  return role;
+}
+/** True when admin pages and developer tools may be shown: the local build (no accounts) or an account with an admin role. */
+export const adminAllowed = (s: State = st) => !cloudOn || !!s.role;
+
+export type TeamMember = { user_id: string; email: string | null; name: string | null; telegram: string | null; role: AdminRole; granted_at: string; last_sign_in: string | null };
+export async function listTeam(): Promise<TeamMember[]> {
+  if (!sb) return [];
+  const { data, error } = await sb.rpc("list_admins"); if (error) throw error; return (data || []) as TeamMember[];
+}
+export async function setTeamRole(who: string, role: AdminRole | null) {
+  if (!sb) throw new Error("not_configured");
+  const { error } = await sb.rpc("set_admin_role", { who, new_role: role }); if (error) throw error;
+}
+/** Database messages from set_admin_role → translation keys. */
+export function teamErr(e: unknown) {
+  const m = String((e as { message?: string })?.message || "");
+  for (const k of ["no_account", "self", "not_allowed", "forbidden", "bad_role"]) if (m.includes(k)) return "tma_e_" + k;
+  return "tma_e_failed";
 }
 
 /** Signed-in email, or the Telegram username, for the account menu. */

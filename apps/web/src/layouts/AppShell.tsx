@@ -16,7 +16,7 @@ import { LanguageMenu, Logo } from "@/components/common";
 import { Button } from "@/components/ui/button";
 import { Dialog, SheetContent, DialogTitle } from "@/components/ui/dialog";
 import { useAccountLine } from "@/components/CloudUI";
-import { cloudOn, signOut, useCloud } from "@/lib/cloud";
+import { adminAllowed, cloudOn, signOut, useCloud } from "@/lib/cloud";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 
@@ -210,8 +210,10 @@ export function AppShell() {
             <DropdownMenuItem onSelect={() => nav("/profile")}><User />{t("nav_profile")}</DropdownMenuItem>
             <DropdownMenuItem onSelect={() => nav("/settings")}><Settings />{t("nav_settings")}</DropdownMenuItem>
             <DropdownMenuItem onSelect={() => nav("/ai-history")}><History />{t("lh_t")}</DropdownMenuItem>
-            <DropdownMenuItem onSelect={() => nav("/admin")}><ShieldCheck />{t("adm_open")}</DropdownMenuItem>
-            <DropdownMenuItem onSelect={() => nav("/screens")}><LayoutGrid />{t("all_screens")}</DropdownMenuItem>
+            {adminAllowed(cloud) && <>
+              <DropdownMenuItem onSelect={() => nav("/admin")}><ShieldCheck />{t("adm_open")}</DropdownMenuItem>
+              <DropdownMenuItem onSelect={() => nav("/screens")}><LayoutGrid />{t("all_screens")}</DropdownMenuItem>
+            </>}
             <DropdownMenuSeparator />
             {cloudOn && !cloud.session
               ? <DropdownMenuItem onSelect={() => nav("/login")}><LogIn />{t("u_signin_cta")}</DropdownMenuItem>

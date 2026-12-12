@@ -4,9 +4,10 @@ import { Toaster } from "sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { AppShell } from "@/layouts/AppShell";
 import { AdminShell } from "@/layouts/AdminShell";
+import { AdminGate } from "@/components/AdminGate";
 import { engine } from "@/lib/store";
 import Landing from "@/pages/public/Landing";
-import { Forgot, LanguagePage, Login, Register, ResetPassword } from "@/pages/public/Auth";
+import { AdminLogin, Forgot, LanguagePage, Login, Register, ResetPassword } from "@/pages/public/Auth";
 import { ConflictDialog } from "@/components/CloudUI";
 import { DiagnosticIntro, ExamDatePage, RoutinePage, TargetPage } from "@/pages/onboarding/Onboarding";
 
@@ -123,7 +124,8 @@ const router = createHashRouter([
       { path: "/mock-test/:type", element: <MockTest /> },
       { path: "/exam/:type", element: <ExamWorkspace /> },
       { path: "/ai-session", element: <AiSession /> },
-      { path: "/screens", element: <Screens /> },
+      { path: "/screens", element: <AdminGate><Screens /></AdminGate> },
+      { path: "/admin/login", element: <AdminLogin /> },
       {
         element: <AppShell />,
         children: [
@@ -176,7 +178,7 @@ const router = createHashRouter([
         ],
       },
       {
-        element: <AdminShell />,
+        element: <AdminGate><AdminShell /></AdminGate>,
         children: [
           { path: "/admin", element: <AdminDashboard /> },
           { path: "/admin/students", element: <AdminStudents /> },
