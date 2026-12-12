@@ -23,7 +23,7 @@ const DIRTY = "sb-sat1600-dirty"; // keys changed here that the server hasn't co
 const PENDING_ERR = "sb-sat1600-auth-error";
 
 /** Progress that follows the account. Device-only things (downloads, sidebar state, sample flag, admin preview) stay local. */
-export const SYNC_KEYS = [...PROGRESS_KEYS.filter((k) => k !== "dl"), "setup", "user", "privacy", "prefs", "lang", "inbox", "helpfb", "gm_country"];
+export const SYNC_KEYS = [...PROGRESS_KEYS.filter((k) => k !== "dl"), "setup", "user", "privacy", "prefs", "lang", "inbox", "helpfb", "gm_country", "exam"];
 const SYNCED = new Set(SYNC_KEYS);
 
 /* "Keep me signed in" off → the session lives only until the browser closes. */
@@ -127,7 +127,7 @@ let firstPull: Promise<void> = Promise.resolve();
 export const accountReady = () => firstPull;
 
 function hasProgress(snapshot: Record<string, string>) {
-  return ["att", "mocks", "les", "diag", "battles", "comps", "voc"].some((k) => {
+  return ["att", "mocks", "les", "diag", "battles", "comps", "voc", "ielts"].some((k) => {
     const v = snapshot[k]; if (!v) return false;
     try { const x = JSON.parse(v); return Array.isArray(x) ? x.length > 0 : x && typeof x === "object" ? Object.keys(x).length > 0 : !!x; } catch { return false; }
   });
