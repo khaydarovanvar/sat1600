@@ -1,4 +1,4 @@
-/* W-S19 Explanation and AI tutor. The tutor is grounded in the written solution; no AI server is connected yet. */
+/* W-S19 Explanation and AI tutor. Typed questions go to the live AI tutor when it is switched on (lib/ai.ts); otherwise, and on any failure, the reply is the written solution. */
 import { useEffect, useRef, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { ArrowLeft, ArrowRight, Bot, CheckCircle2, Layers, Send, Video } from "lucide-react";
@@ -9,7 +9,9 @@ import { kv, useEngine } from "@/lib/store";
 import { DiffBadge, LETTERS, SubjectBadge } from "@/components/common";
 import { Bar, LinkRow } from "@/components/kit";
 import { QuestionBody } from "@/components/Choices";
-import { MathText } from "@/components/MathText";
+import { MathText, SafeMathText } from "@/components/MathText";
+import { OffNote, Thinking, TutorNote, verified } from "@/components/tutor";
+import { aiOn, askTutor, type AiFail } from "@/lib/ai";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -19,7 +21,7 @@ import { cn } from "@/lib/utils";
 import type { PracSession } from "./Practice";
 
 export default function Solution() {
-  const { t, l3 } = useT();
+  const { t, l3, lang } = useT();
   useTitle(t("tutor"));
   const E = useEngine();
   const [sp, setSp] = useSearchParams();
@@ -32,10 +34,23 @@ export default function Solution() {
   const lastFor = (id: string) => { let l = null as null | { ch: number; ok: boolean }; for (const a of E.allAttempts()) if (a.qid === id) l = a; return l; };
   const la = lastFor(qid);
   const [tab, setTab] = useState("h"), [h2, setH2] = useState(false), [pick, setPick] = useState<number | null>(null);
-  const [chat, setChat] = useState<{ r: "me" | "bot"; text: string }[]>([]), [ask, setAsk] = useState("");
-  const chatEnd = useRef<HTMLDivElement>(null);
-  useEffect(() => { setTab("h"); setH2(false); setPick(null); setChat([]); }, [qid]);
-  useEffect(() => { chatEnd.current?.scrollIntoView({ block: "nearest" }); }, [chat.length]);
+  // bot text = live AI reply; empty text = the written solution, with fail saying why the AI wasn't used
+  const [chat, setChat] = useState<{ r: "me" | "bot"; text: string; fail?: AiFail }[]>([]), [ask, setAsk] = useState(""), [waiting, setWaiting] = useState(false);
+  const chatEnd = useRef<HTMLDivElement>(null), shownQ = useRef(qid);
+  useEffect(() => { setTab("h"); setH2(false); setPick(null); setChat([]); setWaiting(false); shownQ.current = qid; }, [qid]);
+  useEffect(() => { chatEnd.current?.scrollIntoView({ block: "nearest" }); }, [chat.length, waiting]);
+  const send = async () => {
+    const v = ask.trim(); if (!v || waiting) return; setAsk("");
+    logAi(E, { kind: "chat", qid, text: v });
+    if (!aiOn || !verified(q)) { setChat((c) => [...c, { r: "me", text: v }, { r: "bot", text: "" }]); return; }
+    const history = chat.flatMap((m): { r: "me" | "ai"; text: string }[] => (m.r === "me" ? [{ r: "me", text: m.text }] : m.text ? [{ r: "ai", text: m.text }] : [])).slice(-10);
+    const asked = qid, revealed = !!la || tab === "s" || tab === "e";
+    setChat((c) => [...c, { r: "me", text: v }]); setWaiting(true);
+    const r = await askTutor({ q, message: v, history, lang, revealed, picked: la?.ch });
+    if (shownQ.current !== asked) return;
+    setWaiting(false);
+    setChat((c) => [...c, "text" in r ? { r: "bot", text: r.text } : { r: "bot", text: "", fail: r.fail }]);
+  };
   const goQ = (id: string) => setSp({ q: id }, { replace: true });
   const ls = LESSONS.filter((l) => l.skill === q.skill && !l.soon);
 
@@ -95,20 +110,22 @@ export default function Solution() {
               </TabsContent>
             </div>
           </Tabs>
-          {chat.length > 0 && (
+          {(chat.length > 0 || waiting) && (
             <div className="grid max-h-80 gap-2 overflow-y-auto border-t border-line px-5 py-4 text-sm" aria-live="polite">
               {chat.map((m, k) => m.r === "me"
                 ? <div key={k} className="justify-self-end rounded-2xl rounded-br-sm bg-green px-3.5 py-2 text-white">{m.text}</div>
-                : <div key={k} className="rounded-2xl rounded-bl-sm bg-canvas px-3.5 py-2.5"><p>{t("ai_off")}</p><ol className="mt-1.5 list-decimal space-y-1 pl-5">{q.steps.map((s, j) => <li key={j}><MathText text={s} /></li>)}</ol></div>)}
+                : m.text ? <div key={k} className="rounded-2xl rounded-bl-sm bg-canvas px-3.5 py-2.5"><SafeMathText as="div" text={m.text} /></div>
+                : <div key={k} className="rounded-2xl rounded-bl-sm bg-canvas px-3.5 py-2.5">{m.fail ? <OffNote reason={m.fail} /> : <p>{t("ai_off")}</p>}<ol className="mt-1.5 list-decimal space-y-1 pl-5">{q.steps.map((s, j) => <li key={j}><MathText text={s} /></li>)}</ol></div>)}
+              {waiting && <Thinking />}
               <div ref={chatEnd} />
             </div>
           )}
-          <form className="flex gap-2 border-t border-line px-5 py-3" onSubmit={(e) => { e.preventDefault(); const v = ask.trim(); if (!v) return; setChat([...chat, { r: "me", text: v }, { r: "bot", text: "" }]); setAsk(""); logAi(E, { kind: "chat", qid, text: v }); }}>
+          <form className="flex gap-2 border-t border-line px-5 py-3" onSubmit={(e) => { e.preventDefault(); void send(); }}>
             <label htmlFor="aq" className="sr-only">{t("ask_ph")}</label>
             <Input id="aq" placeholder={t("ask_ph")} value={ask} onChange={(e) => setAsk(e.target.value)} autoComplete="off" />
-            <Button type="submit" size="icon" aria-label={t("send_btn")}><Send /></Button>
+            <Button type="submit" size="icon" aria-label={t("send_btn")} disabled={waiting}><Send /></Button>
           </form>
-          <p className="px-5 pb-4 text-xs text-ink-2">{t("grounded")}</p>
+          <TutorNote className="px-5 pb-4 text-xs text-ink-2" />
         </Card>
       </div>
     </>

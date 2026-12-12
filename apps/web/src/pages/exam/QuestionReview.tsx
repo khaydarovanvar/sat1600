@@ -10,7 +10,8 @@ import { DiffBadge, EmptyState, LETTERS, SubjectBadge } from "@/components/commo
 import { LinkRow } from "@/components/kit";
 import { QuestionBody } from "@/components/Choices";
 import { MathText } from "@/components/MathText";
-import { ContentIssue, hintCount, Reply, Steps, verified, WhyOthers } from "@/components/tutor";
+import { ContentIssue, hintCount, Reply, Steps, Thinking, TutorNote, verified, WhyOthers } from "@/components/tutor";
+import { aiOn, askTutor, historyOf } from "@/lib/ai";
 import { TicketDialog } from "@/components/TicketDialog";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -23,12 +24,13 @@ type F = "all" | "ok" | "bad" | "un" | "mk";
 const ST_ICON = { ok: <CheckCircle2 className="size-4 text-green" />, bad: <XCircle className="size-4 text-err" />, un: <Circle className="size-4 text-ink-2" /> };
 
 export default function QuestionReview() {
-  const { t, l3 } = useT();
+  const { t, l3, lang } = useT();
   useTitle(t("qr_t"));
   const E = useEngine();
   const [sp, setSp] = useSearchParams();
   const [tab, setTab] = useState("s"), [hints, setHints] = useState(1), [alt, setAlt] = useState(false), [report, setReport] = useState(false);
-  const [chat, setChat] = useState<AiMsg[]>([]), [ask, setAsk] = useState("");
+  const [chat, setChat] = useState<AiMsg[]>([]), [ask, setAsk] = useState(""), [waiting, setWaiting] = useState(false);
+  const shownQ = useRef<string | undefined>(undefined); // drops a late AI reply if the student moved to another question
   const endRef = useRef<HTMLDivElement>(null);
   const all = E.mockResults();
   const R = all.find((r) => r.id === sp.get("id")) || all[0];
@@ -36,8 +38,8 @@ export default function QuestionReview() {
   const f = (sp.get("f") as F) || "all";
   const list = rep ? rep.rows.filter((r) => f === "all" || (f === "mk" ? r.mk : r.st === f)) : [];
   const cur: ExamRow | undefined = rep ? rep.rows.find((r) => r.id === sp.get("q")) || list[0] || rep.rows[0] : undefined;
-  useEffect(() => { setTab("s"); setHints(1); setAlt(false); setChat([]); }, [cur?.id]);
-  useEffect(() => { endRef.current?.scrollIntoView({ block: "nearest" }); }, [chat.length]);
+  useEffect(() => { setTab("s"); setHints(1); setAlt(false); setChat([]); setWaiting(false); shownQ.current = cur?.id; }, [cur?.id]);
+  useEffect(() => { endRef.current?.scrollIntoView({ block: "nearest" }); }, [chat.length, waiting]);
   if (!R || !rep || !cur) return <><h1 className="text-[clamp(26px,2.6vw,34px)] font-extrabold">{t("qr_t")}</h1>
     <Card><EmptyState icon={<ClipboardList />} title={t("no_mock_t")} desc={t("no_mock_d")} action={<Button asChild><Link to="/mock-lobby">{t("lb_t")}</Link></Button>} /></Card></>;
 
@@ -47,6 +49,18 @@ export default function QuestionReview() {
   const cnt = (k: F) => rep.rows.filter((r) => k === "all" || (k === "mk" ? r.mk : r.st === k)).length;
   const mc = mistakeCat(E, { qid: cur.id, ms: cur.ms });
   const ls = LESSONS.filter((l) => l.skill === q.skill && !l.soon).slice(0, 2);
+  const send = async () => {
+    const v = ask.trim(); if (!v || waiting) return; setAsk("");
+    logAi(E, { kind: "chat", qid: q.id, text: v });
+    const mine: AiMsg = { r: "me", kind: "text", text: v };
+    if (!aiOn) { setChat((c) => [...c, mine, { r: "ai", kind: "off" }, { r: "ai", kind: "steps" }]); return; }
+    const history = historyOf(chat), qid = q.id;
+    setChat((c) => [...c, mine]); setWaiting(true);
+    const r = await askTutor({ q, message: v, history, lang, revealed: true, picked: cur.ch });
+    if (shownQ.current !== qid) return;
+    setWaiting(false);
+    setChat((c) => [...c, ...("text" in r ? [{ r: "ai", kind: "ai", text: r.text } as AiMsg] : [{ r: "ai", kind: "off", text: r.fail } as AiMsg, { r: "ai", kind: "steps" } as AiMsg])]);
+  };
 
   return (
     <>
@@ -130,19 +144,20 @@ export default function QuestionReview() {
                     {chat.map((m, k) => m.r === "me"
                       ? <div key={k} className="justify-self-end rounded-2xl rounded-br-sm bg-green px-3.5 py-2 text-white">{m.text}</div>
                       : <div key={k} className="rounded-2xl rounded-bl-sm bg-canvas px-3.5 py-2.5"><Reply q={q} m={m} picked={cur.ch} /></div>)}
+                    {waiting && <Thinking />}
                     <div ref={endRef} />
                   </div>
-                  <form className="mt-3 flex gap-2" onSubmit={(e) => { e.preventDefault(); const v = ask.trim(); if (!v) return; setChat([...chat, { r: "me", kind: "text", text: v }, { r: "ai", kind: "off" }, { r: "ai", kind: "steps" }]); setAsk(""); logAi(E, { kind: "chat", qid: q.id, text: v }); }}>
+                  <form className="mt-3 flex gap-2" onSubmit={(e) => { e.preventDefault(); void send(); }}>
                     <label htmlFor="qa" className="sr-only">{t("ask_ph")}</label>
                     <Input id="qa" placeholder={t("ask_ph")} value={ask} onChange={(e) => setAsk(e.target.value)} autoComplete="off" />
-                    <Button type="submit" size="icon" aria-label={t("send_btn")}><Send /></Button>
+                    <Button type="submit" size="icon" aria-label={t("send_btn")} disabled={waiting}><Send /></Button>
                   </form>
                 </TabsContent>
               </div>
             </Tabs>
           ) : <div className="p-5"><ContentIssue onReport={() => setReport(true)} /></div>}
           <div className="border-t border-line px-5 py-3">
-            <p className="text-xs text-ink-2">{t("grounded")}</p>
+            <TutorNote className="text-xs text-ink-2" />
             <Button variant="outline" size="sm" className="mt-2" onClick={() => setReport(true)}><AlertTriangle />{t("hp_report")}</Button>
           </div>
         </Card>

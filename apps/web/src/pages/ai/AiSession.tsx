@@ -1,5 +1,6 @@
 /* AI-09 AI practice session: question workspace on the left, AI Companion on the right. Full screen, outside the app shell.
-   Feedback appears only after Submit. The companion answers from the verified solution; no AI server is connected yet. */
+   Feedback appears only after Submit. Typed questions go to the live AI tutor when it is switched on (lib/ai.ts);
+   the quick buttons and every fallback answer from the verified solution. */
 import { useEffect, useRef, useState } from "react";
 import { Link, Navigate, useNavigate } from "react-router-dom";
 import { ArrowLeft, ArrowRight, Bookmark, Bot, Calculator, CheckCircle2, ChevronUp, Clock, Flag, LineChart, ListChecks, Lightbulb, MessageSquare, NotebookPen, PanelRightClose, PanelRightOpen, Send, Sparkles, Target, Timer, XCircle } from "lucide-react";
@@ -14,7 +15,8 @@ import { Grapher } from "@/components/Grapher";
 import { DesmosCalc } from "@/components/Desmos";
 import { clock } from "@/components/exam";
 import { Bar } from "@/components/kit";
-import { hintCount, Reply, verified, ContentIssue } from "@/components/tutor";
+import { hintCount, Reply, verified, ContentIssue, Thinking, TutorNote } from "@/components/tutor";
+import { aiOn, askTutor, historyOf, type AiFail } from "@/lib/ai";
 import { Ring } from "@/components/charts";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -34,10 +36,11 @@ export default function AiSession() {
 }
 
 function Workspace({ init }: { init: Sess }) {
-  const { t } = useT();
+  const { t, lang } = useT();
   const E = useEngine();
   const nav = useNavigate();
   const [S, setS] = useState(init);
+  const [waiting, setWaiting] = useState<string | null>(null); // question id the AI is answering
   const Sref = useRef(S); Sref.current = S;
   const t0 = useRef(Date.now()), qT0 = useRef(Date.now());
   const [panel, setPanel] = useState(true), [ptab, setPtab] = useState("ai"), [view, setView] = useState<"q" | "ai">("q");
@@ -57,11 +60,11 @@ function Workspace({ init }: { init: Sess }) {
     t0.current = now; qT0.current = now; return r;
   };
   const say = (msgs: AiMsg[]) => { const s = Sref.current, k = s.ids[s.i]; upd({ chat: { ...s.chat, [k]: [...(s.chat[k] || []), ...msgs] } }); setView("ai"); setPanel(true); setPtab("ai");
-    const ai = msgs.filter((m) => m.r === "ai"); if (ai.some((m) => m.kind === "hint")) logAi(E, { kind: "hint", qid: k }); else if (ai.some((m) => m.kind !== "off" && m.kind !== "text")) logAi(E, { kind: "explain", qid: k }); };
+    const ai = msgs.filter((m) => m.r === "ai"); if (ai.some((m) => m.kind === "hint")) logAi(E, { kind: "hint", qid: k }); else if (ai.some((m) => m.kind !== "off" && m.kind !== "text" && m.kind !== "ai")) logAi(E, { kind: "explain", qid: k }); };
   const finish = () => { upd({ ...stamp(), finished: Date.now() }); window.scrollTo(0, 0); };
   useEffect(() => { if (limit && left <= 0) finish(); }); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => { const h = () => kv.set("aisess", { ...Sref.current, ...stamp() }); window.addEventListener("pagehide", h); return () => window.removeEventListener("pagehide", h); }, []); // eslint-disable-line react-hooks/exhaustive-deps
-  useEffect(() => { endRef.current?.scrollIntoView({ block: "nearest" }); }, [S.chat[id]?.length, id]);
+  useEffect(() => { endRef.current?.scrollIntoView({ block: "nearest" }); }, [S.chat[id]?.length, id, waiting]);
 
   const go = (i: number) => { upd({ ...stamp(), i: Math.max(0, Math.min(S.ids.length - 1, i)) }); setJump(false); setView("q"); setTimeout(() => headRef.current?.focus(), 0); };
   const submit = () => {
@@ -76,13 +79,29 @@ function Workspace({ init }: { init: Sess }) {
   const hintOk = ok && cfg.hints !== "off" && (cfg.hints === "need" || wrongNow) && hintsUsed < hintCount(q);
   const hint = () => { if (!hintOk) return; const n = hintsUsed; upd({ hints: { ...S.hints, [id]: n + 1 } }); say([{ r: "me", kind: "text", text: t("ai_q_hint") }, { r: "ai", kind: "hint", n }]); };
   const quick = (kind: "explain" | "steps" | "why", label: string) => say([{ r: "me", kind: "text", text: label }, { r: "ai", kind }]);
-  const send = () => {
-    const v = ask.trim(); if (!v) return; setAsk("");
-    const reply: AiMsg[] = [{ r: "ai", kind: "off" }];
+  /** Adds replies to one question's chat, even if the student has moved on while the AI was writing. */
+  const sayTo = (k: string, msgs: AiMsg[]) => { const s = Sref.current; save({ ...s, chat: { ...s.chat, [k]: [...(s.chat[k] || []), ...msgs] } }); };
+  /** The written-solution reply, used when the live AI is off or unavailable. */
+  const fallback = (reason?: AiFail): AiMsg[] => {
+    const reply: AiMsg[] = [{ r: "ai", kind: "off", text: reason }];
+    const s = Sref.current, used = s.hints[id] || 0;
     if (done && ok) reply.push({ r: "ai", kind: "steps" });
-    else if (hintOk) { reply.push({ r: "ai", kind: "hint", n: hintsUsed }); upd({ hints: { ...S.hints, [id]: hintsUsed + 1 } }); }
+    else if (hintOk) { reply.push({ r: "ai", kind: "hint", n: used }); upd({ hints: { ...s.hints, [id]: used + 1 } }); }
     else reply.push({ r: "ai", kind: "text", text: t("ai_after_submit") });
-    say([{ r: "me", kind: "text", text: v }, ...reply]); logAi(E, { kind: "chat", qid: id, text: v });
+    return reply;
+  };
+  const send = async () => {
+    const v = ask.trim(); if (!v || waiting) return; setAsk("");
+    logAi(E, { kind: "chat", qid: id, text: v });
+    if (!aiOn || !ok) { say([{ r: "me", kind: "text", text: v }, ...fallback()]); return; }
+    const k = id, history = historyOf(S.chat[k] || []);
+    say([{ r: "me", kind: "text", text: v }]);
+    setWaiting(k);
+    const r = await askTutor({ q, message: v, history, lang, revealed: done, picked: S.ans[k] });
+    setWaiting(null);
+    if ("text" in r) sayTo(k, [{ r: "ai", kind: "ai", text: r.text }]);
+    else if (Sref.current.ids[Sref.current.i] === k) say(fallback(r.fail));
+    else sayTo(k, [{ r: "ai", kind: "off", text: r.fail }]);
   };
   const drag = (e: React.PointerEvent) => {
     const box = paneRef.current?.getBoundingClientRect(); if (!box) return;
@@ -144,15 +163,16 @@ function Workspace({ init }: { init: Sess }) {
               {(S.chat[id] || []).map((m, k) => m.r === "me"
                 ? <div key={k} className="max-w-[85%] justify-self-end rounded-2xl rounded-br-sm bg-green px-3.5 py-2 text-white">{m.text}</div>
                 : <div key={k} className="rounded-2xl rounded-bl-sm bg-canvas px-3.5 py-2.5"><Reply q={q} m={m} picked={S.ans[id]} /></div>)}
+              {waiting === id && <Thinking />}
             </div>
             <div ref={endRef} />
           </div>
           <form className="flex gap-2 border-t border-line p-3" onSubmit={(e) => { e.preventDefault(); send(); }}>
             <label htmlFor="aic" className="sr-only">{t("ask_ph")}</label>
             <Input id="aic" placeholder={t("ask_ph")} value={ask} onChange={(e) => setAsk(e.target.value)} autoComplete="off" />
-            <Button type="submit" size="icon" aria-label={t("send_btn")}><Send /></Button>
+            <Button type="submit" size="icon" aria-label={t("send_btn")} disabled={!!waiting}><Send /></Button>
           </form>
-          <p className="px-4 pb-3 text-xs text-ink-2">{t("grounded")}</p>
+          <TutorNote className="px-4 pb-3 text-xs text-ink-2" />
         </TabsContent>
         {tools && <TabsContent value="g" className="mt-0 overflow-y-auto p-4"><DesmosCalc id="ai-session" compact className="h-[min(480px,62vh)]" fallback={<Grapher compact exprs={exprs} onChange={setExprs} />} /><p className="mt-2 text-xs text-ink-2">{t("ex_graph_note")}</p></TabsContent>}
         <TabsContent value="n" className="mt-0 p-4">
