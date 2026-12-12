@@ -75,7 +75,18 @@ let timer: ReturnType<typeof setTimeout> | undefined;
 let applying = false;
 let flushing: Promise<void> | null = null;
 
+/* The account remembers its language so emails (confirm, password reset) arrive in it. */
+let langTimer: ReturnType<typeof setTimeout> | undefined;
+function rememberLang() {
+  clearTimeout(langTimer);
+  langTimer = setTimeout(() => {
+    const l = currentLang();
+    if (sb && st.session && st.session.user.user_metadata?.lang !== l) void sb.auth.updateUser({ data: { lang: l } }).catch(() => undefined);
+  }, 1500);
+}
+
 function queue(key: string) {
+  if (key === "lang" && !applying && uid()) rememberLang();
   if (applying || !SYNCED.has(key) || !uid() || st.conflict || isSample()) return;
   setDirty([...dirty(), key]);
   clearTimeout(timer); timer = setTimeout(() => void flush(), 1500);

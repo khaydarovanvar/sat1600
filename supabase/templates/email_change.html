@@ -1,0 +1,57 @@
+<!-- SAT1600 email: email_change. Language comes from the account (user metadata "lang"); English if unknown. -->
+{{ $l := or .Data.lang "en" }}
+{{ if eq $l "ru" }}
+<div style="display:none;max-height:0;overflow:hidden">Подтвердите новый адрес для аккаунта SAT1600.</div>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#F5F8F6;padding:24px 12px">
+<tr><td align="center">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;background:#FFFFFF;border:1px solid #DCEAE1;border-radius:16px;overflow:hidden;font-family:Arial,Helvetica,sans-serif;color:#14231C">
+<tr><td style="background:#06452F;padding:18px 24px"><img src="https://khaydarovanvar.github.io/sat1600/homepage/assets/icon-192.png" width="36" height="36" alt="" style="vertical-align:middle;border-radius:8px;background:#FFFFFF"> <span style="vertical-align:middle;color:#FFFFFF;font-size:20px;font-weight:bold;margin-left:8px">SAT1600</span></td></tr>
+<tr><td style="padding:28px 24px 8px">
+<h1 style="margin:0 0 14px;font-size:24px;line-height:1.3;color:#14231C">Подтвердите новый email</h1>
+<p style="margin:0 0 10px;font-size:16px;line-height:1.6">Здравствуйте, {{ if .Data.full_name }}{{ .Data.full_name }}{{ else }}друг{{ end }}!</p>
+<p style="margin:0 0 22px;font-size:16px;line-height:1.6">Вы попросили сменить email аккаунта SAT1600 с <b>{{ .Email }}</b> на <b>{{ .NewEmail }}</b>. Нажмите кнопку, чтобы подтвердить.</p>
+<table role="presentation" cellpadding="0" cellspacing="0"><tr><td style="border-radius:12px;background:#078443"><a href="{{ .ConfirmationURL }}" style="display:inline-block;padding:14px 26px;font-size:16px;font-weight:bold;color:#FFFFFF;text-decoration:none;border-radius:12px">Подтвердить новый email</a></td></tr></table>
+<p style="margin:18px 0 0;font-size:13px;line-height:1.5;color:#68766F">Ссылка действует 24 часа.</p>
+<p style="margin:18px 0 4px;font-size:13px;line-height:1.5;color:#68766F">Если кнопка не работает, скопируйте эту ссылку в браузер:</p>
+<p style="margin:0 0 20px;font-size:12px;line-height:1.5;word-break:break-all"><a href="{{ .ConfirmationURL }}" style="color:#078443">{{ .ConfirmationURL }}</a></p>
+<p style="margin:0;padding:14px 0 22px;border-top:1px solid #DCEAE1;font-size:13px;line-height:1.5;color:#68766F">Если вы этого не просили, проигнорируйте письмо: адрес не изменится.</p>
+</td></tr>
+<tr><td style="background:#EAF7EF;padding:14px 24px;font-size:12px;color:#68766F">SAT1600 · Подготовка к Digital SAT · sat1600.online</td></tr>
+</table></td></tr></table>
+{{ else if eq $l "uz" }}
+<div style="display:none;max-height:0;overflow:hidden">SAT1600 hisobingiz uchun yangi manzilni tasdiqlang.</div>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#F5F8F6;padding:24px 12px">
+<tr><td align="center">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;background:#FFFFFF;border:1px solid #DCEAE1;border-radius:16px;overflow:hidden;font-family:Arial,Helvetica,sans-serif;color:#14231C">
+<tr><td style="background:#06452F;padding:18px 24px"><img src="https://khaydarovanvar.github.io/sat1600/homepage/assets/icon-192.png" width="36" height="36" alt="" style="vertical-align:middle;border-radius:8px;background:#FFFFFF"> <span style="vertical-align:middle;color:#FFFFFF;font-size:20px;font-weight:bold;margin-left:8px">SAT1600</span></td></tr>
+<tr><td style="padding:28px 24px 8px">
+<h1 style="margin:0 0 14px;font-size:24px;line-height:1.3;color:#14231C">Yangi emailni tasdiqlang</h1>
+<p style="margin:0 0 10px;font-size:16px;line-height:1.6">Salom, {{ if .Data.full_name }}{{ .Data.full_name }}{{ else }}do‘st{{ end }}!</p>
+<p style="margin:0 0 22px;font-size:16px;line-height:1.6">SAT1600 hisobingiz emailini <b>{{ .Email }}</b> dan <b>{{ .NewEmail }}</b> ga o‘zgartirishni so‘radingiz. Tasdiqlash uchun tugmani bosing.</p>
+<table role="presentation" cellpadding="0" cellspacing="0"><tr><td style="border-radius:12px;background:#078443"><a href="{{ .ConfirmationURL }}" style="display:inline-block;padding:14px 26px;font-size:16px;font-weight:bold;color:#FFFFFF;text-decoration:none;border-radius:12px">Yangi emailni tasdiqlash</a></td></tr></table>
+<p style="margin:18px 0 0;font-size:13px;line-height:1.5;color:#68766F">Havola 24 soat amal qiladi.</p>
+<p style="margin:18px 0 4px;font-size:13px;line-height:1.5;color:#68766F">Tugma ishlamasa, ushbu havolani brauzerga nusxalang:</p>
+<p style="margin:0 0 20px;font-size:12px;line-height:1.5;word-break:break-all"><a href="{{ .ConfirmationURL }}" style="color:#078443">{{ .ConfirmationURL }}</a></p>
+<p style="margin:0;padding:14px 0 22px;border-top:1px solid #DCEAE1;font-size:13px;line-height:1.5;color:#68766F">Agar buni so‘ramagan bo‘lsangiz, xatga e’tibor bermang: manzil o‘zgarmaydi.</p>
+</td></tr>
+<tr><td style="background:#EAF7EF;padding:14px 24px;font-size:12px;color:#68766F">SAT1600 · Digital SAT ga tayyorgarlik · sat1600.online</td></tr>
+</table></td></tr></table>
+{{ else }}
+<div style="display:none;max-height:0;overflow:hidden">Confirm the new email address for your SAT1600 account.</div>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#F5F8F6;padding:24px 12px">
+<tr><td align="center">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;background:#FFFFFF;border:1px solid #DCEAE1;border-radius:16px;overflow:hidden;font-family:Arial,Helvetica,sans-serif;color:#14231C">
+<tr><td style="background:#06452F;padding:18px 24px"><img src="https://khaydarovanvar.github.io/sat1600/homepage/assets/icon-192.png" width="36" height="36" alt="" style="vertical-align:middle;border-radius:8px;background:#FFFFFF"> <span style="vertical-align:middle;color:#FFFFFF;font-size:20px;font-weight:bold;margin-left:8px">SAT1600</span></td></tr>
+<tr><td style="padding:28px 24px 8px">
+<h1 style="margin:0 0 14px;font-size:24px;line-height:1.3;color:#14231C">Confirm your new email</h1>
+<p style="margin:0 0 10px;font-size:16px;line-height:1.6">Hi {{ if .Data.full_name }}{{ .Data.full_name }}{{ else }}there{{ end }},</p>
+<p style="margin:0 0 22px;font-size:16px;line-height:1.6">You asked to change your SAT1600 email from <b>{{ .Email }}</b> to <b>{{ .NewEmail }}</b>. Press the button to confirm.</p>
+<table role="presentation" cellpadding="0" cellspacing="0"><tr><td style="border-radius:12px;background:#078443"><a href="{{ .ConfirmationURL }}" style="display:inline-block;padding:14px 26px;font-size:16px;font-weight:bold;color:#FFFFFF;text-decoration:none;border-radius:12px">Confirm new email</a></td></tr></table>
+<p style="margin:18px 0 0;font-size:13px;line-height:1.5;color:#68766F">The link works for 24 hours.</p>
+<p style="margin:18px 0 4px;font-size:13px;line-height:1.5;color:#68766F">If the button doesn&#x27;t work, copy this link into your browser:</p>
+<p style="margin:0 0 20px;font-size:12px;line-height:1.5;word-break:break-all"><a href="{{ .ConfirmationURL }}" style="color:#078443">{{ .ConfirmationURL }}</a></p>
+<p style="margin:0;padding:14px 0 22px;border-top:1px solid #DCEAE1;font-size:13px;line-height:1.5;color:#68766F">If you didn&#x27;t ask for this, ignore this email and your email address stays the same.</p>
+</td></tr>
+<tr><td style="background:#EAF7EF;padding:14px 24px;font-size:12px;color:#68766F">SAT1600 · Digital SAT preparation · sat1600.online</td></tr>
+</table></td></tr></table>
+{{ end }}
