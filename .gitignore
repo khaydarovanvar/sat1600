@@ -5,3 +5,6 @@ apps/api/dist/
 .env
 .env.*
 !.env.example
+
+# Public Supabase settings must be committed so every build has them (no secrets in this file).
+!apps/web/.env.production
