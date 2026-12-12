@@ -88,7 +88,7 @@
  "r1": "Kamida 8 ta belgi",
  "r2": "Harf va raqam bor",
  "r3": "Boʻsh joysiz",
- "agree": "<a href=\"#terms\">Foydalanish shartlari</a> va <a href=\"#privacy\">Maxfiylik siyosati</a>ga roziman.",
+ "agree": "<a href=\"terms.html#uz\" target=\"_blank\" rel=\"noopener\">Foydalanish shartlari</a> va <a href=\"privacy.html#uz\" target=\"_blank\" rel=\"noopener\">Maxfiylik siyosati</a>ga roziman.",
  "create": "Hisob yaratish",
  "or": "yoki quyidagilar orqali",
  "google": "Google orqali davom etish",
@@ -4461,5 +4461,7 @@
  "npw_save": "Parolni saqlash",
  "npw_done": "Parol yangilandi. Siz hisobingizga kirdingiz.",
  "npw_expired": "Bu havola eskirgan yoki allaqachon ishlatilgan.",
- "npw_again": "Yangi havola yuborish"
+ "npw_again": "Yangi havola yuborish",
+ "legal_privacy": "Maxfiylik siyosati",
+ "legal_terms": "Foydalanish shartlari"
 }
