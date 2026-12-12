@@ -12,6 +12,9 @@ import type { Lang } from "@sat1600/shared";
 const URL_ = import.meta.env.VITE_SUPABASE_URL as string | undefined;
 const KEY = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY as string | undefined;
 export const cloudOn = !!(URL_ && KEY);
+/* Telegram bot: its numeric ID and username are public (they appear in every Telegram login). The token is not, and lives only in Supabase. */
+const TG_ID = Number(import.meta.env.VITE_TELEGRAM_BOT_ID || 0);
+export const telegramOn = cloudOn && TG_ID > 0;
 
 const REMEMBER = "sb-sat1600-remember";
 const OWNER = "sb-sat1600-owner"; // account the progress on this device belongs to
@@ -105,6 +108,9 @@ export function flush(): Promise<void> {
 /* ---------- pull ---------- */
 let pending: { key: string; value: unknown }[] = []; // the account's progress, applied once the student chooses
 let lastPull = 0;
+let firstPull: Promise<void> = Promise.resolve();
+/** Resolves once a fresh sign-in has loaded the account's progress (so the next page shows the right data). */
+export const accountReady = () => firstPull;
 
 function hasProgress(snapshot: Record<string, string>) {
   return ["att", "mocks", "les", "diag", "battles", "comps", "voc"].some((k) => {
@@ -154,13 +160,16 @@ async function pull(first: boolean) {
   if (!st.conflict) put({ sync: dirty().length ? "syncing" : "idle" });
 }
 
-/** Fills the profile name from Google/Apple when the student hasn't typed one. */
+/** Telegram accounts get a placeholder address that is never shown or used. */
+export const realEmail = (s: Session | null) => { const e = s?.user.email || ""; return e.endsWith(".invalid") ? "" : e; };
+
+/** Fills the profile name from Google or Telegram when the student hasn't typed one. */
 function seedName() {
   const m = st.session?.user.user_metadata || {};
-  const u = engine.user();
+  const u = engine.user(), email = realEmail(st.session);
   const name = (m.full_name || m.name || "").toString().slice(0, 60);
-  if (!u.name && name) engine.set("user", { ...u, name, email: st.session?.user.email || u.email });
-  else if (!u.email && st.session?.user.email) engine.set("user", { ...u, email: st.session.user.email });
+  if (!u.name && name) engine.set("user", { ...u, name, email: email || u.email });
+  else if (!u.email && email) engine.set("user", { ...u, email });
 }
 
 /** The student chose what to do with progress made on this device before signing in. */
@@ -207,7 +216,10 @@ export function startCloud() {
     const before = uid();
     put({ session });
     if (ev === "PASSWORD_RECOVERY") location.hash = "#/reset-password";
-    if (session && session.user.id !== before) setTimeout(() => void pull(true).then(() => { if (back) location.hash = "#" + back.to; }), 0);
+    if (session && session.user.id !== before) {
+      firstPull = new Promise<void>((done) => setTimeout(() => void pull(true).finally(done), 0));
+      void firstPull.then(() => { if (back) location.hash = "#" + (back.to === "/login" || back.to === "/reset-password" ? back.to : (engine.setup().target ? "/dashboard" : "/onboarding/target")); });
+    }
   });
   void sb.auth.getSession().then(({ data }) => {
     // Supabase has read ?code= by now; tidy the address bar.
@@ -222,11 +234,48 @@ export function startCloud() {
   window.addEventListener("pagehide", () => { if (dirty().length) void flush(); });
 }
 
-/** Signed-in email or Telegram/Apple name for the account menu. */
+/** Signed-in email, or the Telegram username, for the account menu. */
 export function accountLabel(s: Session | null) {
   if (!s) return "";
   const m = s.user.user_metadata || {};
-  return s.user.email || m.full_name || m.name || "";
+  if (m.provider === "telegram") return m.telegram_username ? `@${m.telegram_username} · Telegram` : `${m.full_name || ""} · Telegram`;
+  return realEmail(s) || m.full_name || m.name || "";
+}
+
+/* ---------- Telegram ---------- */
+type TgUser = Record<string, string | number>;
+declare global { interface Window { Telegram?: { Login?: { auth: (o: { bot_id: number; request_access?: string; lang?: string }, cb: (u: TgUser | false) => void) => void } } } }
+let tgScript: Promise<void> | null = null;
+/** Loads Telegram's login script ahead of the click, so the Telegram window isn't blocked as a pop-up. */
+export function preloadTelegram() {
+  if (!telegramOn || tgScript) return tgScript;
+  tgScript = new Promise<void>((ok, fail) => {
+    const el = document.createElement("script");
+    el.src = "https://telegram.org/js/telegram-widget.js?22"; el.async = true;
+    el.onload = () => ok(); el.onerror = () => { tgScript = null; fail(new Error("telegram_script")); };
+    document.head.appendChild(el);
+  });
+  return tgScript;
+}
+/** Opens Telegram's login window, has Supabase check it, and signs in. Resolves false if the student closed the window. */
+export function signInWithTelegram(lang: string): Promise<boolean> {
+  return new Promise((resolve, reject) => {
+    const login = window.Telegram?.Login;
+    if (!sb || !login) { reject(new Error("telegram_script")); return; }
+    login.auth({ bot_id: TG_ID, lang }, (u) => {
+      if (!u) { resolve(false); return; }
+      void (async () => {
+        try {
+          const r = await fetch(`${URL_}/functions/v1/telegram-login`, { method: "POST", headers: { "content-type": "application/json", apikey: KEY! }, body: JSON.stringify(u) });
+          const body = await r.json().catch(() => ({}));
+          if (!r.ok || !body.token_hash) throw Object.assign(new Error(body.error || "telegram_failed"), { code: body.error || "telegram_failed", status: r.status });
+          const { error } = await sb!.auth.verifyOtp({ token_hash: body.token_hash, type: "email" });
+          if (error) throw error;
+          resolve(true);
+        } catch (e) { reject(e); }
+      })();
+    });
+  });
 }
 
 /** Maps a Supabase auth error to a translation key. */
@@ -241,6 +290,9 @@ export function authErr(e: unknown): string {
   if (code === "signup_disabled") return "ae_off";
   if (code === "same_password") return "ae_same";
   if (code === "email_address_invalid") return "e_email";
+  if (code === "expired") return "tg_expired";
+  if (code === "bad_signature" || code === "bad_payload" || code === "telegram_failed" || code === "account_failed" || code === "session_failed" || code === "not_configured") return "tg_fail";
+  if (x?.message === "telegram_script") return "tg_script";
   if (!navigator.onLine || msg.includes("fetch")) return "ae_net";
   return "ae_gen";
 }

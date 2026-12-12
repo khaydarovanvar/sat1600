@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Cloud, Smartphone } from "lucide-react";
 import { useT } from "@/lib/hooks";
-import { cloudOn, resolveConflict, useCloud } from "@/lib/cloud";
+import { accountLabel, cloudOn, resolveConflict, useCloud } from "@/lib/cloud";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 
 /** Asked once, when a student signs in on a device that already has guest progress and the account has progress too. */
@@ -37,6 +37,6 @@ export function useAccountLine() {
   const { session, sync } = useCloud();
   if (!cloudOn) return t("u_local");
   if (!session) return t("u_guest");
-  const who = session.user.email || "";
+  const who = accountLabel(session);
   return `${who}${who ? " · " : ""}${t(sync === "off" ? "sync_idle" : `sync_${sync}`)}`;
 }
