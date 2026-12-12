@@ -96,7 +96,12 @@ function systemPrompt(b: Body) {
   ].filter(Boolean).join("\n\n");
   return `${rules}\n\n<question_data>\n${data}\n</question_data>`;
 }
-const chatTurns = (b: Body) => [...b.history.map((h) => ({ role: h.r === "me" ? "user" as const : "assistant" as const, content: h.text })), { role: "user" as const, content: b.message }];
+/** The chat for the model. A leading assistant turn is dropped: conversations must start with the user. */
+function chatTurns(b: Body) {
+  const t = [...b.history.map((h) => ({ role: h.r === "me" ? "user" as const : "assistant" as const, content: h.text })), { role: "user" as const, content: b.message }];
+  while (t.length && t[0].role !== "user") t.shift();
+  return t;
+}
 
 // ---------- providers ----------
 class Busy extends Error {}
@@ -105,8 +110,7 @@ async function askCloudflare(b: Body): Promise<string> {
   const account = Deno.env.get("CF_ACCOUNT_ID"), token = Deno.env.get("CF_API_TOKEN");
   const model = Deno.env.get("CF_AI_MODEL") || "@cf/google/gemma-4-26b-a4b-it";
   if (!account || !token) throw new Error("cloudflare_not_configured");
-  // Drop a leading assistant turn: chat models expect the conversation to start with the user.
-  const turns = chatTurns(b); while (turns.length && turns[0].role !== "user") turns.shift();
+  const turns = chatTurns(b);
   const body: Record<string, unknown> = { messages: [{ role: "system", content: systemPrompt(b) }, ...turns], max_tokens: MAX_REPLY_TOKENS };
   // The verified solution is already in the prompt, so step-by-step "thinking" only costs Neurons. Turn it off where the model allows.
   if (model.includes("gemma-4") || model.includes("glm-") || model.includes("qwen3")) body.chat_template_kwargs = { enable_thinking: false };
