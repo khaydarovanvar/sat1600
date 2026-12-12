@@ -61,3 +61,16 @@ and Uzbek than the free open models. Optional `ANTHROPIC_MODEL` picks another Cl
   reveals the correct choice.
 - AI replies are shown as plain text with math. HTML is escaped, so a reply can't run code on the page.
 - If anything fails (not signed in, daily limit, provider busy), the student sees why, plus the written solution.
+
+## IELTS Writing and Speaking feedback
+
+The same `ai-tutor` function also marks IELTS Writing answers and Speaking transcripts. The website sends
+`{ mode: "ielts", task, prompt, text, lang }`; the function asks the AI for a band per criterion and returns
+`{ feedback: { bands, summary, strengths, improve } }`. The website works out the overall band itself and rejects
+bands outside 0–9. Each estimate counts as one message against the daily limit.
+
+To switch it on, re-deploy the function once (Supabase → Edge Functions → ai-tutor → Code → paste
+`supabase/functions/ai-tutor/index.ts` → Deploy). No new secrets or database changes are needed. Until then the
+Writing Studio and Speaking Practice show "The AI is busy right now" instead of an estimate.
+
+Speaking audio never leaves the browser: only the transcript the student can see and edit is sent.
