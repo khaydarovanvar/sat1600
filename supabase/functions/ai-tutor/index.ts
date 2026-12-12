@@ -168,7 +168,7 @@ Deno.serve(async (req) => {
   const limit = Math.max(1, Math.min(500, Number(Deno.env.get("AI_DAILY_LIMIT")) || 40));
   const { data: left, error } = await db.rpc("ai_tutor_take", { p_limit: limit });
   if (error) {
-    if (/not signed in|jwt|auth/i.test(error.message)) return reply(401, { error: "signin" });
+    if (error.code === "42501" || error.code === "28000" || /not signed in|permission denied|jwt|auth/i.test(error.message)) return reply(401, { error: "signin" });
     console.error("ai_tutor_take", error.message);
     return reply(500, { error: "quota_check_failed" });
   }
