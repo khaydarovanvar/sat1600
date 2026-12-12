@@ -1,0 +1,3 @@
+confirm: SAT1600: confirm your email · Подтвердите email · Emailni tasdiqlang
+recovery: SAT1600: reset your password · Сброс пароля · Parolni tiklash
+email_change: SAT1600: confirm your new email · Подтвердите новый email · Yangi emailni tasdiqlang

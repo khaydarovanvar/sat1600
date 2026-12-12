@@ -4,7 +4,7 @@ import { ArrowLeft, ArrowRight, BarChart3, BookOpen, Check, CheckCircle2, Eye, E
 import { okEmail, pwRules, type Lang } from "@sat1600/shared";
 import { cn } from "@/lib/utils";
 import { useT, useTitle } from "@/lib/hooks";
-import { setLang, LANGS } from "@/lib/i18n";
+import { currentLang, setLang, LANGS } from "@/lib/i18n";
 import { engine } from "@/lib/store";
 import { accountReady, appBase, authErr, cloudOn, loadRole, preloadTelegram, sb, setRemember, signInWithTelegram, takeAuthError, telegramOn, useCloud } from "@/lib/cloud";
 import { NoAdminAccess } from "@/components/AdminGate";
@@ -200,7 +200,7 @@ export function Register() {
     engine.set("user", { ...engine.user(), name: f.name.trim(), email: f.email.trim() });
     if (!sb) { setOk(true); return; }
     setBusy(true); setFail(""); setSent("");
-    const { data, error } = await sb.auth.signUp({ email: f.email.trim(), password: f.pw, options: { data: { full_name: f.name.trim() }, emailRedirectTo: appBase() + "?auth=1" } });
+    const { data, error } = await sb.auth.signUp({ email: f.email.trim(), password: f.pw, options: { data: { full_name: f.name.trim(), lang: currentLang() }, emailRedirectTo: appBase() + "?auth=1" } });
     setBusy(false);
     if (error) { setFail(t(authErr(error))); return; }
     if (data.session) nav("/onboarding/target");
