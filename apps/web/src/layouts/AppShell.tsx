@@ -3,13 +3,15 @@ import { Link, NavLink, Outlet, useLocation, useNavigate } from "react-router-do
 import {
   LifeBuoy, History, ShieldCheck, Wrench,
   Bell, Bookmark, BookOpen, Bot, CalendarDays, ClipboardList, Crown, Home, Info, LayoutGrid, Layers, LineChart, LogIn, LogOut,
-  Swords, Trophy, Medal,
+  Swords, Trophy, Medal, Headphones, Mic, PenLine,
   Menu, PanelLeftClose, PanelLeftOpen, Search, Settings, Target, Type, User, XCircle, CloudDownload,
 } from "lucide-react";
 import { markRead, notices, readMap, upcomingWindow } from "@sat1600/shared";
 import { Avatar, useNoticeText, useWhen } from "@/components/account";
 import { LESSONS, SKILL, VOCAB } from "@sat1600/shared";
 import { cn } from "@/lib/utils";
+import { examFor, type Exam } from "@/lib/examctx";
+import { ieltsSetup } from "@sat1600/shared";
 import { useT } from "@/lib/hooks";
 import { kv, useEngine } from "@/lib/store";
 import { LanguageMenu, Logo } from "@/components/common";
@@ -21,7 +23,14 @@ import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 
 type Item = { to: string; icon: ReactNode; key: string; soon?: boolean; end?: boolean } | null;
-const SIDE: Item[] = [
+const ACCOUNT: Item[] = [
+  { to: "/profile", icon: <User />, key: "nav_profile" },
+  { to: "/subscription", icon: <Crown />, key: "nav_sub" },
+  { to: "/offline", icon: <CloudDownload />, key: "nav_offline" },
+  { to: "/settings", icon: <Settings />, key: "nav_settings" },
+  { to: "/help", icon: <LifeBuoy />, key: "nav_help" },
+];
+const SAT_SIDE: Item[] = [
   { to: "/dashboard", icon: <Home />, key: "nav_home" },
   { to: "/learn", icon: <BookOpen />, key: "nav_learn" },
   { to: "/practice", icon: <Target />, key: "nav_practice", end: true },
@@ -39,11 +48,21 @@ const SIDE: Item[] = [
   { to: "/competitions", icon: <Medal />, key: "nav_competitions" },
   { to: "/battle", icon: <Swords />, key: "nav_battle" },
   null,
-  { to: "/profile", icon: <User />, key: "nav_profile" },
-  { to: "/subscription", icon: <Crown />, key: "nav_sub" },
-  { to: "/offline", icon: <CloudDownload />, key: "nav_offline" },
-  { to: "/settings", icon: <Settings />, key: "nav_settings" },
-  { to: "/help", icon: <LifeBuoy />, key: "nav_help" },
+  ...ACCOUNT,
+];
+const IELTS_SIDE: Item[] = [
+  { to: "/ielts", icon: <Home />, key: "ie_nav_home" },
+  { to: "/ielts/listening", icon: <Headphones />, key: "ie_sk_listening" },
+  { to: "/ielts/reading", icon: <BookOpen />, key: "ie_sk_reading" },
+  { to: "/ielts/writing", icon: <PenLine />, key: "ie_sk_writing", soon: true },
+  { to: "/ielts/speaking", icon: <Mic />, key: "ie_sk_speaking", soon: true },
+  null,
+  { to: "/vocabulary", icon: <Type />, key: "nav_vocab" },
+  null,
+  ...ACCOUNT,
+];
+const IELTS_TOP = [
+  { to: "/ielts", key: "ie_nav_home" }, { to: "/ielts/listening", key: "ie_sk_listening" }, { to: "/ielts/reading", key: "ie_sk_reading" },
 ];
 const TOP = [
   { to: "/dashboard", key: "nav_home" }, { to: "/learn", key: "nav_learn" }, { to: "/practice", key: "nav_practice" },
@@ -52,6 +71,9 @@ const TOP = [
 
 /** Which nav item a route belongs to. */
 function section(path: string, search: string) {
+  if (path.startsWith("/ielts/reading")) return "/ielts/reading";
+  if (path.startsWith("/ielts/listening")) return "/ielts/listening";
+  if (path.startsWith("/ielts")) return "/ielts";
   if (path.startsWith("/learn") || path.startsWith("/topic") || path.startsWith("/lesson")) return "/learn";
   if (path.startsWith("/practice")) return search.includes("view=bank") ? "/practice?view=bank" : "/practice";
   if (path.startsWith("/mock") || path.startsWith("/exam")) return "/mock-lobby";
@@ -71,13 +93,29 @@ function section(path: string, search: string) {
   return path;
 }
 
-function SideNav({ onNavigate, mini }: { onNavigate?: () => void; mini?: boolean }) {
+/** SAT / IELTS switch in the top bar. */
+function ExamSwitch({ exam }: { exam: Exam }) {
+  const { t } = useT();
+  const nav = useNavigate();
+  const e = useEngine();
+  const go = (x: Exam) => { kv.set("exam", x); nav(x === "sat" ? "/dashboard" : ieltsSetup(e).done ? "/ielts" : "/ielts/setup"); };
+  return (
+    <div role="group" aria-label={t("ie_switch")} className="flex shrink-0 rounded-xl border border-line-2 bg-canvas p-0.5">
+      {(["sat", "ielts"] as const).map((x) => (
+        <button key={x} type="button" aria-pressed={exam === x} onClick={() => exam !== x && go(x)}
+          className={cn("rounded-[10px] px-2.5 py-1.5 text-xs font-extrabold tracking-wide", exam === x ? "bg-green text-white shadow-sm" : "text-ink-2 hover:text-green")}>{x === "sat" ? "SAT" : "IELTS"}</button>
+      ))}
+    </div>
+  );
+}
+
+function SideNav({ onNavigate, mini, items }: { onNavigate?: () => void; mini?: boolean; items: Item[] }) {
   const { t } = useT();
   const loc = useLocation();
   const active = section(loc.pathname, loc.search);
   return (
     <nav aria-label="App" className="flex flex-col gap-0.5 p-3">
-      {SIDE.map((it, i) =>
+      {items.map((it, i) =>
         it == null ? <hr key={i} className="mx-2 my-2 border-line" /> : it.soon ? (
           <span key={it.key} aria-disabled="true" className="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-semibold text-ink-2/70 [&_svg]:size-[18px]" title={mini ? t(it.key) : undefined}>
             {it.icon}{!mini && <><span className="flex-1">{t(it.key)}</span><small className="text-[11px] font-medium">{t("soon")}</small></>}
@@ -173,6 +211,10 @@ export function AppShell() {
   const acct = useAccountLine();
   const cloud = useCloud();
   const active = section(loc.pathname, loc.search);
+  const stored = kv.get<Exam>("exam", "sat");
+  const exam = examFor(loc.pathname, stored);
+  useEffect(() => { if (exam !== stored) kv.set("exam", exam); }, [exam, stored]);
+  const side = exam === "ielts" ? IELTS_SIDE : SAT_SIDE, top = exam === "ielts" ? IELTS_TOP : TOP, home = exam === "ielts" ? "/ielts" : "/dashboard";
 
   useEffect(() => { window.scrollTo(0, 0); }, [loc.pathname]);
 
@@ -184,9 +226,10 @@ export function AppShell() {
         <Button variant="outline" size="icon" className="max-lg:hidden" aria-label={t("collapse")} aria-pressed={mini} onClick={() => { setMini(!mini); kv.set("sidemin", !mini); }}>
           {mini ? <PanelLeftOpen /> : <PanelLeftClose />}
         </Button>
-        <Logo to="/dashboard" compact />
+        <Logo to={home} compact />
+        <ExamSwitch exam={exam} />
         <nav aria-label="Sections" className={cn("ml-4 flex gap-0.5", lang === "en" ? "max-[1280px]:hidden" : "max-[1700px]:hidden")}>
-          {TOP.map((x) => (
+          {top.map((x) => (
             <Link key={x.key} to={x.to} aria-current={active === x.to ? "page" : undefined}
               className={cn("whitespace-nowrap px-2.5 py-2 text-sm font-semibold text-ink no-underline hover:text-green", active === x.to && "text-green shadow-[inset_0_-2px_0_#078443]")}>{t(x.key)}</Link>
           ))}
@@ -225,13 +268,13 @@ export function AppShell() {
       <Dialog open={drawer} onOpenChange={setDrawer}>
         <SheetContent aria-describedby={undefined}>
           <DialogTitle className="sr-only">{t("menu")}</DialogTitle>
-          <div className="flex h-[68px] items-center border-b border-line px-4"><Logo to="/dashboard" /></div>
-          <div className="overflow-y-auto"><SideNav onNavigate={() => setDrawer(false)} /></div>
+          <div className="flex h-[68px] items-center border-b border-line px-4"><Logo to={home} /></div>
+          <div className="overflow-y-auto"><SideNav items={side} onNavigate={() => setDrawer(false)} /></div>
         </SheetContent>
       </Dialog>
 
       <div className={cn("grid min-h-[calc(100dvh-68px)] lg:grid-cols-[248px_minmax(0,1fr)]", mini && "lg:grid-cols-[76px_minmax(0,1fr)]")}>
-        <aside className="sticky top-[68px] h-[calc(100dvh-68px)] overflow-y-auto border-r border-line bg-white max-lg:hidden"><SideNav mini={mini} /></aside>
+        <aside className="sticky top-[68px] h-[calc(100dvh-68px)] overflow-y-auto border-r border-line bg-white max-lg:hidden"><SideNav items={side} mini={mini} /></aside>
         <main id="main" ref={mainRef} className="min-w-0 px-7 pb-16 pt-6 max-md:px-4">
           <div className="mx-auto flex max-w-[1280px] flex-col gap-5"><MaintenanceBanner /><Outlet /></div>
         </main>

@@ -15,6 +15,10 @@ const DiagnosticTest = lazy(() => import("@/pages/onboarding/DiagnosticTest"));
 const Results = lazy(() => import("@/pages/app/Results"));
 const Dashboard = lazy(() => import("@/pages/app/Dashboard"));
 const Leaderboard = lazy(() => import("@/pages/game/Leaderboard"));
+const IeltsHome = lazy(() => import("@/pages/ielts/IeltsHome"));
+const IeltsSetupPage = lazy(() => import("@/pages/ielts/IeltsSetup"));
+const IeltsList = lazy(() => import("@/pages/ielts/IeltsList"));
+const IeltsPlay = lazy(() => import("@/pages/ielts/IeltsPlay"));
 const Competitions = lazy(() => import("@/pages/game/Competitions"));
 const CompPlay = lazy(() => import("@/pages/game/CompPlay"));
 const BattleArena = lazy(() => import("@/pages/game/Battle"));
@@ -169,6 +173,12 @@ const router = createHashRouter([
           { path: "/progress", element: <MultiTest /> },
           { path: "/ai-history", element: <LearningHistory /> },
           { path: "/leaderboard", element: <Leaderboard /> },
+          { path: "/ielts", element: <IeltsHome /> },
+          { path: "/ielts/setup", element: <IeltsSetupPage /> },
+          { path: "/ielts/reading", element: <IeltsList kind="reading" /> },
+          { path: "/ielts/listening", element: <IeltsList kind="listening" /> },
+          { path: "/ielts/reading/:id", element: <IeltsPlay kind="reading" /> },
+          { path: "/ielts/listening/:id", element: <IeltsPlay kind="listening" /> },
           { path: "/competitions", element: <Competitions /> },
           { path: "/competitions/play", element: <CompPlay /> },
           { path: "/competitions/result", element: <GameResult /> },
