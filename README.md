@@ -30,5 +30,6 @@ The live preview is served by GitHub Pages from `homepage/`: https://khaydarovan
 - Until Supabase is connected, progress is stored in the browser (`localStorage`, keys prefixed `sat1600_`).
   The API syncs the same keys to the `progress_kv` table once `SUPABASE_URL` and `SUPABASE_ANON_KEY` are set.
 - Scores are unofficial preview estimates (method v0), never official SAT scores.
-- The AI tutor answers from the verified written solution until an AI provider key is configured on the server.
+- The AI tutor runs in a Supabase Edge Function (`supabase/functions/ai-tutor`): Cloudflare Workers AI now, Claude Haiku 5.5 later.
+  Until it is deployed and `VITE_AI_FUNCTION` is set, the tutor answers from the verified written solution. Setup: `docs/setup-ai.md`.
 - Russian and Uzbek text is a draft and needs native-speaker review before launch.

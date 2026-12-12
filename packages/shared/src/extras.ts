@@ -137,7 +137,8 @@ export interface AiCfg {
   lang: Lang; mode: "guided" | "balanced" | "indep"; hints: "need" | "wrong" | "off"; calc: boolean;
 }
 export const AI_DEFAULT: AiCfg = { sub: "both", skills: [], diff: ["e", "m"], n: 10, min: 30, lang: "en", mode: "balanced", hints: "need", calc: true };
-export interface AiMsg { r: "me" | "ai"; kind: "text" | "hint" | "explain" | "steps" | "why" | "off"; text?: string; n?: number }
+/** kind "ai": a live AI reply (text). kind "off": the AI wasn't used; text holds the reason (signin, limit, busy) or is empty. */
+export interface AiMsg { r: "me" | "ai"; kind: "text" | "hint" | "explain" | "steps" | "why" | "off" | "ai"; text?: string; n?: number }
 export interface AiSession {
   id: string; cfg: AiCfg; ids: string[]; i: number; started: number; el: number;
   ans: Record<string, number>; done: Record<string, boolean>; hints: Record<string, number>; mk: Record<string, boolean>;

@@ -1,10 +1,11 @@
-/* Tutor pieces shared by Question Review (AI-07) and AI Practice (AI-09).
-   No AI server is connected: every answer is built from the question's verified solution, and says so. */
-import { AlertTriangle, CheckCircle2, Info } from "lucide-react";
+/* Tutor pieces shared by Question Review (AI-07), AI Practice (AI-09) and the Solution page.
+   Live AI replies (kind "ai") come from lib/ai.ts. Every other reply is built from the question's verified solution, and says so. */
+import { AlertTriangle, CheckCircle2, Info, Loader2 } from "lucide-react";
 import type { AiMsg, Question } from "@sat1600/shared";
 import { useT } from "@/lib/hooks";
 import { LETTERS } from "@/components/common";
-import { MathText } from "@/components/MathText";
+import { MathText, SafeMathText } from "@/components/MathText";
+import { aiOn } from "@/lib/ai";
 
 /** A solution is usable only if it has steps and the keyed answer exists. Otherwise we show a content issue, never an invented solution. */
 export const verified = (q: Question) => q.steps.length > 0 && q.answer >= 0 && q.answer < q.choices.length;
@@ -56,6 +57,26 @@ export function Reply({ m, q, picked }: { m: AiMsg; q: Question; picked?: number
   if (m.kind === "explain") return <div><b>{t("key_idea")}</b><MathText as="p" text={q.steps[q.steps.length - 1]} className="mt-1" /></div>;
   if (m.kind === "steps") return <Steps q={q} />;
   if (m.kind === "why") return <WhyOthers q={q} picked={picked} />;
-  if (m.kind === "off") return <div><p className="flex items-start gap-1.5"><Info className="mt-0.5 size-4 shrink-0 text-purple" />{t("tu_off")}</p></div>;
+  if (m.kind === "off") return <OffNote reason={m.text} />;
+  if (m.kind === "ai") return <SafeMathText as="div" text={m.text || ""} />;
   return <p>{m.text}</p>;
+}
+
+/** Why this reply comes from the written solution instead of the live AI. */
+export function OffNote({ reason }: { reason?: string }) {
+  const { t } = useT();
+  const key = reason === "signin" || reason === "limit" || reason === "busy" ? "tu_" + reason : "tu_off";
+  return <p className="flex items-start gap-1.5"><Info className="mt-0.5 size-4 shrink-0 text-purple" />{t(key)}</p>;
+}
+
+/** Shown in the chat while the AI is writing. */
+export function Thinking() {
+  const { t } = useT();
+  return <div className="flex w-fit items-center gap-2 rounded-2xl rounded-bl-sm bg-canvas px-3.5 py-2.5 text-ink-2" role="status"><Loader2 className="size-4 animate-spin" />{t("ai_thinking")}</div>;
+}
+
+/** The small print under a tutor chat. */
+export function TutorNote({ className }: { className?: string }) {
+  const { t } = useT();
+  return <p className={className}>{t(aiOn ? "grounded_ai" : "grounded")}</p>;
 }
