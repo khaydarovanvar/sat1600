@@ -70,13 +70,33 @@ function parse(b: any): Body | null {
   return { q: { id: q.id, sub: q.sub, stem: q.stem, passage: q.passage ?? undefined, choices: q.choices, answer: q.answer, steps: q.steps, whyWrong }, message, history, lang, revealed: b.revealed === true, picked };
 }
 
+// ---------- reply language ----------
+/* Decided here, not left to the model: models tend to keep to the app language and refuse a request like "i need russian". */
+const ASK: [string, RegExp][] = [
+  ["ru", /(russian|in russian|по-?русски|на русском|русск(ий|ом)|rus tilida|ruscha)/i],
+  ["uz", /(uzbek|o['‘’`ʻ]?zbek(cha| tilida)?|узбекск|по-?узбекски|ўзбек)/i],
+  ["en", /(in english|english|по-?английски|на английском|английск|inglizcha|ingliz tilida)/i],
+];
+const asked = (t: string) => { for (const [l, re] of ASK) if (re.test(t)) return l; return null; };
+export function replyLang(b: Pick<Body, "message" | "history" | "lang">): string {
+  // 1. The most recent explicit request from the student wins and sticks for the rest of the chat.
+  const mine = [...b.history.filter((h) => h.r === "me").map((h) => h.text), b.message];
+  for (let i = mine.length - 1; i >= 0; i--) { const l = asked(mine[i]); if (l) return l; }
+  // 2. A message written in Cyrillic: Uzbek if it has Uzbek-only letters, otherwise Russian.
+  const cyr = (b.message.match(/[\u0400-\u04FF]/g) || []).length, lat = (b.message.match(/[a-z]/gi) || []).length;
+  if (cyr > lat) return /[ўқғҳ]/i.test(b.message) ? "uz" : "ru";
+  // 3. Otherwise the app's language.
+  return b.lang;
+}
+
 // ---------- prompt ----------
 const L = "ABCDEF";
 function systemPrompt(b: Body) {
   const { q } = b;
+  const out = LANG_NAME[replyLang(b)];
   const rules = [
-    `You are the SAT1600 tutor, helping a student prepare for the Digital SAT. The app is set to ${LANG_NAME[b.lang]}, so reply in ${LANG_NAME[b.lang]} by default.`,
-    "Language choice, in this order: (1) if the student asks for a language (for example \"in Russian\", \"по-русски\", \"o'zbekcha\"), use it from then on; (2) otherwise, if their latest message is written in Russian or Uzbek, reply in that language; (3) otherwise use the app's language. Explaining in the student's own language is good for learning, so never refuse; you may add key SAT terms in English in brackets, because the test itself is in English.",
+    `You are the SAT1600 tutor, helping a student prepare for the Digital SAT. Write your whole reply in ${out}, even if earlier replies in this chat were in another language.`,
+    "Explaining in the student's own language is good for learning, so never refuse or argue about the language. You may add key SAT terms in English in brackets, because the test itself is in English.",
     "Keep replies short: about 120 words at most, unless the student asks for a full walkthrough. Be warm and encouraging, never condescending.",
     "Base your help on the verified solution below. It is correct: never contradict it or arrive at a different answer. If the student's reasoning differs, help them find the step where it goes wrong.",
     b.revealed
@@ -99,7 +119,9 @@ function systemPrompt(b: Body) {
 }
 /** The chat for the model. A leading assistant turn is dropped: conversations must start with the user. */
 function chatTurns(b: Body) {
-  const t = [...b.history.map((h) => ({ role: h.r === "me" ? "user" as const : "assistant" as const, content: h.text })), { role: "user" as const, content: b.message }];
+  // The language reminder goes on the latest message too: models follow it there more reliably than in the system prompt alone.
+  const last = `${b.message}\n\n(Reply in ${LANG_NAME[replyLang(b)]}.)`;
+  const t = [...b.history.map((h) => ({ role: h.r === "me" ? "user" as const : "assistant" as const, content: h.text })), { role: "user" as const, content: last }];
   while (t.length && t[0].role !== "user") t.shift();
   return t;
 }
