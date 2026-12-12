@@ -9,7 +9,7 @@ import { Card } from "@/components/ui/card";
 
 /** W-S01 Welcome / Landing */
 export default function Landing() {
-  const { t } = useT();
+  const { t, lang } = useT();
   useTitle("");
   const [menu, setMenu] = useState(false);
   const [pricing, setPricing] = useState(false);
@@ -126,7 +126,7 @@ export default function Landing() {
       <footer className="border-t border-line bg-canvas">
         <div className="container flex flex-wrap items-center justify-between gap-3 py-6 text-sm text-ink-2">
           <span>© SAT1600 · {t("tm")}</span>
-          <nav aria-label="Footer" className="flex gap-4"><Jump to="faq">{t("faq_t")}</Jump><Link to="/screens">Screens</Link></nav>
+          <nav aria-label="Footer" className="flex flex-wrap gap-4"><Jump to="faq">{t("faq_t")}</Jump><a href={`privacy.html#${lang}`}>{t("legal_privacy")}</a><a href={`terms.html#${lang}`}>{t("legal_terms")}</a><Link to="/screens">Screens</Link></nav>
         </div>
       </footer>
     </div>

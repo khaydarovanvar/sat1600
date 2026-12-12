@@ -88,7 +88,7 @@
  "r1": "At least 8 characters",
  "r2": "Includes a letter and a number",
  "r3": "No spaces",
- "agree": "I agree to the <a href=\"#terms\">Terms of Service</a> and <a href=\"#privacy\">Privacy Policy</a>.",
+ "agree": "I agree to the <a href=\"terms.html#en\" target=\"_blank\" rel=\"noopener\">Terms of Service</a> and <a href=\"privacy.html#en\" target=\"_blank\" rel=\"noopener\">Privacy Policy</a>.",
  "create": "Create account",
  "or": "or continue with",
  "google": "Continue with Google",
@@ -4461,5 +4461,7 @@
  "npw_save": "Save new password",
  "npw_done": "Password updated. You're signed in.",
  "npw_expired": "This reset link has expired or was already used.",
- "npw_again": "Send a new link"
+ "npw_again": "Send a new link",
+ "legal_privacy": "Privacy Policy",
+ "legal_terms": "Terms of Service"
 }
