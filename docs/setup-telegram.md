@@ -11,7 +11,7 @@ The website code is ready. Telegram stays switched off ("coming soon") until the
 
 ## 2. Add the login checker (Supabase, about 3 minutes)
 1. Supabase → **Edge Functions** → **Deploy a new function** → **Via Editor**.
-2. Name it exactly `telegram-login`.
+2. Name it `telegram-login` (the live project uses the auto-generated name `swift-api`; set `VITE_TELEGRAM_FUNCTION` to match).
 3. Replace the sample code with the whole file
    `supabase/functions/telegram-login/index.ts` (raw link:
    https://raw.githubusercontent.com/khaydarovanvar/sat1600/main/supabase/functions/telegram-login/index.ts),
