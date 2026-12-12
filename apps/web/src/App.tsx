@@ -19,6 +19,11 @@ const IeltsHome = lazy(() => import("@/pages/ielts/IeltsHome"));
 const IeltsSetupPage = lazy(() => import("@/pages/ielts/IeltsSetup"));
 const IeltsList = lazy(() => import("@/pages/ielts/IeltsList"));
 const IeltsPlay = lazy(() => import("@/pages/ielts/IeltsPlay"));
+const IeltsPractice = lazy(() => import("@/pages/ielts/IeltsPractice"));
+const IeltsWriting = lazy(() => import("@/pages/ielts/IeltsWriting"));
+const IeltsWrite = lazy(() => import("@/pages/ielts/IeltsWrite"));
+const IeltsSpeaking = lazy(() => import("@/pages/ielts/IeltsSpeaking"));
+const IeltsSpeak = lazy(() => import("@/pages/ielts/IeltsSpeak"));
 const Competitions = lazy(() => import("@/pages/game/Competitions"));
 const CompPlay = lazy(() => import("@/pages/game/CompPlay"));
 const BattleArena = lazy(() => import("@/pages/game/Battle"));
@@ -179,6 +184,11 @@ const router = createHashRouter([
           { path: "/ielts/listening", element: <IeltsList kind="listening" /> },
           { path: "/ielts/reading/:id", element: <IeltsPlay kind="reading" /> },
           { path: "/ielts/listening/:id", element: <IeltsPlay kind="listening" /> },
+          { path: "/ielts/practice", element: <IeltsPractice /> },
+          { path: "/ielts/writing", element: <IeltsWriting /> },
+          { path: "/ielts/writing/:id", element: <IeltsWrite /> },
+          { path: "/ielts/speaking", element: <IeltsSpeaking /> },
+          { path: "/ielts/speaking/:id", element: <IeltsSpeak /> },
           { path: "/competitions", element: <Competitions /> },
           { path: "/competitions/play", element: <CompPlay /> },
           { path: "/competitions/result", element: <GameResult /> },

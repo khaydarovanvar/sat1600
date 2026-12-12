@@ -41,7 +41,12 @@ export interface IeltsAttempt {
   id: string; set: string; skill: "listening" | "reading"; at: number; ms: number;
   ans: Record<string, string>; correct: number; total: number; band: number; mode: "practice" | "test";
 }
-export interface IeltsState { setup: IeltsSetup; att: IeltsAttempt[] }
+/** Productive skills (Writing, Speaking): an AI band estimate per criterion. */
+export type Crit = "ta" | "cc" | "lr" | "gra" | "fc" | "pr";
+export interface IeltsFeedback { bands: Partial<Record<Crit, number>>; overall: number; summary: string; strengths: string[]; improve: string[]; at: number }
+export interface WritingAttempt { id: string; prompt: string; task: "w1a" | "w1g" | "w2"; at: number; ms: number; text: string; words: number; fb?: IeltsFeedback }
+export interface SpeakingAttempt { id: string; card: string; part: 1 | 2 | 3; at: number; secs: number; transcript: string; fb?: IeltsFeedback }
+export interface IeltsState { setup: IeltsSetup; att: IeltsAttempt[]; w?: WritingAttempt[]; sp?: SpeakingAttempt[]; drafts?: Record<string, string> }
 
 /* ---------- band conversion (raw /40 → band), widely published approximations ---------- */
 const LISTEN: [number, number][] = [[39, 9], [37, 8.5], [35, 8], [32, 7.5], [30, 7], [26, 6.5], [23, 6], [18, 5.5], [16, 5], [13, 4.5], [10, 4], [8, 3.5], [6, 3], [4, 2.5], [2, 2], [1, 1], [0, 0]];
@@ -108,3 +113,45 @@ export function skillBand(E: Engine, skill: "listening" | "reading") {
   return Math.round(m * 2) / 2;
 }
 export const bestFor = (E: Engine, setId: string) => ieltsState(E).att.filter((a) => a.set === setId).reduce<IeltsAttempt | null>((b, a) => (!b || a.correct / a.total > b.correct / b.total ? a : b), null);
+
+/* ---------- Writing and Speaking ---------- */
+export const W_CRIT: Record<"w1" | "w2", Crit[]> = { w1: ["ta", "cc", "lr", "gra"], w2: ["ta", "cc", "lr", "gra"] };
+export const S_CRIT: Crit[] = ["fc", "lr", "gra", "pr"];
+export const countWords = (s: string) => (s.trim().match(/[A-Za-z0-9À-ɏ]+(?:['’-][A-Za-z0-9À-ɏ]+)*/g) || []).length;
+export const minWords = (task: WritingAttempt["task"]) => (task === "w2" ? 250 : 150);
+export const writingMinutes = (task: WritingAttempt["task"]) => (task === "w2" ? 40 : 20);
+/** Clean an AI feedback object: bands must be 0–9 in half steps; the overall is computed here, not trusted from the model. */
+export function cleanFeedback(raw: any, crits: Crit[]): IeltsFeedback | null {
+  if (!raw || typeof raw !== "object" || !raw.bands || typeof raw.bands !== "object") return null;
+  const bands: Partial<Record<Crit, number>> = {};
+  for (const c of crits) {
+    const v = Number(raw.bands[c]);
+    if (!Number.isFinite(v) || v < 0 || v > 9) return null;
+    bands[c] = Math.round(v * 2) / 2;
+  }
+  const list = (x: unknown) => (Array.isArray(x) ? x.filter((y) => typeof y === "string" && y.trim()).map((y: string) => y.trim().slice(0, 400)).slice(0, 5) : []);
+  return { bands, overall: overallBand(crits.map((c) => bands[c]!)) ?? 0, summary: typeof raw.summary === "string" ? raw.summary.trim().slice(0, 800) : "", strengths: list(raw.strengths), improve: list(raw.improve), at: Date.now() };
+}
+export function recordWriting(E: Engine, a: Omit<WritingAttempt, "id" | "at">) {
+  const s = ieltsState(E); const x: WritingAttempt = { ...a, id: "iw" + Date.now().toString(36), at: Date.now() };
+  s.w = [...(s.w || []), x].slice(-60); if (s.drafts) delete s.drafts[a.prompt]; saveState(E, s); E.logMinutes(Math.max(1, Math.round(a.ms / 60000))); return x;
+}
+export function setWritingFeedback(E: Engine, id: string, fb: IeltsFeedback) { const s = ieltsState(E); s.w = (s.w || []).map((x) => (x.id === id ? { ...x, fb } : x)); saveState(E, s); }
+export function saveDraft(E: Engine, prompt: string, text: string) { const s = ieltsState(E); s.drafts = { ...(s.drafts || {}), [prompt]: text.slice(0, 12000) }; if (!text) delete s.drafts[prompt]; saveState(E, s); }
+export function recordSpeaking(E: Engine, a: Omit<SpeakingAttempt, "id" | "at">) {
+  const s = ieltsState(E); const x: SpeakingAttempt = { ...a, id: "is" + Date.now().toString(36), at: Date.now() };
+  s.sp = [...(s.sp || []), x].slice(-60); saveState(E, s); E.logMinutes(Math.max(1, Math.round(a.secs / 60))); return x;
+}
+export function setSpeakingFeedback(E: Engine, id: string, fb: IeltsFeedback) { const s = ieltsState(E); s.sp = (s.sp || []).map((x) => (x.id === id ? { ...x, fb } : x)); saveState(E, s); }
+/** Writing/Speaking estimate: the mean of the last three AI-scored attempts. */
+export function prodBand(E: Engine, skill: "writing" | "speaking") {
+  const st = ieltsState(E); const xs = (skill === "writing" ? st.w || [] : st.sp || []).filter((x) => x.fb).slice(-3);
+  if (!xs.length) return null;
+  return Math.round((xs.reduce((n, x) => n + x.fb!.overall, 0) / xs.length) * 2) / 2;
+}
+export const anyBand = (E: Engine, k: IeltsSkill) => (k === "listening" || k === "reading" ? skillBand(E, k) : prodBand(E, k));
+/** Overall estimate only once all four skills have one. */
+export function overallEstimate(E: Engine) {
+  const b = (["listening", "reading", "writing", "speaking"] as IeltsSkill[]).map((k) => anyBand(E, k));
+  return b.every((x) => x != null) ? overallBand(b as number[]) : null;
+}

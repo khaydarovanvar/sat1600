@@ -26,3 +26,4 @@ export * from "./adminai2";
 export * from "./gamify";
 export * from "./ielts";
 export * from "./content/ielts";
+export * from "./content/ielts-ws";

@@ -1,5 +1,5 @@
 import { FunctionsHttpError } from "@supabase/supabase-js";
-import type { AiMsg, Lang, Question } from "@sat1600/shared";
+import { cleanFeedback, type AiMsg, type Crit, type IeltsFeedback, type Lang, type Question } from "@sat1600/shared";
 import { cloudOn, cloudState, sb } from "@/lib/cloud";
 
 /* Live AI tutor. Calls the Supabase Edge Function in supabase/functions/ai-tutor, which holds the provider key.
@@ -44,6 +44,23 @@ export async function askTutor(o: { q: Question; message: string; history: Turn[
     }
     const text = typeof data?.text === "string" ? tidy(data.text) : "";
     return text ? { text } : { fail: "busy" };
+  } catch {
+    return { fail: "busy" };
+  }
+}
+
+/** IELTS Writing / Speaking: an AI band estimate per criterion, from the same function. One call counts as one message. */
+export async function askIelts(o: { task: "w1a" | "w1g" | "w2" | "s1" | "s2" | "s3"; prompt: string; text: string; lang: Lang; crits: Crit[] }): Promise<{ fb: IeltsFeedback } | { fail: AiFail }> {
+  if (!aiOn || !sb) return { fail: "busy" };
+  if (!cloudState().session) return { fail: "signin" };
+  try {
+    const { data, error } = await sb.functions.invoke<{ feedback?: unknown }>(FN!, { body: { mode: "ielts", task: o.task, prompt: o.prompt.slice(0, 2000), text: o.text.slice(0, 12000), lang: o.lang } });
+    if (error) {
+      const status = error instanceof FunctionsHttpError ? (error.context as Response).status : 0;
+      return { fail: status === 401 ? "signin" : status === 429 ? "limit" : "busy" };
+    }
+    const fb = cleanFeedback(data?.feedback, o.crits);
+    return fb ? { fb } : { fail: "busy" };
   } catch {
     return { fail: "busy" };
   }
