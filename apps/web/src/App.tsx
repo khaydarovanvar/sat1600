@@ -6,7 +6,8 @@ import { AppShell } from "@/layouts/AppShell";
 import { AdminShell } from "@/layouts/AdminShell";
 import { engine } from "@/lib/store";
 import Landing from "@/pages/public/Landing";
-import { Forgot, LanguagePage, Login, Register } from "@/pages/public/Auth";
+import { Forgot, LanguagePage, Login, Register, ResetPassword } from "@/pages/public/Auth";
+import { ConflictDialog } from "@/components/CloudUI";
 import { DiagnosticIntro, ExamDatePage, RoutinePage, TargetPage } from "@/pages/onboarding/Onboarding";
 
 const DiagnosticTest = lazy(() => import("@/pages/onboarding/DiagnosticTest"));
@@ -113,6 +114,7 @@ const router = createHashRouter([
       { path: "/register", element: <Register /> },
       { path: "/login", element: <Login /> },
       { path: "/forgot", element: <Forgot /> },
+      { path: "/reset-password", element: <ResetPassword /> },
       { path: "/onboarding/target", element: <TargetPage /> },
       { path: "/onboarding/exam-date", element: <ExamDatePage /> },
       { path: "/onboarding/routine", element: <RoutinePage /> },
@@ -218,6 +220,7 @@ export default function App() {
   return (
     <TooltipProvider delayDuration={200}>
       <RouterProvider router={router} />
+      <ConflictDialog />
       <Toaster position="bottom-center" toastOptions={{ className: "font-sans" }} />
     </TooltipProvider>
   );

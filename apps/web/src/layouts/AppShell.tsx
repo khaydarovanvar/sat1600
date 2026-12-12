@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { Link, NavLink, Outlet, useLocation, useNavigate } from "react-router-dom";
 import {
   LifeBuoy, History, ShieldCheck, Wrench,
-  Bell, Bookmark, BookOpen, Bot, CalendarDays, ClipboardList, Crown, Home, Info, LayoutGrid, Layers, LineChart, LogOut,
+  Bell, Bookmark, BookOpen, Bot, CalendarDays, ClipboardList, Crown, Home, Info, LayoutGrid, Layers, LineChart, LogIn, LogOut,
   Swords, Trophy, Medal,
   Menu, PanelLeftClose, PanelLeftOpen, Search, Settings, Target, Type, User, XCircle, CloudDownload,
 } from "lucide-react";
@@ -15,6 +15,8 @@ import { kv, useEngine } from "@/lib/store";
 import { LanguageMenu, Logo } from "@/components/common";
 import { Button } from "@/components/ui/button";
 import { Dialog, SheetContent, DialogTitle } from "@/components/ui/dialog";
+import { useAccountLine } from "@/components/CloudUI";
+import { cloudOn, signOut, useCloud } from "@/lib/cloud";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 
@@ -168,6 +170,8 @@ export function AppShell() {
   const u = e.user();
   const name = u.name || t("student");
   const initial = (name.trim()[0] || "S").toUpperCase();
+  const acct = useAccountLine();
+  const cloud = useCloud();
   const active = section(loc.pathname, loc.search);
 
   useEffect(() => { window.scrollTo(0, 0); }, [loc.pathname]);
@@ -201,7 +205,7 @@ export function AppShell() {
             <button type="button" aria-label={t("profile")} className="shrink-0 rounded-full">{u.avatar ? <Avatar name={name} src={u.avatar} size={40} /> : <span className="grid size-10 place-items-center rounded-full bg-green font-display text-base font-extrabold text-white">{initial}</span>}</button>
           </DropdownMenuTrigger>
           <DropdownMenuContent>
-            <DropdownMenuLabel>{name}<small className="block font-normal text-ink-2">{t("u_local")}</small></DropdownMenuLabel>
+            <DropdownMenuLabel>{name}<small className="block max-w-[260px] break-words font-normal text-ink-2">{acct}</small></DropdownMenuLabel>
             <DropdownMenuSeparator />
             <DropdownMenuItem onSelect={() => nav("/profile")}><User />{t("nav_profile")}</DropdownMenuItem>
             <DropdownMenuItem onSelect={() => nav("/settings")}><Settings />{t("nav_settings")}</DropdownMenuItem>
@@ -209,7 +213,9 @@ export function AppShell() {
             <DropdownMenuItem onSelect={() => nav("/admin")}><ShieldCheck />{t("adm_open")}</DropdownMenuItem>
             <DropdownMenuItem onSelect={() => nav("/screens")}><LayoutGrid />{t("all_screens")}</DropdownMenuItem>
             <DropdownMenuSeparator />
-            <DropdownMenuItem onSelect={() => nav("/")}><LogOut />{t("signout")}</DropdownMenuItem>
+            {cloudOn && !cloud.session
+              ? <DropdownMenuItem onSelect={() => nav("/login")}><LogIn />{t("u_signin_cta")}</DropdownMenuItem>
+              : <DropdownMenuItem onSelect={() => { if (cloudOn) void signOut().then(() => nav("/login")); else nav("/"); }}><LogOut />{t("signout")}</DropdownMenuItem>}
           </DropdownMenuContent>
         </DropdownMenu>
       </header>

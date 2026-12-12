@@ -1,4 +1,4 @@
-import { useState, type FormEvent, type ReactNode } from "react";
+import { useEffect, useState, type FormEvent, type ReactNode } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { ArrowLeft, ArrowRight, BarChart3, BookOpen, Check, CheckCircle2, Eye, EyeOff, Info, Lock, Mail, ShieldCheck, Target, User, X } from "lucide-react";
 import { okEmail, pwRules, type Lang } from "@sat1600/shared";
@@ -6,6 +6,7 @@ import { cn } from "@/lib/utils";
 import { useT, useTitle } from "@/lib/hooks";
 import { setLang, LANGS } from "@/lib/i18n";
 import { engine } from "@/lib/store";
+import { appBase, authErr, sb, setRemember, takeAuthError, useCloud } from "@/lib/cloud";
 import { IconBox, LanguageMenu, Logo, Mascot } from "@/components/common";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -126,19 +127,30 @@ function Password({ id, value, onChange, placeholder, err, auto }: { id: string;
 
 function Sso() {
   const { t } = useT();
-  const [note, setNote] = useState(false);
+  const [note, setNote] = useState("");
+  const [busy, setBusy] = useState(false);
+  const google = async () => {
+    if (!sb) { setNote(t("sso_soon")); return; }
+    setBusy(true); setNote("");
+    const { error } = await sb.auth.signInWithOAuth({ provider: "google", options: { redirectTo: appBase() + "?auth=1" } });
+    if (error) { setBusy(false); setNote(t(authErr(error))); }
+  };
   const G = <svg viewBox="0 0 24 24" className="size-[18px]" aria-hidden><path fill="#4285F4" d="M22.6 12.2c0-.8-.1-1.5-.2-2.2H12v4.2h5.9a5 5 0 0 1-2.2 3.3v2.7h3.6c2.1-1.9 3.3-4.8 3.3-8z" /><path fill="#34A853" d="M12 23c3 0 5.5-1 7.3-2.7l-3.6-2.7c-1 .7-2.2 1-3.7 1-2.9 0-5.3-1.9-6.2-4.5H2.1v2.8A11 11 0 0 0 12 23z" /><path fill="#FBBC05" d="M5.8 14.1a6.6 6.6 0 0 1 0-4.2V7.1H2.1a11 11 0 0 0 0 9.8z" /><path fill="#EA4335" d="M12 5.4c1.6 0 3.1.6 4.2 1.7l3.2-3.2A11 11 0 0 0 2.1 7.1l3.7 2.8C6.7 7.3 9.1 5.4 12 5.4z" /></svg>;
   const A = <svg viewBox="0 0 24 24" className="size-[18px]" aria-hidden><path fill="currentColor" d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9a4.8 4.8 0 0 0-3.8-2c-1.6-.2-3.1.9-3.9.9s-2-.9-3.4-.9a5 5 0 0 0-4.2 2.6c-1.8 3.1-.5 7.7 1.3 10.2.8 1.2 1.8 2.6 3.1 2.6s1.7-.8 3.3-.8 2 .8 3.3.8 2.2-1.3 3-2.5c.9-1.4 1.3-2.7 1.3-2.8 0 0-2.6-1-2.7-4.2zM13.9 5a4.6 4.6 0 0 0 1.1-3.3 4.7 4.7 0 0 0-3 1.6 4.4 4.4 0 0 0-1.1 3.2c1.1.1 2.3-.6 3-1.5z" /></svg>;
   return (
     <>
       <div className="my-5 flex items-center gap-3 text-xs text-ink-2 before:h-px before:flex-1 before:bg-line after:h-px after:flex-1 after:bg-line">{t("or")}</div>
       <div className="grid gap-2.5 sm:grid-cols-2">
-        <Button type="button" variant="outline" onClick={() => setNote(true)}>{G}{t("google")}</Button>
-        <Button type="button" variant="outline" onClick={() => setNote(true)}>{A}{t("apple")}</Button>
+        <Button type="button" variant="outline" disabled={busy} onClick={() => void google()}>{G}{busy ? t("busy") : t("google")}</Button>
+        <Button type="button" variant="outline" onClick={() => setNote(sb ? t("apple_soon") : t("sso_soon"))}>{A}{t("apple")}</Button>
       </div>
-      {note && <p role="status" className="mt-3 flex gap-2 rounded-xl bg-mint p-3 text-sm"><Info className="mt-0.5 size-4 shrink-0 text-green" />{t("sso_soon")}</p>}
+      {note && <p role="status" className="mt-3 flex gap-2 rounded-xl bg-mint p-3 text-sm"><Info className="mt-0.5 size-4 shrink-0 text-green" />{note}</p>}
     </>
   );
+}
+
+function FormError({ text }: { text: string }) {
+  return text ? <p role="alert" className="mt-4 rounded-xl border border-err/30 bg-err/5 p-3 text-sm text-err">{text}</p> : null;
 }
 
 function PreviewNotice({ text, to, label }: { text: string; to?: string; label?: string }) {
@@ -157,8 +169,12 @@ export function Register() {
   const [f, setF] = useState({ name: "", email: "", pw: "", terms: false });
   const [err, setErr] = useState<Record<string, string>>({});
   const [ok, setOk] = useState(false);
+  const [sent, setSent] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [fail, setFail] = useState("");
+  const nav = useNavigate();
   const rules = pwRules(f.pw);
-  const submit = (e: FormEvent) => {
+  const submit = async (e: FormEvent) => {
     e.preventDefault();
     const x: Record<string, string> = {};
     if (!f.name.trim()) x.name = t("e_name");
@@ -168,7 +184,13 @@ export function Register() {
     setErr(x);
     if (Object.keys(x).length) { document.getElementById(Object.keys(x)[0])?.focus(); return; }
     engine.set("user", { ...engine.user(), name: f.name.trim(), email: f.email.trim() });
-    setOk(true);
+    if (!sb) { setOk(true); return; }
+    setBusy(true); setFail(""); setSent("");
+    const { data, error } = await sb.auth.signUp({ email: f.email.trim(), password: f.pw, options: { data: { full_name: f.name.trim() }, emailRedirectTo: appBase() + "?auth=1" } });
+    setBusy(false);
+    if (error) { setFail(t(authErr(error))); return; }
+    if (data.session) nav("/onboarding/target");
+    else setSent(f.email.trim());
   };
   return (
     <AuthFrame mascot="pencil" side={<>
@@ -178,7 +200,7 @@ export function Register() {
           <li key={k} className="flex gap-3"><span className="grid size-9 shrink-0 place-items-center rounded-xl bg-white/10 text-[#8FE0B0] [&_svg]:size-[18px]">{ic}</span><div><b className="block">{t(k)}</b><span className="text-sm text-[#BDE3CB]">{t(d)}</span></div></li>
         ))}
       </ul></>}>
-      <form noValidate onSubmit={submit} className="mt-4">
+      <form noValidate onSubmit={(e) => void submit(e)} className="mt-4">
         <h2 className="text-[28px] font-extrabold">{t("reg_t")}</h2>
         <p className="text-ink-2">{t("reg_s")}</p>
         <Field id="name" label={t("name")} icon={<User />} error={err.name}>
@@ -202,7 +224,9 @@ export function Register() {
           <label htmlFor="terms" dangerouslySetInnerHTML={{ __html: t("agree") }} />
         </div>
         {err.terms && <p id="terms-e" role="alert" className="mt-1.5 text-sm text-err">{err.terms}</p>}
-        <Button type="submit" size="lg" className="mt-5 w-full">{t("create")}</Button>
+        <Button type="submit" size="lg" className="mt-5 w-full" disabled={busy}>{busy ? t("busy") : t("create")}</Button>
+        <FormError text={fail} />
+        {sent && <PreviewNotice text={t("reg_cfm", { e: sent })} />}
         {ok && <PreviewNotice text={t("reg_ok")} to="/onboarding/target" label={t("cont_setup")} />}
         <Sso />
         <p className="mt-5 text-center text-sm text-ink-2">{t("have")} <Link to="/login" className="font-semibold">{t("signin")}</Link></p>
@@ -215,24 +239,33 @@ export function Register() {
 export function Login() {
   const { t } = useT();
   useTitle(t("login_t"));
-  const [f, setF] = useState({ email: "", pw: "", rem: false });
+  const [f, setF] = useState({ email: "", pw: "", rem: true });
   const [err, setErr] = useState<Record<string, string>>({});
   const [ok, setOk] = useState(false);
-  const submit = (e: FormEvent) => {
+  const [busy, setBusy] = useState(false);
+  const [fail, setFail] = useState("");
+  const nav = useNavigate();
+  useEffect(() => { if (takeAuthError()) setFail(t("ae_oauth")); }, []); // eslint-disable-line react-hooks/exhaustive-deps
+  const submit = async (e: FormEvent) => {
     e.preventDefault();
     const x: Record<string, string> = {};
     if (!okEmail(f.email)) x.email = t("e_email");
     if (!f.pw) x.pw = t("e_pw0");
     setErr(x);
     if (Object.keys(x).length) { document.getElementById(Object.keys(x)[0])?.focus(); return; }
-    setOk(true);
+    if (!sb) { setOk(true); return; }
+    setBusy(true); setFail(""); setRemember(f.rem);
+    const { error } = await sb.auth.signInWithPassword({ email: f.email.trim(), password: f.pw });
+    setBusy(false);
+    if (error) { setFail(t(authErr(error))); return; }
+    nav(engine.setup().target ? "/dashboard" : "/onboarding/target");
   };
   return (
     <AuthFrame mascot="thumbs" side={<>
       <h1 className="text-[28px] font-extrabold leading-tight text-white">{t("login_side")}</h1>
       <p className="text-[#BDE3CB]">{t("login_side_s")}</p>
       <div className="flex gap-3 rounded-2xl bg-white/10 p-3.5"><ShieldCheck className="size-5 shrink-0 text-[#8FE0B0]" /><div><b className="block">{t("secure")}</b><span className="text-sm text-[#BDE3CB]">{t("secure_d")}</span></div></div></>}>
-      <form noValidate onSubmit={submit} className="mt-4">
+      <form noValidate onSubmit={(e) => void submit(e)} className="mt-4">
         <h2 className="text-[28px] font-extrabold">{t("login_t")}</h2>
         <p className="text-ink-2">{t("login_s")}</p>
         <Field id="email" label={t("email")} icon={<Mail />} error={err.email}>
@@ -245,7 +278,8 @@ export function Login() {
           <label className="flex items-center gap-2"><Checkbox checked={f.rem} onCheckedChange={(v) => setF({ ...f, rem: v === true })} />{t("remember")}</label>
           <Link to="/forgot" className="font-semibold">{t("forgot")}</Link>
         </div>
-        <Button type="submit" size="lg" className="mt-5 w-full">{t("signin")}</Button>
+        <Button type="submit" size="lg" className="mt-5 w-full" disabled={busy}>{busy ? t("busy") : t("signin")}</Button>
+        <FormError text={fail} />
         {ok && <PreviewNotice text={t("login_ok")} to="/dashboard" label={t("to_dash")} />}
         <Sso />
         <p className="mt-5 text-center text-sm text-ink-2">{t("new_q")} <Link to="/language" className="font-semibold">{t("create_link")}</Link></p>
@@ -261,17 +295,92 @@ export function Forgot() {
   const [email, setEmail] = useState("");
   const [err, setErr] = useState("");
   const [ok, setOk] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const [fail, setFail] = useState("");
+  const send = async (e: FormEvent) => {
+    e.preventDefault();
+    if (!okEmail(email)) { setErr(t("e_email")); setOk(false); document.getElementById("email")?.focus(); return; }
+    setErr(""); setFail("");
+    if (sb) {
+      setBusy(true);
+      const { error } = await sb.auth.resetPasswordForEmail(email.trim(), { redirectTo: appBase() + "?auth=recovery" });
+      setBusy(false);
+      if (error) { setFail(t(authErr(error))); return; }
+    }
+    setOk(true);
+  };
   return (
     <AuthFrame mascot="glasses" side={<><h1 className="text-[28px] font-extrabold leading-tight text-white">{t("fp_side")}</h1><p className="text-[#BDE3CB]">{t("fp_side_s")}</p></>}>
-      <form noValidate className="mt-4" onSubmit={(e) => { e.preventDefault(); if (!okEmail(email)) { setErr(t("e_email")); setOk(false); document.getElementById("email")?.focus(); return; } setErr(""); setOk(true); }}>
+      <form noValidate className="mt-4" onSubmit={(e) => void send(e)}>
         <IconBox size="lg" className="mb-4"><Mail /></IconBox>
         <h2 className="text-[28px] font-extrabold">{t("fp_t")}</h2>
         <p className="text-ink-2">{t("fp_s")}</p>
         <Field id="email" label={t("email")} icon={<Mail />} error={err}>
           <Input id="email" type="email" autoComplete="email" placeholder={t("email_ph")} value={email} onChange={(e) => setEmail(e.target.value)} aria-invalid={!!err || undefined} aria-describedby={err ? "email-e" : undefined} />
         </Field>
-        <Button type="submit" size="lg" className="mt-5 w-full">{t("send")}</Button>
-        {ok && <PreviewNotice text={`${t("fp_ok")} ${t("fp_prev")}`} />}
+        <Button type="submit" size="lg" className="mt-5 w-full" disabled={busy}>{busy ? t("busy") : t("send")}</Button>
+        <FormError text={fail} />
+        {ok && <PreviewNotice text={sb ? t("fp_ok") : `${t("fp_ok")} ${t("fp_prev")}`} />}
+        <p className="mt-5 text-center text-sm"><Link to="/login" className="font-semibold"><span aria-hidden>← </span>{t("back_login")}</Link></p>
+      </form>
+    </AuthFrame>
+  );
+}
+
+/** New password after following the email link (Supabase recovery session). */
+export function ResetPassword() {
+  const { t } = useT();
+  useTitle(t("npw_t"));
+  const { ready, session } = useCloud();
+  const nav = useNavigate();
+  const [pw, setPw] = useState(""), [pw2, setPw2] = useState("");
+  const [err, setErr] = useState<Record<string, string>>({});
+  const [busy, setBusy] = useState(false);
+  const [fail, setFail] = useState("");
+  const rules = pwRules(pw);
+  const save = async (e: FormEvent) => {
+    e.preventDefault();
+    const x: Record<string, string> = {};
+    if (!rules.every(Boolean)) x.npw = pw ? t("e_pw") : t("e_pw0");
+    else if (pw !== pw2) x.npw2 = t("npw_mismatch");
+    setErr(x);
+    if (Object.keys(x).length) { document.getElementById(Object.keys(x)[0])?.focus(); return; }
+    if (!sb) return;
+    setBusy(true); setFail("");
+    const { error } = await sb.auth.updateUser({ password: pw });
+    setBusy(false);
+    if (error) { setFail(t(authErr(error))); return; }
+    nav(engine.setup().target ? "/dashboard" : "/onboarding/target");
+  };
+  const expired = !sb || (ready && !session);
+  return (
+    <AuthFrame mascot="glasses" side={<><h1 className="text-[28px] font-extrabold leading-tight text-white">{t("fp_side")}</h1><p className="text-[#BDE3CB]">{t("fp_side_s")}</p></>}>
+      <form noValidate className="mt-4" onSubmit={(e) => void save(e)}>
+        <IconBox size="lg" className="mb-4"><Lock /></IconBox>
+        <h2 className="text-[28px] font-extrabold">{t("npw_t")}</h2>
+        {expired ? (
+          <>
+            <p role="alert" className="mt-2 text-ink-2">{t("npw_expired")}</p>
+            <Button asChild size="lg" className="mt-5 w-full"><Link to="/forgot">{t("npw_again")}</Link></Button>
+          </>
+        ) : (
+          <>
+            <p className="text-ink-2">{t("npw_s")}</p>
+            <Field id="npw" label={t("npw_new")} icon={<Lock />} error={err.npw}>
+              <Password id="npw" value={pw} onChange={setPw} placeholder={t("pw_new_ph")} err={!!err.npw} auto="new-password" />
+            </Field>
+            <ul className="mt-2 grid gap-1 text-sm" aria-live="polite">
+              {["r1", "r2", "r3"].map((k, i) => (
+                <li key={k} className={cn("flex items-center gap-2", rules[i] ? "text-green" : "text-ink-2")}>{rules[i] ? <Check className="size-4" /> : <X className="size-4" />}{t(k)}</li>
+              ))}
+            </ul>
+            <Field id="npw2" label={t("npw_conf")} icon={<Lock />} error={err.npw2}>
+              <Password id="npw2" value={pw2} onChange={setPw2} placeholder={t("npw_conf_ph")} err={!!err.npw2} auto="new-password" />
+            </Field>
+            <Button type="submit" size="lg" className="mt-5 w-full" disabled={busy || !ready}>{busy ? t("busy") : t("npw_save")}</Button>
+            <FormError text={fail} />
+          </>
+        )}
         <p className="mt-5 text-center text-sm"><Link to="/login" className="font-semibold"><span aria-hidden>← </span>{t("back_login")}</Link></p>
       </form>
     </AuthFrame>
