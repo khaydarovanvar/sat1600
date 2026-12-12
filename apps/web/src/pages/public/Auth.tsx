@@ -6,7 +6,7 @@ import { cn } from "@/lib/utils";
 import { useT, useTitle } from "@/lib/hooks";
 import { setLang, LANGS } from "@/lib/i18n";
 import { engine } from "@/lib/store";
-import { appBase, authErr, sb, setRemember, takeAuthError, useCloud } from "@/lib/cloud";
+import { accountReady, appBase, authErr, preloadTelegram, sb, setRemember, signInWithTelegram, takeAuthError, telegramOn, useCloud } from "@/lib/cloud";
 import { IconBox, LanguageMenu, Logo, Mascot } from "@/components/common";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -126,23 +126,33 @@ function Password({ id, value, onChange, placeholder, err, auto }: { id: string;
 }
 
 function Sso() {
-  const { t } = useT();
+  const { t, lang } = useT();
+  const nav = useNavigate();
   const [note, setNote] = useState("");
-  const [busy, setBusy] = useState(false);
+  const [busy, setBusy] = useState<"" | "google" | "telegram">("");
+  useEffect(() => { void preloadTelegram()?.catch(() => undefined); }, []);
   const google = async () => {
     if (!sb) { setNote(t("sso_soon")); return; }
-    setBusy(true); setNote("");
+    setBusy("google"); setNote("");
     const { error } = await sb.auth.signInWithOAuth({ provider: "google", options: { redirectTo: appBase() + "?auth=1" } });
-    if (error) { setBusy(false); setNote(t(authErr(error))); }
+    if (error) { setBusy(""); setNote(t(authErr(error))); }
+  };
+  const telegram = async () => {
+    if (!telegramOn) { setNote(t("tg_soon")); return; }
+    setBusy("telegram"); setNote("");
+    try {
+      if (await signInWithTelegram(lang)) { await accountReady(); nav(engine.setup().target ? "/dashboard" : "/onboarding/target"); }
+    } catch (e) { setNote(t(authErr(e))); }
+    setBusy("");
   };
   const G = <svg viewBox="0 0 24 24" className="size-[18px]" aria-hidden><path fill="#4285F4" d="M22.6 12.2c0-.8-.1-1.5-.2-2.2H12v4.2h5.9a5 5 0 0 1-2.2 3.3v2.7h3.6c2.1-1.9 3.3-4.8 3.3-8z" /><path fill="#34A853" d="M12 23c3 0 5.5-1 7.3-2.7l-3.6-2.7c-1 .7-2.2 1-3.7 1-2.9 0-5.3-1.9-6.2-4.5H2.1v2.8A11 11 0 0 0 12 23z" /><path fill="#FBBC05" d="M5.8 14.1a6.6 6.6 0 0 1 0-4.2V7.1H2.1a11 11 0 0 0 0 9.8z" /><path fill="#EA4335" d="M12 5.4c1.6 0 3.1.6 4.2 1.7l3.2-3.2A11 11 0 0 0 2.1 7.1l3.7 2.8C6.7 7.3 9.1 5.4 12 5.4z" /></svg>;
-  const A = <svg viewBox="0 0 24 24" className="size-[18px]" aria-hidden><path fill="currentColor" d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9a4.8 4.8 0 0 0-3.8-2c-1.6-.2-3.1.9-3.9.9s-2-.9-3.4-.9a5 5 0 0 0-4.2 2.6c-1.8 3.1-.5 7.7 1.3 10.2.8 1.2 1.8 2.6 3.1 2.6s1.7-.8 3.3-.8 2 .8 3.3.8 2.2-1.3 3-2.5c.9-1.4 1.3-2.7 1.3-2.8 0 0-2.6-1-2.7-4.2zM13.9 5a4.6 4.6 0 0 0 1.1-3.3 4.7 4.7 0 0 0-3 1.6 4.4 4.4 0 0 0-1.1 3.2c1.1.1 2.3-.6 3-1.5z" /></svg>;
+  const TG = <svg viewBox="0 0 24 24" className="size-[18px]" aria-hidden><circle cx="12" cy="12" r="12" fill="#2AABEE" /><path fill="#fff" d="M5.4 11.8l11.6-4.5c.5-.2 1 .1.8.9l-2 9.3c-.1.6-.5.8-1 .5l-3-2.2-1.4 1.4c-.2.2-.3.3-.6.3l.2-3.1 5.6-5c.2-.2 0-.3-.4-.1l-6.9 4.3-3-.9c-.6-.2-.6-.6.1-.9z" /></svg>;
   return (
     <>
       <div className="my-5 flex items-center gap-3 text-xs text-ink-2 before:h-px before:flex-1 before:bg-line after:h-px after:flex-1 after:bg-line">{t("or")}</div>
       <div className="grid gap-2.5 sm:grid-cols-2">
-        <Button type="button" variant="outline" disabled={busy} onClick={() => void google()}>{G}{busy ? t("busy") : t("google")}</Button>
-        <Button type="button" variant="outline" onClick={() => setNote(sb ? t("apple_soon") : t("sso_soon"))}>{A}{t("apple")}</Button>
+        <Button type="button" variant="outline" disabled={!!busy} onClick={() => void google()}>{G}{busy === "google" ? t("busy") : t("google")}</Button>
+        <Button type="button" variant="outline" disabled={!!busy} onClick={() => void telegram()}>{TG}{busy === "telegram" ? t("busy") : t("telegram")}</Button>
       </div>
       {note && <p role="status" className="mt-3 flex gap-2 rounded-xl bg-mint p-3 text-sm"><Info className="mt-0.5 size-4 shrink-0 text-green" />{note}</p>}
     </>
@@ -258,6 +268,7 @@ export function Login() {
     const { error } = await sb.auth.signInWithPassword({ email: f.email.trim(), password: f.pw });
     setBusy(false);
     if (error) { setFail(t(authErr(error))); return; }
+    await accountReady();
     nav(engine.setup().target ? "/dashboard" : "/onboarding/target");
   };
   return (
