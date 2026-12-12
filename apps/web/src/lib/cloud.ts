@@ -14,6 +14,7 @@ const KEY = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY as string | undefined;
 export const cloudOn = !!(URL_ && KEY);
 /* Telegram bot: its numeric ID and username are public (they appear in every Telegram login). The token is not, and lives only in Supabase. */
 const TG_ID = Number(import.meta.env.VITE_TELEGRAM_BOT_ID || 0);
+const TG_FN = import.meta.env.VITE_TELEGRAM_FUNCTION || "telegram-login";
 export const telegramOn = cloudOn && TG_ID > 0;
 
 const REMEMBER = "sb-sat1600-remember";
@@ -266,7 +267,7 @@ export function signInWithTelegram(lang: string): Promise<boolean> {
       if (!u) { resolve(false); return; }
       void (async () => {
         try {
-          const r = await fetch(`${URL_}/functions/v1/telegram-login`, { method: "POST", headers: { "content-type": "application/json", apikey: KEY! }, body: JSON.stringify(u) });
+          const r = await fetch(`${URL_}/functions/v1/${TG_FN}`, { method: "POST", headers: { "content-type": "application/json", apikey: KEY! }, body: JSON.stringify(u) });
           const body = await r.json().catch(() => ({}));
           if (!r.ok || !body.token_hash) throw Object.assign(new Error(body.error || "telegram_failed"), { code: body.error || "telegram_failed", status: r.status });
           const { error } = await sb!.auth.verifyOtp({ token_hash: body.token_hash, type: "email" });
