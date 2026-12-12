@@ -1,12 +1,13 @@
 import { useEffect, useState, type FormEvent, type ReactNode } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, Navigate, useLocation, useNavigate } from "react-router-dom";
 import { ArrowLeft, ArrowRight, BarChart3, BookOpen, Check, CheckCircle2, Eye, EyeOff, Info, Lock, Mail, ShieldCheck, Target, User, X } from "lucide-react";
 import { okEmail, pwRules, type Lang } from "@sat1600/shared";
 import { cn } from "@/lib/utils";
 import { useT, useTitle } from "@/lib/hooks";
 import { setLang, LANGS } from "@/lib/i18n";
 import { engine } from "@/lib/store";
-import { accountReady, appBase, authErr, preloadTelegram, sb, setRemember, signInWithTelegram, takeAuthError, telegramOn, useCloud } from "@/lib/cloud";
+import { accountReady, appBase, authErr, cloudOn, loadRole, preloadTelegram, sb, setRemember, signInWithTelegram, takeAuthError, telegramOn, useCloud } from "@/lib/cloud";
+import { NoAdminAccess } from "@/components/AdminGate";
 import { IconBox, LanguageMenu, Logo, Mascot } from "@/components/common";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -125,7 +126,8 @@ function Password({ id, value, onChange, placeholder, err, auto }: { id: string;
   );
 }
 
-function Sso() {
+/** Google and Telegram. admin: comes back to the admin area instead of the student app. */
+function Sso({ admin, onDone }: { admin?: boolean; onDone?: () => void }) {
   const { t, lang } = useT();
   const nav = useNavigate();
   const [note, setNote] = useState("");
@@ -134,14 +136,16 @@ function Sso() {
   const google = async () => {
     if (!sb) { setNote(t("sso_soon")); return; }
     setBusy("google"); setNote("");
-    const { error } = await sb.auth.signInWithOAuth({ provider: "google", options: { redirectTo: appBase() + "?auth=1" } });
+    setRemember(true); // Google and Telegram always keep you signed in until you sign out
+    const { error } = await sb.auth.signInWithOAuth({ provider: "google", options: { redirectTo: appBase() + (admin ? "?auth=admin" : "?auth=1") } });
     if (error) { setBusy(""); setNote(t(authErr(error))); }
   };
   const telegram = async () => {
     if (!telegramOn) { setNote(t("tg_soon")); return; }
     setBusy("telegram"); setNote("");
     try {
-      if (await signInWithTelegram(lang)) { await accountReady(); nav(engine.setup().target ? "/dashboard" : "/onboarding/target"); }
+      setRemember(true);
+      if (await signInWithTelegram(lang)) { await accountReady(); if (onDone) onDone(); else nav(engine.setup().target ? "/dashboard" : "/onboarding/target"); }
     } catch (e) { setNote(t(authErr(e))); }
     setBusy("");
   };
@@ -394,6 +398,64 @@ export function ResetPassword() {
         )}
         <p className="mt-5 text-center text-sm"><Link to="/login" className="font-semibold"><span aria-hidden>← </span>{t("back_login")}</Link></p>
       </form>
+    </AuthFrame>
+  );
+}
+
+/** Admin sign-in. Access is decided by the account's role in the database, not by this page. */
+export function AdminLogin() {
+  const { t } = useT();
+  useTitle(t("adl_title"));
+  const c = useCloud();
+  const loc = useLocation();
+  const from = (loc.state as { from?: string } | null)?.from || "/admin";
+  const [f, setF] = useState({ email: "", pw: "", rem: true });
+  const [err, setErr] = useState<Record<string, string>>({});
+  const [busy, setBusy] = useState(false), [fail, setFail] = useState("");
+  useEffect(() => { if (takeAuthError()) setFail(t("ae_oauth")); }, []); // eslint-disable-line react-hooks/exhaustive-deps
+  if (!cloudOn) return <Navigate to="/admin" replace />;
+  if (c.session && c.roleReady && c.role) return <Navigate to={from} replace />;
+  const submit = async (e: FormEvent) => {
+    e.preventDefault();
+    const x: Record<string, string> = {};
+    if (!okEmail(f.email)) x.email = t("e_email");
+    if (!f.pw) x.pw = t("e_pw0");
+    setErr(x);
+    if (Object.keys(x).length) { document.getElementById(Object.keys(x)[0])?.focus(); return; }
+    if (!sb) return;
+    setBusy(true); setFail(""); setRemember(f.rem);
+    const { error } = await sb.auth.signInWithPassword({ email: f.email.trim(), password: f.pw });
+    if (error) { setBusy(false); setFail(t(authErr(error))); return; }
+    await accountReady(); await loadRole();
+    setBusy(false);
+  };
+  return (
+    <AuthFrame mascot="gradcap" side={<>
+      <span className="w-fit rounded-md bg-white/15 px-2 py-0.5 text-xs font-bold uppercase tracking-wide">{t("adm_admin")}</span>
+      <h1 className="text-[28px] font-extrabold leading-tight text-white">{t("adl_side")}</h1>
+      <p className="text-[#BDE3CB]">{t("adl_side_s")}</p>
+      <div className="flex gap-3 rounded-2xl bg-white/10 p-3.5"><ShieldCheck className="size-5 shrink-0 text-[#8FE0B0]" /><div><b className="block">{t("adl_secure")}</b><span className="text-sm text-[#BDE3CB]">{t("adl_secure_d")}</span></div></div></>}>
+      {c.session && (!c.roleReady
+        ? <p role="status" className="mt-8 text-ink-2">{t("adm_checking")}</p>
+        : <div className="mt-6"><NoAdminAccess compact /></div>)}
+      {!c.session && <form onSubmit={submit} noValidate className="mt-4">
+        <h2 className="text-[28px] font-extrabold">{t("adl_title")}</h2>
+        <p className="text-ink-2">{t("adl_sub")}</p>
+        <Field id="email" label={t("email")} icon={<Mail />} error={err.email}>
+          <Input id="email" type="email" autoComplete="email" placeholder={t("email_ph")} value={f.email} onChange={(e) => setF({ ...f, email: e.target.value })} aria-invalid={!!err.email || undefined} aria-describedby={err.email ? "email-e" : undefined} />
+        </Field>
+        <Field id="pw" label={t("pw")} icon={<Lock />} error={err.pw}>
+          <Password id="pw" value={f.pw} onChange={(v) => setF({ ...f, pw: v })} placeholder={t("pw_ph")} err={!!err.pw} auto="current-password" />
+        </Field>
+        <div className="mt-4 flex flex-wrap items-center justify-between gap-2 text-sm">
+          <label className="flex items-center gap-2"><Checkbox checked={f.rem} onCheckedChange={(v) => setF({ ...f, rem: v === true })} />{t("remember")}</label>
+          <Link to="/forgot" className="font-semibold">{t("forgot")}</Link>
+        </div>
+        <FormError text={fail} />
+        <Button type="submit" size="lg" className="mt-5 w-full" disabled={busy}>{busy ? t("busy") : t("signin")}</Button>
+        <Sso admin onDone={() => void loadRole()} />
+        <p className="mt-5 text-center text-sm text-ink-2"><Link to="/login" className="font-semibold">{t("adl_student")}</Link></p>
+      </form>}
     </AuthFrame>
   );
 }

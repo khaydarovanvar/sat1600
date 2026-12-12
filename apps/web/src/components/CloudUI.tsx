@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Cloud, Smartphone } from "lucide-react";
 import { useT } from "@/lib/hooks";
+import { useEngine } from "@/lib/store";
 import { accountLabel, cloudOn, resolveConflict, useCloud } from "@/lib/cloud";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 
@@ -35,8 +36,10 @@ export function ConflictDialog() {
 export function useAccountLine() {
   const { t } = useT();
   const { session, sync } = useCloud();
+  const E = useEngine();
   if (!cloudOn) return t("u_local");
   if (!session) return t("u_guest");
   const who = accountLabel(session);
-  return `${who}${who ? " · " : ""}${t(sync === "off" ? "sync_idle" : `sync_${sync}`)}`;
+  const what = E.get<boolean>("sample", false) ? t("sync_sample") : t(sync === "off" ? "sync_idle" : `sync_${sync}`);
+  return `${who}${who ? " · " : ""}${what}`;
 }

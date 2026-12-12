@@ -1,8 +1,9 @@
 /* Role-aware admin shell: dark-green header, collapsible sidebar, sample-data banner and permission guard. */
 import { useEffect, useState, type ReactNode } from "react";
-import { Link, Outlet, useLocation } from "react-router-dom";
+import { Link, Outlet, useLocation, useNavigate } from "react-router-dom";
+import { accountLabel, cloudOn, signOut, useCloud } from "@/lib/cloud";
 import { toast } from "sonner";
-import { Activity, Network, GitCompare, Gauge, ShieldAlert, Plug, LayoutTemplate, ListChecks, ArrowLeft, BarChart3, Bot, Calculator, Megaphone, Settings, BookmarkPlus, BookOpen, Clapperboard, ClipboardList, CreditCard, FileQuestion, FolderTree, Home, Info, KeyRound, Languages, LifeBuoy, LayoutDashboard, Lock, Menu, PanelLeftClose, PanelLeftOpen, Receipt, ScrollText, ShieldCheck, UserCog, Users } from "lucide-react";
+import { Activity, Network, GitCompare, Gauge, ShieldAlert, Plug, LayoutTemplate, ListChecks, ArrowLeft, BarChart3, Bot, Calculator, Megaphone, Settings, BookmarkPlus, BookOpen, Clapperboard, ClipboardList, CreditCard, FileQuestion, FolderTree, Home, Info, KeyRound, Languages, LifeBuoy, LayoutDashboard, Lock, LogOut, Menu, PanelLeftClose, PanelLeftOpen, Receipt, ScrollText, ShieldCheck, UserCog, Users } from "lucide-react";
 import { adminState, canE, ROLES, saveAdmin, saveView, type AdminRole, type Perm } from "@sat1600/shared";
 import { useT } from "@/lib/hooks";
 import { kv, useEngine } from "@/lib/store";
@@ -125,6 +126,12 @@ export function AdminShell() {
   const loc = useLocation();
   const [drawer, setDrawer] = useState(false), [mini, setMini] = useState(() => kv.get("admmin", false));
   const a = adminState(E);
+  const cloud = useCloud();
+  const nav = useNavigate();
+  // With accounts on, the role comes from the database. Only super admins may preview the pages as another role.
+  const real = cloudOn ? cloud.role : null;
+  const canPreview = !cloudOn || real === "super";
+  useEffect(() => { if (real && real !== "super" && a.role !== real) { const s = adminState(E); s.role = real; saveAdmin(E, s); } }, [real, a.role, E]);
   useEffect(() => { window.scrollTo(0, 0); }, [loc.pathname]);
   const setRole = (r: AdminRole) => { const s = adminState(E); s.role = r; saveAdmin(E, s); toast.success(t("adm_role_set", { r: t("adm_r_" + r) })); };
   return (
@@ -142,16 +149,20 @@ export function AdminShell() {
         </Link>
         <div className="ml-auto flex items-center gap-2">
           <ShieldCheck className="size-4 text-white/80 max-md:hidden" aria-hidden />
-          <Select value={a.role} onValueChange={(v) => setRole(v as AdminRole)}>
-            <SelectTrigger className="h-9 w-44 border-white/25 bg-white/10 text-white max-sm:w-36" aria-label={t("adm_view_as")}><SelectValue /></SelectTrigger>
-            <SelectContent>{ROLES.map((r) => <SelectItem key={r} value={r}>{t("adm_r_" + r)}</SelectItem>)}</SelectContent>
-          </Select>
+          {canPreview
+            ? <Select value={a.role} onValueChange={(v) => setRole(v as AdminRole)}>
+                <SelectTrigger className="h-9 w-44 border-white/25 bg-white/10 text-white max-sm:w-36" aria-label={t("adm_view_as")}><SelectValue /></SelectTrigger>
+                <SelectContent>{ROLES.map((r) => <SelectItem key={r} value={r}>{t("adm_r_" + r)}</SelectItem>)}</SelectContent>
+              </Select>
+            : <span className="rounded-lg bg-white/10 px-3 py-1.5 text-sm font-semibold">{t("adm_r_" + a.role)}</span>}
           <LanguageMenu className="text-white hover:bg-white/10 hover:text-white" />
           <Button variant="ghost" size="sm" className="text-white hover:bg-white/10 hover:text-white max-md:hidden" asChild><Link to="/dashboard"><ArrowLeft />{t("adm_student_app")}</Link></Button>
+          {cloudOn && cloud.session && <Button variant="ghost" size="icon" className="text-white hover:bg-white/10 hover:text-white" title={`${accountLabel(cloud.session)} · ${t("signout")}`} aria-label={t("signout")}
+            onClick={() => void signOut().then(() => nav("/admin/login"))}><LogOut /></Button>}
         </div>
       </header>
       <div role="note" className="flex items-start gap-2 border-b border-warn-line bg-warn-bg px-5 py-2 text-[13px] text-warn-ink max-md:px-3">
-        <Info className="mt-0.5 size-4 shrink-0" aria-hidden /><span><b>{t("adm_preview")}</b> {t("adm_preview_d")}</span>
+        <Info className="mt-0.5 size-4 shrink-0" aria-hidden /><span>{cloudOn ? <><b>{t("adm_live")}</b> {t("adm_live_d", { who: accountLabel(cloud.session) })}</> : <><b>{t("adm_preview")}</b> {t("adm_preview_d")}</>}</span>
       </div>
       <Dialog open={drawer} onOpenChange={setDrawer}>
         <SheetContent aria-describedby={undefined}>

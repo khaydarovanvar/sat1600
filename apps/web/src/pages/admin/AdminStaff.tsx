@@ -20,6 +20,8 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Textarea } from "@/components/ui/textarea";
 import { cn } from "@/lib/utils";
+import { cloudOn } from "@/lib/cloud";
+import { TeamAccess } from "@/components/TeamAccess";
 
 const PER = 10;
 const SV: Record<StaffStatus, "default" | "warn" | "err" | "muted" | "purple"> = { active: "default", invited: "warn", suspended: "err", expired: "muted", revoked: "muted" };
@@ -101,6 +103,7 @@ export default function AdminStaff() {
       <AdminHead title={t("su_t")} sub={t("su_s")} crumb={t("adn_staff")}>
         {manage && <Button onClick={() => { setIName(""); setIMail(""); setIRole("editor"); setIErr({}); setInv(true); }}><UserPlus />{t("su_invite")}</Button>}
       </AdminHead>
+      {cloudOn && <TeamAccess />}
       <Tabs value={tab} onValueChange={(v) => setP("tab", v)}>
         <TabsList className="max-w-full flex-wrap justify-start">{TABS.map((x) => <TabsTrigger key={x} value={x}>{t("su_tab_" + x)} ({count(x)})</TabsTrigger>)}</TabsList>
       </Tabs>
