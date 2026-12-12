@@ -143,8 +143,14 @@ export function createEngine(kv: KV) {
   function diagResult() {
     const dg = get<DiagState | null>("diag", null);
     if (!dg?.submitted) return null;
-    const atts = allAttempts().filter((a) => a.src === "diag");
-    return { scope: dg.scope, at: dg.submittedAt || Date.now(), atts, est: estimates(atts) };
+    const at = dg.submittedAt || Date.now();
+    const ids: string[] = dg.scope === "both" ? [...DIAGNOSTIC.both.math, ...DIAGNOSTIC.both.rw] : [...DIAGNOSTIC[dg.scope]];
+    // Every question in the test counts; a blank is scored as wrong (as on the real SAT). ch -1 marks a blank.
+    const atts: Attempt[] = ids.filter((id) => BANK[id]).map((id) => {
+      const ch = dg.ans[id];
+      return ch == null ? { qid: id, ch: -1, ok: false, ms: 0, at, src: "diag" as const } : { qid: id, ch, ok: ch === BANK[id].answer, ms: 0, at, src: "diag" as const };
+    });
+    return { scope: dg.scope, at, atts, answered: atts.filter((a) => a.ch >= 0).length, est: estimates(atts) };
   }
   function mockResults() {
     const all = allAttempts();
