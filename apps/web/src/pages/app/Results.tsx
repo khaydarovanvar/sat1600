@@ -23,7 +23,7 @@ export default function Results() {
 
   const e = dr.est, n = dr.atts.length;
   const one: Subject | null = e.total ? null : e.math ? "math" : "rw";
-  const big = one ? e[one]!.est : e.total!;
+  const big = (one ? e[one]?.est : e.total) ?? 0;
   const ds = byDomain(dr.atts);
   const doms = Object.keys(ds).map((id) => ({ id, ...ds[id] }));
   const str = doms.filter((d) => d.acc >= 0.7).sort((a, b) => b.acc - a.acc);
@@ -81,7 +81,7 @@ export default function Results() {
           <Table head={["#", t("questions"), t("r_your"), t("r_correct"), ""]} rows={dr.atts.map((a, i) => { const q = BANK[a.qid]; return [
             i + 1,
             <span className="flex flex-wrap items-center gap-2"><SubjectBadge sub={q.sub} /><span className="text-xs text-ink-2">{t("d_" + q.domain)} · {SKILL[q.skill]?.name}</span></span>,
-            <Badge variant={a.ok ? "default" : "err"}>{a.ok ? <Check /> : <X />}{LETTERS[a.ch]}</Badge>,
+            <Badge variant={a.ok ? "default" : "err"}>{a.ok ? <Check /> : <X />}{a.ch >= 0 ? LETTERS[a.ch] : "—"}</Badge>,
             <b>{LETTERS[q.answer]}</b>,
             <TLink to={`/solution?q=${q.id}`}>{t("r_sol")}</TLink>,
           ]; })} />

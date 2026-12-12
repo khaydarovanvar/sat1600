@@ -88,7 +88,7 @@ export function testHistory(E: Engine): TestAttempt[] {
       total: e.total ?? null, math: e.math?.est ?? null, rw: e.rw?.est ?? null, ver: SCORE_VER.mock, group: m.t + "|" + SCORE_VER.mock, subs: MOCK[m.t].sections });
   }
   const d = E.diagResult();
-  if (d) out.push({ id: "diag", kind: "diag", t: "diag", at: d.at, dur: 0, n: d.atts.length, answered: d.atts.length, total: d.est.total ?? null, math: d.est.math?.est ?? null, rw: d.est.rw?.est ?? null,
+  if (d) out.push({ id: "diag", kind: "diag", t: "diag", at: d.at, dur: 0, n: d.atts.length, answered: d.answered, total: d.est.total ?? null, math: d.est.math?.est ?? null, rw: d.est.rw?.est ?? null,
     ver: SCORE_VER.diag, group: "diag|" + SCORE_VER.diag, subs: d.scope === "both" ? ["rw", "math"] : [d.scope] });
   return out.sort((a, b) => b.at - a.at);
 }
