@@ -1,4 +1,5 @@
 import { lazy, Suspense, useEffect } from "react";
+import { RouteError } from "@/components/RouteError";
 import { createHashRouter, Navigate, RouterProvider, useLocation, Outlet } from "react-router-dom";
 import { Toaster } from "sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
@@ -125,6 +126,7 @@ function Root() {
 const router = createHashRouter([
   {
     element: <Root />,
+    errorElement: <RouteError />,
     children: [
       { path: "/", element: <Landing /> },
       { path: "/language", element: <LanguagePage /> },

@@ -4971,5 +4971,10 @@
  "th_label": "Theme",
  "th_light": "Light",
  "th_dark": "Dark",
- "th_system": "Device setting"
+ "th_system": "Device setting",
+ "err_t": "Something went wrong",
+ "err_d": "This page couldn’t open. Reload to try again. Your progress is saved.",
+ "err_update_t": "SAT1600 was updated",
+ "err_update_d": "Loading the new version… If nothing happens, press Reload.",
+ "err_reload": "Reload"
 }

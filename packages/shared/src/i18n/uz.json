@@ -4971,5 +4971,10 @@
  "th_label": "Mavzu",
  "th_light": "Yorug‘",
  "th_dark": "Qorong‘i",
- "th_system": "Qurilma sozlamasi"
+ "th_system": "Qurilma sozlamasi",
+ "err_t": "Nimadir xato ketdi",
+ "err_d": "Sahifani ochib bo‘lmadi. Qayta yuklab, yana urinib ko‘ring. Natijalaringiz saqlangan.",
+ "err_update_t": "SAT1600 yangilandi",
+ "err_update_d": "Yangi versiya yuklanmoqda… Agar hech narsa bo‘lmasa, «Qayta yuklash»ni bosing.",
+ "err_reload": "Qayta yuklash"
 }
