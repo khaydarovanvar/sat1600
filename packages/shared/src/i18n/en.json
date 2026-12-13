@@ -4963,5 +4963,9 @@
  "ie_tu_note": "The AI tutor can make mistakes. It does not mark your work here: use Writing Studio and Speaking Practice for band estimates. Each reply counts as one AI message.",
  "ie_q_hub": "Learn strategies and key skills",
  "ie_q_mock": "Take timed IELTS tests",
- "ie_q_an": "Track your band progress"
+ "ie_q_an": "Track your band progress",
+ "pq_ai": "AI Tutor",
+ "pq_hide": "Hide",
+ "pq_tools": "Tools panel",
+ "pq_ask_ai": "Ask the AI tutor about this question"
 }
