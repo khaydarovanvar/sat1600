@@ -4963,5 +4963,9 @@
  "ie_tu_note": "AI xato qilishi mumkin. Bu yerda u ishlaringizni baholamaydi: ball uchun Writing Studio va Speaking Practice’dan foydalaning. Har bir javob bitta AI xabari hisoblanadi.",
  "ie_q_hub": "Strategiya va asosiy ko‘nikmalar",
  "ie_q_mock": "Vaqtli IELTS testlari",
- "ie_q_an": "Ball o‘sishini kuzating"
+ "ie_q_an": "Ball o‘sishini kuzating",
+ "pq_ai": "AI repetitor",
+ "pq_hide": "Yashirish",
+ "pq_tools": "Asboblar paneli",
+ "pq_ask_ai": "Bu savol haqida AI repetitordan so‘rash"
 }
