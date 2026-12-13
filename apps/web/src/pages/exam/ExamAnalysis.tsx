@@ -48,10 +48,10 @@ export default function ExamAnalysis() {
 
   const Evidence = (
     <Card className="min-w-0">
-      <CardHeader><CardTitle className="flex items-center gap-2"><ShieldCheck className="size-5 text-green" />{t("an_evidence")}</CardTitle><p className="text-sm text-ink-2">{t("an_evidence_d")}</p></CardHeader>
+      <CardHeader><CardTitle className="flex items-center gap-2"><ShieldCheck className="size-5 text-green-ink" />{t("an_evidence")}</CardTitle><p className="text-sm text-ink-2">{t("an_evidence_d")}</p></CardHeader>
       <CardContent>
         <ul className="grid gap-2 text-sm">
-          {[[<ClipboardList key="a" className="text-ink-2" />, "an_total", T.n], [<CheckCircle2 key="b" className="text-green" />, "correct", `${T.ok} (${pct(T.ok / T.n)})`],
+          {[[<ClipboardList key="a" className="text-ink-2" />, "an_total", T.n], [<CheckCircle2 key="b" className="text-green-ink" />, "correct", `${T.ok} (${pct(T.ok / T.n)})`],
             [<XCircle key="c" className="text-err" />, "incorrect", `${T.bad} (${pct(T.bad / T.n)})`], [<Circle key="d" className="text-ink-2" />, "rs_unanswered", `${T.un} (${pct(T.un / T.n)})`],
             [<Clock key="e" className="text-ink-2" />, "an_avg_q", sec(T.avg)], [<Flag key="f" className="text-gold" />, "an_changed", T.changed]].map(([ic, k, v]) => (
             <li key={k as string} className="flex items-center gap-2.5 [&_svg]:size-4"><span aria-hidden>{ic}</span><span className="flex-1">{t(k as string)}</span><b>{v as string}</b></li>
@@ -84,7 +84,7 @@ export default function ExamAnalysis() {
           <div className="grid min-w-0 gap-4 lg:grid-cols-2">{Evidence}{Interp}</div>
           <div className="grid min-w-0 gap-4 lg:grid-cols-3">
             <Card className="min-w-0"><CardHeader><CardTitle>{t("an_strengths")}</CardTitle></CardHeader><CardContent>
-              {rep.strengths.length ? <ul className="grid gap-2 text-sm">{rep.strengths.slice(0, 4).map((d) => <li key={d.id} className="flex items-center gap-2"><CheckCircle2 className="size-4 shrink-0 text-green" /><span className="flex-1">{t("d_" + d.id)}</span><b>{pct(d.acc)}</b><small className="text-ink-2">({d.ok}/{d.n})</small></li>)}</ul>
+              {rep.strengths.length ? <ul className="grid gap-2 text-sm">{rep.strengths.slice(0, 4).map((d) => <li key={d.id} className="flex items-center gap-2"><CheckCircle2 className="size-4 shrink-0 text-green-ink" /><span className="flex-1">{t("d_" + d.id)}</span><b>{pct(d.acc)}</b><small className="text-ink-2">({d.ok}/{d.n})</small></li>)}</ul>
                 : <p className="text-sm text-ink-2">{t("an_no_strengths")}</p>}</CardContent></Card>
             <Card className="min-w-0"><CardHeader><CardTitle>{t("an_priorities")}</CardTitle></CardHeader><CardContent>
               {top.length ? <ol className="grid gap-2 text-sm">{top.map((d, i) => <li key={d.id} className="flex items-center gap-2"><span className="grid size-6 shrink-0 place-items-center rounded-full bg-purple-bg text-xs font-bold text-purple-ink">{i + 1}</span><span className="flex-1">{SKILL[d.id]?.name}</span><b>{pct(d.acc)}</b><small className="text-ink-2">({d.ok}/{d.n})</small></li>)}</ol>
@@ -102,7 +102,7 @@ export default function ExamAnalysis() {
                 <div key={k} className="flex flex-wrap items-center gap-2">
                   {ic}<b className="min-w-[150px]">{t(k === "bad" ? "an_wrong_q" : "an_un_q", { n: list.length })}</b>
                   <span className="flex flex-wrap gap-1.5">{list.slice(0, 8).map((r) => <Link key={r.id} to={qLink(r)} className="rounded-md border border-line px-1.5 py-0.5 text-xs font-semibold hover:border-green">{label(r)}</Link>)}
-                    {list.length > 8 && <Link to={`/exam-question-review${q}&f=${k}`} className="text-xs font-semibold text-green">+{list.length - 8}</Link>}
+                    {list.length > 8 && <Link to={`/exam-question-review${q}&f=${k}`} className="text-xs font-semibold text-green-ink">+{list.length - 8}</Link>}
                     {!list.length && <span className="text-ink-2">—</span>}</span>
                 </div>))}
             </CardContent></Card>
@@ -144,17 +144,17 @@ export default function ExamAnalysis() {
                 <p className="mt-1.5 text-xs text-ink-2">{t("an_pace_split", { a: b("ok"), b: b("slow"), c: b("over") })}</p></div>); })}
           </CardContent></Card>
           <Card className="min-w-0"><CardHeader className="flex-row flex-wrap items-center justify-between gap-3 space-y-0"><CardTitle>{t("an_slowest")}</CardTitle><Button variant="outline" size="sm" asChild><Link to={`/time-analysis${q}`}>{t("tm_t")}<ArrowRight /></Link></Button></CardHeader><CardContent>
-            {rep.slowest.length ? <ul className="grid gap-2 text-sm">{rep.slowest.map((r) => <li key={r.id} className="flex items-center gap-2"><Link to={qLink(r)} className="w-12 font-bold text-green hover:underline">{label(r)}</Link><span className="flex-1">{SKILL[r.skill]?.name}</span><b>{sec(r.ms)}</b>{r.st === "ok" ? <CheckCircle2 className="size-4 text-green" /> : r.st === "bad" ? <XCircle className="size-4 text-err" /> : <Circle className="size-4 text-ink-2" />}</li>)}</ul>
+            {rep.slowest.length ? <ul className="grid gap-2 text-sm">{rep.slowest.map((r) => <li key={r.id} className="flex items-center gap-2"><Link to={qLink(r)} className="w-12 font-bold text-green-ink hover:underline">{label(r)}</Link><span className="flex-1">{SKILL[r.skill]?.name}</span><b>{sec(r.ms)}</b>{r.st === "ok" ? <CheckCircle2 className="size-4 text-green-ink" /> : r.st === "bad" ? <XCircle className="size-4 text-err" /> : <Circle className="size-4 text-ink-2" />}</li>)}</ul>
               : <p className="text-sm text-ink-2">{t("an_no_time")}</p>}</CardContent></Card>
         </TabsContent>
 
         <TabsContent value="r" className="mt-4">
           <Card className="min-w-0"><CardHeader><CardTitle>{t("an_plan")}</CardTitle></CardHeader><CardContent>
             <ol className="grid gap-3 text-sm">
-              {top.length > 0 && <li className="flex gap-3"><Target className="mt-0.5 size-5 shrink-0 text-green" /><span><b>{t("an_r1", { s: top.map((x) => SKILL[x.id]?.name).join(", ") })}</b><br /><span className="text-ink-2">{t("an_r1_d")}</span></span></li>}
-              {wrong.length > 0 && <li className="flex gap-3"><Lightbulb className="mt-0.5 size-5 shrink-0 text-green" /><span><b>{t("an_r2", { n: wrong.length })}</b><br /><span className="text-ink-2">{t("an_r2_d")}</span></span></li>}
-              {over > 0 && <li className="flex gap-3"><Clock className="mt-0.5 size-5 shrink-0 text-green" /><span><b>{t("an_r3", { n: over })}</b><br /><span className="text-ink-2">{t("an_r3_d")}</span></span></li>}
-              {top[0] && LESSONS.filter((l) => l.skill === top[0].id && !l.soon).slice(0, 1).map((l) => <li key={l.id} className="flex gap-3"><Play className="mt-0.5 size-5 shrink-0 text-green" /><span><b>{t("an_r4")}</b> <Link to={`/lesson/${l.id}`} className="font-semibold text-green hover:underline">{l3(l.title)}</Link></span></li>)}
+              {top.length > 0 && <li className="flex gap-3"><Target className="mt-0.5 size-5 shrink-0 text-green-ink" /><span><b>{t("an_r1", { s: top.map((x) => SKILL[x.id]?.name).join(", ") })}</b><br /><span className="text-ink-2">{t("an_r1_d")}</span></span></li>}
+              {wrong.length > 0 && <li className="flex gap-3"><Lightbulb className="mt-0.5 size-5 shrink-0 text-green-ink" /><span><b>{t("an_r2", { n: wrong.length })}</b><br /><span className="text-ink-2">{t("an_r2_d")}</span></span></li>}
+              {over > 0 && <li className="flex gap-3"><Clock className="mt-0.5 size-5 shrink-0 text-green-ink" /><span><b>{t("an_r3", { n: over })}</b><br /><span className="text-ink-2">{t("an_r3_d")}</span></span></li>}
+              {top[0] && LESSONS.filter((l) => l.skill === top[0].id && !l.soon).slice(0, 1).map((l) => <li key={l.id} className="flex gap-3"><Play className="mt-0.5 size-5 shrink-0 text-green-ink" /><span><b>{t("an_r4")}</b> <Link to={`/lesson/${l.id}`} className="font-semibold text-green-ink hover:underline">{l3(l.title)}</Link></span></li>)}
               {!top.length && !wrong.length && over === 0 && <li className="text-ink-2">{t("an_r_none")}</li>}
             </ol>
           </CardContent></Card>

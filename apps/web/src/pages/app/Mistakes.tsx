@@ -68,7 +68,7 @@ export default function Mistakes() {
               <ul className="grid min-w-[150px] flex-1 gap-1.5 text-sm">{parts.map((p) => <li key={p.l} className="flex items-center gap-2"><span className="size-2.5 shrink-0 rounded-full" style={{ background: p.c }} /><span className="flex-1">{p.l}</span><b>{p.v} ({Math.round((p.v / l.length) * 100)}%)</b></li>)}</ul>
             </CardContent></Card>
           {rep.length > 0 && <Card className="border-warn-line bg-warn-bg"><CardHeader><CardTitle className="[&_svg]:text-gold"><Lightbulb />{t("rec_next")}</CardTitle></CardHeader>
-            <CardContent><CheckList items={rep.map((k) => ({ key: k, icon: <ArrowRight className="text-green" />, body: <TLink to={`/practice?skill=${k}`}>{t("rep_ins", { s: SKILL[k].name, n: byS[k] })}</TLink> }))} /></CardContent></Card>}
+            <CardContent><CheckList items={rep.map((k) => ({ key: k, icon: <ArrowRight className="text-green-ink" />, body: <TLink to={`/practice?skill=${k}`}>{t("rep_ins", { s: SKILL[k].name, n: byS[k] })}</TLink> }))} /></CardContent></Card>}
           <Note className="text-xs">{t("mr_rule")}</Note>
         </div>
         <Card>

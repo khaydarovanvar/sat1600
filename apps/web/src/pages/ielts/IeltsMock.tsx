@@ -37,14 +37,14 @@ export default function IeltsMock() {
       {run && MOCK_BY_ID[run.mock] && (
         <Card className="border-green bg-mint/50">
           <CardContent className="flex flex-wrap items-center gap-3 p-4">
-            <RotateCcw className="size-6 text-green" />
+            <RotateCcw className="size-6 text-green-ink" />
             <div className="min-w-0 flex-1"><b className="block">{t("ie_mk_resume_t")}</b><span className="text-sm text-ink-2">{MOCK_BY_ID[run.mock].title} · {t("ie_mk_sec_of", { a: run.idx + 1, b: run.secs.length })} · {t("ie_sk_" + run.secs[run.idx])}</span></div>
             <Button variant="outline" onClick={() => abandonRun(E)}>{t("ie_mk_discard")}</Button>
             <Button asChild><Link to="/ielts/mock/run">{t("ie_mk_resume")}<ArrowRight /></Link></Button>
           </CardContent>
         </Card>
       )}
-      <div className="grid grid-cols-3 gap-1 rounded-2xl border border-line bg-white p-1" role="tablist" aria-label={t("ie_mk_t")}>
+      <div className="grid grid-cols-3 gap-1 rounded-2xl border border-line bg-surface p-1" role="tablist" aria-label={t("ie_mk_t")}>
         {TABS.map((k) => {
           const I = k === "full" ? Layers : k === "section" ? Clock : BarChart3;
           return <button key={k} role="tab" aria-selected={tab === k} onClick={() => setSp(k === "full" ? {} : { tab: k }, { replace: true })} className={cn("flex items-center justify-center gap-1.5 rounded-xl px-2 py-2.5 text-sm font-bold transition-colors max-sm:text-xs", tab === k ? "bg-green text-white" : "text-ink-2 hover:bg-mint")}><I className="size-4 shrink-0" />{t("ie_mk_tab_" + k)}</button>;
@@ -58,9 +58,9 @@ export default function IeltsMock() {
               <Card key={m.id} className={cn("flex flex-col p-5", m.module === module && "border-green")}>
                 <div className="flex items-start justify-between gap-2"><b className="text-lg">{t(m.module === "general" ? "ie_mk_gt" : "ie_mk_ac")}</b>{m.module === module && <Badge>{t("ie_mk_yours")}</Badge>}</div>
                 <ul className="mt-3 grid flex-1 gap-1.5 text-sm text-ink-2">
-                  <li className="flex gap-2"><CheckCircle2 className="size-4 shrink-0 text-green" />{t(m.module === "general" ? "ie_mk_gt_for" : "ie_mk_ac_for")}</li>
-                  <li className="flex gap-2"><CheckCircle2 className="size-4 shrink-0 text-green" />{t("ie_mk_4secs")}</li>
-                  <li className="flex gap-2"><CheckCircle2 className="size-4 shrink-0 text-green" />{t("ie_mk_len", { n: mins(m, ["listening", "reading", "writing"]) })}</li>
+                  <li className="flex gap-2"><CheckCircle2 className="size-4 shrink-0 text-green-ink" />{t(m.module === "general" ? "ie_mk_gt_for" : "ie_mk_ac_for")}</li>
+                  <li className="flex gap-2"><CheckCircle2 className="size-4 shrink-0 text-green-ink" />{t("ie_mk_4secs")}</li>
+                  <li className="flex gap-2"><CheckCircle2 className="size-4 shrink-0 text-green-ink" />{t("ie_mk_len", { n: mins(m, ["listening", "reading", "writing"]) })}</li>
                 </ul>
                 <Button className="mt-4" onClick={() => begin(m.id, ["listening", "reading", "writing", "speaking"])}><PlayCircle />{t(m.module === "general" ? "ie_mk_start_gt" : "ie_mk_start_ac")}</Button>
               </Card>
@@ -79,7 +79,7 @@ export default function IeltsMock() {
               const m = mine[0], I = SEC_ICON[s], n = Math.round(secLimit(m, s) / 60000);
               return (
                 <Card key={s} className="flex flex-col p-4">
-                  <span className="grid size-11 place-items-center rounded-xl bg-mint text-green"><I className="size-5" /></span>
+                  <span className="grid size-11 place-items-center rounded-xl bg-mint text-green-ink"><I className="size-5" /></span>
                   <b className="mt-3 text-[17px]">{t("ie_sk_" + s)}</b>
                   <span className="flex-1 text-sm text-ink-2">{s === "speaking" ? t("ie_mk_untimed") : t("ie_n_min", { n })}</span>
                   <Button className="mt-3" variant="outline" onClick={() => begin(m.id, [s])}>{t("ie_mk_start_sec")}</Button>
@@ -100,9 +100,9 @@ export default function IeltsMock() {
               const shown = r.secs.length === 4 ? b.overall : r.secs.length === 1 ? b.bands[r.secs[0]] : null;
               return (
                 <Link key={r.id} to={`/ielts/mock/result/${r.id}`} className="flex flex-wrap items-center gap-3 rounded-xl border border-line p-3 hover:bg-mint/40">
-                  <BarChart3 className="size-5 text-green" />
+                  <BarChart3 className="size-5 text-green-ink" />
                   <div className="min-w-0 flex-1"><b className="block truncate">{m ? t(m.module === "general" ? "ie_mk_gt" : "ie_mk_ac") : r.mock}</b><span className="text-sm text-ink-2">{date(r.at)} · {r.secs.length === 4 ? t("ie_mk_full") : r.secs.map((s) => t("ie_sk_" + s)).join(", ")}</span></div>
-                  <span className={cn("rounded-lg px-2.5 py-1 font-display text-lg font-bold", shown != null ? "bg-warn-bg text-[#8a5a00]" : "bg-canvas text-ink-2 text-sm")}>{shown != null ? fmtBand(shown) : t("ie_mk_pending")}</span>
+                  <span className={cn("rounded-lg px-2.5 py-1 font-display text-lg font-bold", shown != null ? "bg-warn-bg text-gold-ink" : "bg-canvas text-ink-2 text-sm")}>{shown != null ? fmtBand(shown) : t("ie_mk_pending")}</span>
                 </Link>
               );
             })}
@@ -131,10 +131,10 @@ function Format() {
       <CardContent className="grid grid-cols-2 gap-3 md:grid-cols-5">
         {REAL_FORMAT.map((f) => { const I = SEC_ICON[f.s]; return (
           <div key={f.s} className="grid justify-items-center gap-1 rounded-xl border border-line p-3 text-center">
-            <I className="size-6 text-green" /><b>{t("ie_sk_" + f.s)}</b><span className="text-sm font-semibold text-green">{t("ie_n_min", { n: f.min })}</span><span className="text-xs text-ink-2">{f.parts}</span>
+            <I className="size-6 text-green-ink" /><b>{t("ie_sk_" + f.s)}</b><span className="text-sm font-semibold text-green-ink">{t("ie_n_min", { n: f.min })}</span><span className="text-xs text-ink-2">{f.parts}</span>
           </div>
         ); })}
-        <div className="col-span-2 grid place-items-center gap-1 rounded-xl bg-warn-bg p-3 text-center md:col-span-1"><Clock className="size-6 text-[#8a5a00]" /><b className="text-sm">{t("ie_mk_total")}</b><span className="font-display text-lg font-bold">{t("ie_mk_total_v")}</span></div>
+        <div className="col-span-2 grid place-items-center gap-1 rounded-xl bg-warn-bg p-3 text-center md:col-span-1"><Clock className="size-6 text-gold-ink" /><b className="text-sm">{t("ie_mk_total")}</b><span className="font-display text-lg font-bold">{t("ie_mk_total_v")}</span></div>
       </CardContent>
     </Card>
   );
@@ -148,7 +148,7 @@ function BeforeStart() {
         <div>
           <b className="text-lg">{t("ie_mk_before")}</b>
           <ul className="mt-2 grid gap-1.5 text-sm">
-            {["ie_mk_b1", "ie_mk_b2", "ie_mk_b3", "ie_mk_b4"].map((k) => <li key={k} className="flex gap-2"><CheckCircle2 className="size-4 shrink-0 text-green" />{t(k)}</li>)}
+            {["ie_mk_b1", "ie_mk_b2", "ie_mk_b3", "ie_mk_b4"].map((k) => <li key={k} className="flex gap-2"><CheckCircle2 className="size-4 shrink-0 text-green-ink" />{t(k)}</li>)}
           </ul>
         </div>
         <img src="./assets/m-ie-mock.webp" alt="" className="h-36 w-auto justify-self-center max-sm:hidden" />

@@ -46,7 +46,7 @@ export default function AdminRoles() {
   return (
     <Guard perm="staff.view">
       <AdminHead title={t("rp_t")} sub={t("rp_s")} crumb={t("adn_roles")} />
-      <div role="tablist" aria-label={t("su_role")} className="flex max-w-full flex-wrap gap-1.5 rounded-xl border border-line bg-white p-1.5">
+      <div role="tablist" aria-label={t("su_role")} className="flex max-w-full flex-wrap gap-1.5 rounded-xl border border-line bg-surface p-1.5">
         {ROLES.map((x) => <button key={x} type="button" role="tab" aria-selected={x === r} onClick={() => pickRole(x)}
           className={cn("rounded-lg px-3 py-1.5 text-sm font-semibold", x === r ? "bg-green text-white" : "text-ink hover:bg-mint")}>{t("adm_r_" + x)}</button>)}
       </div>
@@ -73,7 +73,7 @@ export default function AdminRoles() {
                             <button type="button" role="checkbox" aria-checked={on} disabled={lock} onClick={() => setDraft(togglePerm(draft, p, !on))}
                               aria-label={`${label(p)}: ${t("rp_a_" + a)}`} title={!ro && lock ? t("rp_b_escalate") : label(p)}
                               className={cn("mx-auto grid size-7 place-items-center rounded-full border-2 transition-colors disabled:cursor-not-allowed",
-                                on ? "border-green bg-green text-white" : "border-line-2 bg-white text-transparent hover:border-green", lock && !on && "opacity-40",
+                                on ? "border-green bg-green text-white" : "border-line-2 bg-surface text-transparent hover:border-green", lock && !on && "opacity-40",
                                 (added.includes(p) || removed.includes(p)) && "ring-2 ring-gold ring-offset-1")}>
                               <Check className="size-4" strokeWidth={3} />
                             </button>
@@ -94,17 +94,17 @@ export default function AdminRoles() {
 
         <div className="grid min-w-0 gap-4">
           <Card><CardContent className="grid gap-3 p-5">
-            <div className="flex items-center gap-2"><Users className="size-5 text-green" /><b className="text-lg">{t("rp_role_x", { r: t("adm_r_" + r) })}</b></div>
+            <div className="flex items-center gap-2"><Users className="size-5 text-green-ink" /><b className="text-lg">{t("rp_role_x", { r: t("adm_r_" + r) })}</b></div>
             <p className="text-sm text-ink-2">{t("rp_desc_" + r)}</p>
             <p className="text-sm">{t("rp_users", { n: users })}</p>
             <b className="mt-1 text-sm">{t("rp_effective")}{dirty && <Badge variant="warn" className="ml-2">{t("rp_unsaved")}</Badge>}</b>
             <ul className="grid gap-1.5 text-sm">{summary.map((x) => (
-              <li key={x.g} className="flex items-start gap-2">{x.n ? <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-green" /> : <Minus className="mt-0.5 size-4 shrink-0 text-ink-2" />}
+              <li key={x.g} className="flex items-start gap-2">{x.n ? <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-green-ink" /> : <Minus className="mt-0.5 size-4 shrink-0 text-ink-2" />}
                 <span><b>{t("rp_g_" + x.g)}</b>: <span className="text-ink-2">{x.n ? x.txt : t("rp_no_access")}</span></span></li>))}</ul>
             {dirty && <Note tone="warn"><AlertTriangle className="mr-1 inline size-4" />{t("rp_affects", { n: users })}</Note>}
           </CardContent></Card>
           <Card><CardContent className="grid gap-2 p-5 text-sm">
-            <b className="flex items-center gap-2"><ShieldCheck className="size-5 text-green" />{t("rp_safety")}</b>
+            <b className="flex items-center gap-2"><ShieldCheck className="size-5 text-green-ink" />{t("rp_safety")}</b>
             <ul className="grid list-disc gap-1 pl-5 text-ink-2"><li>{t("rp_rule_super")}</li><li>{t("rp_rule_own")}</li><li>{t("rp_rule_escalate")}</li><li>{t("rp_rule_server")}</li></ul>
           </CardContent></Card>
         </div>
@@ -114,7 +114,7 @@ export default function AdminRoles() {
         <DialogContent>
           <DialogHeader><DialogTitle>{t(dlg === "reset" ? "rp_reset_t" : "rp_save_t", { r: t("adm_r_" + r) })}</DialogTitle><DialogDescription>{t("rp_affects", { n: users })}</DialogDescription></DialogHeader>
           {dlg === "save" ? <div className="grid gap-2 text-sm">
-            {added.length > 0 && <p><b className="text-green">{t("rp_adding")}</b> {added.map(label).join(", ")}</p>}
+            {added.length > 0 && <p><b className="text-green-ink">{t("rp_adding")}</b> {added.map(label).join(", ")}</p>}
             {removed.length > 0 && <p><b className="text-err">{t("rp_removing")}</b> {removed.map(label).join(", ")}</p>}
           </div> : <p className="text-sm">{t("rp_reset_d", { n: PERMS[r].length })}</p>}
           <div className="grid gap-1.5"><Label htmlFor="rpwhy">{t("as_reason")}</Label>

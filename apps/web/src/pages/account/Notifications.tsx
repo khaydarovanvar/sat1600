@@ -74,7 +74,7 @@ export default function Notifications() {
                 <li key={n.id} className={cn("flex items-start gap-3 border-b border-line px-4 py-4 last:border-0 max-sm:flex-wrap", !r && "bg-mint/30")}>
                   <Checkbox checked={!!sel[n.id]} onCheckedChange={(v) => setSel({ ...sel, [n.id]: !!v })} aria-label={t("nt_select", { x: tx.title })} className="mt-2.5" />
                   <span className={cn("grid size-10 shrink-0 place-items-center rounded-xl [&_svg]:size-5",
-                    n.cat === "mock" ? "bg-purple-bg text-purple" : n.cat === "account" ? "bg-warn-bg text-gold" : n.cat === "billing" ? "bg-err-bg text-err" : "bg-mint text-green")} aria-hidden>
+                    n.cat === "mock" ? "bg-purple-bg text-purple" : n.cat === "account" ? "bg-warn-bg text-gold" : n.cat === "billing" ? "bg-err-bg text-err" : "bg-mint text-green-ink")} aria-hidden>
                     {n.cat === "billing" ? <CreditCard /> : ICON[n.key]}
                   </span>
                   <div className="min-w-0 flex-1">

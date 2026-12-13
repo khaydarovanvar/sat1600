@@ -1,4 +1,5 @@
 import { useEffect, useState, type FormEvent, type ReactNode } from "react";
+import { ThemeToggle } from "@/components/ThemeToggle";
 import { Link, Navigate, useLocation, useNavigate } from "react-router-dom";
 import { ArrowLeft, ArrowRight, BarChart3, BookOpen, Check, CheckCircle2, Eye, EyeOff, Info, Lock, Mail, ShieldCheck, Target, User, X } from "lucide-react";
 import { okEmail, pwRules, type Lang } from "@sat1600/shared";
@@ -22,8 +23,8 @@ function Stepper({ step }: { step: 1 | 2 | 3 }) {
   return (
     <ol aria-label="Sign-up progress" className="flex flex-wrap items-center gap-2 text-sm font-semibold">
       {["st_lang", "st_acc", "st_prof"].map((k, i) => (
-        <li key={k} aria-current={i + 1 === step ? "step" : undefined} className={cn("flex items-center gap-2", i + 1 === step ? "text-deep" : "text-ink-2")}>
-          <span className={cn("grid size-7 place-items-center rounded-full border-[1.5px] text-xs", i + 1 < step ? "border-green bg-green text-white" : i + 1 === step ? "border-green text-green" : "border-line-2")}>
+        <li key={k} aria-current={i + 1 === step ? "step" : undefined} className={cn("flex items-center gap-2", i + 1 === step ? "text-deep-ink" : "text-ink-2")}>
+          <span className={cn("grid size-7 place-items-center rounded-full border-[1.5px] text-xs", i + 1 < step ? "border-green bg-green text-white" : i + 1 === step ? "border-green text-green-ink" : "border-line-2")}>
             {i + 1 < step ? <Check className="size-3.5" /> : i + 1}
           </span>{t(k)}{i < 2 && <span className="mx-1 h-px w-6 bg-line-2" aria-hidden />}
         </li>
@@ -44,7 +45,7 @@ export function LanguagePage() {
   const pick = (l: Lang) => { setLang(l); setCt(l); };
   return (
     <main className="grid min-h-dvh place-items-center bg-gradient-to-b from-mint to-canvas p-4">
-      <div className="w-full max-w-[720px] rounded-[24px] border border-line bg-white p-8 shadow-lift max-sm:p-5">
+      <div className="w-full max-w-[720px] rounded-[24px] border border-line bg-surface p-8 shadow-lift max-sm:p-5">
         <div className="flex flex-wrap items-center justify-between gap-4"><Logo /><Stepper step={1} /></div>
         <h1 className="mt-7 text-3xl font-extrabold">{t("lang_t")}</h1>
         <p className="mt-1 text-ink-2">{t("lang_s1")}<br />{t("lang_s2")}</p>
@@ -88,14 +89,14 @@ export function LanguagePage() {
 function AuthFrame({ side, mascot, children }: { side: ReactNode; mascot: string; children: ReactNode }) {
   return (
     <main className="grid min-h-dvh place-items-center bg-gradient-to-b from-mint to-canvas p-4 max-sm:p-0">
-      <div className="grid w-full max-w-[1040px] overflow-hidden rounded-[24px] border border-line bg-white shadow-lift md:grid-cols-[minmax(0,.9fr)_minmax(0,1.1fr)] max-sm:rounded-none max-sm:border-0">
+      <div className="grid w-full max-w-[1040px] overflow-hidden rounded-[24px] border border-line bg-surface shadow-lift md:grid-cols-[minmax(0,.9fr)_minmax(0,1.1fr)] max-sm:rounded-none max-sm:border-0">
         <aside className="relative flex flex-col gap-4 overflow-hidden bg-deep p-8 text-white max-md:hidden">
           <Logo className="text-white [&_span]:text-white" />
           {side}
           <Mascot name={mascot} className="mt-auto h-[250px] w-auto self-center" />
         </aside>
         <section className="p-8 max-sm:p-5">
-          <div className="flex items-center justify-between md:justify-end"><Logo className="md:hidden" /><LanguageMenu /></div>
+          <div className="flex items-center justify-between md:justify-end"><Logo className="md:hidden" /><div className="flex items-center gap-1"><ThemeToggle /><LanguageMenu /></div></div>
           {children}
         </section>
       </div>
@@ -158,7 +159,7 @@ function Sso({ admin, onDone }: { admin?: boolean; onDone?: () => void }) {
         <Button type="button" variant="outline" disabled={!!busy} onClick={() => void google()}>{G}{busy === "google" ? t("busy") : t("google")}</Button>
         <Button type="button" variant="outline" disabled={!!busy} onClick={() => void telegram()}>{TG}{busy === "telegram" ? t("busy") : t("telegram")}</Button>
       </div>
-      {note && <p role="status" className="mt-3 flex gap-2 rounded-xl bg-mint p-3 text-sm"><Info className="mt-0.5 size-4 shrink-0 text-green" />{note}</p>}
+      {note && <p role="status" className="mt-3 flex gap-2 rounded-xl bg-mint p-3 text-sm"><Info className="mt-0.5 size-4 shrink-0 text-green-ink" />{note}</p>}
     </>
   );
 }
@@ -170,7 +171,7 @@ function FormError({ text }: { text: string }) {
 function PreviewNotice({ text, to, label }: { text: string; to?: string; label?: string }) {
   return (
     <div role="status" className="mt-4 flex gap-2.5 rounded-xl border border-mint-2 bg-mint p-3.5 text-sm">
-      <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-green" />
+      <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-green-ink" />
       <div>{text}{to && <><br /><Link to={to} className="mt-1.5 inline-block font-semibold">{label} →</Link></>}</div>
     </div>
   );
@@ -228,7 +229,7 @@ export function Register() {
         </Field>
         <ul className="mt-2 grid gap-1 text-sm" aria-live="polite">
           {["r1", "r2", "r3"].map((k, i) => (
-            <li key={k} className={cn("flex items-center gap-2", rules[i] ? "text-green" : "text-ink-2")}>
+            <li key={k} className={cn("flex items-center gap-2", rules[i] ? "text-green-ink" : "text-ink-2")}>
               {rules[i] ? <Check className="size-4" /> : <X className="size-4" />}{t(k)}<span className="sr-only">{rules[i] ? "✓" : ""}</span>
             </li>
           ))}
@@ -386,7 +387,7 @@ export function ResetPassword() {
             </Field>
             <ul className="mt-2 grid gap-1 text-sm" aria-live="polite">
               {["r1", "r2", "r3"].map((k, i) => (
-                <li key={k} className={cn("flex items-center gap-2", rules[i] ? "text-green" : "text-ink-2")}>{rules[i] ? <Check className="size-4" /> : <X className="size-4" />}{t(k)}</li>
+                <li key={k} className={cn("flex items-center gap-2", rules[i] ? "text-green-ink" : "text-ink-2")}>{rules[i] ? <Check className="size-4" /> : <X className="size-4" />}{t(k)}</li>
               ))}
             </ul>
             <Field id="npw2" label={t("npw_conf")} icon={<Lock />} error={err.npw2}>

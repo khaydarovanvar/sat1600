@@ -1,4 +1,5 @@
 /* Role-aware admin shell: dark-green header, collapsible sidebar, sample-data banner and permission guard. */
+import { ThemeToggle } from "@/components/ThemeToggle";
 import { useEffect, useState, type ReactNode } from "react";
 import { Link, Outlet, useLocation, useNavigate } from "react-router-dom";
 import { accountLabel, cloudOn, signOut, useCloud } from "@/lib/cloud";
@@ -136,14 +137,14 @@ export function AdminShell() {
   const setRole = (r: AdminRole) => { const s = adminState(E); s.role = r; saveAdmin(E, s); toast.success(t("adm_role_set", { r: t("adm_r_" + r) })); };
   return (
     <div className="min-h-dvh bg-canvas">
-      <a href="#main" className="sr-only-focusable fixed left-3 top-3 z-[60] rounded-lg bg-white px-3 py-2 shadow-lift">Skip to content</a>
+      <a href="#main" className="sr-only-focusable fixed left-3 top-3 z-[60] rounded-lg bg-surface px-3 py-2 shadow-lift">Skip to content</a>
       <header className="sticky top-0 z-40 flex h-[64px] items-center gap-3 bg-deep px-5 text-white max-md:gap-2 max-md:px-3">
         <Button variant="ghost" size="icon" className="text-white hover:bg-white/10 hover:text-white lg:hidden" aria-label={t("menu")} aria-expanded={drawer} onClick={() => setDrawer(true)}><Menu /></Button>
         <Button variant="ghost" size="icon" className="text-white hover:bg-white/10 hover:text-white max-lg:hidden" aria-label={t("collapse")} aria-pressed={mini} onClick={() => { setMini(!mini); kv.set("admmin", !mini); }}>
           {mini ? <PanelLeftOpen /> : <PanelLeftClose />}
         </Button>
         <Link to="/admin" className="flex items-center gap-2 text-white no-underline">
-          <img src="assets/logo.webp" alt="" className="size-9 rounded-lg bg-white object-contain p-0.5" />
+          <img src="assets/logo.webp" alt="" className="size-9 rounded-lg bg-surface object-contain p-0.5" />
           <b className="font-display text-lg max-sm:hidden">SAT1600</b>
           <span className="rounded-md bg-white/15 px-2 py-0.5 text-xs font-bold uppercase tracking-wide max-sm:hidden">{t("adm_admin")}</span>
         </Link>
@@ -155,6 +156,7 @@ export function AdminShell() {
                 <SelectContent>{ROLES.map((r) => <SelectItem key={r} value={r}>{t("adm_r_" + r)}</SelectItem>)}</SelectContent>
               </Select>
             : <span className="rounded-lg bg-white/10 px-3 py-1.5 text-sm font-semibold">{t("adm_r_" + a.role)}</span>}
+          <ThemeToggle onDark />
           <LanguageMenu className="text-white hover:bg-white/10 hover:text-white" />
           <Button variant="ghost" size="sm" className="text-white hover:bg-white/10 hover:text-white max-md:hidden" asChild><Link to="/dashboard"><ArrowLeft />{t("adm_student_app")}</Link></Button>
           {cloudOn && cloud.session && <Button variant="ghost" size="icon" className="text-white hover:bg-white/10 hover:text-white" title={`${accountLabel(cloud.session)} · ${t("signout")}`} aria-label={t("signout")}
@@ -169,11 +171,11 @@ export function AdminShell() {
           <DialogTitle className="sr-only">{t("menu")}</DialogTitle>
           <div className="flex h-[64px] items-center gap-2 bg-deep px-4 font-display text-lg font-bold text-white">SAT1600 <span className="rounded-md bg-white/15 px-2 py-0.5 text-xs uppercase">{t("adm_admin")}</span></div>
           <Side onNav={() => setDrawer(false)} />
-          <div className="border-t border-line p-3"><Link to="/dashboard" className="flex items-center gap-2 px-3 py-2 text-sm font-semibold text-green"><ArrowLeft className="size-4" />{t("adm_student_app")}</Link></div>
+          <div className="border-t border-line p-3"><Link to="/dashboard" className="flex items-center gap-2 px-3 py-2 text-sm font-semibold text-green-ink"><ArrowLeft className="size-4" />{t("adm_student_app")}</Link></div>
         </SheetContent>
       </Dialog>
       <div className={cn("grid lg:grid-cols-[232px_minmax(0,1fr)]", mini && "lg:grid-cols-[72px_minmax(0,1fr)]")}>
-        <aside className="sticky top-[64px] h-[calc(100dvh-64px)] overflow-y-auto border-r border-line bg-white max-lg:hidden"><Side mini={mini} /></aside>
+        <aside className="sticky top-[64px] h-[calc(100dvh-64px)] overflow-y-auto border-r border-line bg-surface max-lg:hidden"><Side mini={mini} /></aside>
         <main id="main" className="min-w-0 px-7 pb-16 pt-6 max-md:px-4">
           <div className="mx-auto flex max-w-[1320px] flex-col gap-5"><Outlet /></div>
         </main>
@@ -188,7 +190,7 @@ export function AdminHead({ title, sub, crumb, children }: { title: string; sub?
   return (
     <div className="flex flex-wrap items-end justify-between gap-4">
       <div className="min-w-0">
-        <nav aria-label={t("adm_crumbs")} className="mb-1 text-xs font-semibold text-ink-2"><Link to="/admin" className="text-ink-2 hover:text-green">{t("adm_admin")}</Link>{crumb && <> / <span>{crumb}</span></>}</nav>
+        <nav aria-label={t("adm_crumbs")} className="mb-1 text-xs font-semibold text-ink-2"><Link to="/admin" className="text-ink-2 hover:text-green-ink">{t("adm_admin")}</Link>{crumb && <> / <span>{crumb}</span></>}</nav>
         <h1 className="text-[clamp(24px,2.4vw,30px)] font-extrabold leading-tight">{title}</h1>
         {sub && <p className="mt-1 text-ink-2">{sub}</p>}
       </div>

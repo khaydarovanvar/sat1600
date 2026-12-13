@@ -48,12 +48,12 @@ export default function Planner() {
             const d = new Date(ws); d.setDate(ws.getDate() + i); const k = dkey(d), dt = tasks.filter((x) => x.date === k);
             return (
               <div key={k} className={cn("flex gap-4 px-5 py-4 max-sm:flex-col max-sm:gap-2", k === tk && "bg-mint/50")}>
-                <div className="w-20 shrink-0"><b className={cn(k === tk && "text-green")}>{fD(d, { weekday: "short" })}</b><small className="block text-ink-2">{fD(d, { month: "short", day: "numeric" })}</small></div>
+                <div className="w-20 shrink-0"><b className={cn(k === tk && "text-green-ink")}>{fD(d, { weekday: "short" })}</b><small className="block text-ink-2">{fD(d, { month: "short", day: "numeric" })}</small></div>
                 <div className="grid min-w-0 flex-1 gap-2">
                   {dt.length ? dt.map((x) => (
-                    <div key={x.id} className={cn("flex items-center gap-3 rounded-xl border border-line bg-white px-3 py-2.5", x.done && "opacity-60")}>
+                    <div key={x.id} className={cn("flex items-center gap-3 rounded-xl border border-line bg-surface px-3 py-2.5", x.done && "opacity-60")}>
                       <IconBox size="sm" tone={tone(x.sub)}>{subIcon(x.sub)}</IconBox>
-                      <div className="min-w-0 flex-1"><Link to={href(x)} className={cn("block truncate text-sm font-semibold hover:text-green", x.done && "line-through")}>{ttl(x)}</Link>
+                      <div className="min-w-0 flex-1"><Link to={href(x)} className={cn("block truncate text-sm font-semibold hover:text-green-ink", x.done && "line-through")}>{ttl(x)}</Link>
                         <small className="flex items-center gap-1 text-ink-2"><Clock className="size-3" />{t("min_short", { n: x.min })} · {x.sub === "both" ? t("both") : t(x.sub === "math" ? "math" : "rw_long")}</small></div>
                       <Popover><PopoverTrigger asChild><Button variant="ghost" size="icon-sm" aria-label={t("reschedule")}><Calendar /></Button></PopoverTrigger>
                         <PopoverContent className="w-60"><Label htmlFor={"mv-" + x.id} className="text-xs">{t("move_to")}</Label><Input id={"mv-" + x.id} type="date" className="mt-1.5" defaultValue={x.date} onChange={(e) => move(x.id, e.target.value)} /></PopoverContent></Popover>
@@ -94,7 +94,7 @@ export default function Planner() {
               <div key={k} className={cn("min-h-[88px] rounded-lg border border-line p-1.5", d.getMonth() !== m0.getMonth() && "bg-canvas opacity-60", k === tk && "border-green ring-1 ring-green")}>
                 <b className="text-xs">{d.getDate()}</b>
                 <div className="mt-1 grid gap-1">{x.map((y) => <span key={y.id} title={ttl(y)} className={cn("truncate rounded px-1.5 py-0.5 text-[11px] font-semibold",
-                  y.sub === "math" ? "bg-mint text-deep" : y.sub === "rw" ? "bg-purple-bg text-purple-ink" : "bg-warn-bg text-warn-ink", y.done && "line-through opacity-60")}>{ttl(y)}</span>)}</div>
+                  y.sub === "math" ? "bg-mint text-deep-ink" : y.sub === "rw" ? "bg-purple-bg text-purple-ink" : "bg-warn-bg text-warn-ink", y.done && "line-through opacity-60")}>{ttl(y)}</span>)}</div>
               </div>); })}
         </div>
       </Card>

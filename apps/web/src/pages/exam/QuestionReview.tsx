@@ -21,7 +21,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { cn } from "@/lib/utils";
 
 type F = "all" | "ok" | "bad" | "un" | "mk";
-const ST_ICON = { ok: <CheckCircle2 className="size-4 text-green" />, bad: <XCircle className="size-4 text-err" />, un: <Circle className="size-4 text-ink-2" /> };
+const ST_ICON = { ok: <CheckCircle2 className="size-4 text-green-ink" />, bad: <XCircle className="size-4 text-err" />, un: <Circle className="size-4 text-ink-2" /> };
 
 export default function QuestionReview() {
   const { t, l3, lang } = useT();
@@ -64,7 +64,7 @@ export default function QuestionReview() {
 
   return (
     <>
-      <Link to={`/exam-results?id=${R.id}`} className="flex w-fit items-center gap-1.5 text-sm font-semibold text-ink-2 hover:text-green"><ArrowLeft className="size-4" />{t("qr_back")}</Link>
+      <Link to={`/exam-results?id=${R.id}`} className="flex w-fit items-center gap-1.5 text-sm font-semibold text-ink-2 hover:text-green-ink"><ArrowLeft className="size-4" />{t("qr_back")}</Link>
       <div><h1 className="text-[clamp(26px,2.6vw,34px)] font-extrabold leading-tight">{t("qr_t")}</h1><p className="mt-1.5 text-ink-2">{t("qr_s")}</p></div>
       <div className="grid min-w-0 items-start gap-4 lg:grid-cols-[260px_minmax(0,1fr)] 2xl:grid-cols-[260px_minmax(0,1fr)_400px]">
         {/* Navigator */}
@@ -72,7 +72,7 @@ export default function QuestionReview() {
           <div className="flex flex-wrap gap-1 p-1" role="group" aria-label={t("qr_filter")}>
             {(["all", "ok", "bad", "un", "mk"] as F[]).map((k) => (
               <button key={k} type="button" aria-pressed={f === k} onClick={() => go({ f: k, q: rep.rows.find((r) => k === "all" || (k === "mk" ? r.mk : r.st === k))?.id })}
-                className={cn("rounded-lg px-2.5 py-1 text-xs font-semibold", f === k ? "bg-green text-white" : "bg-canvas text-ink-2 hover:text-green")}>{t("qr_f_" + k)} ({cnt(k)})</button>
+                className={cn("rounded-lg px-2.5 py-1 text-xs font-semibold", f === k ? "bg-green text-white" : "bg-canvas text-ink-2 hover:text-green-ink")}>{t("qr_f_" + k)} ({cnt(k)})</button>
             ))}
           </div>
           {list.length ? <ul className="mt-2 grid max-h-[560px] gap-0.5 overflow-y-auto">
@@ -97,8 +97,8 @@ export default function QuestionReview() {
             <QuestionBody key={cur.id} q={q} name={"qr" + cur.id} value={cur.ch} reveal={ok} />
             <div className="mt-4 grid grid-cols-3 gap-3 rounded-xl border border-line p-3 text-sm max-sm:grid-cols-1">
               <div><small className="block text-xs text-ink-2">{t("your_ans")}</small><b>{cur.ch != null ? LETTERS[cur.ch] : t("qr_blank")}</b></div>
-              <div><small className="block text-xs text-ink-2">{t("qr_correct")}</small><b className="text-green">{ok ? LETTERS[q.answer] : "—"}</b></div>
-              <div><small className="block text-xs text-ink-2">{t("qr_result")}</small><b className={cn("flex items-center gap-1.5", cur.st === "ok" ? "text-green" : cur.st === "bad" ? "text-err" : "text-ink-2")}>{ST_ICON[cur.st]}{t("qr_st_" + cur.st)}</b></div>
+              <div><small className="block text-xs text-ink-2">{t("qr_correct")}</small><b className="text-green-ink">{ok ? LETTERS[q.answer] : "—"}</b></div>
+              <div><small className="block text-xs text-ink-2">{t("qr_result")}</small><b className={cn("flex items-center gap-1.5", cur.st === "ok" ? "text-green-ink" : cur.st === "bad" ? "text-err" : "text-ink-2")}>{ST_ICON[cur.st]}{t("qr_st_" + cur.st)}</b></div>
             </div>
             <p className="mt-2 text-xs text-ink-2">{t("qr_time", { t: cur.ms ? fmtClock(cur.ms / 1000) : "—" })}{cur.chg > 0 && ` · ${t("qr_changed", { n: cur.chg })}`}</p>
             {cur.st === "bad" && (
@@ -108,7 +108,7 @@ export default function QuestionReview() {
             )}
             {ok ? (
               <div className="mt-4 rounded-xl border border-green/30 bg-mint/50 p-4 text-sm">
-                <b className="flex items-center gap-2"><CheckCircle2 className="size-4 text-green" />{t("qr_verified")}</b>
+                <b className="flex items-center gap-2"><CheckCircle2 className="size-4 text-green-ink" />{t("qr_verified")}</b>
                 <MathText as="p" text={q.steps[q.steps.length - 1]} className="mt-1" />
                 <p className="mt-2 text-xs text-ink-2">{t("qr_source", { id: q.id })}</p>
               </div>

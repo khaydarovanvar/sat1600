@@ -93,12 +93,12 @@ export default function AdminAnalytics() {
 
         <TabsContent value="overview" className="mt-4 grid gap-4">
           <div className="grid min-w-0 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6">
-            <Kpi kind="sample" icon={<UserPlus />} label={t("adm_k_reg")} value={reg.toLocaleString()} sub={<span className={reg >= regPrev ? "text-green" : "text-err"}>{t("adm_vs_prev", { c: chg(reg, regPrev) })}</span>} />
+            <Kpi kind="sample" icon={<UserPlus />} label={t("adm_k_reg")} value={reg.toLocaleString()} sub={<span className={reg >= regPrev ? "text-green-ink" : "text-err"}>{t("adm_vs_prev", { c: chg(reg, regPrev) })}</span>} />
             <Kpi kind="sample" icon={<Users />} label={t("adm_k_active")} value={active.toLocaleString()} sub={t("adm_k_active_d", { n: R })} />
             <Kpi kind="sample" icon={<BookOpenCheck />} label={t("aa_k_comp")} value={fmt(pct(comp.done, learners.length))} sub={t("aa_k_comp_d", { n: live })} />
             <Kpi kind="sample" icon={<Target />} label={t("aa_k_acc")} value={fmt(acc(learners))} sub={t(sub === "all" ? "aa_both" : sub)} />
-            <Kpi kind="sample" icon={<ClipboardList />} label={t("aa_k_mocks")} value={mocks.length.toLocaleString()} sub={<span className={mocks.length >= mocksPrev.length ? "text-green" : "text-err"}>{t("adm_vs_prev", { c: chg(mocks.length, mocksPrev.length) })}</span>} />
-            <div className="min-w-0 rounded-2xl border border-dashed border-line-2 bg-white p-4">
+            <Kpi kind="sample" icon={<ClipboardList />} label={t("aa_k_mocks")} value={mocks.length.toLocaleString()} sub={<span className={mocks.length >= mocksPrev.length ? "text-green-ink" : "text-err"}>{t("adm_vs_prev", { c: chg(mocks.length, mocksPrev.length) })}</span>} />
+            <div className="min-w-0 rounded-2xl border border-dashed border-line-2 bg-surface p-4">
               <span className="grid size-10 place-items-center rounded-xl bg-muted text-ink-2"><Wallet className="size-5" /></span>
               <b className="mt-3 block font-display text-[26px] font-extrabold leading-tight text-ink-2">—</b>
               <span className="text-sm font-semibold text-ink-2">{t("aa_k_rev")}</span><small className="mt-0.5 block text-xs text-ink-2">{t("aa_rev_off")}</small>
@@ -123,7 +123,7 @@ export default function AdminAnalytics() {
               {[["aa_r_reg", C.filter((r) => r.s.joined >= now - 6 * DAY).length], ["aa_r_active", learners.filter((r) => r.s.last >= now - 6 * DAY).length], ["aa_r_mocks", mocksIn(now - 6 * DAY, now + DAY).length]].map(([k, v]) => (
                 <li key={k as string} className="flex items-center justify-between gap-3 border-b border-line pb-2 last:border-0"><span>{t(k as string)}</span><b>{(v as number).toLocaleString()}</b></li>))}
             </ul></CardContent></Card>
-            <Card className="min-w-0 border-green/30 bg-mint/40"><CardHeader><CardTitle className="flex items-center gap-2"><Info className="size-4 text-green" />{t("aa_defs")}</CardTitle></CardHeader>
+            <Card className="min-w-0 border-green/30 bg-mint/40"><CardHeader><CardTitle className="flex items-center gap-2"><Info className="size-4 text-green-ink" />{t("aa_defs")}</CardTitle></CardHeader>
               <CardContent><dl className="grid gap-2 text-[13px]">{["active", "comp", "acc", "mocks", "rev"].map((k) => (
                 <div key={k}><dt className="inline font-bold">{t("aa_def_" + k + "_t")}: </dt><dd className="inline text-ink-2">{t("aa_def_" + k, { n: live })}</dd></div>))}</dl></CardContent></Card>
           </div>

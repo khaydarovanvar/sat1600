@@ -10,7 +10,7 @@ const CardHeader = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDiv
 ));
 CardHeader.displayName = "CardHeader";
 const CardTitle = React.forwardRef<HTMLHeadingElement, React.HTMLAttributes<HTMLHeadingElement>>(({ className, ...props }, ref) => (
-  <h2 ref={ref} className={cn("flex items-center gap-2 font-display text-[17px] font-bold leading-tight [&_svg]:size-[18px] [&_svg]:text-green", className)} {...props} />
+  <h2 ref={ref} className={cn("flex items-center gap-2 font-display text-[17px] font-bold leading-tight [&_svg]:size-[18px] [&_svg]:text-green-ink", className)} {...props} />
 ));
 CardTitle.displayName = "CardTitle";
 const CardDescription = React.forwardRef<HTMLParagraphElement, React.HTMLAttributes<HTMLParagraphElement>>(({ className, ...props }, ref) => (

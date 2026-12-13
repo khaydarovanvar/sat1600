@@ -1,6 +1,7 @@
 /* AI-09 AI practice session: question workspace on the left, AI Companion on the right. Full screen, outside the app shell.
    Feedback appears only after Submit. Typed questions go to the live AI tutor when it is switched on (lib/ai.ts);
    the quick buttons and every fallback answer from the verified solution. */
+import { ThemeToggle } from "@/components/ThemeToggle";
 import { useEffect, useRef, useState } from "react";
 import { Link, Navigate, useNavigate } from "react-router-dom";
 import { ArrowLeft, ArrowRight, Bookmark, Bot, Calculator, CheckCircle2, ChevronUp, Clock, Flag, LineChart, ListChecks, Lightbulb, MessageSquare, NotebookPen, PanelRightClose, PanelRightOpen, Send, Sparkles, Target, Timer, XCircle } from "lucide-react";
@@ -127,7 +128,7 @@ function Workspace({ init }: { init: Sess }) {
         <QuestionBody key={id} q={q} name={"ai" + id} value={S.ans[id]} reveal={done && ok} onChange={done ? undefined : (v) => upd({ ans: { ...S.ans, [id]: v } })} />
         {done && (ok ? (
           <div role="status" className={cn("mt-4 flex flex-wrap items-center gap-3 rounded-xl p-3.5 text-sm", wrongNow ? "bg-err-bg" : "bg-mint")}>
-            {wrongNow ? <XCircle className="size-5 text-err" /> : <CheckCircle2 className="size-5 text-green" />}
+            {wrongNow ? <XCircle className="size-5 text-err" /> : <CheckCircle2 className="size-5 text-green-ink" />}
             <span className="flex-1"><b>{t(wrongNow ? "st_bad" : "st_ok")}</b>{wrongNow && <> · {t("ai_correct_is", { l: LETTERS[q.answer] })}</>}</span>
             <Button size="sm" variant="outline" onClick={() => quick("steps", t("ai_q_steps"))}>{t("ai_q_steps")}</Button>
           </div>) : <div className="mt-4"><ContentIssue /></div>)}
@@ -153,7 +154,7 @@ function Workspace({ init }: { init: Sess }) {
           <div className="grid grid-cols-2 gap-2 p-4">
             {quickBtns.map(([l, ic, fn, en]) => (
               <button key={l} type="button" onClick={fn} disabled={!en} title={en ? undefined : t(l === t("ai_q_hint") ? (cfg.hints === "off" ? "ai_hints_off" : hintsUsed >= hintCount(q) ? "ai_hints_done" : "ai_hint_after_wrong") : "ai_after_submit_s")}
-                className="flex items-center gap-2 rounded-xl border border-line bg-white px-3 py-2.5 text-left text-sm font-semibold hover:border-purple/50 disabled:cursor-not-allowed disabled:opacity-50 [&_svg]:size-4 [&_svg]:shrink-0 [&_svg]:text-purple">{ic}<span className="min-w-0">{l}</span></button>
+                className="flex items-center gap-2 rounded-xl border border-line bg-surface px-3 py-2.5 text-left text-sm font-semibold hover:border-purple/50 disabled:cursor-not-allowed disabled:opacity-50 [&_svg]:size-4 [&_svg]:shrink-0 [&_svg]:text-purple">{ic}<span className="min-w-0">{l}</span></button>
             ))}
             {!done && <p className="col-span-2 text-xs text-ink-2">{t("ai_locked")}</p>}
           </div>
@@ -186,7 +187,7 @@ function Workspace({ init }: { init: Sess }) {
 
   return (
     <div className="min-h-dvh bg-canvas">
-      <header className="sticky top-0 z-30 border-b border-line bg-white">
+      <header className="sticky top-0 z-30 border-b border-line bg-surface">
         <div className="mx-auto flex h-[68px] max-w-[1440px] items-center gap-3 px-5 max-md:gap-2 max-md:px-3">
           <Logo compact to="/dashboard" />
           <Button variant="outline" size="sm" onClick={() => { upd(stamp()); setExit(true); }}><ArrowLeft /><span className="max-sm:sr-only">{t("exit_x")}</span></Button>
@@ -200,12 +201,13 @@ function Workspace({ init }: { init: Sess }) {
           <Button variant="ghost" size="icon" aria-label={t("notes")} onClick={() => { setPanel(true); setPtab("n"); setView("ai"); }}><NotebookPen /></Button>
           <Button variant="ghost" size="icon" aria-label={t(bm ? "ai_unbookmark" : "ai_bookmark")} aria-pressed={bm} onClick={() => E.toggleBookmark("q", id)}><Bookmark className={cn(bm && "fill-gold text-gold")} /></Button>
           <Button variant="ghost" size="icon" className="max-lg:hidden" aria-label={t("ai_companion")} aria-pressed={panel} onClick={() => setPanel(!panel)}>{panel ? <PanelRightClose /> : <PanelRightOpen />}</Button>
+          <ThemeToggle className="max-sm:hidden" />
           <LanguageMenu className="max-sm:hidden" />
         </div>
       </header>
 
       <main className="mx-auto max-w-[1440px] p-5 pb-28 max-md:p-3 max-md:pb-28">
-        <div className="mb-3 grid grid-cols-2 gap-1 rounded-xl border border-line bg-white p-1 lg:hidden" role="tablist">
+        <div className="mb-3 grid grid-cols-2 gap-1 rounded-xl border border-line bg-surface p-1 lg:hidden" role="tablist">
           {(["q", "ai"] as const).map((v) => <button key={v} role="tab" aria-selected={view === v} type="button" onClick={() => setView(v)} className={cn("rounded-lg py-2 text-sm font-semibold", view === v ? "bg-green text-white" : "text-ink-2")}>{t(v === "q" ? "ai_tab_q" : "ai_companion")}</button>)}
         </div>
         <div ref={paneRef} className="min-w-0 lg:flex lg:items-start">
@@ -221,7 +223,7 @@ function Workspace({ init }: { init: Sess }) {
         </div>
       </main>
 
-      <footer className="fixed inset-x-0 bottom-0 z-20 border-t border-line bg-white shadow-[0_-6px_20px_rgba(6,69,47,.06)]">
+      <footer className="fixed inset-x-0 bottom-0 z-20 border-t border-line bg-surface shadow-[0_-6px_20px_rgba(6,69,47,.06)]">
         <div className="mx-auto flex max-w-[1440px] items-center justify-between gap-2 px-5 py-2.5 max-md:px-3">
           <Button variant="outline" disabled={S.i === 0} onClick={() => go(S.i - 1)}><ArrowLeft /><span className="max-sm:sr-only">{t("prev")}</span></Button>
           <Popover open={jump} onOpenChange={setJump}>
@@ -230,7 +232,7 @@ function Workspace({ init }: { init: Sess }) {
               <b className="mb-2 block text-sm">{t("navigator")}</b>
               <div className="grid grid-cols-5 gap-1.5">{S.ids.map((x, k) => { const d = S.done[x], good = d && S.ans[x] === BANK[x].answer; return (
                 <button key={x} type="button" onClick={() => go(k)} aria-current={k === S.i ? "true" : undefined} aria-label={`${t("q_of", { n: k + 1, t: S.ids.length })}${d ? ", " + t(good ? "st_ok" : "st_bad") : ""}`}
-                  className={cn("flex h-10 items-center justify-center gap-0.5 rounded-lg border-[1.5px] text-sm font-bold", k === S.i ? "border-green bg-green text-white" : d ? (good ? "border-green/50 bg-mint" : "border-err-line bg-err-bg text-err") : "border-line bg-white")}>
+                  className={cn("flex h-10 items-center justify-center gap-0.5 rounded-lg border-[1.5px] text-sm font-bold", k === S.i ? "border-green bg-green text-white" : d ? (good ? "border-green/50 bg-mint" : "border-err-line bg-err-bg text-err") : "border-line bg-surface")}>
                   {k + 1}{d && k !== S.i && (good ? <CheckCircle2 className="size-3" /> : <XCircle className="size-3" />)}</button>); })}</div>
             </PopoverContent>
           </Popover>
@@ -264,7 +266,7 @@ function Summary({ s }: { s: Sess }) {
   const again = () => { kv.del("aisess"); nav("/ai-practice"); };
   return (
     <div className="min-h-dvh bg-canvas">
-      <header className="border-b border-line bg-white"><div className="mx-auto flex h-[68px] max-w-[1100px] items-center gap-3 px-5"><Logo compact to="/dashboard" /><span className="flex-1" /><LanguageMenu /></div></header>
+      <header className="border-b border-line bg-surface"><div className="mx-auto flex h-[68px] max-w-[1100px] items-center gap-3 px-5"><Logo compact to="/dashboard" /><span className="flex-1" /><LanguageMenu /></div></header>
       <main className="mx-auto grid max-w-[1100px] gap-4 p-5 max-md:p-3">
         <Card className="flex flex-wrap items-center gap-6 p-6">
           <Ring value={done.length ? ok / done.length : 0} size={96} />
@@ -276,7 +278,7 @@ function Summary({ s }: { s: Sess }) {
           <h2 className="mb-3 font-display text-lg font-bold">{t("ai_sum_list")}</h2>
           <ul className="grid gap-1.5">{s.ids.map((x, k) => { const q = BANK[x], d = s.done[x], g = d && s.ans[x] === q.answer; return (
             <li key={x} className="flex flex-wrap items-center gap-3 rounded-lg border border-line px-3 py-2 text-sm">
-              <b className="w-8">{k + 1}</b>{d ? (g ? <CheckCircle2 className="size-4 text-green" /> : <XCircle className="size-4 text-err" />) : <span className="size-4 rounded-full border-2 border-line" />}
+              <b className="w-8">{k + 1}</b>{d ? (g ? <CheckCircle2 className="size-4 text-green-ink" /> : <XCircle className="size-4 text-err" />) : <span className="size-4 rounded-full border-2 border-line" />}
               <span className="min-w-0 flex-1">{SKILL[q.skill]?.name}<small className="ml-2 text-ink-2">{t(d ? (g ? "st_ok" : "st_bad") : "ai_skipped")}</small></span>
               <Button variant="ghost" size="sm" asChild><Link to={`/solution?q=${x}`}>{t("an_review")}<ArrowRight /></Link></Button>
             </li>); })}</ul>

@@ -19,8 +19,8 @@ export function QuestionGrid({ ids, cur, answered, marked, onGo, cols = 5, hidde
         <button key={id} type="button" role="listitem" onClick={() => onGo(i)} aria-current={i === cur ? "true" : undefined}
           aria-label={`${t("q_of", { n: i + 1, t: ids.length })}${answered(id) ? ", ✓" : ""}${marked(id) ? `, ${t("marked")}` : ""}`}
           className={cn("relative flex h-10 items-center justify-center gap-0.5 rounded-lg border-[1.5px] text-sm font-bold",
-            i === cur ? "border-green bg-green text-white" : answered(id) ? "border-green/50 bg-mint text-deep" : "border-line bg-white hover:border-green/50")}>
-          {i + 1}{answered(id) && i !== cur && <Check className="size-3 text-green" />}
+            i === cur ? "border-green bg-green text-white" : answered(id) ? "border-green/50 bg-mint text-deep-ink" : "border-line bg-surface hover:border-green/50")}>
+          {i + 1}{answered(id) && i !== cur && <Check className="size-3 text-green-ink" />}
           {marked(id) && <Bookmark className="absolute -right-1 -top-1 size-3.5 fill-gold text-gold" />}
         </button>
       ))}

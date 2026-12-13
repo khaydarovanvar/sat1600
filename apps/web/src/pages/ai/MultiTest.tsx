@@ -114,7 +114,7 @@ export default function MultiTest() {
               <div className="flex items-center justify-between gap-2"><b>{formName(a)}</b><b className="text-lg">{score(a) ?? "—"}</b></div>
               <span className="text-ink-2">{date(a.at)} · {a.dur ? fmtClock(a.dur / 1000) : "—"} · {t("mp_q_n", { a: a.answered, n: a.n })}</span>
               <span className="text-xs text-ink-2">{a.ver}{a.group !== cur && ` · ${t("mp_not_cmp")}`}</span>
-              <Link to={a.kind === "mock" ? `/exam-results?id=${a.id}` : "/results"} className="font-semibold text-green">{t("mp_view")} <ArrowRight className="inline size-4" /></Link>
+              <Link to={a.kind === "mock" ? `/exam-results?id=${a.id}` : "/results"} className="font-semibold text-green-ink">{t("mp_view")} <ArrowRight className="inline size-4" /></Link>
             </li>))}</ul>
         </CardContent>
       </Card>

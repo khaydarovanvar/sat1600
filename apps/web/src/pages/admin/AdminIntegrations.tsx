@@ -68,7 +68,7 @@ export default function AdminIntegrations() {
       <div className="flex flex-wrap items-center gap-2">
         <div className="flex flex-wrap gap-1.5" role="group" aria-label={t("status")}>{(["all", "connected", "attention", "none"] as const).map((k) => (
           <button key={k} type="button" aria-pressed={f === k} onClick={() => setF(k)}
-            className={cn("rounded-full border px-3 py-1 text-xs font-semibold", f === k ? "border-green bg-green text-white" : "border-line bg-white text-ink-2")}>{t("int_f_" + k)} ({count(k)})</button>))}</div>
+            className={cn("rounded-full border px-3 py-1 text-xs font-semibold", f === k ? "border-green bg-green text-white" : "border-line bg-surface text-ink-2")}>{t("int_f_" + k)} ({count(k)})</button>))}</div>
         <div className="relative ml-auto w-full sm:w-64"><Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-ink-2" aria-hidden />
           <Input value={q} onChange={(e) => setQ(e.target.value)} placeholder={t("int_search")} aria-label={t("int_search")} className="pl-9" /></div>
       </div>
@@ -80,7 +80,7 @@ export default function AdminIntegrations() {
               <th className="px-4 py-3">{t("int_service")}</th><th className="px-3 py-3">{t("status")}</th><th className="px-3 py-3">{t("int_env")}</th><th className="px-3 py-3">{t("int_verified")}</th><th className="px-3 py-3">{t("int_secrets")}</th><th className="px-3 py-3 text-right">{t("ac_actions")}</th></tr></thead>
             <tbody>{list.map((r) => (
               <tr key={r.id} className="border-b border-line last:border-0">
-                <td className="px-4 py-3"><span className="flex items-center gap-3"><span className="grid size-9 shrink-0 place-items-center rounded-lg bg-mint text-green [&_svg]:size-5">{ICON[r.id]}</span>
+                <td className="px-4 py-3"><span className="flex items-center gap-3"><span className="grid size-9 shrink-0 place-items-center rounded-lg bg-mint text-green-ink [&_svg]:size-5">{ICON[r.id]}</span>
                   <span><b className="block">{t("int_n_" + r.id)}</b><small className="text-ink-2">{t("int_d_" + r.id)}</small></span></span></td>
                 <td className="px-3 py-3"><Badge variant={SV[r.st]}>{t("int_st_" + r.st)}</Badge></td>
                 <td className="px-3 py-3">{t("dss_env_" + r.cfg.env)}</td>
@@ -93,7 +93,7 @@ export default function AdminIntegrations() {
           </table>
           <ul className="lg:hidden">{list.map((r) => (
             <li key={r.id} className="grid gap-2 border-b border-line px-4 py-3 last:border-0">
-              <div className="flex items-start gap-3"><span className="grid size-9 shrink-0 place-items-center rounded-lg bg-mint text-green [&_svg]:size-5">{ICON[r.id]}</span>
+              <div className="flex items-start gap-3"><span className="grid size-9 shrink-0 place-items-center rounded-lg bg-mint text-green-ink [&_svg]:size-5">{ICON[r.id]}</span>
                 <div className="min-w-0 flex-1"><b className="block">{t("int_n_" + r.id)}</b><small className="text-ink-2">{t("int_d_" + r.id)}</small></div><Badge variant={SV[r.st]}>{t("int_st_" + r.st)}</Badge></div>
               <small className="text-ink-2">{t("dss_env_" + r.cfg.env)} · {t("int_verified")}: {when(r.last)}</small>
               <div className="flex gap-2"><Button variant="outline" size="sm" onClick={() => open(r.id)} aria-label={t("int_configure_x", { x: t("int_n_" + r.id) })}><Settings2 />{t("int_configure")}</Button>
@@ -107,14 +107,14 @@ export default function AdminIntegrations() {
           <ul className="grid gap-2 text-sm">{hooks.map((r) => (
             <li key={r.id} className="flex items-center gap-2 rounded-lg border border-line px-3 py-2"><span className="min-w-0 flex-1"><b className="block">{t("int_n_" + r.id)}</b>
               <small className="block truncate font-mono text-xs text-ink-2">{r.cfg.webhook || t("int_hook_unset")}</small></span>{r.cfg.webhook && <Badge variant="muted" className="shrink-0">{t("int_hook_zero")}</Badge>}</li>))}</ul>
-          <p className="flex items-start gap-2 text-xs text-ink-2"><ShieldCheck className="mt-0.5 size-3.5 shrink-0 text-green" />{t("int_hook_rule")}</p>
+          <p className="flex items-start gap-2 text-xs text-ink-2"><ShieldCheck className="mt-0.5 size-3.5 shrink-0 text-green-ink" />{t("int_hook_rule")}</p>
         </CardContent></Card>
         <Card className="min-w-0"><CardContent className="grid gap-3 p-5"><b>{t("int_events")}</b>
           {ev.length ? <ul className="grid gap-1.5 text-sm">{ev.slice(0, 8).map((e, i) => (
-            <li key={i} className="flex items-start gap-2">{e.lv === "info" ? <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-green" /> : <Activity className={cn("mt-0.5 size-4 shrink-0", e.lv === "err" ? "text-err" : "text-gold")} />}
+            <li key={i} className="flex items-start gap-2">{e.lv === "info" ? <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-green-ink" /> : <Activity className={cn("mt-0.5 size-4 shrink-0", e.lv === "err" ? "text-err" : "text-gold")} />}
               <span className="min-w-0 flex-1"><b>{t("int_n_" + e.id)}:</b> {t(e.k, e.p)}</span><small className="whitespace-nowrap text-ink-2">{when(e.at)}</small></li>))}</ul>
             : <p className="text-sm text-ink-2">{t("int_no_events")}</p>}
-          <small className="text-xs text-ink-2">{t("int_audit")} <Link to="/admin/audit" className="font-semibold text-green">{t("adn_audit")}</Link></small>
+          <small className="text-xs text-ink-2">{t("int_audit")} <Link to="/admin/audit" className="font-semibold text-green-ink">{t("adn_audit")}</Link></small>
         </CardContent></Card>
       </div>
 
@@ -134,7 +134,7 @@ export default function AdminIntegrations() {
             <div className="grid gap-1.5 rounded-xl bg-canvas p-3 text-sm"><b className="flex items-center gap-1.5"><KeyRound className="size-4" />{t("int_secrets")}</b>
               {cur.secrets.length ? cur.secrets.map((x) => <span key={x} className="flex items-center justify-between gap-2"><code className="text-xs">{x}</code><Badge variant="muted">{t("int_secret_unset")}</Badge></span>) : <span className="text-ink-2">{t("int_secret_none_d")}</span>}
               <small className="text-xs text-ink-2">{t("int_secret_rule")}</small></div>
-            {cur.to && <Link to={cur.to} className="text-sm font-semibold text-green" onClick={() => setCfgId(null)}>{t("int_open_page")}</Link>}
+            {cur.to && <Link to={cur.to} className="text-sm font-semibold text-green-ink" onClick={() => setCfgId(null)}>{t("int_open_page")}</Link>}
             <DialogFooter><Button variant="outline" onClick={() => setCfgId(null)}>{t("cancel")}</Button>{edit ? <Button onClick={save}>{t("save")}</Button> : <Button disabled><Lock />{t("save")}</Button>}</DialogFooter>
           </>}
         </DialogContent>

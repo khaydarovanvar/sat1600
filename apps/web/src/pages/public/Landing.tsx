@@ -1,3 +1,4 @@
+import { ThemeToggle } from "@/components/ThemeToggle";
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight, BarChart3, BookOpen, Calculator, ChevronDown, ChevronRight, ClipboardList, Crown, HelpCircle, Info, Layers, Menu, Play, Sparkles, Target, X } from "lucide-react";
@@ -19,12 +20,12 @@ export default function Landing() {
     { href: "features", k: "nav_bank" }, { href: "plans", k: "nav_pricing" },
   ];
   return (
-    <div className="min-h-dvh bg-white">
-      <header className="sticky top-0 z-40 border-b border-line bg-white/95 backdrop-blur">
+    <div className="min-h-dvh bg-surface">
+      <header className="sticky top-0 z-40 border-b border-line bg-surface/95 backdrop-blur">
         <div className="container flex h-[72px] items-center gap-3">
           <Logo />
           <nav id="topnav" aria-label="Main" className={cn("ml-8 flex items-center gap-1 max-lg:hidden",
-            menu && "max-lg:absolute max-lg:inset-x-0 max-lg:top-[72px] max-lg:flex max-lg:flex-col max-lg:items-stretch max-lg:gap-0 max-lg:border-b max-lg:border-line max-lg:bg-white max-lg:p-3 max-lg:shadow-lift")}>
+            menu && "max-lg:absolute max-lg:inset-x-0 max-lg:top-[72px] max-lg:flex max-lg:flex-col max-lg:items-stretch max-lg:gap-0 max-lg:border-b max-lg:border-line max-lg:bg-surface max-lg:p-3 max-lg:shadow-lift")}>
             {nav.map((n) => (
               <Jump key={n.k} to={n.href} onClick={() => setMenu(false)} className="rounded-lg px-3 py-2 text-[15px] font-semibold text-ink no-underline hover:bg-mint">{t(n.k)}</Jump>
             ))}
@@ -34,6 +35,7 @@ export default function Landing() {
             </div>
           </nav>
           <span className="flex-1" />
+          <ThemeToggle />
           <LanguageMenu />
           <Button asChild variant="outline" className="max-sm:hidden"><Link to="/login">{t("signin")}</Link></Button>
           <Button asChild className="max-md:hidden"><Link to="/language">{t("start")}</Link></Button>
@@ -42,12 +44,12 @@ export default function Landing() {
       </header>
 
       <main>
-        <section className="bg-gradient-to-b from-mint to-white">
+        <section className="bg-gradient-to-b from-mint to-surface">
           <div className="container grid items-center gap-8 py-14 md:grid-cols-[1.1fr_1fr] md:py-20">
             <div>
               <h1 className="text-[clamp(36px,5.2vw,60px)] font-extrabold leading-[1.05] tracking-tight">
-                <span className="[&_em]:not-italic [&_em]:text-green" dangerouslySetInnerHTML={{ __html: t("h1_1") }} /><br />
-                <span>{t("h1_2")}</span><br /><span className="text-green">{t("h1_3")}</span>
+                <span className="[&_em]:not-italic [&_em]:text-green-ink" dangerouslySetInnerHTML={{ __html: t("h1_1") }} /><br />
+                <span>{t("h1_2")}</span><br /><span className="text-green-ink">{t("h1_3")}</span>
               </h1>
               <p className="mt-5 max-w-xl text-lg text-ink-2">{t("hero_sub")}</p>
               <div className="mt-7 flex flex-wrap gap-3">
@@ -71,7 +73,7 @@ export default function Landing() {
         <div className="container flex flex-col gap-16 pb-16">
           <div className="-mt-6 grid gap-4 md:grid-cols-2">
             {([["math", "math_sub", <Calculator key="c" />, "green"], ["rw", "rw_sub", <BookOpen key="b" />, "purple"]] as const).map(([k, d, ic, tone]) => (
-              <Link key={k} to="/language" className="group flex items-center gap-4 rounded-2xl border border-line bg-white p-5 text-ink no-underline shadow-card hover:border-green/50">
+              <Link key={k} to="/language" className="group flex items-center gap-4 rounded-2xl border border-line bg-surface p-5 text-ink no-underline shadow-card hover:border-green/50">
                 <IconBox tone={tone} size="lg">{ic}</IconBox>
                 <span className="min-w-0 flex-1"><h3 className="text-lg font-bold">{t(k)}</h3><p className="text-sm text-ink-2">{t(d)}</p></span>
                 <ChevronRight className="size-5 text-ink-2 transition-transform group-hover:translate-x-0.5" />
@@ -85,7 +87,7 @@ export default function Landing() {
               {([["learn", "learn_d", <Play key="p" />], ["practice", "practice_d", <Target key="t" />], ["improve", "improve_d", <BarChart3 key="b" />]] as const).map(([k, d, ic], i) => (
                 <div key={k} className="contents">
                   <Card className="flex items-start gap-4 p-5"><IconBox>{ic}</IconBox><div><h3 className="font-bold">{t(k)}</h3><p className="text-sm text-ink-2">{t(d)}</p></div></Card>
-                  {i < 2 && <ArrowRight className="mx-auto size-5 text-green max-md:rotate-90" aria-hidden />}
+                  {i < 2 && <ArrowRight className="mx-auto size-5 text-green-ink max-md:rotate-90" aria-hidden />}
                 </div>
               ))}
             </div>
@@ -103,7 +105,7 @@ export default function Landing() {
                 <h3 className="flex items-center gap-2 text-lg font-bold"><Crown className="size-5 text-gold" />{t("plan_t")}</h3>
                 <p className="mt-2 text-ink-2">{t("plan_d")}</p>
                 <Button className="mt-4" aria-expanded={pricing} aria-controls="pricingNote" onClick={() => setPricing(!pricing)}>{t("view_pricing")}<ArrowRight /></Button>
-                {pricing && <p id="pricingNote" className="mt-4 flex gap-2 rounded-xl bg-mint p-3 text-sm"><Info className="mt-0.5 size-4 shrink-0 text-green" />{t("pricing_soon")}</p>}
+                {pricing && <p id="pricingNote" className="mt-4 flex gap-2 rounded-xl bg-mint p-3 text-sm"><Info className="mt-0.5 size-4 shrink-0 text-green-ink" />{t("pricing_soon")}</p>}
               </Card>
               <Card id="faq" className="p-6">
                 <h3 className="text-lg font-bold">{t("faq_t")}</h3>
@@ -111,7 +113,7 @@ export default function Landing() {
                   {[1, 2, 3].map((i) => (
                     <details key={i} className="group py-3">
                       <summary className="flex cursor-pointer list-none items-center gap-2.5 font-semibold [&::-webkit-details-marker]:hidden">
-                        <HelpCircle className="size-[18px] shrink-0 text-green" /><span className="flex-1">{t("q" + i)}</span>
+                        <HelpCircle className="size-[18px] shrink-0 text-green-ink" /><span className="flex-1">{t("q" + i)}</span>
                         <ChevronDown className="size-4 text-ink-2 transition-transform group-open:rotate-180" />
                       </summary>
                       <p className="mt-2 pl-7 text-sm text-ink-2">{t("a" + i)}</p>

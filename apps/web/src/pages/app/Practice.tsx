@@ -104,14 +104,14 @@ function Setup({ onStart }: { onStart: (ids: string[], timed: boolean, src: Prac
           <div>
             <h2 className="font-display text-lg font-bold">{t("pset")}</h2>
             <CheckList className="mt-3" items={[
-              { icon: <HelpCircle className="text-green" />, body: t("q_n", { n }) },
-              { icon: <Clock className="text-green" />, body: md === "t" ? t("min_short", { n: mins }) : t("untimed") },
-              { icon: <BarChart3 className="text-green" />, body: df !== ANY ? t("diff_" + df) : t("any") },
-              { icon: <Layers className="text-green" />, body: tl },
+              { icon: <HelpCircle className="text-green-ink" />, body: t("q_n", { n }) },
+              { icon: <Clock className="text-green-ink" />, body: md === "t" ? t("min_short", { n: mins }) : t("untimed") },
+              { icon: <BarChart3 className="text-green-ink" />, body: df !== ANY ? t("diff_" + df) : t("any") },
+              { icon: <Layers className="text-green-ink" />, body: tl },
             ]} />
             {pool.length < +ct && <Note tone="warn" className="mt-3">{pool.length ? t("only_n", { n: pool.length }) : t("none_match")}</Note>}
           </div>
-          <CheckList items={["b_real", "b_fb", "b_ex", "b_tr"].map((k) => ({ key: k, icon: <CheckCircle2 className="text-green" />, body: t(k) }))} />
+          <CheckList items={["b_real", "b_fb", "b_ex", "b_tr"].map((k) => ({ key: k, icon: <CheckCircle2 className="text-green-ink" />, body: t(k) }))} />
         </div>
         <Button size="lg" className="mt-5 w-full" disabled={!pool.length} onClick={go}>{t("start_prac")}<ArrowRight /></Button>
       </Card>
@@ -126,7 +126,7 @@ function Setup({ onStart }: { onStart: (ids: string[], timed: boolean, src: Prac
                 <div className="mt-1.5 flex flex-wrap gap-1.5"><DiffBadge f={q.difficulty} />{l ? <Badge variant={l.ok ? "default" : "err"}>{t(l.ok ? "st_ok" : "st_bad")}</Badge> : <Badge variant="muted">{t("st_new")}</Badge>}</div>
               </div>
               <div className="flex items-center gap-2">
-                <Button variant="ghost" size="icon-sm" aria-label={t("bookmark")} aria-pressed={bm} onClick={() => E.toggleBookmark("q", q.id)}><Bookmark className={cn(bm && "fill-green text-green")} /></Button>
+                <Button variant="ghost" size="icon-sm" aria-label={t("bookmark")} aria-pressed={bm} onClick={() => E.toggleBookmark("q", q.id)}><Bookmark className={cn(bm && "fill-green text-green-ink")} /></Button>
                 <Button variant="outline" size="sm" onClick={() => onStart([q.id], false, "practice", SKILL[q.skill].name)}>{t("practice_this")}</Button>
               </div>
             </div>); }) : <p className="p-5 text-sm text-ink-2">{t("none_match")}</p>}
@@ -198,12 +198,12 @@ function Session({ S, setS, onExit, onRestart }: { S: PracSession; setS: (s: Pra
         <Badge className="max-w-full whitespace-normal">{t("practice_lbl")} · {S.label}</Badge>
         <span className="flex items-center gap-2 text-sm"><b>{S.i + 1} / {n}</b><Bar className="w-[140px]" value={(S.i + 1) / n} /></span>
         <span className="flex-1" />
-        <span className="flex items-center gap-1.5 font-bold tabular-nums" aria-live="off"><Timer className="size-[18px] text-green" />{mmss(S.timed ? S.left : S.el)}</span>
+        <span className="flex items-center gap-1.5 font-bold tabular-nums" aria-live="off"><Timer className="size-[18px] text-green-ink" />{mmss(S.timed ? S.left : S.el)}</span>
         <Button variant={P.open && tab === "ai" ? "default" : "outline"} size="sm" aria-pressed={P.open && tab === "ai"} onClick={() => toggle("ai")}><Bot />{t("pq_ai")}</Button>
         {q.sub === "math" && <Button variant={P.open && tab === "calc" ? "default" : "outline"} size="sm" aria-pressed={P.open && tab === "calc"} onClick={() => toggle("calc")}><CalcIcon />{t("calc")}</Button>}
         <Button variant="outline" size="sm" onClick={() => setLeave(true)}><LogOut />{t("leave")}</Button>
       </Card>
-      {P.open && <div className="grid grid-cols-2 gap-1 rounded-xl border border-line bg-white p-1 lg:hidden" role="tablist">
+      {P.open && <div className="grid grid-cols-2 gap-1 rounded-xl border border-line bg-surface p-1 lg:hidden" role="tablist">
         {(["q", "tools"] as const).map((v) => <button key={v} role="tab" aria-selected={view === v} type="button" onClick={() => setView(v)} className={cn("rounded-lg py-2 text-sm font-semibold", view === v ? "bg-green text-white" : "text-ink-2")}>{v === "q" ? t("ai_tab_q") : tab === "ai" ? t("pq_ai") : t("calc")}</button>)}
       </div>}
       {!P.open ? (
@@ -213,11 +213,11 @@ function Session({ S, setS, onExit, onRestart }: { S: PracSession; setS: (s: Pra
           <div className={cn("grid gap-1.5", P.open ? "grid-cols-[repeat(auto-fill,minmax(40px,1fr))]" : "grid-cols-5")}>
             {S.ids.map((x, i) => { const dn = S.done[x], ok = dn && S.ans[x] === BANK[x].answer; return (
               <button key={x} type="button" onClick={() => go(i)} aria-current={i === S.i ? "true" : undefined} aria-label={t("q_of", { n: i + 1, t: n })}
-                className={cn("relative h-10 rounded-lg border-[1.5px] text-sm font-bold", i === S.i ? "border-green bg-green text-white" : dn ? (ok ? "border-green/50 bg-mint text-deep" : "border-err-line bg-err-bg text-err") : "border-line bg-white hover:border-green/50")}>
+                className={cn("relative h-10 rounded-lg border-[1.5px] text-sm font-bold", i === S.i ? "border-green bg-green text-white" : dn ? (ok ? "border-green/50 bg-mint text-deep-ink" : "border-err-line bg-err-bg text-err") : "border-line bg-surface hover:border-green/50")}>
                 {i + 1}{S.mk[x] && <Flag className="absolute -right-1 -top-1 size-3.5 fill-gold text-gold" />}</button>); })}
           </div>
           <ul className="mt-4 grid gap-1.5 text-xs text-ink-2">
-            <li className="flex items-center gap-2"><Check className="size-3.5 text-green" />{t("l_ok", { n: okN })}</li>
+            <li className="flex items-center gap-2"><Check className="size-3.5 text-green-ink" />{t("l_ok", { n: okN })}</li>
             <li className="flex items-center gap-2"><X className="size-3.5 text-err" />{t("l_bad", { n: badN })}</li>
             <li className="flex items-center gap-2"><span className="size-3 rounded-full bg-green" />{t("l_cur", { n: S.i + 1 })}</li>
           </ul>
@@ -229,7 +229,7 @@ function Session({ S, setS, onExit, onRestart }: { S: PracSession; setS: (s: Pra
               <SubjectBadge sub={q.sub} /><DiffBadge f={q.difficulty} /><Badge variant="outline">{SKILL[q.skill].name}</Badge>
               <span className="flex-1" />
               <Button variant="outline" size="sm" aria-pressed={!!S.mk[id]} onClick={() => upd({ mk: { ...S.mk, [id]: !S.mk[id] } })}><Flag className={cn(S.mk[id] && "fill-gold text-gold")} />{t(S.mk[id] ? "marked" : "mark")}</Button>
-              <Button variant="ghost" size="icon-sm" aria-label={t("bookmark")} aria-pressed={bm} onClick={() => E.toggleBookmark("q", id)}><Bookmark className={cn(bm && "fill-green text-green")} /></Button>
+              <Button variant="ghost" size="icon-sm" aria-label={t("bookmark")} aria-pressed={bm} onClick={() => E.toggleBookmark("q", id)}><Bookmark className={cn(bm && "fill-green text-green-ink")} /></Button>
             </div>
             <QuestionBody q={q} name={"p" + id} value={ch} reveal={sub} onChange={(i) => upd({ ans: { ...S.ans, [id]: i } })} />
             {sub ? <Feedback q={q} ch={ch} onTutor={() => open("ai")} /> : <Button className="mt-5" disabled={ch == null} onClick={submit}>{t("submit_a")}</Button>}
@@ -251,7 +251,7 @@ function Session({ S, setS, onExit, onRestart }: { S: PracSession; setS: (s: Pra
                 <SubjectBadge sub={q.sub} /><DiffBadge f={q.difficulty} /><Badge variant="outline">{SKILL[q.skill].name}</Badge>
                 <span className="flex-1" />
                 <Button variant="outline" size="sm" aria-pressed={!!S.mk[id]} onClick={() => upd({ mk: { ...S.mk, [id]: !S.mk[id] } })}><Flag className={cn(S.mk[id] && "fill-gold text-gold")} />{t(S.mk[id] ? "marked" : "mark")}</Button>
-                <Button variant="ghost" size="icon-sm" aria-label={t("bookmark")} aria-pressed={bm} onClick={() => E.toggleBookmark("q", id)}><Bookmark className={cn(bm && "fill-green text-green")} /></Button>
+                <Button variant="ghost" size="icon-sm" aria-label={t("bookmark")} aria-pressed={bm} onClick={() => E.toggleBookmark("q", id)}><Bookmark className={cn(bm && "fill-green text-green-ink")} /></Button>
               </div>
               <QuestionBody q={q} name={"p" + id} value={ch} reveal={sub} onChange={(i) => upd({ ans: { ...S.ans, [id]: i } })} />
               {sub ? <Feedback q={q} ch={ch} onTutor={() => open("ai")} /> : <Button className="mt-5" disabled={ch == null} onClick={submit}>{t("submit_a")}</Button>}
@@ -267,11 +267,11 @@ function Session({ S, setS, onExit, onRestart }: { S: PracSession; setS: (s: Pra
             <div className={cn("grid gap-1.5", P.open ? "grid-cols-[repeat(auto-fill,minmax(40px,1fr))]" : "grid-cols-5")}>
               {S.ids.map((x, i) => { const dn = S.done[x], ok = dn && S.ans[x] === BANK[x].answer; return (
                 <button key={x} type="button" onClick={() => go(i)} aria-current={i === S.i ? "true" : undefined} aria-label={t("q_of", { n: i + 1, t: n })}
-                  className={cn("relative h-10 rounded-lg border-[1.5px] text-sm font-bold", i === S.i ? "border-green bg-green text-white" : dn ? (ok ? "border-green/50 bg-mint text-deep" : "border-err-line bg-err-bg text-err") : "border-line bg-white hover:border-green/50")}>
+                  className={cn("relative h-10 rounded-lg border-[1.5px] text-sm font-bold", i === S.i ? "border-green bg-green text-white" : dn ? (ok ? "border-green/50 bg-mint text-deep-ink" : "border-err-line bg-err-bg text-err") : "border-line bg-surface hover:border-green/50")}>
                   {i + 1}{S.mk[x] && <Flag className="absolute -right-1 -top-1 size-3.5 fill-gold text-gold" />}</button>); })}
             </div>
             <ul className="mt-4 grid gap-1.5 text-xs text-ink-2">
-              <li className="flex items-center gap-2"><Check className="size-3.5 text-green" />{t("l_ok", { n: okN })}</li>
+              <li className="flex items-center gap-2"><Check className="size-3.5 text-green-ink" />{t("l_ok", { n: okN })}</li>
               <li className="flex items-center gap-2"><X className="size-3.5 text-err" />{t("l_bad", { n: badN })}</li>
               <li className="flex items-center gap-2"><span className="size-3 rounded-full bg-green" />{t("l_cur", { n: S.i + 1 })}</li>
             </ul>
@@ -285,8 +285,8 @@ function Session({ S, setS, onExit, onRestart }: { S: PracSession; setS: (s: Pra
         <Card className={cn("flex min-w-0 flex-col overflow-hidden lg:sticky lg:top-[88px] lg:h-[calc(100dvh-200px)] lg:min-h-[500px] lg:flex-1", view === "q" && "max-lg:hidden")} aria-label={t("pq_tools")}>
           <div className="flex items-center gap-1 border-b border-line p-2">
             <div className="flex flex-1 gap-1" role="tablist">
-              <button type="button" role="tab" aria-selected={tab === "ai"} onClick={() => savP({ tab: "ai" })} className={cn("flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-sm font-semibold [&_svg]:size-4", tab === "ai" ? "bg-mint text-deep" : "text-ink-2 hover:bg-canvas")}><Bot />{t("pq_ai")}</button>
-              {q.sub === "math" && <button type="button" role="tab" aria-selected={tab === "calc"} onClick={() => savP({ tab: "calc" })} className={cn("flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-sm font-semibold [&_svg]:size-4", tab === "calc" ? "bg-mint text-deep" : "text-ink-2 hover:bg-canvas")}><CalcIcon />{t("calc")}</button>}
+              <button type="button" role="tab" aria-selected={tab === "ai"} onClick={() => savP({ tab: "ai" })} className={cn("flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-sm font-semibold [&_svg]:size-4", tab === "ai" ? "bg-mint text-deep-ink" : "text-ink-2 hover:bg-canvas")}><Bot />{t("pq_ai")}</button>
+              {q.sub === "math" && <button type="button" role="tab" aria-selected={tab === "calc"} onClick={() => savP({ tab: "calc" })} className={cn("flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-sm font-semibold [&_svg]:size-4", tab === "calc" ? "bg-mint text-deep-ink" : "text-ink-2 hover:bg-canvas")}><CalcIcon />{t("calc")}</button>}
             </div>
             <Button variant="ghost" size="sm" onClick={hide}><PanelRightClose />{t("pq_hide")}</Button>
           </div>
@@ -314,13 +314,13 @@ export function Feedback({ q, ch, onTutor }: { q: Question; ch: number | undefin
   const ok = ch === q.answer;
   return (
     <div role="status" className={cn("mt-5 rounded-xl border p-4", ok ? "border-mint-2 bg-mint" : "border-err-line bg-err-bg")}>
-      <b className={cn("flex items-center gap-2", ok ? "text-green" : "text-err")}>{ok ? <CheckCircle2 className="size-5" /> : <XCircle className="size-5" />}{t(ok ? "correct_t" : "wrong_t")}</b>
+      <b className={cn("flex items-center gap-2", ok ? "text-green-ink" : "text-err")}>{ok ? <CheckCircle2 className="size-5" /> : <XCircle className="size-5" />}{t(ok ? "correct_t" : "wrong_t")}</b>
       {!ok && <p className="mt-1 text-sm">{t("correct_is", { l: LETTERS[q.answer] })}</p>}
       <h3 className="mt-3 font-bold">{t("explanation")}</h3>
       <ol className="mt-1.5 list-decimal space-y-1 pl-5 text-sm">{q.steps.map((s, i) => <li key={i}><MathText text={s} /></li>)}</ol>
       {onTutor
-        ? <button type="button" onClick={onTutor} className="mt-3 inline-flex items-center gap-1.5 text-sm font-semibold text-green hover:underline"><Bot className="size-4" />{t("pq_ask_ai")} →</button>
-        : <Link to={`/solution?q=${q.id}`} className="mt-3 inline-block text-sm font-semibold text-green hover:underline">{t("tutor_link")} →</Link>}
+        ? <button type="button" onClick={onTutor} className="mt-3 inline-flex items-center gap-1.5 text-sm font-semibold text-green-ink hover:underline"><Bot className="size-4" />{t("pq_ask_ai")} →</button>
+        : <Link to={`/solution?q=${q.id}`} className="mt-3 inline-block text-sm font-semibold text-green-ink hover:underline">{t("tutor_link")} →</Link>}
     </div>
   );
 }

@@ -63,9 +63,9 @@ export default function ExamResults() {
         </Card>
         <Card className="flex items-center justify-center p-3 max-lg:hidden"><Mascot name="trophy" className="h-[180px] w-auto" /></Card>
       </div>
-      <p className="flex items-start gap-2 rounded-xl border border-line bg-white px-4 py-3 text-sm">
-        <Info className="mt-0.5 size-4 shrink-0 text-green" />
-        <span>{t("xr_method", { v: METHOD })} <button type="button" className="font-semibold text-green hover:underline" onClick={() => setMethod(true)}>{t("xr_how")}</button></span>
+      <p className="flex items-start gap-2 rounded-xl border border-line bg-surface px-4 py-3 text-sm">
+        <Info className="mt-0.5 size-4 shrink-0 text-green-ink" />
+        <span>{t("xr_method", { v: METHOD })} <button type="button" className="font-semibold text-green-ink hover:underline" onClick={() => setMethod(true)}>{t("xr_how")}</button></span>
       </p>
 
       <div className={cn("grid min-w-0 gap-4", rep.sec.length > 1 && "md:grid-cols-2")}>
@@ -77,7 +77,7 @@ export default function ExamResults() {
             </div>
             <Bar className="mt-4" value={s.acc} tone={s.sub === "math" ? "green" : "purple"} />
             <ul className="mt-3 grid gap-1.5 text-sm">
-              <li className="flex items-center gap-2"><CheckCircle2 className="size-4 text-green" /><span className="flex-1">{t("correct")}</span><b>{s.ok}</b></li>
+              <li className="flex items-center gap-2"><CheckCircle2 className="size-4 text-green-ink" /><span className="flex-1">{t("correct")}</span><b>{s.ok}</b></li>
               <li className="flex items-center gap-2"><XCircle className="size-4 text-err" /><span className="flex-1">{t("incorrect")}</span><b>{s.bad}</b></li>
               <li className="flex items-center gap-2"><Circle className="size-4 text-ink-2" /><span className="flex-1">{t("rs_unanswered")}</span><b>{s.un}</b></li>
               <li className="flex items-center gap-2 border-t border-line pt-1.5"><span className="flex-1 font-semibold">{t("accuracy")}</span><b>{pct(s.acc)}</b></li>

@@ -13,7 +13,7 @@ export function Grid({ cols = 2, className, children }: { cols?: 2 | 3 | 4; clas
 export function Bar({ value, tone = "green", className }: { value: number | null | undefined; tone?: "green" | "purple" | "warn" | "err"; className?: string }) {
   const tones = { green: "bg-green", purple: "bg-purple", warn: "bg-gold", err: "bg-err" };
   const w = Math.round(Math.max(0, Math.min(1, value || 0)) * 100);
-  return <div className={cn("h-2 overflow-hidden rounded-full bg-[#E4ECE7]", className)} role="presentation"><div className={cn("h-full rounded-full", tones[tone])} style={{ width: `${w}%` }} /></div>;
+  return <div className={cn("h-2 overflow-hidden rounded-full bg-track", className)} role="presentation"><div className={cn("h-full rounded-full", tones[tone])} style={{ width: `${w}%` }} /></div>;
 }
 
 /** Bulleted list with an icon per row. */
@@ -29,7 +29,7 @@ export function CheckList({ items, className }: { items: { icon: ReactNode; body
 
 /** Link styled as text link. */
 export const TLink = ({ to, children, className }: { to: string; children: ReactNode; className?: string }) => (
-  <Link to={to} className={cn("font-semibold text-green underline-offset-2 hover:underline", className)}>{children}</Link>
+  <Link to={to} className={cn("font-semibold text-green-ink underline-offset-2 hover:underline", className)}>{children}</Link>
 );
 
 /** Horizontally scrollable wrapper for tables. */
@@ -58,7 +58,7 @@ export function Crumbs({ items }: { items: { to?: string; label: ReactNode }[] }
       {items.map((it, i) => (
         <li key={i} className="flex items-center gap-1.5">
           {i > 0 && <span aria-hidden>/</span>}
-          {it.to ? <Link to={it.to} className="hover:text-green hover:underline">{it.label}</Link> : <span aria-current="page" className="font-semibold text-ink">{it.label}</span>}
+          {it.to ? <Link to={it.to} className="hover:text-green-ink hover:underline">{it.label}</Link> : <span aria-current="page" className="font-semibold text-ink">{it.label}</span>}
         </li>
       ))}
     </ol></nav>
@@ -67,7 +67,7 @@ export function Crumbs({ items }: { items: { to?: string; label: ReactNode }[] }
 
 /** Clickable list row: icon, title and small meta line. */
 export function LinkRow({ to, icon, title, meta, onClick }: { to?: string; icon: ReactNode; title: ReactNode; meta?: ReactNode; onClick?: () => void }) {
-  const cls = "flex min-w-0 items-center gap-3 rounded-xl border border-line bg-white px-3.5 py-3 text-left text-sm transition hover:border-green hover:bg-mint/40 [&>svg]:size-[18px] [&>svg]:shrink-0 [&>svg]:text-green";
+  const cls = "flex min-w-0 items-center gap-3 rounded-xl border border-line bg-surface px-3.5 py-3 text-left text-sm transition hover:border-green hover:bg-mint/40 [&>svg]:size-[18px] [&>svg]:shrink-0 [&>svg]:text-green-ink";
   const body = <>{icon}<span className="min-w-0 flex-1"><span className="block truncate font-semibold">{title}</span>{meta && <small className="block truncate text-xs text-ink-2">{meta}</small>}</span></>;
   return to ? <Link to={to} className={cls}>{body}</Link> : <button type="button" onClick={onClick} className={cn(cls, "w-full")}>{body}</button>;
 }

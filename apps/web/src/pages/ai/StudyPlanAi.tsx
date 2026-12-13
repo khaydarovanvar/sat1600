@@ -89,10 +89,10 @@ export default function StudyPlanAi() {
           <div className="max-w-2xl"><h1 className="text-[clamp(26px,2.6vw,34px)] font-extrabold leading-tight">{t("ps_t")}</h1><p className="mt-1.5 text-ink-2">{t("ps_s")}</p></div>
         </div>
         <Card className="flex items-center gap-3 px-5 py-4">
-          <CalendarClock className="size-6 text-green" />
+          <CalendarClock className="size-6 text-green-ink" />
           {left != null && left >= 0
             ? <div><small className="block text-xs font-semibold text-ink-2">{t("ps_countdown")}</small><b className="text-2xl font-extrabold">{t("ps_days", { n: left })}</b></div>
-            : <div><small className="block text-xs font-semibold text-ink-2">{t("ps_countdown")}</small><Link to="/settings" className="text-sm font-semibold text-green">{t("ps_set_date")}</Link></div>}
+            : <div><small className="block text-xs font-semibold text-ink-2">{t("ps_countdown")}</small><Link to="/settings" className="text-sm font-semibold text-green-ink">{t("ps_set_date")}</Link></div>}
         </Card>
       </div>
 
@@ -100,12 +100,12 @@ export default function StudyPlanAi() {
 
       <div className="grid min-w-0 gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <StatCard icon={<CheckCircle2 />} label={t("ps_weekly")} value={`${doneN}/${live.length}`} sub={t("ps_weekly_d", { m: totalMin })} />
-        <StatCard icon={<Clock />} label={t("ps_daily")} value={t("ps_min", { n: goal })} sub={<Link to="/settings" className="text-green">{t("ps_change")}</Link>} />
-        <StatCard icon={<Target />} label={t("ps_target")} value={st.target ? String(st.target) : "—"} sub={st.target ? undefined : <Link to="/onboarding/target" className="text-green">{t("ps_set_target")}</Link>} />
+        <StatCard icon={<Clock />} label={t("ps_daily")} value={t("ps_min", { n: goal })} sub={<Link to="/settings" className="text-green-ink">{t("ps_change")}</Link>} />
+        <StatCard icon={<Target />} label={t("ps_target")} value={st.target ? String(st.target) : "—"} sub={st.target ? undefined : <Link to="/onboarding/target" className="text-green-ink">{t("ps_set_target")}</Link>} />
         <StatCard icon={<Flame />} label={t("ps_focus")} value={<span className="text-base leading-snug">{focus.length ? focus.join(", ") : t("ps_focus_none")}</span>} />
       </div>
 
-      {evidence < 10 && <Note tone="warn">{t("ps_low_ev", { n: evidence })} <Link to="/diagnostic" className="font-semibold text-green">{t("ps_take_diag")}</Link></Note>}
+      {evidence < 10 && <Note tone="warn">{t("ps_low_ev", { n: evidence })} <Link to="/diagnostic" className="font-semibold text-green-ink">{t("ps_take_diag")}</Link></Note>}
 
       <Card className="min-w-0">
         <CardHeader className="flex flex-row flex-wrap items-center justify-between gap-3 space-y-0">

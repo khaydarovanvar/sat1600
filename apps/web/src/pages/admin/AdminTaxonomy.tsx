@@ -62,7 +62,7 @@ export default function AdminTaxonomy() {
     const isOpen = !!open[n.id];
     return (
       <li key={n.id}>
-        <div className={cn("flex items-center gap-1 rounded-md pr-2 text-sm", sel === n.id ? "bg-mint font-semibold text-green" : "hover:bg-canvas")} style={{ paddingLeft: depth * 14 }}>
+        <div className={cn("flex items-center gap-1 rounded-md pr-2 text-sm", sel === n.id ? "bg-mint font-semibold text-green-ink" : "hover:bg-canvas")} style={{ paddingLeft: depth * 14 }}>
           {ch.length ? <button type="button" className="grid size-6 place-items-center" aria-label={t(isOpen ? "tx_collapse" : "tx_expand", { x: label(n) })} aria-expanded={isOpen} onClick={() => setOpen({ ...open, [n.id]: !isOpen })}>{isOpen ? <ChevronDown className="size-4" /> : <ChevronRight className="size-4" />}</button> : <span className="w-6" />}
           <button type="button" className="flex min-w-0 flex-1 items-center gap-2 py-1.5 text-left" onClick={() => setSel(n.id)} aria-current={sel === n.id}>
             <span className={cn("size-2 shrink-0 rounded-full", n.kind === "cat" ? "bg-purple" : n.kind === "skill" ? "bg-green" : "bg-ink")} aria-hidden />
@@ -96,7 +96,7 @@ export default function AdminTaxonomy() {
           <div className="flex flex-wrap items-center gap-2"><b className="text-lg">{label(node)}</b><Badge variant="outline">{t("tx_k_" + node.kind)}</Badge></div>
           <dl className="grid grid-cols-[auto_minmax(0,1fr)] gap-x-4 gap-y-1 text-sm">
             <dt className="text-ink-2">{t("tx_id")}</dt><dd className="font-mono">{node.id}</dd>
-            <dt className="text-ink-2">{t("tx_parent")}</dt><dd>{node.parent ? <button type="button" className="font-mono text-green underline" onClick={() => setSel(node.parent!)}>{node.parent}</button> : "—"}</dd>
+            <dt className="text-ink-2">{t("tx_parent")}</dt><dd>{node.parent ? <button type="button" className="font-mono text-green-ink underline" onClick={() => setSel(node.parent!)}>{node.parent}</button> : "—"}</dd>
             {node.kind !== "cat" && <><dt className="text-ink-2">{t("tx_children")}</dt><dd>{kids(node.id).length || "—"}</dd></>}
           </dl>
           {(node.kind === "skill" || node.kind === "cat") && <>

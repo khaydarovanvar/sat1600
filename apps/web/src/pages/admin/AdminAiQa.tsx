@@ -56,14 +56,14 @@ export default function AdminAiQa() {
 
       <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
         {[["qa_open", open.length, ""], ["qa_high", open.filter((x) => x.sev === "high").length, "text-err"], ["qa_reports", all.filter((x) => x.cat === "report").length, ""],
-          ["qa_decided", all.filter((x) => x.status !== "queue").length, "text-green"]].map(([k, n, c]) => (
+          ["qa_decided", all.filter((x) => x.status !== "queue").length, "text-green-ink"]].map(([k, n, c]) => (
           <Card key={k as string}><CardContent className="p-4"><small className="text-ink-2">{t(k as string)}</small><b className={cn("block text-2xl", c as string)}>{n as number}</b></CardContent></Card>))}
       </div>
 
       <div className="flex gap-1.5 overflow-x-auto pb-1" role="tablist" aria-label={t("qa_cats")}>
         {(["all", ...QA_CATS] as const).map((c) => { const n = all.filter((x) => (c === "all" || x.cat === c) && x.status === "queue").length; return (
           <button key={c} role="tab" aria-selected={cat === c} onClick={() => { setCat(c); setPage(0); }}
-            className={cn("shrink-0 rounded-full border px-3 py-1.5 text-sm font-medium", cat === c ? "border-green bg-green text-white" : "border-line bg-white hover:bg-canvas")}>
+            className={cn("shrink-0 rounded-full border px-3 py-1.5 text-sm font-medium", cat === c ? "border-green bg-green text-white" : "border-line bg-surface hover:bg-canvas")}>
             {t("qa_c_" + c)}{n ? ` · ${n}` : ""}</button>); })}
       </div>
 
@@ -101,7 +101,7 @@ export default function AdminAiQa() {
             <section className="grid gap-2 rounded-xl border border-line p-4"><h3 className="flex items-center gap-2 text-sm font-bold"><SubjectBadge sub={qn.sub} />{t("qa_question", { id: qn.id })}</h3>
               {qn.passage && <MathText as="p" className="text-sm text-ink-2" text={qn.passage} />}
               <MathText as="p" className="text-sm" text={qn.stem} />
-              <ul className="grid gap-1 text-sm">{qn.choices.map((c, i) => (<li key={i} className={cn("flex gap-2 rounded-md px-2 py-1", i === qn.answer && "bg-mint font-semibold")}><b>{LETTERS[i]}.</b><MathText text={c} />{i === qn.answer && <CheckCircle2 className="ml-auto size-4 text-green" aria-label={t("qa_key")} />}</li>))}</ul>
+              <ul className="grid gap-1 text-sm">{qn.choices.map((c, i) => (<li key={i} className={cn("flex gap-2 rounded-md px-2 py-1", i === qn.answer && "bg-mint font-semibold")}><b>{LETTERS[i]}.</b><MathText text={c} />{i === qn.answer && <CheckCircle2 className="ml-auto size-4 text-green-ink" aria-label={t("qa_key")} />}</li>))}</ul>
             </section>
 
             <div className="grid min-w-0 gap-3 lg:grid-cols-2">

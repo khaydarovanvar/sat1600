@@ -60,7 +60,7 @@ export function TutorChat({ q, picked, done, msgs, hints, append, setHints }: {
       <div className="grid grid-cols-2 gap-2 p-4">
         {btns.map(([l, ic, fn, en, why]) => (
           <button key={l} type="button" onClick={fn} disabled={!en} title={en ? undefined : why}
-            className="flex items-center gap-2 rounded-xl border border-line bg-white px-3 py-2.5 text-left text-sm font-semibold hover:border-purple/50 disabled:cursor-not-allowed disabled:opacity-50 [&_svg]:size-4 [&_svg]:shrink-0 [&_svg]:text-purple">{ic}<span className="min-w-0">{l}</span></button>
+            className="flex items-center gap-2 rounded-xl border border-line bg-surface px-3 py-2.5 text-left text-sm font-semibold hover:border-purple/50 disabled:cursor-not-allowed disabled:opacity-50 [&_svg]:size-4 [&_svg]:shrink-0 [&_svg]:text-purple">{ic}<span className="min-w-0">{l}</span></button>
         ))}
         {!done && <p className="col-span-2 text-xs text-ink-2">{t("ai_locked")}</p>}
       </div>

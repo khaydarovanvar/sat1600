@@ -12,7 +12,7 @@ const L = ["A", "B", "C", "D", "E", "F", "G"];
 const TF = { tfng: ["TRUE", "FALSE", "NOT GIVEN"], ynng: ["YES", "NO", "NOT GIVEN"] } as const;
 
 function Num({ n, state }: { n: number; state?: "ok" | "bad" }) {
-  return <span className={cn("grid size-7 shrink-0 place-items-center rounded-lg border text-sm font-bold", state === "ok" ? "border-green bg-green text-white" : state === "bad" ? "border-err bg-err text-white" : "border-line-2 bg-white")}>{n}</span>;
+  return <span className={cn("grid size-7 shrink-0 place-items-center rounded-lg border text-sm font-bold", state === "ok" ? "border-green bg-green text-white" : state === "bad" ? "border-err bg-err text-white" : "border-line-2 bg-surface")}>{n}</span>;
 }
 
 /** One answer control. Returns the input for the question type. */
@@ -24,7 +24,7 @@ function Control({ q, g, value, set, locked }: { q: IQ; g: IGroup; value: string
         {TF[g.type].map((o) => {
           const on = value.toLowerCase() === o.toLowerCase();
           return <button key={o} type="button" role="radio" aria-checked={on} disabled={locked} onClick={() => set(o.toLowerCase())}
-            className={cn("rounded-lg border px-3 py-1.5 text-sm font-bold", on ? "border-green bg-mint text-deep" : "border-line-2 bg-white hover:border-green", locked && "cursor-default")}>{o}</button>;
+            className={cn("rounded-lg border px-3 py-1.5 text-sm font-bold", on ? "border-green bg-mint text-deep-ink" : "border-line-2 bg-surface hover:border-green", locked && "cursor-default")}>{o}</button>;
         })}
       </div>
     );
@@ -35,7 +35,7 @@ function Control({ q, g, value, set, locked }: { q: IQ; g: IGroup; value: string
         {(q.options || []).map((o, i) => {
           const on = value === L[i];
           return <button key={i} type="button" role="radio" aria-checked={on} disabled={locked} onClick={() => set(L[i])}
-            className={cn("flex items-start gap-2.5 rounded-lg border px-3 py-2 text-left text-sm", on ? "border-green bg-mint" : "border-line-2 bg-white hover:border-green", locked && "cursor-default")}>
+            className={cn("flex items-start gap-2.5 rounded-lg border px-3 py-2 text-left text-sm", on ? "border-green bg-mint" : "border-line-2 bg-surface hover:border-green", locked && "cursor-default")}>
             <b className={cn("grid size-6 shrink-0 place-items-center rounded-md border text-xs", on ? "border-green bg-green text-white" : "border-line-2")}>{L[i]}</b><span>{o}</span></button>;
         })}
       </div>
@@ -62,7 +62,7 @@ function Gap({ text, input }: { text: string; input: ReactNode }) {
 export function GroupView({ g, ans, set, review, from, to }: { g: IGroup; ans: Record<string, string>; set: (id: string, v: string) => void; review: boolean; from: number; to: number }) {
   const { t } = useT();
   return (
-    <section className="grid gap-3 rounded-2xl border border-line bg-white p-4" aria-label={t("ie_qs_range", { a: from, b: to })}>
+    <section className="grid gap-3 rounded-2xl border border-line bg-surface p-4" aria-label={t("ie_qs_range", { a: from, b: to })}>
       <div><b className="block text-sm">{t("ie_qs_range", { a: from, b: to })}</b><p className="mt-1 text-sm text-ink-2">{g.instr}</p></div>
       {g.list && g.type === "heading" && (
         <div className="rounded-xl bg-canvas p-3 text-sm"><b className="mb-1 block">{t("ie_headings")}</b>
@@ -94,7 +94,7 @@ function Review({ q, g, given, ok, reason }: { q: IQ; g: IGroup; given: string; 
   return (
     <div className={cn("mt-2 grid gap-1 rounded-xl border p-3 text-sm", ok ? "border-mint-2 bg-mint" : "border-err/25 bg-err/5")}>
       <span className="flex flex-wrap items-center gap-2 font-semibold">
-        {ok ? <CheckCircle2 className="size-4 text-green" /> : <XCircle className="size-4 text-err" />}
+        {ok ? <CheckCircle2 className="size-4 text-green-ink" /> : <XCircle className="size-4 text-err" />}
         {ok ? t("ie_correct") : reason === "blank" ? t("ie_blank") : reason === "too_long" ? t("ie_too_long", { n: g.words }) : t("ie_wrong")}
         {!ok && given && <span className="font-normal text-ink-2">· {t("ie_your")}: <b className="text-ink">{show(given)}</b></span>}
       </span>

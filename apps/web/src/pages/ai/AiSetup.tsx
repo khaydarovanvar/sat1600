@@ -21,7 +21,7 @@ const inBank: Record<string, number> = {};
 for (const q of Object.values(BANK)) inBank[q.skill] = (inBank[q.skill] || 0) + 1;
 
 function Chip({ on, onClick, children, className }: { on: boolean; onClick: () => void; children: React.ReactNode; className?: string }) {
-  return <button type="button" aria-pressed={on} onClick={onClick} className={cn("rounded-xl border-[1.5px] px-3.5 py-2 text-sm font-semibold transition-colors", on ? "border-green bg-mint text-deep" : "border-line bg-white hover:border-green/50", className)}>{children}</button>;
+  return <button type="button" aria-pressed={on} onClick={onClick} className={cn("rounded-xl border-[1.5px] px-3.5 py-2 text-sm font-semibold transition-colors", on ? "border-green bg-mint text-deep-ink" : "border-line bg-surface hover:border-green/50", className)}>{children}</button>;
 }
 
 export default function AiSetup() {
@@ -57,7 +57,7 @@ export default function AiSetup() {
       </div>
       {live && !live.finished && (
         <Card className="flex flex-wrap items-center gap-3 border-green/40 bg-mint/50 p-4 text-sm">
-          <Play className="size-5 text-green" /><span className="flex-1">{t("ap_resume_d", { a: Object.keys(live.done).length, n: live.ids.length })}</span>
+          <Play className="size-5 text-green-ink" /><span className="flex-1">{t("ap_resume_d", { a: Object.keys(live.done).length, n: live.ids.length })}</span>
           <Button size="sm" asChild><Link to="/ai-session">{t("ap_resume")}<ArrowRight /></Link></Button>
         </Card>
       )}
@@ -68,8 +68,8 @@ export default function AiSetup() {
             <CardContent className="grid grid-cols-3 gap-3 max-sm:grid-cols-1">
               {([["math", <Calculator key="m" />, "math"], ["rw", <BookOpen key="r" />, "rw_long"], ["both", <Layers key="b" />, "both"]] as const).map(([k, ic, l]) => (
                 <button key={k} type="button" aria-pressed={c.sub === k} onClick={() => upd({ sub: k })}
-                  className={cn("flex flex-col items-center gap-2 rounded-2xl border-2 p-5 font-display text-lg font-bold [&_svg]:size-8", c.sub === k ? "border-green bg-mint text-deep" : "border-line bg-white hover:border-green/50")}>
-                  <span className="text-green">{ic}</span>{t(l)}{c.sub === k && <CheckCircle2 className="!size-5 text-green" />}
+                  className={cn("flex flex-col items-center gap-2 rounded-2xl border-2 p-5 font-display text-lg font-bold [&_svg]:size-8", c.sub === k ? "border-green bg-mint text-deep-ink" : "border-line bg-surface hover:border-green/50")}>
+                  <span className="text-green-ink">{ic}</span>{t(l)}{c.sub === k && <CheckCircle2 className="!size-5 text-green-ink" />}
                 </button>
               ))}
               {c.sub === "both" && <p className="col-span-full text-sm text-ink-2">{t("ap_both_d")}</p>}
@@ -80,7 +80,7 @@ export default function AiSetup() {
             <CardContent className={cn("grid gap-5", subs.length > 1 && "md:grid-cols-2")}>
               {subs.map((s) => (
                 <div key={s} className="min-w-0">
-                  <b className={cn("text-sm", s === "math" ? "text-green" : "text-purple-ink")}>{t(s === "math" ? "math" : "rw_long")} <span className="font-normal text-ink-2">({t("ap_sel", { n: c.skills.filter((k) => SKILL[k]?.sub === s).length })})</span></b>
+                  <b className={cn("text-sm", s === "math" ? "text-green-ink" : "text-purple-ink")}>{t(s === "math" ? "math" : "rw_long")} <span className="font-normal text-ink-2">({t("ap_sel", { n: c.skills.filter((k) => SKILL[k]?.sub === s).length })})</span></b>
                   <div className="mt-2 grid gap-3">
                     {DOMAINS[s].map((d) => (
                       <fieldset key={d.id} className="min-w-0"><legend className="mb-1 text-xs font-bold uppercase tracking-wide text-ink-2">{t("d_" + d.id)}</legend>

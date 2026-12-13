@@ -27,7 +27,7 @@ function Pick<T extends string>({ value, v, onPick, children, className }: { val
   const on = value === v;
   return (
     <button type="button" role="radio" aria-checked={on} onClick={() => onPick(v)}
-      className={cn("relative min-w-0 rounded-2xl border-2 bg-white p-5 text-left shadow-card transition-colors", on ? "border-green bg-[linear-gradient(180deg,#F1FAF4,#FFFFFF)]" : "border-line hover:border-green/50", className)}>
+      className={cn("relative min-w-0 rounded-2xl border-2 bg-surface p-5 text-left shadow-card transition-colors", on ? "border-green bg-[linear-gradient(180deg,rgb(var(--c-mint)),rgb(var(--c-surface)))]" : "border-line hover:border-green/50", className)}>
       {on && <span className="absolute right-3 top-3 grid size-6 place-items-center rounded-full bg-green text-white"><Check className="size-4" aria-hidden /></span>}
       {children}
     </button>
@@ -87,7 +87,7 @@ export default function Battle() {
         </>} />
 
       <div className="flex items-start gap-2.5 rounded-xl border border-mint-2 bg-mint px-4 py-3 text-sm">
-        <Info className="mt-0.5 size-4 shrink-0 text-green" aria-hidden /><span>{t("arn_note")}</span>
+        <Info className="mt-0.5 size-4 shrink-0 text-green-ink" aria-hidden /><span>{t("arn_note")}</span>
       </div>
 
       {/* Modes */}
@@ -99,7 +99,7 @@ export default function Battle() {
               <span className="grid size-12 place-items-center rounded-2xl bg-deep text-white [&_svg]:size-6">{icon}</span>
               <b className="mt-3 block font-display text-lg">{t("arn_m_" + m)}</b>
               <p className="mt-1 text-sm text-ink-2">{t("arn_m_" + m + "_d")}</p>
-              <ul className="mt-3 grid gap-1.5 text-sm">{[1, 2, 3].map((k) => <li key={k} className="flex items-center gap-2"><CheckCircle2 className="size-4 shrink-0 text-green" aria-hidden />{t(`arn_m_${m}_f${k}`)}</li>)}</ul>
+              <ul className="mt-3 grid gap-1.5 text-sm">{[1, 2, 3].map((k) => <li key={k} className="flex items-center gap-2"><CheckCircle2 className="size-4 shrink-0 text-green-ink" aria-hidden />{t(`arn_m_${m}_f${k}`)}</li>)}</ul>
               <span className={cn("mt-4 inline-flex h-10 w-full items-center justify-center rounded-xl text-sm font-bold", mode === m ? "bg-green text-white" : "border border-line-2 text-ink")}>{t("arn_m_" + m + "_b")}</span>
               {m !== "1v1" && <span className="mt-2 block text-center text-xs text-ink-2">{t("arn_needs_acc")}</span>}
             </Pick>
@@ -138,7 +138,7 @@ export default function Battle() {
             <div className="grid gap-3 sm:grid-cols-3">
               <label className="flex items-center justify-between gap-3 rounded-xl border border-line p-3 text-sm"><span>{t("arn_p_similar")}</span><Switch checked={pref.similar} onCheckedChange={(v) => setPref({ ...pref, similar: v })} /></label>
               <label className="flex items-center justify-between gap-3 rounded-xl border border-line p-3 text-sm"><span>{t("arn_p_sub")}</span>
-                <select value={sub} onChange={(e) => setSub(e.target.value as Sub)} className="h-8 rounded-lg border border-line-2 bg-white px-2 text-sm">
+                <select value={sub} onChange={(e) => setSub(e.target.value as Sub)} className="h-8 rounded-lg border border-line-2 bg-surface px-2 text-sm">
                   {(["math", "rw", "mixed"] as Sub[]).map((s) => <option key={s} value={s}>{subName(s)}</option>)}
                 </select></label>
               <label className="flex items-center justify-between gap-3 rounded-xl border border-line p-3 text-sm"><span>{t("arn_p_diff")}</span><Switch checked={pref.diff} onCheckedChange={(v) => setPref({ ...pref, diff: v })} /></label>
@@ -161,7 +161,7 @@ export default function Battle() {
         <div role="radiogroup" aria-label={t("arn_dur_t")} className="grid gap-4 md:grid-cols-3">
           {(["quick", "standard", "ranked"] as BattleFmt[]).map((f) => (
             <Pick key={f} value={fmt} v={f} onPick={setFmt}>
-              <span className={cn("grid size-11 place-items-center rounded-xl [&_svg]:size-5", f === "ranked" ? "bg-[#FDF3DC] text-[#B07A0C]" : "bg-mint text-green")}>{f === "quick" ? <Zap /> : f === "standard" ? <Timer /> : <Trophy />}</span>
+              <span className={cn("grid size-11 place-items-center rounded-xl [&_svg]:size-5", f === "ranked" ? "bg-gold-bg text-gold-ink" : "bg-mint text-green-ink")}>{f === "quick" ? <Zap /> : f === "standard" ? <Timer /> : <Trophy />}</span>
               <b className="mt-3 block font-display text-lg">{t("arn_f_" + f)}</b>
               <p className="mt-1 text-sm font-semibold">{t("arn_f_meta", { q: FORMATS[f].q, m: FORMATS[f].min })}</p>
               <p className="mt-1 text-sm text-ink-2">{t("arn_f_" + f + "_d")}</p>
@@ -172,7 +172,7 @@ export default function Battle() {
         <div role="radiogroup" aria-label={t("arn_sub_t")} className="grid gap-4 md:grid-cols-3">
           {([["math", <CalcIcon />], ["rw", <BookOpen />], ["mixed", <Layers />]] as [Sub, JSX.Element][]).map(([s, icon]) => (
             <Pick key={s} value={sub} v={s} onPick={setSub}>
-              <span className={cn("grid size-11 place-items-center rounded-xl [&_svg]:size-5", s === "rw" ? "bg-purple-bg text-purple" : "bg-mint text-green")}>{icon}</span>
+              <span className={cn("grid size-11 place-items-center rounded-xl [&_svg]:size-5", s === "rw" ? "bg-purple-bg text-purple" : "bg-mint text-green-ink")}>{icon}</span>
               <b className="mt-3 block font-display text-lg">{subName(s)}</b>
               <p className="mt-1 text-sm text-ink-2">{t("arn_s_" + s + "_d")}</p>
             </Pick>
@@ -195,11 +195,11 @@ export default function Battle() {
               ))}
             </ul>
           </Card>
-          <Card className="bg-[linear-gradient(180deg,#F1FAF4,#FFFFFF)] p-5">
+          <Card className="bg-[linear-gradient(180deg,rgb(var(--c-mint)),rgb(var(--c-surface)))] p-5">
             <b className="font-display text-lg">{t("arn_private_t")}</b>
             <p className="mt-1 text-sm text-ink-2">{t("arn_private_d")}</p>
-            <div className="mt-3 flex items-center gap-2 rounded-xl border-2 border-dashed border-green/50 bg-white p-3">
-              <code className="flex-1 font-display text-lg font-extrabold tracking-wide text-deep">{code}</code>
+            <div className="mt-3 flex items-center gap-2 rounded-xl border-2 border-dashed border-green/50 bg-surface p-3">
+              <code className="flex-1 font-display text-lg font-extrabold tracking-wide text-deep-ink">{code}</code>
               <Button size="icon-sm" variant="ghost" aria-label={t("arn_copy")} onClick={() => copy(code)}><Copy /></Button>
               <Button size="icon-sm" variant="ghost" aria-label={t("arn_new_code")} onClick={() => inviteCode(E, true)}><RefreshCw /></Button>
             </div>
@@ -221,7 +221,7 @@ export default function Battle() {
               <dl className="mt-4 grid grid-cols-2 gap-2 text-sm">
                 <div className="rounded-xl bg-canvas p-2.5"><dt className="text-xs text-ink-2">{t("arn_team_rating")}</dt><dd className="font-display text-lg font-extrabold">{num(tm.rating)}</dd></div>
                 <div className="rounded-xl bg-canvas p-2.5"><dt className="text-xs text-ink-2">{t("arn_form")}</dt>
-                  <dd className="mt-1 flex gap-1">{tm.form.map((w, i) => <span key={i} className={cn("grid size-5 place-items-center rounded text-[10px] font-bold text-white", w ? "bg-green" : "bg-[#C9877F]")}>{w ? "W" : "L"}</span>)}</dd></div>
+                  <dd className="mt-1 flex gap-1">{tm.form.map((w, i) => <span key={i} className={cn("grid size-5 place-items-center rounded text-[10px] font-bold text-white", w ? "bg-green" : "bg-err")}>{w ? "W" : "L"}</span>)}</dd></div>
               </dl>
             </Card>
           ))}
@@ -243,7 +243,7 @@ export default function Battle() {
         <section className="grid content-start gap-4">
           <SectionHead title={t("arn_perf_t")} />
           <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
-            {[[t("arn_wins"), num(st.w), Trophy, "text-green"], [t("arn_losses"), num(st.l), XCircle, "text-[#B4554C]"], [t("arn_winrate"), st.rate == null ? "–" : Math.round(st.rate * 100) + "%", Target, "text-green"], [t("arn_total"), num(st.n), Swords, "text-deep"]].map(([l, v, I, c]) => {
+            {[[t("arn_wins"), num(st.w), Trophy, "text-green-ink"], [t("arn_losses"), num(st.l), XCircle, "text-err"], [t("arn_winrate"), st.rate == null ? "–" : Math.round(st.rate * 100) + "%", Target, "text-green-ink"], [t("arn_total"), num(st.n), Swords, "text-deep-ink"]].map(([l, v, I, c]) => {
               const Icon = I as typeof Trophy;
               return <Card key={l as string} className="p-4"><div className="flex items-center gap-2 text-[13px] font-semibold text-ink-2"><Icon className={cn("size-4", c as string)} aria-hidden />{l as string}</div><div className="mt-1 font-display text-[28px] font-extrabold">{v as string}</div></Card>;
             })}
@@ -254,7 +254,7 @@ export default function Battle() {
               {L.nextAt && <div className="text-right"><span className="text-sm text-ink-2">{t("arn_next_target", { l: t("arn_lg_" + L.next) })}</span><b className="block font-display text-2xl">{num(L.nextAt)}</b></div>}
             </div>
             {L.nextAt && (() => { const lo = LEAGUES[L.i].min, p = (r - lo) / (L.nextAt - lo); return (
-              <div className="mt-3 h-3 overflow-hidden rounded-full bg-[#E4ECE7]" role="progressbar" aria-valuemin={lo} aria-valuemax={L.nextAt} aria-valuenow={r} aria-label={t("arn_cur_rating")}>
+              <div className="mt-3 h-3 overflow-hidden rounded-full bg-track" role="progressbar" aria-valuemin={lo} aria-valuemax={L.nextAt} aria-valuenow={r} aria-label={t("arn_cur_rating")}>
                 <div className="h-full rounded-full bg-[linear-gradient(90deg,#078443,#E5A927)]" style={{ width: `${Math.round(p * 100)}%` }} />
               </div>); })()}
             <p className="mt-2 text-xs text-ink-2">{t("arn_ranked_only")}</p>
@@ -268,7 +268,7 @@ export default function Battle() {
             <ol className="mt-4 flex flex-wrap items-center justify-center gap-1 text-xs font-bold" aria-label={t("arn_league_t")}>
               {LEAGUES.map((x, k) => (
                 <li key={x.id} className="flex items-center gap-1">
-                  <span aria-current={k === L.i ? "true" : undefined} className={cn("rounded-full px-2.5 py-1", k === L.i ? "bg-green text-white" : k < L.i ? "bg-mint text-deep" : "bg-[#EEF2EF] text-ink-2")}>{t("arn_lg_" + x.id)}</span>
+                  <span aria-current={k === L.i ? "true" : undefined} className={cn("rounded-full px-2.5 py-1", k === L.i ? "bg-green text-white" : k < L.i ? "bg-mint text-deep-ink" : "bg-chip text-ink-2")}>{t("arn_lg_" + x.id)}</span>
                   {k < LEAGUES.length - 1 && <span className="text-ink-2" aria-hidden>→</span>}
                 </li>
               ))}
@@ -297,9 +297,9 @@ export default function Battle() {
                         <td className="px-5 py-3"><span className="flex items-center gap-2.5"><PeerAvatar name={b.bot ? "Bot" : b.opp} hue={b.opp.length * 37} size={30} />
                           {b.items.length ? <Link to={`/battle/result?id=${b.id}`} className="font-bold text-ink">{b.bot ? t("arn_bot") : b.opp}</Link> : <b>{b.bot ? t("arn_bot") : b.opp}</b>}</span></td>
                         <td className="py-3">{subName(b.sub)}</td>
-                        <td className="py-3"><span className={cn("rounded-full px-2.5 py-0.5 text-xs font-bold", rs === "win" ? "bg-mint text-green" : rs === "loss" ? "bg-[#FBEDEB] text-[#A4473E]" : "bg-[#EEF2EF] text-ink-2")}>{t("arn_r_" + rs)}</span></td>
+                        <td className="py-3"><span className={cn("rounded-full px-2.5 py-0.5 text-xs font-bold", rs === "win" ? "bg-mint text-green-ink" : rs === "loss" ? "bg-err-bg text-err" : "bg-chip text-ink-2")}>{t("arn_r_" + rs)}</span></td>
                         <td className="py-3 font-semibold tabular-nums">{b.you}–{b.them}</td>
-                        <td className={cn("py-3 text-right font-bold tabular-nums", b.dr > 0 ? "text-green" : b.dr < 0 ? "text-[#B4554C]" : "text-ink-2")}>{b.ranked ? (b.dr > 0 ? "+" : "") + b.dr + " " + t("arn_bp_short") : t("arn_unranked")}</td>
+                        <td className={cn("py-3 text-right font-bold tabular-nums", b.dr > 0 ? "text-green-ink" : b.dr < 0 ? "text-err" : "text-ink-2")}>{b.ranked ? (b.dr > 0 ? "+" : "") + b.dr + " " + t("arn_bp_short") : t("arn_unranked")}</td>
                         <td className="px-5 py-3 text-right text-ink-2">{date(b.at, { month: "short", day: "numeric" })}</td>
                       </tr>
                     );
@@ -320,7 +320,7 @@ export default function Battle() {
             <>
               <p className="text-sm text-ink-2">{t("arn_learn_from", { o: last.bot ? t("arn_bot") : last.opp, d: date(last.at, { month: "short", day: "numeric" }) })}</p>
               <div className="mt-3 grid grid-cols-2 gap-2 md:grid-cols-3 xl:grid-cols-6">
-                {[[t("correct"), String(brk.c), "text-green"], [t("incorrect"), String(brk.w), "text-[#B4554C]"], [t("arn_acc"), Math.round(brk.acc * 100) + "%", ""],
+                {[[t("correct"), String(brk.c), "text-green-ink"], [t("incorrect"), String(brk.w), "text-err"], [t("arn_acc"), Math.round(brk.acc * 100) + "%", ""],
                   [t("arn_time"), Math.floor(brk.time / 60) + ":" + String(brk.time % 60).padStart(2, "0"), ""], [t("arn_strong"), brk.best || "–", ""], [t("arn_weak"), brk.weak || t("arn_no_weak"), ""]].map(([l, v, c]) => (
                   <div key={l} className="min-w-0 rounded-xl bg-canvas p-3"><div className="text-[11px] font-semibold text-ink-2">{l}</div><div className={cn("truncate font-display font-extrabold", c)} title={v}>{v}</div></div>
                 ))}

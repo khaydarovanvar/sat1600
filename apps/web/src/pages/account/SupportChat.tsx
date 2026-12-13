@@ -56,11 +56,11 @@ export default function SupportChat() {
 
   return (
     <>
-      <Link to="/help" className="flex w-fit items-center gap-1.5 text-sm font-semibold text-ink-2 hover:text-green"><ArrowLeft className="size-4" />{t("sc_back")}</Link>
+      <Link to="/help" className="flex w-fit items-center gap-1.5 text-sm font-semibold text-ink-2 hover:text-green-ink"><ArrowLeft className="size-4" />{t("sc_back")}</Link>
       <div className="grid min-w-0 items-start gap-4 lg:grid-cols-[minmax(0,1fr)_300px]">
         <Card className="flex min-h-[560px] flex-col">
           <div className="flex flex-wrap items-start gap-3 border-b border-line p-5">
-            <span className="grid size-10 place-items-center rounded-xl bg-mint text-green" aria-hidden><MessageIcon /></span>
+            <span className="grid size-10 place-items-center rounded-xl bg-mint text-green-ink" aria-hidden><MessageIcon /></span>
             <div className="min-w-0 flex-1">
               <h1 className="flex flex-wrap items-center gap-2 font-display text-xl font-extrabold">{t("sc_ticket", { id: tk.id })}<Badge variant={tk.status === "open" ? "default" : "muted"}>{t("sc_st_" + tk.status)}</Badge></h1>
               <p className="text-sm text-ink-2">{t("sc_subject")}: {tk.subject}</p>
@@ -75,7 +75,7 @@ export default function SupportChat() {
                   <div className="flex flex-wrap items-baseline justify-between gap-2"><b className="text-sm">{m.from === "you" ? t("sc_you") : m.from === "agent" ? t("sc_agent", { n: m.by || "" }) : t("sc_system")}</b><time className="text-xs text-ink-2">{when(m.at)}</time></div>
                   <div className={cn("mt-1 rounded-xl px-3.5 py-2.5 text-sm", m.from === "you" ? "bg-mint/60" : "bg-canvas")}>
                     {m.text && <p className="whitespace-pre-wrap break-words">{m.text}</p>}
-                    {!!m.files?.length && <ul className="mt-2 flex flex-wrap gap-1.5">{m.files.map((f, k) => <li key={k} className="flex items-center gap-1 rounded-lg border border-line bg-white px-2 py-1 text-xs"><Paperclip className="size-3" />{f.name} · {fmtBytes(f.size)}</li>)}</ul>}
+                    {!!m.files?.length && <ul className="mt-2 flex flex-wrap gap-1.5">{m.files.map((f, k) => <li key={k} className="flex items-center gap-1 rounded-lg border border-line bg-surface px-2 py-1 text-xs"><Paperclip className="size-3" />{f.name} · {fmtBytes(f.size)}</li>)}</ul>}
                   </div>
                   {m.queued && <p className="mt-1 flex items-center gap-1 text-xs text-warn-ink"><Clock className="size-3" />{t("sc_queued")}</p>}
                 </div>
@@ -109,7 +109,7 @@ export default function SupportChat() {
             <dl className="mt-3 grid gap-3 text-sm [&_dt]:flex [&_dt]:items-center [&_dt]:gap-2 [&_dt]:text-ink-2 [&_dd]:mt-0.5 [&_dd]:pl-6 [&_dd]:font-semibold [&_svg]:size-4">
               <div><dt><Folder />{t("hp_cat")}</dt><dd>{t("hp_c_" + tk.cat)}</dd></div>
               <div><dt><Calendar />{t("sc_created")}</dt><dd>{when(tk.created)}</dd></div>
-              <div><dt><Info />{t("status")}</dt><dd className={tk.status === "open" ? "text-green" : ""}>{t("sc_st_" + tk.status)}</dd></div>
+              <div><dt><Info />{t("status")}</dt><dd className={tk.status === "open" ? "text-green-ink" : ""}>{t("sc_st_" + tk.status)}</dd></div>
             </dl>
             {tk.status === "open" && <Button variant="outline" size="sm" className="mt-4 w-full" onClick={() => { upd({ status: "resolved" }); toast.success(t("sc_resolved_t")); }}><CheckCircle2 />{t("sc_resolve")}</Button>}
           </Card>

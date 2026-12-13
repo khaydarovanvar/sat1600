@@ -78,7 +78,7 @@ export default function SimilarSet() {
             <div className="p-6 max-sm:p-4">
               <QuestionBody key={q.id} q={q} name={"sq" + q.id} value={pick[q.id]} reveal={!!done[q.id]} onChange={done[q.id] ? undefined : (v) => setPick({ ...pick, [q.id]: v })} />
               {done[q.id] ? <>
-                <p role="status" className={cn("mt-4 flex items-center gap-2 rounded-xl p-3 text-sm font-semibold", pick[q.id] === q.answer ? "bg-mint text-deep" : "bg-err-bg text-err")}>
+                <p role="status" className={cn("mt-4 flex items-center gap-2 rounded-xl p-3 text-sm font-semibold", pick[q.id] === q.answer ? "bg-mint text-deep-ink" : "bg-err-bg text-err")}>
                   {pick[q.id] === q.answer ? <CheckCircle2 className="size-4" /> : <XCircle className="size-4" />}{t(pick[q.id] === q.answer ? "st_ok" : "st_bad")}{pick[q.id] !== q.answer && ` · ${t("ai_correct_is", { l: LETTERS[q.answer] })}`}</p>
                 <div className="mt-4 text-sm"><h3 className="mb-2 font-bold">{t("steps")}</h3><Steps q={q} /></div>
               </> : <Button className="mt-4" disabled={pick[q.id] == null} onClick={check}>{t("check")}</Button>}
@@ -87,7 +87,7 @@ export default function SimilarSet() {
               <Button variant="outline" disabled={i === 0} onClick={() => setI(i - 1)}><ArrowLeft /><span className="max-sm:sr-only">{t("prev")}</span></Button>
               <div className="flex flex-wrap justify-center gap-1.5">{set.map((x, k) => (
                 <button key={x.id} type="button" onClick={() => setI(k)} aria-current={k === i ? "true" : undefined} aria-label={t("q_of", { n: k + 1, t: set.length })}
-                  className={cn("size-9 rounded-lg border-[1.5px] text-sm font-bold", k === i ? "border-green bg-green text-white" : done[x.id] ? (pick[x.id] === x.answer ? "border-green/50 bg-mint" : "border-err-line bg-err-bg text-err") : "border-line bg-white")}>{k + 1}</button>))}</div>
+                  className={cn("size-9 rounded-lg border-[1.5px] text-sm font-bold", k === i ? "border-green bg-green text-white" : done[x.id] ? (pick[x.id] === x.answer ? "border-green/50 bg-mint" : "border-err-line bg-err-bg text-err") : "border-line bg-surface")}>{k + 1}</button>))}</div>
               <Button disabled={i >= set.length - 1} onClick={() => setI(i + 1)}><span className="max-sm:sr-only">{t("next")}</span><ArrowRight /></Button>
             </div>
             {set.length < n && <p className="px-6 pb-4 text-xs text-ink-2 max-sm:px-4">{t("sq_fewer", { a: set.length, n })}</p>}
@@ -100,13 +100,13 @@ export default function SimilarSet() {
             <p>{t(q.skill === src.skill ? "sq_why_skill" : "sq_why_domain", { s: SKILL[src.skill]?.name, d: t("d_" + src.domain) })}</p>
             <h3 className="mt-4 font-bold">{t("sq_prov")}</h3>
             <ul className="mt-2 grid gap-1.5">
-              <li className="flex items-center gap-2"><ShieldCheck className="size-4 text-green" />{t("sq_p_answer")}</li>
-              <li className="flex items-center gap-2"><CheckCircle2 className="size-4 text-green" />{t("sq_p_expl")}</li>
+              <li className="flex items-center gap-2"><ShieldCheck className="size-4 text-green-ink" />{t("sq_p_answer")}</li>
+              <li className="flex items-center gap-2"><CheckCircle2 className="size-4 text-green-ink" />{t("sq_p_expl")}</li>
               <li className="flex items-center gap-2"><Languages className="size-4 text-gold" />{t("sq_p_lang")}</li>
               <li className="flex items-center gap-2 text-ink-2"><FileQuestion className="size-4" />{t("qr_source", { id: q.id })}</li>
             </ul>
           </CardContent></Card>}
-          <Card className="min-w-0"><CardHeader><CardTitle className="flex items-center gap-2"><Target className="size-5 text-green" />{t("sq_focus")}</CardTitle></CardHeader><CardContent className="grid gap-2 text-sm">
+          <Card className="min-w-0"><CardHeader><CardTitle className="flex items-center gap-2"><Target className="size-5 text-green-ink" />{t("sq_focus")}</CardTitle></CardHeader><CardContent className="grid gap-2 text-sm">
             <p><b>{SKILL[src.skill]?.name}</b> · {t("d_" + src.domain)}</p>
             {ls.map((l) => <LinkRow key={l.id} to={`/lesson/${l.id}`} icon={<Video />} title={l3(l.title)} />)}
             <LinkRow to={`/topic/${src.skill}`} icon={<Target />} title={t("sq_topic")} />

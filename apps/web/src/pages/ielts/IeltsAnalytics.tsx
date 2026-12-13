@@ -43,7 +43,7 @@ export default function IeltsAnalytics() {
           const b = anyBand(E, k);
           return (
             <Card key={k} className="p-4">
-              <span className="flex items-center gap-2"><I className="size-5 text-green" /><b>{t("ie_sk_" + k)}</b></span>
+              <span className="flex items-center gap-2"><I className="size-5 text-green-ink" /><b>{t("ie_sk_" + k)}</b></span>
               <b className="mt-2 block font-display text-3xl">{fmtBand(b)}</b>
               <Bar value={b != null ? b / 9 : 0} className="mt-2" />
               <span className="mt-1 block text-xs text-ink-2">{b == null ? t("ie_an_no_band") : target != null ? (b >= target ? t("ie_an_at_target") : t("ie_an_gap", { n: fmtBand(target - b) })) : ""}</span>
@@ -51,7 +51,7 @@ export default function IeltsAnalytics() {
           );
         })}
         <Card className="col-span-2 p-4 lg:col-span-1">
-          <span className="flex items-center gap-2"><Target className="size-5 text-green" /><b>{t("ie_an_time")}</b></span>
+          <span className="flex items-center gap-2"><Target className="size-5 text-green-ink" /><b>{t("ie_an_time")}</b></span>
           <b className="mt-2 block font-display text-3xl">{minutes}</b>
           <span className="text-xs text-ink-2">{t("ie_an_minutes")}</span>
         </Card>

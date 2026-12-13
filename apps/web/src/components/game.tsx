@@ -18,17 +18,17 @@ export function GMascot({ name, className, w = 400, h = 400 }: { name: string; c
 
 export function SampleTag({ className, dark }: { className?: string; dark?: boolean }) {
   const { t } = useT();
-  return <span className={cn("inline-flex items-center rounded-full px-2 py-0.5 text-[11px] font-bold", dark ? "bg-white/15 text-[#D7F2E2]" : "bg-[#EEF2EF] text-ink-2", className)}>{t("gm_sample")}</span>;
+  return <span className={cn("inline-flex items-center rounded-full px-2 py-0.5 text-[11px] font-bold", dark ? "bg-white/15 text-[#D7F2E2]" : "bg-chip text-ink-2", className)}>{t("gm_sample")}</span>;
 }
 
 export function HeroStat({ icon, label, value, sub, gold }: { icon: ReactNode; label: string; value: ReactNode; sub?: ReactNode; gold?: boolean }) {
   return (
-    <div className="flex min-w-0 items-center gap-3 rounded-2xl border border-white/60 bg-white/95 p-4 text-ink shadow-[0_8px_24px_rgba(3,40,26,.18)]">
-      <span className={cn("grid size-11 shrink-0 place-items-center rounded-xl [&_svg]:size-[22px]", gold ? "bg-[#FDF3DC] text-[#B07A0C]" : "bg-mint text-green")}>{icon}</span>
+    <div className="flex min-w-0 items-center gap-3 rounded-2xl border border-white/60 bg-surface/95 p-4 text-ink dark:border-line shadow-[0_8px_24px_rgba(3,40,26,.18)]">
+      <span className={cn("grid size-11 shrink-0 place-items-center rounded-xl [&_svg]:size-[22px]", gold ? "bg-gold-bg text-gold-ink" : "bg-mint text-green-ink")}>{icon}</span>
       <div className="min-w-0">
         <div className="truncate text-[13px] font-semibold text-ink-2">{label}</div>
         <div className="font-display text-[24px] font-extrabold leading-tight tabular-nums">{value}</div>
-        {sub && <div className="text-xs font-semibold text-green">{sub}</div>}
+        {sub && <div className="text-xs font-semibold text-green-ink">{sub}</div>}
       </div>
     </div>
   );
@@ -71,7 +71,7 @@ export function Pills<T extends string>({ label, value, options, onChange }: { l
       {options.map((o) => (
         <button key={o.v} type="button" role="radio" aria-checked={value === o.v} onClick={() => onChange(o.v)}
           className={cn("inline-flex h-9 items-center gap-1.5 rounded-full border px-4 text-[13px] font-semibold transition-colors [&_svg]:size-4",
-            value === o.v ? "border-green bg-green text-white shadow-sm" : "border-line bg-[#F3F7F4] text-ink hover:border-green/50 hover:bg-mint")}>
+            value === o.v ? "border-green bg-green text-white shadow-sm" : "border-line bg-chip text-ink hover:border-green/50 hover:bg-mint")}>
           {o.icon}{o.l}
         </button>
       ))}
@@ -121,14 +121,14 @@ export function MoreWays() {
     ["/ai-practice", <Sparkles />, "coach"], ["", <Gift />, "store", true],
   ];
   return (
-    <section className="rounded-2xl border border-line bg-white p-5">
+    <section className="rounded-2xl border border-line bg-surface p-5">
       <h2 className="font-display text-lg font-extrabold">{t("gm_more_t")}</h2>
       <div className="mt-3 grid gap-2.5 sm:grid-cols-2 lg:grid-cols-4">
         {items.map(([to, icon, k, soon]) => {
           const body = (
             <>
-              <span className="grid size-9 shrink-0 place-items-center rounded-lg bg-mint text-green [&_svg]:size-[18px]">{icon}</span>
-              <span className="min-w-0"><b className="block text-sm">{t("gm_mw_" + k)}{soon && <small className="ml-1.5 rounded-full bg-[#EEF2EF] px-1.5 py-0.5 text-[10px] font-bold text-ink-2">{t("soon")}</small>}</b><span className="text-xs text-ink-2">{t("gm_mw_" + k + "_d")}</span></span>
+              <span className="grid size-9 shrink-0 place-items-center rounded-lg bg-mint text-green-ink [&_svg]:size-[18px]">{icon}</span>
+              <span className="min-w-0"><b className="block text-sm">{t("gm_mw_" + k)}{soon && <small className="ml-1.5 rounded-full bg-chip px-1.5 py-0.5 text-[10px] font-bold text-ink-2">{t("soon")}</small>}</b><span className="text-xs text-ink-2">{t("gm_mw_" + k + "_d")}</span></span>
             </>
           );
           return soon ? <div key={k} className="flex items-start gap-3 rounded-xl border border-line/70 p-3 opacity-80">{body}</div>

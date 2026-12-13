@@ -1,4 +1,5 @@
 /* W-S39 Settings */
+import { setTheme, useTheme } from "@/lib/theme";
 import { useEffect, useRef, useState } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import { toast } from "sonner";
@@ -27,6 +28,7 @@ const LANG_OPTS: [Lang, string][] = [["en", "English"], ["ru", "Русский"]
 
 export default function Settings() {
   const { t, lang } = useT();
+  const { theme } = useTheme();
   useTitle(t("st_t"));
   const E = useEngine();
   const nav = useNavigate();
@@ -85,7 +87,7 @@ export default function Settings() {
     case "ct": body = <><div className="mt-3">{langSel("fc", F.ct, (l) => ch({ ct: l }))}</div><p className="mt-3 text-sm text-ink-2">{t("ct_note")}</p><Note tone="warn" className="mt-3">{t("lang_note")}</Note></>; break;
     case "app": body = (
       <RadioGroup value="light" className="mt-3 grid gap-3 sm:grid-cols-2">
-        <RadioCard value="light" className="flex items-center gap-3"><Sun className="size-5 text-green" />{t("light")}</RadioCard>
+        <RadioCard value="light" className="flex items-center gap-3"><Sun className="size-5 text-green-ink" />{t("light")}</RadioCard>
         <RadioCard value="dark" disabled className="flex items-center gap-3 opacity-55"><Monitor className="size-5" />{t("dark_soon")}</RadioCard>
       </RadioGroup>); break;
     case "not": body = <>
@@ -95,7 +97,9 @@ export default function Settings() {
     case "priv": { const p = privacy(); body = <>
       <div className="mt-2">{([["show", "pv1"], ["prog", "pv2"], ["streak", "pv3"]] as const).map(([k, l]) => tgl(t(l), p[k], (v) => { kv.set("privacy", { ...privacy(), [k]: v }); if (k === "show") setF({ ...F, vis: v }); toast.success(t("saved_t")); }, k))}</div>
       <p className="mt-2.5 text-xs text-ink-2">{t("nick_tip")}</p></>; break; }
-    case "a11y": body = <><div className="mt-2">{tgl(t("a_lg"), F.prefs.largeText, (v) => chP({ largeText: v }), "lg")}{tgl(t("a_rm"), F.prefs.reduceMotion, (v) => chP({ reduceMotion: v }), "rm")}</div><p className="mt-2.5 text-xs text-ink-2">{t("a_note")}</p></>; break;
+    case "a11y": body = <><fieldset className="mt-3"><legend className="text-sm font-semibold">{t("th_label")}</legend>
+      <div className="mt-2 inline-flex flex-wrap gap-1 rounded-xl border border-line bg-canvas p-1">{(["light", "dark", "system"] as const).map((v) => <button key={v} type="button" aria-pressed={theme === v} onClick={() => setTheme(v)} className={cn("rounded-lg px-3.5 py-1.5 text-sm font-semibold", theme === v ? "bg-surface text-ink shadow-card" : "text-ink-2 hover:text-ink")}>{t("th_" + v)}</button>)}</div></fieldset>
+      <div className="mt-2">{tgl(t("a_lg"), F.prefs.largeText, (v) => chP({ largeText: v }), "lg")}{tgl(t("a_rm"), F.prefs.reduceMotion, (v) => chP({ reduceMotion: v }), "rm")}</div><p className="mt-2.5 text-xs text-ink-2">{t("a_note")}</p></>; break;
     case "pw": body = (
       <form noValidate className="mt-3 grid max-w-[420px] gap-3" onSubmit={(e) => { e.preventDefault(); setPwOk(false);
         if (!pw.p0) return setPwErr(t("pw_cur")); if (!pwRules(pw.p1).every(Boolean)) return setPwErr(t("pw_weak")); if (pw.p1 !== pw.p2) return setPwErr(t("pw_mis"));
@@ -125,7 +129,7 @@ export default function Settings() {
         <Card className="p-2.5"><nav aria-label={t("st_t")} className="grid gap-0.5 max-lg:flex max-lg:overflow-x-auto">
           {SECS.map(([k, ic, l]) => (
             <button key={k} type="button" aria-current={k === cur ? "page" : undefined} onClick={() => { setSp({ s: k }, { replace: true }); setTimeout(() => headRef.current?.focus(), 0); }}
-              className={cn("flex shrink-0 items-center gap-2.5 whitespace-nowrap rounded-lg px-3 py-2.5 text-left text-sm font-semibold [&_svg]:size-[18px]", k === cur ? "bg-mint text-deep [&_svg]:text-green" : "text-ink-2 hover:bg-canvas")}>{ic}{t(l)}</button>))}
+              className={cn("flex shrink-0 items-center gap-2.5 whitespace-nowrap rounded-lg px-3 py-2.5 text-left text-sm font-semibold [&_svg]:size-[18px]", k === cur ? "bg-mint text-deep-ink [&_svg]:text-green-ink" : "text-ink-2 hover:bg-canvas")}>{ic}{t(l)}</button>))}
         </nav></Card>
         <div className="grid min-w-0 gap-4">
           <Card className="p-6 max-sm:p-4" aria-live="polite"><h2 ref={headRef} tabIndex={-1} className="font-display text-xl font-bold outline-none">{t(SECS.find((s) => s[0] === cur)![2])}</h2>{body}</Card>

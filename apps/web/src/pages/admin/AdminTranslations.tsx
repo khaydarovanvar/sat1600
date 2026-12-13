@@ -88,7 +88,7 @@ export default function AdminTranslations() {
   const staffName = (id?: string) => STAFF.find((x) => x.id === id)?.name || "—";
   const chip = (x: TStatus | "all", n: number) => (
     <button key={x} type="button" onClick={() => setP("status", x)} aria-pressed={status === x}
-      className={cn("rounded-full border px-3 py-1.5 text-xs font-semibold transition", status === x ? "border-green bg-green text-white" : "border-line bg-white text-ink hover:border-green/50")}>
+      className={cn("rounded-full border px-3 py-1.5 text-xs font-semibold transition", status === x ? "border-green bg-green text-white" : "border-line bg-surface text-ink hover:border-green/50")}>
       {t(x === "all" ? "all" : "at_s_" + x)} ({n.toLocaleString()})
     </button>
   );
@@ -110,13 +110,13 @@ export default function AdminTranslations() {
         <div role="tablist" aria-label={t("at_locale")} className="flex flex-wrap items-center gap-2 self-center">
           {(["en", "ru", "uz"] as const).map((l) => (
             <button key={l} role="tab" type="button" aria-selected={lang === l} onClick={() => { setP("lang", l); setSel(null); }}
-              className={cn("rounded-xl border px-4 py-2 text-sm font-bold transition", lang === l ? "border-green bg-green text-white" : "border-line bg-white text-ink hover:border-green/50")}>
+              className={cn("rounded-xl border px-4 py-2 text-sm font-bold transition", lang === l ? "border-green bg-green text-white" : "border-line bg-surface text-ink hover:border-green/50")}>
               {t("at_l_" + l)}
             </button>))}
         </div>
         <Card><CardContent className="grid gap-1.5 p-4">
           {comp ? <>
-            <div className="flex items-center justify-between text-sm"><b>{t("at_complete")}</b><b className="text-green">{comp.tr.toFixed(1)}%</b></div>
+            <div className="flex items-center justify-between text-sm"><b>{t("at_complete")}</b><b className="text-green-ink">{comp.tr.toFixed(1)}%</b></div>
             <Bar value={comp.tr / 100} />
             <small className="text-xs text-ink-2">{t("at_reviewed_pct", { p: comp.ap.toFixed(1) })}</small>
           </> : <small className="text-sm text-ink-2">{t("at_en_note")}</small>}
@@ -194,7 +194,7 @@ export default function AdminTranslations() {
 
               <ul id="atck" className="grid gap-1.5 text-sm sm:grid-cols-2" aria-label={t("at_checks")}>
                 {([["filled", ck.filled], ["vars", ck.vars], ["math", ck.math], ["tags", ck.tags], ...(sel.it.source.includes("\n") ? [["lines", ck.lines]] : [])] as [string, boolean][]).map(([k, ok]) => (
-                  <li key={k} className="flex items-center gap-2">{ok ? <CheckCircle2 className="size-4 shrink-0 text-green" /> : <XCircle className="size-4 shrink-0 text-err" />}
+                  <li key={k} className="flex items-center gap-2">{ok ? <CheckCircle2 className="size-4 shrink-0 text-green-ink" /> : <XCircle className="size-4 shrink-0 text-err" />}
                     <span>{t("at_ck_" + k)}{k === "vars" && !ok && ck.missingVars.length ? `: ${ck.missingVars.join(" ")}` : ""}</span></li>))}
               </ul>
 

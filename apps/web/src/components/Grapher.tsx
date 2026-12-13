@@ -88,7 +88,7 @@ export function Grapher({ exprs, onChange, onPoints, className, compact }: {
             <li key={i} className="flex items-center gap-2">
               <span className="size-3 shrink-0 rounded-full" style={{ background: GCOLORS[i % GCOLORS.length] }} aria-hidden />
               <input value={ex} onChange={(e) => onChange(exprs.map((x, k) => (k === i ? e.target.value : x)))} aria-label={t("g_expr_n", { n: i + 1 })} spellCheck={false} autoComplete="off"
-                placeholder={t("g_ph")} className={cn("h-9 min-w-0 flex-1 rounded-lg border bg-white px-2.5 font-mono text-[13px]", ex.trim() && !c.ok ? "border-err" : "border-line-2")} />
+                placeholder={t("g_ph")} className={cn("h-9 min-w-0 flex-1 rounded-lg border bg-surface px-2.5 font-mono text-[13px]", ex.trim() && !c.ok ? "border-err" : "border-line-2")} />
               {c.ok && !c.usesX && <span className="shrink-0 font-mono text-[13px] font-bold">= {fmtNum(c.f(0))}</span>}
               <button type="button" onClick={() => onChange(exprs.filter((_, k) => k !== i))} aria-label={t("g_remove", { n: i + 1 })} className="grid size-7 shrink-0 place-items-center rounded-md text-ink-2 hover:bg-mint"><XIcon className="size-4" /></button>
             </li>
@@ -99,18 +99,18 @@ export function Grapher({ exprs, onChange, onPoints, className, compact }: {
       <div className="relative mt-2.5">
         <svg ref={svgRef} viewBox={`0 0 ${W} ${H}`} role="img" tabIndex={0} aria-label={t("g_aria")} onKeyDown={onKey}
           onPointerDown={onDown} onPointerMove={onMove} onPointerUp={() => (drag.current = null)} onPointerCancel={() => (drag.current = null)}
-          className={cn("w-full touch-none cursor-grab rounded-xl border border-line bg-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-green active:cursor-grabbing", compact ? "max-h-[260px]" : "max-h-[380px]")}>
+          className={cn("w-full touch-none cursor-grab rounded-xl border border-line bg-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-green active:cursor-grabbing", compact ? "max-h-[260px]" : "max-h-[380px]")}>
           {xs.map((x) => <line key={"gx" + x} x1={X(x)} x2={X(x)} y1={0} y2={H} stroke={x === 0 ? "#14231C" : "#EEF2EF"} strokeWidth={x === 0 ? 1.2 : 1} />)}
           {ys.map((y) => <line key={"gy" + y} y1={Y(y)} y2={Y(y)} x1={0} x2={W} stroke={y === 0 ? "#14231C" : "#EEF2EF"} strokeWidth={y === 0 ? 1.2 : 1} />)}
           {xs.filter((x) => x !== 0).map((x) => <text key={"tx" + x} x={X(x)} y={Math.min(H - 4, Math.max(12, Y(0) + 13))} textAnchor="middle" fontSize={10} fill="#68766F">{fmtNum(x)}</text>)}
           {ys.filter((y) => y !== 0).map((y) => <text key={"ty" + y} x={Math.min(W - 4, Math.max(14, X(0) - 5))} y={Y(y) + 3.5} textAnchor="end" fontSize={10} fill="#68766F">{fmtNum(y)}</text>)}
           {comp.map((c, i) => c.ok && !c.usesX && <line key={"h" + i} x1={0} x2={W} y1={Y(c.f(0))} y2={Y(c.f(0))} stroke={GCOLORS[i % GCOLORS.length]} strokeWidth={2.2} />)}
           {paths.map((d, i) => d && <path key={"p" + i} d={d} fill="none" stroke={GCOLORS[i % GCOLORS.length]} strokeWidth={2.4} strokeLinejoin="round" />)}
-          {points.map((p, i) => <circle key={"pt" + i} cx={X(p.x)} cy={Y(p.y)} r={3.6} fill="#fff" stroke="#68766F" strokeWidth={1.6}><title>({fmtNum(p.x)}, {fmtNum(p.y)})</title></circle>)}
+          {points.map((p, i) => <circle key={"pt" + i} cx={X(p.x)} cy={Y(p.y)} r={3.6} className="fill-surface" stroke="#68766F" strokeWidth={1.6}><title>({fmtNum(p.x)}, {fmtNum(p.y)})</title></circle>)}
         </svg>
         <div className="absolute right-2 top-2 flex flex-col gap-1">
           {[[<Plus key="p" />, () => zoom(0.8), t("g_zin")], [<Minus key="m" />, () => zoom(1.25), t("g_zout")], [<RotateCcw key="r" />, () => setV(HOME), t("g_home")]].map(([ic, fn, l], k) => (
-            <button key={k} type="button" onClick={fn as () => void} aria-label={l as string} title={l as string} className="grid size-8 place-items-center rounded-lg border border-line bg-white/95 text-ink shadow-sm hover:bg-mint [&_svg]:size-4">{ic as JSX.Element}</button>
+            <button key={k} type="button" onClick={fn as () => void} aria-label={l as string} title={l as string} className="grid size-8 place-items-center rounded-lg border border-line bg-surface/95 text-ink shadow-sm hover:bg-mint [&_svg]:size-4">{ic as JSX.Element}</button>
           ))}
         </div>
       </div>

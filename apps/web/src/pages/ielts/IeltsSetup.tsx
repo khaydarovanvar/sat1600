@@ -42,7 +42,7 @@ export default function IeltsSetup() {
           <RadioGroup value={module} onValueChange={(v) => setModule(v as IeltsModule)} className="sm:grid-cols-2" aria-label={t("ie_mod_q")}>
             {mods.map((m) => (
               <RadioCard key={m.v} value={m.v} className="items-start">
-                <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-mint text-green [&_svg]:size-5">{m.icon}</span>
+                <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-mint text-green-ink [&_svg]:size-5">{m.icon}</span>
                 <span className="min-w-0"><b className="block">{t("ie_mod_" + m.v)}</b><span className="text-sm text-ink-2">{m.d}</span></span>
               </RadioCard>
             ))}

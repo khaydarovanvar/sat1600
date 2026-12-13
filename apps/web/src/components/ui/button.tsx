@@ -10,10 +10,10 @@ const buttonVariants = cva(
       variant: {
         default: "bg-green text-white shadow-sm hover:bg-green-h",
         destructive: "bg-err text-white hover:bg-err/90",
-        outline: "border border-line-2 bg-white text-ink hover:bg-mint hover:text-deep",
-        secondary: "bg-mint text-deep hover:bg-mint-2",
-        ghost: "text-ink hover:bg-mint hover:text-deep",
-        link: "text-green underline-offset-4 hover:underline",
+        outline: "border border-line-2 bg-surface text-ink hover:bg-mint hover:text-deep-ink",
+        secondary: "bg-mint text-deep-ink hover:bg-mint-2",
+        ghost: "text-ink hover:bg-mint hover:text-deep-ink",
+        link: "text-green-ink underline-offset-4 hover:underline",
         dark: "bg-deep text-white hover:bg-deep/90",
       },
       size: {

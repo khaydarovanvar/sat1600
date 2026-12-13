@@ -53,7 +53,7 @@ export default function AdminSupport() {
   const when = (at: number) => date(at, { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" });
   const ago = (at: number) => { const m = Math.max(1, Math.round((Date.now() - at) / 60000)); return m < 60 ? t("tq_m_ago", { n: m }) : m < 1440 ? t("tq_h_ago", { n: Math.round(m / 60) }) : t("tq_d_ago", { n: Math.round(m / 1440) }); };
   const slaTxt = (x: QTicket) => { const l = slaOf(x); if (l == null) return x.status === "resolved" ? t("tq_sla_done") : t("tq_sla_met"); if (l < 0) return t("tq_sla_breached", { h: Math.floor(-l / 60), m: -l % 60 }); return t("tq_sla_left", { h: Math.floor(l / 60), m: l % 60 }); };
-  const slaTone = (x: QTicket) => { const l = slaOf(x); return l == null ? "text-ink-2" : l < 0 ? "text-err" : l < 120 ? "text-warn-ink" : "text-green"; };
+  const slaTone = (x: QTicket) => { const l = slaOf(x); return l == null ? "text-ink-2" : l < 0 ? "text-err" : l < 120 ? "text-warn-ink" : "text-green-ink"; };
   const onTime = slaOnTime(all);
   const count = (k: string) => all.filter((x) => k === "all" || x.status === k).length;
   const em = (e: string) => (pii || !e ? e : maskEmail(e));
@@ -81,10 +81,10 @@ export default function AdminSupport() {
       </div>
       <ol className="grid min-h-0 flex-1 gap-3 overflow-y-auto p-4" aria-label={t("tq_conv")}>
         {sel.msgs.map((m, i) => (
-          <li key={i} className={cn("rounded-xl p-3 text-sm", m.from === "student" ? "bg-canvas" : m.from === "agent" ? "ml-6 bg-mint" : m.from === "note" ? "border border-dashed border-gold bg-warn-bg/60" : "bg-white text-ink-2")}>
+          <li key={i} className={cn("rounded-xl p-3 text-sm", m.from === "student" ? "bg-canvas" : m.from === "agent" ? "ml-6 bg-mint" : m.from === "note" ? "border border-dashed border-gold bg-warn-bg/60" : "bg-surface text-ink-2")}>
             <div className="mb-1 flex flex-wrap items-baseline justify-between gap-2 text-xs"><b className="flex items-center gap-1">{m.from === "note" && <StickyNote className="size-3.5" />}{m.from === "student" ? sel.requester.name : m.from === "note" ? t("tq_internal", { n: m.by || "" }) : m.from === "agent" ? t("sc_agent", { n: m.by && m.by.startsWith("ADM-") ? agentName(m.by) : m.by || "" }) : t("sc_system")}</b><time className="text-ink-2">{when(m.at)}</time></div>
             <p className="whitespace-pre-wrap break-words">{m.text}</p>
-            {m.files?.map((f) => <p key={f.name} className="mt-2 flex items-center gap-2 rounded-lg border border-line bg-white px-2.5 py-1.5 text-xs"><FileText className="size-4 text-green" /><span className="min-w-0 flex-1 truncate">{f.name} ({fmtBytes(f.size)})</span><span className="flex items-center gap-1 text-green"><ShieldCheck className="size-3.5" />{t("tq_scanned")}</span></p>)}
+            {m.files?.map((f) => <p key={f.name} className="mt-2 flex items-center gap-2 rounded-lg border border-line bg-surface px-2.5 py-1.5 text-xs"><FileText className="size-4 text-green-ink" /><span className="min-w-0 flex-1 truncate">{f.name} ({fmtBytes(f.size)})</span><span className="flex items-center gap-1 text-green-ink"><ShieldCheck className="size-3.5" />{t("tq_scanned")}</span></p>)}
           </li>))}
         <div ref={endRef} />
       </ol>
@@ -114,8 +114,8 @@ export default function AdminSupport() {
   return (
     <Guard perm="support.view">
       <AdminHead title={t("tq_t")} sub={t("tq_s")} crumb={t("adn_support")}>
-        <div className="flex items-center gap-3 rounded-xl border border-line bg-white px-4 py-2.5">
-          <Headphones className="size-6 text-green" />
+        <div className="flex items-center gap-3 rounded-xl border border-line bg-surface px-4 py-2.5">
+          <Headphones className="size-6 text-green-ink" />
           <div className="text-sm"><b className="block">{t("tq_sla_std", { h: SLA_H.medium })}</b><span className="text-ink-2">{onTime == null ? t("tq_ontime_none") : t("tq_ontime", { n: onTime })}</span></div>
         </div>
       </AdminHead>
@@ -141,7 +141,7 @@ export default function AdminSupport() {
               <thead><tr className="border-b border-line text-left text-xs uppercase tracking-wide text-ink-2"><th className="px-4 py-3">ID</th><th className="px-3 py-3">{t("tq_requester")}</th><th className="px-3 py-3">{t("tq_subject")}</th><th className="px-3 py-3">{t("tq_prio")}</th><th className="px-3 py-3">{t("status")}</th><th className="px-3 py-3">{t("tq_assignee")}</th><th className="px-3 py-3">SLA</th><th className="px-3 py-3">{t("tq_updated")}</th></tr></thead>
               <tbody>{shown.map((x) => (
                 <tr key={x.id} onClick={() => setSel(x.id)} className={cn("cursor-pointer border-b border-line last:border-0 hover:bg-mint/40", sel?.id === x.id && "bg-mint")}>
-                  <td className="px-4 py-2.5"><button type="button" onClick={(e) => { e.stopPropagation(); setSel(x.id); }} aria-label={t("tq_open", { id: x.id })} className="font-mono text-xs font-semibold text-green hover:underline">{x.id}</button>{!x.sample && <Badge variant="solid" className="ml-1 text-[10px]">{t("tq_real")}</Badge>}</td>
+                  <td className="px-4 py-2.5"><button type="button" onClick={(e) => { e.stopPropagation(); setSel(x.id); }} aria-label={t("tq_open", { id: x.id })} className="font-mono text-xs font-semibold text-green-ink hover:underline">{x.id}</button>{!x.sample && <Badge variant="solid" className="ml-1 text-[10px]">{t("tq_real")}</Badge>}</td>
                   <td className="px-3 py-2.5"><b className="block">{x.requester.name}</b><small className="text-ink-2">{em(x.requester.email)}</small></td>
                   <td className="max-w-[220px] px-3 py-2.5"><span className="line-clamp-2">{x.subject}</span><small className="text-ink-2">{t("tq_c_" + x.cat)}</small></td>
                   <td className="px-3 py-2.5"><Badge variant={PV[x.prio]}>{t("tq_p_" + x.prio)}</Badge></td>
@@ -160,7 +160,7 @@ export default function AdminSupport() {
         </Card>
         {panel}
       </div>
-      <p className="text-xs text-ink-2">{t("tq_note_sample")} <Link to="/help" className="font-semibold text-green">{t("tq_try")}</Link></p>
+      <p className="text-xs text-ink-2">{t("tq_note_sample")} <Link to="/help" className="font-semibold text-green-ink">{t("tq_try")}</Link></p>
 
       <Dialog open={esc} onOpenChange={setEsc}>
         <DialogContent>

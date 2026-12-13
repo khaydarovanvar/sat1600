@@ -66,8 +66,8 @@ export default function Vocabulary() {
                       <td className="px-3.5 py-3 text-xs">{v.syn}</td>
                       <td className="px-3.5 py-3 text-xs">{v[tl]}</td>
                       <td className="px-3.5 py-3"><button type="button" onClick={() => cycle(v.w)} aria-label={`${t("cycle_st")}: ${t("vs_" + s)}`}
-                        className={cn("whitespace-nowrap rounded-full px-2.5 py-0.5 text-xs font-semibold", s === "known" ? "bg-mint text-deep" : s === "learning" ? "bg-warn-bg text-warn-ink" : "bg-muted text-ink-2")}>{t("vs_" + s)}</button></td>
-                      <td className="px-3.5 py-3"><Button variant="ghost" size="icon-sm" aria-label={t("bookmark")} aria-pressed={bm} onClick={() => E.toggleBookmark("word", v.w)}><Bookmark className={cn(bm && "fill-green text-green")} /></Button></td>
+                        className={cn("whitespace-nowrap rounded-full px-2.5 py-0.5 text-xs font-semibold", s === "known" ? "bg-mint text-deep-ink" : s === "learning" ? "bg-warn-bg text-warn-ink" : "bg-muted text-ink-2")}>{t("vs_" + s)}</button></td>
+                      <td className="px-3.5 py-3"><Button variant="ghost" size="icon-sm" aria-label={t("bookmark")} aria-pressed={bm} onClick={() => E.toggleBookmark("word", v.w)}><Bookmark className={cn(bm && "fill-green text-green-ink")} /></Button></td>
                     </tr>); })}</tbody>
                 </table>
               </ScrollX>
@@ -86,7 +86,7 @@ export default function Vocabulary() {
         </div>
         <div className="grid min-w-0 gap-4">
           <Card><CardHeader><CardTitle><Calendar />{t("review_today")}</CardTitle></CardHeader>
-            <CardContent><p className="font-display text-[30px] font-extrabold text-green">{t("words_n", { n: E.vocabDue().length })}</p>
+            <CardContent><p className="font-display text-[30px] font-extrabold text-green-ink">{t("words_n", { n: E.vocabDue().length })}</p>
               <Button className="mt-2.5 w-full" asChild><Link to="/flashcards">{t("start_review")}<ArrowRight /></Link></Button></CardContent></Card>
           <Card className="p-5"><ul className="grid gap-2 text-sm">
             {([["new", "bg-line-2"], ["learning", "bg-gold"], ["known", "bg-green"]] as const).map(([k, c]) => <li key={k} className="flex items-center gap-2"><span className={cn("size-2.5 rounded-full", c)} /><span className="flex-1">{t("vs_" + k)}</span><b>{cnt[k]}</b></li>)}

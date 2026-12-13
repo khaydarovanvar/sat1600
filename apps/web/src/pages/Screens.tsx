@@ -56,8 +56,8 @@ export default function Screens() {
       </Card>
       <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
         {SCREENS.map(([id, name, to], i) => (
-          <Link key={id} to={to} className="flex items-center gap-3.5 rounded-2xl border border-line bg-white p-4 shadow-card transition hover:-translate-y-0.5 hover:border-green">
-            <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-mint font-display text-[13px] font-extrabold text-green">{String(i + 1).padStart(2, "0")}</span>
+          <Link key={id} to={to} className="flex items-center gap-3.5 rounded-2xl border border-line bg-surface p-4 shadow-card transition hover:-translate-y-0.5 hover:border-green">
+            <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-mint font-display text-[13px] font-extrabold text-green-ink">{String(i + 1).padStart(2, "0")}</span>
             <span><b className="block">{name}</b><small className="text-ink-2">{id}</small></span>
           </Link>
         ))}

@@ -17,8 +17,8 @@ import { cn } from "@/lib/utils";
 const CATS: { id: HelpArticle["cat"]; icon: JSX.Element; tone: string }[] = [
   { id: "account", icon: <Crown />, tone: "bg-warn-bg text-gold" },
   { id: "learning", icon: <BookOpen />, tone: "bg-purple-bg text-purple" },
-  { id: "practice", icon: <ClipboardList />, tone: "bg-mint text-green" },
-  { id: "tech", icon: <Settings2 />, tone: "bg-[#EAF1FB] text-[#3B82C4]" },
+  { id: "practice", icon: <ClipboardList />, tone: "bg-mint text-green-ink" },
+  { id: "tech", icon: <Settings2 />, tone: "bg-[#EAF1FB] text-[#3B82C4] dark:bg-[#17263A] dark:text-[#7FB2EA]" },
 ];
 
 export default function Help() {
@@ -42,7 +42,7 @@ export default function Help() {
       <div className="grid min-w-0 gap-3 sm:grid-cols-2 xl:grid-cols-4">
         {CATS.map((c) => (
           <button key={c.id} type="button" aria-pressed={cat === c.id} onClick={() => setCat(cat === c.id ? null : c.id)}
-            className={cn("flex flex-col items-center gap-2 rounded-2xl border bg-white p-4 text-center shadow-card transition hover:border-green", cat === c.id ? "border-green ring-2 ring-green/20" : "border-line")}>
+            className={cn("flex flex-col items-center gap-2 rounded-2xl border bg-surface p-4 text-center shadow-card transition hover:border-green", cat === c.id ? "border-green ring-2 ring-green/20" : "border-line")}>
             <span className={cn("grid size-11 place-items-center rounded-xl [&_svg]:size-5", c.tone)} aria-hidden>{c.icon}</span>
             <b>{t("hp_c_" + c.id)}</b><small className="text-xs text-ink-2">{t("hp_c_" + c.id + "_d")}</small>
           </button>
@@ -52,7 +52,7 @@ export default function Help() {
         <Card>
           <CardHeader className="flex-row flex-wrap items-center justify-between gap-2">
             <CardTitle><FileText />{t(cat || s ? "hp_results" : "hp_popular")}</CardTitle>
-            {(cat || s) && <button type="button" className="text-sm font-semibold text-green hover:underline" onClick={() => { setCat(null); setQ(""); }}>{t("hp_all")}</button>}
+            {(cat || s) && <button type="button" className="text-sm font-semibold text-green-ink hover:underline" onClick={() => { setCat(null); setQ(""); }}>{t("hp_all")}</button>}
           </CardHeader>
           <CardContent>
             {list.length ? (
@@ -60,7 +60,7 @@ export default function Help() {
                 {list.map((a) => (
                   <li key={a.id}>
                     <button type="button" onClick={() => setArt(a)} className="flex w-full items-start gap-3 rounded-xl px-2 py-2.5 text-left hover:bg-mint/50">
-                      <FileText className="mt-0.5 size-5 shrink-0 text-green" aria-hidden />
+                      <FileText className="mt-0.5 size-5 shrink-0 text-green-ink" aria-hidden />
                       <span className="min-w-0 flex-1"><b className="block">{l3(a.title)}</b><small className="line-clamp-2 text-ink-2">{l3(a.body)}</small></span>
                       <ChevronRight className="mt-1 size-4 shrink-0 text-ink-2" aria-hidden />
                     </button>
@@ -72,7 +72,7 @@ export default function Help() {
         </Card>
         <div className="grid min-w-0 gap-4">
           <Card className="min-w-0 p-5">
-            <h2 className="flex items-center gap-2 font-display text-lg font-bold"><LifeBuoy className="size-5 text-green" />{t("hp_still")}</h2>
+            <h2 className="flex items-center gap-2 font-display text-lg font-bold"><LifeBuoy className="size-5 text-green-ink" />{t("hp_still")}</h2>
             <p className="mt-1 text-sm text-ink-2">{t("hp_still_d")}</p>
             <div className="mt-3 grid gap-2">
               <Button onClick={() => setForm("contact")}><Headphones />{t("hp_contact")}</Button>

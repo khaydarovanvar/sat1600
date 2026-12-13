@@ -7,7 +7,7 @@ const badgeVariants = cva(
   {
     variants: {
       variant: {
-        default: "bg-mint text-deep",
+        default: "bg-mint text-deep-ink",
         purple: "bg-purple-bg text-purple-ink",
         warn: "bg-warn-bg text-warn-ink",
         err: "bg-err-bg text-err",

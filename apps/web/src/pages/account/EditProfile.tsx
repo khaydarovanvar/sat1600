@@ -132,14 +132,14 @@ export default function EditProfile() {
           </div>
         </Card>
         <Card className="p-5">
-          <h2 className="flex items-center gap-2 font-bold"><Eye className="size-[18px] text-green" />{t("ep_preview")}</h2>
+          <h2 className="flex items-center gap-2 font-bold"><Eye className="size-[18px] text-green-ink" />{t("ep_preview")}</h2>
           <div className="mt-4 flex flex-col items-center text-center">
             <Avatar name={f.name || "S"} src={f.avatar} size={88} />
             <p className="mt-3 font-display text-xl font-extrabold">@{shown}</p>
             <p className="text-sm text-ink-2">{t("ep_student")}</p>
           </div>
           {p.show ? (
-            <ul className="mt-4 grid gap-2.5 border-t border-line pt-4 text-sm [&_svg]:size-[18px] [&_svg]:text-green [&_li]:flex [&_li]:items-center [&_li]:gap-2.5">
+            <ul className="mt-4 grid gap-2.5 border-t border-line pt-4 text-sm [&_svg]:size-[18px] [&_svg]:text-green-ink [&_li]:flex [&_li]:items-center [&_li]:gap-2.5">
               {p.prog && st.target && <li><Target />{t("ep_pv_target", { n: st.target })}</li>}
               {f.grade !== NONE && <li><GraduationCap />{t("ep_pv_grade", { g: t("ep_g_" + f.grade) })}</li>}
               {f.region !== NONE && <li><MapPin />{t("ep_pv_region", { r: t("ep_r_" + f.region) })}</li>}

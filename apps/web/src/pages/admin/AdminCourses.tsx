@@ -40,7 +40,7 @@ export default function AdminCourses() {
     const ls = lessonsIn(n), isOpen = open[n.id];
     if (n.kind === "lesson") return (
       <li><Link to={`/admin/lessons/${n.id}`} className="flex items-center gap-2 rounded-lg px-2 py-1.5 text-sm hover:bg-mint" style={{ paddingLeft: depth * 16 + 8 }}>
-        <BookOpen className="size-3.5 shrink-0 text-green" /><span className="min-w-0 flex-1 truncate">{l3(n.title)}</span>
+        <BookOpen className="size-3.5 shrink-0 text-green-ink" /><span className="min-w-0 flex-1 truncate">{l3(n.title)}</span>
         <Badge variant={n.lesson?.soon ? "muted" : "solid"}>{t(n.lesson?.soon ? "cs_draft" : "cs_published")}</Badge></Link></li>);
     return (
       <li>
@@ -91,7 +91,7 @@ export default function AdminCourses() {
         <div className="grid min-w-0 content-start gap-4">
           <Card><CardHeader><CardTitle>{t("ac_checks")}</CardTitle></CardHeader><CardContent className="grid gap-2 text-sm">
             {([[ck.ready, t("ac_c_ready", { a: ck.live, b: ck.lessons })], [ck.titles, t("ac_c_titles")], [ck.captions, t("ac_c_captions")], [ck.media, t("ac_c_media")]] as [boolean, string][]).map(([ok, s]) => (
-              <p key={s} className="flex items-center gap-2">{ok ? <CheckCircle2 className="size-4 shrink-0 text-green" /> : <Circle className="size-4 shrink-0 text-err" />}{s}</p>))}
+              <p key={s} className="flex items-center gap-2">{ok ? <CheckCircle2 className="size-4 shrink-0 text-green-ink" /> : <Circle className="size-4 shrink-0 text-err" />}{s}</p>))}
             <p className="mt-1 text-ink-2">{t("ac_checks_note")}</p>
           </CardContent></Card>
           {ed && <Card><CardHeader><CardTitle>{t("ac_actions")}</CardTitle></CardHeader><CardContent className="grid gap-2">

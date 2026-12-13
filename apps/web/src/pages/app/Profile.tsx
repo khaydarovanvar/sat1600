@@ -64,7 +64,7 @@ export default function Profile() {
               </div>); })}</Grid></CardContent></Card>
           <Card><CardHeader><CardTitle>{t("achievements")}</CardTitle></CardHeader>
             <CardContent><Grid>{ach.map(([k, ic, v, g]) => { const ok = v >= g; return (
-              <div key={k} className={cn("flex items-start gap-3 rounded-xl border p-4", ok ? "border-warn-line bg-[#FFF8EC]" : "border-line")}>
+              <div key={k} className={cn("flex items-start gap-3 rounded-xl border p-4", ok ? "border-warn-line bg-warn-bg" : "border-line")}>
                 <IconBox tone={ok ? "warn" : "green"}>{ic}</IconBox>
                 <div className="min-w-0 flex-1"><b>{t(k)}</b><small className="block text-ink-2">{t(k + "d")}</small>
                   {!ok && <div className="mt-2 flex items-center gap-2"><Bar className="flex-1" value={v / g} tone="warn" /><b className="text-xs">{t("prog_x", { a: Math.min(v, g), b: g })}</b></div>}</div>
@@ -84,7 +84,7 @@ export default function Profile() {
             </CardContent></Card>
           <Card><CardHeader><CardTitle><Shield />{t("privacy")}</CardTitle></CardHeader>
             <CardContent className="grid gap-1">{([["show", "pv1", <Globe />], ["prog", "pv2", <BarChart3 />], ["streak", "pv3", <Flame />]] as const).map(([k, l, ic]) => (
-              <label key={k} className="flex cursor-pointer items-center gap-3 rounded-lg py-2 text-sm [&>svg]:size-[18px] [&>svg]:text-green">{ic}<span className="flex-1">{t(l)}</span>
+              <label key={k} className="flex cursor-pointer items-center gap-3 rounded-lg py-2 text-sm [&>svg]:size-[18px] [&>svg]:text-green-ink">{ic}<span className="flex-1">{t(l)}</span>
                 <Switch checked={p[k]} disabled={k !== "show" && !p.show} onCheckedChange={(v) => setPv(k, v)} /></label>))}</CardContent></Card>
         </div>
       </div>

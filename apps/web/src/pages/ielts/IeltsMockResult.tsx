@@ -66,7 +66,7 @@ export default function IeltsMockResult() {
       <div className={cn("grid gap-3", r.secs.length > 1 ? "grid-cols-2 lg:grid-cols-4" : "max-w-sm")}>
         {r.secs.map((s) => { const I = SEC_ICON[s]; const b = bands[s]; const lr = s === "listening" || s === "reading" ? r.lr[s] : undefined; return (
           <Card key={s} className="p-4">
-            <div className="flex items-center gap-2"><I className="size-5 text-green" /><b>{t("ie_sk_" + s)}</b></div>
+            <div className="flex items-center gap-2"><I className="size-5 text-green-ink" /><b>{t("ie_sk_" + s)}</b></div>
             <b className="mt-2 block font-display text-3xl">{b != null ? fmtBand(b) : "–"}</b>
             <span className="text-sm text-ink-2">{lr ? t("ie_score", { a: lr.correct, b: lr.total }) : b == null ? t("ie_mk_needs_ai") : t("ie_mk_ai_est")}</span>
           </Card>
@@ -76,7 +76,7 @@ export default function IeltsMockResult() {
         <Card>
           <CardContent className="grid gap-3 p-5">
             <div className="flex flex-wrap items-center gap-3">
-              <Sparkles className="size-6 text-green" />
+              <Sparkles className="size-6 text-green-ink" />
               <div className="min-w-0 flex-1"><b className="block">{t("ie_mk_ai_t")}</b><span className="text-sm text-ink-2">{t("ie_mk_ai_d", { n: pending.length })}</span></div>
               {pending.length > 0 && <Button onClick={getAll} disabled={busy || fail === "off"}>{busy ? <Loader2 className="animate-spin" /> : <Sparkles />}{busy ? t("ie_fb_wait") : t("ie_mk_ai_go")}</Button>}
             </div>
@@ -104,7 +104,7 @@ function Row({ to, sec, title, meta, band }: { to: string; sec: MockSec; title: 
   const I = SEC_ICON[sec];
   return (
     <Link to={to} className="flex flex-wrap items-center gap-3 rounded-xl border border-line p-3 hover:bg-mint/40">
-      <I className="size-5 text-green" />
+      <I className="size-5 text-green-ink" />
       <div className="min-w-0 flex-1"><b className="block truncate">{title}</b><span className="text-sm text-ink-2">{meta}</span></div>
       {band != null ? <Badge>{t("ie_band")} {fmtBand(band)}</Badge> : <Badge variant="muted">{t("ie_mk_pending")}</Badge>}
       <ArrowRight className="size-4 text-ink-2" />

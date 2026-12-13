@@ -25,12 +25,95 @@
     --ring: 149 90% 27%;
     --radius: 12px;
     color-scheme: light;
+    --c-deep: 6 69 47;
+    --c-deep-ink: 6 69 47;
+    --c-green: 7 132 67;
+    --c-green-h: 6 115 58;
+    --c-green-soft: 59 197 123;
+    --c-green-ink: 7 132 67;
+    --c-mint: 234 247 239;
+    --c-mint-2: 217 240 226;
+    --c-canvas: 245 248 246;
+    --c-surface: 255 255 255;
+    --c-track: 228 236 231;
+    --c-chip: 238 242 239;
+    --c-ink: 20 35 28;
+    --c-ink-2: 104 118 111;
+    --c-line: 221 232 226;
+    --c-line-2: 201 218 208;
+    --c-gold: 229 169 39;
+    --c-gold-bg: 253 243 220;
+    --c-gold-ink: 138 100 16;
+    --c-purple: 124 77 219;
+    --c-purple-bg: 241 234 253;
+    --c-purple-ink: 75 42 158;
+    --c-err: 192 54 44;
+    --c-err-bg: 253 238 236;
+    --c-err-line: 244 199 194;
+    --c-warn-bg: 255 247 227;
+    --c-warn-line: 242 221 164;
+    --c-warn-ink: 138 100 16;
+    --shadow-card: 0 1px 2px rgba(20,35,28,.04), 0 6px 20px -8px rgba(6,69,47,.14);
+    --shadow-lift: 0 2px 4px rgba(20,35,28,.04), 0 24px 48px -20px rgba(6,69,47,.22);
+  }
+  /* Dark theme: same tokens, darker surfaces and lighter text (html.dark, set from Settings or the device). */
+  .dark {
+    color-scheme: dark;
+    --c-deep: 11 61 42;
+    --c-deep-ink: 143 224 176;
+    --c-green: 23 138 78;
+    --c-green-h: 30 154 88;
+    --c-green-soft: 59 197 123;
+    --c-green-ink: 59 197 123;
+    --c-mint: 22 49 38;
+    --c-mint-2: 29 64 51;
+    --c-canvas: 12 20 16;
+    --c-surface: 20 30 25;
+    --c-track: 38 52 45;
+    --c-chip: 30 42 36;
+    --c-ink: 227 236 231;
+    --c-ink-2: 157 173 165;
+    --c-line: 37 51 44;
+    --c-line-2: 51 69 60;
+    --c-gold: 229 169 39;
+    --c-gold-bg: 58 46 18;
+    --c-gold-ink: 240 199 94;
+    --c-purple: 150 119 236;
+    --c-purple-bg: 42 33 69;
+    --c-purple-ink: 205 185 255;
+    --c-err: 224 90 79;
+    --c-err-bg: 58 29 26;
+    --c-err-line: 107 48 42;
+    --c-warn-bg: 51 41 15;
+    --c-warn-line: 94 74 28;
+    --c-warn-ink: 240 199 94;
+    --background: 150 25% 6%;
+    --foreground: 146 18% 91%;
+    --card: 150 20% 10%;
+    --card-foreground: 146 18% 91%;
+    --popover: 150 20% 10%;
+    --popover-foreground: 146 18% 91%;
+    --primary: 148 71% 32%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 155 38% 14%;
+    --secondary-foreground: 146 58% 72%;
+    --muted: 150 16% 14%;
+    --muted-foreground: 150 9% 64%;
+    --accent: 155 38% 14%;
+    --accent-foreground: 146 58% 72%;
+    --destructive: 4 70% 59%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 150 16% 17%;
+    --input: 150 15% 23%;
+    --ring: 148 55% 50%;
+    --shadow-card: 0 1px 2px rgba(0,0,0,.3), 0 6px 20px -8px rgba(0,0,0,.5);
+    --shadow-lift: 0 2px 4px rgba(0,0,0,.3), 0 24px 48px -20px rgba(0,0,0,.6);
   }
   * { @apply border-border; }
   html { -webkit-text-size-adjust: 100%; }
   body { @apply bg-canvas text-ink font-sans antialiased; font-size: 15px; line-height: 1.55; }
   h1, h2, h3 { @apply font-display text-ink; letter-spacing: -0.01em; }
-  a { @apply text-green; }
+  a { @apply text-green-ink; }
   :focus-visible { outline: 3px solid #8FE0B0; outline-offset: 2px; }
   html.pref-lg body { font-size: 17px; }
   html.pref-calm *, html.pref-calm *::before, html.pref-calm *::after { animation: none !important; transition: none !important; }
@@ -38,11 +121,22 @@
 }
 
 @layer components {
-  .card-pad { @apply rounded-2xl border border-line bg-white p-5 shadow-card; }
+  .card-pad { @apply rounded-2xl border border-line bg-surface p-5 shadow-card; }
   .eyebrow { @apply text-xs font-bold uppercase tracking-wider text-ink-2; }
   .sr-only-focusable:not(:focus) { @apply sr-only; }
   /* text that includes KaTeX math and small inline markup from the question bank */
   .rich .katex { font-size: 1.05em; }
   .rich .blank { display: inline-block; width: 4.5em; border-bottom: 2px solid currentColor; vertical-align: -2px; }
   .rich b { font-weight: 700; }
+}
+
+/* Dark theme for colours written directly in charts and illustrations (SVG attributes). */
+@layer utilities {
+  .dark [stroke="#E4ECE7" i], .dark [stroke="#EEF2EF" i], .dark [stroke="#DDE8E2" i], .dark [stroke="#C9DAD0" i] { stroke: rgb(var(--c-track)); }
+  .dark [fill="#E4ECE7" i], .dark [fill="#EEF2EF" i] { fill: rgb(var(--c-track)); }
+  .dark [fill="#68766F" i], .dark [fill="#5B6B63" i] { fill: rgb(var(--c-ink-2)); }
+  .dark [stroke="#68766F" i] { stroke: rgb(var(--c-ink-2)); }
+  .dark [fill="#14231C" i] { fill: rgb(var(--c-ink)); }
+  .dark [stroke="#14231C" i] { stroke: rgb(var(--c-ink-2)); }
+  .dark ::selection { background: rgb(var(--c-green) / .45); }
 }

@@ -11,7 +11,7 @@ import { DropdownMenu, DropdownMenuContent, DropdownMenuRadioGroup, DropdownMenu
 
 export function Logo({ to = "/", className, compact }: { to?: string; className?: string; compact?: boolean }) {
   return (
-    <Link to={to} className={cn("flex shrink-0 items-center gap-2 font-display text-[22px] font-extrabold text-deep no-underline", className)} aria-label="SAT1600">
+    <Link to={to} className={cn("flex shrink-0 items-center gap-2 font-display text-[22px] font-extrabold text-deep-ink no-underline", className)} aria-label="SAT1600">
       <img src="./assets/logo.webp" alt="" width={38} height={38} className="size-[38px]" />
       <span className={cn(compact && "max-[440px]:sr-only")}>SAT1600</span>
     </Link>
@@ -62,7 +62,7 @@ export function Note({ children, tone = "default", className }: { children: Reac
   return (
     <p className={cn("flex items-start gap-2.5 rounded-xl border px-3.5 py-3 text-sm",
       tone === "warn" ? "border-warn-line bg-warn-bg text-ink" : "border-mint-2 bg-mint text-ink", className)}>
-      <Info className="mt-0.5 size-4 shrink-0 text-green" aria-hidden />
+      <Info className="mt-0.5 size-4 shrink-0 text-green-ink" aria-hidden />
       <span>{children}</span>
     </p>
   );
@@ -71,7 +71,7 @@ export function Note({ children, tone = "default", className }: { children: Reac
 export function EmptyState({ icon, title, desc, action }: { icon: ReactNode; title: string; desc?: string; action?: ReactNode }) {
   return (
     <div className="flex flex-col items-center gap-2 px-6 py-10 text-center">
-      <span className="grid size-12 place-items-center rounded-2xl bg-mint text-green [&_svg]:size-6">{icon}</span>
+      <span className="grid size-12 place-items-center rounded-2xl bg-mint text-green-ink [&_svg]:size-6">{icon}</span>
       <h3 className="mt-1 text-[17px] font-bold">{title}</h3>
       {desc && <p className="max-w-md text-sm text-ink-2">{desc}</p>}
       {action && <div className="mt-3">{action}</div>}
@@ -80,7 +80,7 @@ export function EmptyState({ icon, title, desc, action }: { icon: ReactNode; tit
 }
 
 export function IconBox({ children, tone = "green", size = "md", className }: { children: ReactNode; tone?: "green" | "purple" | "warn" | "err"; size?: "sm" | "md" | "lg"; className?: string }) {
-  const tones = { green: "bg-mint text-green", purple: "bg-purple-bg text-purple", warn: "bg-warn-bg text-gold", err: "bg-err-bg text-err" };
+  const tones = { green: "bg-mint text-green-ink", purple: "bg-purple-bg text-purple", warn: "bg-warn-bg text-gold", err: "bg-err-bg text-err" };
   const sizes = { sm: "size-8 rounded-lg [&_svg]:size-4", md: "size-10 rounded-xl [&_svg]:size-5", lg: "size-12 rounded-2xl [&_svg]:size-6" };
   return <span className={cn("grid shrink-0 place-items-center", tones[tone], sizes[size], className)} aria-hidden>{children}</span>;
 }
@@ -109,7 +109,7 @@ export function MeterRow({ label, value, tone = "green", right }: { label: React
   return (
     <div className="min-w-0">
       <div className="flex items-baseline justify-between gap-3 text-sm"><span className="min-w-0 truncate">{label}</span><b className="shrink-0">{right ?? (value == null ? "–" : Math.round(value * 100) + "%")}</b></div>
-      <div className="mt-1.5 h-2 overflow-hidden rounded-full bg-[#E4ECE7]"><div className={cn("h-full rounded-full", tones[tone])} style={{ width: `${Math.round((value || 0) * 100)}%` }} /></div>
+      <div className="mt-1.5 h-2 overflow-hidden rounded-full bg-track"><div className={cn("h-full rounded-full", tones[tone])} style={{ width: `${Math.round((value || 0) * 100)}%` }} /></div>
     </div>
   );
 }
@@ -117,9 +117,9 @@ export function MeterRow({ label, value, tone = "green", right }: { label: React
 export function StatCard({ icon, label, value, sub, tone, className }: { icon: ReactNode; label: string; value: ReactNode; sub?: ReactNode; tone?: "warm" | "dark"; className?: string }) {
   return (
     <div className={cn("min-w-0 rounded-2xl border p-4 shadow-card",
-      tone === "warm" ? "border-warn-line bg-[#FFF8EC]" : tone === "dark" ? "border-deep bg-deep text-white" : "border-line bg-white", className)}>
-      <div className={cn("flex items-center gap-2 text-[13px] font-semibold [&_svg]:size-[18px]", tone === "dark" ? "text-[#BDE3CB] [&_svg]:text-[#8FE0B0]" : "text-ink-2 [&_svg]:text-green", tone === "warm" && "[&_svg]:text-[#E07B12]")}>{icon}{label}</div>
-      <div className={cn("mt-1.5 font-display text-[28px] font-extrabold leading-tight", tone === "warm" && "text-[#C25E0B]")}>{value}</div>
+      tone === "warm" ? "border-warn-line bg-warn-bg" : tone === "dark" ? "border-deep bg-deep text-white" : "border-line bg-surface", className)}>
+      <div className={cn("flex items-center gap-2 text-[13px] font-semibold [&_svg]:size-[18px]", tone === "dark" ? "text-[#BDE3CB] [&_svg]:text-[#8FE0B0]" : "text-ink-2 [&_svg]:text-green-ink", tone === "warm" && "[&_svg]:text-[#E07B12] dark:[&_svg]:text-[#F59E4B]")}>{icon}{label}</div>
+      <div className={cn("mt-1.5 font-display text-[28px] font-extrabold leading-tight", tone === "warm" && "text-[#C25E0B] dark:text-[#F59E4B]")}>{value}</div>
       {sub && <div className={cn("mt-0.5 text-xs", tone === "dark" ? "text-[#BDE3CB]" : "text-ink-2")}>{sub}</div>}
     </div>
   );

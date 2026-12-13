@@ -12,7 +12,7 @@ import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { say } from "./Vocabulary";
 
-const Kbd = ({ children }: { children: string }) => <kbd className="rounded-md border border-line-2 bg-white px-1.5 py-0.5 font-sans text-xs font-semibold">{children}</kbd>;
+const Kbd = ({ children }: { children: string }) => <kbd className="rounded-md border border-line-2 bg-surface px-1.5 py-0.5 font-sans text-xs font-semibold">{children}</kbd>;
 
 export default function Flashcards() {
   const { t, lang } = useT();
@@ -46,7 +46,7 @@ export default function Flashcards() {
       </Grid>
       {finished ? (
         <Card className="mx-auto w-full max-w-xl p-8 text-center">
-          <h2 className="flex items-center justify-center gap-2 font-display text-xl font-bold"><CheckCircle2 className="text-green" />{t("fc_done_t")}</h2>
+          <h2 className="flex items-center justify-center gap-2 font-display text-xl font-bold"><CheckCircle2 className="text-green-ink" />{t("fc_done_t")}</h2>
           <p className="mt-2 text-ink-2">{t("fc_done_d", { n: done })}</p>
           <div className="mt-4 flex flex-wrap justify-center gap-2">
             <Button variant="outline" asChild><Link to="/vocabulary">{t("back_vocab")}</Link></Button>
@@ -58,7 +58,7 @@ export default function Flashcards() {
           <Grid>
             <Card className="flex min-h-[320px] flex-col items-center justify-center gap-3 p-8 text-center">
               <Badge>{t("vocab")}</Badge>
-              <div className="font-display text-[clamp(34px,4vw,48px)] font-extrabold text-deep">{v.w}</div>
+              <div className="font-display text-[clamp(34px,4vw,48px)] font-extrabold text-deep-ink">{v.w}</div>
               <div className="flex items-center gap-1.5 text-ink-2">{v.ipa}<Button variant="ghost" size="icon-sm" aria-label={t("listen")} onClick={() => say(v.w)}><Volume2 /></Button></div>
               <Badge variant="outline">{v.pos}</Badge>
               {!open && <Button className="mt-3" onClick={() => setOpen(true)}>{t("reveal")}<Eye /></Button>}
@@ -72,7 +72,7 @@ export default function Flashcards() {
                   <div><h3 className="text-xs font-bold uppercase tracking-wide text-ink-2">{t("synonyms")}</h3><div className="mt-1.5 flex flex-wrap gap-1.5">{v.syn.split(", ").map((s) => <Badge key={s}>{s}</Badge>)}</div></div>
                   <div className="mt-2 grid grid-cols-2 gap-3">
                     <Button variant="outline" className="h-auto flex-col gap-0.5 border-err-line py-2.5 text-err hover:bg-err-bg" onClick={() => grade(false)}><span className="flex items-center gap-1.5"><RefreshCw className="size-4" />{t("again")}</span><small className="font-medium">{t("again_s")}</small></Button>
-                    <Button variant="outline" autoFocus className="h-auto flex-col gap-0.5 border-green py-2.5 text-green hover:bg-mint" onClick={() => grade(true)}><span className="flex items-center gap-1.5"><Check className="size-4" />{t("got")}</span><small className="font-medium">{t("got_s")}</small></Button>
+                    <Button variant="outline" autoFocus className="h-auto flex-col gap-0.5 border-green py-2.5 text-green-ink hover:bg-mint" onClick={() => grade(true)}><span className="flex items-center gap-1.5"><Check className="size-4" />{t("got")}</span><small className="font-medium">{t("got_s")}</small></Button>
                   </div>
                 </div>
               ) : <p className="grid h-full place-items-center text-ink-2">{t("keep_going")}</p>}

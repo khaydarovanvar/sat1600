@@ -78,7 +78,7 @@ export default function IeltsHome() {
       <div role="radiogroup" aria-label={t("ie_mod_q")} className="grid grid-cols-2 gap-2">
         {(["academic", "general"] as const).map((m) => (
           <button key={m} role="radio" aria-checked={module === m} onClick={() => saveIeltsSetup(E, { module: m })}
-            className={cn("rounded-xl border px-3 py-2.5 font-bold", module === m ? "border-green bg-green text-white" : "border-line bg-white hover:border-green")}>{t("ie_mod_" + m)}</button>
+            className={cn("rounded-xl border px-3 py-2.5 font-bold", module === m ? "border-green bg-green text-white" : "border-line bg-surface hover:border-green")}>{t("ie_mod_" + m)}</button>
         ))}
       </div>
 
@@ -87,7 +87,7 @@ export default function IeltsHome() {
           <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
             {SK.map((k) => (
               <Card key={k} className="flex flex-col items-center p-4 text-center">
-                <span className="text-green [&_svg]:size-8">{ICON[k]}</span>
+                <span className="text-green-ink [&_svg]:size-8">{ICON[k]}</span>
                 <b className="mt-2">{t("ie_sk_" + k)}</b>
                 <span className="text-sm text-ink-2">{t("ie_band")} <b className="text-ink">{fmtBand(bands[k])}</b></span>
                 <Bar value={bands[k] == null ? 0 : bands[k]! / 9} className="mt-2 w-full" />
@@ -115,7 +115,7 @@ export default function IeltsHome() {
             <ul className="grid gap-2">
               {plan.map((p) => (
                 <li key={p.k} className="flex items-center gap-2 text-sm">
-                  {p.have >= p.need ? <CheckCircle2 className="size-5 text-green" aria-label={t("ie_done")} /> : <Circle className="size-5 text-line-2" aria-label={t("ie_todo")} />}
+                  {p.have >= p.need ? <CheckCircle2 className="size-5 text-green-ink" aria-label={t("ie_done")} /> : <Circle className="size-5 text-line-2" aria-label={t("ie_todo")} />}
                   <Link to={GO[p.k]} className="flex-1 hover:underline">{t("ie_week_" + p.k, { n: p.need })}</Link>
                   <span className="text-ink-2">{p.have}/{p.need}</span>
                 </li>
@@ -123,7 +123,7 @@ export default function IeltsHome() {
             </ul>
             <Bar value={planDone / 4} className="mt-3" />
             <p className="mt-2 text-xs text-ink-2">{t("ie_week_d")}</p>
-            <Link to="/ielts/plan" className="mt-2 inline-block text-sm font-semibold text-green hover:underline">{t("ie_pl_open")}</Link>
+            <Link to="/ielts/plan" className="mt-2 inline-block text-sm font-semibold text-green-ink hover:underline">{t("ie_pl_open")}</Link>
           </CardContent>
         </Card>
         <Card>
@@ -148,7 +148,7 @@ export default function IeltsHome() {
 
       <Card className="flex flex-wrap items-center gap-4 border-green bg-mint/40 p-4">
         <Mascot name="ie-thumbs" className="h-[84px] w-auto" />
-        <div className="min-w-0 flex-1"><b className="flex items-center gap-1.5 text-[17px]"><Sparkles className="size-5 text-green" />{t("ie_coach_t")}</b>
+        <div className="min-w-0 flex-1"><b className="flex items-center gap-1.5 text-[17px]"><Sparkles className="size-5 text-green-ink" />{t("ie_coach_t")}</b>
           <p className="text-sm text-ink-2">{bands[weakest] == null ? t("ie_coach_none", { s: t("ie_sk_" + weakest) }) : t("ie_coach_low", { s: t("ie_sk_" + weakest), b: fmtBand(bands[weakest]) })}</p>
           <p className="text-xs text-ink-2">{t("ie_coach_rule")}</p></div>
         <div className="flex flex-wrap gap-2"><Button variant="outline" asChild><Link to="/ielts/tutor">{t("ie_nav_ai")}</Link></Button><Button asChild><Link to={GO[weakest]}>{t("ie_coach_go", { s: t("ie_sk_" + weakest) })}<ArrowRight /></Link></Button></div>
@@ -162,7 +162,7 @@ export default function IeltsHome() {
               <ul className="divide-y divide-line">
                 {recent.map((r, i) => (
                   <li key={i} className="flex flex-wrap items-center gap-x-3 gap-y-1 py-2.5 text-sm">
-                    <span className="text-green [&_svg]:size-4">{ICON[r.k]}</span>
+                    <span className="text-green-ink [&_svg]:size-4">{ICON[r.k]}</span>
                     <span className="min-w-0 flex-1"><b>{t("ie_sk_" + r.k)}</b> · {r.title}</span>
                     <b>{r.res}</b><span className="text-xs text-ink-2">{date(r.at)}</span>
                   </li>
@@ -184,7 +184,7 @@ export default function IeltsHome() {
               { to: "/vocabulary", icon: <ClipboardList />, k: "nav_vocab", d: "ie_q_voc" },
             ].map((x) => (
               <Link key={x.to} to={x.to} className="flex items-start gap-3 rounded-xl border border-line p-3 hover:border-green">
-                <span className="text-green [&_svg]:size-6">{x.icon}</span>
+                <span className="text-green-ink [&_svg]:size-6">{x.icon}</span>
                 <span><b className="block text-sm">{t(x.k)}</b><span className="text-xs text-ink-2">{t(x.d)}</span></span>
               </Link>
             ))}

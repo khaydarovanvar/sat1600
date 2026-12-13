@@ -15,14 +15,14 @@ export function Kpi({ to, icon, label, value, sub, kind }: { to?: string; icon: 
   const { t } = useT();
   const body = (
     <>
-      <div className="flex items-start justify-between gap-2"><span className="grid size-10 place-items-center rounded-xl bg-mint text-green [&_svg]:size-5">{icon}</span>
+      <div className="flex items-start justify-between gap-2"><span className="grid size-10 place-items-center rounded-xl bg-mint text-green-ink [&_svg]:size-5">{icon}</span>
         <Badge variant={kind === "real" ? "default" : "warn"} className="text-[10px]">{t(kind === "real" ? "adm_real" : "adm_sample")}</Badge></div>
       <b className="mt-3 block font-display text-[26px] font-extrabold leading-tight">{value}</b>
       <span className="text-sm font-semibold text-ink-2">{label}</span>
       {sub && <small className="mt-0.5 block text-xs">{sub}</small>}
     </>
   );
-  const cls = "min-w-0 rounded-2xl border border-line bg-white p-4 shadow-card no-underline text-ink";
+  const cls = "min-w-0 rounded-2xl border border-line bg-surface p-4 shadow-card no-underline text-ink";
   return to ? <Link to={to} className={cn(cls, "transition hover:border-green/50 hover:shadow-lift")}>{body}</Link> : <div className={cls}>{body}</div>;
 }
 
@@ -67,7 +67,7 @@ export default function AdminDashboard() {
       </AdminHead>
 
       <div className="grid min-w-0 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6">
-        <Kpi kind="sample" to={can("students.view") ? `/admin/students?joined=${R}` : undefined} icon={<UserPlus />} label={t("adm_k_reg")} value={reg.toLocaleString()} sub={<span className={reg >= prev ? "text-green" : "text-err"}>{t("adm_vs_prev", { c: chg(reg, prev) })}</span>} />
+        <Kpi kind="sample" to={can("students.view") ? `/admin/students?joined=${R}` : undefined} icon={<UserPlus />} label={t("adm_k_reg")} value={reg.toLocaleString()} sub={<span className={reg >= prev ? "text-green-ink" : "text-err"}>{t("adm_vs_prev", { c: chg(reg, prev) })}</span>} />
         <Kpi kind="sample" to={can("students.view") ? "/admin/students?status=active" : undefined} icon={<Users />} label={t("adm_k_active")} value={active.toLocaleString()} sub={t("adm_k_active_d", { n: R })} />
         <Kpi kind="sample" to={can("students.view") ? "/admin/students" : undefined} icon={<Users />} label={t("adm_k_total")} value={S.length.toLocaleString()} />
         <Kpi kind="sample" icon={<Building2 />} label={t("adm_k_schools")} value={String(new Set(S.map((s) => s.school)).size)} />
@@ -82,14 +82,14 @@ export default function AdminDashboard() {
           <CardContent><LineChart label={t("adm_growth")} points={total} lo={Math.max(0, Math.floor((total[0].v - 20) / 20) * 20)} hi={Math.ceil((S.length + 10) / 20) * 20} width={440} /></CardContent></Card>
         <Card className="min-w-0"><CardHeader className="flex flex-row items-center justify-between space-y-0"><CardTitle>{t("adm_recent")}</CardTitle></CardHeader>
           <CardContent><ul className="grid gap-3 text-sm">{feed.map((f, i) => (
-            <li key={i} className="flex items-center gap-3"><span className="grid size-8 shrink-0 place-items-center rounded-lg bg-mint text-green [&_svg]:size-4">{f.icon}</span><span className="min-w-0 flex-1">{f.text}</span><small className="shrink-0 text-ink-2">{ago(t, f.at)}</small></li>))}</ul></CardContent></Card>
+            <li key={i} className="flex items-center gap-3"><span className="grid size-8 shrink-0 place-items-center rounded-lg bg-mint text-green-ink [&_svg]:size-4">{f.icon}</span><span className="min-w-0 flex-1">{f.text}</span><small className="shrink-0 text-ink-2">{ago(t, f.at)}</small></li>))}</ul></CardContent></Card>
       </div>
 
       <div className="grid min-w-0 gap-4 lg:grid-cols-3">
         <Card className="min-w-0"><CardHeader className="flex flex-row items-center justify-between space-y-0"><CardTitle>{t("adm_review")}</CardTitle><Badge>{t("adm_real")}</Badge></CardHeader>
           <CardContent className="grid gap-2.5 text-sm">
             <div className="flex items-center gap-3 rounded-xl border border-warn-line bg-warn-bg/60 p-3"><Languages className="size-5 text-gold" /><span className="flex-1">{t("adm_rq_tr", { n: drafts })}</span></div>
-            <div className="flex items-center gap-3 rounded-xl border border-line p-3"><FileText className="size-5 text-green" /><span className="flex-1">{cs.noSolution ? t("adm_rq_sol", { n: cs.noSolution }) : t("adm_rq_sol_ok")}</span>{!cs.noSolution && <CheckCircle2 className="size-5 text-green" />}</div>
+            <div className="flex items-center gap-3 rounded-xl border border-line p-3"><FileText className="size-5 text-green-ink" /><span className="flex-1">{cs.noSolution ? t("adm_rq_sol", { n: cs.noSolution }) : t("adm_rq_sol_ok")}</span>{!cs.noSolution && <CheckCircle2 className="size-5 text-green-ink" />}</div>
           </CardContent></Card>
         <Card className="min-w-0"><CardHeader className="flex flex-row items-center justify-between space-y-0"><CardTitle>{t("adm_alerts")}</CardTitle><Badge variant="err">{t("adm_n_alerts", { n: alerts.length })}</Badge></CardHeader>
           <CardContent><ul className="grid gap-2 text-sm">{alerts.map((a) => (
@@ -101,7 +101,7 @@ export default function AdminDashboard() {
               { to: "/dashboard", icon: <ArrowRight />, k: "adm_student_app" },
               { to: "/screens", icon: <LayoutGrid />, k: "adm_q_screens" },
             ].filter(Boolean).map((q) => { const x = q as { to: string; icon: React.ReactNode; k: string }; return (
-              <Link key={x.k} to={x.to} className="grid place-items-center gap-1.5 rounded-xl border border-line p-3 text-ink no-underline hover:border-green/50 hover:bg-mint [&_svg]:size-5 [&_svg]:text-green">{x.icon}{t(x.k)}</Link>); })}
+              <Link key={x.k} to={x.to} className="grid place-items-center gap-1.5 rounded-xl border border-line p-3 text-ink no-underline hover:border-green/50 hover:bg-mint [&_svg]:size-5 [&_svg]:text-green-ink">{x.icon}{t(x.k)}</Link>); })}
           </CardContent></Card>
       </div>
       <p className="text-xs text-ink-2">{t("adm_fresh", { d: date(now), t: date(Date.now(), { hour: "2-digit", minute: "2-digit" }) })}</p>

@@ -32,14 +32,14 @@ export default function IeltsPlan() {
       <IeltsHero title={t("ie_pl_t")} sub={t("ie_pl_sub")} mascot="ie-thumbs"
         stat={{ label: t("ie_pl_this_week"), value: `${done} / ${total}`, sub: t("ie_pl_sessions_done") }} />
       <div className="grid gap-3 sm:grid-cols-3">
-        <Card className="p-4"><span className="flex items-center gap-2 text-sm text-ink-2"><Trophy className="size-4 text-green" />{t("ie_pl_target")}</span><b className="mt-1 block font-display text-3xl">{fmtBand(p.target)}</b></Card>
-        <Card className="p-4"><span className="flex items-center gap-2 text-sm text-ink-2"><CalendarDays className="size-4 text-green" />{t("ie_pl_exam")}</span>
+        <Card className="p-4"><span className="flex items-center gap-2 text-sm text-ink-2"><Trophy className="size-4 text-green-ink" />{t("ie_pl_target")}</span><b className="mt-1 block font-display text-3xl">{fmtBand(p.target)}</b></Card>
+        <Card className="p-4"><span className="flex items-center gap-2 text-sm text-ink-2"><CalendarDays className="size-4 text-green-ink" />{t("ie_pl_exam")}</span>
           <b className="mt-1 block font-display text-3xl">{p.days == null ? "–" : p.days < 0 ? t("ie_pl_passed") : t("ie_pl_days", { n: p.days })}</b>
-          {p.days == null && <Link to="/ielts/setup" className="text-sm font-semibold text-green underline">{t("ie_pl_set_date")}</Link>}
+          {p.days == null && <Link to="/ielts/setup" className="text-sm font-semibold text-green-ink underline">{t("ie_pl_set_date")}</Link>}
           {p.weeks != null && p.days != null && p.days >= 0 && <span className="text-sm text-ink-2">{t("ie_pl_weeks", { n: p.weeks })}</span>}
         </Card>
         <Card className="p-4">
-          <span className="flex items-center gap-2 text-sm text-ink-2"><Settings2 className="size-4 text-green" />{t("ie_pl_pace")}</span>
+          <span className="flex items-center gap-2 text-sm text-ink-2"><Settings2 className="size-4 text-green-ink" />{t("ie_pl_pace")}</span>
           <div className="mt-2 flex flex-wrap gap-1.5" role="group" aria-label={t("ie_pl_pace")}>
             {PACES.map((n) => <Button key={n} size="sm" variant={perWeek === n ? "default" : "outline"} aria-pressed={perWeek === n} onClick={() => saveIeltsSetup(E, { perWeek: n })}>{n}</Button>)}
           </div>
@@ -57,12 +57,12 @@ export default function IeltsPlan() {
             const { I, to } = SK[x.skill], ok = x.done >= x.sessions;
             return (
               <div key={x.skill} className={cn("grid gap-3 rounded-xl border p-3 sm:grid-cols-[auto_1fr_auto] sm:items-center", ok ? "border-green/40 bg-mint/40" : "border-line")}>
-                <span className="grid size-10 place-items-center rounded-xl bg-mint text-green"><I className="size-5" /></span>
+                <span className="grid size-10 place-items-center rounded-xl bg-mint text-green-ink"><I className="size-5" /></span>
                 <div className="min-w-0">
                   <b className="flex flex-wrap items-center gap-2">{t("ie_sk_" + x.skill)} {x === order[0] && !ok && <Badge variant="warn">{t("ie_pl_focus")}</Badge>}</b>
                   <span className="text-sm text-ink-2">{x.band == null ? t("ie_pl_no_band") : t("ie_pl_band_gap", { b: fmtBand(x.band), g: fmtBand(Math.max(0, p.target - x.band)) })}</span>
                   <div className="mt-1.5 flex gap-1" aria-label={t("ie_pl_n_of", { a: Math.min(x.done, x.sessions), b: x.sessions })}>
-                    {Array.from({ length: x.sessions }, (_, i) => i < x.done ? <CheckCircle2 key={i} className="size-5 text-green" /> : <Circle key={i} className="size-5 text-line" />)}
+                    {Array.from({ length: x.sessions }, (_, i) => i < x.done ? <CheckCircle2 key={i} className="size-5 text-green-ink" /> : <Circle key={i} className="size-5 text-line" />)}
                   </div>
                 </div>
                 <Button variant={ok ? "outline" : "default"} size="sm" asChild><Link to={to}>{ok ? t("ie_pl_more") : t("ie_pl_go")}<ArrowRight /></Link></Button>
@@ -71,7 +71,7 @@ export default function IeltsPlan() {
           })}
           {p.mockDue && (
             <div className="flex flex-wrap items-center gap-3 rounded-xl bg-warn-bg p-3">
-              <Trophy className="size-5 text-[#8a5a00]" />
+              <Trophy className="size-5 text-gold-ink" />
               <span className="min-w-0 flex-1 text-sm">{t("ie_pl_mock_due")}</span>
               <Button size="sm" variant="outline" asChild><Link to="/ielts/mock">{t("ie_nav_mock")}</Link></Button>
             </div>

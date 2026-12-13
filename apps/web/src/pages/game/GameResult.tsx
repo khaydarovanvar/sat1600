@@ -22,7 +22,7 @@ export default function GameResult() {
 }
 
 function Stat({ l, v, c }: { l: string; v: string; c?: string }) {
-  return <div className="min-w-0 rounded-xl bg-white/95 p-3 text-ink"><div className="text-[11px] font-semibold text-ink-2">{l}</div><div className={cn("font-display text-xl font-extrabold tabular-nums", c)}>{v}</div></div>;
+  return <div className="min-w-0 rounded-xl bg-surface/95 p-3 text-ink"><div className="text-[11px] font-semibold text-ink-2">{l}</div><div className={cn("font-display text-xl font-extrabold tabular-nums", c)}>{v}</div></div>;
 }
 
 function BattleResult() {
@@ -34,16 +34,16 @@ function BattleResult() {
   const c = b.items.filter((id) => b.ans[id] === BANK[id].answer).length;
   return (
     <div className="grid gap-6">
-      <Link to="/battle" className="inline-flex w-fit items-center gap-1.5 text-sm font-semibold text-green"><ArrowLeft className="size-4" aria-hidden />{t("arn_back")}</Link>
+      <Link to="/battle" className="inline-flex w-fit items-center gap-1.5 text-sm font-semibold text-green-ink"><ArrowLeft className="size-4" aria-hidden />{t("arn_back")}</Link>
       <section className={cn("relative overflow-hidden rounded-[24px] p-6 text-white sm:p-8", rs === "loss" ? "bg-[linear-gradient(120deg,#3B4A43,#5A6B63)]" : "bg-[linear-gradient(120deg,#06452F,#078443)]")}>
         <p className="text-sm font-bold uppercase tracking-wide text-white/80">{t("arn_res_t")}</p>
         <h1 className="mt-1 font-display text-4xl font-extrabold text-white">{t("arn_big_" + rs)}</h1>
         <p className="mt-2 font-display text-2xl font-bold tabular-nums">{t("gm_you")} {b.you} – {b.them} {t("arn_bot")}</p>
         <div className="mt-5 grid max-w-2xl grid-cols-2 gap-2 sm:grid-cols-4">
-          <Stat l={t("correct")} v={String(c)} c="text-green" />
+          <Stat l={t("correct")} v={String(c)} c="text-green-ink" />
           <Stat l={t("arn_acc")} v={Math.round((c / b.items.length) * 100) + "%"} />
           <Stat l={t("arn_time")} v={mmss(b.dur)} />
-          <Stat l={t("arn_c_dr")} v={b.ranked ? (b.dr > 0 ? "+" : "") + b.dr : t("arn_unranked")} c={b.dr > 0 ? "text-green" : b.dr < 0 ? "text-[#B4554C]" : ""} />
+          <Stat l={t("arn_c_dr")} v={b.ranked ? (b.dr > 0 ? "+" : "") + b.dr : t("arn_unranked")} c={b.dr > 0 ? "text-green-ink" : b.dr < 0 ? "text-err" : ""} />
         </div>
         <p className="mt-3 text-sm text-white/85">{b.ranked ? t("arn_res_rating", { r: num(r), l: lg(r).name }) : t("arn_res_unranked")}</p>
         {rs !== "loss" && <GMascot name="victory" className="absolute bottom-0 right-4 h-36 w-auto max-md:hidden" />}
@@ -101,7 +101,7 @@ function CompResultPage() {
   const n = r.items.length, ok = r.items.filter((id) => r.ans[id] === BANK[id]?.answer).length;
   return (
     <div className="grid gap-6">
-      <Link to="/competitions" className="inline-flex w-fit items-center gap-1.5 text-sm font-semibold text-green"><ArrowLeft className="size-4" aria-hidden />{t("cmp_back")}</Link>
+      <Link to="/competitions" className="inline-flex w-fit items-center gap-1.5 text-sm font-semibold text-green-ink"><ArrowLeft className="size-4" aria-hidden />{t("cmp_back")}</Link>
       <section className="relative overflow-hidden rounded-[24px] bg-[linear-gradient(120deg,#06452F,#0B6B43)] p-6 text-white sm:p-8">
         <p className="text-sm font-bold uppercase tracking-wide text-[#F4CE62]">{t("cmp_res_t")}</p>
         <h1 className="mt-1 font-display text-3xl font-extrabold text-white sm:text-4xl">{l3(c.title)}</h1>
@@ -109,7 +109,7 @@ function CompResultPage() {
         <div className="mt-5 grid max-w-2xl grid-cols-2 gap-2 sm:grid-cols-4">
           <Stat l={t("cmp_score")} v={num(r.score)} />
           <Stat l={t("arn_acc")} v={Math.round(r.acc * 100) + "%"} />
-          <Stat l={t("correct")} v={n ? `${ok}/${n}` : "–"} c="text-green" />
+          <Stat l={t("correct")} v={n ? `${ok}/${n}` : "–"} c="text-green-ink" />
           <Stat l={t("cmp_rank")} v={r.rank ? "#" + num(r.rank) : "–"} />
         </div>
         <p className="mt-3 max-w-2xl text-sm text-white/85">{t("cmp_res_note")} {r.rank ? "" : t("cmp_rank_later")}</p>

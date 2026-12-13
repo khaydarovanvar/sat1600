@@ -55,14 +55,14 @@ export default function IeltsTutor() {
           <div className="grid max-h-[60vh] min-h-[280px] content-start gap-3 overflow-y-auto px-4" aria-live="polite">
             {!msgs.length && (
               <div className="grid gap-3 py-4">
-                <p className="flex items-start gap-2 text-ink-2"><Sparkles className="mt-0.5 size-5 shrink-0 text-green" />{t("ie_tu_hello")}</p>
+                <p className="flex items-start gap-2 text-ink-2"><Sparkles className="mt-0.5 size-5 shrink-0 text-green-ink" />{t("ie_tu_hello")}</p>
                 <div className="flex flex-wrap gap-2">{STARTERS.map((k) => <Button key={k} variant="outline" size="sm" className="h-auto whitespace-normal py-1.5 text-left" onClick={() => send(t(k))}>{t(k)}</Button>)}</div>
               </div>
             )}
             {msgs.map((m, i) => m.role === "user" ? (
               <p key={i} className="ml-auto max-w-[85%] whitespace-pre-wrap rounded-2xl rounded-br-sm bg-green px-3.5 py-2.5 text-white">{m.text}</p>
             ) : m.kind === "off" ? (
-              <div key={i} className="max-w-[85%]"><AiNote reason={(aiOn ? m.text : "off") as AiFail | "off"} />{!aiOn && <Link to="/ielts/hub" className="mt-1 inline-block text-sm font-semibold text-green underline">{t("ie_tu_hub")}</Link>}</div>
+              <div key={i} className="max-w-[85%]"><AiNote reason={(aiOn ? m.text : "off") as AiFail | "off"} />{!aiOn && <Link to="/ielts/hub" className="mt-1 inline-block text-sm font-semibold text-green-ink underline">{t("ie_tu_hub")}</Link>}</div>
             ) : (
               <div key={i} className={cn("max-w-[85%] rounded-2xl rounded-bl-sm bg-canvas px-3.5 py-2.5 text-[15px] leading-relaxed")}><SafeMathText as="div" text={m.text} /></div>
             ))}

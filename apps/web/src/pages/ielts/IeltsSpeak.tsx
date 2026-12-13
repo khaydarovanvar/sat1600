@@ -126,7 +126,7 @@ function Session({ c }: { c: SpeakingCard }) {
                   <p className="text-sm text-ink-2">{t("ie_prep_d")}</p>
                   <div className="flex flex-wrap items-center gap-3">
                     {!prepOn ? <Button onClick={() => setPrepOn(true)}>{t("ie_prep_start")}</Button>
-                      : <span className="rounded-lg bg-mint px-3 py-1.5 font-mono text-lg font-bold text-deep" role="timer" aria-label={t("ie_prep_left")}>{mmss(60 - prep)}</span>}
+                      : <span className="rounded-lg bg-mint px-3 py-1.5 font-mono text-lg font-bold text-deep-ink" role="timer" aria-label={t("ie_prep_left")}>{mmss(60 - prep)}</span>}
                     <Button variant="outline" onClick={() => { setPrepOn(false); setPhase("talk"); }}>{t("ie_prep_skip")}</Button>
                   </div>
                   <Label htmlFor="notes">{t("ie_notes")}</Label>
@@ -192,7 +192,7 @@ function Review({ c, a }: { c: SpeakingCard; a: SpeakingAttempt }) {
         <Card>
           <CardContent className="grid gap-3 p-5">
             <div className="flex flex-wrap items-center gap-3">
-              <Sparkles className="size-6 text-green" />
+              <Sparkles className="size-6 text-green-ink" />
               <div className="min-w-0 flex-1"><b className="block">{t("ie_fb_get_t")}</b><span className="text-sm text-ink-2">{t("ie_fb_get_sp")}</span></div>
               <Button onClick={getFb} disabled={busy || words < 20 || fail === "off"}>{busy ? <Loader2 className="animate-spin" /> : <Sparkles />}{busy ? t("ie_fb_wait") : t("ie_fb_get")}</Button>
             </div>

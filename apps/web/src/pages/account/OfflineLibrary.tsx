@@ -47,14 +47,14 @@ export default function OfflineLibrary() {
         </Card>
         <Card className="p-5">
           <h2 className="font-display text-lg font-bold">{t("ol_benefits")}</h2>
-          <CheckList className="mt-3" items={["ol_b1", "ol_b2", "ol_b3", "ol_b4"].map((k) => ({ key: k, icon: <CheckCircle2 className="text-green" />, body: t(k) }))} />
+          <CheckList className="mt-3" items={["ol_b1", "ol_b2", "ol_b3", "ol_b4"].map((k) => ({ key: k, icon: <CheckCircle2 className="text-green-ink" />, body: t(k) }))} />
         </Card>
       </div>
 
       <div className="grid min-w-0 gap-4 md:grid-cols-2">
         <Card className="p-5">
           <h2 className="font-display text-lg font-bold">{t("ol_conn")}</h2>
-          <p className={on ? "mt-2 flex items-center gap-2 font-bold text-green" : "mt-2 flex items-center gap-2 font-bold text-err"} role="status">
+          <p className={on ? "mt-2 flex items-center gap-2 font-bold text-green-ink" : "mt-2 flex items-center gap-2 font-bold text-err"} role="status">
             {on ? <Wifi className="size-5" /> : <WifiOff className="size-5" />}{t(on ? "ol_online" : "ol_offline")}
           </p>
           <p className="mt-1 text-sm text-ink-2">{t("ol_last", { d: ls ? date(ls, { month: "short", day: "numeric", year: "numeric", hour: "numeric", minute: "2-digit" }) : t("ol_never") })}</p>
@@ -65,7 +65,7 @@ export default function OfflineLibrary() {
           <h2 className="font-display text-lg font-bold">{t("ol_storage")}</h2>
           {st && st.quota ? (
             <>
-              <p className="mt-2 flex items-baseline gap-2"><HardDrive className="size-5 self-center text-green" /><b className="font-display text-xl">{fmtBytes(st.usage)}</b><span className="text-sm text-ink-2">{t("ol_of", { q: fmtBytes(st.quota) })}</span></p>
+              <p className="mt-2 flex items-baseline gap-2"><HardDrive className="size-5 self-center text-green-ink" /><b className="font-display text-xl">{fmtBytes(st.usage)}</b><span className="text-sm text-ink-2">{t("ol_of", { q: fmtBytes(st.quota) })}</span></p>
               <Bar className="mt-2" value={st.usage / st.quota} tone={st.usage / st.quota > 0.9 ? "err" : "green"} />
               <p className="mt-1.5 text-xs text-ink-2">{t("ol_storage_d")}</p>
             </>
@@ -82,7 +82,7 @@ export default function OfflineLibrary() {
       <Card>
         <CardHeader className="flex-row flex-wrap items-center justify-between gap-2">
           <CardTitle><Download />{t("ol_dl_t")}</CardTitle>
-          <Link to="/downloads" className="flex items-center gap-1 text-sm font-semibold text-green hover:underline">{t("ol_dl_more")}<ArrowRight className="size-4" /></Link>
+          <Link to="/downloads" className="flex items-center gap-1 text-sm font-semibold text-green-ink hover:underline">{t("ol_dl_more")}<ArrowRight className="size-4" /></Link>
         </CardHeader>
         <CardContent>
           {done.length ? (
@@ -102,7 +102,7 @@ export default function OfflineLibrary() {
         <DialogContent>
           <DialogHeader><DialogTitle>{t("ol_how_t")}</DialogTitle><DialogDescription>{t("ol_how_d")}</DialogDescription></DialogHeader>
           <ul className="grid gap-2.5 text-sm">
-            {["ol_how_chrome", "ol_how_safari", "ol_how_ios", "ol_how_android"].map((k) => <li key={k} className="flex gap-2"><CheckCircle2 className="mt-0.5 size-4 shrink-0 text-green" />{t(k)}</li>)}
+            {["ol_how_chrome", "ol_how_safari", "ol_how_ios", "ol_how_android"].map((k) => <li key={k} className="flex gap-2"><CheckCircle2 className="mt-0.5 size-4 shrink-0 text-green-ink" />{t(k)}</li>)}
           </ul>
           <DialogFooter><Button onClick={() => setHow(false)}>{t("close")}</Button></DialogFooter>
         </DialogContent>

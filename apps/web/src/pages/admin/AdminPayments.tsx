@@ -76,7 +76,7 @@ export default function AdminPayments() {
       </dl>
       <div><b className="text-sm">{t("py_timeline")}</b>
         <ol className="mt-2 grid gap-1.5 text-sm">{sel.events.map((e) => (
-          <li key={e.k} className="flex items-center gap-2">{e.k === "failed" ? <XCircle className="size-4 text-err" /> : <CheckCircle2 className="size-4 text-green" />}<span className="flex-1">{t("py_ev_" + e.k)}</span><small className="text-ink-2">{when(e.at)}</small></li>))}
+          <li key={e.k} className="flex items-center gap-2">{e.k === "failed" ? <XCircle className="size-4 text-err" /> : <CheckCircle2 className="size-4 text-green-ink" />}<span className="flex-1">{t("py_ev_" + e.k)}</span><small className="text-ink-2">{when(e.at)}</small></li>))}
           {sel.status === "pending" && <li className="flex items-center gap-2 text-ink-2"><Circle className="size-4" /><span className="flex-1">{t("py_ev_waiting")}</span></li>}</ol></div>
       <div><b className="text-sm">{t("py_ref_hist", { n: sel.refunds.length })}</b>
         {sel.refunds.length ? <ul className="mt-2 grid gap-1.5 text-sm">{sel.refunds.map((r) => (
@@ -129,7 +129,7 @@ export default function AdminPayments() {
                   <thead><tr className="border-b border-line text-left text-xs uppercase tracking-wide text-ink-2"><th className="px-4 py-3">{t("py_txn")}</th><th className="px-3 py-3">{t("py_customer")}</th><th className="px-3 py-3">{t("py_ref")}</th><th className="px-3 py-3">{t("status")}</th><th className="px-3 py-3">{t("py_date")}</th><th className="px-3 py-3">{t("py_invoice")}</th></tr></thead>
                   <tbody>{shown.map((x) => (
                     <tr key={x.id} onClick={() => setSel(x.id)} className={cn("cursor-pointer border-b border-line last:border-0 hover:bg-mint/40", sel?.id === x.id && "bg-mint")}>
-                      <td className="px-4 py-2.5"><button type="button" onClick={(e) => { e.stopPropagation(); setSel(x.id); }} aria-label={t("py_open", { id: x.id })} className="font-mono text-xs font-semibold text-green hover:underline">{x.id}</button></td>
+                      <td className="px-4 py-2.5"><button type="button" onClick={(e) => { e.stopPropagation(); setSel(x.id); }} aria-label={t("py_open", { id: x.id })} className="font-mono text-xs font-semibold text-green-ink hover:underline">{x.id}</button></td>
                       <td className="px-3 py-2.5"><b className="block">{x.customer}</b><small className="text-ink-2">{maskIf(pii, x.email)}</small></td>
                       <td className="px-3 py-2.5"><span className="font-mono text-xs">{x.ref.slice(0, 9)}…</span><small className="block text-ink-2">{PNAME[x.provider]} · {x.currency}</small></td>
                       <td className="px-3 py-2.5"><Badge variant={SV[x.status]}>{x.status === "refunded" && <RotateCcw />}{t("py_s_" + x.status)}</Badge></td>
@@ -150,7 +150,7 @@ export default function AdminPayments() {
         <TabsContent value="invoices" className="mt-4">
           <Card className="min-w-0 overflow-hidden"><ul>{invoices.slice(0, 20).map((x) => (
             <li key={x.invoice} className="flex flex-wrap items-center gap-3 border-b border-line px-4 py-3 text-sm last:border-0">
-              <FileText className="size-5 text-green" /><b className="font-mono text-xs">{x.invoice}</b><span className="min-w-0 flex-1 truncate">{x.customer} · {t("sb_p_" + x.plan)}</span>
+              <FileText className="size-5 text-green-ink" /><b className="font-mono text-xs">{x.invoice}</b><span className="min-w-0 flex-1 truncate">{x.customer} · {t("sb_p_" + x.plan)}</span>
               <span className="text-ink-2">{date(x.at, { dateStyle: "medium" })}</span><Badge variant={SV[x.status]}>{t("py_s_" + x.status)}</Badge>
               <Button variant="outline" size="sm" onClick={() => { setP("tab", "transactions"); setSel(x.id); }}>{t("view")}</Button></li>))}</ul>
             <p className="border-t border-line px-4 py-2.5 text-xs text-ink-2">{t("py_inv_off")}</p></Card>
@@ -166,17 +166,17 @@ export default function AdminPayments() {
 
         <TabsContent value="recon" className="mt-4 grid gap-4 md:grid-cols-2">
           <Card><CardContent className="grid gap-3 p-5">
-            <b className="flex items-center gap-2"><Plug className="size-5 text-green" />{t("py_providers")}</b>
+            <b className="flex items-center gap-2"><Plug className="size-5 text-green-ink" />{t("py_providers")}</b>
             <ul className="grid gap-2 text-sm">{PROVIDERS.map((p) => <li key={p} className="flex items-center justify-between rounded-lg border border-line px-3 py-2"><span className="font-semibold">{PNAME[p]}</span><Badge variant="muted">{t("py_not_conn")}</Badge></li>)}</ul>
             <p className="text-xs text-ink-2">{t("py_prov_note")}</p>
           </CardContent></Card>
           <Card><CardContent className="grid gap-3 p-5">
-            <b className="flex items-center gap-2"><Scale className="size-5 text-green" />{t("py_recon_t")}</b>
+            <b className="flex items-center gap-2"><Scale className="size-5 text-green-ink" />{t("py_recon_t")}</b>
             <p className="text-sm text-ink-2">{t("py_recon_d")}</p>
             {recon ? <div className="grid grid-cols-2 gap-2 text-center"><div className="rounded-xl bg-mint p-3"><b className="block font-display text-2xl">{recon.ok}</b><small>{t("py_matched")}</small></div>
               <div className={cn("rounded-xl p-3", recon.flagged.length ? "bg-warn-bg" : "bg-mint")}><b className="block font-display text-2xl">{recon.flagged.length}</b><small>{t("py_flagged")}</small></div>
               <small className="col-span-2 text-ink-2">{t("py_recon_at", { d: when(recon.at) })}</small>
-              {recon.flagged.length > 0 && <p className="col-span-2 text-left text-xs"><b>{t("py_flagged")}:</b> {recon.flagged.map((id) => <button key={id} type="button" className="mr-1.5 font-mono text-green hover:underline" onClick={() => { setP("tab", "transactions"); setSel(id); }}>{id}</button>)}</p>}</div>
+              {recon.flagged.length > 0 && <p className="col-span-2 text-left text-xs"><b>{t("py_flagged")}:</b> {recon.flagged.map((id) => <button key={id} type="button" className="mr-1.5 font-mono text-green-ink hover:underline" onClick={() => { setP("tab", "transactions"); setSel(id); }}>{id}</button>)}</p>}</div>
               : <p className="text-sm text-ink-2">{t("py_recon_never")}</p>}
             {can("billing.manage") ? <Button onClick={doRecon}><RefreshCw />{t("py_recon_run")}</Button> : <Note>{t("asb_readonly")}</Note>}
           </CardContent></Card>

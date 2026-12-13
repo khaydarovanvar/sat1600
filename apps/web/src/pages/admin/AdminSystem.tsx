@@ -92,13 +92,13 @@ export default function AdminSystem() {
         <div className="grid min-w-0 grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5" aria-live="polite">
           {SERVICES.map((s) => { const st = state(s), up = uptime(E, s); return (
             <Card key={s} className="min-w-0"><CardContent className="grid gap-1 p-3">
-              <span className={cn("flex items-center gap-2 font-semibold [&_svg]:size-5", st === "none" ? "text-ink-2" : st === "online" ? "text-green" : st === "degraded" ? "text-gold" : "text-err")}>{ICON[s]}<span className="truncate text-sm text-ink">{t("sys_svc_" + s)}</span></span>
+              <span className={cn("flex items-center gap-2 font-semibold [&_svg]:size-5", st === "none" ? "text-ink-2" : st === "online" ? "text-green-ink" : st === "degraded" ? "text-gold" : "text-err")}>{ICON[s]}<span className="truncate text-sm text-ink">{t("sys_svc_" + s)}</span></span>
               <Badge variant={STV[st]} className="w-fit">{t("sys_st_" + st)}</Badge>
               <small className="text-xs text-ink-2">{st === "none" ? t("sys_no_server") : latest?.res[s]?.ms != null ? t("sys_ms", { ms: latest.res[s]!.ms! }) + (up != null ? " · " + up + "%" : "") : "—"}</small>
             </CardContent></Card>); })}
         </div>
         <Card className="min-w-0"><CardContent className="grid gap-2 p-5"><b>{t("sys_overall")}</b>
-          <span className={cn("flex items-center gap-2 text-xl font-extrabold", overall === "ok" ? "text-green" : overall === "unknown" ? "text-ink-2" : overall === "degraded" ? "text-gold" : "text-err")}>
+          <span className={cn("flex items-center gap-2 text-xl font-extrabold", overall === "ok" ? "text-green-ink" : overall === "unknown" ? "text-ink-2" : overall === "degraded" ? "text-gold" : "text-err")}>
             {overall === "ok" ? <CheckCircle2 /> : overall === "unknown" ? <Activity /> : overall === "degraded" ? <AlertTriangle /> : <XCircle />}{t("sys_ov_" + overall)}</span>
           <small className="text-ink-2">{t("sys_ov_d", { n: CHECKABLE.length, m: SERVICES.length - CHECKABLE.length })}</small>
           <dl className="grid grid-cols-[minmax(0,1fr)_auto] gap-y-1 text-sm"><dt className="text-ink-2">{t("sys_uptime30")}</dt><dd className="font-bold">{uptime(E, "web") ?? "—"}{uptime(E, "web") != null && "%"}</dd>
@@ -154,7 +154,7 @@ export default function AdminSystem() {
         {superA ? <Button variant="outline" className="border-err/40 text-err" onClick={() => { setRTyped(""); setRWhy(""); setROpen(true); }}><Trash2 />{t("sys_reset_btn")}</Button>
           : <Button variant="outline" disabled><Lock />{t("sys_reset_btn")}</Button>}
       </CardContent></Card>
-      <p className="text-sm text-ink-2">{t("sys_audit_link")} <Link to="/admin/audit" className="font-semibold text-green">{t("adn_audit")}</Link></p>
+      <p className="text-sm text-ink-2">{t("sys_audit_link")} <Link to="/admin/audit" className="font-semibold text-green-ink">{t("adn_audit")}</Link></p>
 
       <Dialog open={iOpen} onOpenChange={setIOpen}>
         <DialogContent>

@@ -1,4 +1,5 @@
 /* AI-03 Timed exam workspace. Full screen, outside the app shell. The clock lives in the saved session (endsAt). */
+import { ThemeToggle } from "@/components/ThemeToggle";
 import { useEffect, useRef, useState } from "react";
 import { Link, Navigate, useNavigate, useParams } from "react-router-dom";
 import { ArrowLeft, ArrowRight, Bookmark, BookOpen, ChevronUp, CheckCircle2, Coffee, Expand, Eye, EyeOff, LineChart, LogOut, PanelRightClose, PanelRightOpen, Timer, Type } from "lucide-react";
@@ -94,10 +95,10 @@ function Workspace({ init }: { init: ExamSession }) {
     return (
       <div className="grid min-h-dvh place-items-center bg-canvas p-4">
         <Card className="w-full max-w-lg p-8 text-center max-sm:p-5">
-          <Coffee className="mx-auto size-9 text-green" />
+          <Coffee className="mx-auto size-9 text-green-ink" />
           <h1 className="mt-2 text-[26px] font-extrabold">{t("ex_break_t")}</h1>
           <p className="mt-2 text-ink-2">{t("ex_break_d", { s: t(secs[S.sec + 1] === "math" ? "math" : "rw_long") })}</p>
-          <p role="timer" aria-label={t("time_left")} className="mt-5 font-display text-5xl font-extrabold tabular-nums text-green">{clock(left)}</p>
+          <p role="timer" aria-label={t("time_left")} className="mt-5 font-display text-5xl font-extrabold tabular-nums text-green-ink">{clock(left)}</p>
           <p className="mt-1 text-xs text-ink-2">{t("ex_break_auto")}</p>
           <div className="mt-6 flex flex-wrap justify-center gap-3">
             <Button variant="outline" onClick={leave}><LogOut />{t("ex_save_exit")}</Button>
@@ -122,7 +123,7 @@ function Workspace({ init }: { init: ExamSession }) {
 
   return (
     <div className={cn("min-h-dvh bg-canvas", S.big && "text-[17px]")}>
-      <header className="sticky top-0 z-30 border-b border-line bg-white">
+      <header className="sticky top-0 z-30 border-b border-line bg-surface">
         <div className="mx-auto flex h-[68px] max-w-[1440px] items-center gap-3 px-5 max-md:gap-2 max-md:px-3">
           <Logo compact to="/dashboard" />
           <Button variant="outline" size="sm" onClick={() => { upd(track()); setExit(true); }}><ArrowLeft /><span className="max-sm:sr-only">{t("exit_x")}</span></Button>
@@ -138,6 +139,7 @@ function Workspace({ init }: { init: ExamSession }) {
           {isMath && <Button variant="ghost" size="icon" aria-label={t("tools")} aria-pressed={tools} onClick={() => upd({ tools: !tools })}>{tools ? <PanelRightClose /> : <PanelRightOpen />}</Button>}
           <Button variant="ghost" size="icon" aria-label={t("font_size")} aria-pressed={!!S.big} onClick={() => upd({ big: !S.big })} className="max-sm:hidden"><Type /></Button>
           <Button variant="ghost" size="icon" aria-label={t("fullscreen")} className="max-md:hidden" onClick={() => { if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen?.(); }}><Expand /></Button>
+          <ThemeToggle className="max-sm:hidden" />
           <LanguageMenu className="max-sm:hidden" />
         </div>
       </header>
@@ -177,7 +179,7 @@ function Workspace({ init }: { init: ExamSession }) {
         </div>
       </main>
 
-      <footer className="fixed inset-x-0 bottom-0 z-20 border-t border-line bg-white shadow-[0_-6px_20px_rgba(6,69,47,.06)]">
+      <footer className="fixed inset-x-0 bottom-0 z-20 border-t border-line bg-surface shadow-[0_-6px_20px_rgba(6,69,47,.06)]">
         <div className="mx-auto flex max-w-[1440px] items-center justify-between gap-2 px-5 py-2.5 max-md:px-3">
           <Button variant="outline" disabled={S.i === 0} onClick={() => go(S.i - 1)}><ArrowLeft /><span className="max-sm:sr-only">{t("prev")}</span></Button>
           <Popover open={jump} onOpenChange={setJump}>
@@ -189,7 +191,7 @@ function Workspace({ init }: { init: ExamSession }) {
             </PopoverContent>
           </Popover>
           <span className="text-xs text-ink-2 max-lg:hidden">{t("ex_counts", { u: mod.length - answered, m: marked })}</span>
-          <span className="flex items-center gap-1.5 text-xs font-bold text-green max-md:hidden" aria-live="polite" title={new Date(savedAt).toLocaleTimeString()}><CheckCircle2 className="size-4" />{t("autosaved")}</span>
+          <span className="flex items-center gap-1.5 text-xs font-bold text-green-ink max-md:hidden" aria-live="polite" title={new Date(savedAt).toLocaleTimeString()}><CheckCircle2 className="size-4" />{t("autosaved")}</span>
           <Button onClick={() => (S.i === mod.length - 1 ? toReview() : go(S.i + 1))}>{t(S.i === mod.length - 1 ? "ex_to_review" : "next")}<ArrowRight /></Button>
         </div>
       </footer>

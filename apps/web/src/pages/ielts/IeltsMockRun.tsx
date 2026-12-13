@@ -55,16 +55,16 @@ function Section({ run }: { run: MockRun }) {
   const last = run.idx === run.secs.length - 1;
   return (
     <div className="grid gap-4">
-      <div className="sticky top-[76px] z-20 -mx-1 flex flex-wrap items-center gap-2 rounded-2xl border border-line bg-white/95 px-3 py-2 shadow-card backdrop-blur">
+      <div className="sticky top-[76px] z-20 -mx-1 flex flex-wrap items-center gap-2 rounded-2xl border border-line bg-surface/95 px-3 py-2 shadow-card backdrop-blur">
         <Button variant="ghost" size="sm" onClick={() => setAsk("exit")}><ArrowLeft />{t("ie_exit")}</Button>
-        <span className="flex min-w-0 flex-1 items-center gap-2 text-sm"><I className="size-4 shrink-0 text-green" /><b className="truncate">{t("ie_sk_" + sec)}</b><span className="text-ink-2 max-sm:hidden">· {t("ie_mk_sec_of", { a: run.idx + 1, b: run.secs.length })}</span></span>
+        <span className="flex min-w-0 flex-1 items-center gap-2 text-sm"><I className="size-4 shrink-0 text-green-ink" /><b className="truncate">{t("ie_sk_" + sec)}</b><span className="text-ink-2 max-sm:hidden">· {t("ie_mk_sec_of", { a: run.idx + 1, b: run.secs.length })}</span></span>
         {timed ? (
-          <span className={cn("flex items-center gap-1 rounded-lg px-2 py-1 font-mono text-sm font-bold", left < 5 * 60000 ? "bg-err-bg text-err" : "bg-mint text-deep")} role="timer" aria-label={t("ie_time_left")}><Clock className="size-4" />{mmss(left)}</span>
+          <span className={cn("flex items-center gap-1 rounded-lg px-2 py-1 font-mono text-sm font-bold", left < 5 * 60000 ? "bg-err-bg text-err" : "bg-mint text-deep-ink")} role="timer" aria-label={t("ie_time_left")}><Clock className="size-4" />{mmss(left)}</span>
         ) : <Badge variant="muted">{t("ie_mk_untimed")}</Badge>}
         <Button size="sm" onClick={() => setAsk("finish")}><Send />{last ? t("ie_mk_finish_test") : t("ie_mk_finish_sec")}</Button>
       </div>
       <div className="flex flex-wrap gap-1.5" aria-label={t("ie_mk_sections")}>
-        {run.secs.map((s, k) => <span key={s} className={cn("rounded-full px-3 py-1 text-xs font-bold", k === run.idx ? "bg-green text-white" : k < run.idx ? "bg-mint text-deep" : "bg-canvas text-ink-2")}>{k + 1}. {t("ie_sk_" + s)}</span>)}
+        {run.secs.map((s, k) => <span key={s} className={cn("rounded-full px-3 py-1 text-xs font-bold", k === run.idx ? "bg-green text-white" : k < run.idx ? "bg-mint text-deep-ink" : "bg-canvas text-ink-2")}>{k + 1}. {t("ie_sk_" + s)}</span>)}
         <Badge variant="warn">{t("ie_sample")}</Badge>
       </div>
       {timeUp && <p role="alert" className="rounded-xl bg-warn-bg p-3 font-semibold">{t("ie_mk_time_up")}</p>}
@@ -167,7 +167,7 @@ function WTask({ id, initial, save }: { id: string; initial: string; save: (id: 
       <Card>
         <CardContent className="grid gap-2 p-4">
           <Textarea aria-label={t("ie_mk_your_answer")} value={text} onChange={(e) => setText(e.target.value)} className="min-h-[420px] text-[15.5px] leading-relaxed" spellCheck={false} />
-          <span className={cn("text-sm font-semibold", n >= min ? "text-green" : "text-ink-2")} aria-live="polite">{t("ie_words_of", { n, m: min })}</span>
+          <span className={cn("text-sm font-semibold", n >= min ? "text-green-ink" : "text-ink-2")} aria-live="polite">{t("ie_words_of", { n, m: min })}</span>
         </CardContent>
       </Card>
     </div>

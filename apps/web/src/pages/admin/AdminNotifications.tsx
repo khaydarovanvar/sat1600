@@ -94,7 +94,7 @@ export default function AdminNotifications() {
             <th className="px-3 py-3">{t("nm_schedule")}</th><th className="px-3 py-3">{t("status")}</th><th className="px-3 py-3"><span className="sr-only">{t("ac_actions")}</span></th></tr></thead>
           <tbody>{shown.map((x) => (
             <tr key={x.id} className="border-b border-line last:border-0 hover:bg-mint/40">
-              <td className="px-4 py-2.5"><button type="button" onClick={() => open(x)} className="text-left font-semibold text-green hover:underline">{x.name}</button>
+              <td className="px-4 py-2.5"><button type="button" onClick={() => open(x)} className="text-left font-semibold text-green-ink hover:underline">{x.name}</button>
                 <small className="block text-ink-2">{x.id} · {t("nm_c_" + x.cat)}{x.sample && <> · <Badge variant="outline" className="py-0">{t("adm_sample")}</Badge></>}</small></td>
               <td className="px-3 py-2.5"><span className="flex gap-1.5 text-ink-2 [&_svg]:size-4">{x.channels.map((ch) => <span key={ch} title={t("nm_ch_" + ch)} aria-label={t("nm_ch_" + ch)}>{CH_ICON[ch]}</span>)}</span></td>
               <td className="px-3 py-2.5">{x.n != null ? t("nm_n_students", { n: x.n }) : t("nm_n_students", { n: audienceOf(E, x.aud, x.cat).reach })}</td>
@@ -105,7 +105,7 @@ export default function AdminNotifications() {
         </table>
         <ul className="lg:hidden">{shown.map((x) => (
           <li key={x.id} className="grid gap-1.5 border-b border-line px-4 py-3 last:border-0">
-            <div className="flex items-start justify-between gap-2"><button type="button" onClick={() => open(x)} className="min-w-0 text-left font-semibold text-green">{x.name}</button><Badge variant={SV[x.status]}>{t("nm_s_" + x.status)}</Badge></div>
+            <div className="flex items-start justify-between gap-2"><button type="button" onClick={() => open(x)} className="min-w-0 text-left font-semibold text-green-ink">{x.name}</button><Badge variant={SV[x.status]}>{t("nm_s_" + x.status)}</Badge></div>
             <small className="text-ink-2">{t("nm_c_" + x.cat)} · {x.channels.map((ch) => t("nm_ch_" + ch)).join(", ")} · {when(x.when || x.sentAt)}{x.sample && " · " + t("adm_sample")}</small>
             <div>{rowActions(x)}</div>
           </li>))}</ul>
@@ -137,7 +137,7 @@ export default function AdminNotifications() {
           <div className="grid gap-1 p-4"><b className="text-base">{ti}</b><p className="text-ink-2">{bo}</p><small className="mt-2 text-xs text-ink-2">{t("nm_pv_unsub")}</small></div></div>);
         if (pv === "push") return (<div className="flex gap-3 rounded-2xl bg-ink/90 p-3 text-white"><span className="grid size-9 shrink-0 place-items-center rounded-lg bg-green font-bold">S</span>
           <div className="min-w-0 text-sm"><b className="block truncate">{ti}</b><span className="line-clamp-2 opacity-90">{bo}</span></div></div>);
-        return (<div className="flex gap-3 rounded-xl border border-line bg-mint/30 p-3"><Megaphone className="mt-0.5 size-5 shrink-0 text-green" /><div className="min-w-0 text-sm"><b className="block">{ti}</b><span className="text-ink-2">{bo}</span></div></div>);
+        return (<div className="flex gap-3 rounded-xl border border-line bg-mint/30 p-3"><Megaphone className="mt-0.5 size-5 shrink-0 text-green-ink" /><div className="min-w-0 text-sm"><b className="block">{ti}</b><span className="text-ink-2">{bo}</span></div></div>);
       })()}
       {!c.channels.includes(pv) && <small className="text-xs text-ink-2">{t("nm_pv_off")}</small>}
       {pv !== "inapp" && <small className="text-xs text-ink-2">{t("nm_pv_noservice")}</small>}
@@ -176,7 +176,7 @@ export default function AdminNotifications() {
             <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm"><span className="text-ink-2">{t("nm_lang")}:</span>{LS.map((l) => (
               <label key={l} className="flex items-center gap-2"><Checkbox checked={c.aud.langs.includes(l)} onCheckedChange={(v) => upd({ aud: { ...c.aud, langs: v ? [...c.aud.langs, l] : c.aud.langs.filter((x) => x !== l) } })} />{l.toUpperCase()}</label>))}</div>
             <label className="flex items-center gap-2 text-sm"><Checkbox checked={c.aud.active} onCheckedChange={(v) => upd({ aud: { ...c.aud, active: !!v } })} />{t("nm_active_only")}</label>
-            <p className="flex flex-wrap items-center gap-2 rounded-lg bg-mint/50 px-3 py-2 text-sm" aria-live="polite"><Users className="size-4 text-green" /><b>{t("nm_reach", { n: aud.reach })}</b>
+            <p className="flex flex-wrap items-center gap-2 rounded-lg bg-mint/50 px-3 py-2 text-sm" aria-live="polite"><Users className="size-4 text-green-ink" /><b>{t("nm_reach", { n: aud.reach })}</b>
               {needsConsent(c.cat) && <span className="text-ink-2">{t("nm_no_consent", { n: aud.noConsent })}</span>}<Badge variant="outline">{t("adm_sample")}</Badge></p>
           </fieldset>
           <fieldset className="grid gap-2"><legend className="mb-1.5 text-sm font-semibold">{t("nm_schedule")}</legend>
@@ -215,7 +215,7 @@ export default function AdminNotifications() {
         <TabsContent value="campaigns" className="mt-4 grid gap-4">
           <div className="flex flex-wrap gap-1.5" role="group" aria-label={t("status")}>{(["all", ...CMP_STATUS] as const).map((k) => (
             <button key={k} type="button" aria-pressed={st === k} onClick={() => { setSt(k); setPage(0); }}
-              className={cn("rounded-full border px-3 py-1 text-xs font-semibold", st === k ? "border-green bg-green text-white" : "border-line bg-white text-ink-2")}>{k === "all" ? t("all") : t("nm_s_" + k)} ({counts(k)})</button>))}</div>
+              className={cn("rounded-full border px-3 py-1 text-xs font-semibold", st === k ? "border-green bg-green text-white" : "border-line bg-surface text-ink-2")}>{k === "all" ? t("all") : t("nm_s_" + k)} ({counts(k)})</button>))}</div>
           <div className="grid gap-3 sm:grid-cols-[minmax(0,1fr)_200px]">
             <div className="relative"><Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-ink-2" aria-hidden />
               <Input value={q} onChange={(e) => { setQ(e.target.value); setPage(0); }} placeholder={t("nm_search")} aria-label={t("nm_search")} className="pl-9" /></div>
@@ -232,7 +232,7 @@ export default function AdminNotifications() {
             <StatCard icon={<Send />} label={t("nm_m_delivered")} value="—" sub={t("nm_m_none")} />
             <StatCard icon={<Mail />} label={t("nm_m_opened")} value="—" sub={t("nm_m_none")} />
           </div>
-          <Card><CardContent className="grid gap-2 p-5 text-sm"><b className="flex items-center gap-2"><ShieldCheck className="size-4 text-green" />{t("nm_rules")}</b>
+          <Card><CardContent className="grid gap-2 p-5 text-sm"><b className="flex items-center gap-2"><ShieldCheck className="size-4 text-green-ink" />{t("nm_rules")}</b>
             <ul className="ml-5 list-disc text-ink-2"><li>{t("nm_rule_consent")}</li><li>{t("nm_rule_cap", { n: cap })}</li><li>{t("nm_rule_test")}</li><li>{t("nm_rule_large", { n: LARGE })}</li><li>{t("nm_rule_rate", { n: 5 })}</li></ul></CardContent></Card>
         </TabsContent>
       </Tabs>

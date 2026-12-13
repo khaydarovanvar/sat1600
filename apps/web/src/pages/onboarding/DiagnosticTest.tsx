@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
+import { ThemeToggle } from "@/components/ThemeToggle";
 import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import { ArrowLeft, ArrowRight, Bookmark, Check, CheckCircle2, ChevronUp, Clock, Pause, Timer } from "lucide-react";
 import { BANK, DIAGNOSTIC, type DiagState } from "@sat1600/shared";
@@ -93,23 +94,24 @@ export default function DiagnosticTest() {
   const hidden = (x: string) => (filter === "ans" && S.ans[x] == null) || (filter === "un" && S.ans[x] != null) || (filter === "mk" && !S.mk[x]);
   return (
     <div className="min-h-dvh bg-canvas">
-      <header className="sticky top-0 z-30 border-b border-line bg-white">
+      <header className="sticky top-0 z-30 border-b border-line bg-surface">
         <div className="mx-auto flex h-[68px] max-w-[1360px] items-center gap-4 px-5 max-md:gap-2 max-md:px-3">
           <Logo compact />
           <span className="font-display font-extrabold max-md:hidden">{t(scope === "math" ? "diag_m" : scope === "rw" ? "diag_r" : "diag_b")}</span>
-          <div className="flex items-center gap-2 text-sm font-semibold max-sm:hidden"><span>{S.cur + 1} / {N}</span><div className="h-2 w-28 overflow-hidden rounded-full bg-[#E4ECE7]"><div className="h-full bg-green" style={{ width: `${((S.cur + 1) / N) * 100}%` }} /></div></div>
+          <div className="flex items-center gap-2 text-sm font-semibold max-sm:hidden"><span>{S.cur + 1} / {N}</span><div className="h-2 w-28 overflow-hidden rounded-full bg-track"><div className="h-full bg-green" style={{ width: `${((S.cur + 1) / N) * 100}%` }} /></div></div>
           <span className="flex-1" />
           <div role="timer" aria-label={t("time_left")} className={cn("flex items-center gap-2 rounded-xl border px-3 py-1.5", S.left < 5 * 60000 ? "border-err-line bg-err-bg text-err" : "border-line")}>
             <Timer className="size-[18px]" /><div className="leading-tight"><b className="font-display text-lg">{clock(S.left)}</b><small className="block text-[11px] text-ink-2 max-sm:hidden">{t("timer_l")}</small></div>
           </div>
           <Button variant="outline" size="sm" onClick={() => setPaused(true)}><Pause />{<span className="max-sm:sr-only">{t("pause")}</span>}</Button>
-          <span aria-live="polite" className="flex items-center gap-1.5 text-xs font-bold text-green max-md:hidden"><CheckCircle2 className="size-4" />{t(saving ? "saving" : "saved")}</span>
+          <span aria-live="polite" className="flex items-center gap-1.5 text-xs font-bold text-green-ink max-md:hidden"><CheckCircle2 className="size-4" />{t(saving ? "saving" : "saved")}</span>
+          <ThemeToggle />
           <LanguageMenu />
         </div>
       </header>
 
       <main className="mx-auto grid max-w-[1360px] gap-4 p-5 pb-28 lg:grid-cols-[250px_minmax(0,1fr)] max-md:p-3">
-        <aside className="h-fit rounded-2xl border border-line bg-white p-4 shadow-card max-lg:hidden" aria-labelledby="qh">
+        <aside className="h-fit rounded-2xl border border-line bg-surface p-4 shadow-card max-lg:hidden" aria-labelledby="qh">
           <h2 id="qh" className="font-bold">{t("questions")}</h2>
           <Select value={filter} onValueChange={setFilter}>
             <SelectTrigger className="my-3" aria-label={t("questions")}><SelectValue /></SelectTrigger>
@@ -120,14 +122,14 @@ export default function DiagnosticTest() {
           </Select>
           <QuestionGrid ids={ids} cur={S.cur} answered={(x) => S.ans[x] != null} marked={(x) => !!S.mk[x]} onGo={go} hidden={hidden} />
           <GridLegend items={[
-            { icon: <Check className="size-3.5 text-green" />, label: t("l_ans", { n: a }) },
+            { icon: <Check className="size-3.5 text-green-ink" />, label: t("l_ans", { n: a }) },
             { icon: <span className="size-3 rounded-sm bg-green" />, label: t("l_cur", { n: S.cur + 1 }) },
             { icon: <span className="size-3 rounded-sm border border-line-2" />, label: t("l_un", { n: u }) },
             { icon: <Bookmark className="size-3.5 fill-gold text-gold" />, label: t("l_mk", { n: m }) },
           ]} />
         </aside>
 
-        <section className="rounded-2xl border border-line bg-white p-6 shadow-card max-sm:p-4" aria-live="polite">
+        <section className="rounded-2xl border border-line bg-surface p-6 shadow-card max-sm:p-4" aria-live="polite">
           <div className="mb-4 flex flex-wrap items-center gap-2">
             <h1 ref={headRef} tabIndex={-1} className="mr-auto text-lg font-bold outline-none">{t("q_of", { n: S.cur + 1, t: N })}</h1>
             <Badge variant={q.sub === "math" ? "default" : "purple"}>{t(q.sub === "math" ? "math" : "rw_short")}</Badge>
@@ -140,7 +142,7 @@ export default function DiagnosticTest() {
         </section>
       </main>
 
-      <footer className="fixed inset-x-0 bottom-0 z-20 border-t border-line bg-white shadow-[0_-6px_20px_rgba(6,69,47,.06)]">
+      <footer className="fixed inset-x-0 bottom-0 z-20 border-t border-line bg-surface shadow-[0_-6px_20px_rgba(6,69,47,.06)]">
         <div className="mx-auto flex max-w-[1360px] items-center justify-between gap-2 px-5 py-2.5 max-md:px-3">
           <Button variant="outline" disabled={S.cur === 0} onClick={() => go(S.cur - 1)}><ArrowLeft /><span className="max-sm:sr-only">{t("prev")}</span></Button>
           <Popover open={jump} onOpenChange={setJump}>
@@ -156,7 +158,7 @@ export default function DiagnosticTest() {
 
       <Dialog open={paused} onOpenChange={(o) => !o && setPaused(false)}>
         <DialogContent hideClose>
-          <DialogHeader><DialogTitle className="flex items-center gap-2"><Clock className="size-5 text-green" />{t("paused_t")}</DialogTitle><DialogDescription>{t("paused_d")}</DialogDescription></DialogHeader>
+          <DialogHeader><DialogTitle className="flex items-center gap-2"><Clock className="size-5 text-green-ink" />{t("paused_t")}</DialogTitle><DialogDescription>{t("paused_d")}</DialogDescription></DialogHeader>
           <DialogFooter><Button asChild variant="outline"><Link to="/diagnostic">{t("exit")}</Link></Button><Button autoFocus onClick={() => setPaused(false)}>{t("resume")}</Button></DialogFooter>
         </DialogContent>
       </Dialog>

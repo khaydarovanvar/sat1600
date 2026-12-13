@@ -44,7 +44,7 @@ export default function Course() {
                   <span><CheckCircle2 />{ms} / {d.skills.length}</span><span><Video />{t("lessons_n", { n: nl })}</span><span><HelpCircle />{t("questions_n", { n: nq })}</span>
                 </div>
                 <details className="group mt-3 border-t border-line pt-3" open={d.id === sel} onToggle={(e) => { if ((e.target as HTMLDetailsElement).open) setSel(d.id); }}>
-                  <summary className="flex cursor-pointer list-none items-center justify-between text-sm font-semibold text-green">{t("exp_sk")}<ChevronDown className="size-4 transition group-open:rotate-180" /></summary>
+                  <summary className="flex cursor-pointer list-none items-center justify-between text-sm font-semibold text-green-ink">{t("exp_sk")}<ChevronDown className="size-4 transition group-open:rotate-180" /></summary>
                   <ul className="mt-2 grid gap-1">
                     {d.skills.map((s) => { const x = sm[s.id]; return (
                       <li key={s.id}><Link to={`/topic/${s.id}`} className="flex items-center gap-2.5 rounded-lg px-2 py-1.5 text-sm hover:bg-mint">
