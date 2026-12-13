@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { ThemeToggle } from "@/components/ThemeToggle";
 import { Link, NavLink, Outlet, useLocation, useNavigate } from "react-router-dom";
 import {
   LifeBuoy, History, ShieldCheck, Wrench,
@@ -115,7 +116,7 @@ function ExamSwitch({ exam }: { exam: Exam }) {
     <div role="group" aria-label={t("ie_switch")} className="flex shrink-0 rounded-xl border border-line-2 bg-canvas p-0.5">
       {(["sat", "ielts"] as const).map((x) => (
         <button key={x} type="button" aria-pressed={exam === x} onClick={() => exam !== x && go(x)}
-          className={cn("rounded-[10px] px-2.5 py-1.5 text-xs font-extrabold tracking-wide", exam === x ? "bg-green text-white shadow-sm" : "text-ink-2 hover:text-green")}>{x === "sat" ? "SAT" : "IELTS"}</button>
+          className={cn("rounded-[10px] px-2.5 py-1.5 text-xs font-extrabold tracking-wide", exam === x ? "bg-green text-white shadow-sm" : "text-ink-2 hover:text-green-ink")}>{x === "sat" ? "SAT" : "IELTS"}</button>
       ))}
     </div>
   );
@@ -135,7 +136,7 @@ function SideNav({ onNavigate, mini, items }: { onNavigate?: () => void; mini?: 
         ) : (
           <Link key={it.key} to={it.to} onClick={onNavigate} aria-current={active === it.to ? "page" : undefined} title={mini ? t(it.key) : undefined}
             className={cn("flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-semibold text-ink no-underline hover:bg-mint [&_svg]:size-[18px] [&_svg]:text-ink-2",
-              active === it.to && "bg-mint text-deep [&_svg]:text-green", mini && "justify-center px-0")}>
+              active === it.to && "bg-mint text-deep-ink [&_svg]:text-green-ink", mini && "justify-center px-0")}>
             {it.icon}{!mini && t(it.key)}
           </Link>
         ),
@@ -167,7 +168,7 @@ function GlobalSearch() {
           <input id="gsearch" type="search" autoComplete="off" placeholder={t("search_ph")} value={q}
             onChange={(e) => { setQ(e.target.value); setOpen(true); }}
             onKeyDown={(e) => { if (e.key === "Enter" && res[0]) { nav(res[0].to); setQ(""); } }}
-            className="h-10 w-full rounded-xl border border-line-2 bg-white pl-9 pr-3 text-sm placeholder:text-ink-2/80 focus-visible:border-green focus-visible:outline-none" />
+            className="h-10 w-full rounded-xl border border-line-2 bg-surface pl-9 pr-3 text-sm placeholder:text-ink-2/80 focus-visible:border-green focus-visible:outline-none" />
         </div>
       </PopoverTrigger>
       <PopoverContent align="start" className="w-[var(--radix-popover-trigger-width)] min-w-[280px] p-1.5" onOpenAutoFocus={(e) => e.preventDefault()}>
@@ -203,7 +204,7 @@ function BellMenu() {
             <span className={cn("mt-1.5 size-2 shrink-0 rounded-full", read[n.id] ? "bg-transparent" : "bg-green")} aria-hidden />
             <span className="min-w-0"><span className="block truncate text-sm font-semibold">{x.title}</span><small className="text-xs text-ink-2">{when(n.at)}</small></span>
           </button>); }) : <p className="px-2 py-1 text-sm text-ink-2">{t("notif_empty")}</p>}
-        <Link to="/notifications" onClick={() => setOpen(false)} className="mt-1 block rounded-lg px-2 py-2 text-center text-sm font-semibold text-green hover:bg-mint">{t("nt_all")}</Link>
+        <Link to="/notifications" onClick={() => setOpen(false)} className="mt-1 block rounded-lg px-2 py-2 text-center text-sm font-semibold text-green-ink hover:bg-mint">{t("nt_all")}</Link>
       </PopoverContent>
     </Popover>
   );
@@ -232,8 +233,8 @@ export function AppShell() {
 
   return (
     <div className="min-h-dvh">
-      <a href="#main" className="sr-only-focusable fixed left-3 top-3 z-[60] rounded-lg bg-white px-3 py-2 shadow-lift">Skip to content</a>
-      <header className="sticky top-0 z-40 flex h-[68px] items-center gap-3.5 border-b border-line bg-white px-5 max-md:gap-2 max-md:px-3">
+      <a href="#main" className="sr-only-focusable fixed left-3 top-3 z-[60] rounded-lg bg-surface px-3 py-2 shadow-lift">Skip to content</a>
+      <header className="sticky top-0 z-40 flex h-[68px] items-center gap-3.5 border-b border-line bg-surface px-5 max-md:gap-2 max-md:px-3">
         <Button variant="outline" size="icon" className="lg:hidden" aria-label={t("menu")} aria-expanded={drawer} onClick={() => setDrawer(true)}><Menu /></Button>
         <Button variant="outline" size="icon" className="max-lg:hidden" aria-label={t("collapse")} aria-pressed={mini} onClick={() => { setMini(!mini); kv.set("sidemin", !mini); }}>
           {mini ? <PanelLeftOpen /> : <PanelLeftClose />}
@@ -243,17 +244,18 @@ export function AppShell() {
         <nav aria-label="Sections" className={cn("ml-4 flex gap-0.5", lang === "en" ? "max-[1280px]:hidden" : "max-[1700px]:hidden")}>
           {top.map((x) => (
             <Link key={x.key} to={x.to} aria-current={active === x.to ? "page" : undefined}
-              className={cn("whitespace-nowrap px-2.5 py-2 text-sm font-semibold text-ink no-underline hover:text-green", active === x.to && "text-green shadow-[inset_0_-2px_0_#078443]")}>{t(x.key)}</Link>
+              className={cn("whitespace-nowrap px-2.5 py-2 text-sm font-semibold text-ink no-underline hover:text-green-ink", active === x.to && "text-green-ink shadow-[inset_0_-2px_0_#078443]")}>{t(x.key)}</Link>
           ))}
         </nav>
         <GlobalSearch />
         {e.isSample() && (
           <span className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border border-warn-line bg-warn-bg px-2.5 py-1 text-xs font-bold text-warn-ink max-md:ml-auto">
             <Info className="size-3.5" aria-hidden /><span className="max-sm:hidden">{t("sample_on")}</span>
-            <button type="button" className="font-bold text-green underline" onClick={() => e.clearProgress()}>{t("clear")}</button>
+            <button type="button" className="font-bold text-green-ink underline" onClick={() => e.clearProgress()}>{t("clear")}</button>
           </span>
         )}
-        <LanguageMenu className={cn(!e.isSample() && "max-md:ml-auto")} />
+        <ThemeToggle className={cn(!e.isSample() && "max-md:ml-auto")} />
+        <LanguageMenu />
         <BellMenu />
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
@@ -286,7 +288,7 @@ export function AppShell() {
       </Dialog>
 
       <div className={cn("grid min-h-[calc(100dvh-68px)] lg:grid-cols-[248px_minmax(0,1fr)]", mini && "lg:grid-cols-[76px_minmax(0,1fr)]")}>
-        <aside className="sticky top-[68px] h-[calc(100dvh-68px)] overflow-y-auto border-r border-line bg-white max-lg:hidden"><SideNav items={side} mini={mini} /></aside>
+        <aside className="sticky top-[68px] h-[calc(100dvh-68px)] overflow-y-auto border-r border-line bg-surface max-lg:hidden"><SideNav items={side} mini={mini} /></aside>
         <main id="main" ref={mainRef} className="min-w-0 px-7 pb-16 pt-6 max-md:px-4">
           <div className="mx-auto flex max-w-[1280px] flex-col gap-5"><MaintenanceBanner /><Outlet /></div>
         </main>

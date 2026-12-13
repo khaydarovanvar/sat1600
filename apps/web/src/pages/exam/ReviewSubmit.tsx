@@ -49,17 +49,17 @@ export default function ReviewSubmit() {
 
   return (
     <>
-      <Link to={`/exam/${S.t}`} className="flex w-fit items-center gap-1.5 text-sm font-semibold text-ink-2 hover:text-green"><ArrowLeft className="size-4" />{t("rs_back_exam")}</Link>
+      <Link to={`/exam/${S.t}`} className="flex w-fit items-center gap-1.5 text-sm font-semibold text-ink-2 hover:text-green-ink"><ArrowLeft className="size-4" />{t("rs_back_exam")}</Link>
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div><h1 className="text-[clamp(26px,2.6vw,34px)] font-extrabold leading-tight">{t("rs_t")}</h1>
           <p className="mt-1.5 text-ink-2">{t(TEST_KEY[S.t])} · {t("rs_mod", { m: S.sec + 1, n: secs.length, s: t(sub === "math" ? "math" : "rw_long") })}</p></div>
-        <div role="timer" aria-label={t("time_left")} className={cn("flex items-center gap-2 rounded-xl border bg-white px-4 py-2", left < 5 * 60000 ? "border-err-line text-err" : "border-line")}>
+        <div role="timer" aria-label={t("time_left")} className={cn("flex items-center gap-2 rounded-xl border bg-surface px-4 py-2", left < 5 * 60000 ? "border-err-line text-err" : "border-line")}>
           <Timer className="size-5" /><div><small className="block text-xs text-ink-2">{t("time_left")}</small><b className="font-display text-xl tabular-nums">{clock(left)}</b></div>
         </div>
       </div>
       <div className="grid min-w-0 gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <Card className="flex items-center gap-4 p-5"><Ring value={answered / mod.length} size={68} /><div><small className="text-sm text-ink-2">{t("rs_progress")}</small><b className="block font-display text-xl">{answered}/{mod.length}</b></div></Card>
-        {[[<CheckCircle2 key="a" className="text-green" />, "rs_answered", answered], [<Circle key="u" className="text-ink-2" />, "rs_unanswered", un], [<Bookmark key="m" className="fill-gold text-gold" />, "rs_marked", marked]].map(([ic, l, v]) => (
+        {[[<CheckCircle2 key="a" className="text-green-ink" />, "rs_answered", answered], [<Circle key="u" className="text-ink-2" />, "rs_unanswered", un], [<Bookmark key="m" className="fill-gold text-gold" />, "rs_marked", marked]].map(([ic, l, v]) => (
           <Card key={l as string} className="flex items-center gap-3 p-5"><span className="[&_svg]:size-7">{ic}</span><div><small className="text-sm text-ink-2">{t(l as string)}</small><b className="block font-display text-2xl">{v as number}</b></div></Card>
         ))}
       </div>
@@ -73,7 +73,7 @@ export default function ReviewSubmit() {
         <CardContent>
           {(f === "un" && !un) || (f === "mk" && !marked) ? <p className="py-6 text-center text-sm text-ink-2">{t(f === "un" ? "rs_none_un" : "rs_none_mk")}</p>
             : <div className="max-w-3xl"><QuestionGrid ids={mod} cur={-1} cols={Math.min(10, mod.length)} hidden={hidden} answered={(x) => S.ans[x] != null} marked={(x) => !!S.mk[x]} onGo={open} /></div>}
-          <GridLegend items={[{ icon: <Check className="size-4 text-green" />, label: t("rs_lg_a") }, { icon: <Circle className="size-4 text-ink-2" />, label: t("rs_lg_u") }, { icon: <Bookmark className="size-4 fill-gold text-gold" />, label: t("rs_lg_m") }]} />
+          <GridLegend items={[{ icon: <Check className="size-4 text-green-ink" />, label: t("rs_lg_a") }, { icon: <Circle className="size-4 text-ink-2" />, label: t("rs_lg_u") }, { icon: <Bookmark className="size-4 fill-gold text-gold" />, label: t("rs_lg_m") }]} />
           <p className="mt-3 text-sm text-ink-2">{t("rs_click")}</p>
         </CardContent>
       </Card>

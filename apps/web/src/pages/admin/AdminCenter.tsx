@@ -61,18 +61,18 @@ export default function AdminCenter() {
         <Card className="min-w-0 self-start"><CardHeader><CardTitle>{t("acn_quick")}</CardTitle><p className="text-xs text-ink-2">{t("acn_quick_d")}</p></CardHeader>
           <CardContent className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">{actions.filter((a) => can(a.perm)).map((a) => (
             <Link key={a.k} to={a.to} className="group grid gap-1 rounded-2xl border border-line p-4 text-ink no-underline transition hover:border-green/50 hover:bg-mint/50">
-              <span className="text-green [&_svg]:size-6">{a.icon}</span>
+              <span className="text-green-ink [&_svg]:size-6">{a.icon}</span>
               <b className="mt-1">{t("acn_a_" + a.k)}</b>
-              <span className="flex items-end justify-between gap-2 text-[13px] text-ink-2">{t("acn_a_" + a.k + "_d")}<ArrowRight className="size-4 shrink-0 text-green transition group-hover:translate-x-0.5" /></span>
+              <span className="flex items-end justify-between gap-2 text-[13px] text-ink-2">{t("acn_a_" + a.k + "_d")}<ArrowRight className="size-4 shrink-0 text-green-ink transition group-hover:translate-x-0.5" /></span>
             </Link>))}</CardContent></Card>
 
         <div className="grid min-w-0 content-start gap-4">
           <Card className="min-w-0"><CardHeader className="flex flex-row items-center justify-between space-y-0"><CardTitle>{t("acn_queue")}</CardTitle><Badge>{t("adm_real")}</Badge></CardHeader>
             <CardContent><ul className="grid gap-1">{queue.map((x) => (
               <li key={x.k}><Link to={x.to} className="flex items-center gap-3 rounded-xl px-2 py-2 text-sm text-ink no-underline hover:bg-mint">
-                <span className="text-green [&_svg]:size-4">{x.icon}</span><span className="min-w-0 flex-1">{t(x.k)}</span>
+                <span className="text-green-ink [&_svg]:size-4">{x.icon}</span><span className="min-w-0 flex-1">{t(x.k)}</span>
                 <Badge variant={x.n ? "warn" : "muted"}>{x.n}</Badge><ArrowRight className="size-4 text-ink-2" /></Link></li>))}</ul>
-              {queue.every((x) => !x.n) && <p className="mt-2 flex items-center gap-2 text-xs text-ink-2"><CheckCircle2 className="size-4 text-green" />{t("acn_queue_empty")}</p>}</CardContent></Card>
+              {queue.every((x) => !x.n) && <p className="mt-2 flex items-center gap-2 text-xs text-ink-2"><CheckCircle2 className="size-4 text-green-ink" />{t("acn_queue_empty")}</p>}</CardContent></Card>
 
           <Card className="min-w-0"><CardHeader><CardTitle>{t("acn_alerts")}</CardTitle></CardHeader>
             <CardContent><ul className="grid gap-1.5 text-sm">{alerts.map((a, i) => {
@@ -96,7 +96,7 @@ export default function AdminCenter() {
           <CardContent>{views.length ? <ul className="grid gap-1">{views.map((v) => (
             <li key={v.id} className="flex items-center gap-1">
               <Link to={v.path} className={cn("flex min-w-0 flex-1 items-center gap-3 rounded-xl px-2 py-2 text-sm text-ink no-underline hover:bg-mint")}>
-                <Bookmark className="size-4 shrink-0 text-green" /><span className="min-w-0 flex-1 truncate">{vn(v.name)}</span><ArrowRight className="size-4 shrink-0 text-ink-2" /></Link>
+                <Bookmark className="size-4 shrink-0 text-green-ink" /><span className="min-w-0 flex-1 truncate">{vn(v.name)}</span><ArrowRight className="size-4 shrink-0 text-ink-2" /></Link>
               <Button variant="ghost" size="icon-sm" aria-label={t("acn_view_rm", { n: vn(v.name) })} onClick={() => { removeView(E, v.id); toast.success(t("acn_view_removed")); }}><Trash2 /></Button>
             </li>))}</ul>
             : <p className="py-6 text-center text-sm text-ink-2">{t("acn_views_none")}</p>}</CardContent></Card>

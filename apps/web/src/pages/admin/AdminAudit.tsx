@@ -98,7 +98,7 @@ export default function AdminAudit() {
               <thead><tr className="border-b border-line text-left text-xs uppercase tracking-wide text-ink-2"><th className="px-4 py-3">{t("au_event")}</th><th className="px-3 py-3">{t("au_actor")}</th><th className="px-3 py-3">{t("au_action")}</th><th className="px-3 py-3">{t("au_outcome")}</th><th className="px-3 py-3">{t("au_time")}</th></tr></thead>
               <tbody>{shown.map((a) => (
                 <tr key={a.id} onClick={() => setSel(a.id)} className={cn("cursor-pointer border-b border-line last:border-0 hover:bg-mint/40", sel?.id === a.id && "bg-mint")}>
-                  <td className="px-4 py-2.5"><button type="button" className="font-mono text-xs font-semibold text-green hover:underline" onClick={(e) => { e.stopPropagation(); setSel(a.id); }} aria-label={t("au_open", { id: a.id })}>{a.id}</button>{a.sample && <Badge variant="warn" className="ml-1.5 text-[10px]">{t("adm_sample")}</Badge>}</td>
+                  <td className="px-4 py-2.5"><button type="button" className="font-mono text-xs font-semibold text-green-ink hover:underline" onClick={(e) => { e.stopPropagation(); setSel(a.id); }} aria-label={t("au_open", { id: a.id })}>{a.id}</button>{a.sample && <Badge variant="warn" className="ml-1.5 text-[10px]">{t("adm_sample")}</Badge>}</td>
                   <td className="px-3 py-2.5">{actor(a)}<small className="block text-ink-2">{t("adm_r_" + a.role)}</small></td>
                   <td className="px-3 py-2.5"><b className="block">{act(a)}</b><small className="block max-w-[260px] truncate text-ink-2">{a.target}</small></td>
                   <td className="px-3 py-2.5"><Badge variant={OV[a.outcome || "success"]}>{t("au_o_" + (a.outcome || "success"))}</Badge></td>

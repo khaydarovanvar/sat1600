@@ -35,7 +35,7 @@ export function Checks({ items, label }: { items: { k: string; lv: "ok" | "warn"
     <ul className="grid gap-1.5 text-sm" aria-label={label}>
       {items.map((c, i) => (
         <li key={c.k + i} className="flex items-start gap-2">
-          {c.lv === "ok" ? <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-green" aria-label={t("chk_ok")} /> : c.lv === "warn" ? <AlertTriangle className="mt-0.5 size-4 shrink-0 text-gold" aria-label={t("chk_warn")} /> : <XCircle className="mt-0.5 size-4 shrink-0 text-err" aria-label={t("chk_fail")} />}
+          {c.lv === "ok" ? <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-green-ink" aria-label={t("chk_ok")} /> : c.lv === "warn" ? <AlertTriangle className="mt-0.5 size-4 shrink-0 text-gold" aria-label={t("chk_warn")} /> : <XCircle className="mt-0.5 size-4 shrink-0 text-err" aria-label={t("chk_fail")} />}
           <span className={cn(c.lv === "fail" && "text-err")}>{t(c.k, c.p)}</span>
         </li>
       ))}

@@ -4967,5 +4967,9 @@
  "pq_ai": "AI repetitor",
  "pq_hide": "Yashirish",
  "pq_tools": "Asboblar paneli",
- "pq_ask_ai": "Bu savol haqida AI repetitordan so‘rash"
+ "pq_ask_ai": "Bu savol haqida AI repetitordan so‘rash",
+ "th_label": "Mavzu",
+ "th_light": "Yorug‘",
+ "th_dark": "Qorong‘i",
+ "th_system": "Qurilma sozlamasi"
 }

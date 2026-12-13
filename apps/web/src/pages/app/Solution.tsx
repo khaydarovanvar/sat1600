@@ -68,7 +68,7 @@ export default function Solution() {
           <div className="grid grid-cols-5 gap-1.5 lg:grid-cols-4">
             {list.map((x, k) => { const l = lastFor(x); return (
               <button key={x} type="button" onClick={() => goQ(x)} aria-current={x === qid ? "true" : undefined} aria-label={t("q_of", { n: k + 1, t: list.length })}
-                className={cn("h-10 rounded-lg border-[1.5px] text-sm font-bold", x === qid ? "border-green bg-green text-white" : l ? (l.ok ? "border-green/50 bg-mint" : "border-err-line bg-err-bg text-err") : "border-line bg-white")}>{k + 1}</button>); })}
+                className={cn("h-10 rounded-lg border-[1.5px] text-sm font-bold", x === qid ? "border-green bg-green text-white" : l ? (l.ok ? "border-green/50 bg-mint" : "border-err-line bg-err-bg text-err") : "border-line bg-surface")}>{k + 1}</button>); })}
           </div>
         </Card>
         <Card className="min-w-0">
@@ -98,7 +98,7 @@ export default function Solution() {
               <TabsContent value="s">
                 <h3 className="font-bold">{t("steps")}</h3>
                 <ol className="mt-2 list-decimal space-y-1.5 pl-5">{q.steps.map((s, k) => <li key={k}><MathText text={s} /></li>)}</ol>
-                <div className="mt-4 flex items-start gap-2 rounded-xl bg-mint p-3"><CheckCircle2 className="mt-0.5 size-4 shrink-0 text-green" /><span><b>{t("final")}:</b> {LETTERS[q.answer]}) <MathText text={q.choices[q.answer]} /></span></div>
+                <div className="mt-4 flex items-start gap-2 rounded-xl bg-mint p-3"><CheckCircle2 className="mt-0.5 size-4 shrink-0 text-green-ink" /><span><b>{t("final")}:</b> {LETTERS[q.answer]}) <MathText text={q.choices[q.answer]} /></span></div>
               </TabsContent>
               <TabsContent value="e">
                 <h3 className="font-bold">{t("key_idea")}</h3><MathText as="p" text={q.steps[q.steps.length - 1]} className="mt-1" />

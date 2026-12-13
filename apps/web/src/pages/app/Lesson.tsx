@@ -100,7 +100,7 @@ function Player({ lid }: { lid: string }) {
             <h1 className="text-2xl font-extrabold">{l3(L.title)}</h1>
             <p className="mt-1.5 text-ink-2">{L.desc ? l3(L.desc) : S.name}</p>
             <div className="mt-3.5 flex flex-wrap gap-2">
-              <Button size="sm" variant="outline" aria-pressed={bm} onClick={() => E.toggleBookmark("lesson", L.id)}><Bookmark className={cn(bm && "fill-green text-green")} />{t(bm ? "saved_l" : "save")}</Button>
+              <Button size="sm" variant="outline" aria-pressed={bm} onClick={() => E.toggleBookmark("lesson", L.id)}><Bookmark className={cn(bm && "fill-green text-green-ink")} />{t(bm ? "saved_l" : "save")}</Button>
               <Button size="sm" variant="outline" onClick={() => { E.addToPlan({ sub: S.sub, skill: S.id, les: L.id, min: Math.max(5, Math.round(dur / 60)) }); toast.success(t("added_plan")); }}><Calendar />{t("add_plan")}</Button>
               <span className="flex-1" />
               <Button size="sm" variant={done ? "secondary" : "default"} onClick={() => E.setLesson(L.id, { pos: Math.round(pos), done: !done })}>{t(done ? "is_done" : "mark_done")}<Check /></Button>
@@ -113,13 +113,13 @@ function Player({ lid }: { lid: string }) {
                 <ol className="grid gap-1">{slides.map((s, i) => (
                   <li key={i}><button type="button" onClick={() => { seek(starts[i]); setTimeout(() => save(), 0); }}
                     className={cn("flex w-full gap-3 rounded-lg px-3 py-2 text-left text-sm hover:bg-mint", i === idx && "bg-mint font-semibold")}>
-                    <span className="w-11 shrink-0 tabular-nums text-green">{fmtClock(starts[i])}</span><span>{cap(s.cap)}</span></button></li>))}</ol>
+                    <span className="w-11 shrink-0 tabular-nums text-green-ink">{fmtClock(starts[i])}</span><span>{cap(s.cap)}</span></button></li>))}</ol>
               </TabsContent>
               <TabsContent value="ts" className="p-4">
                 <Button size="sm" variant="outline" onClick={() => { const a = kv.get<Record<string, { s: number; i: number }[]>>("ts", {}); a[L.id] = [...(a[L.id] || []), { s: Math.floor(pos), i: idx }]; kv.set("ts", a); }}><Plus />{t("ts_add")}</Button>
                 {ts.length ? <ol className="mt-3 grid gap-1">{ts.map((x, i) => (
                   <li key={i}><button type="button" onClick={() => seek(x.s)} className="flex w-full gap-3 rounded-lg px-3 py-2 text-left text-sm hover:bg-mint">
-                    <span className="w-11 shrink-0 tabular-nums text-green">{fmtClock(x.s)}</span><span>{cap(slides[x.i].cap)}</span></button></li>))}</ol>
+                    <span className="w-11 shrink-0 tabular-nums text-green-ink">{fmtClock(x.s)}</span><span>{cap(slides[x.i].cap)}</span></button></li>))}</ol>
                   : <p className="mt-2.5 text-sm text-ink-2">{t("ts_none")}</p>}
               </TabsContent>
             </Tabs>
@@ -139,7 +139,7 @@ function Player({ lid }: { lid: string }) {
           <Card><CardHeader><CardTitle>{t("resources")}</CardTitle></CardHeader>
             <CardContent className="grid gap-2">
               <LinkRow to={`/practice?skill=${S.id}`} icon={<Target />} title={t("practice_link")} />
-              <div className="flex items-center gap-3 rounded-xl border border-line px-3.5 py-3 text-sm opacity-60"><Download className="size-[18px] text-green" /><span><b className="block">{t("worksheet")}</b><small className="text-ink-2">{t("coming")}</small></span></div>
+              <div className="flex items-center gap-3 rounded-xl border border-line px-3.5 py-3 text-sm opacity-60"><Download className="size-[18px] text-green-ink" /><span><b className="block">{t("worksheet")}</b><small className="text-ink-2">{t("coming")}</small></span></div>
             </CardContent></Card>
           <Note className="text-xs">{t("slide_note")}</Note>
         </div>

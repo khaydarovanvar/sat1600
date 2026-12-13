@@ -7,7 +7,7 @@ const Tabs = TabsPrimitive.Root;
 /** Pill-style tab list (segmented control), as in the SAT1600 mockups. */
 const TabsList = React.forwardRef<React.ElementRef<typeof TabsPrimitive.List>, React.ComponentPropsWithoutRef<typeof TabsPrimitive.List>>(
   ({ className, ...props }, ref) => (
-    <TabsPrimitive.List ref={ref} className={cn("inline-flex max-w-full items-center gap-1 overflow-x-auto rounded-xl border border-line bg-white p-1", className)} {...props} />
+    <TabsPrimitive.List ref={ref} className={cn("inline-flex max-w-full items-center gap-1 overflow-x-auto rounded-xl border border-line bg-surface p-1", className)} {...props} />
   ),
 );
 TabsList.displayName = TabsPrimitive.List.displayName;
@@ -31,7 +31,7 @@ UTabsList.displayName = "UTabsList";
 const UTabsTrigger = React.forwardRef<React.ElementRef<typeof TabsPrimitive.Trigger>, React.ComponentPropsWithoutRef<typeof TabsPrimitive.Trigger>>(
   ({ className, ...props }, ref) => (
     <TabsPrimitive.Trigger ref={ref}
-      className={cn("-mb-px whitespace-nowrap border-b-2 border-transparent px-3 py-2.5 text-sm font-semibold text-ink-2 hover:text-ink data-[state=active]:border-green data-[state=active]:text-green", className)}
+      className={cn("-mb-px whitespace-nowrap border-b-2 border-transparent px-3 py-2.5 text-sm font-semibold text-ink-2 hover:text-ink data-[state=active]:border-green data-[state=active]:text-green-ink", className)}
       {...props} />
   ),
 );

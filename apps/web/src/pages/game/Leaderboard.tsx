@@ -18,7 +18,7 @@ function Change({ n }: { n: number }) {
   const { t } = useT();
   if (!n) return <span className="text-ink-2">0</span>;
   return (
-    <span className={cn("inline-flex items-center gap-0.5 font-bold tabular-nums", n > 0 ? "text-green" : "text-[#B4554C]")}>
+    <span className={cn("inline-flex items-center gap-0.5 font-bold tabular-nums", n > 0 ? "text-green-ink" : "text-err")}>
       {n > 0 ? <ArrowUp className="size-3.5" aria-hidden /> : <ArrowDown className="size-3.5" aria-hidden />}
       <span className="sr-only">{t(n > 0 ? "ldr_up" : "ldr_down")}</span>{n > 0 ? "+" + n : n}
     </span>
@@ -68,7 +68,7 @@ export default function Leaderboard() {
         </>} />
 
       <div className="flex items-start gap-2.5 rounded-xl border border-mint-2 bg-mint px-4 py-3 text-sm">
-        <Info className="mt-0.5 size-4 shrink-0 text-green" aria-hidden />
+        <Info className="mt-0.5 size-4 shrink-0 text-green-ink" aria-hidden />
         <span>{t("ldr_note")}</span>
       </div>
 
@@ -84,7 +84,7 @@ export default function Leaderboard() {
         {scope === "country" && (
           <label className="flex flex-wrap items-center gap-2 text-sm">
             <span className="text-ink-2">{t("ldr_country")}</span>
-            <select value={country} onChange={(e) => E.set("gm_country", e.target.value)} className="h-9 rounded-lg border border-line-2 bg-white px-2 text-sm">
+            <select value={country} onChange={(e) => E.set("gm_country", e.target.value)} className="h-9 rounded-lg border border-line-2 bg-surface px-2 text-sm">
               {COUNTRIES.map((c) => <option key={c} value={c}>{t("ldr_cn_" + c.toLowerCase())}</option>)}
             </select>
           </label>
@@ -93,7 +93,7 @@ export default function Leaderboard() {
       </Card>
 
       {/* Podium */}
-      <section aria-label={t("ldr_podium")} className="relative overflow-hidden rounded-[22px] border border-line bg-[linear-gradient(180deg,#FFFFFF_0%,#F1F8F3_100%)] px-4 pb-0 pt-6 shadow-card">
+      <section aria-label={t("ldr_podium")} className="relative overflow-hidden rounded-[22px] border border-line bg-[linear-gradient(180deg,rgb(var(--c-surface))_0%,rgb(var(--c-mint))_100%)] px-4 pb-0 pt-6 shadow-card">
         <div className="mb-2 flex items-center justify-between gap-2"><h2 className="font-display text-lg font-extrabold">{t("ldr_top3")}</h2><SampleTag /></div>
         <div className="mx-auto grid max-w-3xl grid-cols-3 items-end gap-2 sm:gap-5">
           {[1, 0, 2].map((i) => {
@@ -108,7 +108,7 @@ export default function Leaderboard() {
                 </div>
                 <b className="max-w-full truncate text-sm sm:text-base">{label(r)}</b>
                 <span className="text-xs text-ink-2">{t("ldr_level_n", { n: r.level })}</span>
-                <span className="mb-2 font-display text-sm font-extrabold text-deep tabular-nums sm:text-base">{num(r.xp)} XP</span>
+                <span className="mb-2 font-display text-sm font-extrabold text-deep-ink tabular-nums sm:text-base">{num(r.xp)} XP</span>
                 <div className={cn("relative grid w-full place-items-start justify-center rounded-t-2xl pt-3", h)} style={{ background: `linear-gradient(180deg,${c1},${c2})` }}>
                   {place === 1 ? <Trophy className="size-9 text-white drop-shadow" aria-hidden /> : <Medal className="size-8 text-white drop-shadow" aria-hidden />}
                   <span className="sr-only">{t("ldr_place_" + place)}</span>
@@ -153,14 +153,14 @@ export default function Leaderboard() {
           <Card className="border-2 border-green/60 bg-mint p-5">
             <div className="flex items-center justify-between"><h2 className="font-display text-lg font-extrabold">{t("ldr_your_pos")}</h2><Change n={mine.change} /></div>
             <div className="mt-4 flex items-center gap-3">
-              <span className="font-display text-4xl font-extrabold text-deep tabular-nums">#{myIdx + 1}</span>
+              <span className="font-display text-4xl font-extrabold text-deep-ink tabular-nums">#{myIdx + 1}</span>
               <PeerAvatar name={name} hue={150} you size={46} />
               <div className="min-w-0"><b className="block truncate">{t("gm_you")}</b><span className="text-sm text-ink-2">{t("ldr_level_n", { n: lv.level })}</span></div>
             </div>
             <dl className="mt-4 grid grid-cols-3 gap-2 text-center">
-              <div className="rounded-xl bg-white p-2.5"><dt className="text-[11px] font-semibold text-ink-2">{xpHead}</dt><dd className="font-display font-extrabold tabular-nums">{num(mine.xp)}</dd></div>
-              <div className="rounded-xl bg-white p-2.5"><dt className="text-[11px] font-semibold text-ink-2">{t("ldr_c_acc")}</dt><dd className="font-display font-extrabold">{mine.acc == null ? "–" : Math.round(mine.acc * 100) + "%"}</dd></div>
-              <div className="rounded-xl bg-white p-2.5"><dt className="text-[11px] font-semibold text-ink-2">{t("ldr_c_change")}</dt><dd className="font-display font-extrabold"><Change n={mine.change} /></dd></div>
+              <div className="rounded-xl bg-surface p-2.5"><dt className="text-[11px] font-semibold text-ink-2">{xpHead}</dt><dd className="font-display font-extrabold tabular-nums">{num(mine.xp)}</dd></div>
+              <div className="rounded-xl bg-surface p-2.5"><dt className="text-[11px] font-semibold text-ink-2">{t("ldr_c_acc")}</dt><dd className="font-display font-extrabold">{mine.acc == null ? "–" : Math.round(mine.acc * 100) + "%"}</dd></div>
+              <div className="rounded-xl bg-surface p-2.5"><dt className="text-[11px] font-semibold text-ink-2">{t("ldr_c_change")}</dt><dd className="font-display font-extrabold"><Change n={mine.change} /></dd></div>
             </dl>
             {mine.xp === 0 && <p className="mt-3 text-xs text-ink-2">{t("ldr_zero")}</p>}
           </Card>
@@ -187,10 +187,10 @@ export default function Leaderboard() {
               </div>
             </div>
             <div className="mt-4 pr-28 sm:pr-36">
-              <div className="h-3 overflow-hidden rounded-full bg-[#E4ECE7]" role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(lv.pct * 100)} aria-label={t("ldr_lvl_t")}>
+              <div className="h-3 overflow-hidden rounded-full bg-track" role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(lv.pct * 100)} aria-label={t("ldr_lvl_t")}>
                 <div className="h-full rounded-full bg-[linear-gradient(90deg,#078443,#3BC57B)]" style={{ width: `${Math.round(lv.pct * 100)}%` }} />
               </div>
-              <div className="mt-1.5 flex justify-between text-xs font-semibold text-ink-2"><span>{t("ldr_level_n", { n: lv.level })}</span><span className="flex items-center gap-1 text-green"><Gem className="size-3.5" aria-hidden />{t("ldr_level_n", { n: lv.level + 1 })}</span></div>
+              <div className="mt-1.5 flex justify-between text-xs font-semibold text-ink-2"><span>{t("ldr_level_n", { n: lv.level })}</span><span className="flex items-center gap-1 text-green-ink"><Gem className="size-3.5" aria-hidden />{t("ldr_level_n", { n: lv.level + 1 })}</span></div>
             </div>
             <GMascot name="study" className="absolute bottom-0 right-2 h-32 w-auto sm:h-36" />
           </Card>
@@ -212,16 +212,16 @@ export default function Leaderboard() {
         <SectionHead id="achievements" title={t("ldr_ach_t")} sub={t("ldr_ach_s")} />
         <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
           {ach.map((a) => (
-            <Card key={a.id} className={cn("p-5", a.done && "border-[#EFD38A] bg-[linear-gradient(180deg,#FFFBF0,#FFFFFF)]")}>
+            <Card key={a.id} className={cn("p-5", a.done && "border-warn-line bg-[linear-gradient(180deg,rgb(var(--c-gold-bg)),rgb(var(--c-surface)))]")}>
               <div className="flex items-start justify-between gap-2">
-                <span className={cn("grid size-12 place-items-center rounded-2xl [&_svg]:size-6", a.done ? "bg-[linear-gradient(135deg,#F7D774,#C58B12)] text-white shadow-[0_6px_14px_rgba(197,139,18,.35)]" : "bg-[#EEF2EF] text-ink-2")}><AchvIcon name={a.icon} /></span>
-                <span className={cn("rounded-full px-2.5 py-1 text-[11px] font-bold", a.done ? "bg-[#FDF3DC] text-[#8A6410]" : "bg-[#EEF2EF] text-ink-2")}>
+                <span className={cn("grid size-12 place-items-center rounded-2xl [&_svg]:size-6", a.done ? "bg-[linear-gradient(135deg,#F7D774,#C58B12)] text-white shadow-[0_6px_14px_rgba(197,139,18,.35)]" : "bg-chip text-ink-2")}><AchvIcon name={a.icon} /></span>
+                <span className={cn("rounded-full px-2.5 py-1 text-[11px] font-bold", a.done ? "bg-gold-bg text-gold-ink" : "bg-chip text-ink-2")}>
                   {a.done ? <span className="inline-flex items-center gap-1"><CheckCircle2 className="size-3.5" aria-hidden />{t("ldr_earned")}</span> : <span className="inline-flex items-center gap-1"><Lock className="size-3" aria-hidden />{a.unit === "%" ? `${a.have}% / ${a.goal}%` : `${a.have}/${a.goal}`}</span>}
                 </span>
               </div>
               <b className="mt-3 block">{t("ldr_a_" + a.id)}</b>
               <p className="mt-1 text-sm text-ink-2">{t("ldr_a_" + a.id + "_d", { n: a.p ?? a.goal })}</p>
-              {!a.done && <div className="mt-3 h-1.5 overflow-hidden rounded-full bg-[#E4ECE7]"><div className="h-full rounded-full bg-gold" style={{ width: `${(a.have / a.goal) * 100}%` }} /></div>}
+              {!a.done && <div className="mt-3 h-1.5 overflow-hidden rounded-full bg-track"><div className="h-full rounded-full bg-gold" style={{ width: `${(a.have / a.goal) * 100}%` }} /></div>}
             </Card>
           ))}
         </div>
@@ -232,10 +232,10 @@ export default function Leaderboard() {
         <SectionHead title={t("ldr_more_t")} />
         <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
           {([["/competitions", <Trophy />, "comp"], ["/battle", <Swords />, "battle"], ["/analytics", <Map />, "skills"], ["/leaderboard#achievements", <Medal />, "achv"]] as const).map(([to, icon, k]) => (
-            <Link key={k} to={to} className="group flex items-center gap-3 rounded-2xl border border-line bg-white p-4 text-ink no-underline shadow-card hover:border-green/50">
-              <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-mint text-green [&_svg]:size-5">{icon}</span>
+            <Link key={k} to={to} className="group flex items-center gap-3 rounded-2xl border border-line bg-surface p-4 text-ink no-underline shadow-card hover:border-green/50">
+              <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-mint text-green-ink [&_svg]:size-5">{icon}</span>
               <span className="min-w-0 flex-1"><b className="block text-sm">{t("ldr_m_" + k)}</b><span className="text-xs text-ink-2">{t("ldr_m_" + k + "_d")}</span></span>
-              <ArrowRight className="size-4 text-ink-2 group-hover:text-green" aria-hidden />
+              <ArrowRight className="size-4 text-ink-2 group-hover:text-green-ink" aria-hidden />
             </Link>
           ))}
         </div>

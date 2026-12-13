@@ -15,7 +15,7 @@ export function ConflictDialog() {
   const opt = (k: "account" | "device", icon: JSX.Element, title: string, desc: string) => (
     <button type="button" disabled={busy} onClick={() => void pick(k)}
       className="flex w-full items-start gap-3 rounded-2xl border border-line p-4 text-left hover:border-green hover:bg-mint focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-green disabled:opacity-60">
-      <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-mint text-green [&_svg]:size-5">{icon}</span>
+      <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-mint text-green-ink [&_svg]:size-5">{icon}</span>
       <span><b className="block">{title}</b><span className="text-sm text-ink-2">{desc}</span></span>
     </button>
   );

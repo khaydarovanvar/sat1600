@@ -27,7 +27,7 @@ import { cn } from "@/lib/utils";
 
 const COLORS = ["#078443", "#3BC57B", "#E5A927", "#7C4DDB", "#2F80ED", "#C0362C", "#06452F", "#9AA8A0"];
 const LV_ICON: Record<CheckLevel, React.ReactNode> = {
-  ok: <CheckCircle2 className="size-4 shrink-0 text-green" />, warn: <AlertTriangle className="size-4 shrink-0 text-gold" />, fail: <XCircle className="size-4 shrink-0 text-err" />,
+  ok: <CheckCircle2 className="size-4 shrink-0 text-green-ink" />, warn: <AlertTriangle className="size-4 shrink-0 text-gold" />, fail: <XCircle className="size-4 shrink-0 text-err" />,
 };
 const BV: Record<string, "default" | "warn" | "muted" | "solid"> = { draft: "warn", published: "solid", retired: "muted" };
 const num = (v: string, lo: number, hi: number) => Math.max(lo, Math.min(hi, Math.round(Number(v) || 0)));
@@ -98,7 +98,7 @@ export default function MockBuilder() {
       <CardContent><ol className="grid gap-2.5">{d.modules.map((m, i) => (
         <li key={m.id} className="rounded-xl border border-line p-3">
           <div className="flex items-center gap-2">
-            <span className="grid size-7 shrink-0 place-items-center rounded-lg bg-mint text-xs font-bold text-green">{i + 1}</span>
+            <span className="grid size-7 shrink-0 place-items-center rounded-lg bg-mint text-xs font-bold text-green-ink">{i + 1}</span>
             <Input value={m.name} disabled={locked} onChange={(e) => setM(i, { name: e.target.value })} aria-label={t("mb_mod_name", { n: i + 1 })} className="h-9 min-w-0 flex-1 font-semibold" />
             {!locked && <span className="flex shrink-0">
               <Button variant="ghost" size="icon-sm" aria-label={t("mb_up")} disabled={i === 0} onClick={() => move(i, -1)}><ArrowUp /></Button>
@@ -194,7 +194,7 @@ export default function MockBuilder() {
               <thead><tr className="text-left text-xs uppercase tracking-wide text-ink-2"><th className="py-2 pr-3">{t("mb_domain")}</th>{(["e", "m", "h"] as const).map((x) => <th key={x} className="px-2 py-2 text-center">{t("diff_" + x)}</th>)}<th className="px-2 py-2 text-center">{t("mb_total")}</th></tr></thead>
               <tbody>{domains.map((dm) => { const rs = pool.filter((r) => r.data.domain === dm.id); return (
                 <tr key={dm.id} className="border-t border-line"><td className="py-2 pr-3 font-semibold">{t("d_" + dm.id)}</td>
-                  {(["e", "m", "h"] as const).map((x) => { const n = rs.filter((r) => r.data.difficulty === x).length; return <td key={x} className="px-2 py-2 text-center"><span className={cn("inline-grid min-w-8 place-items-center rounded-lg px-2 py-1 font-bold", n ? "bg-mint text-deep" : "bg-err-bg text-err")}>{n}</span></td>; })}
+                  {(["e", "m", "h"] as const).map((x) => { const n = rs.filter((r) => r.data.difficulty === x).length; return <td key={x} className="px-2 py-2 text-center"><span className={cn("inline-grid min-w-8 place-items-center rounded-lg px-2 py-1 font-bold", n ? "bg-mint text-deep-ink" : "bg-err-bg text-err")}>{n}</span></td>; })}
                   <td className="px-2 py-2 text-center font-bold">{rs.length}</td></tr>); })}</tbody>
             </table></CardContent></Card>
           <Card className="min-w-0"><CardHeader><CardTitle>{t("mb_pool_list", { n: pool.length })}</CardTitle></CardHeader>
@@ -234,7 +234,7 @@ export default function MockBuilder() {
       </Tabs>
 
       {!locked && (
-        <div className="sticky bottom-3 z-10 flex flex-wrap items-center justify-end gap-2 rounded-2xl border border-line bg-white/95 p-3 shadow-lift backdrop-blur">
+        <div className="sticky bottom-3 z-10 flex flex-wrap items-center justify-end gap-2 rounded-2xl border border-line bg-surface/95 p-3 shadow-lift backdrop-blur">
           <span className="mr-auto text-sm text-ink-2">{t("mb_footer", { v: last.v })}</span>
           <Button variant="outline" onClick={save} disabled={!dirty}><Save />{t("mb_save")}</Button>
           <Button variant="outline" onClick={() => setTab("preview")}><Eye />{t("mb_preview")}</Button>

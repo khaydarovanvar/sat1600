@@ -68,7 +68,7 @@ export default function IeltsPractice() {
       <div role="tablist" aria-label={t("ie_skills")} className="grid grid-cols-2 gap-2 sm:grid-cols-4">
         {SKILLS.map((s) => (
           <button key={s.k} role="tab" aria-selected={skill === s.k} onClick={() => setSp({ skill: s.k, view }, { replace: true })}
-            className={cn("flex items-center justify-center gap-2 rounded-xl border px-3 py-2.5 font-bold [&_svg]:size-5", skill === s.k ? "border-green bg-green text-white" : "border-line bg-white hover:border-green")}>
+            className={cn("flex items-center justify-center gap-2 rounded-xl border px-3 py-2.5 font-bold [&_svg]:size-5", skill === s.k ? "border-green bg-green text-white" : "border-line bg-surface hover:border-green")}>
             {s.icon}{t("ie_sk_" + s.k)}
           </button>
         ))}
@@ -153,7 +153,7 @@ export default function IeltsPractice() {
             <ul className="grid gap-3">
               {SKILLS.map((s) => { const b = anyBand(E, s.k); return (
                 <li key={s.k} className="grid grid-cols-[auto_1fr_auto] items-center gap-3 text-sm">
-                  <span className="flex w-28 items-center gap-2 font-semibold [&_svg]:size-4 [&_svg]:text-green">{s.icon}{t("ie_sk_" + s.k)}</span>
+                  <span className="flex w-28 items-center gap-2 font-semibold [&_svg]:size-4 [&_svg]:text-green-ink">{s.icon}{t("ie_sk_" + s.k)}</span>
                   <Bar value={b == null ? 0 : b / 9} />
                   <b className="w-12 text-right">{fmtBand(b)}</b>
                 </li>); })}
@@ -168,7 +168,7 @@ export default function IeltsPractice() {
               <ul className="divide-y divide-line">
                 {recent.map((r, i) => (
                   <li key={i} className="flex items-center gap-3 py-2 text-sm">
-                    <span className="[&_svg]:size-4 [&_svg]:text-green">{SKILLS.find((s) => s.k === r.k)!.icon}</span>
+                    <span className="[&_svg]:size-4 [&_svg]:text-green-ink">{SKILLS.find((s) => s.k === r.k)!.icon}</span>
                     <Link to={r.to} className="min-w-0 flex-1 truncate font-semibold hover:underline">{t("ie_sk_" + r.k)} · {r.title}</Link>
                     <b>{r.res}</b><span className="text-xs text-ink-2">{date(r.at)}</span>
                   </li>

@@ -85,7 +85,7 @@ export default function MockTest() {
   if (S.phase === "break") {
     body = (
       <Card className="mx-auto mt-10 max-w-lg p-8 text-center">
-        <Clock className="mx-auto size-8 text-green" />
+        <Clock className="mx-auto size-8 text-green-ink" />
         <h1 className="mt-2 text-[26px] font-extrabold">{t("break_t")}</h1>
         <p className="mt-2 text-ink-2">{t("break_d")}</p>
         <Button className="mt-5" onClick={() => upd({ sec: S.sec + 1, i: 0, phase: "q", left: MODULE[secs[S.sec + 1]].min * 60000 })}>{t("resume_t")}<ArrowRight /></Button>
@@ -97,7 +97,7 @@ export default function MockTest() {
         <h1 className="text-[26px] font-extrabold">{t("rev_t")}</h1>
         <p className="mt-1.5 text-ink-2">{t("rev_d")}</p>
         <div className="mt-3.5 flex flex-wrap gap-5 text-sm [&_span]:flex [&_span]:items-center [&_span]:gap-1.5">
-          <span><Check className="size-4 text-green" />{t("l_ans", { n: a })}</span><span><Circle className="size-4 text-ink-2" />{t("l_un", { n: mod.length - a })}</span><span><Bookmark className="size-4 fill-gold text-gold" />{t("l_mk", { n: mk })}</span>
+          <span><Check className="size-4 text-green-ink" />{t("l_ans", { n: a })}</span><span><Circle className="size-4 text-ink-2" />{t("l_un", { n: mod.length - a })}</span><span><Bookmark className="size-4 fill-gold text-gold" />{t("l_mk", { n: mk })}</span>
         </div>
         <div className="mt-4"><QuestionGrid ids={mod} cur={-1} cols={Math.min(10, mod.length)} answered={(x) => S.ans[x] != null} marked={(x) => !!S.mk[x]} onGo={go} /></div>
         <div className="mt-5 flex flex-wrap justify-between gap-3">
@@ -119,7 +119,7 @@ export default function MockTest() {
         </Card>
         {showTools && (
           <Card className="min-w-0">
-            <div className="flex items-center gap-2 border-b border-line px-5 py-3.5 font-bold"><Settings2 className="size-[18px] text-green" />{t("tools")}</div>
+            <div className="flex items-center gap-2 border-b border-line px-5 py-3.5 font-bold"><Settings2 className="size-[18px] text-green-ink" />{t("tools")}</div>
             <Tabs value={S.tt === "r" ? "r" : "c"} onValueChange={(v) => upd({ tt: v as "c" | "r" })} className="p-4">
               <TabsList className="w-full"><TabsTrigger value="c" className="flex-1"><CalcIcon />{t("calc")}</TabsTrigger><TabsTrigger value="r" className="flex-1"><BookOpen />{t("reference")}</TabsTrigger></TabsList>
               <TabsContent value="c" className="mt-4"><DesmosCalc id="mock" compact className="h-[min(460px,60vh)]" fallback={<Calculator />} /></TabsContent>
@@ -134,7 +134,7 @@ export default function MockTest() {
 
   return (
     <div className={cn("min-h-dvh bg-canvas", S.big && "text-[17px]")}>
-      <header className="sticky top-0 z-30 border-b border-line bg-white">
+      <header className="sticky top-0 z-30 border-b border-line bg-surface">
         <div className="mx-auto flex h-[68px] max-w-[1360px] items-center gap-3 px-5 max-md:gap-2 max-md:px-3">
           <Logo compact to="/dashboard" />
           <Button variant="outline" size="sm" onClick={() => { upd({ times: track() }); setExit(true); }}><ArrowLeft /><span className="max-sm:sr-only">{t("exit_x")}</span></Button>
@@ -142,7 +142,7 @@ export default function MockTest() {
           <div role="timer" aria-label={t("time_left")} className={cn("flex items-center gap-2 rounded-xl border px-3 py-1.5", S.left < 5 * 60000 ? "border-err-line bg-err-bg text-err" : "border-line", hideT && "invisible")}>
             <Timer className="size-[18px]" /><b className="font-display text-lg tabular-nums">{clock(S.left)}</b>
           </div>
-          <button type="button" className="text-xs font-semibold text-green hover:underline max-sm:hidden" onClick={() => setHideT(!hideT)}>{t(hideT ? "show_t" : "hide_t")}</button>
+          <button type="button" className="text-xs font-semibold text-green-ink hover:underline max-sm:hidden" onClick={() => setHideT(!hideT)}>{t(hideT ? "show_t" : "hide_t")}</button>
           {S.phase === "q" && <div className="flex items-center gap-2 text-sm font-semibold max-md:hidden"><Bar className="w-28" value={(S.i + 1) / mod.length} /><span>{t("of_n", { i: S.i + 1, n: mod.length })}</span></div>}
           <span className="flex-1" />
           {sub === "math" && <Button variant="ghost" size="icon" aria-label={t("tools")} aria-pressed={S.tools} onClick={() => upd({ tools: !S.tools })}><CalcIcon /></Button>}
@@ -154,7 +154,7 @@ export default function MockTest() {
       </header>
       <main className="mx-auto max-w-[1360px] p-5 pb-28 max-md:p-3 max-md:pb-28">{body}</main>
       {S.phase === "q" && (
-        <footer className="fixed inset-x-0 bottom-0 z-20 border-t border-line bg-white shadow-[0_-6px_20px_rgba(6,69,47,.06)]">
+        <footer className="fixed inset-x-0 bottom-0 z-20 border-t border-line bg-surface shadow-[0_-6px_20px_rgba(6,69,47,.06)]">
           <div className="mx-auto flex max-w-[1360px] items-center justify-between gap-2 px-5 py-2.5 max-md:px-3">
             <Button variant="outline" disabled={S.i === 0} onClick={() => go(S.i - 1)}><ArrowLeft /><span className="max-sm:sr-only">{t("prev")}</span></Button>
             <Popover open={jump} onOpenChange={setJump}>
@@ -162,7 +162,7 @@ export default function MockTest() {
               <PopoverContent side="top" align="center" className="w-[320px]"><b className="mb-2 block text-sm">{t("navigator")}</b>
                 <QuestionGrid ids={mod} cur={S.i} cols={6} answered={(x) => S.ans[x] != null} marked={(x) => !!S.mk[x]} onGo={go} /></PopoverContent>
             </Popover>
-            <span className="flex items-center gap-1.5 text-xs font-bold text-green max-md:hidden" aria-live="polite"><CheckCircle2 className="size-4" />{t("autosaved")}</span>
+            <span className="flex items-center gap-1.5 text-xs font-bold text-green-ink max-md:hidden" aria-live="polite"><CheckCircle2 className="size-4" />{t("autosaved")}</span>
             <Button onClick={() => (S.i === mod.length - 1 ? upd({ times: track(), phase: "review" }) : go(S.i + 1))}>{t("next")}<ArrowRight /></Button>
           </div>
         </footer>

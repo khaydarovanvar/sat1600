@@ -1,3 +1,4 @@
+import { ThemeToggle } from "@/components/ThemeToggle";
 import { useMemo, useState, type ReactNode } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import {
@@ -26,20 +27,20 @@ function Frame({ step, children, foot }: { step: number; children: ReactNode; fo
   const { t } = useT();
   return (
     <div className="min-h-dvh bg-gradient-to-b from-mint to-canvas">
-      <header className="border-b border-line bg-white">
-        <div className="container flex h-[68px] items-center justify-between gap-3"><Logo /><LanguageMenu /></div>
+      <header className="border-b border-line bg-surface">
+        <div className="container flex h-[68px] items-center justify-between gap-3"><Logo /><div className="flex items-center gap-1"><ThemeToggle /><LanguageMenu /></div></div>
       </header>
       <main className="container max-w-[1080px] py-8 max-sm:py-5">
         <ol aria-label="Setup progress" className="mb-5 flex flex-wrap gap-x-5 gap-y-2 text-sm font-semibold">
           {STEPS.map((k, i) => (
-            <li key={k} aria-current={i === step ? "step" : undefined} className={cn("flex items-center gap-2", i === step ? "text-deep" : "text-ink-2")}>
-              <span className={cn("grid size-7 place-items-center rounded-full border-[1.5px] text-xs", i < step ? "border-green bg-green text-white" : i === step ? "border-green text-green" : "border-line-2 bg-white")}>
+            <li key={k} aria-current={i === step ? "step" : undefined} className={cn("flex items-center gap-2", i === step ? "text-deep-ink" : "text-ink-2")}>
+              <span className={cn("grid size-7 place-items-center rounded-full border-[1.5px] text-xs", i < step ? "border-green bg-green text-white" : i === step ? "border-green text-green-ink" : "border-line-2 bg-surface")}>
                 {i < step ? <><Check className="size-3.5" /><span className="sr-only">{i + 1}</span></> : i + 1}
               </span>{t(k)}
             </li>
           ))}
         </ol>
-        <div className="rounded-[24px] border border-line bg-white p-8 shadow-lift max-sm:p-5">
+        <div className="rounded-[24px] border border-line bg-surface p-8 shadow-lift max-sm:p-5">
           {children}
           <div className="mt-7 flex flex-wrap items-center justify-between gap-3 border-t border-line pt-5">{foot}</div>
         </div>
@@ -76,7 +77,7 @@ export function TargetPage() {
         <div className="grid gap-4">
           <Card className="p-6">
             <h3 id="tgL" className="font-bold">{t("tg_lbl")}</h3>
-            <output htmlFor="tg" aria-live="polite" className="mt-1 block text-center font-display text-[56px] font-extrabold text-green">{tg}</output>
+            <output htmlFor="tg" aria-live="polite" className="mt-1 block text-center font-display text-[56px] font-extrabold text-green-ink">{tg}</output>
             <Slider id="tg" min={400} max={1600} step={10} value={[tg]} onValueChange={([v]) => setTg(v)} thumbLabel={t("tg_aria")} />
             <div className="flex justify-between text-xs text-ink-2"><span>400</span><span>1600</span></div>
             <div className="mt-5">
@@ -97,7 +98,7 @@ export function TargetPage() {
               <Progress value={p} className="mt-2" />
               {c != null && !isNaN(c) && <p className="mt-2 text-sm text-ink-2">{c >= tg ? t("gap_ok") : t("gap_up", { n: tg - c })}</p>}
             </div>
-            <b className="font-display text-xl text-green">{p}%</b>
+            <b className="font-display text-xl text-green-ink">{p}%</b>
           </Card>
         </div>
       </div>
@@ -180,11 +181,11 @@ export function ExamDatePage() {
           </Card>
         </div>
         <div className="grid content-start gap-4">
-          <Card className="grid gap-4 bg-gradient-to-br from-mint to-white p-5">
+          <Card className="grid gap-4 bg-gradient-to-br from-mint to-surface p-5">
             <div className="flex gap-3"><IconBox><CalendarDays /></IconBox><div><small className="text-ink-2">{t("your_date")}</small><strong className="block text-lg">{unsched ? t("not_sched") : sel ? date(sel, { weekday: "long", month: "long", day: "numeric", year: "numeric" }) : "–"}</strong></div></div>
             <div className="flex gap-3"><IconBox><Hourglass /></IconBox><div><small className="text-ink-2">{t("remaining")}</small>
-              <strong className="block font-display text-3xl font-extrabold text-green">{left == null || unsched ? "–" : left === 0 ? t("today") : left === 1 ? t("day_1") : t("days_n", { n: left })}</strong>
-              {left != null && left >= 7 && !unsched && <span className="mt-1 inline-block rounded-full bg-white px-2.5 py-0.5 text-xs font-semibold text-deep">{Math.floor(left / 7) === 1 ? t("week_1") : t("weeks_n", { n: Math.floor(left / 7) })}</span>}
+              <strong className="block font-display text-3xl font-extrabold text-green-ink">{left == null || unsched ? "–" : left === 0 ? t("today") : left === 1 ? t("day_1") : t("days_n", { n: left })}</strong>
+              {left != null && left >= 7 && !unsched && <span className="mt-1 inline-block rounded-full bg-surface px-2.5 py-0.5 text-xs font-semibold text-deep-ink">{Math.floor(left / 7) === 1 ? t("week_1") : t("weeks_n", { n: Math.floor(left / 7) })}</span>}
             </div></div>
           </Card>
           <Mascot name="reading" w={315} h={412} className="mx-auto h-[220px] w-auto max-md:hidden" />
@@ -218,7 +219,7 @@ export function RoutinePage() {
         <div className="flex flex-wrap gap-2">
           {[1, 2, 3, 4, 5, 6, 0].map((d) => { const ref = new Date(2024, 0, 7 + d), on = days.includes(d); return (
             <label key={d} className={cn("flex h-11 min-w-[64px] cursor-pointer items-center justify-center gap-1.5 rounded-xl border-[1.5px] px-3 text-sm font-semibold has-[:focus-visible]:ring-[3px] has-[:focus-visible]:ring-green-soft/50",
-              on ? "border-green bg-green text-white" : "border-line-2 bg-white")}>
+              on ? "border-green bg-green text-white" : "border-line-2 bg-surface")}>
               <input type="checkbox" className="sr-only" checked={on} aria-label={date(ref, { weekday: "long" })} onChange={() => setDays(on ? days.filter((x) => x !== d) : [...days, d])} />
               {date(ref, { weekday: "short" })}{on && <Check className="size-3.5" />}
             </label>); })}
@@ -235,9 +236,9 @@ export function RoutinePage() {
       <div className="mt-6 flex flex-wrap items-center gap-3 text-sm"><Label>{t("pref_rem")}</Label>
         <Select value={rt} onValueChange={setRt}><SelectTrigger className="w-44" aria-label={t("pref_rem")}><SelectValue /></SelectTrigger><SelectContent>{times.map((x) => <SelectItem key={x.v} value={x.v}>{x.l}</SelectItem>)}</SelectContent></Select></div>
       <Card className="mt-6 flex items-center gap-4 bg-mint p-5">
-        <IconBox className="bg-white"><CalendarDays /></IconBox>
+        <IconBox className="bg-surface"><CalendarDays /></IconBox>
         <div><b className="block">{t("weekly")}</b><span className="text-sm text-ink-2">{n === 1 ? t("weekly_f1", { m: per }) : t("weekly_f", { d: n, m: per })}</span>
-          <em className="block font-display text-lg font-extrabold not-italic text-green">{t("per_week", { n: n * per })}</em></div>
+          <em className="block font-display text-lg font-extrabold not-italic text-green-ink">{t("per_week", { n: n * per })}</em></div>
       </Card>
     </Frame>
   );
@@ -256,7 +257,7 @@ export function DiagnosticIntro() {
     <Card className={cn("p-5 transition-opacity", scope !== "both" && scope !== sub && "opacity-45")}>
       <h3 className="flex items-center gap-2.5 font-bold"><IconBox size="sm" tone={sub === "math" ? "green" : "purple"}>{sub === "math" ? <Calculator /> : <BookOpen />}</IconBox>{t(sub)}</h3>
       <p className="mt-3 text-sm"><b>{t("covers")}</b> {t(sub + "_cov")}</p>
-      <ul className="mt-3 grid gap-1.5 text-sm [&_svg]:size-4 [&_svg]:text-green">
+      <ul className="mt-3 grid gap-1.5 text-sm [&_svg]:size-4 [&_svg]:text-green-ink">
         <li className="flex items-center gap-2"><Clock />{t("mins_n", { n: 50 })}</li>
         <li className="flex items-center gap-2"><Layers />{t("qs_n", { n: scope === "both" ? 10 : 20 })}</li>
         <li className="flex items-center gap-2"><CheckCircle2 />{t("timed")}</li>
@@ -286,15 +287,15 @@ export function DiagnosticIntro() {
         </div>
         <div className="grid content-start gap-4">
           <Card className="p-5">
-            <h3 className="flex items-center gap-2 font-bold"><BarChart3 className="size-[18px] text-green" />{t("get_t")}</h3>
-            <ul className="mt-3 grid gap-2 text-sm">{["g1", "g2", "g3", "g4"].map((k) => <li key={k} className="flex gap-2"><CheckCircle2 className="mt-0.5 size-4 shrink-0 text-green" />{t(k)}</li>)}</ul>
+            <h3 className="flex items-center gap-2 font-bold"><BarChart3 className="size-[18px] text-green-ink" />{t("get_t")}</h3>
+            <ul className="mt-3 grid gap-2 text-sm">{["g1", "g2", "g3", "g4"].map((k) => <li key={k} className="flex gap-2"><CheckCircle2 className="mt-0.5 size-4 shrink-0 text-green-ink" />{t(k)}</li>)}</ul>
           </Card>
           <Note tone="warn">{t("dg_note")}</Note>
         </div>
       </div>
       <Card className="mt-6 p-5">
-        <h3 className="flex items-center gap-2 font-bold"><ListChecks className="size-[18px] text-green" />{t("rules_t")}</h3>
-        <ul className="mt-3 grid gap-2 text-sm md:grid-cols-3">{["rule1", "rule2", "rule3"].map((k) => <li key={k} className="flex gap-2"><CheckCircle2 className="mt-0.5 size-4 shrink-0 text-green" />{t(k)}</li>)}</ul>
+        <h3 className="flex items-center gap-2 font-bold"><ListChecks className="size-[18px] text-green-ink" />{t("rules_t")}</h3>
+        <ul className="mt-3 grid gap-2 text-sm md:grid-cols-3">{["rule1", "rule2", "rule3"].map((k) => <li key={k} className="flex gap-2"><CheckCircle2 className="mt-0.5 size-4 shrink-0 text-green-ink" />{t(k)}</li>)}</ul>
       </Card>
     </Frame>
   );

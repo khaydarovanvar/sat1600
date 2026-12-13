@@ -74,11 +74,11 @@ function Editor({ w }: { w: WritingPrompt }) {
   return (
     <div className="grid gap-4">
       <Crumbs items={[{ to: "/ielts", label: t("ie_home_t") }, { to: "/ielts/writing", label: t("ie_ws_t") }, { label: w.title }]} />
-      <div className="sticky top-[76px] z-20 -mx-1 flex flex-wrap items-center gap-2 rounded-2xl border border-line bg-white/95 px-3 py-2 shadow-card backdrop-blur">
+      <div className="sticky top-[76px] z-20 -mx-1 flex flex-wrap items-center gap-2 rounded-2xl border border-line bg-surface/95 px-3 py-2 shadow-card backdrop-blur">
         <Button variant="ghost" size="sm" asChild><Link to="/ielts/writing"><ArrowLeft />{t("ie_exit")}</Link></Button>
         <b className="min-w-0 flex-1 truncate text-sm">{w.title}</b>
         <div className="flex items-center gap-2"><Switch id="timed" checked={timed} onCheckedChange={(v) => { setTimed(v); setStart(Date.now()); }} /><Label htmlFor="timed" className="text-sm">{t("ie_timed")}</Label></div>
-        <span className={cn("flex items-center gap-1 rounded-lg px-2 py-1 font-mono text-sm font-bold", timed && left < 5 * 60000 ? "bg-err-bg text-err" : "bg-mint text-deep")} role="timer" aria-label={timed ? t("ie_time_left") : t("ie_time_used")}>
+        <span className={cn("flex items-center gap-1 rounded-lg px-2 py-1 font-mono text-sm font-bold", timed && left < 5 * 60000 ? "bg-err-bg text-err" : "bg-mint text-deep-ink")} role="timer" aria-label={timed ? t("ie_time_left") : t("ie_time_used")}>
           <Clock className="size-4" />{timed ? mmss(left) : mmss(now - start)}
         </span>
         <Button size="sm" disabled={!text.trim()} onClick={() => (n < min ? setAsk(true) : submit())}><Send />{t("ie_submit")}</Button>
@@ -91,7 +91,7 @@ function Editor({ w }: { w: WritingPrompt }) {
           <Textarea id="essay" value={text} onChange={(e) => setText(e.target.value)} readOnly={over} spellCheck={false} placeholder={t("ie_write_here")}
             className="min-h-[420px] text-[16px] leading-relaxed" aria-describedby="wc" />
           <div id="wc" className="flex flex-wrap items-center justify-between gap-2 text-sm" aria-live="polite">
-            <span className={cn("font-bold", n >= min ? "text-green" : "text-ink-2")}>{t("ie_words_of", { n, m: min })}</span>
+            <span className={cn("font-bold", n >= min ? "text-green-ink" : "text-ink-2")}>{t("ie_words_of", { n, m: min })}</span>
             <span className="text-xs text-ink-2">{t("ie_autosave")}</span>
           </div>
           <p className="text-xs text-ink-2">{t("ie_spell_off")}</p>
@@ -134,7 +134,7 @@ function Review({ w, a }: { w: WritingPrompt; a: WritingAttempt }) {
         <Card>
           <CardContent className="grid gap-3 p-5">
             <div className="flex flex-wrap items-center gap-3">
-              <Sparkles className="size-6 text-green" />
+              <Sparkles className="size-6 text-green-ink" />
               <div className="min-w-0 flex-1"><b className="block">{t("ie_fb_get_t")}</b><span className="text-sm text-ink-2">{t("ie_fb_get_d")}</span></div>
               <Button onClick={getFb} disabled={busy || tooShort || fail === "off"}>{busy ? <Loader2 className="animate-spin" /> : <Sparkles />}{busy ? t("ie_fb_wait") : t("ie_fb_get")}</Button>
             </div>

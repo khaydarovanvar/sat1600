@@ -21,7 +21,7 @@ const ICON: Record<AiHistKind, JSX.Element> = {
   explain: <MessageSquare />, hint: <Lightbulb />, chat: <Sparkles />, similar: <Layers />, issue: <AlertTriangle />, session: <Zap />,
 };
 const TONE: Record<AiHistKind, string> = {
-  explain: "bg-mint text-green", hint: "bg-warn-bg text-gold", chat: "bg-purple-bg text-purple-ink", similar: "bg-mint text-deep", issue: "bg-err-bg text-err", session: "bg-mint text-green",
+  explain: "bg-mint text-green-ink", hint: "bg-warn-bg text-gold", chat: "bg-purple-bg text-purple-ink", similar: "bg-mint text-deep-ink", issue: "bg-err-bg text-err", session: "bg-mint text-green-ink",
 };
 const TABS: ("all" | AiHistKind)[] = ["all", "explain", "hint", "chat", "similar", "issue", "session"];
 
@@ -82,7 +82,7 @@ export default function LearningHistory() {
       <div className="grid min-w-0 gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)]">
         <Card className="flex items-center gap-4 border-green/30 bg-mint/60 p-5">
           <Mascot name="reading" className="h-[96px] w-auto max-sm:hidden" />
-          <p className="flex flex-1 items-start gap-2 font-semibold text-deep"><ShieldCheck className="mt-0.5 size-5 shrink-0 text-green" />{t("lh_helps")}</p>
+          <p className="flex flex-1 items-start gap-2 font-semibold text-deep-ink"><ShieldCheck className="mt-0.5 size-5 shrink-0 text-green-ink" />{t("lh_helps")}</p>
         </Card>
         <Card className="min-w-0">
           <CardHeader><CardTitle>{t("lh_privacy")}</CardTitle><p className="text-sm text-ink-2">{t("lh_privacy_d")}</p></CardHeader>

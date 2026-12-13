@@ -99,7 +99,7 @@ export default function TimeAnalysis() {
                 {rows.map((r) => (
                   <span key={r.id} className="flex w-[18px] flex-col items-center gap-0.5">
                     {r.n}
-                    {r.st === "ok" ? <CheckCircle2 className="size-2.5 text-green" /> : r.st === "bad" ? <XCircle className="size-2.5 text-err" /> : <Circle className="size-2.5" />}
+                    {r.st === "ok" ? <CheckCircle2 className="size-2.5 text-green-ink" /> : r.st === "bad" ? <XCircle className="size-2.5 text-err" /> : <Circle className="size-2.5" />}
                     {r.chg > 0 && <Pencil className="size-2.5 text-purple" />}{r.mk && <Bookmark className="size-2.5 fill-gold text-gold" />}
                   </span>))}
               </div>
@@ -132,7 +132,7 @@ export default function TimeAnalysis() {
         </CardContent></Card>
       </div>
       <Card className="min-w-0 border-gold/40 bg-warn-bg/40"><CardHeader><CardTitle className="flex items-center gap-2"><Gauge className="size-5 text-gold" />{t("tm_recs")}</CardTitle><p className="text-sm text-ink-2">{t("tm_recs_d")}</p></CardHeader><CardContent>
-        <ul className="grid gap-2 text-sm">{recs.map((r, i) => <li key={i} className="flex gap-2"><CheckCircle2 className="mt-0.5 size-4 shrink-0 text-green" />{r}</li>)}</ul>
+        <ul className="grid gap-2 text-sm">{recs.map((r, i) => <li key={i} className="flex gap-2"><CheckCircle2 className="mt-0.5 size-4 shrink-0 text-green-ink" />{r}</li>)}</ul>
       </CardContent></Card>
       <p className="text-xs text-ink-2">{t("xr_module1")}</p>
     </>

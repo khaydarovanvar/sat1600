@@ -97,9 +97,9 @@ export default function AdminDesmos() {
       <div role="tablist" aria-label={t("dss_env")} className="flex flex-wrap items-center gap-2"><span className="text-sm font-semibold">{t("dss_env")}:</span>
         {ENVS.map((e) => (
           <button key={e} type="button" role="tab" aria-selected={env === e} onClick={() => { setEnv(e); setOErr(""); }}
-            className={cn("rounded-full border px-4 py-1.5 text-sm font-semibold", env === e ? "border-green bg-green text-white" : "border-line bg-white text-ink-2")}>{t("dss_env_" + e)}{cfg.env === e && " ✓"}</button>))}
+            className={cn("rounded-full border px-4 py-1.5 text-sm font-semibold", env === e ? "border-green bg-green text-white" : "border-line bg-surface text-ink-2")}>{t("dss_env_" + e)}{cfg.env === e && " ✓"}</button>))}
         <label className="ml-auto flex items-center gap-2 text-sm"><span className="text-ink-2">{t("dss_env_live")}</span>
-          <select className="h-9 rounded-lg border border-line bg-white px-2 text-sm" value={cfg.env} disabled={!edit} onChange={(e) => setCfg({ ...cfg, env: e.target.value as DEnv })}>
+          <select className="h-9 rounded-lg border border-line bg-surface px-2 text-sm" value={cfg.env} disabled={!edit} onChange={(e) => setCfg({ ...cfg, env: e.target.value as DEnv })}>
             {ENVS.map((e) => <option key={e} value={e}>{t("dss_env_" + e)}</option>)}</select></label>
       </div>
 
@@ -119,7 +119,7 @@ export default function AdminDesmos() {
           <dl className="grid grid-cols-[auto_minmax(0,1fr)] gap-x-4 gap-y-2 text-sm">
             <dt className="text-ink-2">{t("dss_key")}</dt><dd className="flex flex-wrap items-center gap-2"><KeyRound className="size-4 text-ink-2" /><span className="break-all font-mono text-xs">{mask(DESMOS_KEY)}</span><Badge variant="outline">{t("dss_key_public")}</Badge></dd>
             <dt className="text-ink-2">{t("dss_script")}</dt><dd className="break-all font-mono text-xs">desmos.com/api/v{API_VERSION}/calculator.js</dd>
-            <dt className="text-ink-2">{t("dss_this_origin")}</dt><dd className="flex items-center gap-1.5">{allowedHere ? <CheckCircle2 className="size-4 text-green" /> : <XCircle className="size-4 text-err" />}<span className="break-all font-mono text-xs">{here}</span></dd>
+            <dt className="text-ink-2">{t("dss_this_origin")}</dt><dd className="flex items-center gap-1.5">{allowedHere ? <CheckCircle2 className="size-4 text-green-ink" /> : <XCircle className="size-4 text-err" />}<span className="break-all font-mono text-xs">{here}</span></dd>
           </dl>
         </CardContent></Card>
 
@@ -130,8 +130,8 @@ export default function AdminDesmos() {
             <ul className="grid gap-1 text-sm">{bps.map((b) => { const v = bpActive(b) || bpLatest(b), calc = v.data.modules.some((m) => m.calc);
               return <li key={b.id} className="flex items-center gap-2"><span className="min-w-0 flex-1 truncate">{v.data.name}</span>
                 {!cfg.exams ? <Badge variant="muted">{t("dss_bp_off")}</Badge> : calc ? <Badge>{t("dss_bp_on")}</Badge> : <Badge variant="outline">{t("dss_bp_none")}</Badge>}</li>; })}</ul>
-            <small className="text-xs text-ink-2">{t("dss_bp_d")} <Link to="/admin/mock-tests" className="font-semibold text-green">{t("adn_mocks")}</Link></small></div>
-          <p className="flex items-start gap-2 rounded-lg bg-mint/40 p-3 text-xs"><Info className="mt-0.5 size-3.5 shrink-0 text-green" />{t("dss_no_fake")}</p>
+            <small className="text-xs text-ink-2">{t("dss_bp_d")} <Link to="/admin/mock-tests" className="font-semibold text-green-ink">{t("adn_mocks")}</Link></small></div>
+          <p className="flex items-start gap-2 rounded-lg bg-mint/40 p-3 text-xs"><Info className="mt-0.5 size-3.5 shrink-0 text-green-ink" />{t("dss_no_fake")}</p>
         </CardContent></Card>
       </div>
 
@@ -157,7 +157,7 @@ export default function AdminDesmos() {
         <DialogContent className="max-w-3xl">
           <DialogHeader><DialogTitle>{t("dss_test_t")}</DialogTitle><DialogDescription>{t("dss_test_d")}</DialogDescription></DialogHeader>
           {test && <DesmosCalc id="admin-test" force className="h-[min(440px,60vh)]" onReady={onReady} fallback={<p className="text-sm text-err">{t("dss_valid_fail")}</p>} />}
-          {trial != null && <p role="status" className={cn("flex items-center gap-2 text-sm", trial ? "text-warn-ink" : "text-green")}>{trial ? <Info className="size-4" /> : <CheckCircle2 className="size-4" />}{t(trial ? "dss_log_trial" : "dss_log_test")}</p>}
+          {trial != null && <p role="status" className={cn("flex items-center gap-2 text-sm", trial ? "text-warn-ink" : "text-green-ink")}>{trial ? <Info className="size-4" /> : <CheckCircle2 className="size-4" />}{t(trial ? "dss_log_trial" : "dss_log_test")}</p>}
           <Button variant="outline" className="justify-self-end" onClick={() => setTest(false)}><X />{t("close")}</Button>
         </DialogContent>
       </Dialog>

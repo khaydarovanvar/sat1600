@@ -52,7 +52,7 @@ export default function AdminSimilar() {
     return (
       <section className="grid min-w-0 content-start gap-2 rounded-xl border border-line p-4"><h3 className="text-sm font-bold">{title}</h3>{extra}
         {d.passage && <M as="p" className="text-sm text-ink-2" text={d.passage} />}<M as="p" className="text-sm" text={d.stem} />
-        <ul className="grid gap-1 text-sm">{d.choices.map((c, i) => <li key={i} className={cn("flex gap-2 rounded-md px-2 py-1", i === d.answer && "bg-mint font-semibold")}><b>{LETTERS[i]}.</b><M text={c} />{i === d.answer && <span className="ml-auto text-xs text-green">{t("sqr_key")}</span>}</li>)}</ul></section>
+        <ul className="grid gap-1 text-sm">{d.choices.map((c, i) => <li key={i} className={cn("flex gap-2 rounded-md px-2 py-1", i === d.answer && "bg-mint font-semibold")}><b>{LETTERS[i]}.</b><M text={c} />{i === d.answer && <span className="ml-auto text-xs text-green-ink">{t("sqr_key")}</span>}</li>)}</ul></section>
     );
   };
 
@@ -62,7 +62,7 @@ export default function AdminSimilar() {
       <Note>{t("sqr_note")}</Note>
       <div className="flex flex-wrap gap-1.5" role="group" aria-label={t("status")}>
         {(["all", "pending", "approved", "changes", "rejected"] as const).map((s) => <button key={s} type="button" aria-pressed={f.st === s} onClick={() => setF({ ...f, st: s })}
-          className={cn("rounded-full border px-3 py-1.5 text-sm font-medium", f.st === s ? "border-green bg-green text-white" : "border-line bg-white hover:bg-canvas")}>{t(s === "all" ? "all" : "sqr_st_" + s)} · {counts(s)}</button>)}
+          className={cn("rounded-full border px-3 py-1.5 text-sm font-medium", f.st === s ? "border-green bg-green text-white" : "border-line bg-surface hover:bg-canvas")}>{t(s === "all" ? "all" : "sqr_st_" + s)} · {counts(s)}</button>)}
       </div>
 
       <div className="grid min-w-0 gap-4 xl:grid-cols-[minmax(0,380px)_minmax(0,1fr)]">
@@ -115,7 +115,7 @@ export default function AdminSimilar() {
             <section className="grid gap-1.5"><h3 className="text-sm font-bold">{t("qa_history")}</h3>
               {it.hist.length ? <ul className="grid gap-1 text-sm">{[...it.hist].reverse().map((h, i) => (
                 <li key={i} className="rounded-lg border border-line px-3 py-2"><span className="flex flex-wrap items-center gap-2"><Badge variant={SV[h.d]}>{t("sqr_st_" + h.d)}</Badge><span>{t("adm_r_" + h.by)}</span><span className="text-ink-2">{date(h.at, { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" })}</span></span>
-                  {h.created && <p className="mt-1">{t("sqr_created_l")} <Link className="font-mono text-green underline" to={`/admin/questions/${h.created}`}>{h.created}</Link></p>}
+                  {h.created && <p className="mt-1">{t("sqr_created_l")} <Link className="font-mono text-green-ink underline" to={`/admin/questions/${h.created}`}>{h.created}</Link></p>}
                   {h.note && <p className="mt-1 break-words text-ink-2">{h.note}</p>}</li>))}</ul> : <p className="text-sm text-ink-2">{t("qa_no_history")}</p>}</section>
           </CardContent></Card>
         ) : <Card><CardContent className="p-8 text-center text-sm text-ink-2">{t("qa_pick")}</CardContent></Card>}

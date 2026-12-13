@@ -8,7 +8,7 @@ const PopoverContent = React.forwardRef<React.ElementRef<typeof PopoverPrimitive
   ({ className, align = "end", sideOffset = 8, ...props }, ref) => (
     <PopoverPrimitive.Portal>
       <PopoverPrimitive.Content ref={ref} align={align} sideOffset={sideOffset}
-        className={cn("z-50 w-72 max-w-[calc(100vw-20px)] rounded-xl border border-line bg-white p-4 shadow-lift outline-none data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95", className)}
+        className={cn("z-50 w-72 max-w-[calc(100vw-20px)] rounded-xl border border-line bg-surface p-4 shadow-lift outline-none data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95", className)}
         {...props} />
     </PopoverPrimitive.Portal>
   ),

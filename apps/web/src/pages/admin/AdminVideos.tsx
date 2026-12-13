@@ -76,7 +76,7 @@ export default function AdminVideos() {
       {ed && <Card className="min-w-0"><CardContent className="pt-5">
         <div onDragOver={(e) => { e.preventDefault(); setDrag(true); }} onDragLeave={() => setDrag(false)} onDrop={(e) => { e.preventDefault(); setDrag(false); upload(e.dataTransfer.files); }}
           className={cn("grid place-items-center gap-2 rounded-2xl border-2 border-dashed px-4 py-8 text-center", drag ? "border-green bg-mint" : "border-line-2")}>
-          <CloudUpload className="size-9 text-green" />
+          <CloudUpload className="size-9 text-green-ink" />
           <p className="font-semibold">{t("av_drop")}</p>
           <p className="text-sm text-ink-2">{t("av_limits")}</p>
           <Button variant="outline" onClick={() => fileRef.current?.click()}><Upload />{t("av_choose")}</Button>
@@ -102,7 +102,7 @@ export default function AdminVideos() {
                 <tr key={v.id} className="border-b border-line last:border-0">
                   <td className="w-28 px-3 py-2.5"><Thumb v={v} className="w-24" /></td>
                   <td className="px-3 py-2.5"><b className="block">{l3(v.title) || v.title.en}</b><small className="font-mono text-ink-2">{v.id}{v.file && ` · ${v.file}`}</small></td>
-                  <td className="px-3 py-2.5">{v.lesson ? <Link to={`/admin/lessons/${v.lesson}`} className="font-semibold text-green hover:underline">{v.lesson}</Link> : <span className="text-ink-2">{t("av_unlinked")}</span>}</td>
+                  <td className="px-3 py-2.5">{v.lesson ? <Link to={`/admin/lessons/${v.lesson}`} className="font-semibold text-green-ink hover:underline">{v.lesson}</Link> : <span className="text-ink-2">{t("av_unlinked")}</span>}</td>
                   <td className="px-3 py-2.5">{mmss(v.dur)}</td>
                   <td className="px-3 py-2.5"><div className="flex gap-1">{LANGS.map((g) => <Badge key={g} variant={v.captions.includes(g) ? "default" : "outline"}>{g.toUpperCase()}</Badge>)}</div></td>
                   <td className="px-3 py-2.5"><Badge variant={PROC_V[v.processing]}>{t("av_p_" + v.processing)}</Badge></td>
@@ -141,7 +141,7 @@ export default function AdminVideos() {
               <div className="grid gap-2"><b className="flex items-center gap-2"><Subtitles className="size-4" />{t("av_captions")}</b>
                 {LANGS.map((g) => (
                   <div key={g} className="flex items-center gap-2 rounded-lg border border-line p-2">
-                    {cur.captions.includes(g) ? <CheckCircle2 className="size-4 text-green" /> : <Circle className="size-4 text-err" />}
+                    {cur.captions.includes(g) ? <CheckCircle2 className="size-4 text-green-ink" /> : <Circle className="size-4 text-err" />}
                     <span className="flex-1">{g.toUpperCase()} · {t(cur.captions.includes(g) ? "av_cap_ok" : "av_cap_no")}</span>
                     {ed && cur.kind === "upload" && <Button size="sm" variant="ghost" onClick={() => { capLang.current = g; capRef.current?.click(); }}>{t(cur.captions.includes(g) ? "av_replace" : "av_add_cap")}</Button>}
                   </div>))}

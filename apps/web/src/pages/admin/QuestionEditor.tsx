@@ -83,9 +83,9 @@ export default function QuestionEditor() {
                 {!idOk && <small className="text-err">{idTaken ? t("qe_e_id_taken") : t("qe_e_id")}</small>}</div>
               <div className="grid min-w-0 gap-1.5"><Label>{t("qe_lang")}</Label>
                 <Tabs value={loc} onValueChange={(x) => setLoc(x as Loc)}><TabsList className="max-w-full">{(["en", "ru", "uz"] as Loc[]).map((l) => (
-                  <TabsTrigger key={l} value={l} className="gap-1.5">{l.toUpperCase()}{locDone(l) ? <CheckCircle2 className="size-3.5 text-green" /> : <Circle className="size-3.5 text-ink-2" />}</TabsTrigger>))}</TabsList></Tabs></div>
+                  <TabsTrigger key={l} value={l} className="gap-1.5">{l.toUpperCase()}{locDone(l) ? <CheckCircle2 className="size-3.5 text-green-ink" /> : <Circle className="size-3.5 text-ink-2" />}</TabsTrigger>))}</TabsList></Tabs></div>
             </div>
-            {loc !== "en" && <p className="rounded-lg bg-mint px-3 py-2 text-sm text-deep">{t("qe_loc_note")}</p>}
+            {loc !== "en" && <p className="rounded-lg bg-mint px-3 py-2 text-sm text-deep-ink">{t("qe_loc_note")}</p>}
             {d.sub === "rw" && <div className="grid gap-1.5"><Label htmlFor="qpas">{t("qe_passage")}</Label>
               <Textarea id="qpas" rows={4} value={d.passage || ""} disabled={ro || loc !== "en"} onChange={(e) => set({ passage: e.target.value || undefined })} /></div>}
             <div className="grid gap-1.5"><Label htmlFor="qstem">{t("qe_stem")}</Label>
@@ -108,7 +108,7 @@ export default function QuestionEditor() {
               {steps.map((s, i) => (
                 <div key={i} className="grid gap-1.5 rounded-xl border border-line p-2.5">
                   {loc !== "en" && d.steps[i] && <small className="text-ink-2">EN: {d.steps[i]}</small>}
-                  <div className="flex items-start gap-2"><span className="mt-2.5 grid size-6 shrink-0 place-items-center rounded-full bg-mint text-xs font-bold text-deep">{i + 1}</span>
+                  <div className="flex items-start gap-2"><span className="mt-2.5 grid size-6 shrink-0 place-items-center rounded-full bg-mint text-xs font-bold text-deep-ink">{i + 1}</span>
                     <Textarea rows={2} value={s} disabled={ro} onChange={(e) => { const n = [...steps]; n[i] = e.target.value; setSteps(n); }} aria-label={t("qe_step_n", { n: i + 1 })} className="min-w-0 flex-1" />
                     {!ro && <div className="flex flex-col gap-0.5">
                       <Button size="icon-sm" variant="ghost" disabled={i === 0} onClick={() => { const n = [...steps]; [n[i - 1], n[i]] = [n[i], n[i - 1]]; setSteps(n); }} aria-label={t("qe_up")}><ArrowUp /></Button>
@@ -151,8 +151,8 @@ export default function QuestionEditor() {
           </CardContent></Card>
 
           <Card><CardHeader><CardTitle>{t("qe_checks")}</CardTitle></CardHeader><CardContent className="grid gap-2 text-sm">
-            {checks.map(([ok, k]) => <p key={k} className="flex items-center gap-2">{ok ? <CheckCircle2 className="size-4 shrink-0 text-green" /> : <Circle className="size-4 shrink-0 text-err" />}<span className={cn(!ok && "font-semibold")}>{t(k)}</span></p>)}
-            {(["ru", "uz"] as Loc[]).map((l) => <p key={l} className="flex items-center gap-2 text-ink-2">{locDone(l) ? <CheckCircle2 className="size-4 shrink-0 text-green" /> : <Circle className="size-4 shrink-0" />}{t("qe_c_tr", { l: l.toUpperCase() })}</p>)}
+            {checks.map(([ok, k]) => <p key={k} className="flex items-center gap-2">{ok ? <CheckCircle2 className="size-4 shrink-0 text-green-ink" /> : <Circle className="size-4 shrink-0 text-err" />}<span className={cn(!ok && "font-semibold")}>{t(k)}</span></p>)}
+            {(["ru", "uz"] as Loc[]).map((l) => <p key={l} className="flex items-center gap-2 text-ink-2">{locDone(l) ? <CheckCircle2 className="size-4 shrink-0 text-green-ink" /> : <Circle className="size-4 shrink-0" />}{t("qe_c_tr", { l: l.toUpperCase() })}</p>)}
             {dups.length > 0 && <p className="flex items-start gap-2 rounded-lg bg-warn-bg p-2.5 text-warn-ink"><TriangleAlert className="mt-0.5 size-4 shrink-0" />{t("qe_dup", { ids: dups.join(", ") })}</p>}
           </CardContent></Card>
 

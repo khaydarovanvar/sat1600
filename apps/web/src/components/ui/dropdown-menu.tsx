@@ -11,7 +11,7 @@ const DropdownMenuContent = React.forwardRef<React.ElementRef<typeof DropdownMen
   ({ className, sideOffset = 6, align = "end", ...props }, ref) => (
     <DropdownMenuPrimitive.Portal>
       <DropdownMenuPrimitive.Content ref={ref} sideOffset={sideOffset} align={align}
-        className={cn("z-50 min-w-[12rem] overflow-hidden rounded-xl border border-line bg-white p-1 shadow-lift data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95", className)}
+        className={cn("z-50 min-w-[12rem] overflow-hidden rounded-xl border border-line bg-surface p-1 shadow-lift data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95", className)}
         {...props} />
     </DropdownMenuPrimitive.Portal>
   ),
@@ -32,7 +32,7 @@ const DropdownMenuRadioItem = React.forwardRef<React.ElementRef<typeof DropdownM
     <DropdownMenuPrimitive.RadioItem ref={ref}
       className={cn("relative flex cursor-pointer select-none items-center rounded-lg py-2 pl-8 pr-2.5 text-sm outline-none focus:bg-mint", className)} {...props}>
       <span className="absolute left-2.5 flex size-4 items-center justify-center">
-        <DropdownMenuPrimitive.ItemIndicator><Check className="size-4 text-green" /></DropdownMenuPrimitive.ItemIndicator>
+        <DropdownMenuPrimitive.ItemIndicator><Check className="size-4 text-green-ink" /></DropdownMenuPrimitive.ItemIndicator>
       </span>
       {children}
     </DropdownMenuPrimitive.RadioItem>

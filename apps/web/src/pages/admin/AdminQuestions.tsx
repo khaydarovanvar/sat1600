@@ -88,7 +88,7 @@ export default function AdminQuestions() {
           {fSel({ k: "ver", label: t("aq_f_ver"), opts: [["all", t("aq_all_ver")], ["v1", t("aq_ver_orig")], ["edited", t("aq_ver_edited")]] })}
         </div>
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <p className="flex items-center gap-2 rounded-lg bg-mint px-3 py-1.5 text-sm text-deep"><ShieldCheck className="size-4 text-green" />{t("aq_rules")}</p>
+          <p className="flex items-center gap-2 rounded-lg bg-mint px-3 py-1.5 text-sm text-deep-ink"><ShieldCheck className="size-4 text-green-ink" />{t("aq_rules")}</p>
           <Button variant="ghost" size="sm" onClick={() => { setFs({ sub: "all", dom: "all", skill: "all", diff: "all", loc: "all", st: st0 && (CSTATUS as string[]).includes(st0) ? st0 : "all", src: "all", ver: "all" }); setQ(""); }}><RotateCcw />{t("aq_reset")}</Button>
         </div>
       </CardContent></Card>

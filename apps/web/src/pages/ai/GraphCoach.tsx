@@ -59,15 +59,15 @@ export default function GraphCoach() {
     <>
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div className="max-w-2xl">
-          <h1 className="flex flex-wrap items-center gap-3 text-[clamp(26px,2.6vw,34px)] font-extrabold leading-tight"><LineChart className="size-7 text-green" />{t("dc_t")}</h1>
+          <h1 className="flex flex-wrap items-center gap-3 text-[clamp(26px,2.6vw,34px)] font-extrabold leading-tight"><LineChart className="size-7 text-green-ink" />{t("dc_t")}</h1>
           <p className="mt-1.5 text-ink-2">{t("dc_s")}</p>
         </div>
         <Mascot name="gradcap" className="h-[110px] w-auto max-md:hidden" />
       </div>
-      <p className="flex items-start gap-2 rounded-xl border border-line bg-white px-4 py-3 text-sm"><Info className="mt-0.5 size-4 shrink-0 text-green" />{t("dc_desmos")}</p>
+      <p className="flex items-start gap-2 rounded-xl border border-line bg-surface px-4 py-3 text-sm"><Info className="mt-0.5 size-4 shrink-0 text-green-ink" />{t("dc_desmos")}</p>
       <div className="flex flex-wrap gap-2" role="group" aria-label={t("dc_problems")}>
         {COACH.map((c, i) => <button key={c.id} type="button" aria-pressed={c.id === P.id} onClick={() => setSp({ p: c.id }, { replace: true })}
-          className={cn("rounded-xl border-[1.5px] px-3.5 py-1.5 text-sm font-semibold", c.id === P.id ? "border-green bg-mint text-deep" : "border-line bg-white hover:border-green/50")}>{t("dc_problem_n", { n: i + 1 })} · {t("dc_look_" + c.look)}</button>)}
+          className={cn("rounded-xl border-[1.5px] px-3.5 py-1.5 text-sm font-semibold", c.id === P.id ? "border-green bg-mint text-deep-ink" : "border-line bg-surface hover:border-green/50")}>{t("dc_problem_n", { n: i + 1 })} · {t("dc_look_" + c.look)}</button>)}
       </div>
 
       <div className="grid min-w-0 items-start gap-4 xl:grid-cols-[minmax(0,320px)_minmax(0,1fr)_minmax(0,340px)] lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
@@ -79,14 +79,14 @@ export default function GraphCoach() {
               const st = checked ? (k === P.answer ? "ok" : k === pick ? "bad" : "") : "";
               return (
                 <button key={k} type="button" role="radio" aria-checked={pick === k} disabled={checked} onClick={() => setPick(k)}
-                  className={cn("flex items-center gap-3 rounded-xl border-[1.5px] px-3 py-2.5 text-left text-sm", st === "ok" ? "border-green bg-mint" : st === "bad" ? "border-err-line bg-err-bg" : pick === k ? "border-green bg-mint/50" : "border-line bg-white hover:border-green/50")}>
-                  <span className="grid size-7 shrink-0 place-items-center rounded-full border border-line bg-white text-xs font-bold">{LETTERS[k]}</span><span className="flex-1">{c}</span>
-                  {st === "ok" && <CheckCircle2 className="size-4 text-green" />}{st === "bad" && <XCircle className="size-4 text-err" />}
+                  className={cn("flex items-center gap-3 rounded-xl border-[1.5px] px-3 py-2.5 text-left text-sm", st === "ok" ? "border-green bg-mint" : st === "bad" ? "border-err-line bg-err-bg" : pick === k ? "border-green bg-mint/50" : "border-line bg-surface hover:border-green/50")}>
+                  <span className="grid size-7 shrink-0 place-items-center rounded-full border border-line bg-surface text-xs font-bold">{LETTERS[k]}</span><span className="flex-1">{c}</span>
+                  {st === "ok" && <CheckCircle2 className="size-4 text-green-ink" />}{st === "bad" && <XCircle className="size-4 text-err" />}
                 </button>);
             })}
           </div>
           {!checked ? <Button className="mt-4 w-full" disabled={pick == null} onClick={() => { setChecked(true); setTab("s"); }}>{t("check")}</Button>
-            : <p role="status" className={cn("mt-4 rounded-xl p-3 text-sm font-semibold", pick === P.answer ? "bg-mint text-deep" : "bg-err-bg text-err")}>{t(pick === P.answer ? "st_ok" : "st_bad")}{pick !== P.answer && ` · ${t("ai_correct_is", { l: LETTERS[P.answer] })}`}</p>}
+            : <p role="status" className={cn("mt-4 rounded-xl p-3 text-sm font-semibold", pick === P.answer ? "bg-mint text-deep-ink" : "bg-err-bg text-err")}>{t(pick === P.answer ? "st_ok" : "st_bad")}{pick !== P.answer && ` · ${t("ai_correct_is", { l: LETTERS[P.answer] })}`}</p>}
         </Card>
 
         <Card className="min-w-0 p-4">
@@ -107,13 +107,13 @@ export default function GraphCoach() {
                 <ol className="grid gap-2.5">
                   {P.exprs.map((e, k) => (
                     <li key={k} className="flex gap-2.5">
-                      {entered[k] >= 0 ? <CheckCircle2 className="mt-0.5 size-5 shrink-0 text-green" /> : <Circle className="mt-0.5 size-5 shrink-0 text-ink-2" />}
+                      {entered[k] >= 0 ? <CheckCircle2 className="mt-0.5 size-5 shrink-0 text-green-ink" /> : <Circle className="mt-0.5 size-5 shrink-0 text-ink-2" />}
                       <span><span>{t("dc_enter")}</span> <code className="rounded bg-canvas px-1.5 py-0.5 font-mono">{e.expr}</code><br /><span className="text-ink-2">{e.why}</span>
-                        <br /><small className={entered[k] >= 0 ? "text-green" : "text-ink-2"}>{t(entered[k] >= 0 ? "dc_seen" : "dc_not_seen")}</small></span>
+                        <br /><small className={entered[k] >= 0 ? "text-green-ink" : "text-ink-2"}>{t(entered[k] >= 0 ? "dc_seen" : "dc_not_seen")}</small></span>
                     </li>))}
                 </ol>
                 <div className="rounded-xl border border-line p-3">
-                  <b className="flex items-center gap-2"><Eye className="size-4 text-green" />{t("dc_what_i_see")}</b>
+                  <b className="flex items-center gap-2"><Eye className="size-4 text-green-ink" />{t("dc_what_i_see")}</b>
                   {!allIn ? <p className="mt-1 text-ink-2">{t("dc_wait")}</p>
                     : relevant.length ? <><p className="mt-1">{t("dc_found_" + P.look, { n: relevant.length })}</p><div className="mt-2"><PointList points={relevant} /></div></>
                     : <p className="mt-1">{t("dc_found_none_" + P.look)}</p>}

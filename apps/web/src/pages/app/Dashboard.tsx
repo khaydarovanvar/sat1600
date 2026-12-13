@@ -75,7 +75,7 @@ export default function Dashboard() {
       </Card>
       <Grid cols={4}>
         {qa.map(([to, ic, k]) => (
-          <Link key={k} to={to} className="flex min-w-0 flex-col gap-1 rounded-2xl border border-line bg-white p-4 shadow-card transition hover:-translate-y-0.5 hover:border-green hover:shadow-lift [&>svg]:mb-1 [&>svg]:size-6 [&>svg]:text-green">
+          <Link key={k} to={to} className="flex min-w-0 flex-col gap-1 rounded-2xl border border-line bg-surface p-4 shadow-card transition hover:-translate-y-0.5 hover:border-green hover:shadow-lift [&>svg]:mb-1 [&>svg]:size-6 [&>svg]:text-green-ink">
             {ic}<b>{t(k)}</b><small className="text-ink-2">{t(k + "_s")}</small>
           </Link>
         ))}
@@ -98,7 +98,7 @@ export default function Dashboard() {
         <Card>
           <CardHeader><CardTitle><Sparkles />{t("rec_next")}</CardTitle></CardHeader>
           <CardContent>
-            <CheckList items={recs.slice(0, 4).map(([to, x]) => ({ key: to + x, icon: <CircleCheck className="text-green" />, body: <TLink to={to}>{x}</TLink> }))} />
+            <CheckList items={recs.slice(0, 4).map(([to, x]) => ({ key: to + x, icon: <CircleCheck className="text-green-ink" />, body: <TLink to={to}>{x}</TLink> }))} />
             <p className="mt-4"><TLink to="/planner">{t("full_plan")} →</TLink></p>
           </CardContent>
         </Card>

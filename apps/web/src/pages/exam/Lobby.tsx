@@ -43,8 +43,8 @@ export default function Lobby() {
         <div role="group" aria-labelledby="scope-l" className="grid gap-2 sm:grid-cols-3">
           {([["math", <Calculator key="m" />, "math"], ["rw", <BookOpen key="r" />, "rw_long"], ["both", <Shapes key="b" />, "both"]] as const).map(([k, ic, l]) => (
             <button key={k} type="button" aria-pressed={scope === k} onClick={() => setScope(k)}
-              className={cn("flex h-11 items-center justify-center gap-2 rounded-xl border-[1.5px] bg-white text-sm font-semibold transition [&_svg]:size-[18px]", scope === k ? "border-green bg-mint text-deep" : "border-line hover:border-green/50")}>
-              {ic}{t(l)}{scope === k && <CheckCircle2 className="text-green" />}
+              className={cn("flex h-11 items-center justify-center gap-2 rounded-xl border-[1.5px] bg-surface text-sm font-semibold transition [&_svg]:size-[18px]", scope === k ? "border-green bg-mint text-deep-ink" : "border-line hover:border-green/50")}>
+              {ic}{t(l)}{scope === k && <CheckCircle2 className="text-green-ink" />}
             </button>
           ))}
         </div>
@@ -66,7 +66,7 @@ export default function Lobby() {
                   {inprog ? <Button asChild className="max-sm:w-full"><Link to={`/exam/${x.id}`}>{t("resume_test")}<ArrowRight /></Link></Button>
                     : <Button asChild className="max-sm:w-full"><Link to={`/exam-check/${x.id}`}>{t("lb_continue")}<ArrowRight /></Link></Button>}
                 </div>
-                <div className="mt-3 flex flex-wrap gap-x-6 gap-y-2 text-sm [&_span]:flex [&_span]:items-center [&_span]:gap-1.5 [&_svg]:size-4 [&_svg]:text-green">
+                <div className="mt-3 flex flex-wrap gap-x-6 gap-y-2 text-sm [&_span]:flex [&_span]:items-center [&_span]:gap-1.5 [&_svg]:size-4 [&_svg]:text-green-ink">
                   <span><Clock />≈ {hm(b.min)}</span>
                   <span><Layers />{t("modules_n", { n: b.mods })}{b.sections.length > 1 && <small className="text-ink-2">({t("lb_per_sec")})</small>}</span>
                   <span><List />{t("questions_n", { n: b.q })}<small className="text-ink-2">({qs})</small></span>

@@ -66,7 +66,7 @@ export default function AdminAiTutor() {
 
       <Card><CardContent className="grid gap-4 p-5 md:grid-cols-[auto_minmax(0,1fr)_minmax(0,1fr)] md:items-end">
         <div className="grid gap-1.5"><Label htmlFor="at-on">{t("atc_enabled")}</Label>
-          <span className="flex items-center gap-2"><Switch id="at-on" checked={cfg.enabled} disabled={!edit} onCheckedChange={(v) => set("enabled", v)} /><b className={cfg.enabled ? "text-green" : "text-ink-2"}>{t(cfg.enabled ? "atc_on" : "atc_off")}</b></span></div>
+          <span className="flex items-center gap-2"><Switch id="at-on" checked={cfg.enabled} disabled={!edit} onCheckedChange={(v) => set("enabled", v)} /><b className={cfg.enabled ? "text-green-ink" : "text-ink-2"}>{t(cfg.enabled ? "atc_on" : "atc_off")}</b></span></div>
         <div className="grid gap-1.5"><Label htmlFor="at-tier">{t("atc_tier")}</Label>
           <Select value={cfg.tier} onValueChange={(v) => set("tier", v as AiTier)} disabled={!edit}><SelectTrigger id="at-tier"><SelectValue /></SelectTrigger>
             <SelectContent>{TIERS.map((x) => <SelectItem key={x} value={x}>{t("atc_tier_" + x)}</SelectItem>)}</SelectContent></Select></div>

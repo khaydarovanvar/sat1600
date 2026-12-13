@@ -156,7 +156,7 @@ export default function AdminSubscriptions() {
           <Card className="min-w-0"><CardContent className="grid gap-3 p-5 text-sm">
             {[["prov", <Plug key="i" />, "asb_set_prov_v"], ["wh", <Webhook key="i" />, "asb_set_wh_v"], ["idem", <ShieldCheck key="i" />, "asb_set_idem_v"], ["cur", <Info key="i" />, "asb_set_cur_v"]].map(([k, icon, v]) => (
               <div key={k as string} className="flex flex-wrap items-center gap-3 border-b border-line pb-3 last:border-0 last:pb-0">
-                <span className="grid size-9 place-items-center rounded-xl bg-mint text-green [&_svg]:size-4">{icon}</span>
+                <span className="grid size-9 place-items-center rounded-xl bg-mint text-green-ink [&_svg]:size-4">{icon}</span>
                 <span className="min-w-0 flex-1"><b className="block">{t("asb_set_" + k)}</b><small className="text-ink-2">{t(v as string)}</small></span>
                 {k === "prov" && <Badge variant="err">{t("asb_not_conn")}</Badge>}
               </div>))}

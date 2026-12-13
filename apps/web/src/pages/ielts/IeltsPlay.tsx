@@ -62,8 +62,8 @@ function Intro({ set, mode, setMode, onStart }: { set: IeltsSet; mode: Mode; set
       <CardContent className="grid gap-4">
         <div className="flex flex-wrap gap-2"><Badge variant="muted">{t("ie_n_q", { n })}</Badge><Badge variant="muted">{t("ie_n_min", { n: set.minutes })}</Badge><Badge variant="warn">{t("ie_sample")}</Badge></div>
         <RadioGroup value={mode} onValueChange={(v) => setMode(v as Mode)} className="sm:grid-cols-2" aria-label={t("ie_mode")}>
-          <RadioCard value="practice" className="items-start"><BookOpen className="mt-0.5 size-5 shrink-0 text-green" /><span><b className="block">{t("ie_mode_practice")}</b><span className="text-sm text-ink-2">{t(set.kind === "listening" ? "ie_mode_practice_l" : "ie_mode_practice_r")}</span></span></RadioCard>
-          <RadioCard value="test" className="items-start"><Timer className="mt-0.5 size-5 shrink-0 text-green" /><span><b className="block">{t("ie_mode_test")}</b><span className="text-sm text-ink-2">{t(set.kind === "listening" ? "ie_mode_test_l" : "ie_mode_test_r", { n: set.minutes })}</span></span></RadioCard>
+          <RadioCard value="practice" className="items-start"><BookOpen className="mt-0.5 size-5 shrink-0 text-green-ink" /><span><b className="block">{t("ie_mode_practice")}</b><span className="text-sm text-ink-2">{t(set.kind === "listening" ? "ie_mode_practice_l" : "ie_mode_practice_r")}</span></span></RadioCard>
+          <RadioCard value="test" className="items-start"><Timer className="mt-0.5 size-5 shrink-0 text-green-ink" /><span><b className="block">{t("ie_mode_test")}</b><span className="text-sm text-ink-2">{t(set.kind === "listening" ? "ie_mode_test_l" : "ie_mode_test_r", { n: set.minutes })}</span></span></RadioCard>
         </RadioGroup>
         <ul className="grid list-disc gap-1 pl-5 text-sm text-ink-2">
           <li>{t("ie_rule_spell")}</li><li>{t("ie_rule_words")}</li>{set.kind === "listening" && <li>{t("ie_rule_audio")}</li>}
@@ -96,11 +96,11 @@ function Work({ set, mode, ans, setAns, startedAt, onSubmit }: { set: IeltsSet; 
   const tryExit = () => (done ? setAsk("exit") : nav("/ielts/" + set.kind));
   return (
     <>
-      <div className="sticky top-[76px] z-20 -mx-1 flex flex-wrap items-center gap-2 rounded-2xl border border-line bg-white/95 px-3 py-2 shadow-card backdrop-blur">
+      <div className="sticky top-[76px] z-20 -mx-1 flex flex-wrap items-center gap-2 rounded-2xl border border-line bg-surface/95 px-3 py-2 shadow-card backdrop-blur">
         <Button variant="ghost" size="sm" onClick={tryExit}><ArrowLeft />{t("ie_exit")}</Button>
         <b className="min-w-0 flex-1 truncate text-sm">{set.title}</b>
         <span className="text-sm text-ink-2" aria-live="polite">{t("ie_answered", { a: done, b: qs.length })}</span>
-        <span className={cn("flex items-center gap-1 rounded-lg px-2 py-1 font-mono text-sm font-bold", timed && left < 5 * 60000 ? "bg-err-bg text-err" : "bg-mint text-deep")} role="timer" aria-label={timed ? t("ie_time_left") : t("ie_time_used")}>
+        <span className={cn("flex items-center gap-1 rounded-lg px-2 py-1 font-mono text-sm font-bold", timed && left < 5 * 60000 ? "bg-err-bg text-err" : "bg-mint text-deep-ink")} role="timer" aria-label={timed ? t("ie_time_left") : t("ie_time_used")}>
           <Clock className="size-4" />{timed ? mmss(left) : mmss(now - startedAt)}
         </span>
         <Button size="sm" onClick={() => setAsk("submit")}><Send />{t("ie_submit")}</Button>
@@ -145,7 +145,7 @@ export function Passage({ set, className }: { set: ReadingSet; className?: strin
     <Card className={cn("lg:sticky lg:top-[140px] lg:max-h-[calc(100vh-156px)] lg:overflow-y-auto", className)}>
       <CardHeader><CardTitle>{set.title}</CardTitle><p className="text-sm text-ink-2">{set.source}</p></CardHeader>
       <CardContent className="grid gap-3 text-[15.5px] leading-relaxed" aria-label={t("ie_passage")}>
-        {set.paras.map((p, i) => <p key={i}>{p.key && <b className="mr-2 inline-grid size-6 place-items-center rounded-md bg-mint text-xs text-deep">{p.key}</b>}{p.text}</p>)}
+        {set.paras.map((p, i) => <p key={i}>{p.key && <b className="mr-2 inline-grid size-6 place-items-center rounded-md bg-mint text-xs text-deep-ink">{p.key}</b>}{p.text}</p>)}
       </CardContent>
     </Card>
   );
@@ -181,7 +181,7 @@ export function Player({ set, mode }: { set: ListeningSet; mode: Mode }) {
           {!test && st === "paused" && <Button onClick={() => { h.current?.resume(); setSt("playing"); }}><Play />{t("ie_resume")}</Button>}
           {!test && (st === "ended" || st === "paused" || st === "playing") && <Button variant="outline" onClick={() => play(0)}><RotateCcw />{t("ie_replay")}</Button>}
         </div>
-        {st !== "idle" && st !== "failed" && <div className="h-1.5 overflow-hidden rounded-full bg-[#E4ECE7]"><div className="h-full rounded-full bg-green transition-all" style={{ width: `${st === "ended" ? 100 : Math.max(0, ((line + 1) / set.script.length) * 100)}%` }} /></div>}
+        {st !== "idle" && st !== "failed" && <div className="h-1.5 overflow-hidden rounded-full bg-track"><div className="h-full rounded-full bg-green transition-all" style={{ width: `${st === "ended" ? 100 : Math.max(0, ((line + 1) / set.script.length) * 100)}%` }} /></div>}
         {!test && (
           <div className="flex flex-wrap items-center gap-2 text-sm">
             <Volume2 className="size-4 text-ink-2" /><span className="text-ink-2">{t("ie_speed")}</span>

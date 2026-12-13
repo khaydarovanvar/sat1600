@@ -2,6 +2,7 @@ import type { Config } from "tailwindcss";
 import animate from "tailwindcss-animate";
 
 export default {
+  darkMode: "class",
   content: ["./index.html", "./src/**/*.{ts,tsx}"],
   theme: {
     container: { center: true, padding: "1rem", screens: { "2xl": "1240px" } },
@@ -11,16 +12,19 @@ export default {
         display: ["Manrope", "Inter", "system-ui", "sans-serif"],
       },
       colors: {
-        deep: "#06452F",
-        green: { DEFAULT: "#078443", h: "#06733A", soft: "#3BC57B" },
-        mint: { DEFAULT: "#EAF7EF", 2: "#D9F0E2" },
-        canvas: "#F5F8F6",
-        ink: { DEFAULT: "#14231C", 2: "#68766F" },
-        line: { DEFAULT: "#DDE8E2", 2: "#C9DAD0" },
-        gold: "#E5A927",
-        purple: { DEFAULT: "#7C4DDB", bg: "#F1EAFD", ink: "#4B2A9E" },
-        err: { DEFAULT: "#C0362C", bg: "#FDEEEC", line: "#F4C7C2" },
-        warn: { bg: "#FFF7E3", line: "#F2DDA4", ink: "#8A6410" },
+        deep: { DEFAULT: "rgb(var(--c-deep) / <alpha-value>)", ink: "rgb(var(--c-deep-ink) / <alpha-value>)" },
+        green: { DEFAULT: "rgb(var(--c-green) / <alpha-value>)", ink: "rgb(var(--c-green-ink) / <alpha-value>)", h: "rgb(var(--c-green-h) / <alpha-value>)", soft: "rgb(var(--c-green-soft) / <alpha-value>)" },
+        mint: { DEFAULT: "rgb(var(--c-mint) / <alpha-value>)", 2: "rgb(var(--c-mint-2) / <alpha-value>)" },
+        canvas: "rgb(var(--c-canvas) / <alpha-value>)",
+        surface: "rgb(var(--c-surface) / <alpha-value>)",
+        track: "rgb(var(--c-track) / <alpha-value>)",
+        chip: "rgb(var(--c-chip) / <alpha-value>)",
+        ink: { DEFAULT: "rgb(var(--c-ink) / <alpha-value>)", 2: "rgb(var(--c-ink-2) / <alpha-value>)" },
+        line: { DEFAULT: "rgb(var(--c-line) / <alpha-value>)", 2: "rgb(var(--c-line-2) / <alpha-value>)" },
+        gold: { DEFAULT: "rgb(var(--c-gold) / <alpha-value>)", bg: "rgb(var(--c-gold-bg) / <alpha-value>)", ink: "rgb(var(--c-gold-ink) / <alpha-value>)" },
+        purple: { DEFAULT: "rgb(var(--c-purple) / <alpha-value>)", bg: "rgb(var(--c-purple-bg) / <alpha-value>)", ink: "rgb(var(--c-purple-ink) / <alpha-value>)" },
+        err: { DEFAULT: "rgb(var(--c-err) / <alpha-value>)", bg: "rgb(var(--c-err-bg) / <alpha-value>)", line: "rgb(var(--c-err-line) / <alpha-value>)" },
+        warn: { bg: "rgb(var(--c-warn-bg) / <alpha-value>)", line: "rgb(var(--c-warn-line) / <alpha-value>)", ink: "rgb(var(--c-warn-ink) / <alpha-value>)" },
         border: "hsl(var(--border))",
         input: "hsl(var(--input))",
         ring: "hsl(var(--ring))",
@@ -36,8 +40,8 @@ export default {
       },
       borderRadius: { lg: "var(--radius)", md: "calc(var(--radius) - 4px)", sm: "calc(var(--radius) - 6px)", xl: "16px", "2xl": "20px" },
       boxShadow: {
-        card: "0 1px 2px rgba(20,35,28,.04), 0 6px 20px -8px rgba(6,69,47,.14)",
-        lift: "0 2px 4px rgba(20,35,28,.04), 0 24px 48px -20px rgba(6,69,47,.22)",
+        card: "var(--shadow-card)",
+        lift: "var(--shadow-lift)",
       },
       keyframes: { "eq-in": { from: { opacity: "0", transform: "translateY(6px)" }, to: { opacity: "1", transform: "none" } } },
       animation: { "eq-in": "eq-in .45s ease-out both" },

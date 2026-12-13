@@ -130,7 +130,7 @@ export default function AdminPlatform() {
                     <label className="flex items-center gap-2 text-sm"><Switch checked={s.langs[l]} disabled={!edit || l === "en"} onCheckedChange={(v) => up({ langs: { ...s.langs, [l]: v } })} aria-label={t("pst_lang_on", { l: t("atc_l_" + l) })} />{t(s.langs[l] ? "pst_on" : "pst_off")}</label>
                   </div>))}
                 {err("locale")}
-                <small className="text-xs text-ink-2">{t("pst_langs_note")} <Link to="/admin/translations" className="font-semibold text-green">{t("adn_translations")}</Link></small>
+                <small className="text-xs text-ink-2">{t("pst_langs_note")} <Link to="/admin/translations" className="font-semibold text-green-ink">{t("adn_translations")}</Link></small>
               </TabsContent>
 
               <TabsContent value="curriculum" className="mt-0 grid gap-3">
@@ -138,7 +138,7 @@ export default function AdminPlatform() {
                 <dl className="grid gap-3 sm:grid-cols-2">{([["pst_c_math", t("pst_c_skills", { n: cur.mathSkills, q: cur.math })], ["pst_c_rw", t("pst_c_skills", { n: cur.rwSkills, q: cur.rw })],
                   ["pst_c_lessons", t("pst_c_live", { n: cur.lessonsLive, all: cur.lessons })], ["pst_c_nosol", String(cur.noSolution)]] as const).map(([k, v]) => (
                   <div key={k} className="rounded-xl border border-line p-3"><dt className="text-xs text-ink-2">{t(k)}</dt><dd className="font-bold">{v}</dd></div>))}</dl>
-                <small className="text-xs text-ink-2">{t("pst_curr_edit")} <Link to="/admin/courses" className="font-semibold text-green">{t("adn_courses")}</Link></small>
+                <small className="text-xs text-ink-2">{t("pst_curr_edit")} <Link to="/admin/courses" className="font-semibold text-green-ink">{t("adn_courses")}</Link></small>
               </TabsContent>
 
               <TabsContent value="plans" className="mt-0 grid gap-3">
@@ -196,7 +196,7 @@ export default function AdminPlatform() {
               </dl></CardContent></Card>
             <Card><CardContent className="grid gap-3 p-5"><b>{t("pst_health")}</b>
               <div className="flex items-center gap-3"><span className="grid size-16 place-items-center rounded-full border-[6px] border-green font-display text-lg font-extrabold" aria-hidden>{score}%</span><span className="sr-only">{t("pst_health")}: {score}%</span>
-                <ul className="grid gap-1 text-sm">{health.map((h) => <li key={h.k} className="flex items-center gap-1.5">{h.ok ? <CheckCircle2 className="size-4 text-green" aria-label={t("chk_ok")} /> : <AlertTriangle className="size-4 text-gold" aria-label={t("chk_warn")} />}{t(h.k)}</li>)}</ul></div>
+                <ul className="grid gap-1 text-sm">{health.map((h) => <li key={h.k} className="flex items-center gap-1.5">{h.ok ? <CheckCircle2 className="size-4 text-green-ink" aria-label={t("chk_ok")} /> : <AlertTriangle className="size-4 text-gold" aria-label={t("chk_warn")} />}{t(h.k)}</li>)}</ul></div>
             </CardContent></Card>
           </div>
         </div>
@@ -209,7 +209,7 @@ export default function AdminPlatform() {
             : <p className="text-sm text-ink-2">{t("pst_no_hist")}</p>}</CardContent></Card>
         <Card className="min-w-0"><CardContent className="grid gap-2 p-5 text-sm"><b className="flex items-center gap-2"><Lock className="size-4" />{t("pst_access")}</b>
           <p>{t("pst_access_d")}</p><p className="text-ink-2">{t(edit ? "pst_you_edit" : "pst_you_view", { r: t("adm_r_" + role) })}</p>
-          <p className="text-ink-2">{t("pst_audit_note")} <Link to="/admin/audit" className="font-semibold text-green">{t("adn_audit")}</Link></p></CardContent></Card>
+          <p className="text-ink-2">{t("pst_audit_note")} <Link to="/admin/audit" className="font-semibold text-green-ink">{t("adn_audit")}</Link></p></CardContent></Card>
       </div>
 
       {edit && <div className="flex flex-wrap justify-end gap-2">

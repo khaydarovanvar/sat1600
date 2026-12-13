@@ -33,7 +33,7 @@ export default function BattlePlay() {
           <Card className="p-4">
             <b className="text-sm">{t("arn_live")}</b>
             <div className="mt-3 grid gap-3 text-sm">
-              <div className="flex items-center gap-2"><User className="size-4 text-green" aria-hidden /><span className="flex-1">{t("gm_you")}</span><b className="tabular-nums">{mine}/{setup.items.length}</b></div>
+              <div className="flex items-center gap-2"><User className="size-4 text-green-ink" aria-hidden /><span className="flex-1">{t("gm_you")}</span><b className="tabular-nums">{mine}/{setup.items.length}</b></div>
               <div className="flex items-center gap-2"><Bot className="size-4 text-gold" aria-hidden /><span className="flex-1">{t("arn_bot")}</span><b className="tabular-nums">{theirs}/{setup.items.length}</b></div>
             </div>
             <p className="mt-3 text-xs text-ink-2">{t("arn_live_note")}</p>

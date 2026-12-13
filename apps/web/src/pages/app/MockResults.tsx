@@ -43,7 +43,7 @@ export default function MockResults() {
         <Card className="p-6 md:col-span-2 xl:col-span-1">
           <Badge variant="warn" className="uppercase">{t("unoff_est")}</Badge>
           <div className="mt-2.5 text-sm font-semibold text-ink-2">{t(one ? "sec_est" : "sat_est")}</div>
-          <div className="mt-1 font-display text-[56px] font-extrabold leading-none text-deep">{one ? e[sec!]!.est : e.total} <small className="text-xl text-ink-2">/ {one ? 800 : 1600}</small></div>
+          <div className="mt-1 font-display text-[56px] font-extrabold leading-none text-deep-ink">{one ? e[sec!]!.est : e.total} <small className="text-xl text-ink-2">/ {one ? 800 : 1600}</small></div>
         </Card>
         {(["rw", "math"] as Subject[]).map((s) => { const x = e[s]; return (
           <Card key={s} className="p-5">
@@ -52,19 +52,19 @@ export default function MockResults() {
               <p className="mt-2 text-xs text-ink-2">{t("raw_acc", { p: pct(x.acc) })} ({x.c}/{x.n})</p></> : <p className="mt-2.5 text-sm text-ink-2">—</p>}
           </Card>); })}
       </div>
-      <Card className="flex flex-wrap items-center gap-x-6 gap-y-2 px-5 py-4 text-sm [&>span]:flex [&>span]:items-center [&>span]:gap-1.5 [&_svg]:size-4 [&_svg]:text-green">
+      <Card className="flex flex-wrap items-center gap-x-6 gap-y-2 px-5 py-4 text-sm [&>span]:flex [&>span]:items-center [&>span]:gap-1.5 [&_svg]:size-4 [&_svg]:text-green-ink">
         <span><ClipboardList />{t("test")}: <b>{t(mockName(R.t))}</b></span>
         <span><Clock />{t("duration")}: <b>{fmtClock(R.dur / 1000)}</b></span>
         <span><Calendar />{t("completed_on")}: <b>{date(R.at)}</b></span>
         <span>{t("answered_x", { a: Object.keys(R.ans).length, n: R.items.length })}</span>
-        <button type="button" className="ml-auto font-semibold text-green hover:underline" onClick={() => setModal("method")}>{t("method")}</button>
+        <button type="button" className="ml-auto font-semibold text-green-ink hover:underline" onClick={() => setModal("method")}>{t("method")}</button>
       </Card>
       <div className="grid min-w-0 items-start gap-4 lg:grid-cols-[minmax(0,1fr)_340px]">
         <Card><CardHeader><CardTitle>{t("sec_break")}</CardTitle></CardHeader>
           <CardContent className="grid gap-6 md:grid-cols-2">
             {(["rw", "math"] as Subject[]).filter((s) => e[s]).map((s) => (
               <div key={s} className="min-w-0">
-                <h3 className="mb-2 flex items-center gap-2 font-bold [&_svg]:size-4 [&_svg]:text-green">{s === "math" ? <Calculator /> : <BookOpen />}{t(s === "math" ? "math" : "rw_long")} — {e[s]!.est}</h3>
+                <h3 className="mb-2 flex items-center gap-2 font-bold [&_svg]:size-4 [&_svg]:text-green-ink">{s === "math" ? <Calculator /> : <BookOpen />}{t(s === "math" ? "math" : "rw_long")} — {e[s]!.est}</h3>
                 <table className="w-full text-sm"><tbody>{DOMAINS[s].map((d) => { const x = dom[d.id], n = R.items.filter((id) => BANK[id].domain === d.id).length; return (
                   <tr key={d.id} className="border-b border-line last:border-0"><td className="py-2 pr-2">{t("d_" + d.id)}</td><td className="py-2 text-right tabular-nums">{x ? x.c : 0} / {n}</td><td className="w-14 py-2 text-right font-bold">{n ? Math.round(((x ? x.c : 0) / n) * 100) + "%" : "–"}</td></tr>); })}</tbody></table>
               </div>))}
@@ -72,8 +72,8 @@ export default function MockResults() {
         <div className="grid min-w-0 gap-4">
           <Card><CardHeader><CardTitle>{t("insights")}</CardTitle></CardHeader>
             <CardContent>
-              <h3 className="flex items-center gap-1.5 font-bold text-green"><CheckCircle2 className="size-4" />{t("strengths")}</h3>
-              {strong.length ? <CheckList className="mt-2" items={strong.map((d) => ({ key: d.id, icon: <Check className="text-green" />, body: `${t("d_" + d.id)} (${pct(d.acc)})` }))} /> : <p className="mt-1 text-sm text-ink-2">{t("none_yet")}</p>}
+              <h3 className="flex items-center gap-1.5 font-bold text-green-ink"><CheckCircle2 className="size-4" />{t("strengths")}</h3>
+              {strong.length ? <CheckList className="mt-2" items={strong.map((d) => ({ key: d.id, icon: <Check className="text-green-ink" />, body: `${t("d_" + d.id)} (${pct(d.acc)})` }))} /> : <p className="mt-1 text-sm text-ink-2">{t("none_yet")}</p>}
               <h3 className="mt-4 flex items-center gap-1.5 font-bold text-err"><AlertCircle className="size-4" />{t("areas")}</h3>
               {areas.length ? <CheckList className="mt-2" items={areas.map((d) => ({ key: d.id, icon: <ArrowRight className="text-err" />, body: <TLink to={`/learn/${DOM[d.id].sub}#${d.id}`}>{t("d_" + d.id)} ({pct(d.acc)})</TLink> }))} /> : <p className="mt-1 text-sm text-ink-2">{t("none_yet")}</p>}
             </CardContent></Card>
@@ -102,9 +102,9 @@ export default function MockResults() {
           {modal === "method" ? <p className="text-sm">{t("method_d", { m: METHOD })}</p> : <>
             <p className="text-sm">{t("ai_an_d")}</p>
             <CheckList items={[
-              ...(best.length ? [{ key: "1", icon: <CheckCircle2 className="text-green" />, body: t("auto1", { d: t("d_" + best[0].id), p: pct(best[0].acc) }) },
-                { key: "2", icon: <Target className="text-green" />, body: t("auto2", { d: t("d_" + best[best.length - 1].id), p: pct(best[best.length - 1].acc) }) }] : []),
-              { key: "3", icon: <Timer className="text-green" />, body: t("auto3", { s: fmtClock(avg) }) }]} />
+              ...(best.length ? [{ key: "1", icon: <CheckCircle2 className="text-green-ink" />, body: t("auto1", { d: t("d_" + best[0].id), p: pct(best[0].acc) }) },
+                { key: "2", icon: <Target className="text-green-ink" />, body: t("auto2", { d: t("d_" + best[best.length - 1].id), p: pct(best[best.length - 1].acc) }) }] : []),
+              { key: "3", icon: <Timer className="text-green-ink" />, body: t("auto3", { s: fmtClock(avg) }) }]} />
           </>}
           <DialogFooter><Button onClick={() => setModal(null)}>{t("close")}</Button></DialogFooter>
         </DialogContent>

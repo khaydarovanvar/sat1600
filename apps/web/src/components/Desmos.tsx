@@ -1,6 +1,7 @@
 /* The official Desmos graphing calculator, as on the Digital SAT.
    Each calculator keeps its graph while the student switches tabs or questions (state kept per id for this visit).
    If Desmos can't load (offline or blocked), the fallback shows SAT1600's own tool with a note. */
+import { isDark, useTheme } from "@/lib/theme";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Info, Loader2, WifiOff } from "lucide-react";
 import { desmosAllowed } from "@sat1600/shared";
@@ -16,6 +17,7 @@ export function DesmosCalc({ id, className, fallback, onChange, onReady, compact
   onChange?: (c: DesmosCalculator) => void; onReady?: (c: DesmosCalculator) => void;
 }) {
   const { t, lang } = useT();
+  const { dark } = useTheme();
   const el = useRef<HTMLDivElement>(null), calc = useRef<DesmosCalculator | null>(null);
   const cb = useRef({ onChange, onReady }); cb.current = { onChange, onReady };
   const [st, setSt] = useState<"load" | "ok" | "err">("load");
@@ -30,7 +32,7 @@ export function DesmosCalc({ id, className, fallback, onChange, onReady, compact
       if (!alive || !el.current) return;
       const c = D.GraphingCalculator(el.current, {
         keypad: true, expressions: true, settingsMenu: !compact, zoomButtons: true, border: false,
-        expressionsTopbar: true, language: desmosLang(langRef.current), autosize: true,
+        expressionsTopbar: true, language: desmosLang(langRef.current), autosize: true, invertedColors: isDark(),
       });
       const s = saved.get(id); if (s) c.setState(s);
       c.observeEvent("change", () => { saved.set(id, c.getState()); cb.current.onChange?.(c); });
@@ -44,6 +46,7 @@ export function DesmosCalc({ id, className, fallback, onChange, onReady, compact
   }, [id, compact, allowed]);
 
   useEffect(() => { calc.current?.updateSettings({ language: desmosLang(lang) }); }, [lang, st]);
+  useEffect(() => { calc.current?.updateSettings({ invertedColors: dark }); }, [dark, st]);
 
   if (!allowed) return (
     <div className="min-w-0">
@@ -58,9 +61,9 @@ export function DesmosCalc({ id, className, fallback, onChange, onReady, compact
     </div>
   );
   return (
-    <div className={cn("relative min-w-0 overflow-hidden rounded-xl border border-line bg-white", className || "h-[420px]")}>
+    <div className={cn("relative min-w-0 overflow-hidden rounded-xl border border-line bg-surface", className || "h-[420px]")}>
       <div ref={el} className="absolute inset-0" data-desmos={id} aria-label={t("dsm_aria")} />
-      {st === "load" && <div role="status" className="absolute inset-0 grid place-items-center bg-white text-sm text-ink-2"><span className="flex items-center gap-2"><Loader2 className="size-4 animate-spin" />{t("dsm_loading")}</span></div>}
+      {st === "load" && <div role="status" className="absolute inset-0 grid place-items-center bg-surface text-sm text-ink-2"><span className="flex items-center gap-2"><Loader2 className="size-4 animate-spin" />{t("dsm_loading")}</span></div>}
     </div>
   );
 }

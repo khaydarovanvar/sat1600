@@ -4967,5 +4967,9 @@
  "pq_ai": "AI Tutor",
  "pq_hide": "Hide",
  "pq_tools": "Tools panel",
- "pq_ask_ai": "Ask the AI tutor about this question"
+ "pq_ask_ai": "Ask the AI tutor about this question",
+ "th_label": "Theme",
+ "th_light": "Light",
+ "th_dark": "Dark",
+ "th_system": "Device setting"
 }

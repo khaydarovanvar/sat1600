@@ -33,14 +33,14 @@ export default function ExamCheck() {
 
   return (
     <>
-      <Link to="/mock-lobby" className="flex w-fit items-center gap-1.5 text-sm font-semibold text-ink-2 hover:text-green"><ArrowLeft className="size-4" />{t("mk_t")}</Link>
+      <Link to="/mock-lobby" className="flex w-fit items-center gap-1.5 text-sm font-semibold text-ink-2 hover:text-green-ink"><ArrowLeft className="size-4" />{t("mk_t")}</Link>
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div className="max-w-2xl"><h1 className="text-[clamp(26px,2.6vw,34px)] font-extrabold leading-tight">{t("ec_t")}</h1><p className="mt-1.5 text-ink-2">{t("ec_s", { n: t(TEST_KEY[T]) })}</p></div>
       </div>
       <Card className="flex flex-wrap items-center gap-x-8 gap-y-4 p-5">
         <div className="flex items-center gap-3"><IconBox size="lg"><ClipboardList /></IconBox><div><h2 className="font-display text-lg font-bold">{t("lb_n_" + T)}</h2><p className="text-sm text-ink-2">{t("lb_blueprint")}</p></div></div>
         {[[<Clock key="c" />, "ec_total", "≈ " + hm(b.min)], [<Layers key="l" />, "ec_modules", String(b.mods)], [<List key="q" />, "ec_questions", String(b.q)]].map(([ic, l, v]) => (
-          <div key={l as string} className="flex items-center gap-2.5"><span className="text-green [&_svg]:size-5">{ic}</span><div><small className="block text-xs text-ink-2">{t(l as string)}</small><b className="font-display text-lg">{v}</b></div></div>
+          <div key={l as string} className="flex items-center gap-2.5"><span className="text-green-ink [&_svg]:size-5">{ic}</span><div><small className="block text-xs text-ink-2">{t(l as string)}</small><b className="font-display text-lg">{v}</b></div></div>
         ))}
       </Card>
       <div className="grid min-w-0 gap-4 lg:grid-cols-3">
@@ -64,8 +64,8 @@ export default function ExamCheck() {
             <CardHeader><CardTitle>{t("ec_tools")}</CardTitle></CardHeader>
             <CardContent className="grid gap-3 text-sm">
               {b.sections.includes("math") ? <>
-                <p className="flex gap-2.5"><Calculator className="mt-0.5 size-[18px] shrink-0 text-green" /><span><b>{t("ec_graph")}</b> <span className="text-ink-2">({t("ec_math_only")})</span><br /><span className="text-ink-2">{t("ec_graph_d")}</span></span></p>
-                <p className="flex gap-2.5"><BookOpen className="mt-0.5 size-[18px] shrink-0 text-green" /><span><b>{t("reference")}</b><br /><span className="text-ink-2">{t("ec_ref_d")}</span></span></p>
+                <p className="flex gap-2.5"><Calculator className="mt-0.5 size-[18px] shrink-0 text-green-ink" /><span><b>{t("ec_graph")}</b> <span className="text-ink-2">({t("ec_math_only")})</span><br /><span className="text-ink-2">{t("ec_graph_d")}</span></span></p>
+                <p className="flex gap-2.5"><BookOpen className="mt-0.5 size-[18px] shrink-0 text-green-ink" /><span><b>{t("reference")}</b><br /><span className="text-ink-2">{t("ec_ref_d")}</span></span></p>
               </> : <p className="text-ink-2">{t("ec_no_tools")}</p>}
             </CardContent>
           </Card>

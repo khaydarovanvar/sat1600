@@ -48,7 +48,7 @@ export default function Subscription() {
         </Card>
         <Card className="grid gap-3 p-5">
           <div>
-            <div className="flex items-center justify-between gap-2 text-sm"><span className="flex items-center gap-2 font-semibold"><ClipboardList className="size-4 text-green" />{t("sb_f_mock")}</span><b>{t("sb_used", { n: mocksMonth, m: lim })}</b></div>
+            <div className="flex items-center justify-between gap-2 text-sm"><span className="flex items-center gap-2 font-semibold"><ClipboardList className="size-4 text-green-ink" />{t("sb_f_mock")}</span><b>{t("sb_used", { n: mocksMonth, m: lim })}</b></div>
             <Bar className="mt-1.5" value={mocksMonth / lim} tone={mocksMonth >= lim ? "warn" : "green"} />
           </div>
           <div>
@@ -148,7 +148,7 @@ export default function Subscription() {
           </DialogHeader>
           {up && (
             <ul className="grid gap-2 text-sm">
-              {ROWS.map(([k, ...v]) => <li key={k} className="flex items-start gap-2"><Check className="mt-0.5 size-4 shrink-0 text-green" /><span><b>{t(k)}:</b> {v[PLANS.indexOf(up)] === "-" ? t("sb_none") : t(v[PLANS.indexOf(up)])}</span></li>)}
+              {ROWS.map(([k, ...v]) => <li key={k} className="flex items-start gap-2"><Check className="mt-0.5 size-4 shrink-0 text-green-ink" /><span><b>{t(k)}:</b> {v[PLANS.indexOf(up)] === "-" ? t("sb_none") : t(v[PLANS.indexOf(up)])}</span></li>)}
             </ul>
           )}
           <Note>{t("sb_checkout_note")}</Note>

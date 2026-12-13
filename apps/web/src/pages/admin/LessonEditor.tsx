@@ -111,7 +111,7 @@ export default function LessonEditor() {
           <ol className="grid max-h-[560px] grid-cols-[minmax(0,1fr)] gap-1 overflow-y-auto p-0.5">{d.blocks.map((x, i) => { const I = ICON[x.kind]; return (
             <li key={x.id}><button type="button" onClick={() => setSel(i)} aria-current={i === sel}
               className={cn("flex w-full items-center gap-2 rounded-lg border px-2.5 py-2 text-left text-sm", i === sel ? "border-green bg-mint" : "border-transparent hover:bg-canvas")}>
-              <I className="size-4 shrink-0 text-green" /><span className="min-w-0 flex-1"><small className="block text-xs font-semibold text-ink-2">{t("le_k_" + x.kind)}</small><span className="block truncate">{blockLabel(x)}</span></span>
+              <I className="size-4 shrink-0 text-green-ink" /><span className="min-w-0 flex-1"><small className="block text-xs font-semibold text-ink-2">{t("le_k_" + x.kind)}</small><span className="block truncate">{blockLabel(x)}</span></span>
               {missing(x) && <Circle className="size-3 shrink-0 fill-err text-err" aria-label={t("le_needs_work")} />}</button></li>); })}</ol>
           {!d.blocks.length && <p className="py-6 text-center text-sm text-ink-2">{t("le_no_blocks")}</p>}
         </CardContent></Card>
@@ -127,10 +127,10 @@ export default function LessonEditor() {
             {b.kind === "video" && <div className="grid gap-1.5"><Label>{t("le_video")}</Label>
               <Select value={b.ref || ""} disabled={ro} onValueChange={(x) => setB(sel, { ref: x })}><SelectTrigger aria-label={t("le_video")}><SelectValue placeholder={t("le_pick_video")} /></SelectTrigger>
                 <SelectContent>{[...vids].map((v) => <SelectItem key={v} value={v}>{v}</SelectItem>)}</SelectContent></Select>
-              <Link to="/admin/videos" className="text-sm font-semibold text-green hover:underline"><Clapperboard className="mr-1 inline size-4" />{t("le_manage_videos")}</Link></div>}
+              <Link to="/admin/videos" className="text-sm font-semibold text-green-ink hover:underline"><Clapperboard className="mr-1 inline size-4" />{t("le_manage_videos")}</Link></div>}
             {b.kind === "question" && <div className="grid gap-1.5"><Label htmlFor="lq">{t("le_question")}</Label>
               <Input id="lq" className="font-mono" value={b.ref || ""} disabled={ro} onChange={(e) => setB(sel, { ref: e.target.value.trim() })} aria-invalid={!qs.has(b.ref || "")} />
-              {qs.has(b.ref || "") ? <Link to={`/admin/questions/${b.ref}`} className="text-sm font-semibold text-green hover:underline">{t("le_open_q", { id: b.ref })}</Link> : <small className="text-err">{t("le_q_bad")}</small>}</div>}
+              {qs.has(b.ref || "") ? <Link to={`/admin/questions/${b.ref}`} className="text-sm font-semibold text-green-ink hover:underline">{t("le_open_q", { id: b.ref })}</Link> : <small className="text-err">{t("le_q_bad")}</small>}</div>}
             {b.kind === "resource" && <><div className="grid gap-1.5"><Label htmlFor="lurl">{t("le_url")}</Label>
               <Input id="lurl" type="url" value={b.url || ""} disabled={ro} onChange={(e) => setB(sel, { url: e.target.value.trim() })} />
               {!/^https:\/\/[^\s/]+\.[^\s]+$/.test(b.url || "") && <small className="text-err">{t("le_url_bad")}</small>}</div>
@@ -145,15 +145,15 @@ export default function LessonEditor() {
         <Card className="min-w-0"><CardHeader><CardTitle>{t("le_preview", { l: loc.toUpperCase() })}</CardTitle></CardHeader><CardContent>
           <article className="grid max-h-[560px] gap-3 overflow-y-auto text-[15px]">
             <h2 className="text-xl font-extrabold">{d.title[loc] || <span className="text-err">{t("le_no_title")}</span>}</h2>
-            {d.blocks.some((x) => x.kind === "objective") && <ul className="grid gap-1 rounded-xl bg-mint p-3 text-sm">{d.blocks.filter((x) => x.kind === "objective").map((x) => <li key={x.id} className="flex gap-2"><CheckCircle2 className="mt-0.5 size-4 shrink-0 text-green" /><SafeMathText text={x.text?.[loc] || "…"} /></li>)}</ul>}
+            {d.blocks.some((x) => x.kind === "objective") && <ul className="grid gap-1 rounded-xl bg-mint p-3 text-sm">{d.blocks.filter((x) => x.kind === "objective").map((x) => <li key={x.id} className="flex gap-2"><CheckCircle2 className="mt-0.5 size-4 shrink-0 text-green-ink" /><SafeMathText text={x.text?.[loc] || "…"} /></li>)}</ul>}
             {d.blocks.filter((x) => x.kind !== "objective").map((x) => (
               <div key={x.id} className={cn(d.blocks[sel]?.id === x.id && "rounded-lg outline outline-2 outline-offset-4 outline-green/40")}>
                 {x.kind === "text" && <SafeMathText text={x.text?.[loc] || "…"} as="p" />}
                 {x.kind === "equation" && <SafeMathText text={`\\(${x.tex || ""}\\)`} as="div" className="text-center text-lg" />}
                 {x.kind === "example" && <div className="rounded-xl border border-line p-3"><SafeMathText text={x.problem || "…"} as="p" className="font-semibold" /><SafeMathText text={x.solution?.[loc] || "…"} as="p" className="mt-1 text-sm text-ink-2" /></div>}
                 {x.kind === "video" && <p className="flex items-center gap-2 rounded-xl bg-deep p-4 text-white"><Film className="size-5" />{t("le_video_ph", { id: x.ref || "—" })}</p>}
-                {x.kind === "question" && <p className="flex items-center gap-2 rounded-xl border border-dashed border-line-2 p-3 text-sm"><FileQuestion className="size-4 text-green" />{t("le_q_ph", { id: x.ref || "—" })}</p>}
-                {x.kind === "resource" && <p className="flex items-center gap-2 text-sm font-semibold text-green"><Link2 className="size-4" />{x.text?.[loc] || x.url}</p>}
+                {x.kind === "question" && <p className="flex items-center gap-2 rounded-xl border border-dashed border-line-2 p-3 text-sm"><FileQuestion className="size-4 text-green-ink" />{t("le_q_ph", { id: x.ref || "—" })}</p>}
+                {x.kind === "resource" && <p className="flex items-center gap-2 text-sm font-semibold text-green-ink"><Link2 className="size-4" />{x.text?.[loc] || x.url}</p>}
               </div>))}
           </article>
         </CardContent></Card>
@@ -161,7 +161,7 @@ export default function LessonEditor() {
 
       <div className="grid min-w-0 gap-4 lg:grid-cols-3">
         <Card><CardHeader><CardTitle>{t("qe_checks")}</CardTitle></CardHeader><CardContent className="grid gap-2 text-sm">
-          {(Object.entries(ck) as [string, boolean][]).map(([k, ok]) => <p key={k} className="flex items-center gap-2">{ok ? <CheckCircle2 className="size-4 shrink-0 text-green" /> : <Circle className="size-4 shrink-0 text-err" />}<span className={cn(!ok && "font-semibold")}>{t("le_c_" + k)}</span></p>)}
+          {(Object.entries(ck) as [string, boolean][]).map(([k, ok]) => <p key={k} className="flex items-center gap-2">{ok ? <CheckCircle2 className="size-4 shrink-0 text-green-ink" /> : <Circle className="size-4 shrink-0 text-err" />}<span className={cn(!ok && "font-semibold")}>{t("le_c_" + k)}</span></p>)}
         </CardContent></Card>
         {!ro && <Card><CardHeader><CardTitle>{t("le_versions_t")}</CardTitle></CardHeader><CardContent className="grid gap-2">
           <Button variant="outline" onClick={() => version("draft")}><History />{t("le_save_ver")}</Button>

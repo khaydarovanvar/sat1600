@@ -45,7 +45,7 @@ export function Runner({ items, minutes, title, side, onDone, onLeave, leaveText
     <div className="grid gap-4">
       <Card className="flex flex-wrap items-center gap-3 p-3 sm:px-4">
         <b className="min-w-0 flex-1 truncate font-display">{title}</b>
-        <span className={cn("flex items-center gap-1.5 font-bold tabular-nums", left < 60 && "text-err")} aria-live="off"><Timer className="size-[18px] text-green" />{mmss(left)}</span>
+        <span className={cn("flex items-center gap-1.5 font-bold tabular-nums", left < 60 && "text-err")} aria-live="off"><Timer className="size-[18px] text-green-ink" />{mmss(left)}</span>
         {q.sub === "math" && (
           <Popover><PopoverTrigger asChild><Button variant="outline" size="sm"><CalcIcon />{t("calc")}</Button></PopoverTrigger>
             <PopoverContent align="end" className="w-[min(calc(100vw-24px),560px)] p-2"><DesmosCalc id="practice-game" compact className="h-[min(440px,60vh)]" fallback={<Calculator />} /></PopoverContent></Popover>
@@ -69,7 +69,7 @@ export function Runner({ items, minutes, title, side, onDone, onLeave, leaveText
             <div className="mt-2 grid grid-cols-5 gap-1.5">
               {items.map((id, k) => (
                 <button key={id} type="button" onClick={() => go(k)} aria-label={t("gm_q_of", { i: k + 1, n: items.length })} aria-current={k === i ? "step" : undefined}
-                  className={cn("h-9 rounded-lg border text-sm font-bold", k === i ? "border-green ring-2 ring-green/30" : "border-line", ans[id] != null ? "bg-green text-white" : "bg-white")}>{k + 1}</button>
+                  className={cn("h-9 rounded-lg border text-sm font-bold", k === i ? "border-green ring-2 ring-green/30" : "border-line", ans[id] != null ? "bg-green text-white" : "bg-surface")}>{k + 1}</button>
               ))}
             </div>
             <Button className="mt-3 w-full" variant="outline" onClick={() => (answered < items.length ? setConfirm("finish") : finish())}><Flag />{t("gm_finish")}</Button>
@@ -104,7 +104,7 @@ export function ReviewList({ items, ans }: { items: string[]; ans: Record<string
             <button type="button" aria-expanded={open === id} onClick={() => setOpen(open === id ? null : id)} className="flex w-full items-center gap-3 p-4 text-left">
               <span className={cn("grid size-8 shrink-0 place-items-center rounded-full text-sm font-bold text-white", ok ? "bg-green" : blank ? "bg-ink-2" : "bg-err")}>{k + 1}</span>
               <span className="min-w-0 flex-1 truncate text-sm">{q.stem.replace(/\\\(|\\\)|<[^>]+>|\\[a-z]+/g, "")}</span>
-              <span className={cn("text-xs font-bold", ok ? "text-green" : blank ? "text-ink-2" : "text-err")}>{t(ok ? "correct" : blank ? "gm_blank" : "incorrect")}</span>
+              <span className={cn("text-xs font-bold", ok ? "text-green-ink" : blank ? "text-ink-2" : "text-err")}>{t(ok ? "correct" : blank ? "gm_blank" : "incorrect")}</span>
             </button>
             {open === id && <ReviewBody q={q} v={ans[id]} />}
           </Card>

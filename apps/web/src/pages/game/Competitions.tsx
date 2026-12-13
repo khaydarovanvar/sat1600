@@ -89,12 +89,12 @@ export default function Competitions() {
 
   const meta = (c: Comp) => (
     <ul className="grid grid-cols-2 gap-x-3 gap-y-1.5 text-sm">
-      <li className="flex items-center gap-1.5"><BookOpen className="size-4 shrink-0 text-green" aria-hidden />{subName(c.sub)}</li>
-      <li className="flex items-center gap-1.5"><ClipboardList className="size-4 shrink-0 text-green" aria-hidden />{t("cmp_q", { n: c.q })}</li>
-      <li className="flex items-center gap-1.5"><Clock className="size-4 shrink-0 text-green" aria-hidden />{t("cmp_min", { n: c.min })}</li>
-      <li className="flex items-center gap-1.5"><Sparkles className="size-4 shrink-0 text-green" aria-hidden />{t("cmp_d_" + c.diff)}</li>
-      <li className="flex items-center gap-1.5">{c.fmt === "team" ? <Users className="size-4 shrink-0 text-green" aria-hidden /> : <UserRound className="size-4 shrink-0 text-green" aria-hidden />}{c.fmt === "team" ? t("cmp_team_of", { a: c.teamSize![0], b: c.teamSize![1] }) : t("cmp_individual")}</li>
-      <li className="flex items-center gap-1.5"><CalendarDays className="size-4 shrink-0 text-green" aria-hidden />{date(c.start, { month: "short", day: "numeric", year: "numeric" })}</li>
+      <li className="flex items-center gap-1.5"><BookOpen className="size-4 shrink-0 text-green-ink" aria-hidden />{subName(c.sub)}</li>
+      <li className="flex items-center gap-1.5"><ClipboardList className="size-4 shrink-0 text-green-ink" aria-hidden />{t("cmp_q", { n: c.q })}</li>
+      <li className="flex items-center gap-1.5"><Clock className="size-4 shrink-0 text-green-ink" aria-hidden />{t("cmp_min", { n: c.min })}</li>
+      <li className="flex items-center gap-1.5"><Sparkles className="size-4 shrink-0 text-green-ink" aria-hidden />{t("cmp_d_" + c.diff)}</li>
+      <li className="flex items-center gap-1.5">{c.fmt === "team" ? <Users className="size-4 shrink-0 text-green-ink" aria-hidden /> : <UserRound className="size-4 shrink-0 text-green-ink" aria-hidden />}{c.fmt === "team" ? t("cmp_team_of", { a: c.teamSize![0], b: c.teamSize![1] }) : t("cmp_individual")}</li>
+      <li className="flex items-center gap-1.5"><CalendarDays className="size-4 shrink-0 text-green-ink" aria-hidden />{date(c.start, { month: "short", day: "numeric", year: "numeric" })}</li>
     </ul>
   );
   const card = (c: Comp) => (
@@ -109,7 +109,7 @@ export default function Competitions() {
   );
   const badge = (c: Comp) => {
     const s = st(c);
-    return <span className={cn("inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[11px] font-bold", s === "live" ? "bg-[#FDEEEC] text-err" : s === "upcoming" ? "bg-mint text-green" : "bg-[#EEF2EF] text-ink-2")}>
+    return <span className={cn("inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[11px] font-bold", s === "live" ? "bg-err-bg text-err" : s === "upcoming" ? "bg-mint text-green-ink" : "bg-chip text-ink-2")}>
       {s === "live" && <span className="size-1.5 rounded-full bg-err" aria-hidden />}{t("cmp_s_" + s)}</span>;
   };
 
@@ -128,7 +128,7 @@ export default function Competitions() {
           <HeroStat icon={<CheckCircle2 />} label={t("cmp_completed")} value={num(myDone.length)} sub={t("cmp_completed_you")} />
         </>} />
 
-      <div className="flex items-start gap-2.5 rounded-xl border border-mint-2 bg-mint px-4 py-3 text-sm"><Info className="mt-0.5 size-4 shrink-0 text-green" aria-hidden /><span>{t("cmp_note")}</span></div>
+      <div className="flex items-start gap-2.5 rounded-xl border border-mint-2 bg-mint px-4 py-3 text-sm"><Info className="mt-0.5 size-4 shrink-0 text-green-ink" aria-hidden /><span>{t("cmp_note")}</span></div>
 
       <Card className="grid gap-4 p-4 sm:p-5">
         <div role="tablist" aria-label={t("cmp_t")} className="flex flex-wrap gap-1.5 border-b border-line pb-3">
@@ -143,7 +143,7 @@ export default function Competitions() {
             <Input value={q} onChange={(e) => setQ(e.target.value)} placeholder={t("cmp_search")} className="pl-9" /></label>
           {([["cmp_f_sub", fSub, setFSub, ["any", "math", "rw", "both"]], ["cmp_f_type", fType, setFType, ["any", "individual", "team"]], ["cmp_f_diff", fDiff, setFDiff, ["any", "mixed", "advanced"]], ["cmp_f_date", fDate, setFDate, ["any", "week", "month", "past"]]] as const).map(([k, v, set, opts]) => (
             <label key={k} className="grid min-w-0 gap-1 text-xs font-semibold text-ink-2">{t(k)}
-              <select value={v} onChange={(e) => set(e.target.value)} className="h-11 w-full min-w-0 rounded-xl border border-line-2 bg-white px-3 text-sm font-normal text-ink">
+              <select value={v} onChange={(e) => set(e.target.value)} className="h-11 w-full min-w-0 rounded-xl border border-line-2 bg-surface px-3 text-sm font-normal text-ink">
                 {opts.map((o) => <option key={o} value={o}>{t(`${k}_${o}`)}</option>)}
               </select></label>
           ))}
@@ -199,7 +199,7 @@ export default function Competitions() {
             {live.filter((c) => !c.featured).map((c) => {
               const done = doneFor(S, c);
               return (
-                <Card key={c.id} className="flex flex-col gap-4 border-2 border-[#F4C7C2] p-5 md:flex-row md:items-center">
+                <Card key={c.id} className="flex flex-col gap-4 border-2 border-err-line p-5 md:flex-row md:items-center">
                   <Art c={c} className="h-24 shrink-0 md:w-28" />
                   <div className="min-w-0 flex-1">
                     <div className="flex flex-wrap items-center gap-2">{badge(c)}<b className="font-display text-lg">{l3(c.title)}</b></div>
@@ -237,8 +237,8 @@ export default function Competitions() {
                             <td className="px-5 py-3 font-semibold">{l3(c.title)}</td>
                             <td className="py-3">{subName(c.sub)}</td>
                             <td className="py-3 text-ink-2">{date(d ? d.at : c.start, { month: "short", day: "numeric" })}</td>
-                            <td className="py-3"><span className="rounded-full bg-mint px-2.5 py-0.5 text-xs font-bold text-green">{t("cmp_registered")}</span></td>
-                            <td className="py-3"><span className={cn("rounded-full px-2.5 py-0.5 text-xs font-bold", status === "done" ? "bg-[#FDF3DC] text-[#8A6410]" : status === "live" ? "bg-[#FDEEEC] text-err" : "bg-[#EEF2EF] text-ink-2")}>{t("cmp_st_" + status)}</span></td>
+                            <td className="py-3"><span className="rounded-full bg-mint px-2.5 py-0.5 text-xs font-bold text-green-ink">{t("cmp_registered")}</span></td>
+                            <td className="py-3"><span className={cn("rounded-full px-2.5 py-0.5 text-xs font-bold", status === "done" ? "bg-gold-bg text-gold-ink" : status === "live" ? "bg-err-bg text-err" : "bg-chip text-ink-2")}>{t("cmp_st_" + status)}</span></td>
                             <td className="px-5 py-3 text-right">
                               <span className="inline-flex flex-wrap justify-end gap-1.5">
                                 {d ? <Button size="sm" variant="outline" asChild><Link to={`/competitions/result?key=${encodeURIComponent(resultKey(c, d.at))}`}>{t("cmp_view_res")}</Link></Button>
@@ -272,7 +272,7 @@ export default function Competitions() {
                             <div key={k} className="rounded-xl bg-canvas p-2.5"><dt className="text-[11px] text-ink-2">{t(k)}</dt><dd className="font-display font-extrabold">{v}</dd></div>
                           ))}
                         </dl>
-                        <p className="mt-3 flex items-center gap-1.5 text-xs font-semibold text-[#8A6410]"><Medal className="size-4 text-gold" aria-hidden />{t("cmp_cert_ready")}{r.sample && <SampleTag className="ml-1" />}</p>
+                        <p className="mt-3 flex items-center gap-1.5 text-xs font-semibold text-gold-ink"><Medal className="size-4 text-gold" aria-hidden />{t("cmp_cert_ready")}{r.sample && <SampleTag className="ml-1" />}</p>
                         <div className="mt-4 flex flex-wrap gap-2">
                           {r.items.length ? <Button size="sm" variant="outline" asChild><Link to={`/competitions/result?key=${c.id}`}>{t("cmp_view_res")}</Link></Button> : null}
                           <Button size="sm" onClick={() => cert(r)}><Download />{t("cmp_cert_dl")}</Button>
@@ -285,14 +285,14 @@ export default function Competitions() {
             </div>
           </section>
 
-          <section className="relative overflow-hidden rounded-[24px] border border-[#EFD38A] bg-[linear-gradient(120deg,#FFFBF0,#FFFFFF)] p-6 sm:p-8">
+          <section className="relative overflow-hidden rounded-[24px] border border-warn-line bg-[linear-gradient(120deg,rgb(var(--c-gold-bg)),rgb(var(--c-surface)))] p-6 sm:p-8">
             <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_240px]">
               <div>
                 <h2 className="font-display text-[22px] font-extrabold">{t("cmp_rewards_t")}</h2>
                 <p className="mt-1 text-sm text-ink-2">{t("cmp_rewards_d")}</p>
                 <ul className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
                   {([["cert", <FileText />, true], ["xp", <Zap />, true], ["trophy", <Trophy />, false], ["medal", <Medal />, false], ["outfit", <Gift />, false], ["deco", <Award />, false]] as const).map(([k, icon, now]) => (
-                    <li key={k} className="flex items-start gap-3 rounded-xl border border-line bg-white p-3">
+                    <li key={k} className="flex items-start gap-3 rounded-xl border border-line bg-surface p-3">
                       <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-[linear-gradient(135deg,#F7D774,#C58B12)] text-white [&_svg]:size-5">{icon}</span>
                       <span className="min-w-0"><b className="block text-sm">{t("cmp_rw_" + k)}</b><span className="text-xs text-ink-2">{now ? t("cmp_rw_now") : t("soon")}</span></span>
                     </li>
@@ -307,7 +307,7 @@ export default function Competitions() {
             <SectionHead title={t("cmp_how_t")} right={<Button variant="link" className="h-auto p-0" onClick={() => setRules(true)}><ShieldCheck />{t("cmp_rules")}</Button>} />
             <ol className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
               {[1, 2, 3, 4].map((k) => (
-                <li key={k} className="rounded-2xl border border-line bg-white p-5 shadow-card">
+                <li key={k} className="rounded-2xl border border-line bg-surface p-5 shadow-card">
                   <span className="font-display text-3xl font-extrabold text-green/30">0{k}</span>
                   <b className="mt-1 block font-display text-lg">{t("cmp_how_" + k)}</b>
                   <p className="mt-1 text-sm text-ink-2">{t("cmp_how_" + k + "_d")}</p>

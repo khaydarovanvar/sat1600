@@ -75,7 +75,7 @@ export default function MistakeIntel() {
                   <p className="line-clamp-2 text-sm text-ink-2"><MathText text={strip(m.q.stem)} /></p>
                   <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-sm">
                     <span className="flex items-center gap-1"><XCircle className="size-4 text-err" />{t("your_ans")}: <b>{LETTERS[m.ch]}</b></span>
-                    <span className="flex items-center gap-1"><CheckCircle2 className="size-4 text-green" />{t("qr_correct")}: <b>{LETTERS[m.q.answer]}</b></span>
+                    <span className="flex items-center gap-1"><CheckCircle2 className="size-4 text-green-ink" />{t("qr_correct")}: <b>{LETTERS[m.q.answer]}</b></span>
                     {m.ms > 0 && <span className="text-ink-2">{t("mi_time", { t: fmtClock(m.ms / 1000) })}</span>}
                     <span className="flex-1" />
                     <Select value={m.cat} onValueChange={(v) => setMistakeCat(E, m.qid, v as MistakeCat)}>
@@ -103,7 +103,7 @@ export default function MistakeIntel() {
             </CardContent></Card>
             <Card className="min-w-0"><CardHeader><CardTitle>{t("mi_repeat")}</CardTitle></CardHeader><CardContent>
               {list.filter((m) => m.times > 1).length ? <ul className="grid gap-2 text-sm">{list.filter((m) => m.times > 1).slice(0, 6).map((m) => (
-                <li key={m.qid} className="flex items-center gap-2"><Badge variant="warn">{m.times}×</Badge><span className="min-w-0 flex-1 truncate">{SKILL[m.q.skill]?.name}</span><Link to={`/solution?q=${m.qid}`} className="font-semibold text-green hover:underline">{t("an_review")}</Link></li>))}</ul>
+                <li key={m.qid} className="flex items-center gap-2"><Badge variant="warn">{m.times}×</Badge><span className="min-w-0 flex-1 truncate">{SKILL[m.q.skill]?.name}</span><Link to={`/solution?q=${m.qid}`} className="font-semibold text-green-ink hover:underline">{t("an_review")}</Link></li>))}</ul>
                 : <p className="text-sm text-ink-2">{t("mi_repeat_none")}</p>}
             </CardContent></Card>
           </TabsContent>
@@ -112,7 +112,7 @@ export default function MistakeIntel() {
             <Card className="min-w-0"><CardHeader><CardTitle>{t("mi_top")}</CardTitle></CardHeader><CardContent>
               {bySkill.length ? <ul className="grid gap-2">{bySkill.map(([s, n]) => (
                 <li key={s} className="flex flex-wrap items-center gap-3 rounded-xl border border-line px-4 py-3 text-sm">
-                  <span className="grid size-9 place-items-center rounded-lg bg-mint text-green"><Target className="size-4" /></span>
+                  <span className="grid size-9 place-items-center rounded-lg bg-mint text-green-ink"><Target className="size-4" /></span>
                   <span className="min-w-0 flex-1"><b>{SKILL[s]?.name}</b><small className="block text-xs text-ink-2">{t("d_" + SKILL[s]?.dom)}</small></span>
                   <Badge variant="err">{t("mi_n_mistakes", { n })}</Badge>
                   <Button variant="outline" size="sm" asChild><Link to={`/ai-practice?skills=${s}&sub=${SKILL[s]?.sub}`}>{t("nav_practice")}<ArrowRight /></Link></Button>
@@ -123,7 +123,7 @@ export default function MistakeIntel() {
           <TabsContent value="plan" className="mt-4 grid gap-4">
             {top3.length > 0 && (
               <Card className="flex flex-wrap items-center gap-4 border-green/30 bg-mint/40 p-5">
-                <BarChart3 className="size-8 text-green" />
+                <BarChart3 className="size-8 text-green-ink" />
                 <p className="min-w-0 flex-1 text-sm"><b>{t("mi_insight_l")}</b> {t("mi_insight", { p: pct(topShare), n: top3.length, s: top3.map(([s]) => SKILL[s]?.name).join(", ") })}</p>
                 <Button asChild><Link to={`/ai-practice?skills=${top3.map(([s]) => s).join(",")}&sub=both`}>{t("mi_create_plan")}<ArrowRight /></Link></Button>
               </Card>

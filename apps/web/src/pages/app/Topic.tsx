@@ -61,10 +61,10 @@ export default function Topic() {
                   <span className="absolute bottom-4 right-4 grid size-14 place-items-center rounded-full bg-green shadow-lift [&_svg]:size-6"><Play fill="currentColor" /></span>
                 </Link>
               ) : (
-                <div className="grid aspect-video place-content-center justify-items-center gap-2 rounded-2xl bg-mint text-green"><Video className="size-8" /><small className="font-semibold">{t("coming")}</small></div>
+                <div className="grid aspect-video place-content-center justify-items-center gap-2 rounded-2xl bg-mint text-green-ink"><Video className="size-8" /><small className="font-semibold">{t("coming")}</small></div>
               )}
               <div><h2 className="font-display text-lg font-bold">{t("learn_what")}</h2>
-                <ul className="mt-3 grid gap-2.5">{obj.map((o, i) => <li key={i} className="flex gap-2.5 text-sm"><CheckCircle2 className="mt-0.5 size-[18px] shrink-0 text-green" />{l3(o)}</li>)}</ul></div>
+                <ul className="mt-3 grid gap-2.5">{obj.map((o, i) => <li key={i} className="flex gap-2.5 text-sm"><CheckCircle2 className="mt-0.5 size-[18px] shrink-0 text-green-ink" />{l3(o)}</li>)}</ul></div>
             </div>
             <div className="mt-6 grid gap-4 border-t border-line pt-5 sm:grid-cols-2 xl:grid-cols-4">
               {[[<Video />, av.length, "vid_lessons"], [<HelpCircle />, qs.length, "prac_qs"], [<Clock />, tot ? fmtD(tot) : "–", "tot_dur"]].map(([ic, v, k]) => (
@@ -101,14 +101,14 @@ export default function Topic() {
         <TabsContent value="rs" className="mt-5">
           <Card className="grid gap-2.5 p-5">
             {sumLesson && <LinkRow icon={<FileText />} title={t("summary")} onClick={() => setSumOpen(true)} />}
-            <div aria-disabled className="flex items-center gap-3 rounded-xl border border-line px-3.5 py-3 text-sm opacity-60"><Download className="size-[18px] text-green" /><span><b className="block">{t("worksheet")}</b><small className="text-ink-2">{t("coming")}</small></span></div>
+            <div aria-disabled className="flex items-center gap-3 rounded-xl border border-line px-3.5 py-3 text-sm opacity-60"><Download className="size-[18px] text-green-ink" /><span><b className="block">{t("worksheet")}</b><small className="text-ink-2">{t("coming")}</small></span></div>
           </Card>
         </TabsContent>
       </Tabs>
       <Dialog open={sumOpen} onOpenChange={setSumOpen}>
         <DialogContent>
           <DialogHeader><DialogTitle>{t("summary")}</DialogTitle></DialogHeader>
-          <ul className="grid gap-2.5">{sumLesson?.slides?.map((s, i) => <li key={i} className="flex gap-2.5 text-sm"><CheckCircle2 className="mt-0.5 size-[18px] shrink-0 text-green" />{l3(s.cap)}</li>)}</ul>
+          <ul className="grid gap-2.5">{sumLesson?.slides?.map((s, i) => <li key={i} className="flex gap-2.5 text-sm"><CheckCircle2 className="mt-0.5 size-[18px] shrink-0 text-green-ink" />{l3(s.cap)}</li>)}</ul>
           <DialogFooter><Button onClick={() => setSumOpen(false)}>{t("close")}</Button></DialogFooter>
         </DialogContent>
       </Dialog>

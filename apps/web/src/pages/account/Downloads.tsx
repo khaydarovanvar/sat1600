@@ -36,12 +36,12 @@ export default function Downloads() {
     const s = r.s;
     if (!s) return <span className="flex items-center gap-1.5 text-ink-2"><CircleDashed className="size-4" />{t("dl_s_none")}</span>;
     if (s.st === "done") return upd[r.id] ? <span className="flex items-center gap-1.5 font-semibold text-warn-ink"><Download className="size-4" />{t("dl_s_upd")}</span>
-      : <span className="flex items-center gap-1.5 font-semibold text-green"><CheckCircle2 className="size-4" />{t("dl_s_done")}</span>;
+      : <span className="flex items-center gap-1.5 font-semibold text-green-ink"><CheckCircle2 className="size-4" />{t("dl_s_done")}</span>;
     if (s.st === "failed") return <span className="flex items-center gap-1.5 font-semibold text-err"><XCircle className="size-4" />{t("dl_s_fail")}{s.err && <small className="font-normal">· {t("dl_e_" + s.err, { defaultValue: t("dl_e_other") })}</small>}</span>;
     const p = s.total ? (s.n || 0) / s.total : 0;
     return (
       <div className="min-w-[150px]">
-        <span className="flex items-center gap-1.5 font-semibold">{s.st === "paused" ? <Pause className="size-4 text-gold" /> : s.st === "queued" ? <ListOrdered className="size-4 text-ink-2" /> : <Loader2 className="size-4 animate-spin text-green" />}
+        <span className="flex items-center gap-1.5 font-semibold">{s.st === "paused" ? <Pause className="size-4 text-gold" /> : s.st === "queued" ? <ListOrdered className="size-4 text-ink-2" /> : <Loader2 className="size-4 animate-spin text-green-ink" />}
           {t("dl_s_" + s.st)}{s.st !== "queued" && ` ${Math.round(p * 100)}%`}</span>
         <Bar className="mt-1" value={p} tone={s.st === "paused" ? "warn" : "green"} />
       </div>
@@ -65,7 +65,7 @@ export default function Downloads() {
         <StatCard icon={<HardDrive />} label={t("dl_used")} value={fmtBytes(used)} sub={st?.quota ? t("dl_used_d", { u: fmtBytes(st.usage), q: fmtBytes(st.quota) }) : undefined} />
         <StatCard icon={<Download />} label={t("dl_items")} value={done.length} sub={t("dl_items_d", { n: PACKS.length })} />
         <StatCard icon={<ListOrdered />} label={t("dl_queued")} value={queued} />
-        <StatCard icon={on ? <Wifi /> : <WifiOff />} label={t("dl_sync")} value={<span className={on ? "text-green" : "text-err"}>{t(on ? "ol_online" : "ol_offline")}</span>}
+        <StatCard icon={on ? <Wifi /> : <WifiOff />} label={t("dl_sync")} value={<span className={on ? "text-green-ink" : "text-err"}>{t(on ? "ol_online" : "ol_offline")}</span>}
           sub={t("ol_last", { d: ls ? date(ls, { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" }) : t("ol_never") })} />
       </div>
       <Tabs value={tab} onValueChange={setTab}>

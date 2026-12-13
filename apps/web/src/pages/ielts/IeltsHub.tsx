@@ -38,8 +38,8 @@ function Hub() {
         {SK.map(({ k, I }) => {
           const ls = IELTS_LESSONS.filter((l) => l.skill === k), d = ls.filter((l) => read[l.id]).length;
           return (
-            <button key={k} onClick={() => setSp(skill === k ? {} : { skill: k }, { replace: true })} aria-pressed={skill === k} className={cn("grid gap-2 rounded-2xl border bg-white p-4 text-left shadow-card transition-colors", skill === k ? "border-green ring-2 ring-green/30" : "border-line hover:border-green/50")}>
-              <span className="flex items-center gap-2"><I className="size-5 text-green" /><b>{t("ie_sk_" + k)}</b></span>
+            <button key={k} onClick={() => setSp(skill === k ? {} : { skill: k }, { replace: true })} aria-pressed={skill === k} className={cn("grid gap-2 rounded-2xl border bg-surface p-4 text-left shadow-card transition-colors", skill === k ? "border-green ring-2 ring-green/30" : "border-line hover:border-green/50")}>
+              <span className="flex items-center gap-2"><I className="size-5 text-green-ink" /><b>{t("ie_sk_" + k)}</b></span>
               <Bar value={ls.length ? d / ls.length : 0} />
               <span className="text-xs text-ink-2">{t("ie_hub_n_of", { a: d, b: ls.length })}</span>
             </button>
@@ -50,14 +50,14 @@ function Hub() {
         {list.map((l) => {
           const S = SK.find((s) => s.k === l.skill)!;
           return (
-            <Link key={l.id} to={"/ielts/hub/" + l.id} className="flex items-start gap-3 rounded-2xl border border-line bg-white p-4 shadow-card hover:border-green/50">
-              <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-mint text-green"><S.I className="size-5" /></span>
+            <Link key={l.id} to={"/ielts/hub/" + l.id} className="flex items-start gap-3 rounded-2xl border border-line bg-surface p-4 shadow-card hover:border-green/50">
+              <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-mint text-green-ink"><S.I className="size-5" /></span>
               <div className="min-w-0 flex-1">
                 <b className="block">{l.title}</b>
                 <p className="mt-0.5 line-clamp-2 text-sm text-ink-2">{l.intro}</p>
                 <span className="mt-1.5 flex items-center gap-2 text-xs text-ink-2"><Clock className="size-3.5" />{t("ie_n_min", { n: l.minutes })} · {t("ie_sk_" + l.skill)}</span>
               </div>
-              {read[l.id] ? <CheckCircle2 className="size-5 shrink-0 text-green" aria-label={t("ie_hub_read")} /> : <Circle className="size-5 shrink-0 text-line" aria-label={t("ie_hub_unread")} />}
+              {read[l.id] ? <CheckCircle2 className="size-5 shrink-0 text-green-ink" aria-label={t("ie_hub_read")} /> : <Circle className="size-5 shrink-0 text-line" aria-label={t("ie_hub_unread")} />}
             </Link>
           );
         })}
@@ -87,7 +87,7 @@ function Lesson({ id }: { id: string }) {
         </CardHeader>
         <CardContent className="grid gap-4">
           <ul className="grid gap-2.5">
-            {l.points.map((p) => <li key={p} className="flex gap-2.5 text-[15.5px] leading-relaxed"><CheckCircle2 className="mt-0.5 size-5 shrink-0 text-green" />{p}</li>)}
+            {l.points.map((p) => <li key={p} className="flex gap-2.5 text-[15.5px] leading-relaxed"><CheckCircle2 className="mt-0.5 size-5 shrink-0 text-green-ink" />{p}</li>)}
           </ul>
           {l.example && <div className="rounded-xl bg-warn-bg p-4 text-[15px] leading-relaxed"><b className="mb-1 flex items-center gap-1.5"><Lightbulb className="size-4" />{t("ie_hub_example")}</b>{l.example}</div>}
           <p className="text-xs text-ink-2">{t("ie_hub_en_note")}</p>

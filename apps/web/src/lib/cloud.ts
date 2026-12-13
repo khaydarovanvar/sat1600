@@ -2,6 +2,7 @@ import { useSyncExternalStore } from "react";
 import { createClient, type Session, type SupabaseClient } from "@supabase/supabase-js";
 import { PREFIX, PROGRESS_KEYS } from "@sat1600/shared";
 import { applyPrefs, engine, kv, onKvChange } from "@/lib/store";
+import { applyTheme } from "@/lib/theme";
 import { currentLang, setLang } from "@/lib/i18n";
 import type { AdminRole, Lang } from "@sat1600/shared";
 
@@ -145,7 +146,7 @@ function applyRemote(rows: { key: string; value: unknown }[], keepLocal: string[
 function afterApply() {
   const l = kv.get<Lang | null>("lang", null);
   if (l && l !== currentLang()) setLang(l);
-  applyPrefs();
+  applyPrefs(); applyTheme();
   kv.set("lastsync", Date.now()); // also re-renders the app
 }
 

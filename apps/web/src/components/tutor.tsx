@@ -17,7 +17,7 @@ export function ContentIssue({ onReport }: { onReport?: () => void }) {
     <div className="rounded-xl border border-warn-line bg-warn-bg p-4 text-sm" role="status">
       <b className="flex items-center gap-2"><AlertTriangle className="size-4 text-gold" />{t("tu_issue_t")}</b>
       <p className="mt-1">{t("tu_issue_d")}</p>
-      {onReport && <button type="button" className="mt-2 font-semibold text-green hover:underline" onClick={onReport}>{t("hp_report")}</button>}
+      {onReport && <button type="button" className="mt-2 font-semibold text-green-ink hover:underline" onClick={onReport}>{t("hp_report")}</button>}
     </div>
   );
 }
@@ -31,7 +31,7 @@ export function Steps({ q }: { q: Question }) {
           <li key={k} className="flex gap-2.5"><span className="grid size-6 shrink-0 place-items-center rounded-full bg-green text-xs font-bold text-white">{k + 1}</span><MathText text={s} className="min-w-0" /></li>
         ))}
       </ol>
-      <p className="mt-3 flex items-start gap-2 rounded-xl bg-mint p-3"><CheckCircle2 className="mt-0.5 size-4 shrink-0 text-green" /><span><b>{t("final")}:</b> {LETTERS[q.answer]}) <MathText text={q.choices[q.answer]} /></span></p>
+      <p className="mt-3 flex items-start gap-2 rounded-xl bg-mint p-3"><CheckCircle2 className="mt-0.5 size-4 shrink-0 text-green-ink" /><span><b>{t("final")}:</b> {LETTERS[q.answer]}) <MathText text={q.choices[q.answer]} /></span></p>
     </>
   );
 }

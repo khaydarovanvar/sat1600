@@ -11,7 +11,7 @@ RadioGroup.displayName = RadioGroupPrimitive.Root.displayName;
 const RadioCard = React.forwardRef<React.ElementRef<typeof RadioGroupPrimitive.Item>, React.ComponentPropsWithoutRef<typeof RadioGroupPrimitive.Item>>(
   ({ className, children, ...props }, ref) => (
     <RadioGroupPrimitive.Item ref={ref}
-      className={cn("flex w-full min-w-0 items-center gap-3 rounded-xl border-[1.5px] border-line bg-white p-3.5 text-left transition-colors hover:border-green/60 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-green-soft/40 disabled:cursor-not-allowed disabled:opacity-60 data-[state=checked]:border-green data-[state=checked]:bg-mint", className)}
+      className={cn("flex w-full min-w-0 items-center gap-3 rounded-xl border-[1.5px] border-line bg-surface p-3.5 text-left transition-colors hover:border-green/60 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-green-soft/40 disabled:cursor-not-allowed disabled:opacity-60 data-[state=checked]:border-green data-[state=checked]:bg-mint", className)}
       {...props}>
       {children}
     </RadioGroupPrimitive.Item>

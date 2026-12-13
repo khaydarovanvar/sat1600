@@ -50,7 +50,7 @@ export default function MockTests() {
               <IconBox size="lg" tone={x.id === "rw" ? "purple" : "green"}>{x.icon}</IconBox>
               <div className="min-w-0 flex-1">
                 <div className="flex flex-wrap items-baseline justify-between gap-2"><h2 className="font-display text-[19px] font-bold">{t(x.n)}</h2><span className="text-sm text-ink-2">{t(x.d)}</span></div>
-                <div className="mt-2 flex flex-wrap gap-x-5 gap-y-1.5 text-sm [&_span]:flex [&_span]:items-center [&_span]:gap-1.5 [&_svg]:size-4 [&_svg]:text-green">
+                <div className="mt-2 flex flex-wrap gap-x-5 gap-y-1.5 text-sm [&_span]:flex [&_span]:items-center [&_span]:gap-1.5 [&_svg]:size-4 [&_svg]:text-green-ink">
                   <span><Clock />{hm(b.min)}</span><span><Layers />{t("modules_n", { n: b.mods })}</span><span><List />{t("questions_n", { n: b.q })}</span>
                   <span><Calculator />{t(x.id === "rw" ? "no_calc" : x.id === "math" ? "calc_ok" : "calc_math")}</span>
                 </div>
@@ -79,7 +79,7 @@ export default function MockTests() {
       <Dialog open={!!ins} onOpenChange={(o) => !o && setIns(null)}>
         <DialogContent>
           <DialogHeader><DialogTitle>{t("instr_t")}</DialogTitle><p className="font-bold">{ins && t(TESTS.find((x) => x.id === ins)!.n)}</p></DialogHeader>
-          <CheckList items={[[<Timer />, "instr1"], [<Shield />, "instr2"], [<CircleCheck />, "instr3"], [<Info />, "instr4"]].map(([ic, k2]) => ({ key: k2 as string, icon: <span className="text-green [&_svg]:size-[18px]">{ic}</span>, body: t(k2 as string) }))} />
+          <CheckList items={[[<Timer />, "instr1"], [<Shield />, "instr2"], [<CircleCheck />, "instr3"], [<Info />, "instr4"]].map(([ic, k2]) => ({ key: k2 as string, icon: <span className="text-green-ink [&_svg]:size-[18px]">{ic}</span>, body: t(k2 as string) }))} />
           <DialogFooter><Button variant="outline" onClick={() => setIns(null)}>{t("cancel")}</Button><Button onClick={() => nav(`/mock-test/${ins}?new=1`)}>{t("begin")}<ArrowRight /></Button></DialogFooter>
         </DialogContent>
       </Dialog>

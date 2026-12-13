@@ -16,7 +16,7 @@ export function DeviceChecks({ t: T }: { t: MockType }) {
         <li key={c.key} className="flex items-center gap-3 text-sm">
           <span className="text-ink-2 [&_svg]:size-[18px]" aria-hidden>{CK_ICON[c.key]}</span>
           <span className="flex-1">{t("ck_" + c.key)}</span>
-          <span className={cn("flex items-center gap-1.5 font-semibold", c.st === "ok" ? "text-green" : c.st === "warn" ? "text-warn-ink" : "text-err")}>
+          <span className={cn("flex items-center gap-1.5 font-semibold", c.st === "ok" ? "text-green-ink" : c.st === "warn" ? "text-warn-ink" : "text-err")}>
             {c.st === "ok" ? <CheckCircle2 className="size-4" /> : c.st === "warn" ? <AlertTriangle className="size-4" /> : <XCircle className="size-4" />}{t(c.v)}
           </span>
         </li>
@@ -31,7 +31,7 @@ export function RulesList() {
   return (
     <ul className="grid gap-4">
       {rows.map(([ic, h, d]) => (
-        <li key={h} className="flex gap-3"><span className="mt-0.5 text-green [&_svg]:size-5" aria-hidden>{ic}</span><div><b className="block text-sm">{t(h)}</b><p className="text-sm text-ink-2">{t(d)}</p></div></li>
+        <li key={h} className="flex gap-3"><span className="mt-0.5 text-green-ink [&_svg]:size-5" aria-hidden>{ic}</span><div><b className="block text-sm">{t(h)}</b><p className="text-sm text-ink-2">{t(d)}</p></div></li>
       ))}
     </ul>
   );

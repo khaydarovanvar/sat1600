@@ -30,14 +30,14 @@ export default function Results() {
   const imp = doms.filter((d) => d.acc < 0.7).sort((a, b) => a.acc - b.acc);
   const row = (d: (typeof doms)[number], ok: boolean) => ({
     key: d.id,
-    icon: ok ? <CheckCircle2 className="text-green" /> : <AlertCircle className="text-err" />,
+    icon: ok ? <CheckCircle2 className="text-green-ink" /> : <AlertCircle className="text-err" />,
     body: <><b>{t("d_" + d.id)}</b> — {t(ok ? "r_strong" : "r_needs")} ({pct(d.acc)}, {d.c}/{d.n}) <span className="text-xs text-ink-2">· {t("conf_" + confidence(d.n))}</span></>,
   });
   const recs = imp.slice(0, 3).map((d) => {
     const ws = E.weakSkills(DOM[d.id].sub).find((s) => s.dom === d.id) || SKILL[DOM[d.id].skills[0].id];
-    return { key: d.id, icon: <ArrowRight className="text-green" />, body: <TLink to={`/topic/${ws.id}`}>{t("r_rec_dom", { d: t("d_" + d.id), s: ws.name })}</TLink> };
+    return { key: d.id, icon: <ArrowRight className="text-green-ink" />, body: <TLink to={`/topic/${ws.id}`}>{t("r_rec_dom", { d: t("d_" + d.id), s: ws.name })}</TLink> };
   });
-  recs.push({ key: "plan", icon: <ArrowRight className="text-green" />, body: <TLink to="/planner">{t(imp.length ? "r_rec_plan" : "r_rec_ok")}</TLink> });
+  recs.push({ key: "plan", icon: <ArrowRight className="text-green-ink" />, body: <TLink to="/planner">{t(imp.length ? "r_rec_plan" : "r_rec_ok")}</TLink> });
 
   return (
     <>
@@ -48,7 +48,7 @@ export default function Results() {
             {t(one ? "r_est_sec" : "r_est")}
             <Tooltip><TooltipTrigger aria-label={t("est_tip")}><Info className="size-4" /></TooltipTrigger><TooltipContent className="max-w-xs">{t("est_tip")}</TooltipContent></Tooltip>
           </div>
-          <div className="mt-2 font-display text-[56px] font-extrabold leading-none text-deep">{big} <small className="text-xl font-bold text-ink-2">/ {one ? 800 : 1600}</small></div>
+          <div className="mt-2 font-display text-[56px] font-extrabold leading-none text-deep-ink">{big} <small className="text-xl font-bold text-ink-2">/ {one ? 800 : 1600}</small></div>
           <Bar className="mt-4 h-3" value={one ? (big - 200) / 600 : (big - 400) / 1200} />
           <p className="mt-3 text-xs text-ink-2">{t("r_basis", { n, m: METHOD })}</p>
         </Card>

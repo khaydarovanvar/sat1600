@@ -44,7 +44,7 @@ export function TeamAccess() {
       <CardContent className="grid gap-4 p-5">
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div className="min-w-0">
-            <h2 className="flex items-center gap-2 text-lg font-extrabold"><ShieldCheck className="size-5 text-green" />{t("tma_t")} <Badge>{t("tma_live")}</Badge></h2>
+            <h2 className="flex items-center gap-2 text-lg font-extrabold"><ShieldCheck className="size-5 text-green-ink" />{t("tma_t")} <Badge>{t("tma_live")}</Badge></h2>
             <p className="text-sm text-ink-2">{t("tma_d")}</p>
           </div>
           {manage && <Button variant="outline" size="sm" onClick={() => void load()}><RefreshCw />{t("tma_retry")}</Button>}
@@ -65,7 +65,7 @@ export function TeamAccess() {
           {list.map((m) => (
             <li key={m.user_id} className="flex flex-wrap items-center gap-3 p-3">
               <div className="min-w-0 flex-1">
-                <b className="block truncate">{m.name || who(m)}{m.user_id === session?.user.id && <span className="ml-2 text-xs font-semibold text-green">{t("tma_you")}</span>}</b>
+                <b className="block truncate">{m.name || who(m)}{m.user_id === session?.user.id && <span className="ml-2 text-xs font-semibold text-green-ink">{t("tma_you")}</span>}</b>
                 <span className="block truncate text-sm text-ink-2">{who(m)} · {t("tma_last")}: {m.last_sign_in ? date(new Date(m.last_sign_in).getTime()) : t("tma_never")}</span>
               </div>
               {editable(m)

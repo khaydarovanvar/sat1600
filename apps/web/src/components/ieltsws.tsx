@@ -21,7 +21,7 @@ export function TaskChart({ c, title }: { c: ChartData; title: string }) {
   const y = (v: number) => pt + (H - pb - pt) * (1 - v / top);
   const n = c.labels.length, band = (W - pl - 10) / n;
   return (
-    <figure className="rounded-xl border border-line bg-white p-3">
+    <figure className="rounded-xl border border-line bg-surface p-3">
       <figcaption className="text-sm font-bold">{title} <span className="font-normal text-ink-2">({c.unit})</span></figcaption>
       <svg viewBox={`0 0 ${W} ${H}`} className="mt-2 h-auto w-full text-[11px]" aria-hidden="true">
         {ticks.map((v, i) => { return (
@@ -43,7 +43,7 @@ export function TaskChart({ c, title }: { c: ChartData; title: string }) {
         {c.series.map((s, si) => <li key={s.name} className="flex items-center gap-1.5"><span className="size-3 rounded-sm" style={{ background: COLORS[si] }} />{s.name}</li>)}
       </ul>
       <details className="mt-2 text-sm">
-        <summary className="cursor-pointer font-semibold text-green">{t("ie_data_table")}</summary>
+        <summary className="cursor-pointer font-semibold text-green-ink">{t("ie_data_table")}</summary>
         <table className="mt-2 w-full text-left text-[13px]">
           <thead><tr><th className="py-1 pr-2" /> {c.labels.map((l) => <th key={l} className="py-1 pr-2">{l}</th>)}</tr></thead>
           <tbody>{c.series.map((s) => <tr key={s.name} className="border-t border-line"><th className="py-1 pr-2">{s.name}</th>{s.values.map((v, i) => <td key={i} className="py-1 pr-2">{v}</td>)}</tr>)}</tbody>
@@ -65,7 +65,7 @@ export function FeedbackCard({ fb, crits }: { fb: IeltsFeedback; crits: Crit[] }
   return (
     <Card className="border-green">
       <CardHeader className="flex-row flex-wrap items-center justify-between gap-2">
-        <CardTitle className="flex items-center gap-2"><Sparkles className="size-5 text-green" />{t("ie_fb_t")}</CardTitle>
+        <CardTitle className="flex items-center gap-2"><Sparkles className="size-5 text-green-ink" />{t("ie_fb_t")}</CardTitle>
         <Badge variant="purple">{t("ie_fb_est")}</Badge>
       </CardHeader>
       <CardContent className="grid gap-4">
@@ -82,7 +82,7 @@ export function FeedbackCard({ fb, crits }: { fb: IeltsFeedback; crits: Crit[] }
         </div>
         {fb.summary && <p className="text-[15px]">{fb.summary}</p>}
         <div className="grid gap-3 md:grid-cols-2">
-          <div><h3 className="mb-1.5 flex items-center gap-1.5 font-bold"><ThumbsUp className="size-4 text-green" />{t("ie_fb_good")}</h3>
+          <div><h3 className="mb-1.5 flex items-center gap-1.5 font-bold"><ThumbsUp className="size-4 text-green-ink" />{t("ie_fb_good")}</h3>
             <ul className="grid list-disc gap-1 pl-5 text-sm">{fb.strengths.map((x, i) => <li key={i}>{x}</li>)}</ul></div>
           <div><h3 className="mb-1.5 flex items-center gap-1.5 font-bold"><Wrench className="size-4 text-warn" />{t("ie_fb_fix")}</h3>
             <ul className="grid list-disc gap-1 pl-5 text-sm">{fb.improve.map((x, i) => <li key={i}>{x}</li>)}</ul></div>
