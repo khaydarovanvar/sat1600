@@ -74,7 +74,7 @@ export const grpUpdate = (id: string, p: Partial<{ name: string; description: st
   });
 
 export interface CNotice {
-  id: number; kind: "freq" | "facc" | "ginv" | "greq" | "gacc"; at: string; read: boolean; ref: string | null;
+  id: number; kind: "freq" | "facc" | "ginv" | "greq" | "gacc" | "binv" | "bdone"; at: string; read: boolean; ref: string | null;
   actor: ChatPeer | null; group: { id: string; name: string; emoji: string } | null;
 }
 export const cnList = () => rpc<CNotice[]>("cn_list");

@@ -228,7 +228,7 @@ export default function Leaderboard() {
           <Card className="p-5 text-sm">
             <b className="flex items-center gap-2"><Zap className="size-4 text-gold" aria-hidden />{t("ldr_how_t")}</b>
             <ul className="mt-2 grid gap-1 text-ink-2">
-              {(live ? ["q", "lesson", "mock", "ielts", "en"] : ["q", "lesson", "mock", "battle", "comp"]).map((k) => <li key={k}>{t("ldr_how_" + k)}</li>)}
+              {(live ? ["q", "lesson", "mock", "ielts", "en", "battle"] : ["q", "lesson", "mock", "battle", "comp"]).map((k) => <li key={k}>{t("ldr_how_" + k)}</li>)}
             </ul>
             {live && <p className="mt-2 text-xs text-ink-2">{t("ldr_how_live")}</p>}
           </Card>
