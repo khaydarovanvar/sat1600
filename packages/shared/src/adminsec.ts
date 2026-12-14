@@ -110,6 +110,7 @@ export const PERM_GROUPS: { id: string; rows: PermRow[] }[] = [
     { key: "audit", cells: { view: "audit.view", export: "audit.export" } }, { key: "settings", cells: { view: "settings.view", edit: "settings.edit" } },
     { key: "notify", cells: { view: "notify.view", publish: "notify.send" } }, { key: "system", cells: { view: "system.view" } },
     { key: "integrity", cells: { view: "integrity.view", edit: "integrity.review" } }] },
+  { id: "connect", rows: [{ key: "cn_mod", cells: { view: "connect.view", edit: "connect.moderate" } }, { key: "cn_manage", cells: { edit: "connect.manage" } }] },
 ];
 /** Permissions that only make sense together: you can't edit what you can't see. */
 export const NEEDS: Partial<Record<Perm, Perm>> = {
@@ -119,6 +120,7 @@ export const NEEDS: Partial<Record<Perm, Perm>> = {
   "support.reply": "support.view", "analytics.export": "analytics.view", "analytics.revenue": "analytics.view",
   "staff.manage": "staff.view", "roles.manage": "staff.manage", "audit.export": "audit.view",
   "settings.edit": "settings.view", "notify.send": "notify.view", "integrity.review": "integrity.view",
+  "connect.moderate": "connect.view", "connect.manage": "connect.view",
 };
 /** Turning a permission on also turns on what it needs; turning one off also turns off what depends on it. */
 export function togglePerm(list: Perm[], p: Perm, on: boolean): Perm[] {

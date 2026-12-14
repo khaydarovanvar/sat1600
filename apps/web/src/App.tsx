@@ -136,6 +136,7 @@ const AdminAiUsage = lazy(() => import("@/pages/admin/AdminAiUsage"));
 const AdminIntegrity = lazy(() => import("@/pages/admin/AdminIntegrity"));
 const AdminSupport = lazy(() => import("@/pages/admin/AdminSupport"));
 const AdminPayments = lazy(() => import("@/pages/admin/AdminPayments"));
+const AdminConnect = lazy(() => import("@/pages/admin/AdminConnect"));
 const Screens = lazy(() => import("@/pages/Screens"));
 
 /** ?sample=1 loads the clearly labelled sample data once, then removes the parameter. */
@@ -306,6 +307,7 @@ const router = createHashRouter([
           { path: "/admin/integrity", element: <AdminIntegrity /> },
           { path: "/admin/support", element: <AdminSupport /> },
           { path: "/admin/payments", element: <AdminPayments /> },
+          { path: "/admin/connect", element: <AdminConnect /> },
         ],
       },
       { path: "*", element: <Navigate to="/" replace /> },

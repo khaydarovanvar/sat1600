@@ -12,7 +12,7 @@ import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { GameHero, HeroStat, SectionHead } from "@/components/game";
-import { CIcon, MeProvider, SignInGate, StudentCard, useMe } from "@/components/connect/ui";
+import { CIcon, MeProvider, RestrictionNotice, SignInGate, StudentCard, useMe } from "@/components/connect/ui";
 import { SaveUsername } from "./ConnectPrivacy";
 
 function Quick({ to, icon, title, desc, onClick }: { to?: string; icon: string; title: string; desc: string; onClick?: () => void }) {
@@ -50,6 +50,7 @@ function Home() {
           <HeroStat icon={<UserPlus />} label={t("cn_pending_h")} value={loading ? "…" : me?.incoming ?? 0} />
           <HeroStat icon={<Swords />} label={t("cn_xp_h")} value={xp.toLocaleString()} sub={t("cn_level", { n: levelInfo(xp).level })} gold />
         </>} />
+      <RestrictionNotice />
       {!loading && me && !me.username && <SaveUsername onDone={refresh} />}
       <section aria-labelledby="cn-qa">
         <SectionHead id="cn-qa" title={t("cn_qa")} />
