@@ -3,12 +3,13 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { toast } from "sonner";
-import { Check, Clock, Loader2, LogIn, MessageCircle, MoreHorizontal, ShieldBan, Flag, UserMinus, UserPlus, X } from "lucide-react";
+import { Check, Clock, Loader2, LogIn, MessageCircle, MoreHorizontal, ShieldAlert, ShieldBan, Flag, UserMinus, UserPlus, X } from "lucide-react";
 import { useT } from "@/lib/hooks";
 import { cn } from "@/lib/utils";
 import { cloudOn, useCloud } from "@/lib/cloud";
 import { AVATAR_LOOK, cBlock, cCancel, cErrCode, cMe, cReport, cRequest, cRespond, cUnfriend, type CCard, type CMe, type Rel } from "@/lib/connect";
 import { cvOpenDm } from "@/lib/chat";
+import { cnMyRestriction } from "@/lib/cnadmin";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogTitle } from "@/components/ui/dialog";
@@ -223,5 +224,20 @@ export function StudentCard({ card, children, onRel }: { card: CCard; children?:
         <StudentMenu card={card} rel={card.rel} />
       </div>
     </Card>
+  );
+}
+
+/** Shown to a student whose Connect access a staff member has paused, so it is never a mystery. */
+export function RestrictionNotice() {
+  const { t, date } = useT();
+  const [r, setR] = useState<{ until: string | null; reason: string } | null>(null);
+  useEffect(() => { cnMyRestriction().then(setR).catch(() => setR(null)); }, []);
+  if (!r) return null;
+  return (
+    <div role="status" className="flex items-start gap-2.5 rounded-xl border border-warn-line bg-warn-bg px-4 py-3 text-sm">
+      <ShieldAlert className="mt-0.5 size-4 shrink-0 text-warn-ink" aria-hidden />
+      <span><b>{r.until ? t("cn_restr_until", { d: date(r.until, { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" }) }) : t("cn_restr_t")}</b>{" "}
+        {t("cn_restr_d")} <span className="text-ink-2">{t("cn_restr_reason", { r: r.reason })}</span></span>
+    </div>
   );
 }

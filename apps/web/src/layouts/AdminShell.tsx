@@ -4,7 +4,7 @@ import { useEffect, useState, type ReactNode } from "react";
 import { Link, Outlet, useLocation, useNavigate } from "react-router-dom";
 import { accountLabel, cloudOn, signOut, useCloud } from "@/lib/cloud";
 import { toast } from "sonner";
-import { Activity, Network, GitCompare, Gauge, ShieldAlert, Plug, LayoutTemplate, ListChecks, ArrowLeft, BarChart3, Bot, Calculator, Megaphone, Settings, BookmarkPlus, BookOpen, Clapperboard, ClipboardList, CreditCard, FileQuestion, FolderTree, Home, Info, KeyRound, Languages, LifeBuoy, LayoutDashboard, Lock, LogOut, Menu, PanelLeftClose, PanelLeftOpen, Receipt, ScrollText, ShieldCheck, UserCog, Users } from "lucide-react";
+import { Activity, Network, GitCompare, Gauge, ShieldAlert, Plug, LayoutTemplate, ListChecks, ArrowLeft, BarChart3, Bot, Calculator, Megaphone, Settings, BookmarkPlus, BookOpen, Clapperboard, ClipboardList, CreditCard, FileQuestion, FolderTree, Home, Info, KeyRound, Languages, LifeBuoy, MessagesSquare, LayoutDashboard, Lock, LogOut, Menu, PanelLeftClose, PanelLeftOpen, Receipt, ScrollText, ShieldCheck, UserCog, Users } from "lucide-react";
 import { adminState, canE, ROLES, saveAdmin, saveView, type AdminRole, type Perm } from "@sat1600/shared";
 import { useT } from "@/lib/hooks";
 import { kv, useEngine } from "@/lib/store";
@@ -30,6 +30,7 @@ export const ADMIN_NAV: { to: string; key: string; icon: ReactNode; perm: Perm }
   { to: "/admin/subscriptions", key: "adn_subs", icon: <CreditCard />, perm: "billing.view" },
   { to: "/admin/payments", key: "adn_payments", icon: <Receipt />, perm: "billing.view" },
   { to: "/admin/support", key: "adn_support", icon: <LifeBuoy />, perm: "support.view" },
+  { to: "/admin/connect", key: "adn_connect", icon: <MessagesSquare />, perm: "connect.view" },
   { to: "/admin/analytics", key: "adn_analytics", icon: <BarChart3 />, perm: "analytics.view" },
   { to: "/admin/staff", key: "adn_staff", icon: <UserCog />, perm: "staff.view" },
   { to: "/admin/roles", key: "adn_roles", icon: <KeyRound />, perm: "staff.view" },
