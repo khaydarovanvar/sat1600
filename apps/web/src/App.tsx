@@ -32,6 +32,17 @@ const IeltsHub = lazy(() => import("@/pages/ielts/IeltsHub"));
 const IeltsAnalytics = lazy(() => import("@/pages/ielts/IeltsAnalytics"));
 const IeltsPlan = lazy(() => import("@/pages/ielts/IeltsPlan"));
 const IeltsTutor = lazy(() => import("@/pages/ielts/IeltsTutor"));
+const EnHome = lazy(() => import("@/pages/english/EnHome"));
+const EnStart = lazy(() => import("@/pages/english/EnStart"));
+const EnPlacement = lazy(() => import("@/pages/english/EnPlacement"));
+const EnLessonPage = lazy(() => import("@/pages/english/EnLesson"));
+const EnPrefs = lazy(() => import("@/pages/english/EnPrefs"));
+const EnDesign = lazy(() => import("@/pages/english/EnDesign"));
+const EnCourses = lazy(() => import("@/pages/english/EnCourses").then((m) => ({ default: m.EnCourses })));
+const EnLevel = lazy(() => import("@/pages/english/EnCourses").then((m) => ({ default: m.EnLevel })));
+const EnPath = lazy(() => import("@/pages/english/EnCourses").then((m) => ({ default: m.EnPath })));
+const EnUnit = lazy(() => import("@/pages/english/EnCourses").then((m) => ({ default: m.EnUnit })));
+const EnLessons = lazy(() => import("@/pages/english/EnCourses").then((m) => ({ default: m.EnLessons })));
 const Competitions = lazy(() => import("@/pages/game/Competitions"));
 const CompPlay = lazy(() => import("@/pages/game/CompPlay"));
 const BattleArena = lazy(() => import("@/pages/game/Battle"));
@@ -187,6 +198,17 @@ const router = createHashRouter([
           { path: "/progress", element: <MultiTest /> },
           { path: "/ai-history", element: <LearningHistory /> },
           { path: "/leaderboard", element: <Leaderboard /> },
+          { path: "/english", element: <EnHome /> },
+          { path: "/english/start", element: <EnStart /> },
+          { path: "/english/placement", element: <EnPlacement /> },
+          { path: "/english/courses", element: <EnCourses /> },
+          { path: "/english/level/:lvl", element: <EnLevel /> },
+          { path: "/english/path", element: <EnPath /> },
+          { path: "/english/unit/:id", element: <EnUnit /> },
+          { path: "/english/lessons", element: <EnLessons /> },
+          { path: "/english/lesson/:id", element: <EnLessonPage /> },
+          { path: "/english/preferences", element: <EnPrefs /> },
+          { path: "/english/design", element: <EnDesign /> },
           { path: "/ielts", element: <IeltsHome /> },
           { path: "/ielts/setup", element: <IeltsSetupPage /> },
           { path: "/ielts/reading", element: <IeltsList kind="reading" /> },

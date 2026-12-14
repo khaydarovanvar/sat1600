@@ -4,7 +4,7 @@ import { Link, NavLink, Outlet, useLocation, useNavigate } from "react-router-do
 import {
   LifeBuoy, History, ShieldCheck, Wrench,
   Bell, Bookmark, BookOpen, Bot, CalendarDays, ClipboardList, Crown, Home, Info, LayoutGrid, Layers, LineChart, LogIn, LogOut,
-  Swords, Trophy, Medal, Headphones, Mic, PenLine,
+  Swords, Trophy, Medal, Headphones, Mic, PenLine, Map as MapIcon, Library, Layers3, SpellCheck, Ear, Dumbbell, GraduationCap, Award, BookText,
   Menu, PanelLeftClose, PanelLeftOpen, Search, Settings, Target, Type, User, XCircle, CloudDownload,
 } from "lucide-react";
 import { markRead, notices, readMap, upcomingWindow } from "@sat1600/shared";
@@ -12,7 +12,8 @@ import { Avatar, useNoticeText, useWhen } from "@/components/account";
 import { LESSONS, SKILL, VOCAB } from "@sat1600/shared";
 import { cn } from "@/lib/utils";
 import { examFor, type Exam } from "@/lib/examctx";
-import { ieltsSetup } from "@sat1600/shared";
+import { ieltsSetup, enState } from "@sat1600/shared";
+import { ExplainLangSelect } from "@/components/english/xl";
 import { useT } from "@/lib/hooks";
 import { kv, useEngine } from "@/lib/store";
 import { LanguageMenu, Logo } from "@/components/common";
@@ -67,6 +68,31 @@ const IELTS_SIDE: Item[] = [
   null,
   ...ACCOUNT,
 ];
+const ENGLISH_SIDE: Item[] = [
+  { to: "/english", icon: <Home />, key: "eng_nav_dash", end: true },
+  { to: "/english/courses", icon: <Library />, key: "eng_nav_courses" },
+  { to: "/english/path", icon: <MapIcon />, key: "eng_nav_path" },
+  { to: "/english/lessons", icon: <BookText />, key: "eng_nav_lessons" },
+  { to: "/english/vocabulary", icon: <Type />, key: "eng_nav_vocab", soon: true },
+  { to: "/english/grammar", icon: <SpellCheck />, key: "eng_nav_grammar", soon: true },
+  { to: "/english/listening", icon: <Headphones />, key: "eng_nav_listening", soon: true },
+  { to: "/english/reading", icon: <BookOpen />, key: "eng_nav_reading", soon: true },
+  { to: "/english/writing", icon: <PenLine />, key: "eng_nav_writing", soon: true },
+  { to: "/english/speaking", icon: <Mic />, key: "eng_nav_speaking", soon: true },
+  { to: "/english/pronunciation", icon: <Ear />, key: "eng_nav_pron", soon: true },
+  { to: "/english/bank", icon: <Layers3 />, key: "eng_nav_bank", soon: true },
+  { to: "/english/practice", icon: <Dumbbell />, key: "eng_nav_practice", soon: true },
+  { to: "/english/placement", icon: <GraduationCap />, key: "eng_nav_assess" },
+  { to: "/english/teacher", icon: <Bot />, key: "eng_nav_ai", soon: true },
+  { to: "/english/plan", icon: <CalendarDays />, key: "eng_nav_plan", soon: true },
+  { to: "/english/progress", icon: <LineChart />, key: "eng_nav_progress", soon: true },
+  { to: "/english/achievements", icon: <Award />, key: "eng_nav_ach", soon: true },
+  null,
+  ...ACCOUNT,
+];
+const ENGLISH_TOP = [
+  { to: "/english", key: "eng_nav_dash" }, { to: "/english/courses", key: "eng_nav_courses" }, { to: "/english/path", key: "eng_nav_path" }, { to: "/english/lessons", key: "eng_nav_lessons" },
+];
 const IELTS_TOP = [
   { to: "/ielts", key: "ie_nav_dash" }, { to: "/ielts/practice", key: "ie_pc_t" }, { to: "/ielts/mock", key: "ie_nav_mock" }, { to: "/ielts/writing", key: "ie_ws_t" }, { to: "/ielts/speaking", key: "ie_sp_t" },
 ];
@@ -77,6 +103,11 @@ const TOP = [
 
 /** Which nav item a route belongs to. */
 function section(path: string, search: string) {
+  if (path.startsWith("/english/courses") || path.startsWith("/english/level")) return "/english/courses";
+  if (path.startsWith("/english/path") || path.startsWith("/english/unit")) return "/english/path";
+  if (path.startsWith("/english/lesson")) return "/english/lessons";
+  if (path.startsWith("/english/placement")) return "/english/placement";
+  if (path.startsWith("/english")) return "/english";
   if (path.startsWith("/ielts/practice")) return search.includes("view=sets") ? "/ielts/practice?view=sets" : "/ielts/practice";
   if (path.startsWith("/ielts/reading") || path.startsWith("/ielts/listening")) return "/ielts/practice";
   if (path.startsWith("/ielts/writing")) return "/ielts/writing";
@@ -111,32 +142,36 @@ function ExamSwitch({ exam }: { exam: Exam }) {
   const { t } = useT();
   const nav = useNavigate();
   const e = useEngine();
-  const go = (x: Exam) => { kv.set("exam", x); nav(x === "sat" ? "/dashboard" : ieltsSetup(e).done ? "/ielts" : "/ielts/setup"); };
+  const go = (x: Exam) => { kv.set("exam", x); nav(x === "sat" ? "/dashboard" : x === "english" ? (enState(e).setup.done ? "/english" : "/english/start") : ieltsSetup(e).done ? "/ielts" : "/ielts/setup"); };
   return (
     <div role="group" aria-label={t("ie_switch")} className="flex shrink-0 rounded-xl border border-line-2 bg-canvas p-0.5">
-      {(["sat", "ielts"] as const).map((x) => (
+      {(["sat", "ielts", "english"] as const).map((x) => (
         <button key={x} type="button" aria-pressed={exam === x} onClick={() => exam !== x && go(x)}
-          className={cn("rounded-[10px] px-2.5 py-1.5 text-xs font-extrabold tracking-wide", exam === x ? "bg-green text-white shadow-sm" : "text-ink-2 hover:text-green-ink")}>{x === "sat" ? "SAT" : "IELTS"}</button>
+          aria-label={x === "english" ? "English" : undefined}
+          className={cn("rounded-[10px] px-2.5 py-1.5 text-xs font-extrabold tracking-wide max-sm:px-1.5 max-sm:text-[11px]", exam === x ? "bg-green text-white shadow-sm" : "text-ink-2 hover:text-green-ink")}>
+          {x === "sat" ? "SAT" : x === "ielts" ? "IELTS" : <><span className="max-sm:hidden">ENGLISH</span><span className="sm:hidden" aria-hidden>ENG</span></>}</button>
       ))}
     </div>
   );
 }
 
-function SideNav({ onNavigate, mini, items }: { onNavigate?: () => void; mini?: boolean; items: Item[] }) {
+function SideNav({ onNavigate, mini, items, dark }: { onNavigate?: () => void; mini?: boolean; items: Item[]; dark?: boolean }) {
   const { t } = useT();
   const loc = useLocation();
   const active = section(loc.pathname, loc.search);
   return (
     <nav aria-label="App" className="flex flex-col gap-0.5 p-3">
+      {dark && !mini && <p className="px-3 pb-2 pt-1 text-[11px] font-extrabold uppercase tracking-[.14em] text-white/60">{t("eng_academy")}</p>}
       {items.map((it, i) =>
-        it == null ? <hr key={i} className="mx-2 my-2 border-line" /> : it.soon ? (
-          <span key={it.key} aria-disabled="true" className="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-semibold text-ink-2/70 [&_svg]:size-[18px]" title={mini ? t(it.key) : undefined}>
+        it == null ? <hr key={i} className={cn("mx-2 my-2", dark ? "border-white/15" : "border-line")} /> : it.soon ? (
+          <span key={it.key} aria-disabled="true" className={cn("flex items-center gap-3 rounded-xl px-3 py-2 text-sm font-semibold [&_svg]:size-[18px]", dark ? "text-white/45" : "text-ink-2/70", mini && "justify-center px-0")} title={mini ? t(it.key) : undefined}>
             {it.icon}{!mini && <><span className="flex-1">{t(it.key)}</span><small className="text-[11px] font-medium">{t("soon")}</small></>}
           </span>
         ) : (
           <Link key={it.key} to={it.to} onClick={onNavigate} aria-current={active === it.to ? "page" : undefined} title={mini ? t(it.key) : undefined}
-            className={cn("flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-semibold text-ink no-underline hover:bg-mint [&_svg]:size-[18px] [&_svg]:text-ink-2",
-              active === it.to && "bg-mint text-deep-ink [&_svg]:text-green-ink", mini && "justify-center px-0")}>
+            className={cn("flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-semibold no-underline [&_svg]:size-[18px]",
+              dark ? cn("py-2 text-white/90 hover:bg-white/10 [&_svg]:text-white/70", active === it.to && "bg-[#0E8A4E] text-white shadow-sm [&_svg]:text-white")
+                : cn("text-ink hover:bg-mint [&_svg]:text-ink-2", active === it.to && "bg-mint text-deep-ink [&_svg]:text-green-ink"), mini && "justify-center px-0")}>
             {it.icon}{!mini && t(it.key)}
           </Link>
         ),
@@ -227,7 +262,8 @@ export function AppShell() {
   const stored = kv.get<Exam>("exam", "sat");
   const exam = examFor(loc.pathname, stored);
   useEffect(() => { if (exam !== stored) kv.set("exam", exam); }, [exam, stored]);
-  const side = exam === "ielts" ? IELTS_SIDE : SAT_SIDE, top = exam === "ielts" ? IELTS_TOP : TOP, home = exam === "ielts" ? "/ielts" : "/dashboard";
+  const side = exam === "ielts" ? IELTS_SIDE : exam === "english" ? ENGLISH_SIDE : SAT_SIDE, top = exam === "ielts" ? IELTS_TOP : exam === "english" ? ENGLISH_TOP : TOP;
+  const home = exam === "ielts" ? "/ielts" : exam === "english" ? "/english" : "/dashboard", eng = exam === "english";
 
   useEffect(() => { window.scrollTo(0, 0); }, [loc.pathname]);
 
@@ -239,7 +275,7 @@ export function AppShell() {
         <Button variant="outline" size="icon" className="max-lg:hidden" aria-label={t("collapse")} aria-pressed={mini} onClick={() => { setMini(!mini); kv.set("sidemin", !mini); }}>
           {mini ? <PanelLeftOpen /> : <PanelLeftClose />}
         </Button>
-        <Logo to={home} compact />
+        <Logo to={home} compact className="max-[380px]:hidden" />
         <ExamSwitch exam={exam} />
         <nav aria-label="Sections" className={cn("ml-4 flex gap-0.5", lang === "en" ? "max-[1280px]:hidden" : "max-[1700px]:hidden")}>
           {top.map((x) => (
@@ -254,7 +290,9 @@ export function AppShell() {
             <button type="button" className="font-bold text-green-ink underline" onClick={() => e.clearProgress()}>{t("clear")}</button>
           </span>
         )}
-        <ThemeToggle className={cn(!e.isSample() && "max-md:ml-auto")} />
+        {eng && <ExplainLangSelect compact className={cn("max-sm:hidden", !e.isSample() && "md:ml-0")} />}
+        {!e.isSample() && <span aria-hidden className="ml-auto sm:hidden" />}
+        <ThemeToggle className={cn("max-sm:hidden", !e.isSample() && "max-md:ml-auto")} />
         <LanguageMenu />
         <BellMenu />
         <DropdownMenu>
@@ -282,13 +320,13 @@ export function AppShell() {
       <Dialog open={drawer} onOpenChange={setDrawer}>
         <SheetContent aria-describedby={undefined}>
           <DialogTitle className="sr-only">{t("menu")}</DialogTitle>
-          <div className="flex h-[68px] items-center border-b border-line px-4"><Logo to={home} /></div>
-          <div className="overflow-y-auto"><SideNav items={side} onNavigate={() => setDrawer(false)} /></div>
+          <div className="flex h-[68px] items-center justify-between border-b border-line px-4"><Logo to={home} /><ThemeToggle className="sm:hidden" /></div>
+          <div className={cn("overflow-y-auto", eng && "min-h-full bg-deep")}><SideNav items={side} dark={eng} onNavigate={() => setDrawer(false)} /></div>
         </SheetContent>
       </Dialog>
 
       <div className={cn("grid min-h-[calc(100dvh-68px)] lg:grid-cols-[248px_minmax(0,1fr)]", mini && "lg:grid-cols-[76px_minmax(0,1fr)]")}>
-        <aside className="sticky top-[68px] h-[calc(100dvh-68px)] overflow-y-auto border-r border-line bg-surface max-lg:hidden"><SideNav items={side} mini={mini} /></aside>
+        <aside className={cn("sticky top-[68px] h-[calc(100dvh-68px)] overflow-y-auto border-r max-lg:hidden", eng ? "border-deep bg-gradient-to-b from-deep to-[#053a27]" : "border-line bg-surface")}><SideNav items={side} mini={mini} dark={eng} /></aside>
         <main id="main" ref={mainRef} className="min-w-0 px-7 pb-16 pt-6 max-md:px-4">
           <div className="mx-auto flex max-w-[1280px] flex-col gap-5"><MaintenanceBanner /><Outlet /></div>
         </main>

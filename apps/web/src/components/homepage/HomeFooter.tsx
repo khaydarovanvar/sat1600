@@ -25,7 +25,7 @@ export function HomeFooter() {
           <ul className="mt-4 grid gap-2.5">
             <li><Link className={a} to="/learn">SAT</Link></li>
             <li><Link className={a} to="/ielts">IELTS</Link></li>
-            <li><button type="button" className={btn} onClick={() => scrollToId("english")}>{t("hp_eng_t")}</button></li>
+            <li><Link className={a} to="/english">{t("hp_eng_t")}</Link></li>
           </ul>
         </nav>
         <nav aria-labelledby="f-learning">

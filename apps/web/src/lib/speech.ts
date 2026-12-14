@@ -40,3 +40,16 @@ export function playLines(lines: Line[], o: { rate: number; from?: number; onLin
     at: () => i,
   };
 }
+
+/** Reads one English sentence aloud (target-language audio). Returns false if this device has no speech. */
+export function sayEn(text: string, o: { rate?: number; onEnd?: () => void } = {}) {
+  if (!canSpeak()) return false;
+  const ss = window.speechSynthesis;
+  ss.cancel();
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = "en-GB"; u.rate = o.rate ?? 0.9;
+  const v = pickVoices().f; if (v) u.voice = v;
+  u.onend = () => o.onEnd?.(); u.onerror = () => o.onEnd?.();
+  ss.speak(u);
+  return true;
+}
