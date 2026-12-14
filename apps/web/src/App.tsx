@@ -22,6 +22,11 @@ const ConnectRequests = lazy(() => import("@/pages/connect/ConnectRequests"));
 const ConnectFriends = lazy(() => import("@/pages/connect/ConnectFriends"));
 const ConnectProfile = lazy(() => import("@/pages/connect/ConnectProfile"));
 const ConnectPrivacy = lazy(() => import("@/pages/connect/ConnectPrivacy"));
+const ConnectMessages = lazy(() => import("@/pages/connect/ConnectMessages"));
+const ConnectChat = lazy(() => import("@/pages/connect/ConnectChat"));
+const ConnectGroups = lazy(() => import("@/pages/connect/ConnectGroups"));
+const ConnectGroupNew = lazy(() => import("@/pages/connect/ConnectGroupNew"));
+const ConnectGroup = lazy(() => import("@/pages/connect/ConnectGroup"));
 const IeltsHome = lazy(() => import("@/pages/ielts/IeltsHome"));
 const IeltsSetupPage = lazy(() => import("@/pages/ielts/IeltsSetup"));
 const IeltsList = lazy(() => import("@/pages/ielts/IeltsList"));
@@ -231,6 +236,11 @@ const router = createHashRouter([
           { path: "/connect/friends", element: <ConnectFriends /> },
           { path: "/connect/u/:id", element: <ConnectProfile /> },
           { path: "/connect/privacy", element: <ConnectPrivacy /> },
+          { path: "/connect/messages", element: <ConnectMessages /> },
+          { path: "/connect/chat/:id", element: <ConnectChat /> },
+          { path: "/connect/groups", element: <ConnectGroups /> },
+          { path: "/connect/groups/new", element: <ConnectGroupNew /> },
+          { path: "/connect/g/:id", element: <ConnectGroup /> },
           { path: "/ielts", element: <IeltsHome /> },
           { path: "/ielts/setup", element: <IeltsSetupPage /> },
           { path: "/ielts/reading", element: <IeltsList kind="reading" /> },

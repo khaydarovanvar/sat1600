@@ -99,10 +99,10 @@ function Home() {
             </Card>
           )}
           <Card className="p-5">
-            <h3 className="font-display text-base font-extrabold">{t("cn_soon_t")}</h3>
-            <ul className="mt-2 grid gap-1.5 text-sm text-ink-2">
-              <li className="flex items-center gap-2"><CIcon name="messages" size={22} />{t("cn_nav_messages")} · {t("soon")}</li>
-              <li className="flex items-center gap-2"><CIcon name="groups" size={22} />{t("cn_nav_groups")} · {t("soon")}</li>
+            <h3 className="font-display text-base font-extrabold">{t("cn_more_t")}</h3>
+            <ul className="mt-2 grid gap-1 text-sm">
+              <li><Link to="/connect/messages" className="flex items-center gap-2 rounded-lg px-1.5 py-1.5 font-semibold text-ink no-underline hover:bg-mint"><CIcon name="messages" size={22} />{t("cn_nav_messages")}</Link></li>
+              <li><Link to="/connect/groups" className="flex items-center gap-2 rounded-lg px-1.5 py-1.5 font-semibold text-ink no-underline hover:bg-mint"><CIcon name="groups" size={22} />{t("cn_nav_groups")}</Link></li>
             </ul>
           </Card>
         </div>

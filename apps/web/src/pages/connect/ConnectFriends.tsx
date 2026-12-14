@@ -10,7 +10,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Card } from "@/components/ui/card";
 import { EmptyState } from "@/components/common";
-import { CAvatar, InterestChips, MeProvider, SignInGate, StudentMenu } from "@/components/connect/ui";
+import { CAvatar, InterestChips, MeProvider, MessageButton, SignInGate, StudentMenu } from "@/components/connect/ui";
 
 type CnLocal = { favs?: string[] };
 
@@ -82,7 +82,7 @@ function Friends() {
               </div>
               <InterestChips tags={c.interests} />
               <div className="mt-auto flex items-center gap-1.5 pt-1">
-                <Button size="sm" variant="outline" disabled className="gap-1 opacity-70" title={t("soon")}><MessageCircle className="size-4" aria-hidden />{t("cn_msg")}</Button>
+                <MessageButton id={c.id} />
                 <Button size="sm" variant="outline" asChild className="gap-1"><Link to="/battle"><Swords className="size-4" aria-hidden />{t("cn_challenge")}</Link></Button>
                 <span className="ml-auto"><StudentMenu card={{ ...c, rel: "friends" }} rel="friends" onChanged={load} /></span>
               </div>

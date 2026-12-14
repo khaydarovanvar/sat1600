@@ -22,10 +22,12 @@ import { Button } from "@/components/ui/button";
 import { Dialog, SheetContent, DialogTitle } from "@/components/ui/dialog";
 import { useAccountLine } from "@/components/CloudUI";
 import { adminAllowed, cloudOn, signOut, useCloud } from "@/lib/cloud";
+import { useConnectInbox } from "@/lib/chat";
+import { cnNoticeId, useCnNotices } from "@/components/connect/notice";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 
-type Item = { to: string; icon: ReactNode; key: string; soon?: boolean; end?: boolean } | null;
+type Item = { to: string; icon: ReactNode; key: string; soon?: boolean; end?: boolean; badge?: boolean } | null;
 const ACCOUNT: Item[] = [
   { to: "/profile", icon: <User />, key: "nav_profile" },
   { to: "/subscription", icon: <Crown />, key: "nav_sub" },
@@ -103,8 +105,8 @@ const CONNECT_SIDE: Item[] = [
   { to: "/connect/discover", icon: <Search />, key: "cn_nav_discover" },
   { to: "/connect/requests", icon: <UserPlus />, key: "cn_nav_requests" },
   { to: "/connect/friends", icon: <Users />, key: "cn_nav_friends" },
-  { to: "/connect/messages", icon: <MessageCircle />, key: "cn_nav_messages", soon: true },
-  { to: "/connect/groups", icon: <UsersRound />, key: "cn_nav_groups", soon: true },
+  { to: "/connect/messages", icon: <MessageCircle />, key: "cn_nav_messages", badge: true },
+  { to: "/connect/groups", icon: <UsersRound />, key: "cn_nav_groups" },
   null,
   { to: "/leaderboard", icon: <Trophy />, key: "nav_leaderboard" },
   { to: "/competitions", icon: <Medal />, key: "nav_competitions" },
@@ -130,6 +132,8 @@ const TOP = [
 function section(path: string, search: string) {
   if (path === "/connect") return "/connect";
   if (path.startsWith("/connect/u/")) return "/connect/discover";
+  if (path.startsWith("/connect/chat")) return "/connect/messages";
+  if (path.startsWith("/connect/g/") || path.startsWith("/connect/groups")) return "/connect/groups";
   if (path.startsWith("/connect/")) return path;
   if (path.startsWith("/english/vocabulary") || path.startsWith("/english/word")) return "/english/vocabulary";
   if (path.startsWith("/english/grammar")) return "/english/grammar";
@@ -188,6 +192,8 @@ function ExamSwitch({ exam }: { exam: Exam }) {
 function SideNav({ onNavigate, mini, items, dark }: { onNavigate?: () => void; mini?: boolean; items: Item[]; dark?: boolean }) {
   const { t } = useT();
   const loc = useLocation();
+  const cloud = useCloud();
+  const { unreadMsgs } = useConnectInbox(cloudOn && !!cloud.session && items.some((it) => it?.badge));
   const active = section(loc.pathname, loc.search);
   return (
     <nav aria-label="App" className="flex flex-col gap-0.5 p-3">
@@ -199,10 +205,11 @@ function SideNav({ onNavigate, mini, items, dark }: { onNavigate?: () => void; m
           </span>
         ) : (
           <Link key={it.key} to={it.to} onClick={onNavigate} aria-current={active === it.to ? "page" : undefined} title={mini ? t(it.key) : undefined}
-            className={cn("flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-semibold no-underline [&_svg]:size-[18px]",
+            className={cn("relative flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-semibold no-underline [&_svg]:size-[18px]",
               dark ? cn("py-2 text-white/90 hover:bg-white/10 [&_svg]:text-white/70", active === it.to && "bg-[#0E8A4E] text-white shadow-sm [&_svg]:text-white")
                 : cn("text-ink hover:bg-mint [&_svg]:text-ink-2", active === it.to && "bg-mint text-deep-ink [&_svg]:text-green-ink"), mini && "justify-center px-0")}>
-            {it.icon}{!mini && t(it.key)}
+            {it.icon}{!mini && <span className="flex-1">{t(it.key)}</span>}
+            {it.badge && unreadMsgs > 0 && <span className={cn("grid min-w-[20px] place-items-center rounded-full bg-err px-1 text-[10px] font-bold leading-[20px] text-white", mini && "absolute right-1 top-1 min-w-[16px] leading-[16px]")} aria-label={t("cn_unread_n", { n: unreadMsgs })}>{unreadMsgs > 9 ? "9+" : unreadMsgs}</span>}
           </Link>
         ),
       )}
@@ -253,7 +260,10 @@ function BellMenu() {
   const nav = useNavigate();
   const when = useWhen(), text = useNoticeText();
   const [open, setOpen] = useState(false);
-  const all = notices(E), read = readMap(E), unread = all.filter((n) => !read[n.id]).length;
+  const { list: social, unreadSet, markCnRead } = useCnNotices();
+  const all = [...notices(E), ...social].sort((a, b) => b.at - a.at), read = readMap(E);
+  const isRead = (n: { id: string; cat: string }) => (n.cat === "connect" ? !unreadSet.has(n.id) : !!read[n.id]);
+  const unread = all.filter((n) => !isRead(n)).length;
   return (
     <Popover open={open} onOpenChange={setOpen}>
       <PopoverTrigger asChild>
@@ -265,8 +275,8 @@ function BellMenu() {
       <PopoverContent align="end" className="w-[340px] p-2">
         <b className="block px-2 pb-1.5 pt-1">{t("notif")}</b>
         {all.length ? all.slice(0, 4).map((n) => { const x = text(n); return (
-          <button key={n.id} type="button" onClick={() => { markRead(E, [n.id]); setOpen(false); nav(n.to); }} className="flex w-full items-start gap-2 rounded-lg px-2 py-2 text-left hover:bg-mint">
-            <span className={cn("mt-1.5 size-2 shrink-0 rounded-full", read[n.id] ? "bg-transparent" : "bg-green")} aria-hidden />
+          <button key={n.id} type="button" onClick={() => { if (cnNoticeId(n.id) != null) markCnRead([n.id]); else markRead(E, [n.id]); setOpen(false); nav(n.to); }} className="flex w-full items-start gap-2 rounded-lg px-2 py-2 text-left hover:bg-mint">
+            <span className={cn("mt-1.5 size-2 shrink-0 rounded-full", isRead(n) ? "bg-transparent" : "bg-green")} aria-hidden />
             <span className="min-w-0"><span className="block truncate text-sm font-semibold">{x.title}</span><small className="text-xs text-ink-2">{when(n.at)}</small></span>
           </button>); }) : <p className="px-2 py-1 text-sm text-ink-2">{t("notif_empty")}</p>}
         <Link to="/notifications" onClick={() => setOpen(false)} className="mt-1 block rounded-lg px-2 py-2 text-center text-sm font-semibold text-green-ink hover:bg-mint">{t("nt_all")}</Link>

@@ -8,7 +8,7 @@ import { cBlock, cProfile, type CProfile } from "@/lib/connect";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { EmptyState } from "@/components/common";
-import { CAvatar, cnErr, InterestChips, MeProvider, RelButton, SignInGate, StudentMenu, useMe } from "@/components/connect/ui";
+import { CAvatar, cnErr, InterestChips, MeProvider, MessageButton, RelButton, SignInGate, StudentMenu, useMe } from "@/components/connect/ui";
 
 function Profile() {
   const { t, date } = useT();
@@ -45,7 +45,7 @@ function Profile() {
                     <RelButton card={p} size="default" onRel={() => load()} />
                     {p.rel === "friends" && (
                       <>
-                        <Button variant="outline" disabled className="gap-1 opacity-70" title={t("soon")}><MessageCircle className="size-4" aria-hidden />{t("cn_msg")}</Button>
+                        <MessageButton id={p.id} size="default" />
                         <Button variant="outline" asChild className="gap-1"><Link to="/battle"><Swords className="size-4" aria-hidden />{t("cn_challenge")}</Link></Button>
                       </>
                     )}

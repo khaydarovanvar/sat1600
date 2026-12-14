@@ -13,6 +13,8 @@ import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { cn } from "@/lib/utils";
 import { useNoticeText, useWhen } from "@/components/account";
+import { cnNoticeId, useCnNotices } from "@/components/connect/notice";
+import { Users } from "lucide-react";
 
 const ICON: Record<string, JSX.Element> = {
   nt_diag: <BarChart3 />, nt_mock: <ClipboardList />, nt_exam: <ClipboardList />, nt_study: <CalendarClock />, nt_vocab: <Type />,
@@ -28,21 +30,30 @@ export default function Notifications() {
   const when = useWhen(), text = useNoticeText();
   const [cat, setCat] = useState("all"), [rf, setRf] = useState("all"), [sort, setSort] = useState("new");
   const [sel, setSel] = useState<Record<string, boolean>>({});
-  const all = notices(E), read = readMap(E);
+  const { list: social, unreadSet, markCnRead } = useCnNotices();
+  const all = useMemo(() => [...notices(E), ...social].sort((a, b) => b.at - a.at), [E, social]);
+  const read = readMap(E);
+  const isRead = (n: { id: string; cat: string }) => (n.cat === "connect" ? !unreadSet.has(n.id) : !!read[n.id]);
+  const markAny = (ids: string[], v = true) => {
+    const cn = ids.filter((x) => cnNoticeId(x) != null), rest = ids.filter((x) => cnNoticeId(x) == null);
+    if (cn.length && v) markCnRead(cn);
+    if (rest.length) markRead(E, rest, v);
+  };
   const count = (c: string) => all.filter((n) => c === "all" || n.cat === c).length;
   const list = useMemo(() => {
-    const l = all.filter((n) => (cat === "all" || n.cat === cat) && (rf === "all" || (rf === "unread" ? !read[n.id] : read[n.id])));
+    const l = all.filter((n) => (cat === "all" || n.cat === cat) && (rf === "all" || (rf === "unread" ? !isRead(n) : isRead(n))));
     return sort === "old" ? l.slice().reverse() : l;
-  }, [all, cat, rf, sort, read]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [all, cat, rf, sort, read, unreadSet]);
   const picked = list.filter((n) => sel[n.id]).map((n) => n.id);
-  const unread = all.filter((n) => !read[n.id]).length;
+  const unread = all.filter((n) => !isRead(n)).length;
 
   return (
     <>
       <PageHeader title={t("notif")} sub={t("nt_s")} />
       <Tabs value={cat} onValueChange={(v) => { setCat(v); setSel({}); }}>
         <TabsList>
-          {(["all", "learning", "mock", "account", "billing"] as const).map((c) => (
+          {(["all", "connect", "learning", "mock", "account", "billing"] as const).map((c) => (
             <TabsTrigger key={c} value={c}>{t("nt_c_" + c)} ({count(c)})</TabsTrigger>
           ))}
         </TabsList>
@@ -56,11 +67,11 @@ export default function Notifications() {
         {picked.length > 0 ? (
           <>
             <span className="text-sm text-ink-2" aria-live="polite">{t("nt_sel", { n: picked.length })}</span>
-            <Button variant="outline" size="sm" onClick={() => { markRead(E, picked); setSel({}); }}><CheckCheck />{t("nt_mark_sel")}</Button>
-            <Button variant="ghost" size="sm" onClick={() => { markRead(E, picked, false); setSel({}); }}>{t("nt_mark_unsel")}</Button>
+            <Button variant="outline" size="sm" onClick={() => { markAny(picked); setSel({}); }}><CheckCheck />{t("nt_mark_sel")}</Button>
+            <Button variant="ghost" size="sm" onClick={() => { markAny(picked, false); setSel({}); }}>{t("nt_mark_unsel")}</Button>
           </>
         ) : (
-          <Button variant="outline" size="sm" disabled={!unread} onClick={() => markRead(E, all.map((n) => n.id))}><CheckCheck />{t("nt_mark_all")}</Button>
+          <Button variant="outline" size="sm" disabled={!unread} onClick={() => markAny(all.map((n) => n.id))}><CheckCheck />{t("nt_mark_all")}</Button>
         )}
         <Button variant="outline" size="sm" asChild><Link to="/settings?s=not"><Settings2 />{t("nt_prefs")}</Link></Button>
       </div>
@@ -69,13 +80,13 @@ export default function Notifications() {
         {list.length ? (
           <ul>
             {list.map((n) => {
-              const r = read[n.id], tx = text(n);
+              const r = isRead(n), tx = text(n);
               return (
                 <li key={n.id} className={cn("flex items-start gap-3 border-b border-line px-4 py-4 last:border-0 max-sm:flex-wrap", !r && "bg-mint/30")}>
                   <Checkbox checked={!!sel[n.id]} onCheckedChange={(v) => setSel({ ...sel, [n.id]: !!v })} aria-label={t("nt_select", { x: tx.title })} className="mt-2.5" />
                   <span className={cn("grid size-10 shrink-0 place-items-center rounded-xl [&_svg]:size-5",
                     n.cat === "mock" ? "bg-purple-bg text-purple" : n.cat === "account" ? "bg-warn-bg text-gold" : n.cat === "billing" ? "bg-err-bg text-err" : "bg-mint text-green-ink")} aria-hidden>
-                    {n.cat === "billing" ? <CreditCard /> : ICON[n.key]}
+                    {n.cat === "billing" ? <CreditCard /> : n.cat === "connect" ? <Users /> : ICON[n.key]}
                   </span>
                   <div className="min-w-0 flex-1">
                     <p className="flex items-center gap-2 font-bold">{tx.title}{!r && <span className="size-2 rounded-full bg-green" aria-label={t("nt_unread")} />}</p>
@@ -83,7 +94,7 @@ export default function Notifications() {
                   </div>
                   <div className="flex shrink-0 flex-col items-end gap-2 max-sm:w-full max-sm:flex-row max-sm:items-center max-sm:justify-between max-sm:pl-[88px]">
                     <time className="text-xs text-ink-2" dateTime={new Date(n.at).toISOString()}>{when(n.at)}</time>
-                    <Button size="sm" variant="outline" onClick={() => { markRead(E, [n.id]); nav(n.to); }}>{t("open")}</Button>
+                    <Button size="sm" variant="outline" onClick={() => { markAny([n.id]); nav(n.to); }}>{t("open")}</Button>
                   </div>
                 </li>
               );
