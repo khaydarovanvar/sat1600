@@ -1,13 +1,14 @@
 /* Shared pieces of SAT1600 Connect: avatars, student cards, relation buttons,
    the report dialog and the sign-in gate. Friends live in Supabase only. */
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { toast } from "sonner";
-import { Check, Clock, Loader2, LogIn, MoreHorizontal, ShieldBan, Flag, UserMinus, UserPlus, X } from "lucide-react";
+import { Check, Clock, Loader2, LogIn, MessageCircle, MoreHorizontal, ShieldBan, Flag, UserMinus, UserPlus, X } from "lucide-react";
 import { useT } from "@/lib/hooks";
 import { cn } from "@/lib/utils";
 import { cloudOn, useCloud } from "@/lib/cloud";
 import { AVATAR_LOOK, cBlock, cCancel, cErrCode, cMe, cReport, cRequest, cRespond, cUnfriend, type CCard, type CMe, type Rel } from "@/lib/connect";
+import { cvOpenDm } from "@/lib/chat";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogTitle } from "@/components/ui/dialog";
@@ -85,6 +86,22 @@ export function SignInGate({ children }: { children: ReactNode }) {
     );
   }
   return <>{children}</>;
+}
+
+/* ---- open (or start) the private chat with a friend ---- */
+export function MessageButton({ id, size = "sm" }: { id: string; size?: "sm" | "default" }) {
+  const { t } = useT();
+  const nav = useNavigate();
+  const [busy, setBusy] = useState(false);
+  return (
+    <Button size={size} variant="outline" disabled={busy} className="gap-1" onClick={async () => {
+      setBusy(true);
+      try { const conv = await cvOpenDm(id); nav(`/connect/chat/${conv}`); } catch (e) { cnErr(t, e); }
+      setBusy(false);
+    }}>
+      {busy ? <Loader2 className="size-4 animate-spin" aria-hidden /> : <MessageCircle className="size-4" aria-hidden />}{t("cn_msg")}
+    </Button>
+  );
 }
 
 /* ---- report dialog ---- */
