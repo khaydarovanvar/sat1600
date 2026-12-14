@@ -3,14 +3,16 @@
 import { useEffect, useMemo, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { ArrowDown, ArrowRight, ArrowUp, BarChart3, BookOpen, Calculator as CalcIcon, CheckCircle2, Crown, Gem, Info, Layers, Lock, Map, Medal, Star, Swords, Trophy, Zap } from "lucide-react";
-import { achievements, board, COUNTRIES, DAY, dkey, levelInfo, xpSum, yourStats, type Period, type Row, type Scope } from "@sat1600/shared";
+import { achievements, board, COUNTRIES, DAY, dkey, levelInfo, levelOf, xpLeague, xpSum, yourStats, type Period, type Row, type Scope } from "@sat1600/shared";
+import { cloudOn, isSample, useCloud } from "@/lib/cloud";
+import { lbBoard, lbMe, syncXp, type LbBoard, type LbMe, type LbProgram, type LbRow } from "@/lib/xp";
 import { useT, useTitle } from "@/lib/hooks";
 import { useEngine } from "@/lib/store";
 import { cn } from "@/lib/utils";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { BarChart } from "@/components/charts";
-import { AchvIcon, GameHero, GMascot, HeroStat, PeerAvatar, Pills, SampleTag, SectionHead, useNum } from "@/components/game";
+import { AchvIcon, GameHero, GMascot, HeroStat, LeagueShield, PeerAvatar, Pills, SampleTag, SectionHead, useNum } from "@/components/game";
 
 const MEDAL = { 1: ["#F7D774", "#C58B12"], 2: ["#E3E8EC", "#8C979F"], 3: ["#E7B48A", "#9A5E31"] } as Record<number, [string, string]>;
 
@@ -25,6 +27,12 @@ function Change({ n }: { n: number }) {
   );
 }
 
+const hueOf = (id: string) => { let h = 0; for (const c of id) h = (h * 31 + c.charCodeAt(0)) % 360; return h; };
+const toRow = (r: LbRow, fallback: string): Row => ({
+  id: r.id, name: r.name || (r.username ? "@" + r.username : fallback), you: r.you, level: levelOf(r.total),
+  xp: r.xp, acc: r.acc, change: r.change, hue: hueOf(r.id), total: r.total,
+});
+
 export default function Leaderboard() {
   const { t, date, lang } = useT();
   useTitle(t("ldr_t"));
@@ -36,11 +44,47 @@ export default function Leaderboard() {
   const country = E.get<string>("gm_country", "Uzbekistan");
   useEffect(() => { if (loc.hash) document.getElementById(loc.hash.slice(1))?.scrollIntoView(); }, [loc.hash]);
 
+  /* Real students when signed in (sample data keeps the sample board). */
+  const cloud = useCloud(), uid = cloud.session?.user.id;
+  const live = cloudOn && !!uid && !isSample();
+  const [program, setProgram] = useState<LbProgram>("all");
+  const [lb, setLb] = useState<LbBoard | null | "err">(null);
+  const [lbHero, setLbHero] = useState<LbBoard | null>(null);
+  const [lm, setLm] = useState<LbMe | null>(null);
+  const [synced, setSynced] = useState(false);
+  const [tries, setTries] = useState(0);
+  useEffect(() => {
+    if (!live || !uid) return;
+    let off = false;
+    syncXp(E, uid).catch(() => null).finally(() => {
+      if (off) return; setSynced(true);
+      lbMe().then((m) => { if (!off) setLm(m); }).catch(() => null);
+      lbBoard({ scope: "global", program: "all", sub: null, period: "all" }).then((b) => { if (!off) setLbHero(b); }).catch(() => null);
+    });
+    return () => { off = true; };
+  }, [live, uid, tries]); // eslint-disable-line react-hooks/exhaustive-deps
+  const liveScope = scope === "friends" ? "friends" : "global";
+  const liveSub = program === "sat" && sub !== "all" ? sub : null;
+  useEffect(() => {
+    if (!live || !synced) return;
+    let off = false; setLb(null);
+    lbBoard({ scope: liveScope, program, sub: liveSub, period }).then((b) => { if (!off) setLb(b); }).catch(() => { if (!off) setLb("err"); });
+    return () => { off = true; };
+  }, [live, synced, liveScope, program, liveSub, period, tries]);
+
   const me = yourStats(E), lv = levelInfo(me.total), name = E.user().name || t("gm_you");
   const all = useMemo(() => board(E, { scope: "global", sub: "all", period: "all", country }), [E, me.total, country]); // eslint-disable-line react-hooks/exhaustive-deps
-  const myAllIdx = all.findIndex((r) => r.you), myAll = all[myAllIdx];
-  const rows = useMemo(() => board(E, { scope, sub, period, country }), [E, scope, sub, period, country, me.total]); // eslint-disable-line react-hooks/exhaustive-deps
-  const myIdx = rows.findIndex((r) => r.you), mine = rows[myIdx];
+  const sampleRows = useMemo(() => board(E, { scope, sub, period, country }), [E, scope, sub, period, country, me.total]); // eslint-disable-line react-hooks/exhaustive-deps
+  const student = t("student");
+  const liveRows = live && lb && lb !== "err" ? lb.rows.map((r) => toRow(r, student)) : null;
+  const liveMe = live && lb && lb !== "err" && lb.me ? toRow(lb.me, student) : null;
+  const rows = live ? liveRows || [] : sampleRows;
+  const sIdx = sampleRows.findIndex((r) => r.you);
+  const myIdx = live ? (lb && lb !== "err" && lb.me ? lb.me.rank - 1 : 0) : sIdx;
+  const mine: Row = live ? liveMe || { id: "you", name: "", you: true, level: lv.level, xp: 0, acc: null, change: 0, hue: 150, total: 0 } : sampleRows[sIdx];
+  const myAllIdx = live ? (lbHero?.me ? lbHero.me.rank - 1 : 0) : all.findIndex((r) => r.you);
+  const myAll = live ? { change: lbHero?.me?.change || 0 } : all[myAllIdx];
+  const lg = xpLeague(lm?.week ?? 0);
   const label = (r: Row) => (r.you ? name : r.name);
 
   /* Weekly performance from your own record */
@@ -62,26 +106,28 @@ export default function Leaderboard() {
     <div className="grid gap-7 [&>*]:min-w-0">
       <GameHero title={t("ldr_t")} sub={t("ldr_sub")} desc={t("ldr_desc")} mascot="king"
         stats={<>
-          <HeroStat icon={<Trophy />} gold label={t("ldr_your_rank")} value={"#" + (myAllIdx + 1)} sub={myAll.change ? t("ldr_pos_week", { n: (myAll.change > 0 ? "+" : "") + myAll.change }) : t("ldr_pos_same")} />
-          <HeroStat icon={<Zap />} label={t("ldr_total_xp")} value={num(me.total) + " XP"} />
-          <HeroStat icon={<Star />} label={t("ldr_level")} value={t("ldr_level_n", { n: lv.level })} />
+          <HeroStat icon={<Trophy />} gold label={t("ldr_your_rank")} value={live && !lbHero ? "–" : "#" + (myAllIdx + 1)} sub={myAll.change ? t("ldr_pos_week", { n: (myAll.change > 0 ? "+" : "") + myAll.change }) : t("ldr_pos_same")} />
+          <HeroStat icon={<Zap />} label={t("ldr_total_xp")} value={live && lm ? num(lm.total) + " XP" : live ? "–" : num(me.total) + " XP"} />
+          <HeroStat icon={<Star />} label={t("ldr_level")} value={live && !lm ? "–" : t("ldr_level_n", { n: live && lm ? levelOf(lm.total) : lv.level })} />
         </>} />
 
       <div className="flex items-start gap-2.5 rounded-xl border border-mint-2 bg-mint px-4 py-3 text-sm">
         <Info className="mt-0.5 size-4 shrink-0 text-green-ink" aria-hidden />
-        <span>{t("ldr_note")}</span>
+        <span>{t(live ? "ldr_note_live" : "ldr_note")}{live && lm && !lm.listed && <> <Link to="/connect" className="font-bold text-green-ink">{t("ldr_unlisted")}</Link></>}</span>
       </div>
 
       <Card className="grid gap-3 p-4 sm:p-5">
-        <Pills label={t("ldr_f_scope")} value={scope} onChange={setScope}
-          options={(["global", "country", "school", "class", "friends"] as Scope[]).map((v) => ({ v, l: t("ldr_s_" + v) }))} />
+        <Pills label={t("ldr_f_scope")} value={live && scope !== "friends" ? "global" : scope} onChange={setScope}
+          options={((live ? ["global", "friends"] : ["global", "country", "school", "class", "friends"]) as Scope[]).map((v) => ({ v, l: t("ldr_s_" + v) }))} />
+        {live && <Pills label={t("ldr_f_prog")} value={program} onChange={setProgram}
+          options={(["all", "sat", "ielts", "english"] as LbProgram[]).map((v) => ({ v, l: t("ldr_pg_" + v) }))} />}
         <div className="grid gap-3 lg:grid-cols-2">
-          <Pills label={t("ldr_f_sub")} value={sub} onChange={setSub}
-            options={[{ v: "all", l: t("ldr_overall"), icon: <Layers /> }, { v: "math", l: t("math"), icon: <CalcIcon /> }, { v: "rw", l: t("rw_long"), icon: <BookOpen /> }]} />
+          {(!live || program === "sat") && <Pills label={t("ldr_f_sub")} value={sub} onChange={setSub}
+            options={[{ v: "all", l: t("ldr_overall"), icon: <Layers /> }, { v: "math", l: t("math"), icon: <CalcIcon /> }, { v: "rw", l: t("rw_long"), icon: <BookOpen /> }]} />}
           <Pills label={t("ldr_f_period")} value={period} onChange={setPeriod}
             options={(["week", "month", "year", "all"] as Period[]).map((v) => ({ v, l: t("ldr_p_" + v) }))} />
         </div>
-        {scope === "country" && (
+        {!live && scope === "country" && (
           <label className="flex flex-wrap items-center gap-2 text-sm">
             <span className="text-ink-2">{t("ldr_country")}</span>
             <select value={country} onChange={(e) => E.set("gm_country", e.target.value)} className="h-9 rounded-lg border border-line-2 bg-surface px-2 text-sm">
@@ -89,12 +135,15 @@ export default function Leaderboard() {
             </select>
           </label>
         )}
-        {(scope === "school" || scope === "class" || scope === "friends") && <p className="text-xs text-ink-2">{t("ldr_scope_note_" + scope)}</p>}
+        {!live && (scope === "school" || scope === "class" || scope === "friends") && <p className="text-xs text-ink-2">{t("ldr_scope_note_" + scope)}</p>}
       </Card>
 
       {/* Podium */}
       <section aria-label={t("ldr_podium")} className="relative overflow-hidden rounded-[22px] border border-line bg-[linear-gradient(180deg,rgb(var(--c-surface))_0%,rgb(var(--c-mint))_100%)] px-4 pb-0 pt-6 shadow-card">
-        <div className="mb-2 flex items-center justify-between gap-2"><h2 className="font-display text-lg font-extrabold">{t("ldr_top3")}</h2><SampleTag /></div>
+        <div className="mb-2 flex items-center justify-between gap-2"><h2 className="font-display text-lg font-extrabold">{t("ldr_top3")}</h2>{!live && <SampleTag />}</div>
+        {live && lb === null && <p className="pb-6 text-center text-sm text-ink-2" role="status">{t("loading")}</p>}
+        {live && lb === "err" && <p className="pb-6 text-center text-sm text-ink-2" role="alert">{t("ldr_load_err")} <Button variant="link" className="h-auto p-0" onClick={() => setTries((n) => n + 1)}>{t("retry_t")}</Button></p>}
+        {live && lb && lb !== "err" && rows.length < 2 && <p className="pb-4 text-center text-sm text-ink-2">{t(scope === "friends" ? "ldr_empty_friends" : "ldr_empty")}</p>}
         <div className="mx-auto grid max-w-3xl grid-cols-3 items-end gap-2 sm:gap-5">
           {[1, 0, 2].map((i) => {
             const r = podium[i]; if (!r) return <div key={i} />;
@@ -153,7 +202,7 @@ export default function Leaderboard() {
           <Card className="border-2 border-green/60 bg-mint p-5">
             <div className="flex items-center justify-between"><h2 className="font-display text-lg font-extrabold">{t("ldr_your_pos")}</h2><Change n={mine.change} /></div>
             <div className="mt-4 flex items-center gap-3">
-              <span className="font-display text-4xl font-extrabold text-deep-ink tabular-nums">#{myIdx + 1}</span>
+              <span className="font-display text-4xl font-extrabold text-deep-ink tabular-nums">{live && !liveMe ? "–" : "#" + (myIdx + 1)}</span>
               <PeerAvatar name={name} hue={150} you size={46} />
               <div className="min-w-0"><b className="block truncate">{t("gm_you")}</b><span className="text-sm text-ink-2">{t("ldr_level_n", { n: lv.level })}</span></div>
             </div>
@@ -163,12 +212,25 @@ export default function Leaderboard() {
               <div className="rounded-xl bg-surface p-2.5"><dt className="text-[11px] font-semibold text-ink-2">{t("ldr_c_change")}</dt><dd className="font-display font-extrabold"><Change n={mine.change} /></dd></div>
             </dl>
             {mine.xp === 0 && <p className="mt-3 text-xs text-ink-2">{t("ldr_zero")}</p>}
+            {live && lb && lb !== "err" && <p className="mt-3 text-xs text-ink-2">{t("ldr_of", { n: num(lb.count) })}</p>}
           </Card>
+          {live && lm && (
+            <Card className="flex items-center gap-4 p-5">
+              <LeagueShield id={lg.id} div={0} size={64} />
+              <div className="min-w-0 flex-1">
+                <span className="text-xs font-bold uppercase tracking-wide text-ink-2">{t("ldr_league_t")}</span>
+                <b className="block font-display text-lg">{t("arn_lg_" + lg.id)}</b>
+                <span className="text-xs text-ink-2">{lg.next ? t("ldr_lg_next", { n: num(lg.toNext), l: t("arn_lg_" + lg.next) }) : t("ldr_lg_top")}</span>
+                <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-track" role="progressbar" aria-label={t("ldr_league_t")} aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(lg.pct * 100)}><div className="h-full rounded-full bg-gold" style={{ width: `${Math.round(lg.pct * 100)}%` }} /></div>
+              </div>
+            </Card>
+          )}
           <Card className="p-5 text-sm">
             <b className="flex items-center gap-2"><Zap className="size-4 text-gold" aria-hidden />{t("ldr_how_t")}</b>
             <ul className="mt-2 grid gap-1 text-ink-2">
-              {["q", "lesson", "mock", "battle", "comp"].map((k) => <li key={k}>{t("ldr_how_" + k)}</li>)}
+              {(live ? ["q", "lesson", "mock", "ielts", "en"] : ["q", "lesson", "mock", "battle", "comp"]).map((k) => <li key={k}>{t("ldr_how_" + k)}</li>)}
             </ul>
+            {live && <p className="mt-2 text-xs text-ink-2">{t("ldr_how_live")}</p>}
           </Card>
         </div>
       </div>

@@ -68,7 +68,7 @@ const ls = {
 };
 const dirty = (): string[] => { try { return JSON.parse(ls.get(DIRTY) || "[]"); } catch { return []; } };
 const setDirty = (keys: string[]) => ls.set(DIRTY, keys.length ? JSON.stringify([...new Set(keys)]) : null);
-const isSample = () => kv.get<boolean>("sample", false);
+export const isSample = () => kv.get<boolean>("sample", false);
 const uid = () => st.session?.user.id;
 
 /* ---------- push ---------- */

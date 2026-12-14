@@ -22,6 +22,7 @@ import { Button } from "@/components/ui/button";
 import { Dialog, SheetContent, DialogTitle } from "@/components/ui/dialog";
 import { useAccountLine } from "@/components/CloudUI";
 import { adminAllowed, cloudOn, signOut, useCloud } from "@/lib/cloud";
+import { syncXp } from "@/lib/xp";
 import { useConnectInbox } from "@/lib/chat";
 import { cnNoticeId, useCnNotices } from "@/components/connect/notice";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
@@ -308,6 +309,12 @@ export function AppShell() {
   const home = exam === "ielts" ? "/ielts" : exam === "english" ? "/english" : "/dashboard", eng = exam === "english";
 
   useEffect(() => { window.scrollTo(0, 0); }, [loc.pathname]);
+  const uidNow = cloud.session?.user.id;
+  useEffect(() => {
+    if (!cloudOn || !uidNow) return;
+    const t = setTimeout(() => { void syncXp(e, uidNow).catch(() => null); }, 4000);
+    return () => clearTimeout(t);
+  }, [uidNow]); // eslint-disable-line react-hooks/exhaustive-deps
 
   return (
     <div className="min-h-dvh">

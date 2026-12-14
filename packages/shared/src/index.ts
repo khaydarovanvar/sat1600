@@ -32,3 +32,4 @@ export * from "./content/ielts-hub";
 export * from "./english";
 export * from "./content/english";
 export * from "./englishstudy";
+export * from "./xpreport";
