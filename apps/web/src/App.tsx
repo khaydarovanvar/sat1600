@@ -16,6 +16,12 @@ const DiagnosticTest = lazy(() => import("@/pages/onboarding/DiagnosticTest"));
 const Results = lazy(() => import("@/pages/app/Results"));
 const Dashboard = lazy(() => import("@/pages/app/Dashboard"));
 const Leaderboard = lazy(() => import("@/pages/game/Leaderboard"));
+const ConnectHome = lazy(() => import("@/pages/connect/ConnectHome"));
+const ConnectDiscover = lazy(() => import("@/pages/connect/ConnectDiscover"));
+const ConnectRequests = lazy(() => import("@/pages/connect/ConnectRequests"));
+const ConnectFriends = lazy(() => import("@/pages/connect/ConnectFriends"));
+const ConnectProfile = lazy(() => import("@/pages/connect/ConnectProfile"));
+const ConnectPrivacy = lazy(() => import("@/pages/connect/ConnectPrivacy"));
 const IeltsHome = lazy(() => import("@/pages/ielts/IeltsHome"));
 const IeltsSetupPage = lazy(() => import("@/pages/ielts/IeltsSetup"));
 const IeltsList = lazy(() => import("@/pages/ielts/IeltsList"));
@@ -219,6 +225,12 @@ const router = createHashRouter([
           { path: "/english/grammar", element: <EnGrammar /> },
           { path: "/english/grammar/:id", element: <EnGrammarTopic /> },
           { path: "/english/design", element: <EnDesign /> },
+          { path: "/connect", element: <ConnectHome /> },
+          { path: "/connect/discover", element: <ConnectDiscover /> },
+          { path: "/connect/requests", element: <ConnectRequests /> },
+          { path: "/connect/friends", element: <ConnectFriends /> },
+          { path: "/connect/u/:id", element: <ConnectProfile /> },
+          { path: "/connect/privacy", element: <ConnectPrivacy /> },
           { path: "/ielts", element: <IeltsHome /> },
           { path: "/ielts/setup", element: <IeltsSetupPage /> },
           { path: "/ielts/reading", element: <IeltsList kind="reading" /> },

@@ -5,6 +5,7 @@ import {
   LifeBuoy, History, ShieldCheck, Wrench,
   Bell, Bookmark, BookOpen, Bot, CalendarDays, ClipboardList, Crown, Home, Info, LayoutGrid, Layers, LineChart, LogIn, LogOut,
   Swords, Trophy, Medal, Headphones, Mic, PenLine, Map as MapIcon, Library, Layers3, SpellCheck, Ear, Dumbbell, GraduationCap, Award, BookText,
+  Users, UserPlus, MessageCircle, UsersRound,
   Menu, PanelLeftClose, PanelLeftOpen, Search, Settings, Target, Type, User, XCircle, CloudDownload,
 } from "lucide-react";
 import { markRead, notices, readMap, upcomingWindow } from "@sat1600/shared";
@@ -49,6 +50,7 @@ const SAT_SIDE: Item[] = [
   { to: "/leaderboard", icon: <Trophy />, key: "nav_leaderboard" },
   { to: "/competitions", icon: <Medal />, key: "nav_competitions" },
   { to: "/battle", icon: <Swords />, key: "nav_battle" },
+  { to: "/connect", icon: <Users />, key: "cn_nav_t" },
   null,
   ...ACCOUNT,
 ];
@@ -65,6 +67,8 @@ const IELTS_SIDE: Item[] = [
   { to: "/vocabulary", icon: <Type />, key: "nav_vocab" },
   { to: "/ielts/writing", icon: <PenLine />, key: "ie_ws_t" },
   { to: "/ielts/speaking", icon: <Mic />, key: "ie_sp_t" },
+  null,
+  { to: "/connect", icon: <Users />, key: "cn_nav_t" },
   null,
   ...ACCOUNT,
 ];
@@ -87,11 +91,32 @@ const ENGLISH_SIDE: Item[] = [
   { to: "/english/plan", icon: <CalendarDays />, key: "eng_nav_plan", soon: true },
   { to: "/english/progress", icon: <LineChart />, key: "eng_nav_progress", soon: true },
   { to: "/english/achievements", icon: <Award />, key: "eng_nav_ach", soon: true },
+  { to: "/connect", icon: <Users />, key: "cn_nav_t" },
   null,
   ...ACCOUNT,
 ];
 const ENGLISH_TOP = [
   { to: "/english", key: "eng_nav_dash" }, { to: "/english/courses", key: "eng_nav_courses" }, { to: "/english/path", key: "eng_nav_path" }, { to: "/english/lessons", key: "eng_nav_lessons" },
+];
+const CONNECT_SIDE: Item[] = [
+  { to: "/connect", icon: <Home />, key: "cn_nav_home", end: true },
+  { to: "/connect/discover", icon: <Search />, key: "cn_nav_discover" },
+  { to: "/connect/requests", icon: <UserPlus />, key: "cn_nav_requests" },
+  { to: "/connect/friends", icon: <Users />, key: "cn_nav_friends" },
+  { to: "/connect/messages", icon: <MessageCircle />, key: "cn_nav_messages", soon: true },
+  { to: "/connect/groups", icon: <UsersRound />, key: "cn_nav_groups", soon: true },
+  null,
+  { to: "/leaderboard", icon: <Trophy />, key: "nav_leaderboard" },
+  { to: "/competitions", icon: <Medal />, key: "nav_competitions" },
+  { to: "/battle", icon: <Swords />, key: "nav_battle" },
+  null,
+  { to: "/connect/privacy", icon: <ShieldCheck />, key: "cn_nav_privacy" },
+  null,
+  ...ACCOUNT,
+];
+const CONNECT_TOP = [
+  { to: "/connect", key: "cn_nav_home" }, { to: "/connect/discover", key: "cn_nav_discover" },
+  { to: "/connect/requests", key: "cn_nav_requests" }, { to: "/connect/friends", key: "cn_nav_friends" },
 ];
 const IELTS_TOP = [
   { to: "/ielts", key: "ie_nav_dash" }, { to: "/ielts/practice", key: "ie_pc_t" }, { to: "/ielts/mock", key: "ie_nav_mock" }, { to: "/ielts/writing", key: "ie_ws_t" }, { to: "/ielts/speaking", key: "ie_sp_t" },
@@ -103,6 +128,9 @@ const TOP = [
 
 /** Which nav item a route belongs to. */
 function section(path: string, search: string) {
+  if (path === "/connect") return "/connect";
+  if (path.startsWith("/connect/u/")) return "/connect/discover";
+  if (path.startsWith("/connect/")) return path;
   if (path.startsWith("/english/vocabulary") || path.startsWith("/english/word")) return "/english/vocabulary";
   if (path.startsWith("/english/grammar")) return "/english/grammar";
   if (path.startsWith("/english/courses") || path.startsWith("/english/level")) return "/english/courses";
@@ -264,7 +292,9 @@ export function AppShell() {
   const stored = kv.get<Exam>("exam", "sat");
   const exam = examFor(loc.pathname, stored);
   useEffect(() => { if (exam !== stored) kv.set("exam", exam); }, [exam, stored]);
-  const side = exam === "ielts" ? IELTS_SIDE : exam === "english" ? ENGLISH_SIDE : SAT_SIDE, top = exam === "ielts" ? IELTS_TOP : exam === "english" ? ENGLISH_TOP : TOP;
+  const inConnect = loc.pathname.startsWith("/connect");
+  const side = inConnect ? CONNECT_SIDE : exam === "ielts" ? IELTS_SIDE : exam === "english" ? ENGLISH_SIDE : SAT_SIDE,
+    top = inConnect ? CONNECT_TOP : exam === "ielts" ? IELTS_TOP : exam === "english" ? ENGLISH_TOP : TOP;
   const home = exam === "ielts" ? "/ielts" : exam === "english" ? "/english" : "/dashboard", eng = exam === "english";
 
   useEffect(() => { window.scrollTo(0, 0); }, [loc.pathname]);
