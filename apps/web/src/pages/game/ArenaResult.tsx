@@ -78,7 +78,7 @@ export default function ArenaResult() {
         </div>
         <dl className="grid grid-cols-2 gap-2 p-4 sm:grid-cols-4 sm:p-5">
           {[[t("arn_res_score"), `${g.me?.correct ?? 0}/${g.n}`, <Trophy key="a" />], [t("arn_time"), mmss(g.me?.ms ?? null), <Clock key="b" />],
-            [t("arn_res_rating"), done ? (g.ranked ? (dr > 0 ? "+" : "") + dr + " " + t("arn_bp_short") : t("arn_unranked")) : "–", <Swords key="c" />],
+            [t("arn_res_rating_l"), done ? (g.ranked ? (dr > 0 ? "+" : "") + dr + " " + t("arn_bp_short") : t("arn_unranked")) : "–", <Swords key="c" />],
             [t("arn_res_xp"), done ? "+" + (g.me?.xp ?? 0) + " XP" : "–", <Zap key="d" />]].map(([l, v, icon]) => (
             <div key={l as string} className="rounded-xl bg-canvas p-3"><dt className="flex items-center gap-1.5 text-xs font-semibold text-ink-2 [&_svg]:size-3.5">{icon}{l}</dt><dd className="font-display text-xl font-extrabold tabular-nums">{v}</dd></div>
           ))}

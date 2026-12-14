@@ -4143,7 +4143,7 @@
  "arn_big_win": "Victory!",
  "arn_big_loss": "Good effort",
  "arn_big_draw": "It's a draw",
- "arn_res_rating": "Rating",
+ "arn_res_rating": "Your rating is now {r} · {l}.",
  "arn_res_unranked": "Practice battle: your rating didn't change.",
  "arn_res_review_d": "Every question with the correct answer and a step-by-step explanation.",
  "cmp_t": "SAT1600 Competitions",
@@ -5913,5 +5913,6 @@
  "nt_cn_binv": "{name} challenged you to a battle",
  "nt_cn_binv_d": "Open Battle Arena to accept or decline.",
  "nt_cn_bdone": "Your battle with {name} has a result",
- "nt_cn_bdone_d": "See who won, your rating change and the explanations."
+ "nt_cn_bdone_d": "See who won, your rating change and the explanations.",
+ "arn_res_rating_l": "Rating"
 }

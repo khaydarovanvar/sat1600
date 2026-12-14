@@ -4143,7 +4143,7 @@
  "arn_big_win": "G‘alaba!",
  "arn_big_loss": "Yaxshi harakat",
  "arn_big_draw": "Durang",
- "arn_res_rating": "Reyting",
+ "arn_res_rating": "Reytingingiz endi {r} · {l}.",
  "arn_res_unranked": "Mashq jangi: reytingingiz o‘zgarmadi.",
  "arn_res_review_d": "Har bir savol to‘g‘ri javob va bosqichma-bosqich tushuntirish bilan.",
  "cmp_t": "SAT1600 musobaqalari",
@@ -5913,5 +5913,6 @@
  "nt_cn_binv": "{name} sizni jangga chaqirdi",
  "nt_cn_binv_d": "Qabul qilish yoki rad etish uchun Battle Arena’ni oching.",
  "nt_cn_bdone": "{name} bilan jangingiz natijasi tayyor",
- "nt_cn_bdone_d": "Kim yutganini, reyting o‘zgarishini va izohlarni ko‘ring."
+ "nt_cn_bdone_d": "Kim yutganini, reyting o‘zgarishini va izohlarni ko‘ring.",
+ "arn_res_rating_l": "Reyting"
 }
