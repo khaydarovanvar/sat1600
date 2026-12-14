@@ -6081,5 +6081,6 @@
  "rp_r_cn_manage": "Jang savollari to‘plami",
  "rp_rd_cn_manage": "Jang savollarini yoqish va o‘chirish",
  "cnx_t": "SAT1600 Connect",
- "cnx_s": "SAT1600 ijtimoiy qismidagi shikoyatlar, o‘quvchilar xavfsizligi, o‘quv guruhlari va janglar."
+ "cnx_s": "SAT1600 ijtimoiy qismidagi shikoyatlar, o‘quvchilar xavfsizligi, o‘quv guruhlari va janglar.",
+ "cn_err_username_reserved": "Bu nom SAT1600 xodimlari uchun ajratilgan. Boshqasini tanlang."
 }
