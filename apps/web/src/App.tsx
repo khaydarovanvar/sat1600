@@ -37,6 +37,11 @@ const EnStart = lazy(() => import("@/pages/english/EnStart"));
 const EnPlacement = lazy(() => import("@/pages/english/EnPlacement"));
 const EnLessonPage = lazy(() => import("@/pages/english/EnLesson"));
 const EnPrefs = lazy(() => import("@/pages/english/EnPrefs"));
+const EnVocab = lazy(() => import("@/pages/english/EnVocab").then((m) => ({ default: m.EnVocab })));
+const EnFlashcards = lazy(() => import("@/pages/english/EnVocab").then((m) => ({ default: m.EnFlashcards })));
+const EnWord = lazy(() => import("@/pages/english/EnVocab").then((m) => ({ default: m.EnWord })));
+const EnGrammar = lazy(() => import("@/pages/english/EnGrammar").then((m) => ({ default: m.EnGrammar })));
+const EnGrammarTopic = lazy(() => import("@/pages/english/EnGrammar").then((m) => ({ default: m.EnGrammarTopic })));
 const EnDesign = lazy(() => import("@/pages/english/EnDesign"));
 const EnCourses = lazy(() => import("@/pages/english/EnCourses").then((m) => ({ default: m.EnCourses })));
 const EnLevel = lazy(() => import("@/pages/english/EnCourses").then((m) => ({ default: m.EnLevel })));
@@ -208,6 +213,11 @@ const router = createHashRouter([
           { path: "/english/lessons", element: <EnLessons /> },
           { path: "/english/lesson/:id", element: <EnLessonPage /> },
           { path: "/english/preferences", element: <EnPrefs /> },
+          { path: "/english/vocabulary", element: <EnVocab /> },
+          { path: "/english/vocabulary/review", element: <EnFlashcards /> },
+          { path: "/english/word/:w", element: <EnWord /> },
+          { path: "/english/grammar", element: <EnGrammar /> },
+          { path: "/english/grammar/:id", element: <EnGrammarTopic /> },
           { path: "/english/design", element: <EnDesign /> },
           { path: "/ielts", element: <IeltsHome /> },
           { path: "/ielts/setup", element: <IeltsSetupPage /> },

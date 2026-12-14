@@ -73,8 +73,8 @@ const ENGLISH_SIDE: Item[] = [
   { to: "/english/courses", icon: <Library />, key: "eng_nav_courses" },
   { to: "/english/path", icon: <MapIcon />, key: "eng_nav_path" },
   { to: "/english/lessons", icon: <BookText />, key: "eng_nav_lessons" },
-  { to: "/english/vocabulary", icon: <Type />, key: "eng_nav_vocab", soon: true },
-  { to: "/english/grammar", icon: <SpellCheck />, key: "eng_nav_grammar", soon: true },
+  { to: "/english/vocabulary", icon: <Type />, key: "eng_nav_vocab" },
+  { to: "/english/grammar", icon: <SpellCheck />, key: "eng_nav_grammar" },
   { to: "/english/listening", icon: <Headphones />, key: "eng_nav_listening", soon: true },
   { to: "/english/reading", icon: <BookOpen />, key: "eng_nav_reading", soon: true },
   { to: "/english/writing", icon: <PenLine />, key: "eng_nav_writing", soon: true },
@@ -103,6 +103,8 @@ const TOP = [
 
 /** Which nav item a route belongs to. */
 function section(path: string, search: string) {
+  if (path.startsWith("/english/vocabulary") || path.startsWith("/english/word")) return "/english/vocabulary";
+  if (path.startsWith("/english/grammar")) return "/english/grammar";
   if (path.startsWith("/english/courses") || path.startsWith("/english/level")) return "/english/courses";
   if (path.startsWith("/english/path") || path.startsWith("/english/unit")) return "/english/path";
   if (path.startsWith("/english/lesson")) return "/english/lessons";

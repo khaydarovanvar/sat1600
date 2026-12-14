@@ -102,6 +102,11 @@ export interface EnState {
   setup: EnSetup; xl?: XL; imm?: Immersion; tr?: boolean;
   place?: EnPlacement[]; prun?: { at: number; idx: number; ans: Record<string, number> } | null;
   les: Record<string, EnLessonRec>; last?: string;
+  /** Flashcards: spaced-repetition record per word (key = lowercase word). */
+  sr?: Record<string, { b: number; due: number; n: number; at: number }>;
+  lists?: { id: string; name: string; words: string[] }[];
+  /** Grammar Lab drill results per topic. */
+  gram?: Record<string, { right: number; total: number; runs: number; best: number; at: number }>;
 }
 const uid = (p: string) => p + Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
 export const enState = (E: Engine): EnState => { const s = E.get<EnState>("english", { setup: {}, les: {} }); s.setup ||= {}; s.les ||= {}; return s; };
@@ -127,8 +132,12 @@ export function finishLesson(E: Engine, L: ELesson) {
   return { right, total: exs.length, first };
 }
 export function resetLesson(E: Engine, id: string) { const s = enState(E); delete s.les[id]; save(E, s); }
-export const XP_EN = { lesson: 120, place: 150 } as const;
-export function enXp(E: Engine) { const s = enState(E); return Object.values(s.les).filter((r) => r.done).length * XP_EN.lesson + (s.place?.length ? XP_EN.place : 0); }
+export const XP_EN = { lesson: 120, place: 150, word: 5, gram: 40 } as const;
+export function enXp(E: Engine) {
+  const s = enState(E);
+  return Object.values(s.les).filter((r) => r.done).length * XP_EN.lesson + (s.place?.length ? XP_EN.place : 0)
+    + Object.values(s.sr || {}).filter((r) => r.b >= 3).length * XP_EN.word + Object.keys(s.gram || {}).length * XP_EN.gram;
+}
 
 /* ---------- placement estimate ---------- */
 export const PLACE_LEVELS: PItem["level"][] = ["a1", "a2", "b1", "b2", "c1"];

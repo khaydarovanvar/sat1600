@@ -2,7 +2,7 @@
    words and grammar from finished lessons, recent activity and a rule-based tip. All numbers come from the student's own work. */
 import { Link, Navigate } from "react-router-dom";
 import { ArrowRight, Award, BookOpenText, CalendarDays, CheckCircle2, Circle, ClipboardCheck, Flame, GraduationCap, Languages, Lightbulb, Map as MapIcon, Sparkles, Star, Target, Trophy } from "lucide-react";
-import { CEFR, CEFR_CODE, EN_LESSON, EN_LESSONS, EN_LEVEL, EN_PATH, EN_UNIT, enState, enXp, lessonsThisWeek, levelProgress, nextLesson, type ESkill } from "@sat1600/shared";
+import { CEFR, CEFR_CODE, EN_LESSON, EN_LESSONS, EN_LEVEL, EN_PATH, EN_UNIT, GRAMMAR, enState, enXp, gramMastery, lessonsThisWeek, levelProgress, nextLesson, vocabStats, type ESkill } from "@sat1600/shared";
 import { useEngine } from "@/lib/store";
 import { useT, useTitle } from "@/lib/hooks";
 import { cn } from "@/lib/utils";
@@ -28,8 +28,8 @@ export default function EnHome() {
   const week = lessonsThisWeek(E), goal = su.days || 5;
   const xp = enXp(E);
   const done = EN_LESSONS.filter((l) => st.les[l.id]?.done);
-  const words = done.flatMap((l) => l.blocks.flatMap((b) => (b.t === "vocab" ? b.words : [])));
-  const grammar = EN_LESSONS.filter((l) => l.skills.includes("grammar")), gDone = grammar.filter((l) => st.les[l.id]?.done);
+  const vs = vocabStats(E);
+  const topics = GRAMMAR.filter((g) => g.lesson), gDone = topics.filter((g) => gramMastery(E, g).tried);
   const skillPct = (k: ESkill) => { const all = EN_LESSONS.filter((l) => l.skills.includes(k)); return all.length ? { d: all.filter((l) => st.les[l.id]?.done).length, n: all.length } : null; };
   const place = st.place?.[st.place.length - 1];
   const recent = [
@@ -103,17 +103,20 @@ export default function EnHome() {
           <Button variant="outline" asChild><Link to={"/english/level/" + level}>{t("eng_open_level")}</Link></Button>
         </CardContent></Card>
         <Card><CardHeader><CardTitle>{t("eng_words_h")}</CardTitle></CardHeader><CardContent className="grid gap-2">
-          <b className="text-3xl">{words.length}</b>
+          <b className="text-3xl">{vs.known + vs.mastered}<span className="text-base font-semibold text-ink-2"> / {vs.total}</span></b>
           <p className="text-sm text-ink-2">{t("eng_words_sub")}</p>
-          <div className="flex flex-wrap gap-1.5">{words.slice(-8).map((w) => <span key={w.w} lang="en" className="rounded-full bg-mint px-2.5 py-1 text-xs font-bold text-deep-ink">{w.w}</span>)}</div>
+          {vs.due > 0 && <p className="text-sm font-bold text-gold-ink">{t("eng_due_today", { n: vs.due })}</p>}
+          <Button variant="outline" size="sm" asChild className="justify-self-start"><Link to="/english/vocabulary">{t("eng_open_vocab")}</Link></Button>
         </CardContent></Card>
         <Card><CardHeader><CardTitle>{t("eng_grammar_h")}</CardTitle></CardHeader><CardContent className="grid gap-2">
-          {grammar.map((g) => (
-            <Link key={g.id} to={"/english/lesson/" + g.id} className="flex items-center gap-2 rounded-lg px-1 py-1 text-sm no-underline hover:bg-mint">
-              {st.les[g.id]?.done ? <CheckCircle2 className="size-4 text-green-ink" /> : <Circle className="size-4 text-ink-2" />}<span lang="en" className="flex-1 text-ink">{g.title}</span><CefrBadge level={g.level} />
+          {topics.map((g) => { const m = gramMastery(E, g); return (
+            <Link key={g.id} to={"/english/grammar/" + g.id} className="flex items-center gap-2 rounded-lg px-1 py-1 text-sm no-underline hover:bg-mint">
+              {m.tried && m.pct >= 70 ? <CheckCircle2 className="size-4 text-green-ink" /> : <Circle className="size-4 text-ink-2" />}<span lang="en" className="flex-1 text-ink">{g.title}</span>
+              <span className="text-xs font-bold text-ink-2">{m.tried ? m.pct + "%" : ""}</span><CefrBadge level={g.level} />
             </Link>
-          ))}
-          <p className="text-xs text-ink-2">{t("eng_lessons_of", { d: gDone.length, n: grammar.length })}</p>
+          ); })}
+          <p className="text-xs text-ink-2">{t("eng_lessons_of", { d: gDone.length, n: topics.length })}</p>
+          <Button variant="outline" size="sm" asChild className="justify-self-start"><Link to="/english/grammar">{t("eng_open_grammar")}</Link></Button>
         </CardContent></Card>
       </div>
 
