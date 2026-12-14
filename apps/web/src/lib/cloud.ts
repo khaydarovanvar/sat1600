@@ -24,7 +24,7 @@ const DIRTY = "sb-sat1600-dirty"; // keys changed here that the server hasn't co
 const PENDING_ERR = "sb-sat1600-auth-error";
 
 /** Progress that follows the account. Device-only things (downloads, sidebar state, sample flag, admin preview) stay local. */
-export const SYNC_KEYS = [...PROGRESS_KEYS.filter((k) => k !== "dl"), "setup", "user", "privacy", "prefs", "lang", "inbox", "helpfb", "gm_country", "exam"];
+export const SYNC_KEYS = [...PROGRESS_KEYS.filter((k) => k !== "dl"), "setup", "user", "privacy", "prefs", "lang", "inbox", "connect", "helpfb", "gm_country", "exam"];
 const SYNCED = new Set(SYNC_KEYS);
 
 /* "Keep me signed in" off → the session lives only until the browser closes. */
