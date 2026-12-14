@@ -6081,5 +6081,6 @@
  "rp_r_cn_manage": "Battle question pool",
  "rp_rd_cn_manage": "Switch battle questions on or off",
  "cnx_t": "SAT1600 Connect",
- "cnx_s": "Reports, student safety, study groups and battles across the social side of SAT1600."
+ "cnx_s": "Reports, student safety, study groups and battles across the social side of SAT1600.",
+ "cn_err_username_reserved": "That username is reserved for SAT1600 staff. Try another."
 }

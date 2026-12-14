@@ -79,7 +79,7 @@ function Inbox() {
     friends: (rows || []).filter((r) => r.kind === "dm").length, groups: (rows || []).filter((r) => r.kind === "group").length,
   };
   return (
-    <div className="grid gap-5">
+    <div className="grid grid-cols-1 gap-5">
       <header className="flex flex-wrap items-center gap-3">
         <CIcon name="messages" size={44} />
         <div className="min-w-0 flex-1">
@@ -106,9 +106,9 @@ function Inbox() {
         <EmptyState icon={<MessageCircle />} title={t("cn_msg0")} desc={t("cn_msg0_d")}
           action={<Button variant="outline" onClick={() => setCompose(true)}>{t("cn_new_msg")}</Button>} />
       ) : (
-        <div className="grid gap-2.5">
+        <div className="grid grid-cols-1 gap-2.5">
           {list.map((r) => (
-            <Link key={r.id} to={`/connect/chat/${r.id}`} className="no-underline">
+            <Link key={r.id} to={`/connect/chat/${r.id}`} className="min-w-0 no-underline">
               <Card className={cn("flex items-center gap-3 p-3.5 transition hover:-translate-y-0.5 hover:border-green", r.unread > 0 && !r.muted && "border-green/50 bg-mint/30")}>
                 {r.kind === "dm" && r.peer ? <CAvatar card={r.peer} size={46} /> : <GroupBadge emoji={r.group?.emoji || "👥"} />}
                 <span className="min-w-0 flex-1">
