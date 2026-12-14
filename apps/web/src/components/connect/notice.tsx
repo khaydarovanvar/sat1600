@@ -11,6 +11,8 @@ const TO: Record<CNotice["kind"], (n: CNotice) => string> = {
   ginv: () => "/connect/groups?tab=invites",
   greq: (n) => (n.ref ? `/connect/g/${n.ref}` : "/connect/groups"),
   gacc: (n) => (n.ref ? `/connect/g/${n.ref}` : "/connect/groups"),
+  binv: () => "/battle#live",
+  bdone: (n) => (n.ref ? `/battle/live/${n.ref}/result` : "/battle#live"),
 };
 
 export const cnNoticeId = (id: string) => (id.startsWith("cn:") ? Number(id.slice(3)) : null);

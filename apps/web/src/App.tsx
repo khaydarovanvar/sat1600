@@ -64,6 +64,8 @@ const CompPlay = lazy(() => import("@/pages/game/CompPlay"));
 const BattleArena = lazy(() => import("@/pages/game/Battle"));
 const BattlePlay = lazy(() => import("@/pages/game/BattlePlay"));
 const GameResult = lazy(() => import("@/pages/game/GameResult"));
+const ArenaPlay = lazy(() => import("@/pages/game/ArenaPlay"));
+const ArenaResult = lazy(() => import("@/pages/game/ArenaResult"));
 const Learn = lazy(() => import("@/pages/app/Learn"));
 const Course = lazy(() => import("@/pages/app/Course"));
 const Topic = lazy(() => import("@/pages/app/Topic"));
@@ -266,6 +268,8 @@ const router = createHashRouter([
           { path: "/battle", element: <BattleArena /> },
           { path: "/battle/play", element: <BattlePlay /> },
           { path: "/battle/result", element: <GameResult /> },
+          { path: "/battle/live/:id", element: <ArenaPlay /> },
+          { path: "/battle/live/:id/result", element: <ArenaResult /> },
         ],
       },
       {

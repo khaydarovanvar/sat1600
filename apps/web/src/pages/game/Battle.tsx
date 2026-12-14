@@ -5,7 +5,7 @@ import { Link, useLocation, useNavigate } from "react-router-dom";
 import { toast } from "sonner";
 import {
   BookOpen, Calculator as CalcIcon, Check, CheckCircle2, Copy, Info, Layers, Loader2, RefreshCw, Shield, ShieldCheck,
-  Swords, Target, Timer, Trophy, User, UserPlus, Users, XCircle, Zap,
+  Languages, Swords, Target, Timer, Trophy, User, UserPlus, Users, XCircle, Zap,
 } from "lucide-react";
 import {
   BANK, battleStats, battles, FORMATS, FRIENDS, inviteCode, LEAGUES, levelInfo, rating, SKILL, TEAMS, xpSum, xpEvents,
@@ -18,10 +18,14 @@ import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Switch } from "@/components/ui/switch";
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogTitle } from "@/components/ui/dialog";
+import { cloudOn, isSample, useCloud } from "@/lib/cloud";
+import { arenaMe, arenaStart, type ArenaMe } from "@/lib/arena";
+import { LiveBattles, LiveFriends, LiveHistory, subLabel, useArenaList } from "./ArenaLive";
+import { arnErr } from "./ArenaResult";
 import { GameHero, GMascot, HeroStat, LeagueShield, MoreWays, PeerAvatar, SampleTag, SectionHead, useLeague, useNum } from "@/components/game";
 
 type Mode = "1v1" | "team" | "friend";
-type Sub = "math" | "rw" | "mixed";
+type Sub = "math" | "rw" | "mixed" | "vocab";
 
 function Pick<T extends string>({ value, v, onPick, children, className }: { value: T; v: T; onPick: (v: T) => void; children: React.ReactNode; className?: string }) {
   const on = value === v;
@@ -50,13 +54,29 @@ export default function Battle() {
   useEffect(() => () => window.clearTimeout(timer.current), []);
   useEffect(() => { if (loc.hash) document.getElementById(loc.hash.slice(1))?.scrollIntoView(); }, [loc.hash]);
 
-  const st = battleStats(E), r = rating(E), L = lg(r), list = battles(E);
+  /* Signed-in students battle real students; the server marks answers and keeps ratings. */
+  const cloud = useCloud(), uid = cloud.session?.user.id;
+  const live = cloudOn && !!uid && !isSample();
+  const [am, setAm] = useState<ArenaMe | null>(null);
+  const [starting, setStarting] = useState(false);
+  useEffect(() => { if (live) arenaMe().then(setAm).catch(() => setAm(null)); }, [live]);
+  const arena = useArenaList(live);
+  const lst = battleStats(E);
+  const st = live ? { n: am?.played ?? 0, w: am?.wins ?? 0, l: am?.losses ?? 0, rate: am && am.played ? am.wins / am.played : null } : lst;
+  const r = live ? am?.rating ?? 1000 : rating(E), L = lg(r), list = battles(E);
+  const program = sub === "vocab" ? "english" as const : "sat" as const;
   const xp = xpSum(xpEvents(E)), lv = levelInfo(xp).level, name = E.user().name || t("gm_you");
   const code = inviteCode(E);
   const sample = E.isSample();
   const last = list.find((b) => b.items.length);
 
   const find = () => {
+    if (live) {
+      setStarting(true);
+      arenaStart("match", program, sub, fmt).then((x) => nav(`/battle/live/${x.id}`)).catch((e) => { arnErr(t, e); setStarting(false); });
+      return;
+    }
+    if (sub === "vocab") setSub("math");
     setMm("search");
     timer.current = window.setTimeout(() => { setOpp(Math.max(400, r + (pref.similar ? Math.round((Math.random() - 0.5) * 120) : Math.round((Math.random() - 0.5) * 500)))); setMm("found"); }, 1400);
   };
@@ -74,7 +94,7 @@ export default function Battle() {
     const best = [...sk].sort((a, b) => b.a - a.a || b.n - a.n)[0], weak = [...sk].sort((a, b) => a.a - b.a || b.n - a.n)[0];
     brk = { c, w: last.items.length - c, acc: c / last.items.length, time: last.dur, best: best && best.a > 0 ? SKILL[best.k]?.name : undefined, weak: weak && weak.a < 1 ? SKILL[weak.k]?.name : undefined };
   }
-  const subName = (s: string) => t(s === "math" ? "arn_sub_math" : s === "rw" ? "rw_long" : "arn_sub_mixed");
+  const subName = (s: string) => subLabel(t, "sat", s);
   const res = (b: { you: number; them: number }) => (b.you > b.them ? "win" : b.you < b.them ? "loss" : "draw");
 
   return (
@@ -87,8 +107,10 @@ export default function Battle() {
         </>} />
 
       <div className="flex items-start gap-2.5 rounded-xl border border-mint-2 bg-mint px-4 py-3 text-sm">
-        <Info className="mt-0.5 size-4 shrink-0 text-green-ink" aria-hidden /><span>{t("arn_note")}</span>
+        <Info className="mt-0.5 size-4 shrink-0 text-green-ink" aria-hidden /><span>{t(live ? "arn_note_live" : "arn_note")}</span>
       </div>
+
+      {live && <LiveBattles list={arena.list} reload={arena.reload} />}
 
       {/* Modes */}
       <section className="grid gap-4">
@@ -101,7 +123,7 @@ export default function Battle() {
               <p className="mt-1 text-sm text-ink-2">{t("arn_m_" + m + "_d")}</p>
               <ul className="mt-3 grid gap-1.5 text-sm">{[1, 2, 3].map((k) => <li key={k} className="flex items-center gap-2"><CheckCircle2 className="size-4 shrink-0 text-green-ink" aria-hidden />{t(`arn_m_${m}_f${k}`)}</li>)}</ul>
               <span className={cn("mt-4 inline-flex h-10 w-full items-center justify-center rounded-xl text-sm font-bold", mode === m ? "bg-green text-white" : "border border-line-2 text-ink")}>{t("arn_m_" + m + "_b")}</span>
-              {m !== "1v1" && <span className="mt-2 block text-center text-xs text-ink-2">{t("arn_needs_acc")}</span>}
+              {m !== "1v1" && !(live && m === "friend") && <span className="mt-2 block text-center text-xs text-ink-2">{t("arn_needs_acc")}</span>}
             </Pick>
           ))}
         </div>
@@ -123,10 +145,10 @@ export default function Battle() {
             <div className="relative mx-auto grid size-24 place-items-center rounded-full bg-[radial-gradient(circle,#F4CE62_0%,#C58B12_60%,transparent_72%)] font-display text-4xl font-black italic text-white drop-shadow-[0_0_18px_rgba(244,206,98,.65)]" aria-hidden>VS</div>
             <div className="flex items-center justify-end gap-4 text-right max-sm:justify-start max-sm:text-left">
               <div className="min-w-0 sm:order-1 max-sm:order-2">
-                <b className="block font-display text-xl">{mm === "found" ? t("arn_bot") : t("arn_opponent")}</b>
+                <b className="block font-display text-xl">{mm === "found" && !live ? t("arn_bot") : t("arn_opponent")}</b>
                 <span className="block text-sm text-white/80">{mm === "found" ? num(opp) + " " + t("arn_bp_short") + " · " + lg(opp).name : t("arn_similar")}</span>
                 <span className="mt-0.5 inline-flex items-center gap-1.5 text-sm font-bold" aria-live="polite">
-                  {mm === "search" ? <><Loader2 className="size-4 animate-spin" aria-hidden />{t("arn_searching")}</> : mm === "found" ? <><CheckCircle2 className="size-4 text-[#8FE0B0]" aria-hidden />{t("arn_found")}</> : t("arn_idle")}
+                  {starting ? <><Loader2 className="size-4 animate-spin" aria-hidden />{t("arn_searching")}</> : mm === "search" ? <><Loader2 className="size-4 animate-spin" aria-hidden />{t("arn_searching")}</> : mm === "found" ? <><CheckCircle2 className="size-4 text-[#8FE0B0]" aria-hidden />{t("arn_found")}</> : t("arn_idle")}
                 </span>
               </div>
               <span className={cn("grid size-[72px] shrink-0 place-items-center rounded-full border-2 border-dashed border-white/40 bg-white/10 sm:order-2 max-sm:order-1", mm === "found" && "border-solid border-[#F4CE62] bg-white/20")}>
@@ -139,7 +161,7 @@ export default function Battle() {
               <label className="flex items-center justify-between gap-3 rounded-xl border border-line p-3 text-sm"><span>{t("arn_p_similar")}</span><Switch checked={pref.similar} onCheckedChange={(v) => setPref({ ...pref, similar: v })} /></label>
               <label className="flex items-center justify-between gap-3 rounded-xl border border-line p-3 text-sm"><span>{t("arn_p_sub")}</span>
                 <select value={sub} onChange={(e) => setSub(e.target.value as Sub)} className="h-8 rounded-lg border border-line-2 bg-surface px-2 text-sm">
-                  {(["math", "rw", "mixed"] as Sub[]).map((s) => <option key={s} value={s}>{subName(s)}</option>)}
+                  {((live ? ["math", "rw", "mixed", "vocab"] : ["math", "rw", "mixed"]) as Sub[]).map((s) => <option key={s} value={s}>{subName(s)}</option>)}
                 </select></label>
               <label className="flex items-center justify-between gap-3 rounded-xl border border-line p-3 text-sm"><span>{t("arn_p_diff")}</span><Switch checked={pref.diff} onCheckedChange={(v) => setPref({ ...pref, diff: v })} /></label>
             </div>
@@ -147,10 +169,10 @@ export default function Battle() {
               {mode === "team" ? <p className="text-sm text-ink-2">{t("arn_team_off")}</p>
                 : mm === "found" ? <><Button size="lg" onClick={() => play()}><Swords />{t("arn_start", { n: FORMATS[fmt].q })}</Button><Button variant="outline" size="lg" onClick={leave}>{t("arn_cancel")}</Button></>
                 : mm === "search" ? <Button variant="outline" size="lg" onClick={leave}><XCircle />{t("arn_leave_q")}</Button>
-                : <Button size="lg" onClick={find}><Swords />{t("arn_find")}</Button>}
+                : <Button size="lg" onClick={find} disabled={starting}>{starting ? <Loader2 className="animate-spin" /> : <Swords />}{t("arn_find")}</Button>}
               <Button variant="outline" size="lg" onClick={() => document.getElementById("friends")?.scrollIntoView({ behavior: "smooth" })}><UserPlus />{t("arn_challenge_friend")}</Button>
             </div>
-            <p className="text-sm text-ink-2">{t("arn_optional")} {t("arn_bot_note")}</p>
+            <p className="text-sm text-ink-2">{t("arn_optional")} {t(live ? "arn_live_mm_note" : "arn_bot_note")}</p>
           </div>
         </Card>
       </section>
@@ -169,8 +191,8 @@ export default function Battle() {
           ))}
         </div>
         <SectionHead title={t("arn_sub_t")} />
-        <div role="radiogroup" aria-label={t("arn_sub_t")} className="grid gap-4 md:grid-cols-3">
-          {([["math", <CalcIcon />], ["rw", <BookOpen />], ["mixed", <Layers />]] as [Sub, JSX.Element][]).map(([s, icon]) => (
+        <div role="radiogroup" aria-label={t("arn_sub_t")} className={cn("grid gap-4 md:grid-cols-3", live && "md:grid-cols-2 xl:grid-cols-4")}>
+          {([["math", <CalcIcon />], ["rw", <BookOpen />], ["mixed", <Layers />], ...(live ? [["vocab", <Languages />]] : [])] as [Sub, JSX.Element][]).map(([s, icon]) => (
             <Pick key={s} value={sub} v={s} onPick={setSub}>
               <span className={cn("grid size-11 place-items-center rounded-xl [&_svg]:size-5", s === "rw" ? "bg-purple-bg text-purple" : "bg-mint text-green-ink")}>{icon}</span>
               <b className="mt-3 block font-display text-lg">{subName(s)}</b>
@@ -181,7 +203,7 @@ export default function Battle() {
       </section>
 
       {/* Friends */}
-      <section className="grid gap-4">
+      {live ? <LiveFriends program={program} sub={sub} fmt={fmt} onSent={arena.reload} /> : <section className="grid gap-4">
         <SectionHead id="friends" title={t("arn_friends_t")} right={<SampleTag />} />
         <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_340px] [&>*]:min-w-0">
           <Card className="p-5">
@@ -206,7 +228,7 @@ export default function Battle() {
             <p className="mt-2 text-xs text-ink-2">{t("arn_private_note")}</p>
           </Card>
         </div>
-      </section>
+      </section>}
 
       {/* Teams */}
       <section className="grid gap-4">
@@ -279,7 +301,7 @@ export default function Battle() {
       </div>
 
       {/* History */}
-      <section className="grid gap-4">
+      {live ? <LiveHistory list={arena.list} /> : <section className="grid gap-4">
         <SectionHead title={t("arn_recent_t")} right={sample ? <SampleTag /> : undefined} />
         <Card className="overflow-hidden">
           {!list.length ? <p className="p-6 text-center text-sm text-ink-2">{t("arn_no_battles")}</p> : (
@@ -310,10 +332,10 @@ export default function Battle() {
           )}
           {list.length > 4 && <div className="border-t border-line p-3 text-center"><Button variant="ghost" size="sm" onClick={() => setAll(!all)}>{t(all ? "gm_less" : "arn_view_all")}</Button></div>}
         </Card>
-      </section>
+      </section>}
 
       {/* Learn from every battle */}
-      <section className="grid gap-4">
+      {!live && <section className="grid gap-4">
         <SectionHead title={t("arn_learn_t")} />
         <Card className="relative min-h-[150px] overflow-hidden p-5 sm:pr-48">
           {brk && last ? (
@@ -333,7 +355,7 @@ export default function Battle() {
           ) : <p className="text-sm text-ink-2">{t("arn_learn_empty")}</p>}
           <GMascot name="victory" className="absolute bottom-0 right-3 h-28 w-auto max-sm:hidden sm:h-32" />
         </Card>
-      </section>
+      </section>}
 
       <MoreWays />
       <Dialog open={!!invite} onOpenChange={(o) => !o && setInvite(null)}>

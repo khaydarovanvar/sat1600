@@ -24,7 +24,7 @@ async function rpc<T>(fn: string, args?: Record<string, unknown>): Promise<T> {
 }
 /* Supabase prefixes our raised errors; keep only the code word. */
 export function cErrCode(msg: string) {
-  const m = /(username_bad|username_taken|privacy_bad|signin|self|not_found|not_friends|not_allowed|bad_message|bad_role|blocked|closed|exists|limit|full|nofail)/.exec(msg || "");
+  const m = /(username_bad|username_taken|privacy_bad|signin|self|not_found|not_friends|not_allowed|bad_message|bad_role|blocked|closed|exists|limit|full|nofail|no_questions|bad_filter)/.exec(msg || "");
   return m ? m[1] : "error";
 }
 

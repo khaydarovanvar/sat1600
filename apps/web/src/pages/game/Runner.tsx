@@ -16,19 +16,25 @@ import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogTitle } f
 
 const mmss = (s: number) => { s = Math.max(0, Math.ceil(s)); return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0"); };
 
-export function Runner({ items, minutes, title, side, onDone, onLeave, leaveText }: {
+export function Runner({ items, minutes, title, side, onDone, onLeave, leaveText, bank = BANK, used = 0, initial, onAnswer }: {
   items: string[]; minutes: number; title: ReactNode; side?: (elapsed: number, answered: number) => ReactNode;
   onDone: (ans: Record<string, number>, times: Record<string, number>, dur: number) => void; onLeave: () => void; leaveText: string;
+  /** Questions that aren't in the app's bank (server battles). */
+  bank?: Record<string, Question>;
+  /** Seconds already used before this screen opened (resuming a timed battle). */
+  used?: number;
+  initial?: Record<string, number>; onAnswer?: (ans: Record<string, number>) => void;
 }) {
   const { t } = useT();
   const [i, setI] = useState(0);
-  const [ans, setAns] = useState<Record<string, number>>({});
+  const [ans, setAnsRaw] = useState<Record<string, number>>(initial || {});
+  const setAns = (a: Record<string, number>) => { setAnsRaw(a); onAnswer?.(a); };
   const times = useRef<Record<string, number>>({});
   const start = useRef(Date.now()), seen = useRef(Date.now()), done = useRef(false);
   const [now, setNow] = useState(Date.now());
   const [confirm, setConfirm] = useState<"" | "finish" | "leave">("");
-  const elapsed = (now - start.current) / 1000, left = minutes * 60 - elapsed;
-  const q: Question = BANK[items[i]];
+  const elapsed = (now - start.current) / 1000 + used, left = minutes * 60 - elapsed;
+  const q: Question = bank[items[i]];
   const answered = items.filter((id) => ans[id] != null).length;
 
   const track = () => { const id = items[i], n = Date.now(); times.current[id] = (times.current[id] || 0) + (n - seen.current) / 1000; seen.current = n; };
@@ -36,7 +42,7 @@ export function Runner({ items, minutes, title, side, onDone, onLeave, leaveText
   const finish = () => {
     if (done.current) return; done.current = true; track();
     const r: Record<string, number> = {}; for (const id in times.current) r[id] = Math.round(times.current[id]);
-    onDone(ans, r, Math.round(Math.min(minutes * 60, (Date.now() - start.current) / 1000)));
+    onDone(ans, r, Math.round(Math.min(minutes * 60, (Date.now() - start.current) / 1000 + used)));
   };
   useInterval(() => setNow(Date.now()), done.current ? null : 500);
   useEffect(() => { if (left <= 0) finish(); }); // eslint-disable-line react-hooks/exhaustive-deps
@@ -91,13 +97,13 @@ export function Runner({ items, minutes, title, side, onDone, onLeave, leaveText
 }
 
 /** Every question with the student's answer, the correct one and the written explanation. */
-export function ReviewList({ items, ans }: { items: string[]; ans: Record<string, number> }) {
+export function ReviewList({ items, ans, bank = BANK }: { items: string[]; ans: Record<string, number>; bank?: Record<string, Question> }) {
   const { t } = useT();
-  const [open, setOpen] = useState<string | null>(items.find((id) => ans[id] !== BANK[id]?.answer) || null);
+  const [open, setOpen] = useState<string | null>(items.find((id) => ans[id] !== bank[id]?.answer) || null);
   return (
     <div className="grid gap-2">
       {items.map((id, k) => {
-        const q = BANK[id]; if (!q) return null;
+        const q = bank[id]; if (!q) return null;
         const ok = ans[id] === q.answer, blank = ans[id] == null;
         return (
           <Card key={id} className="overflow-hidden">
