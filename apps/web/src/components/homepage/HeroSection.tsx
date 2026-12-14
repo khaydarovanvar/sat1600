@@ -15,7 +15,7 @@ const HeroScene = lazy(loadHeroScene);
 const PROGRAMS = [
   { id: "sat", t: "hp_sat_t", d: "hp_sat_d", img: "./assets/home/programs/sat.webp", target: "program-sat", pos: [-2.25, 1.9, 0.6] },
   { id: "ielts", t: "hp_ielts_t", d: "hp_ielts_d", img: "./assets/home/programs/ielts.webp", target: "program-ielts", pos: [2.3, 1.4, 0.4] },
-  { id: "english", t: "hp_eng_t", d: "hp_eng_d", img: "./assets/home/programs/english.webp", target: "program-english", pos: [-2.1, -1.0, 1.1], soon: true },
+  { id: "english", t: "hp_eng_t", d: "hp_eng_d", img: "./assets/home/programs/english.webp", target: "program-english", pos: [-2.1, -1.0, 1.1] },
 ] as const;
 
 export function HeroSection({ quality, reduced, scroll, onSceneReady, heroRef }: {
@@ -27,7 +27,6 @@ export function HeroSection({ quality, reduced, scroll, onSceneReady, heroRef }:
   const show3d = quality !== "off" && !failed;
   const cards: CardSpec[] = PROGRAMS.map((p, i) => ({
     id: p.id, title: t(p.t), sub: t(p.d), img: p.img, pos: [...p.pos] as [number, number, number], phase: i * 2.1,
-    badge: "soon" in p ? t("hp_soon") : undefined,
   }));
   const target = (id: CardSpec["id"]) => scrollToId(PROGRAMS.find((p) => p.id === id)!.target);
   const indicators = [
@@ -88,8 +87,7 @@ export function HeroSection({ quality, reduced, scroll, onSceneReady, heroRef }:
                 className="group flex w-full items-center gap-3 rounded-2xl border border-white/15 bg-white/[.06] p-3 text-left backdrop-blur transition hover:-translate-y-0.5 hover:border-white/35 hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-gold">
                 <img src={p.img} alt="" width={56} height={56} loading="lazy" className="size-14 shrink-0 object-contain" />
                 <span className="min-w-0">
-                  <span className="flex flex-wrap items-center gap-2 font-display text-[17px] font-extrabold">{t(p.t)}
-                    {"soon" in p && <span className="rounded-full bg-gold px-2 py-0.5 text-[10px] font-bold text-[#14231C]">{t("hp_soon")}</span>}</span>
+                  <span className="flex flex-wrap items-center gap-2 font-display text-[17px] font-extrabold">{t(p.t)}</span>
                   <span className="block text-sm text-white/75">{t(p.d)}</span>
                 </span>
                 <ArrowRight className="ml-auto size-4 shrink-0 text-white/60 transition group-hover:translate-x-0.5 group-hover:text-white" aria-hidden />

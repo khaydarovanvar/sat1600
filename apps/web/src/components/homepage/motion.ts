@@ -52,7 +52,8 @@ export function setupHomeMotion(root: HTMLElement): () => void {
     });
   }, root);
   // Images and fonts change the layout after load; keep trigger positions right.
-  const refresh = () => ScrollTrigger.refresh();
+  // "safe" waits for a scroll in progress to end, so a nav-link smooth scroll isn't cut short.
+  const refresh = () => ScrollTrigger.refresh(true);
   window.addEventListener("load", refresh);
   const t = window.setTimeout(refresh, 1200);
   return () => { window.removeEventListener("load", refresh); window.clearTimeout(t); ctx.revert(); };

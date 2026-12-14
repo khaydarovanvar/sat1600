@@ -5,13 +5,35 @@ import { cn } from "@/lib/utils";
 export const list = (s: string) => s.split("|").map((x) => x.trim()).filter(Boolean);
 
 /** Scroll to a section on this page without touching the URL hash (the app uses hash routing). */
+let scrollSeq = 0;
 export function scrollToId(id: string) {
   const el = document.getElementById(id);
   if (!el) return;
   const reduce = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
-  el.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+  const go = () => el.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+  go();
   const focusable = el.querySelector<HTMLElement>("h2, h1");
   if (focusable) { focusable.setAttribute("tabindex", "-1"); focusable.focus({ preventScroll: true }); }
+  // A layout refresh right after the page loads (ScrollTrigger, lazy images) can cancel a smooth scroll
+  // halfway. When scrolling stops, check where we are and finish the scroll — unless the visitor
+  // scrolled by themselves or clicked another link in the meantime.
+  const seq = ++scrollSeq;
+  let user = false, tries = 0, timer = 0;
+  const USER = ["wheel", "touchstart", "keydown"];
+  const mark = () => { user = true; };
+  const stop = () => { window.clearTimeout(timer); window.removeEventListener("scrollend", check); USER.forEach((ev) => window.removeEventListener(ev, mark)); };
+  function check() {
+    window.clearTimeout(timer);
+    if (seq !== scrollSeq || user) return stop();
+    const want = parseFloat(getComputedStyle(el!).scrollMarginTop) || 0;
+    const off = Math.abs(el!.getBoundingClientRect().top - want);
+    const atEnd = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
+    if (off > 8 && !atEnd && tries++ < 3) { go(); timer = window.setTimeout(check, 700); return; }
+    stop();
+  }
+  USER.forEach((ev) => window.addEventListener(ev, mark, { passive: true }));
+  window.addEventListener("scrollend", check);
+  timer = window.setTimeout(check, 700);
 }
 
 export function SectionHeading({ kicker, title, sub, center = true, dark, id }: { kicker?: string; title: string; sub?: string; center?: boolean; dark?: boolean; id?: string }) {

@@ -13,7 +13,7 @@ export function ProgramCards() {
       accent: "from-[#E6F6EC] to-surface dark:from-[#0f2a1e]", ring: "hover:border-green", chip: "bg-mint text-green-ink" },
     { id: "program-ielts", title: "hp_ielts_t", d: "hp_prog_ielts_d", f: "hp_prog_ielts_f", img: "./assets/home/programs/ielts.webp", cta: "hp_explore_ielts", to: "/ielts",
       accent: "from-[#FFF6E0] to-surface dark:from-[#2a2410]", ring: "hover:border-gold", chip: "bg-gold-bg text-gold-ink" },
-    { id: "program-english", title: "hp_eng_t", d: "hp_prog_eng_d", f: "hp_prog_eng_f", img: "./assets/home/programs/english.webp", cta: "hp_explore_eng", to: "#english", soon: true,
+    { id: "program-english", title: "hp_eng_t", d: "hp_prog_eng_d", f: "hp_prog_eng_f", img: "./assets/home/programs/english.webp", cta: "hp_explore_eng", to: "/english", note: "hp_eng_now",
       accent: "from-[#EAF1FB] to-surface dark:from-[#14202c]", ring: "hover:border-[#5B8DD6]", chip: "bg-[#EAF1FB] text-[#2F5FA6] dark:bg-[#1b2a3c] dark:text-[#9CC0F0]" },
   ];
   return (
@@ -25,7 +25,7 @@ export function ProgramCards() {
             <article key={c.id} id={c.id} data-reveal className={cn("group relative flex scroll-mt-24 flex-col overflow-hidden rounded-[28px] border border-line bg-gradient-to-b p-7 shadow-card transition duration-300 hover:-translate-y-1 hover:shadow-lift", c.accent, c.ring)}>
               <div className="flex items-start justify-between gap-3">
                 <h3 className="font-display text-2xl font-extrabold">{t(c.title)}</h3>
-                <Pill className={c.soon ? "bg-gold text-[#14231C]" : c.chip}>{c.soon ? t("hp_soon") : t("hp_live")}</Pill>
+                <Pill className={c.chip}>{t("hp_live")}</Pill>
               </div>
               <img src={c.img} alt="" width={300} height={280} loading="lazy" className="mx-auto my-5 h-44 w-auto object-contain transition duration-500 group-hover:-translate-y-1 group-hover:scale-[1.03]" />
               <p className="text-pretty text-ink-2">{t(c.d)}</p>
@@ -34,7 +34,7 @@ export function ProgramCards() {
                   <li key={f} className="flex items-start gap-1.5"><Check className="mt-0.5 size-4 shrink-0 text-green-ink" aria-hidden />{f}</li>
                 ))}
               </ul>
-              {c.soon && <p className="mt-4 flex items-start gap-1.5 text-xs text-ink-2"><Info className="mt-px size-3.5 shrink-0" aria-hidden />{t("hp_eng_planned")}</p>}
+              {"note" in c && c.note && <p className="mt-4 flex items-start gap-1.5 text-xs text-ink-2"><Info className="mt-px size-3.5 shrink-0" aria-hidden />{t(c.note)}</p>}
               <div className="mt-auto pt-7">
                 {c.to.startsWith("#")
                   ? <Button variant="outline" className="w-full" onClick={() => scrollToId(c.to.slice(1))}>{t(c.cta)}<ArrowRight /></Button>
@@ -58,7 +58,7 @@ export function EnglishJourney() {
       <div className="container">
         <SectionHeading id="english-h" kicker={t("hp_eng_t")} title={t("hp_en_h")} sub={t("hp_en_sub")} />
         <p className="mx-auto mt-5 flex max-w-xl items-start justify-center gap-2 text-center text-sm text-ink-2" data-reveal>
-          <Pill className="shrink-0 bg-gold text-[#14231C]">{t("hp_soon")}</Pill>{t("hp_en_planned2")}
+          <Pill className="shrink-0 bg-mint text-green-ink">{t("hp_live")}</Pill>{t("hp_en_now2")}
         </p>
 
         <div data-journey className="hp-journey relative mt-14">
@@ -82,7 +82,12 @@ export function EnglishJourney() {
         </div>
         <ExplanationLanguages />
         <div className="mt-12 text-center" data-reveal>
-          <Button asChild size="lg"><Link to="/language">{t("hp_en_cta")}<ArrowRight /></Link></Button>
+          <ul className="mx-auto mb-8 flex max-w-3xl flex-wrap justify-center gap-2">
+            {list(t("hp_en_feat")).map((f) => (
+              <li key={f} className="flex items-center gap-1.5 rounded-full border border-line bg-canvas px-3 py-1.5 text-sm"><Check className="size-4 shrink-0 text-green-ink" aria-hidden />{f}</li>
+            ))}
+          </ul>
+          <Button asChild size="lg"><Link to="/english">{t("hp_en_cta2")}<ArrowRight /></Link></Button>
         </div>
       </div>
     </section>
