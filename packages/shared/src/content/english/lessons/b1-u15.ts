@@ -2069,3 +2069,524 @@ export const LESSONS: ELesson[] = [
       },
     ],
   },
+  {
+    id: "b1-habit-speak", level: "b1", unit: "b1-u15", title: "Speaking: a healthier week",
+    mins: 15, skills: ["speaking", "listening", "grammar"],
+    goal: {
+      en: "You will be able to describe your old habits with used to, say what you are accustomed to with be used to and get used to, present a realistic plan for a healthier week with be going to, and give a reason for every change.",
+      ru: "Вы научитесь описывать старые привычки с used to, говорить, к чему вы привыкли, с be used to и get used to, представлять реалистичный план более здоровой недели с be going to и объяснять причину каждого изменения.",
+      uz: "Siz used to bilan eski odatlaringizni tasvirlashni, be used to va get used to bilan nimaga ko‘nikkaningizni aytishni, be going to bilan sog‘lomroq hafta uchun real reja taqdim etishni va har bir o‘zgarishning sababini aytishni o‘rganasiz.",
+    },
+    blocks: [
+      {
+        t: "explain",
+        head: { en: "used to · be used to · be going to", ru: "used to · be used to · be going to", uz: "used to · be used to · be going to" },
+        body: {
+          en: "Three similar-looking forms do three different jobs. used to + infinitive describes a past habit that has stopped: I used to drink four coffees a day (but I don't now). In questions and negatives the d disappears: Did you use to…? I didn't use to… be used to + -ing or a noun means «this is normal for me now»: I'm used to getting up at five. get used to + -ing is the process of becoming accustomed: I'm getting used to the new timetable. And be going to + infinitive is a plan or decision you have already made: I'm going to join a gym. Use will for a decision you make at the moment of speaking, and going to for a plan you had before.",
+          ru: "Три похожие формы делают три разные работы. used to + инфинитив описывает прошлую привычку, которой больше нет: I used to drink four coffees a day (а сейчас нет). В вопросах и отрицаниях d исчезает: Did you use to…? I didn't use to… be used to + -ing или существительное значит «для меня это теперь нормально»: I'm used to getting up at five. get used to + -ing — процесс привыкания: I'm getting used to the new timetable. А be going to + инфинитив — план или решение, принятое заранее: I'm going to join a gym. Will используют для решения, принятого прямо сейчас, а going to — для плана, который был раньше.",
+          uz: "Uchta o‘xshash shakl uchta turli vazifani bajaradi. used to + infinitiv to‘xtagan o‘tmishdagi odatni bildiradi: I used to drink four coffees a day (hozir esa yo‘q). So‘roq va inkorda d tushib qoladi: Did you use to…? I didn't use to… be used to + -ing yoki ot «bu men uchun endi odatiy» degani: I'm used to getting up at five. get used to + -ing — ko‘nikish jarayoni: I'm getting used to the new timetable. be going to + infinitiv esa oldindan qabul qilingan reja yoki qaror: I'm going to join a gym. Will aynan gapirayotgan paytda qabul qilingan qaror uchun, going to esa oldindan bo‘lgan reja uchun ishlatiladi.",
+        },
+        rules: [
+          {
+            en: "used to + infinitive (past habit, finished): I used to skip breakfast. · Did you use to…? · I didn't use to…",
+            ru: "used to + инфинитив (прошлая привычка, закончилась): I used to skip breakfast. · Did you use to…? · I didn't use to…",
+            uz: "used to + infinitiv (tugagan o‘tmish odati): I used to skip breakfast. · Did you use to…? · I didn't use to…",
+          },
+          {
+            en: "be used to + -ing (normal for me now): I'm used to walking home. NOT «I'm used to walk home».",
+            ru: "be used to + -ing (для меня теперь нормально): I'm used to walking home. НЕ «I'm used to walk home».",
+            uz: "be used to + -ing (men uchun endi odatiy): I'm used to walking home. «I'm used to walk home» — XATO.",
+          },
+          {
+            en: "get used to + -ing (becoming accustomed): It took me a month to get used to the early start.",
+            ru: "get used to + -ing (привыкать): It took me a month to get used to the early start.",
+            uz: "get used to + -ing (ko‘nikmoq): It took me a month to get used to the early start.",
+          },
+          {
+            en: "be going to + infinitive (plan already made): I'm going to cut down on sugar this month.",
+            ru: "be going to + инфинитив (план, принятый заранее): I'm going to cut down on sugar this month.",
+            uz: "be going to + infinitiv (oldindan tuzilgan reja): I'm going to cut down on sugar this month.",
+          },
+        ],
+        pattern: "I used to + verb · I'm used to + -ing · I'm going to + verb",
+      },
+      {
+        t: "explain",
+        head: { en: "Making a plan and justifying it", ru: "Как изложить план и обосновать его", uz: "Rejani bayon qilish va asoslash" },
+        body: {
+          en: "A good spoken plan has four parts, and the fourth is the one students usually forget. 1) The old habit: I used to… 2) The plan: I'm going to… / My aim is to… 3) The reason: because…, so that…, The reason is that… 4) Being realistic: say how you will deal with the difficult days. Examiners and teachers like answers with reasons and numbers: not “I'm going to do more sport”, but “I'm going to walk home three times a week, because it takes forty minutes and it's free”. Use small, countable promises. If your plan sounds impossible, nobody believes it — including you.",
+          ru: "Хороший устный план состоит из четырёх частей, и четвёртую студенты обычно забывают. 1) Старая привычка: I used to… 2) План: I'm going to… / My aim is to… 3) Причина: because…, so that…, The reason is that… 4) Реалистичность: скажите, как вы справитесь с трудными днями. Экзаменаторы и преподаватели любят ответы с причинами и числами: не «I'm going to do more sport», а «I'm going to walk home three times a week, because it takes forty minutes and it's free». Берите небольшие, измеримые обещания. Если план звучит невозможно, в него никто не верит — и вы сами тоже.",
+          uz: "Yaxshi og‘zaki reja to‘rt qismdan iborat va to‘rtinchisini talabalar odatda unutadi. 1) Eski odat: I used to… 2) Reja: I'm going to… / My aim is to… 3) Sabab: because…, so that…, The reason is that… 4) Reallik: qiyin kunlarni qanday yengishingizni ayting. Imtihon oluvchilar va o‘qituvchilar sabab va raqamli javoblarni yaxshi ko‘radi: «I'm going to do more sport» emas, balki «I'm going to walk home three times a week, because it takes forty minutes and it's free». Kichik, o‘lchanadigan va’dalar bering. Rejangiz imkonsiz eshitilsa, unga hech kim ishonmaydi — siz ham.",
+        },
+        rules: [
+          {
+            en: "Plan: I'm going to… · My aim is to… · I'll probably… · I'm planning to…",
+            ru: "План: I'm going to… · My aim is to… (моя цель —) · I'll probably… · I'm planning to…",
+            uz: "Reja: I'm going to… · My aim is to… (maqsadim —) · I'll probably… · I'm planning to…",
+          },
+          {
+            en: "Reason: because it's free · so that I sleep better · The reason is that I have no time in the morning.",
+            ru: "Причина: because it's free · so that I sleep better · The reason is that I have no time in the morning.",
+            uz: "Sabab: because it's free · so that I sleep better · The reason is that I have no time in the morning.",
+          },
+          {
+            en: "Being realistic: I'm going to start with… · Three times a week is enough. · I won't give up if I miss a day.",
+            ru: "Реалистичность: I'm going to start with… · Three times a week is enough. · I won't give up if I miss a day.",
+            uz: "Reallik: I'm going to start with… · Three times a week is enough. · I won't give up if I miss a day.",
+          },
+          {
+            en: "Reacting to someone's plan: That sounds realistic. · Good luck! · Why don't you start with two days?",
+            ru: "Реакция на чужой план: That sounds realistic. · Good luck! · Why don't you start with two days?",
+            uz: "Birovning rejasiga javob: That sounds realistic. · Good luck! · Why don't you start with two days?",
+          },
+        ],
+        pattern: "old habit → plan → reason → how I'll deal with the hard days",
+      },
+      {
+        t: "examples",
+        items: [
+          { en: "I used to skip breakfast almost every morning.", tr: { ru: "Я почти каждое утро пропускал завтрак.", uz: "Deyarli har kuni ertalab nonushtani qoldirardim." }, hl: "used to skip" },
+          {
+            en: "I didn't use to drink water at all, only tea.", tr: { ru: "Раньше я вообще не пил воду, только чай.", uz: "Ilgari umuman suv ichmasdim, faqat choy." }, hl: "didn't use to",
+            note: {
+              en: "In negatives and questions the d disappears: didn't use to, Did you use to…?",
+              ru: "В отрицаниях и вопросах d исчезает: didn't use to, Did you use to…?",
+              uz: "Inkor va so‘roq gaplarda d tushadi: didn't use to, Did you use to…?",
+            },
+          },
+          {
+            en: "I'm used to getting up at half past five, so it isn't difficult any more.", tr: { ru: "Я привык вставать в полшестого, так что это уже нетрудно.", uz: "Beshyu o‘ttizda turishga ko‘nikkanman, shuning uchun endi qiyin emas." }, hl: "used to getting up",
+            note: {
+              en: "be used to + -ing. Compare: I used to get up at five (past, finished).",
+              ru: "be used to + -ing. Сравните: I used to get up at five (прошлое, закончилось).",
+              uz: "be used to + -ing. Taqqoslang: I used to get up at five (o‘tmish, tugagan).",
+            },
+          },
+          { en: "It took me two weeks to get used to the new timetable.", tr: { ru: "Мне понадобилось две недели, чтобы привыкнуть к новому расписанию.", uz: "Yangi jadvalga ko‘nikishim uchun ikki hafta kerak bo‘ldi." }, hl: "get used to" },
+          { en: "This month I'm going to have breakfast every single morning.", tr: { ru: "В этом месяце я буду завтракать каждое утро без исключения.", uz: "Bu oy har kuni ertalab, bir kun qoldirmay nonushta qilaman." }, hl: "I'm going to have" },
+          { en: "My aim is to walk home three times a week.", tr: { ru: "Моя цель — ходить домой пешком три раза в неделю.", uz: "Maqsadim — haftasiga uch marta uyga piyoda qaytish." }, hl: "My aim is to" },
+          { en: "I'm going to swap two of my coffees for green tea.", tr: { ru: "Я заменю две чашки кофе на зелёный чай.", uz: "Ikkita kofeni ko‘k choyga almashtiraman." }, hl: "swap" },
+          { en: "I chose walking because it's free and it fits into my day.", tr: { ru: "Я выбрал ходьбу, потому что это бесплатно и помещается в мой день.", uz: "Yurishni tanladim, chunki u bepul va kunimga bemalol sig‘adi." }, hl: "because" },
+          { en: "I'm going to go to bed earlier so that I stop feeling tired at lunchtime.", tr: { ru: "Я буду ложиться раньше, чтобы перестать уставать к обеду.", uz: "Tushlik paytida charchamaslik uchun erta yotaman." }, hl: "so that" },
+          { en: "Three sessions a week is realistic for me; seven is not.", tr: { ru: "Три тренировки в неделю для меня реалистичны, семь — нет.", uz: "Haftasiga uchta mashg‘ulot men uchun real, yettita esa yo‘q." }, hl: "realistic" },
+          { en: "Sweet things are very tempting in the evening, so I don't buy them.", tr: { ru: "Вечером сладкое очень соблазнительно, поэтому я его не покупаю.", uz: "Kechqurun shirinlik juda vasvasali, shuning uchun uni sotib olmayman." }, hl: "tempting" },
+          { en: "If I miss a day, I won't give up — I'll just start again.", tr: { ru: "Если я пропущу день, я не брошу — просто начну заново.", uz: "Bir kun qoldirsam, tashlab qo‘ymayman — shunchaki qaytadan boshlayman." }, hl: "I won't give up" },
+        ],
+      },
+      {
+        t: "vocab",
+        words: [
+          {
+            w: "routine", ipa: "/ruːˈtiːn/", pos: "noun",
+            def: { en: "the usual order of the things you do every day", ru: "привычный порядок дел, которые вы делаете каждый день; распорядок", uz: "har kuni qiladigan ishlaringizning odatiy tartibi; kun tartibi" },
+            tr: { ru: "распорядок", uz: "kun tartibi" },
+            ex: "My morning routine takes about forty minutes.", exTr: { ru: "Мой утренний распорядок занимает около сорока минут.", uz: "Ertalabki tartibim qirq daqiqacha vaqt oladi." },
+          },
+          {
+            w: "stick to", ipa: "/ˈstɪk tuː/", pos: "phrasal verb",
+            def: { en: "to continue doing what you decided, even when it is difficult", ru: "продолжать делать то, что решил, даже когда трудно; придерживаться", uz: "qiyin bo‘lsa ham, qaror qilgan ishni davom ettirmoq; amal qilmoq" },
+            tr: { ru: "придерживаться", uz: "amal qilmoq" },
+            ex: "The hard part is sticking to the plan in week three.", exTr: { ru: "Самое трудное — придерживаться плана на третьей неделе.", uz: "Eng qiyini — uchinchi haftada rejaga amal qilish." },
+          },
+          {
+            w: "aim", ipa: "/eɪm/", pos: "noun",
+            def: { en: "the thing you are trying to achieve", ru: "то, чего вы стараетесь достичь; цель", uz: "erishmoqchi bo‘lgan narsangiz; maqsad" },
+            tr: { ru: "цель", uz: "maqsad" },
+            ex: "My aim is to sleep seven hours a night.", exTr: { ru: "Моя цель — спать семь часов за ночь.", uz: "Maqsadim — kechasiga yetti soat uxlash." },
+          },
+          {
+            w: "swap", ipa: "/swɒp/", pos: "verb",
+            def: { en: "to replace one thing with another, or exchange two things", ru: "заменить одно другим или обменяться", uz: "bir narsani boshqasiga almashtirmoq" },
+            tr: { ru: "заменить", uz: "almashtirmoq" },
+            ex: "Swap one fizzy drink for a glass of water.", exTr: { ru: "Замените одну газировку стаканом воды.", uz: "Bitta gazli ichimlikni bir stakan suvga almashtiring." },
+          },
+          {
+            w: "gradually", ipa: "/ˈɡrædʒ.u.ə.li/", pos: "adverb",
+            def: { en: "slowly, over a long period, in small steps", ru: "медленно, в течение долгого времени, небольшими шагами; постепенно", uz: "sekin, uzoq vaqt davomida, kichik qadamlar bilan; asta-sekin" },
+            tr: { ru: "постепенно", uz: "asta-sekin" },
+            ex: "Gradually, four coffees became two.", exTr: { ru: "Постепенно четыре кофе превратились в два.", uz: "Asta-sekin to‘rtta kofe ikkitaga aylandi." },
+          },
+          {
+            w: "motivation", ipa: "/ˌməʊ.tɪˈveɪ.ʃən/", pos: "noun (uncountable)",
+            def: { en: "the feeling that makes you want to keep doing something", ru: "чувство, из-за которого хочется продолжать; мотивация", uz: "biror ishni davom ettirgingiz keladigan his; motivatsiya" },
+            tr: { ru: "мотивация", uz: "motivatsiya" },
+            ex: "I lose all my motivation when it rains.", exTr: { ru: "Когда идёт дождь, я теряю всякую мотивацию.", uz: "Yomg‘ir yog‘sa, butun motivatsiyamni yo‘qotaman." },
+          },
+          {
+            w: "realistic", ipa: "/ˌrɪəˈlɪs.tɪk/", pos: "adjective",
+            def: { en: "sensible and possible, not too difficult to do", ru: "разумный и выполнимый, не слишком трудный; реалистичный", uz: "oqilona va amalga oshsa bo‘ladigan; real" },
+            tr: { ru: "реалистичный", uz: "real" },
+            ex: "Two sessions a week is a realistic start.", exTr: { ru: "Две тренировки в неделю — реалистичное начало.", uz: "Haftasiga ikkita mashg‘ulot — real boshlanish." },
+          },
+          {
+            w: "tempting", ipa: "/ˈtemp.tɪŋ/", pos: "adjective",
+            def: { en: "making you want something, even if you know it is a bad idea", ru: "вызывающий желание, даже если понимаешь, что это плохая идея; соблазнительный", uz: "yomon ekanini bilsangiz ham, xohlatib qo‘yadigan; vasvasali" },
+            tr: { ru: "соблазнительный", uz: "vasvasali" },
+            ex: "The lift is very tempting when you live on the ninth floor.", exTr: { ru: "Лифт очень соблазнителен, когда живёшь на девятом этаже.", uz: "To‘qqizinchi qavatda yashasangiz, lift juda vasvasali." },
+          },
+          {
+            w: "energetic", ipa: "/ˌen.əˈdʒet.ɪk/", pos: "adjective",
+            def: { en: "full of energy and ready to do things", ru: "полный энергии и готовый действовать; энергичный", uz: "quvvatga to‘la va ishga tayyor; g‘ayratli" },
+            tr: { ru: "энергичный", uz: "g‘ayratli" },
+            ex: "I feel much more energetic after a week of good sleep.", exTr: { ru: "После недели хорошего сна я чувствую себя гораздо энергичнее.", uz: "Bir hafta yaxshi uxlagach, o‘zimni ancha g‘ayratli his qilaman." },
+          },
+          {
+            w: "cut out", ipa: "/ˌkʌt ˈaʊt/", pos: "phrasal verb",
+            def: { en: "to stop eating, drinking or doing something completely", ru: "полностью исключить что-то из еды, питья или занятий", uz: "biror narsani butunlay to‘xtatmoq yoki chiqarib tashlamoq" },
+            tr: { ru: "исключить", uz: "butunlay tashlamoq" },
+            ex: "I cut out fizzy drinks, but I didn't cut out sugar.", exTr: { ru: "Я исключил газировку, но не исключил сахар.", uz: "Gazli ichimliklarni butunlay tashladim, lekin shakarni emas." },
+          },
+          {
+            w: "be used to", ipa: "/bi ˈjuːst tuː/", pos: "phrase",
+            def: { en: "to find something normal because you have done it many times", ru: "считать что-то привычным, потому что делали это много раз", uz: "ko‘p marta qilgani uchun biror narsani odatiy deb bilmoq" },
+            tr: { ru: "быть привыкшим", uz: "ko‘nikkan bo‘lmoq" },
+            ex: "I'm used to walking in all kinds of weather.", exTr: { ru: "Я привык ходить пешком в любую погоду.", uz: "Har qanday ob-havoda piyoda yurishga ko‘nikkanman." },
+          },
+          {
+            w: "get used to", ipa: "/ˌɡet ˈjuːst tuː/", pos: "phrase",
+            def: { en: "to become accustomed to something new, step by step", ru: "постепенно привыкать к чему-то новому", uz: "yangi narsaga asta-sekin ko‘nikmoq" },
+            tr: { ru: "привыкать", uz: "ko‘nikmoq" },
+            ex: "You will get used to the early mornings.", exTr: { ru: "Ты привыкнешь к ранним подъёмам.", uz: "Erta turishga ko‘nikib ketasan." },
+          },
+          {
+            w: "willpower", ipa: "/ˈwɪlˌpaʊ.ər/", pos: "noun (uncountable)",
+            def: { en: "the strength of mind to do something difficult or to say no", ru: "сила воли, чтобы сделать трудное или отказаться", uz: "qiyin ishni qilish yoki yo‘q deyish uchun iroda kuchi" },
+            tr: { ru: "сила воли", uz: "iroda" },
+            ex: "Don't rely on willpower: change your routine instead.", exTr: { ru: "Не полагайтесь на силу воли: лучше измените распорядок.", uz: "Irodaga tayanmang: yaxshisi kun tartibingizni o‘zgartiring." },
+          },
+          {
+            w: "skip", ipa: "/skɪp/", pos: "verb",
+            def: { en: "to miss a meal, a lesson or a session that you normally have", ru: "пропустить еду, занятие или тренировку, которые обычно бывают", uz: "odatda bo‘ladigan ovqat, dars yoki mashg‘ulotni qoldirmoq" },
+            tr: { ru: "пропускать", uz: "qoldirmoq" },
+            ex: "Never skip breakfast before an exam.", exTr: { ru: "Никогда не пропускай завтрак перед экзаменом.", uz: "Imtihondan oldin nonushtani hech qachon qoldirma." },
+          },
+        ],
+      },
+      {
+        t: "listen", title: "A healthier week: Dilnoza's plan",
+        intro: {
+          en: "Dilnoza is talking to her teacher about her project, “A healthier week”. Listen for her three changes, for the reason she gives for each one, and for the difference between used to, be used to and going to.",
+          ru: "Дильноза рассказывает преподавателю о своём проекте «A healthier week». Слушайте её три изменения, причину каждого из них и разницу между used to, be used to и going to.",
+          uz: "Dilnoza o‘qituvchisiga «A healthier week» loyihasi haqida gapiryapti. Uning uchta o‘zgarishiga, har biriga keltirgan sababiga va used to, be used to hamda going to orasidagi farqqa quloq soling.",
+        },
+        lines: [
+          { who: "Teacher", voice: "m2", text: "Dilnoza, you've chosen “A healthier week” for your project. What did your week use to look like?", tr: { ru: "Дильноза, ты выбрала для проекта тему «A healthier week». А как раньше выглядела твоя неделя?", uz: "Dilnoza, loyihang uchun «A healthier week» mavzusini tanlading. Ilgari haftang qanday o‘tardi?" } },
+          { who: "Dilnoza", voice: "f", text: "Honestly, it was a mess. I used to skip breakfast, I used to drink four cups of coffee a day, and I never did any exercise at all.", tr: { ru: "Честно говоря, это был беспорядок. Я пропускала завтрак, пила четыре чашки кофе в день и вообще не занималась спортом.", uz: "Rostini aytsam, tartibsizlik edi. Nonushtani qoldirardim, kuniga to‘rt chashqa kofe ichardim va umuman sport bilan shug‘ullanmasdim." } },
+          { who: "Teacher", voice: "m2", text: "And what's the plan?", tr: { ru: "И какой план?", uz: "Xo‘sh, reja qanday?" } },
+          { who: "Dilnoza", voice: "f", text: "I'm going to change three things, not ten. First, I'm going to have breakfast every morning, even if it's only bread and eggs.", tr: { ru: "Я изменю три вещи, а не десять. Во-первых, я буду завтракать каждое утро, даже если это только хлеб и яйца.", uz: "O‘nta emas, uchta narsani o‘zgartiraman. Birinchidan, har kuni ertalab nonushta qilaman, hatto faqat non va tuxum bo‘lsa ham." } },
+          { who: "Teacher", voice: "m2", text: "Is that going to be difficult for you?", tr: { ru: "Это будет для тебя трудно?", uz: "Bu sen uchun qiyin bo‘ladimi?" } },
+          { who: "Dilnoza", voice: "f", text: "At the beginning, yes, because I'm used to leaving the house at seven with nothing in my stomach. But I'll get used to it.", tr: { ru: "Сначала да, потому что я привыкла выходить из дома в семь на голодный желудок. Но я привыкну.", uz: "Boshida ha, chunki soat yettida och qorinda uydan chiqishga ko‘nikkanman. Lekin ko‘nikib ketaman." } },
+          { who: "Teacher", voice: "m2", text: "What's the second change?", tr: { ru: "Какое второе изменение?", uz: "Ikkinchi o‘zgarish qanday?" } },
+          { who: "Dilnoza", voice: "f", text: "I'm going to cut down on coffee — two cups instead of four — and swap the other two for green tea. The reason is that I sleep badly, and I think the coffee is part of the problem.", tr: { ru: "Я сокращу кофе — две чашки вместо четырёх — а две другие заменю зелёным чаем. Причина в том, что я плохо сплю, и, думаю, кофе — часть проблемы.", uz: "Kofeni kamaytiraman — to‘rtta emas, ikkita chashqa — qolgan ikkitasini ko‘k choyga almashtiraman. Sababi: yomon uxlayman va menimcha, kofe muammoning bir qismi." } },
+          { who: "Teacher", voice: "m2", text: "And the third?", tr: { ru: "А третье?", uz: "Uchinchisi-chi?" } },
+          { who: "Dilnoza", voice: "f", text: "I'm going to walk home from college on Mondays, Wednesdays and Fridays. It takes forty minutes, so that's two hours of exercise a week, and it's completely free.", tr: { ru: "По понедельникам, средам и пятницам я буду ходить из колледжа домой пешком. Это занимает сорок минут, то есть два часа упражнений в неделю, и совершенно бесплатно.", uz: "Dushanba, chorshanba va juma kunlari kollejdan uyga piyoda qaytaman. Bu qirq daqiqa vaqt oladi, demak haftasiga ikki soat mashq, ustiga butunlay bepul." } },
+          { who: "Teacher", voice: "m2", text: "That sounds realistic. How are you going to remember it all?", tr: { ru: "Звучит реалистично. А как ты всё это будешь помнить?", uz: "Real eshitilyapti. Bularning hammasini qanday eslab qolasan?" } },
+          { who: "Dilnoza", voice: "f", text: "I've made a little chart on my wall, and I'm going to tick each day. If I miss a day, I won't give up — I'll just start again on the next one.", tr: { ru: "Я сделала маленькую таблицу на стене и буду отмечать каждый день. Если пропущу день, не брошу — просто начну заново на следующий.", uz: "Devorimga kichik jadval osdim, har kuni belgi qo‘yaman. Bir kun qoldirsam, tashlamayman — shunchaki ertasidan qayta boshlayman." } },
+          { who: "Teacher", voice: "m2", text: "Good luck, Dilnoza. Come and tell me about it in a month.", tr: { ru: "Удачи, Дильноза. Приходи и расскажи об этом через месяц.", uz: "Omad, Dilnoza. Bir oydan keyin kelib, aytib ber." } },
+          { who: "Dilnoza", voice: "f", text: "Thank you. Ask me again when the weather gets cold!", tr: { ru: "Спасибо. Спросите меня ещё раз, когда похолодает!", uz: "Rahmat. Havo sovuganda yana so‘rang!" } },
+        ],
+      },
+      {
+        t: "mistakes",
+        items: [
+          {
+            wrong: "I'm used to get up at six.", right: "I'm used to getting up at six.",
+            why: {
+              en: "After be used to the word to is a preposition, so the verb takes -ing: used to getting, used to walking, used to living.",
+              ru: "После be used to слово to — предлог, поэтому глагол стоит в форме -ing: used to getting, used to walking, used to living.",
+              uz: "be used to dan keyin to predlog bo‘ladi, shuning uchun fe’l -ing oladi: used to getting, used to walking, used to living.",
+            },
+          },
+          {
+            wrong: "I use to play football when I was a child.", right: "I used to play football when I was a child.",
+            why: {
+              en: "In a positive sentence it is always used to with d. The d only disappears after did or didn't.",
+              ru: "В утвердительном предложении всегда used to с d. Буква d исчезает только после did или didn't.",
+              uz: "Bo‘lishli gapda doim d bilan used to bo‘ladi. d faqat did yoki didn't dan keyin tushadi.",
+            },
+          },
+          {
+            wrong: "Did you used to smoke?", right: "Did you use to smoke?",
+            why: {
+              en: "did already shows the past, so use has no d: Did you use to…? I didn't use to…",
+              ru: "did уже показывает прошедшее время, поэтому у use нет d: Did you use to…? I didn't use to…",
+              uz: "did allaqachon o‘tgan zamonni ko‘rsatadi, shuning uchun use da d bo‘lmaydi: Did you use to…? I didn't use to…",
+            },
+          },
+          {
+            wrong: "I'm going to cut down sugar from Monday.", right: "I'm going to cut down on sugar from Monday.",
+            why: {
+              en: "cut down needs on before a noun: cut down on sugar, on coffee, on screen time.",
+              ru: "cut down требует on перед существительным: cut down on sugar, on coffee, on screen time.",
+              uz: "cut down otdan oldin on talab qiladi: cut down on sugar, on coffee, on screen time.",
+            },
+          },
+          {
+            wrong: "I decided yesterday, so I will join a gym next week.", right: "I decided yesterday, so I'm going to join a gym next week.",
+            why: {
+              en: "The decision was made before you spoke, so use going to. Will is for a decision made at the moment of speaking.",
+              ru: "Решение принято до разговора, поэтому going to. Will — для решения, принятого в момент речи.",
+              uz: "Qaror gapirishdan oldin qabul qilingan, shuning uchun going to. Will gapirayotgan paytdagi qaror uchun.",
+            },
+          },
+        ],
+      },
+      {
+        t: "ex", ex: {
+          id: "b1-habit-speak-e1", kind: "match",
+          instr: { en: "Match each form with what it means.", ru: "Соедините форму с её значением.", uz: "Har bir shaklni ma’nosi bilan moslang." },
+          pairs: [
+            { en: "I used to run.", m: { en: "I ran regularly in the past, but not now.", ru: "Раньше я регулярно бегал, а сейчас нет.", uz: "Ilgari muntazam yugurardim, hozir yo‘q." } },
+            { en: "I'm used to running.", m: { en: "Running is normal for me now.", ru: "Бег для меня сейчас привычен.", uz: "Yugurish men uchun endi odatiy." } },
+            { en: "I'm getting used to running.", m: { en: "It is becoming normal, step by step.", ru: "Это постепенно становится привычным.", uz: "Bu asta-sekin odatiy bo‘lib boryapti." } },
+            { en: "I'm going to run.", m: { en: "That is my plan, decided before now.", ru: "Это мой план, принятый заранее.", uz: "Bu mening oldindan tuzgan rejam." } },
+            { en: "I'll run.", m: { en: "I am deciding that right now.", ru: "Я решаю это прямо сейчас.", uz: "Men buni aynan hozir hal qilyapman." } },
+          ],
+          hint: { en: "Two of them are about the past, two about the future, one about now.", ru: "Две — о прошлом, две — о будущем, одна — о настоящем.", uz: "Ikkitasi o‘tmish, ikkitasi kelajak, bittasi hozir haqida." },
+          why: { en: "The grammar looks similar, but the meanings are completely different.", ru: "Грамматика похожа, но значения совершенно разные.", uz: "Grammatikasi o‘xshash, lekin ma’nolari butunlay boshqa." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "b1-habit-speak-e2", kind: "mc", instr: CHOOSE,
+          prompt: "When I was a child, I ___ play football in the yard every evening.",
+          options: ["used to", "am used to", "use to", "was used to"], answer: 0,
+          wrong: { 1: { en: "am used to means «it is normal for me now», and it needs -ing.", ru: "am used to значит «сейчас это для меня привычно» и требует -ing.", uz: "am used to «bu hozir men uchun odatiy» degani va -ing talab qiladi." } },
+          hint: { en: "A past habit that has finished.", ru: "Прошлая привычка, которой больше нет.", uz: "Tugagan o‘tmish odati." },
+          why: { en: "used to + infinitive for past habits: I used to play.", ru: "used to + инфинитив для прошлых привычек: I used to play.", uz: "O‘tmish odatlari uchun used to + infinitiv: I used to play." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "b1-habit-speak-e3", kind: "mc", instr: CHOOSE,
+          prompt: "I've lived next to the railway for ten years, so I ___ the noise.",
+          options: ["am used to", "used to", "am using to", "use to"], answer: 0,
+          hint: { en: "The noise is normal for him now.", ru: "Шум для него сейчас привычен.", uz: "Shovqin u uchun endi odatiy." },
+          why: { en: "be used to + noun or -ing: I'm used to the noise / to hearing trains.", ru: "be used to + существительное или -ing: I'm used to the noise / to hearing trains.", uz: "be used to + ot yoki -ing: I'm used to the noise / to hearing trains." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "b1-habit-speak-e4", kind: "mc", instr: CHOOSE,
+          prompt: "I decided last week: I ___ join the swimming club in September.",
+          options: ["am going to", "will have to", "used to", "am used to"], answer: 0,
+          hint: { en: "The decision was made before this conversation.", ru: "Решение принято до этого разговора.", uz: "Qaror bu suhbatdan oldin qabul qilingan." },
+          why: { en: "going to for plans decided earlier; will for decisions made while speaking.", ru: "going to — для планов, принятых раньше; will — для решений в момент речи.", uz: "going to oldindan tuzilgan rejalar uchun; will gapirayotgan paytdagi qarorlar uchun." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "b1-habit-speak-e5", kind: "fill",
+          instr: { en: "Write the correct form of the verb in brackets.", ru: "Напишите правильную форму глагола в скобках.", uz: "Qavsdagi fe’lning to‘g‘ri shaklini yozing." },
+          prompt: "I'm used to ___ up at five, so the early train is no problem. (get)",
+          answer: ["getting"],
+          tr: { ru: "Я привык вставать в пять, поэтому ранний поезд для меня не проблема.", uz: "Beshda turishga ko‘nikkanman, shuning uchun erta poyezd muammo emas." },
+          hint: { en: "After be used to, the verb takes -ing.", ru: "После be used to глагол стоит в форме -ing.", uz: "be used to dan keyin fe’l -ing oladi." },
+          why: { en: "be used to + -ing: used to getting, used to working, used to living.", ru: "be used to + -ing: used to getting, used to working, used to living.", uz: "be used to + -ing: used to getting, used to working, used to living." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "b1-habit-speak-e6", kind: "fill",
+          instr: { en: "Complete with one word.", ru: "Дополните одним словом.", uz: "Bitta so‘z bilan to‘ldiring." },
+          prompt: "Did you ___ to do any sport when you were at school?",
+          answer: ["use"],
+          tr: { ru: "Ты занимался каким-нибудь спортом, когда учился в школе?", uz: "Maktabda o‘qiganingda biror sport bilan shug‘ullanarmidingiz?" },
+          hint: { en: "After did there is no d.", ru: "После did буквы d нет.", uz: "did dan keyin d bo‘lmaydi." },
+          why: { en: "Did you use to…? I didn't use to… (did already shows the past).", ru: "Did you use to…? I didn't use to… (did уже показывает прошедшее).", uz: "Did you use to…? I didn't use to… (did allaqachon o‘tmishni ko‘rsatadi)." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "b1-habit-speak-e7", kind: "fill",
+          instr: { en: "Complete with one word.", ru: "Дополните одним словом.", uz: "Bitta so‘z bilan to‘ldiring." },
+          prompt: "My aim is to ___ two of my coffees for green tea.",
+          answer: ["swap"],
+          tr: { ru: "Моя цель — заменить две чашки кофе зелёным чаем.", uz: "Maqsadim — ikkita kofeni ko‘k choyga almashtirish." },
+          hint: { en: "To replace one thing with another.", ru: "Заменить одно другим.", uz: "Bir narsani boshqasiga almashtirmoq." },
+          why: { en: "swap A for B = replace A with B.", ru: "swap A for B — заменить A на B.", uz: "swap A for B — A ni B ga almashtirmoq." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "b1-habit-speak-e8", kind: "multi", instr: CHOOSE_ALL,
+          prompt: "Which sentences are correct?",
+          options: [
+            "I used to walk to school every day.",
+            "I'm used to walking in the rain.",
+            "Did you used to live in Bukhara?",
+            "I'm going to start swimming in May.",
+            "I'm used to get up early.",
+          ],
+          answer: [0, 1, 3],
+          hint: { en: "Check the d after did, and the form after be used to.", ru: "Проверьте d после did и форму после be used to.", uz: "did dan keyingi d ni va be used to dan keyingi shaklni tekshiring." },
+          why: {
+            en: "1, 2 and 4 are correct. 3: Did you use to…? 5: I'm used to getting up early.",
+            ru: "Верны 1, 2 и 4. 3: Did you use to…? 5: I'm used to getting up early.",
+            uz: "1, 2 va 4 to‘g‘ri. 3: Did you use to…? 5: I'm used to getting up early.",
+          },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "b1-habit-speak-e9", kind: "match",
+          instr: { en: "Match the beginnings with the correct function.", ru: "Соедините начала фраз с их функцией.", uz: "Ibora boshlarini vazifasi bilan moslang." },
+          pairs: [
+            { en: "My aim is to…", m: { en: "introducing the plan", ru: "введение плана", uz: "rejani tanishtirish" } },
+            { en: "The reason is that…", m: { en: "giving the reason", ru: "объяснение причины", uz: "sababni aytish" } },
+            { en: "I'm going to start with…", m: { en: "being realistic", ru: "реалистичность", uz: "reallikni ko‘rsatish" } },
+            { en: "I used to…", m: { en: "describing the old habit", ru: "описание старой привычки", uz: "eski odatni tasvirlash" } },
+            { en: "That sounds realistic.", m: { en: "reacting to someone else's plan", ru: "реакция на чужой план", uz: "birovning rejasiga javob" } },
+          ],
+          hint: { en: "Think about the four parts of a good plan.", ru: "Подумайте о четырёх частях хорошего плана.", uz: "Yaxshi rejaning to‘rt qismini o‘ylang." },
+          why: { en: "old habit → plan → reason → realistic step, plus a reaction from your partner.", ru: "старая привычка → план → причина → реалистичный шаг, плюс реакция собеседника.", uz: "eski odat → reja → sabab → real qadam, ustiga suhbatdoshning javobi." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "b1-habit-speak-e10", kind: "fix", instr: FIX,
+          sentence: "I am used to get up at half past five.", at: 4, answer: ["getting"],
+          hint: { en: "What form follows be used to?", ru: "Какая форма идёт после be used to?", uz: "be used to dan keyin qaysi shakl keladi?" },
+          why: { en: "be used to + -ing: I'm used to getting up early.", ru: "be used to + -ing: I'm used to getting up early.", uz: "be used to + -ing: I'm used to getting up early." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "b1-habit-speak-e11", kind: "fix", instr: FIX,
+          sentence: "Did you used to play volleyball at school?", at: 2, answer: ["use"],
+          hint: { en: "did already makes the question past.", ru: "did уже делает вопрос прошедшим.", uz: "did savolni allaqachon o‘tgan zamonga aylantiradi." },
+          why: { en: "Did you use to…? — no d after did.", ru: "Did you use to…? — после did нет d.", uz: "Did you use to…? — did dan keyin d yo‘q." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "b1-habit-speak-e12", kind: "order", instr: ORDER_Q,
+          words: ["Did", "you", "use", "to", "eat", "a", "lot", "of", "sweets?"],
+          extra: ["used"],
+          tr: { ru: "Ты раньше ел много сладкого?", uz: "Ilgari ko‘p shirinlik yermidingiz?" },
+          hint: { en: "One word is extra. After did we need use, not used.", ru: "Одно слово лишнее. После did нужно use, а не used.", uz: "Bitta so‘z ortiqcha. did dan keyin used emas, use kerak." },
+          why: { en: "Did + subject + use to + infinitive?", ru: "Did + подлежащее + use to + инфинитив?", uz: "Did + ega + use to + infinitiv?" },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "b1-habit-speak-e13", kind: "order", instr: ORDER,
+          words: ["I'm", "going", "to", "swap", "fizzy", "drinks", "for", "water."],
+          tr: { ru: "Я заменю газировку водой.", uz: "Gazli ichimliklarni suvga almashtiraman." },
+          hint: { en: "I'm going to + verb + A + for + B.", ru: "I'm going to + глагол + A + for + B.", uz: "I'm going to + fe’l + A + for + B." },
+          why: { en: "swap something for something else.", ru: "swap something for something else.", uz: "swap something for something else." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "b1-habit-speak-e14", kind: "listen", instr: LISTEN,
+          say: "I used to drink four cups of coffee a day, but from Monday I'm going to cut down to two.",
+          prompt: "How many cups of coffee does she plan to drink?",
+          options: ["Two.", "Four.", "None at all.", "Six."], answer: 0,
+          wrong: { 1: { en: "Four was the old habit, before the plan.", ru: "Четыре — старая привычка, до плана.", uz: "To‘rtta — rejadan oldingi eski odat." } },
+          hint: { en: "Listen for the difference between used to and going to.", ru: "Слушайте разницу между used to и going to.", uz: "used to va going to orasidagi farqqa quloq soling." },
+          why: { en: "used to drink four = the past; going to cut down to two = the plan.", ru: "used to drink four — прошлое; going to cut down to two — план.", uz: "used to drink four — o‘tmish; going to cut down to two — reja." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "b1-habit-speak-e15", kind: "dict", instr: DICT,
+          say: "I'm going to walk home three times a week.",
+          answer: ["I'm going to walk home three times a week.", "I am going to walk home three times a week."],
+          hint: { en: "Nine words with the contraction. It is a plan, so use going to.", ru: "Девять слов с сокращением. Это план, поэтому going to.", uz: "Qisqartma bilan to‘qqizta so‘z. Bu reja, shuning uchun going to." },
+          why: { en: "be going to + infinitive for a plan you have already made.", ru: "be going to + инфинитив — план, принятый заранее.", uz: "be going to + infinitiv — oldindan tuzilgan reja." },
+        },
+      },
+      {
+        t: "speak", mode: "shadow",
+        prompt: {
+          en: "Listen and repeat Dilnoza's key sentences. Then say the same five sentences about your own week.",
+          ru: "Послушайте и повторите ключевые фразы Дильнозы. Затем скажите те же пять предложений о своей неделе.",
+          uz: "Dilnozaning asosiy gaplarini tinglang va takrorlang. Keyin shu beshta gapni o‘z haftangiz haqida ayting.",
+        },
+        lines: [
+          { voice: "f", text: "I used to skip breakfast almost every day.", tr: { ru: "Раньше я почти каждый день пропускала завтрак.", uz: "Ilgari deyarli har kuni nonushtani qoldirardim." } },
+          { voice: "f", text: "I'm going to change three things, not ten.", tr: { ru: "Я изменю три вещи, а не десять.", uz: "O‘nta emas, uchta narsani o‘zgartiraman." } },
+          { voice: "f", text: "I'm used to leaving the house at seven, so this will be hard at first.", tr: { ru: "Я привыкла выходить из дома в семь, так что сначала будет трудно.", uz: "Soat yettida uydan chiqishga ko‘nikkanman, shuning uchun avvaliga qiyin bo‘ladi." } },
+          { voice: "f", text: "I'm going to walk home three times a week, because it's free.", tr: { ru: "Я буду ходить домой пешком три раза в неделю, потому что это бесплатно.", uz: "Haftasiga uch marta uyga piyoda qaytaman, chunki bu bepul." } },
+          { voice: "f", text: "If I miss a day, I won't give up. I'll just start again.", tr: { ru: "Если я пропущу день, я не брошу. Просто начну заново.", uz: "Bir kun qoldirsam, tashlamayman. Shunchaki qaytadan boshlayman." } },
+        ],
+      },
+      {
+        t: "speak", mode: "role",
+        prompt: {
+          en: "Role-play. You are the student. Read the student's answers aloud, then answer the same four questions with YOUR own plan: old habit, plan, reason, and what you will do on a bad day.",
+          ru: "Ролевая игра. Вы — студент. Прочитайте вслух ответы студента, затем ответьте на те же четыре вопроса о СВОЁМ плане: старая привычка, план, причина и что вы будете делать в неудачный день.",
+          uz: "Rolli o‘yin. Siz talabasiz. Talabaning javoblarini ovoz chiqarib o‘qing, keyin shu to‘rtta savolga O‘Z rejangiz bilan javob bering: eski odat, reja, sabab va yomon kunda nima qilasiz.",
+        },
+        lines: [
+          { who: "Teacher", voice: "m2", text: "What did your week use to look like?", tr: { ru: "Как раньше выглядела твоя неделя?", uz: "Ilgari haftang qanday o‘tardi?" } },
+          { who: "Student", voice: "f2", text: "I used to study until two in the morning and sleep five hours. I never used to eat breakfast either.", tr: { ru: "Я занималась до двух ночи и спала по пять часов. И завтрак я тоже никогда не ела.", uz: "Tungi ikkigacha o‘qib, besh soat uxlardim. Nonushta ham hech qachon qilmasdim." } },
+          { who: "Teacher", voice: "m2", text: "What are you going to change?", tr: { ru: "Что ты собираешься изменить?", uz: "Nimani o‘zgartirmoqchisan?" } },
+          { who: "Student", voice: "f2", text: "I'm going to turn off my laptop at eleven and go to bed by half past. That's my only rule.", tr: { ru: "Я буду выключать ноутбук в одиннадцать и ложиться к половине двенадцатого. Это моё единственное правило.", uz: "Noutbukimni o‘n birda o‘chirib, o‘n bir yarimgacha uxlashga yotaman. Bu mening yagona qoidam." } },
+          { who: "Teacher", voice: "m2", text: "Why that change and not another one?", tr: { ru: "Почему именно это изменение, а не другое?", uz: "Nega aynan shu o‘zgarish, boshqasi emas?" } },
+          { who: "Student", voice: "f2", text: "The reason is that everything else depends on sleep. When I sleep well, I eat better and I feel more energetic.", tr: { ru: "Причина в том, что всё остальное зависит от сна. Когда я высыпаюсь, я лучше ем и чувствую себя энергичнее.", uz: "Sababi: qolgan hamma narsa uyquga bog‘liq. Yaxshi uxlasam, yaxshiroq ovqatlanaman va o‘zimni g‘ayratliroq his qilaman." } },
+          { who: "Teacher", voice: "m2", text: "And what about the night before an exam?", tr: { ru: "А что насчёт ночи перед экзаменом?", uz: "Imtihon oldidagi tun-chi?" } },
+          { who: "Student", voice: "f2", text: "Well, I'm realistic. On those nights I'll work late, but I'm not going to make it a habit again.", tr: { ru: "Ну, я реалистка. В такие ночи я буду работать допоздна, но превращать это снова в привычку не собираюсь.", uz: "Men realman. Bunday tunlarda kech ishlayman, lekin buni yana odatga aylantirmoqchi emasman." } },
+        ],
+      },
+      {
+        t: "write", min: 120,
+        prompt: {
+          en: "Write your plan for a healthier week (120–150 words). Describe two or three old habits with used to, say what you are already used to, present three changes with be going to, give a reason for each one, and say what you will do if you miss a day.",
+          ru: "Напишите свой план более здоровой недели (120–150 слов). Опишите две-три старые привычки с used to, скажите, к чему вы уже привыкли, представьте три изменения с be going to, объясните причину каждого и скажите, что сделаете, если пропустите день.",
+          uz: "Sog‘lomroq hafta uchun rejangizni yozing (120–150 so‘z). used to bilan ikki-uchta eski odatingizni tasvirlang, nimaga allaqachon ko‘nikkaningizni ayting, be going to bilan uchta o‘zgarishni taqdim eting, har biriga sabab keltiring va bir kun qoldirsangiz nima qilishingizni ayting.",
+        },
+        tips: [
+          { en: "Check the three forms: I used to + verb, I'm used to + -ing, I'm going to + verb.", ru: "Проверьте три формы: I used to + глагол, I'm used to + -ing, I'm going to + глагол.", uz: "Uchta shaklni tekshiring: I used to + fe’l, I'm used to + -ing, I'm going to + fe’l." },
+          { en: "Use numbers to sound realistic: three times a week, two cups instead of four, forty minutes.", ru: "Используйте числа, чтобы звучать реалистично: three times a week, two cups instead of four, forty minutes.", uz: "Real eshitilish uchun raqamlardan foydalaning: three times a week, two cups instead of four, forty minutes." },
+          { en: "Give a reason for every change with because or so that.", ru: "Для каждого изменения дайте причину с because или so that.", uz: "Har bir o‘zgarishga because yoki so that bilan sabab keltiring." },
+        ],
+        model: "Until this term my week was not very healthy. I used to go to bed after midnight, I used to skip breakfast, and I didn't use to walk anywhere, because the bus stops right outside our building. I am used to drinking tea with two spoons of sugar, so that part will be the hardest.\n\nFrom Monday I'm going to change three things. First, I'm going to turn off my phone at eleven, so that I get seven hours of sleep. Second, I'm going to have breakfast every morning, even if it is only bread, eggs and a tomato. Third, I'm going to walk home from college on Mondays, Wednesdays and Fridays, because it takes forty minutes and it costs nothing.\n\nIf I miss a day, I won't give up. I'll simply start again the next morning.",
+        modelTr: {
+          ru: "До этого семестра моя неделя была не очень здоровой. Я ложился после полуночи, пропускал завтрак и никуда не ходил пешком, потому что остановка прямо у нашего дома. Я привык пить чай с двумя ложками сахара, так что эта часть будет самой трудной. С понедельника я изменю три вещи. Во-первых, я буду выключать телефон в одиннадцать, чтобы спать по семь часов. Во-вторых, я буду завтракать каждое утро, даже если это только хлеб, яйца и помидор. В-третьих, по понедельникам, средам и пятницам я буду ходить из колледжа домой пешком, потому что это сорок минут и совершенно бесплатно. Если я пропущу день, я не брошу. Просто начну заново на следующее утро.",
+          uz: "Bu semestrgacha haftam unchalik sog‘lom emasdi. Yarim tundan keyin uxlashga yotardim, nonushtani qoldirardim va hech qayerga piyoda bormasdim, chunki bekat binomiz oldidayoq. Choyni ikki qoshiq shakar bilan ichishga ko‘nikkanman, shuning uchun shu qismi eng qiyini bo‘ladi. Dushanbadan uchta narsani o‘zgartiraman. Birinchidan, yetti soat uxlashim uchun telefonimni o‘n birda o‘chiraman. Ikkinchidan, har kuni ertalab nonushta qilaman, hatto faqat non, tuxum va pomidor bo‘lsa ham. Uchinchidan, dushanba, chorshanba va juma kunlari kollejdan uyga piyoda qaytaman, chunki bu qirq daqiqa vaqt oladi va hech narsa turmaydi. Bir kun qoldirsam, tashlab qo‘ymayman. Shunchaki ertasi ertalab qaytadan boshlayman.",
+        },
+      },
+    ],
+    quiz: [
+      {
+        id: "b1-habit-speak-q1", kind: "mc", instr: CHOOSE,
+        prompt: "My grandparents ___ live in a village before they moved to Tashkent.",
+        options: ["used to", "are used to", "use to"], answer: 0,
+        hint: { en: "A finished situation in the past.", ru: "Законченная ситуация в прошлом.", uz: "O‘tmishdagi tugagan holat." },
+        why: { en: "used to + infinitive for past habits and past states.", ru: "used to + инфинитив для прошлых привычек и состояний.", uz: "O‘tmish odatlari va holatlari uchun used to + infinitiv." },
+      },
+      {
+        id: "b1-habit-speak-q2", kind: "fill",
+        instr: { en: "Write the correct form of the verb in brackets.", ru: "Напишите правильную форму глагола в скобках.", uz: "Qavsdagi fe’lning to‘g‘ri shaklini yozing." },
+        prompt: "After a month she got used to ___ home from work. (walk)",
+        answer: ["walking"],
+        tr: { ru: "Через месяц она привыкла ходить с работы домой пешком.", uz: "Bir oydan keyin u ishdan uyga piyoda qaytishga ko‘nikdi." },
+        hint: { en: "get used to + which form?", ru: "get used to + какая форма?", uz: "get used to + qaysi shakl?" },
+        why: { en: "get used to + -ing, like be used to + -ing.", ru: "get used to + -ing, как и be used to + -ing.", uz: "get used to + -ing, xuddi be used to + -ing kabi." },
+      },
+      {
+        id: "b1-habit-speak-q3", kind: "fix", instr: FIX,
+        sentence: "I am used to drink tea without sugar now.", at: 4, answer: ["drinking"],
+        hint: { en: "The to in be used to is a preposition.", ru: "Частица to в be used to — предлог.", uz: "be used to dagi to — predlog." },
+        why: { en: "I'm used to drinking tea without sugar.", ru: "I'm used to drinking tea without sugar.", uz: "I'm used to drinking tea without sugar." },
+      },
+      {
+        id: "b1-habit-speak-q4", kind: "mc", instr: CHOOSE,
+        prompt: "Which sentence describes a plan you decided on yesterday?",
+        options: ["I'm going to start running on Monday.", "I used to run on Mondays.", "I'm used to running on Mondays."], answer: 0,
+        wrong: { 2: { en: "I'm used to running means it is already normal for you.", ru: "I'm used to running значит, что это уже для вас привычно.", uz: "I'm used to running bu siz uchun allaqachon odatiy degani." } },
+        hint: { en: "A plan made before the conversation.", ru: "План, принятый до разговора.", uz: "Suhbatdan oldin tuzilgan reja." },
+        why: { en: "be going to = a plan or intention you already had.", ru: "be going to — план или намерение, которое уже было.", uz: "be going to — allaqachon bo‘lgan reja yoki niyat." },
+      },
+      {
+        id: "b1-habit-speak-q5", kind: "order", instr: ORDER_Q,
+        words: ["How", "are", "you", "going", "to", "change", "your", "routine?"],
+        tr: { ru: "Как ты собираешься изменить свой распорядок?", uz: "Kun tartibingni qanday o‘zgartirmoqchisan?" },
+        hint: { en: "How + are + you + going to + verb…?", ru: "How + are + you + going to + глагол…?", uz: "How + are + you + going to + fe’l…?" },
+        why: { en: "The question form of be going to: are you going to…?", ru: "Вопросительная форма be going to: are you going to…?", uz: "be going to ning so‘roq shakli: are you going to…?" },
+      },
+    ],
+  },
+];
