@@ -722,5 +722,359 @@ export const LESSONS: ELesson[] = [
       },
     ],
   },
+  {
+    id: "a1-ps-vs-pcont", level: "a1", unit: "a1-u10", title: "Present Simple or Continuous?",
+    mins: 20, skills: ["grammar", "reading", "writing"],
+    goal: {
+      en: "You will be able to choose between the Present Simple (habits, facts) and the Present Continuous (now), and use verbs like know, want and like correctly.",
+      ru: "Вы сможете выбирать между Present Simple (привычки, факты) и Present Continuous (сейчас) и правильно употреблять глаголы know, want, like и другие.",
+      uz: "Siz Present Simple (odatlar, faktlar) va Present Continuous (hozir) orasida to‘g‘ri tanlay olasiz hamda know, want, like kabi fe’llarni to‘g‘ri ishlata olasiz.",
+    },
+    blocks: [
+      {
+        t: "explain",
+        head: { en: "Every day or right now?", ru: "Каждый день или прямо сейчас?", uz: "Har kuni yoki aynan hozir?" },
+        body: {
+          en: "The Present Simple is for habits, routines and facts: things that happen again and again, or are always true. The Present Continuous is for actions happening now, at this moment. In Russian and Uzbek one form can mean both (я работаю, ishlayman / ishlayapman), so look at the time words to choose.",
+          ru: "Present Simple — для привычек, распорядка и фактов: того, что повторяется или верно всегда. Present Continuous — для действий, которые происходят сейчас, в этот момент. В русском одна форма «я работаю» может значить и то и другое, поэтому смотрите на слова времени.",
+          uz: "Present Simple — odatlar, kun tartibi va faktlar uchun: qayta-qayta bo‘ladigan yoki doim to‘g‘ri bo‘lgan narsalar. Present Continuous — hozir, shu daqiqada bo‘layotgan ish-harakat uchun. O‘zbek tilida “ishlayman” va “ishlayapman” farq qiladi — ingliz tilida ham shunday: vaqt so‘zlariga qarab tanlang.",
+        },
+        rules: [
+          { en: "Present Simple: every day, usually, always, often, never, on Mondays. — I walk to school every day.", ru: "Present Simple: every day, usually, always, often, never, on Mondays. — I walk to school every day.", uz: "Present Simple: every day, usually, always, often, never, on Mondays. — I walk to school every day." },
+          { en: "Present Continuous: now, right now, at the moment, today, Look!, Listen! — Today I'm taking a taxi.", ru: "Present Continuous: now, right now, at the moment, today, Look!, Listen! — Today I'm taking a taxi.", uz: "Present Continuous: now, right now, at the moment, today, Look!, Listen! — Today I'm taking a taxi." },
+          { en: "Facts are Present Simple: Water boils at 100 degrees. My father works in a bank.", ru: "Факты — в Present Simple: Water boils at 100 degrees. My father works in a bank.", uz: "Faktlar Present Simple da: Water boils at 100 degrees. My father works in a bank." },
+        ],
+        pattern: "habit / fact → I work · now → I'm working",
+      },
+      {
+        t: "explain",
+        head: { en: "Verbs that don't like -ing", ru: "Глаголы, которые «не любят» -ing", uz: "-ing ni “yoqtirmaydigan” fe’llar" },
+        body: {
+          en: "Some verbs are not actions. They describe what we think, feel or have: know, understand, want, need, like, love, hate, remember, have (= own). We use them in the Present Simple, even when we mean now. Say “I know”, never “I am knowing”.",
+          ru: "Некоторые глаголы обозначают не действие, а состояние: то, что мы думаем, чувствуем или имеем: know, understand, want, need, like, love, hate, remember, have (= иметь). Их используют в Present Simple, даже когда речь идёт о «сейчас». Говорите «I know», а не «I am knowing».",
+          uz: "Ba’zi fe’llar harakatni emas, holatni bildiradi: o‘ylash, his qilish yoki egalik: know, understand, want, need, like, love, hate, remember, have (= ega bo‘lmoq). Ular “hozir” ma’nosida ham Present Simple da ishlatiladi. “I know” deng, “I am knowing” emas.",
+        },
+        rules: [
+          { en: "I know the answer. (NOT I am knowing.) · I don't understand. (NOT I am not understanding.)", ru: "I know the answer. (НЕ I am knowing.) · I don't understand. (НЕ I am not understanding.)", uz: "I know the answer. (I am knowing — XATO.) · I don't understand. (I am not understanding — XATO.)" },
+          { en: "have = own → Present Simple: She has a cat. (NOT She is having a cat.)", ru: "have = иметь → Present Simple: She has a cat. (НЕ She is having a cat.)", uz: "have = ega bo‘lmoq → Present Simple: She has a cat. (She is having a cat — XATO.)" },
+          { en: "have = eat / do → -ing is OK: We're having lunch. He's having a shower.", ru: "have = есть / делать → -ing возможно: We're having lunch. He's having a shower.", uz: "have = yemoq / qilmoq → -ing mumkin: We're having lunch. He's having a shower." },
+        ],
+        pattern: "know · understand · want · need · like · love · have (own) → no -ing",
+      },
+      {
+        t: "examples",
+        items: [
+          { en: "My father works in a bank.", tr: { ru: "Мой папа работает в банке.", uz: "Dadam bankda ishlaydi." }, hl: "works" },
+          { en: "Today he is working at home.", tr: { ru: "Сегодня он работает дома.", uz: "Bugun u uyda ishlayapti." }, hl: "is working" },
+          {
+            en: "We usually walk to school, but today we're taking a taxi.", tr: { ru: "Обычно мы ходим в школу пешком, но сегодня едем на такси.", uz: "Odatda maktabga piyoda boramiz, lekin bugun taksida ketyapmiz." }, hl: "we're taking",
+            note: { en: "usually → habit (Simple); today → now (Continuous).", ru: "usually → привычка (Simple); today → сейчас (Continuous).", uz: "usually → odat (Simple); today → hozir (Continuous)." },
+          },
+          { en: "Sara plays tennis every Saturday.", tr: { ru: "Сара играет в теннис каждую субботу.", uz: "Sara har shanba tennis o‘ynaydi." }, hl: "plays tennis every Saturday" },
+          { en: "Look! Sara is playing tennis now.", tr: { ru: "Смотри! Сара сейчас играет в теннис.", uz: "Qara! Sara hozir tennis o‘ynayapti." }, hl: "is playing" },
+          {
+            en: "I know your brother.", tr: { ru: "Я знаю твоего брата.", uz: "Men akangni taniyman." }, hl: "know",
+            note: { en: "know is a state verb: no -ing.", ru: "know — глагол состояния: без -ing.", uz: "know — holat fe’li: -ing olmaydi." },
+          },
+          { en: "Do you understand the question?", tr: { ru: "Ты понимаешь вопрос?", uz: "Savolni tushunyapsanmi?" }, hl: "understand" },
+          { en: "I want a cup of tea, please.", tr: { ru: "Я хочу чашку чая, пожалуйста.", uz: "Bir piyola choy istayman, iltimos." }, hl: "want" },
+          { en: "Aziz has a new phone.", tr: { ru: "У Азиза новый телефон.", uz: "Azizda yangi telefon bor." }, hl: "has a new phone" },
+          {
+            en: "We're having breakfast at the moment.", tr: { ru: "Мы сейчас завтракаем.", uz: "Biz ayni paytda nonushta qilyapmiz." }, hl: "having breakfast",
+            note: { en: "have breakfast = eat, an action, so -ing is fine.", ru: "have breakfast = есть, это действие, поэтому -ing возможно.", uz: "have breakfast = yemoq, bu harakat, shuning uchun -ing mumkin." },
+          },
+          { en: "I like this song. Listen!", tr: { ru: "Мне нравится эта песня. Послушай!", uz: "Bu qo‘shiq menga yoqadi. Eshit!" }, hl: "like" },
+        ],
+      },
+      {
+        t: "vocab",
+        words: [
+          { w: "every day", ipa: "/ˌev.ri ˈdeɪ/", pos: "phrase", def: { en: "on all days, again and again", ru: "во все дни, снова и снова", uz: "barcha kunlarda, qayta-qayta" }, tr: { ru: "каждый день", uz: "har kuni" }, ex: "I drink milk every day.", exTr: { ru: "Я пью молоко каждый день.", uz: "Men har kuni sut ichaman." } },
+          { w: "usually", ipa: "/ˈjuː.ʒu.ə.li/", pos: "adverb", def: { en: "most of the time", ru: "в большинстве случаев", uz: "ko‘pincha" }, tr: { ru: "обычно", uz: "odatda" }, ex: "She usually gets up at seven.", exTr: { ru: "Она обычно встаёт в семь.", uz: "U odatda yettida turadi." } },
+          { w: "today", ipa: "/təˈdeɪ/", pos: "adverb", def: { en: "on this day", ru: "в этот день", uz: "shu kuni" }, tr: { ru: "сегодня", uz: "bugun" }, ex: "Today I'm wearing my new shoes.", exTr: { ru: "Сегодня я в новых туфлях.", uz: "Bugun yangi tuflimni kiyganman." } },
+          { w: "know", ipa: "/nəʊ/", pos: "verb", def: { en: "have information in your head; the k is silent", ru: "иметь информацию в голове; k не читается", uz: "boshda ma’lumot bo‘lmoq; k o‘qilmaydi" }, tr: { ru: "знать", uz: "bilmoq" }, ex: "I know her name.", exTr: { ru: "Я знаю, как её зовут.", uz: "Men uning ismini bilaman." } },
+          { w: "understand", ipa: "/ˌʌn.dəˈstænd/", pos: "verb", def: { en: "know what something means", ru: "знать, что что-то значит", uz: "nimaning ma’nosini bilmoq" }, tr: { ru: "понимать", uz: "tushunmoq" }, ex: "Sorry, I don't understand.", exTr: { ru: "Извините, я не понимаю.", uz: "Kechirasiz, tushunmayapman." } },
+          { w: "want", ipa: "/wɒnt/", pos: "verb", def: { en: "wish to have or do something", ru: "желать что-то иметь или сделать", uz: "biror narsaga ega bo‘lish yoki qilishni istamoq" }, tr: { ru: "хотеть", uz: "xohlamoq" }, ex: "He wants a new bike.", exTr: { ru: "Он хочет новый велосипед.", uz: "U yangi velosiped xohlaydi." } },
+          { w: "need", ipa: "/niːd/", pos: "verb", def: { en: "must have something", ru: "обязательно должен иметь что-то", uz: "biror narsa albatta kerak bo‘lmoq" }, tr: { ru: "нуждаться", uz: "kerak bo‘lmoq" }, ex: "I need a pen.", exTr: { ru: "Мне нужна ручка.", uz: "Menga ruchka kerak." } },
+          { w: "like", ipa: "/laɪk/", pos: "verb", def: { en: "think something is nice", ru: "считать что-то приятным", uz: "biror narsani yoqimli deb bilmoq" }, tr: { ru: "нравиться", uz: "yoqtirmoq" }, ex: "Do you like pizza?", exTr: { ru: "Ты любишь пиццу?", uz: "Pitsani yoqtirasanmi?" } },
+          { w: "love", ipa: "/lʌv/", pos: "verb", def: { en: "like very, very much", ru: "очень-очень нравиться", uz: "juda-juda yoqtirmoq" }, tr: { ru: "любить", uz: "sevmoq" }, ex: "My grandmother loves flowers.", exTr: { ru: "Моя бабушка любит цветы.", uz: "Buvim gullarni yaxshi ko‘radi." } },
+          { w: "have", ipa: "/hæv/", pos: "verb", def: { en: "own something (no -ing); also eat or do: have lunch", ru: "иметь, владеть (без -ing); также есть/делать: have lunch", uz: "ega bo‘lmoq (-ing siz); yemoq/qilmoq ma’nosida ham: have lunch" }, tr: { ru: "иметь", uz: "ega bo‘lmoq" }, ex: "We have two cats.", exTr: { ru: "У нас две кошки.", uz: "Bizda ikkita mushuk bor." } },
+          { w: "remember", ipa: "/rɪˈmem.bə/", pos: "verb", def: { en: "keep something in your mind", ru: "хранить что-то в памяти", uz: "biror narsani yodda saqlamoq" }, tr: { ru: "помнить", uz: "eslamoq" }, ex: "Do you remember my phone number?", exTr: { ru: "Ты помнишь мой номер телефона?", uz: "Telefon raqamimni eslaysanmi?" } },
+        ],
+      },
+      {
+        t: "reading", title: "Timur's Saturday",
+        text: "Timur is a student in Samarkand. Every day he gets up at seven and goes to university by bus. He usually has lunch with his friends. But today is Saturday, and Timur isn't at university. At the moment he is sitting in a café with his sister Madina. They are drinking tea and eating somsa. Madina is talking about her new job. She works in a hotel and she likes it very much. Timur doesn't know much about hotels, but he wants to see her work. Now it is raining outside, so they are staying in the café. Timur is happy. He loves rainy Saturdays!",
+        tr: {
+          ru: "Тимур — студент в Самарканде. Каждый день он встаёт в семь и едет в университет на автобусе. Обычно он обедает с друзьями. Но сегодня суббота, и Тимур не в университете. Сейчас он сидит в кафе со своей сестрой Мадиной. Они пьют чай и едят самсу. Мадина рассказывает о своей новой работе. Она работает в гостинице, и ей это очень нравится. Тимур мало знает о гостиницах, но он хочет посмотреть на её работу. Сейчас на улице идёт дождь, поэтому они остаются в кафе. Тимур счастлив. Он любит дождливые субботы!",
+          uz: "Temur Samarqanddagi talaba. U har kuni yettida turadi va universitetga avtobusda boradi. Odatda do‘stlari bilan tushlik qiladi. Lekin bugun shanba, Temur universitetda emas. Hozir u singlisi Madina bilan kafeda o‘tiribdi. Ular choy ichib, somsa yeyishyapti. Madina yangi ishi haqida gapiryapti. U mehmonxonada ishlaydi va bu ish unga juda yoqadi. Temur mehmonxonalar haqida ko‘p narsa bilmaydi, lekin uning ishini ko‘rishni xohlaydi. Hozir tashqarida yomg‘ir yog‘yapti, shuning uchun ular kafeda qolishyapti. Temur xursand. U yomg‘irli shanbalarni yaxshi ko‘radi!",
+        },
+        note: { en: "Find the time words: every day and usually go with the Present Simple; today, at the moment and now go with the Present Continuous.", ru: "Найдите слова времени: every day и usually — с Present Simple; today, at the moment и now — с Present Continuous.", uz: "Vaqt so‘zlarini toping: every day va usually — Present Simple bilan; today, at the moment va now — Present Continuous bilan." },
+      },
+      {
+        t: "mistakes",
+        items: [
+          {
+            wrong: "I am knowing the answer.", right: "I know the answer.",
+            why: { en: "know is a state verb: it is not used with -ing.", ru: "know — глагол состояния, с -ing не употребляется.", uz: "know — holat fe’li, -ing bilan ishlatilmaydi." },
+          },
+          {
+            wrong: "I'm going to school every day.", right: "I go to school every day.",
+            why: { en: "every day = a habit → Present Simple.", ru: "every day — привычка → Present Simple.", uz: "every day — odat → Present Simple." },
+          },
+          {
+            wrong: "Look! Aziz runs to the bus.", right: "Look! Aziz is running to the bus.",
+            why: { en: "Look! = it is happening now → Present Continuous.", ru: "Look! — действие происходит сейчас → Present Continuous.", uz: "Look! — ish-harakat hozir bo‘lyapti → Present Continuous." },
+          },
+          {
+            wrong: "She is having a car.", right: "She has a car.",
+            why: { en: "have meaning own takes no -ing.", ru: "have в значении «иметь» не употребляется с -ing.", uz: "“ega bo‘lmoq” ma’nosidagi have -ing olmaydi." },
+          },
+          {
+            wrong: "I am not understanding you.", right: "I don't understand you.",
+            why: { en: "understand is a state verb: use don't + understand.", ru: "understand — глагол состояния: нужно don't + understand.", uz: "understand — holat fe’li: don't + understand ishlatiladi." },
+          },
+        ],
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-ps-vs-pcont-e1", kind: "mc", instr: CHOOSE,
+          prompt: "I ___ to school every day.",
+          options: ["walk", "am walking"], answer: 0,
+          wrong: { 1: { en: "every day = a habit. Use the Present Simple.", ru: "every day — привычка. Нужен Present Simple.", uz: "every day — odat. Present Simple kerak." } },
+          hint: { en: "Look at the time words: every day.", ru: "Посмотрите на слова времени: every day.", uz: "Vaqt so‘zlariga qarang: every day." },
+          why: { en: "A habit → I walk to school every day.", ru: "Привычка → I walk to school every day.", uz: "Odat → I walk to school every day." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-ps-vs-pcont-e2", kind: "mc", instr: CHOOSE,
+          prompt: "Shh! The baby ___.",
+          options: ["sleeps", "is sleeping"], answer: 1,
+          wrong: { 0: { en: "Shh! means right now. Use the Present Continuous.", ru: "Тсс! значит «прямо сейчас». Нужен Present Continuous.", uz: "Shh! — aynan hozir degani. Present Continuous kerak." } },
+          hint: { en: "Is it a habit or happening now?", ru: "Это привычка или происходит сейчас?", uz: "Bu odatmi yoki hozir bo‘lyaptimi?" },
+          why: { en: "Right now → The baby is sleeping.", ru: "Прямо сейчас → The baby is sleeping.", uz: "Aynan hozir → The baby is sleeping." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-ps-vs-pcont-e3", kind: "mc", instr: CHOOSE,
+          prompt: "Ask Madina. She ___ the answer.",
+          options: ["knows", "is knowing"], answer: 0,
+          wrong: { 1: { en: "know is a state verb: no -ing.", ru: "know — глагол состояния: без -ing.", uz: "know — holat fe’li: -ing yo‘q." } },
+          hint: { en: "Is know an action?", ru: "know — это действие?", uz: "know — harakatmi?" },
+          why: { en: "know takes no -ing, even now: She knows the answer.", ru: "know не употребляется с -ing, даже «сейчас»: She knows the answer.", uz: "know hatto “hozir” ma’nosida ham -ing olmaydi: She knows the answer." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-ps-vs-pcont-e4", kind: "multi",
+          instr: { en: "Choose all the correct answers.", ru: "Выберите все правильные ответы.", uz: "Barcha to‘g‘ri javoblarni tanlang." },
+          prompt: "Which time words usually go with the Present Continuous?",
+          options: ["now", "every day", "at the moment", "usually", "today", "on Sundays"], answer: [0, 2, 4],
+          hint: { en: "Which words mean this moment, not again and again?", ru: "Какие слова значат «этот момент», а не «снова и снова»?", uz: "Qaysi so‘zlar “qayta-qayta” emas, “shu payt” ma’nosini beradi?" },
+          why: { en: "now, at the moment, today → Continuous. every day, usually, on Sundays → habits → Simple.", ru: "now, at the moment, today → Continuous. every day, usually, on Sundays → привычки → Simple.", uz: "now, at the moment, today → Continuous. every day, usually, on Sundays → odatlar → Simple." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-ps-vs-pcont-e5", kind: "fill", instr: FILL_VERB,
+          prompt: "My father usually ___ tea, but today he is drinking coffee. (drink)",
+          answer: ["drinks"],
+          tr: { ru: "Мой папа обычно пьёт чай, но сегодня он пьёт кофе.", uz: "Dadam odatda choy ichadi, lekin bugun kofe ichyapti." },
+          hint: { en: "usually = habit; he → -s.", ru: "usually — привычка; he → -s.", uz: "usually — odat; he → -s." },
+          why: { en: "Habit + he → drinks.", ru: "Привычка + he → drinks.", uz: "Odat + he → drinks." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-ps-vs-pcont-e6", kind: "fill", instr: FILL_VERB,
+          prompt: "Look! Sara ___ a picture of our cat. (draw)",
+          answer: ["is drawing", "'s drawing"],
+          tr: { ru: "Смотри! Сара рисует нашу кошку.", uz: "Qara! Sara mushugimizning rasmini chizyapti." },
+          hint: { en: "Look! = now.", ru: "Look! = сейчас.", uz: "Look! = hozir." },
+          why: { en: "Now + she → is drawing.", ru: "Сейчас + she → is drawing.", uz: "Hozir + she → is drawing." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-ps-vs-pcont-e7", kind: "fill", instr: FILL_VERB,
+          prompt: "Sorry, I ___ your question. Can you say it again? (not understand)",
+          answer: ["don't understand", "do not understand"],
+          tr: { ru: "Извините, я не понимаю ваш вопрос. Можете повторить?", uz: "Kechirasiz, savolingizni tushunmayapman. Qaytarib ayta olasizmi?" },
+          hint: { en: "understand is a state verb.", ru: "understand — глагол состояния.", uz: "understand — holat fe’li." },
+          why: { en: "No -ing with understand: I don't understand.", ru: "С understand -ing не используется: I don't understand.", uz: "understand -ing olmaydi: I don't understand." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-ps-vs-pcont-e8", kind: "fill", instr: FILL_VERB,
+          prompt: "Olga ___ a new laptop. It's very fast. (have)",
+          answer: ["has"],
+          tr: { ru: "У Ольги новый ноутбук. Он очень быстрый.", uz: "Olgada yangi noutbuk bor. U juda tez ishlaydi." },
+          hint: { en: "have = own here.", ru: "Здесь have = иметь.", uz: "Bu yerda have = ega bo‘lmoq." },
+          why: { en: "Own → Present Simple, she → has.", ru: "«Иметь» → Present Simple, she → has.", uz: "Ega bo‘lmoq → Present Simple, she → has." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-ps-vs-pcont-e9", kind: "fix", instr: FIX,
+          sentence: "Madina doesn't understanding the question.", at: 2, answer: ["understand"],
+          hint: { en: "After doesn't, use the base verb.", ru: "После doesn't нужен глагол в начальной форме.", uz: "doesn't dan keyin fe’lning asosiy shakli keladi." },
+          why: { en: "Madina doesn't understand the question.", ru: "Madina doesn't understand the question. — Мадина не понимает вопрос.", uz: "Madina doesn't understand the question. — Madina savolni tushunmayapti." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-ps-vs-pcont-e10", kind: "fix", instr: FIX,
+          sentence: "Listen! Somebody is sing in the next room.", at: 3, answer: ["singing"],
+          hint: { en: "Listen! = now. is + ?", ru: "Listen! = сейчас. is + ?", uz: "Listen! = hozir. is + ?" },
+          why: { en: "is + verb-ing: Somebody is singing.", ru: "is + глагол-ing: Somebody is singing.", uz: "is + fe’l-ing: Somebody is singing." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-ps-vs-pcont-e11", kind: "order", instr: ORDER,
+          words: ["I", "don't", "know", "his", "phone", "number"], extra: ["am"],
+          tr: { ru: "Я не знаю его номер телефона.", uz: "Men uning telefon raqamini bilmayman." },
+          hint: { en: "know: no -ing, no am. One word is extra.", ru: "know: без -ing и без am. Одно слово лишнее.", uz: "know: -ing ham, am ham yo‘q. Bitta so‘z ortiqcha." },
+          why: { en: "I don't know his phone number. “am” is extra.", ru: "I don't know his phone number. am лишнее.", uz: "I don't know his phone number. “am” ortiqcha." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-ps-vs-pcont-e12", kind: "order", instr: ORDER,
+          words: ["She", "is", "wearing", "a", "red", "dress"], extra: ["wears"],
+          tr: { ru: "На ней красное платье.", uz: "U qizil ko‘ylak kiygan." },
+          hint: { en: "Describe what you see now. One word is extra.", ru: "Описываем то, что видим сейчас. Одно слово лишнее.", uz: "Hozir ko‘rib turganimizni tasvirlaymiz. Bitta so‘z ortiqcha." },
+          why: { en: "Now → She is wearing a red dress.", ru: "Сейчас → She is wearing a red dress.", uz: "Hozir → She is wearing a red dress." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-ps-vs-pcont-e13", kind: "mc",
+          instr: { en: "Read “Timur's Saturday” and answer.", ru: "Прочитайте «Timur's Saturday» и ответьте.", uz: "“Timur's Saturday” matnini o‘qing va javob bering." },
+          prompt: "What does Timur do every day?",
+          options: ["He goes to university by bus.", "He sits in a café.", "He works in a hotel."], answer: 0,
+          wrong: {
+            1: { en: "That is what he is doing today, not every day.", ru: "Это он делает сегодня, а не каждый день.", uz: "Buni u bugun qilyapti, har kuni emas." },
+            2: { en: "Madina works in a hotel, not Timur.", ru: "В гостинице работает Мадина, а не Тимур.", uz: "Mehmonxonada Temur emas, Madina ishlaydi." },
+          },
+          hint: { en: "Look for every day in the text.", ru: "Найдите в тексте every day.", uz: "Matndan every day ni toping." },
+          why: { en: "Every day he gets up at seven and goes to university by bus.", ru: "Every day he gets up at seven and goes to university by bus.", uz: "Every day he gets up at seven and goes to university by bus." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-ps-vs-pcont-e14", kind: "mc",
+          instr: { en: "Read “Timur's Saturday” and answer.", ru: "Прочитайте «Timur's Saturday» и ответьте.", uz: "“Timur's Saturday” matnini o‘qing va javob bering." },
+          prompt: "Where is Timur at the moment?",
+          options: ["At university", "In a café", "In a hotel"], answer: 1,
+          hint: { en: "Find at the moment in the text.", ru: "Найдите в тексте at the moment.", uz: "Matndan at the moment ni toping." },
+          why: { en: "At the moment he is sitting in a café with his sister Madina.", ru: "At the moment he is sitting in a café — сейчас он сидит в кафе.", uz: "At the moment he is sitting in a café — hozir u kafeda o‘tiribdi." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-ps-vs-pcont-e15", kind: "mc",
+          instr: { en: "Read “Timur's Saturday” and answer.", ru: "Прочитайте «Timur's Saturday» и ответьте.", uz: "“Timur's Saturday” matnini o‘qing va javob bering." },
+          prompt: "Why are they staying in the café?",
+          options: ["Because it's raining.", "Because Madina works there.", "Because Timur has a lesson there."], answer: 0,
+          hint: { en: "Look for the word so.", ru: "Найдите слово so (поэтому).", uz: "so (shuning uchun) so‘zini toping." },
+          why: { en: "Now it is raining outside, so they are staying in the café.", ru: "Now it is raining outside, so they are staying in the café — идёт дождь, поэтому они остаются.", uz: "Now it is raining outside, so they are staying in the café — yomg‘ir yog‘yapti, shuning uchun qolishyapti." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-ps-vs-pcont-e16", kind: "listen", instr: LISTEN,
+          say: "I usually work in an office, but today I'm working at home because my son is ill.",
+          prompt: "Where is the speaker working today?",
+          options: ["In an office", "At home", "In a hospital"], answer: 1,
+          wrong: { 0: { en: "In an office is usual, not today.", ru: "В офисе — обычно, а не сегодня.", uz: "Ofisda — odatda, bugun emas." } },
+          hint: { en: "Listen for today.", ru: "Слушайте слово today.", uz: "today so‘ziga quloq soling." },
+          why: { en: "Today I'm working at home.", ru: "Today I'm working at home — сегодня я работаю дома.", uz: "Today I'm working at home — bugun uyda ishlayapman." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-ps-vs-pcont-e17", kind: "dict", instr: DICT,
+          say: "He usually walks to work, but today he's driving.",
+          answer: ["He usually walks to work, but today he's driving.", "He usually walks to work, but today he is driving."],
+          hint: { en: "Two parts: a habit and today.", ru: "Две части: привычка и «сегодня».", uz: "Ikki qism: odat va “bugun”." },
+          why: { en: "usually walks (Simple) · today he's driving (Continuous).", ru: "usually walks (Simple) · today he's driving (Continuous).", uz: "usually walks (Simple) · today he's driving (Continuous)." },
+        },
+      },
+      {
+        t: "speak", mode: "shadow",
+        prompt: {
+          en: "Listen and repeat. Notice the pairs: a habit, then what is happening now.",
+          ru: "Послушайте и повторите. Обратите внимание на пары: привычка, а затем то, что происходит сейчас.",
+          uz: "Tinglang va takrorlang. Juftliklarga e’tibor bering: avval odat, keyin hozir bo‘layotgan narsa.",
+        },
+        lines: [
+          { voice: "f", text: "I usually drink tea, but now I'm drinking juice.", tr: { ru: "Обычно я пью чай, но сейчас пью сок.", uz: "Odatda choy ichaman, lekin hozir sharbat ichyapman." } },
+          { voice: "m", text: "He works in Tashkent, but today he's working in Bukhara.", tr: { ru: "Он работает в Ташкенте, но сегодня работает в Бухаре.", uz: "U Toshkentda ishlaydi, lekin bugun Buxoroda ishlayapti." } },
+          { voice: "f2", text: "I know the answer!", tr: { ru: "Я знаю ответ!", uz: "Men javobni bilaman!" } },
+          { voice: "m2", text: "Sorry, I don't understand.", tr: { ru: "Извините, я не понимаю.", uz: "Kechirasiz, tushunmayapman." } },
+          { voice: "f", text: "We're having lunch at the moment.", tr: { ru: "Мы сейчас обедаем.", uz: "Biz ayni paytda tushlik qilyapmiz." } },
+        ],
+      },
+      {
+        t: "write", min: 30,
+        prompt: {
+          en: "Write about a person in your family. What do they usually do on a weekday? What are they doing now? Use one of these verbs too: like, know, want.",
+          ru: "Напишите о ком-то из своей семьи. Что этот человек обычно делает в будний день? Что он делает сейчас? Используйте также один из глаголов: like, know, want.",
+          uz: "Oilangizdagi bir kishi haqida yozing. U odatda ish kunida nima qiladi? Hozir nima qilyapti? Shuningdek like, know, want fe’llaridan birini ishlating.",
+        },
+        tips: [
+          { en: "Habits: usually / every day + Present Simple (works, gets up).", ru: "Привычки: usually / every day + Present Simple (works, gets up).", uz: "Odatlar: usually / every day + Present Simple (works, gets up)." },
+          { en: "Now: now / today / at the moment + is + -ing.", ru: "Сейчас: now / today / at the moment + is + -ing.", uz: "Hozir: now / today / at the moment + is + -ing." },
+          { en: "like, know, want: no -ing.", ru: "like, know, want: без -ing.", uz: "like, know, want: -ing siz." },
+        ],
+        model: "My sister Nilufar is a teacher. She usually gets up at six and goes to school by bus. She teaches English every day. But today is Sunday, so she isn't working. At the moment she is sitting in the garden and reading a book. She likes books very much.",
+        modelTr: {
+          ru: "Моя сестра Нилуфар — учитель. Обычно она встаёт в шесть и едет в школу на автобусе. Она преподаёт английский каждый день. Но сегодня воскресенье, поэтому она не работает. Сейчас она сидит в саду и читает книгу. Она очень любит книги.",
+          uz: "Opam Nilufar o‘qituvchi. U odatda oltida turadi va maktabga avtobusda boradi. Har kuni ingliz tilidan dars beradi. Lekin bugun yakshanba, shuning uchun u ishlamayapti. Ayni paytda u bog‘da o‘tirib, kitob o‘qiyapti. U kitoblarni juda yaxshi ko‘radi.",
+        },
+      },
+    ],
+    quiz: [
+      {
+        id: "a1-ps-vs-pcont-q1", kind: "mc", instr: CHOOSE,
+        prompt: "My mother ___ in a hospital. She's a doctor.",
+        options: ["works", "is working"], answer: 0,
+        hint: { en: "This is a fact about her job.", ru: "Это факт о её работе.", uz: "Bu uning ishi haqidagi fakt." },
+        why: { en: "Facts and jobs → Present Simple: She works in a hospital.", ru: "Факты и профессии → Present Simple: She works in a hospital.", uz: "Faktlar va kasb → Present Simple: She works in a hospital." },
+      },
+      {
+        id: "a1-ps-vs-pcont-q2", kind: "mc", instr: CHOOSE,
+        prompt: "Be quiet, please! I ___ to the radio.",
+        options: ["listen", "am listening"], answer: 1,
+        hint: { en: "Be quiet! = now.", ru: "Be quiet! = сейчас.", uz: "Be quiet! = hozir." },
+        why: { en: "Now → I am listening to the radio.", ru: "Сейчас → I am listening to the radio.", uz: "Hozir → I am listening to the radio." },
+      },
+      {
+        id: "a1-ps-vs-pcont-q3", kind: "fill", instr: FILL_VERB,
+        prompt: "Do you ___ my sister? — Yes, she's in my class. (know)",
+        answer: ["know"],
+        tr: { ru: "Ты знаешь мою сестру? — Да, она в моём классе.", uz: "Singlimni taniysanmi? — Ha, u mening sinfimda." },
+        hint: { en: "After Do you…, the base verb.", ru: "После Do you… — начальная форма глагола.", uz: "Do you… dan keyin fe’lning asosiy shakli." },
+        why: { en: "know is a state verb: Do you know…?", ru: "know — глагол состояния: Do you know…?", uz: "know — holat fe’li: Do you know…?" },
+      },
+      {
+        id: "a1-ps-vs-pcont-q4", kind: "fix", instr: FIX,
+        sentence: "My brother play football every Saturday.", at: 2, answer: ["plays"],
+        hint: { en: "A habit with he.", ru: "Привычка, подлежащее he.", uz: "Odat, ega he." },
+        why: { en: "every Saturday → Present Simple; he → plays.", ru: "every Saturday → Present Simple; he → plays.", uz: "every Saturday → Present Simple; he → plays." },
+      },
+      {
+        id: "a1-ps-vs-pcont-q5", kind: "multi", instr: CHOOSE_ALL,
+        prompt: "Which sentences are correct?",
+        options: ["I usually drink tea.", "I'm drinking coffee now.", "I am liking this film.", "She has two brothers.", "She is having two brothers."], answer: [0, 1, 3],
+        hint: { en: "like and have (own) take no -ing.", ru: "like и have (иметь) не употребляются с -ing.", uz: "like va have (ega bo‘lmoq) -ing olmaydi." },
+        why: { en: "“am liking” and “is having two brothers” are wrong: state verbs stay in the Present Simple.", ru: "«am liking» и «is having two brothers» — ошибки: глаголы состояния остаются в Present Simple.", uz: "“am liking” va “is having two brothers” xato: holat fe’llari Present Simple da qoladi." },
+      },
+    ],
+  },
   // @@MORE@@
 ];

@@ -5,7 +5,7 @@ import { CHOOSE, CHOOSE_ALL, FILL_VERB, ORDER, ORDER_Q, FIX, LISTEN, DICT } from
 export const LESSONS: ELesson[] = [
   {
     id: "a1-ps-routines", level: "a1", unit: "a1-u3", title: "Present Simple: daily routines",
-    mins: 15, skills: ["grammar", "vocabulary", "reading"],
+    mins: 20, skills: ["grammar", "vocabulary", "pronunciation"],
     goal: {
       en: "You will be able to describe your daily routine and other people's habits in the Present Simple.",
       ru: "Вы сможете рассказывать о своём распорядке дня и о привычках других людей в Present Simple.",
@@ -35,6 +35,16 @@ export const LESSONS: ELesson[] = [
             en: "Always and usually go before the main verb: I usually walk to school.",
             ru: "Always и usually ставятся перед основным глаголом: I usually walk to school.",
             uz: "Always va usually asosiy fe’ldan oldin keladi: I usually walk to school.",
+          },
+          {
+            en: "Two or more people (my parents, Aziz and Timur) = they, so no -s: My parents work in Tashkent.",
+            ru: "Два и больше человек (my parents, Aziz and Timur) = they, поэтому без -s: My parents work in Tashkent.",
+            uz: "Ikki va undan ortiq kishi (my parents, Aziz and Timur) = they, shuning uchun -s qo‘shilmaydi: My parents work in Tashkent.",
+          },
+          {
+            en: "Do NOT use it for an action happening right now: Look! It's raining. (That is the Present Continuous, a later lesson.)",
+            ru: "НЕ используйте его для действия, которое происходит прямо сейчас: Look! It's raining. (Это Present Continuous — будет в следующих уроках.)",
+            uz: "Hozir, aynan shu paytda bo‘layotgan ish uchun ishlatilMAYDI: Look! It's raining. (Bu Present Continuous — keyingi darslarda o‘tiladi.)",
           },
         ],
         pattern: "I / you / we / they + verb · he / she / it + verb-s",
@@ -67,9 +77,39 @@ export const LESSONS: ELesson[] = [
         pattern: "he / she / it + verb-s / -es / -ies",
       },
       {
+        t: "explain",
+        head: { en: "Saying the ending: /s/, /z/ or /ɪz/", ru: "Как произносить окончание: /s/, /z/ или /ɪz/", uz: "Qo‘shimchani talaffuz qilish: /s/, /z/ yoki /ɪz/" },
+        body: {
+          en: "The -s ending has three sounds. Listen to the last sound of the base verb. After a hard, quiet sound (p, t, k, f) say /s/. After a vowel or a soft, voiced sound (b, d, g, l, m, n, v) say /z/. After s, z, sh, ch, x and ge, add a new syllable /ɪz/.",
+          ru: "Окончание -s звучит по-разному. Слушайте последний звук глагола. После глухих звуков (p, t, k, f) произносится /s/. После гласных и звонких звуков (b, d, g, l, m, n, v) — /z/. После s, z, sh, ch, x и ge появляется целый слог /ɪz/.",
+          uz: "-s qo‘shimchasi uch xil talaffuz qilinadi. Fe’lning oxirgi tovushiga quloq soling. Jarangsiz tovushlardan (p, t, k, f) keyin /s/ deyiladi. Unli va jarangli tovushlardan (b, d, g, l, m, n, v) keyin — /z/. s, z, sh, ch, x va ge dan keyin esa yangi bo‘g‘in /ɪz/ qo‘shiladi.",
+        },
+        rules: [
+          { en: "/s/: works, eats, gets up, sleeps, cooks.", ru: "/s/ (как русское «с»): works, eats, gets up, sleeps, cooks.", uz: "/s/: works, eats, gets up, sleeps, cooks." },
+          { en: "/z/: plays, goes, lives, reads, comes, studies.", ru: "/z/ (как русское «з»): plays, goes, lives, reads, comes, studies.", uz: "/z/: plays, goes, lives, reads, comes, studies." },
+          {
+            en: "/ɪz/ (one extra syllable): washes, watches, fixes, brushes, uses. watch = 1 syllable, watch-es = 2.",
+            ru: "/ɪz/ (лишний слог): washes, watches, fixes, brushes, uses. watch — один слог, watch-es — два.",
+            uz: "/ɪz/ (qo‘shimcha bo‘g‘in): washes, watches, fixes, brushes, uses. watch — bitta bo‘g‘in, watch-es — ikkita.",
+          },
+        ],
+        pattern: "/s/ works · /z/ plays · /ɪz/ watches",
+      },
+      {
         t: "examples",
         items: [
           { en: "I go to school every day.", tr: { ru: "Я хожу в школу каждый день.", uz: "Men har kuni maktabga boraman." }, hl: "go" },
+          {
+            en: "My parents get up at six.", tr: { ru: "Мои родители встают в шесть.", uz: "Ota-onam oltida turishadi." }, hl: "get up",
+            note: {
+              en: "My parents = they, so the verb has no -s.",
+              ru: "My parents = they, поэтому глагол без -s.",
+              uz: "My parents = they, shuning uchun fe’lga -s qo‘shilmaydi.",
+            },
+          },
+          { en: "Timur washes his face with cold water.", tr: { ru: "Тимур умывается холодной водой.", uz: "Timur yuzini sovuq suv bilan yuvadi." }, hl: "washes" },
+          { en: "The shop opens at nine o'clock.", tr: { ru: "Магазин открывается в девять часов.", uz: "Do‘kon soat to‘qqizda ochiladi." }, hl: "opens" },
+          { en: "Olga finishes work at five and walks home.", tr: { ru: "Ольга заканчивает работу в пять и идёт домой пешком.", uz: "Olga ishni beshda tugatadi va uyga piyoda qaytadi." }, hl: "finishes" },
           {
             en: "She goes to school every day.", tr: { ru: "Она ходит в школу каждый день.", uz: "U har kuni maktabga boradi." }, hl: "goes",
             note: {
@@ -147,6 +187,48 @@ export const LESSONS: ELesson[] = [
             ex: "He has breakfast at half past seven.",
             exTr: { ru: "Он завтракает в половине восьмого.", uz: "U soat yetti yarimda nonushta qiladi." },
           },
+          {
+            w: "wake up", ipa: "/weɪk ˈʌp/", pos: "phrasal verb",
+            def: { en: "to stop sleeping", ru: "проснуться, перестать спать", uz: "uyg‘onmoq, uyqudan turmoq" },
+            tr: { ru: "просыпаться", uz: "uyg‘onmoq" },
+            ex: "I wake up at six, but I get up at half past six.",
+            exTr: { ru: "Я просыпаюсь в шесть, но встаю в половине седьмого.", uz: "Men oltida uyg‘onaman, lekin olti yarimda o‘rnimdan turaman." },
+          },
+          {
+            w: "brush", ipa: "/brʌʃ/", pos: "verb",
+            def: { en: "to clean something (teeth, hair) with a brush", ru: "чистить щёткой (зубы), расчёсывать (волосы)", uz: "cho‘tka bilan tozalamoq (tish), taramoq (soch)" },
+            tr: { ru: "чистить (щёткой)", uz: "cho‘tkalamoq" },
+            ex: "She brushes her teeth twice a day.",
+            exTr: { ru: "Она чистит зубы два раза в день.", uz: "U kuniga ikki marta tishini yuvadi." },
+          },
+          {
+            w: "wash", ipa: "/wɒʃ/", pos: "verb",
+            def: { en: "to clean something with water", ru: "мыть что-то водой", uz: "biror narsani suv bilan tozalamoq" },
+            tr: { ru: "мыть", uz: "yuvmoq" },
+            ex: "My brother washes the dishes after dinner.",
+            exTr: { ru: "Мой брат моет посуду после ужина.", uz: "Ukam kechki ovqatdan keyin idish yuvadi." },
+          },
+          {
+            w: "start", ipa: "/stɑːt/", pos: "verb",
+            def: { en: "to begin", ru: "начинать(ся)", uz: "boshlamoq, boshlanmoq" },
+            tr: { ru: "начинать", uz: "boshlamoq" },
+            ex: "The lesson starts at nine o'clock.",
+            exTr: { ru: "Урок начинается в девять часов.", uz: "Dars soat to‘qqizda boshlanadi." },
+          },
+          {
+            w: "finish", ipa: "/ˈfɪnɪʃ/", pos: "verb",
+            def: { en: "to stop doing something because it is done", ru: "заканчивать, завершать", uz: "tugatmoq, yakunlamoq" },
+            tr: { ru: "заканчивать", uz: "tugatmoq" },
+            ex: "Dad finishes work at six.",
+            exTr: { ru: "Папа заканчивает работу в шесть.", uz: "Dadam ishni oltida tugatadi." },
+          },
+          {
+            w: "go to bed", ipa: "/ɡəʊ tə ˈbed/", pos: "phrase",
+            def: { en: "to lie down in your bed to sleep", ru: "ложиться спать", uz: "uxlash uchun yotmoq" },
+            tr: { ru: "ложиться спать", uz: "uxlashga yotmoq" },
+            ex: "My little sister goes to bed at nine.",
+            exTr: { ru: "Моя младшая сестра ложится спать в девять.", uz: "Singlim soat to‘qqizda uxlashga yotadi." },
+          },
         ],
       },
       {
@@ -174,6 +256,22 @@ export const LESSONS: ELesson[] = [
               en: "Do not put am / is / are before another verb in the Present Simple. Just add -s to the verb.",
               ru: "В Present Simple не нужно ставить am / is / are перед смысловым глаголом — достаточно добавить -s: works.",
               uz: "Present Simple gaplarida asosiy fe’ldan oldin am / is / are qo‘yilmaydi — fe’lga -s qo‘shish kifoya: works.",
+            },
+          },
+          {
+            wrong: "My parents lives in Bukhara.", right: "My parents live in Bukhara.",
+            why: {
+              en: "My parents = they. The -s is only for ONE person or thing (he, she, it).",
+              ru: "My parents = they. Окончание -s нужно только для ОДНОГО лица или предмета (he, she, it). Не путайте с -s множественного числа у существительных.",
+              uz: "My parents = they. -s faqat BITTA shaxs yoki narsa (he, she, it) uchun. Uni otlardagi ko‘plik -s i bilan adashtirmang.",
+            },
+          },
+          {
+            wrong: "She washs her face every morning.", right: "She washes her face every morning.",
+            why: {
+              en: "After -sh (and -s, -ch, -x, -o) write -es. You also hear it: wash-es has two syllables /ɪz/.",
+              ru: "После -sh (а также -s, -ch, -x, -o) пишется -es. Это слышно: wash-es — два слога, /ɪz/.",
+              uz: "-sh (shuningdek -s, -ch, -x, -o) dan keyin -es yoziladi. Bu eshitiladi ham: wash-es — ikki bo‘g‘in, /ɪz/.",
             },
           },
         ],
@@ -349,6 +447,154 @@ export const LESSONS: ELesson[] = [
         },
       },
       {
+        t: "ex",
+        ex: {
+          id: "a1-ps-routines-e9", kind: "fill", instr: FILL_VERB,
+          prompt: "Timur ___ (fix) cars in a small garage.",
+          answer: ["fixes"],
+          tr: { ru: "Тимур чинит машины в маленьком гараже.", uz: "Timur kichik garajda mashinalarni tuzatadi." },
+          hint: {
+            en: "Timur = he, and the verb ends in -x.",
+            ru: "Timur = he, а глагол оканчивается на -x.",
+            uz: "Timur = he, fe’l esa -x bilan tugaydi.",
+          },
+          why: {
+            en: "After -x we add -es: fix → fixes. Say it with an extra syllable: fix-es /ɪz/.",
+            ru: "После -x добавляем -es: fix → fixes. Произносится с лишним слогом: fix-es /ɪz/.",
+            uz: "-x dan keyin -es qo‘shiladi: fix → fixes. Qo‘shimcha bo‘g‘in bilan aytiladi: fix-es /ɪz/.",
+          },
+        },
+      },
+      {
+        t: "ex",
+        ex: {
+          id: "a1-ps-routines-e10", kind: "fill", instr: FILL_VERB,
+          prompt: "The baby ___ (cry) when she is hungry.",
+          answer: ["cries"],
+          tr: { ru: "Малышка плачет, когда хочет есть.", uz: "Chaqaloq qorni ochganda yig‘laydi." },
+          hint: {
+            en: "Look at the last two letters: r + y. Is r a vowel or a consonant?",
+            ru: "Посмотрите на последние две буквы: r + y. r — гласная или согласная?",
+            uz: "Oxirgi ikki harfga qarang: r + y. r unlimi yoki undoshmi?",
+          },
+          why: {
+            en: "Consonant + y → -ies: cry → cries. (But vowel + y: play → plays.)",
+            ru: "Согласная + y → -ies: cry → cries. (Но гласная + y: play → plays.)",
+            uz: "Undosh + y → -ies: cry → cries. (Lekin unli + y: play → plays.)",
+          },
+        },
+      },
+      {
+        t: "ex",
+        ex: {
+          id: "a1-ps-routines-e11", kind: "mc",
+          instr: { en: "Say the verbs aloud. Choose the answer.", ru: "Произнесите глаголы вслух. Выберите ответ.", uz: "Fe’llarni ovoz chiqarib ayting. Javobni tanlang." },
+          prompt: "Which verb ends with the sound /ɪz/ (an extra syllable)?",
+          options: ["works", "plays", "brushes", "lives"], answer: 2,
+          wrong: {
+            0: {
+              en: "works ends in /s/: k is a hard, quiet sound.",
+              ru: "works оканчивается на /s/: k — глухой звук.",
+              uz: "works /s/ bilan tugaydi: k — jarangsiz tovush.",
+            },
+            1: {
+              en: "plays ends in /z/: after a vowel sound we say /z/.",
+              ru: "plays оканчивается на /z/: после гласного звука произносится /z/.",
+              uz: "plays /z/ bilan tugaydi: unli tovushdan keyin /z/ aytiladi.",
+            },
+          },
+          hint: {
+            en: "Which base verb ends in s, sh, ch or x?",
+            ru: "Какой глагол в начальной форме оканчивается на s, sh, ch или x?",
+            uz: "Qaysi fe’lning boshlang‘ich shakli s, sh, ch yoki x bilan tugaydi?",
+          },
+          why: {
+            en: "brush ends in -sh, so brushes has an extra syllable: brush-es /ɪz/.",
+            ru: "brush оканчивается на -sh, поэтому в brushes появляется лишний слог: brush-es /ɪz/.",
+            uz: "brush -sh bilan tugaydi, shuning uchun brushes da qo‘shimcha bo‘g‘in bor: brush-es /ɪz/.",
+          },
+        },
+      },
+      {
+        t: "ex",
+        ex: {
+          id: "a1-ps-routines-e12", kind: "fix", instr: FIX,
+          sentence: "My parents works in a hospital in Samarkand.", at: 2, answer: ["work"],
+          hint: {
+            en: "My parents = he, she or they?",
+            ru: "My parents = he, she или they?",
+            uz: "My parents = he, she yoki they?",
+          },
+          why: {
+            en: "My parents = they, so the verb has no -s: My parents work in a hospital.",
+            ru: "My parents = they, поэтому глагол без -s: My parents work in a hospital.",
+            uz: "My parents = they, shuning uchun fe’lga -s qo‘shilmaydi: My parents work in a hospital.",
+          },
+        },
+      },
+      {
+        t: "ex",
+        ex: {
+          id: "a1-ps-routines-e13", kind: "order", instr: ORDER,
+          words: ["Timur", "gets", "up", "very", "early."], extra: ["get"],
+          tr: { ru: "Тимур встаёт очень рано.", uz: "Timur juda erta turadi." },
+          hint: {
+            en: "Timur = he. Get up stays together; very goes before early.",
+            ru: "Timur = he. Get up не разделяем; very стоит перед early.",
+            uz: "Timur = he. Get up birga turadi; very early dan oldin keladi.",
+          },
+          why: {
+            en: "Timur gets up very early. Timur = he, so gets (not get).",
+            ru: "Timur gets up very early. Timur = he, поэтому gets, а не get.",
+            uz: "Timur gets up very early. Timur = he, shuning uchun get emas, gets.",
+          },
+        },
+      },
+      {
+        t: "ex",
+        ex: {
+          id: "a1-ps-routines-e14", kind: "listen", instr: LISTEN,
+          say: "Anna lives in London. She works in a shop, and she starts work at nine. In the evening she reads books.",
+          prompt: "Where does Anna work?",
+          options: ["In a school", "In a shop", "In a hospital"], answer: 1,
+          wrong: {
+            0: {
+              en: "Listen again: Anna doesn't work in a school.",
+              ru: "Послушайте ещё раз: Анна работает не в школе.",
+              uz: "Yana tinglang: Anna maktabda ishlamaydi.",
+            },
+          },
+          hint: {
+            en: "Listen for the verb works.",
+            ru: "Обратите внимание на глагол works.",
+            uz: "Works fe’liga quloq soling.",
+          },
+          why: {
+            en: "The speaker says: “She works in a shop.”",
+            ru: "Говорящий сообщает: «She works in a shop» — она работает в магазине.",
+            uz: "So‘zlovchi shunday deydi: “She works in a shop” — u do‘konda ishlaydi.",
+          },
+        },
+      },
+      {
+        t: "ex",
+        ex: {
+          id: "a1-ps-routines-e15", kind: "dict", instr: DICT,
+          say: "My sister brushes her teeth and goes to bed.",
+          answer: ["My sister brushes her teeth and goes to bed."],
+          hint: {
+            en: "Two verbs, both with he/she endings: -es and -es.",
+            ru: "Два глагола, оба с окончанием для she: -es и -es.",
+            uz: "Ikkita fe’l, ikkalasi ham she uchun qo‘shimcha bilan: -es va -es.",
+          },
+          why: {
+            en: "My sister = she: brush → brushes (/ɪz/), go → goes (/z/).",
+            ru: "My sister = she, поэтому: brush → brushes (/ɪz/), go → goes (/z/).",
+            uz: "My sister = she, shuning uchun: brush → brushes (/ɪz/), go → goes (/z/).",
+          },
+        },
+      },
+      {
         t: "dialog",
         lines: [
           { who: "Karim", voice: "m", text: "What time do you get up, Aziza?", tr: { ru: "Во сколько ты встаёшь, Азиза?", uz: "Aziza, sen soat nechada turasan?" } },
@@ -370,6 +616,7 @@ export const LESSONS: ELesson[] = [
           { voice: "m", text: "She goes to school every day.", tr: { ru: "Она ходит в школу каждый день.", uz: "U har kuni maktabga boradi." } },
           { voice: "f", text: "My brother watches TV in the evening.", tr: { ru: "Мой брат смотрит телевизор вечером.", uz: "Akam kechqurun televizor ko‘radi." } },
           { voice: "m", text: "We have dinner at eight.", tr: { ru: "Мы ужинаем в восемь.", uz: "Biz soat sakkizda kechki ovqat qilamiz." } },
+          { voice: "f2", text: "He works, she plays, and Timur washes the dishes.", tr: { ru: "Он работает, она играет, а Тимур моет посуду.", uz: "U ishlaydi, u o‘ynaydi, Timur esa idish yuvadi." } },
         ],
       },
       {
@@ -382,6 +629,7 @@ export const LESSONS: ELesson[] = [
         tips: [
           { en: "Start with the time: I get up at seven.", ru: "Начните со времени: I get up at seven.", uz: "Vaqtdan boshlang: I get up at seven." },
           { en: "Remember -s with he and she: My mother works…", ru: "Не забудьте -s с he и she: My mother works…", uz: "He va she bilan -s ni unutmang: My mother works…" },
+          { en: "Check the spelling: watches, studies, has.", ru: "Проверьте правописание: watches, studies, has.", uz: "Imloni tekshiring: watches, studies, has." },
         ],
         model: "I get up at seven o'clock and have breakfast with my family. I go to school at eight. After school I do my homework and play football with my friends. My mother works in a hospital. In the evening we have dinner together and I go to bed at ten.",
         modelTr: {
@@ -435,7 +683,7 @@ export const LESSONS: ELesson[] = [
   },
   {
     id: "a1-ps-do", level: "a1", unit: "a1-u3", title: "Present Simple: do and does",
-    mins: 15, skills: ["grammar", "reading", "listening"],
+    mins: 20, skills: ["grammar", "listening", "speaking"],
     goal: {
       en: "You will be able to make negative sentences, ask questions and give short answers in the Present Simple with do and does.",
       ru: "Вы сможете строить отрицательные предложения, задавать вопросы и давать краткие ответы в Present Simple с помощью do и does.",
@@ -497,9 +745,54 @@ export const LESSONS: ELesson[] = [
         pattern: "Do / Does + subject + base verb … ?",
       },
       {
+        t: "explain",
+        head: { en: "Wh-questions, and when NOT to use do", ru: "Специальные вопросы и когда do НЕ нужен", uz: "Wh-savollar va do kerak bo‘lmagan holatlar" },
+        body: {
+          en: "For more information, put a question word before do / does: Where do you live? What time does the shop open? The order is the same as in a yes/no question. But do NOT use do / does with the verb be: Are you a student? She isn't at home. And have becomes have again after does / doesn't: She has a cat → Does she have a cat? She doesn't have a cat.",
+          ru: "Чтобы узнать подробности, поставьте вопросительное слово перед do / does: Where do you live? What time does the shop open? Порядок слов тот же, что в общем вопросе. Но с глаголом be do / does НЕ используется: Are you a student? She isn't at home. А has после does / doesn't снова становится have: She has a cat → Does she have a cat? She doesn't have a cat.",
+          uz: "Batafsil ma’lumot so‘rash uchun so‘roq so‘zi do / does dan oldin qo‘yiladi: Where do you live? What time does the shop open? So‘z tartibi ha/yo‘q savolidagi kabi. Lekin be fe’li bilan do / does ishlatilMAYDI: Are you a student? She isn't at home. Has esa does / doesn't dan keyin yana have bo‘ladi: She has a cat → Does she have a cat? She doesn't have a cat.",
+        },
+        rules: [
+          {
+            en: "Where / What / What time / When + do / does + subject + base verb? Where does Aziz work?",
+            ru: "Where / What / What time / When + do / does + подлежащее + глагол? Where does Aziz work?",
+            uz: "Where / What / What time / When + do / does + ega + fe’l? Where does Aziz work?",
+          },
+          {
+            en: "With be, no do: Is he tired? (NOT Does he be tired?) · I'm not hungry. (NOT I don't am hungry.)",
+            ru: "С be — без do: Is he tired? (НЕ Does he be tired?) · I'm not hungry. (НЕ I don't am hungry.)",
+            uz: "Be bilan do ishlatilmaydi: Is he tired? (Does he be tired? — XATO) · I'm not hungry. (I don't am hungry — XATO.)",
+          },
+          {
+            en: "has → doesn't have / Does … have? (have again after does): He doesn't have a car.",
+            ru: "has → doesn't have / Does … have? (после does снова have): He doesn't have a car.",
+            uz: "has → doesn't have / Does … have? (does dan keyin yana have): He doesn't have a car.",
+          },
+        ],
+        pattern: "Wh-word + do / does + subject + base verb … ?",
+      },
+      {
         t: "examples",
         items: [
           { en: "I don't drink coffee.", tr: { ru: "Я не пью кофе.", uz: "Men qahva ichmayman." }, hl: "don't drink" },
+          { en: "Where do you live? — In Samarkand.", tr: { ru: "Где ты живёшь? — В Самарканде.", uz: "Qayerda yashaysan? — Samarqandda." }, hl: "Where do you live" },
+          {
+            en: "What time does the film start?", tr: { ru: "Во сколько начинается фильм?", uz: "Film soat nechada boshlanadi?" }, hl: "does the film start",
+            note: {
+              en: "Question word + does + subject + base verb.",
+              ru: "Вопросительное слово + does + подлежащее + начальная форма глагола.",
+              uz: "So‘roq so‘zi + does + ega + fe’lning boshlang‘ich shakli.",
+            },
+          },
+          {
+            en: "He doesn't have a car.", tr: { ru: "У него нет машины.", uz: "Uning mashinasi yo‘q." }, hl: "doesn't have",
+            note: {
+              en: "He has a car → He doesn't have a car. After doesn't, has becomes have again.",
+              ru: "He has a car → He doesn't have a car. После doesn't снова have.",
+              uz: "He has a car → He doesn't have a car. Doesn't dan keyin yana have.",
+            },
+          },
+          { en: "Does Madina speak English? — No, she doesn't.", tr: { ru: "Мадина говорит по-английски? — Нет.", uz: "Madina inglizcha gapiradimi? — Yo‘q, gapirmaydi." }, hl: "No, she doesn't" },
           {
             en: "My sister doesn't eat meat.", tr: { ru: "Моя сестра не ест мясо.", uz: "Opam go‘sht yemaydi." }, hl: "doesn't eat",
             note: { en: "doesn't + eat (not eats).", ru: "doesn't + eat (а не eats).", uz: "doesn't + eat (eats emas)." },
@@ -574,6 +867,48 @@ export const LESSONS: ELesson[] = [
             ex: "I don't understand this word.",
             exTr: { ru: "Я не понимаю это слово.", uz: "Men bu so‘zni tushunmayman." },
           },
+          {
+            w: "speak", ipa: "/spiːk/", pos: "verb",
+            def: { en: "to say words; to use a language", ru: "говорить; владеть языком", uz: "gapirmoq; biror tilda so‘zlashmoq" },
+            tr: { ru: "говорить", uz: "gapirmoq" },
+            ex: "Does your grandmother speak Russian?",
+            exTr: { ru: "Твоя бабушка говорит по-русски?", uz: "Buving ruscha gapiradimi?" },
+          },
+          {
+            w: "drink", ipa: "/drɪŋk/", pos: "verb",
+            def: { en: "to take water, tea, milk and so on into your mouth", ru: "пить (воду, чай, молоко и т. д.)", uz: "ichmoq (suv, choy, sut va hokazo)" },
+            tr: { ru: "пить", uz: "ichmoq" },
+            ex: "I don't drink cola.",
+            exTr: { ru: "Я не пью колу.", uz: "Men kola ichmayman." },
+          },
+          {
+            w: "live", ipa: "/lɪv/", pos: "verb",
+            def: { en: "to have your home in a place", ru: "жить, иметь дом где-то", uz: "biror joyda yashamoq" },
+            tr: { ru: "жить", uz: "yashamoq" },
+            ex: "Where do your cousins live?",
+            exTr: { ru: "Где живут твои двоюродные братья?", uz: "Amakivachchalaring qayerda yashashadi?" },
+          },
+          {
+            w: "know", ipa: "/nəʊ/", pos: "verb",
+            def: { en: "to have information in your head", ru: "знать, иметь информацию", uz: "bilmoq, ma’lumotga ega bo‘lmoq" },
+            tr: { ru: "знать", uz: "bilmoq" },
+            ex: "Do you know her phone number?",
+            exTr: { ru: "Ты знаешь её номер телефона?", uz: "Uning telefon raqamini bilasanmi?" },
+          },
+          {
+            w: "fish", ipa: "/fɪʃ/", pos: "noun",
+            def: { en: "an animal that lives in water; also its meat as food", ru: "рыба (животное и еда)", uz: "baliq (suvda yashovchi jonivor va ovqat)" },
+            tr: { ru: "рыба", uz: "baliq" },
+            ex: "My father doesn't eat fish.",
+            exTr: { ru: "Мой папа не ест рыбу.", uz: "Dadam baliq yemaydi." },
+          },
+          {
+            w: "short answer", ipa: "/ʃɔːt ˈɑːnsə/", pos: "phrase",
+            def: { en: "a quick answer with yes / no + subject + do / does", ru: "краткий ответ: yes / no + подлежащее + do / does", uz: "qisqa javob: yes / no + ega + do / does" },
+            tr: { ru: "краткий ответ", uz: "qisqa javob" },
+            ex: "Give a short answer: Yes, I do.",
+            exTr: { ru: "Дайте краткий ответ: Yes, I do.", uz: "Qisqa javob bering: Yes, I do." },
+          },
         ],
       },
       {
@@ -601,6 +936,30 @@ export const LESSONS: ELesson[] = [
               en: "English needs a helper verb for negatives: don't or doesn't before the main verb.",
               ru: "В русском достаточно частицы «не», а в английском нужен вспомогательный глагол: doesn't + глагол.",
               uz: "O‘zbek tilida inkor fe’lga -ma qo‘shimchasi bilan yasaladi, ingliz tilida esa yordamchi fe’l kerak: doesn't + fe’l.",
+            },
+          },
+          {
+            wrong: "Where you live?", right: "Where do you live?",
+            why: {
+              en: "A question with an ordinary verb needs do / does after the question word.",
+              ru: "В русском вопрос можно задать одной интонацией («Где ты живёшь?»), а в английском после вопросительного слова нужен do / does.",
+              uz: "O‘zbek tilida savol -mi yoki so‘roq so‘zi bilan yasaladi, ingliz tilida esa so‘roq so‘zidan keyin do / does kerak.",
+            },
+          },
+          {
+            wrong: "She don't like tea.", right: "She doesn't like tea.",
+            why: {
+              en: "With he, she and it, use doesn't, not don't.",
+              ru: "С he, she, it нужно doesn't, а не don't.",
+              uz: "He, she, it bilan don't emas, doesn't ishlatiladi.",
+            },
+          },
+          {
+            wrong: "Do you are a student?", right: "Are you a student?",
+            why: {
+              en: "Do not use do / does with the verb be. Just move am / is / are to the front.",
+              ru: "С глаголом be do / does не используется. Просто поставьте am / is / are в начало.",
+              uz: "Be fe’li bilan do / does ishlatilmaydi. am / is / are ni gap boshiga qo‘yish kifoya.",
             },
           },
         ],
@@ -780,6 +1139,173 @@ export const LESSONS: ELesson[] = [
         },
       },
       {
+        t: "ex",
+        ex: {
+          id: "a1-ps-do-e9", kind: "fill",
+          instr: { en: "Write Do or Does.", ru: "Напишите Do или Does.", uz: "Do yoki Does ni yozing." },
+          prompt: "___ your cousins play chess? — Yes, they do.",
+          answer: ["Do"],
+          tr: { ru: "Твои двоюродные братья играют в шахматы? — Да, играют.", uz: "Amakivachchalaring shaxmat o‘ynashadimi? — Ha, o‘ynashadi." },
+          hint: {
+            en: "your cousins = they.",
+            ru: "your cousins = they (они).",
+            uz: "your cousins = they (ular).",
+          },
+          why: {
+            en: "your cousins = they, so the question starts with Do: Do your cousins play chess?",
+            ru: "your cousins = they, поэтому вопрос начинается с Do: Do your cousins play chess?",
+            uz: "your cousins = they, shuning uchun savol Do bilan boshlanadi: Do your cousins play chess?",
+          },
+        },
+      },
+      {
+        t: "ex",
+        ex: {
+          id: "a1-ps-do-e10", kind: "fill",
+          instr: { en: "Write do or does.", ru: "Напишите do или does.", uz: "do yoki does ni yozing." },
+          prompt: "Where ___ your grandmother live? — In Bukhara.",
+          answer: ["does"],
+          tr: { ru: "Где живёт твоя бабушка? — В Бухаре.", uz: "Buving qayerda yashaydi? — Buxoroda." },
+          hint: {
+            en: "your grandmother = she.",
+            ru: "your grandmother = she (она).",
+            uz: "your grandmother = she (u).",
+          },
+          why: {
+            en: "Question word + does + she + base verb: Where does your grandmother live?",
+            ru: "Вопросительное слово + does + she + начальная форма: Where does your grandmother live?",
+            uz: "So‘roq so‘zi + does + she + boshlang‘ich shakl: Where does your grandmother live?",
+          },
+        },
+      },
+      {
+        t: "ex",
+        ex: {
+          id: "a1-ps-do-e11", kind: "mc",
+          instr: { en: "Choose the correct short answer.", ru: "Выберите правильный краткий ответ.", uz: "To‘g‘ri qisqa javobni tanlang." },
+          prompt: "Does your brother like football? — Yes, ___",
+          options: ["he likes.", "he does.", "he do.", "he is."], answer: 1,
+          wrong: {
+            0: {
+              en: "In a short answer we don't repeat the main verb.",
+              ru: "В кратком ответе основной глагол не повторяется.",
+              uz: "Qisqa javobda asosiy fe’l takrorlanmaydi.",
+            },
+            3: {
+              en: "The question has does, so the answer has does, not is.",
+              ru: "В вопросе does, значит и в ответе does, а не is.",
+              uz: "Savolda does bor, demak javobda ham is emas, does bo‘ladi.",
+            },
+          },
+          hint: {
+            en: "Answer with the same helper verb as the question.",
+            ru: "Отвечайте тем же вспомогательным глаголом, что в вопросе.",
+            uz: "Savoldagi yordamchi fe’l bilan javob bering.",
+          },
+          why: {
+            en: "Does …? → Yes, he does. / No, he doesn't.",
+            ru: "Does …? → Yes, he does. / No, he doesn't. Вспомогательный глагол повторяется.",
+            uz: "Does …? → Yes, he does. / No, he doesn't. Yordamchi fe’l takrorlanadi.",
+          },
+        },
+      },
+      {
+        t: "ex",
+        ex: {
+          id: "a1-ps-do-e12", kind: "order", instr: ORDER_Q,
+          words: ["Where", "does", "your", "sister", "work?"], extra: ["works"],
+          tr: { ru: "Где работает твоя сестра?", uz: "Opang qayerda ishlaydi?" },
+          hint: {
+            en: "Question word + does + subject + base verb. One word is extra.",
+            ru: "Вопросительное слово + does + подлежащее + глагол. Одно слово лишнее.",
+            uz: "So‘roq so‘zi + does + ega + fe’l. Bitta so‘z ortiqcha.",
+          },
+          why: {
+            en: "Where does your sister work? After does the verb has no -s, so works is extra.",
+            ru: "Where does your sister work? После does глагол без -s, поэтому works лишнее.",
+            uz: "Where does your sister work? Does dan keyin fe’l -s siz, shuning uchun works ortiqcha.",
+          },
+        },
+      },
+      {
+        t: "ex",
+        ex: {
+          id: "a1-ps-do-e13", kind: "fix", instr: FIX,
+          sentence: "Dilnoza doesn't has a bike.", at: 2, answer: ["have"],
+          hint: {
+            en: "What happens to has after doesn't?",
+            ru: "Что происходит с has после doesn't?",
+            uz: "Doesn't dan keyin has ga nima bo‘ladi?",
+          },
+          why: {
+            en: "After doesn't, use the base verb have: Dilnoza doesn't have a bike.",
+            ru: "После doesn't — начальная форма have: Dilnoza doesn't have a bike.",
+            uz: "Doesn't dan keyin boshlang‘ich shakl have keladi: Dilnoza doesn't have a bike.",
+          },
+        },
+      },
+      {
+        t: "ex",
+        ex: {
+          id: "a1-ps-do-e14", kind: "fix", instr: FIX,
+          sentence: "Do Timur play chess on Fridays?", at: 0, answer: ["Does"],
+          hint: {
+            en: "Timur = he. Which helper verb goes with he?",
+            ru: "Timur = he. Какой вспомогательный глагол нужен с he?",
+            uz: "Timur = he. He bilan qaysi yordamchi fe’l ishlatiladi?",
+          },
+          why: {
+            en: "Timur = he, so the question starts with Does: Does Timur play chess on Fridays?",
+            ru: "Timur = he, поэтому вопрос начинается с Does: Does Timur play chess on Fridays?",
+            uz: "Timur = he, shuning uchun savol Does bilan boshlanadi: Does Timur play chess on Fridays?",
+          },
+        },
+      },
+      {
+        t: "ex",
+        ex: {
+          id: "a1-ps-do-e15", kind: "listen", instr: LISTEN,
+          say: "Does your dad work at the weekend? No, he doesn't. He works from Monday to Friday.",
+          prompt: "Does the dad work on Saturday?",
+          options: ["Yes, he does.", "No, he doesn't.", "Yes, he works."], answer: 1,
+          wrong: {
+            2: {
+              en: "A short answer uses does / doesn't, not the main verb. And listen again: he doesn't work at the weekend.",
+              ru: "В кратком ответе — does / doesn't, а не основной глагол. И послушайте ещё раз: в выходные он не работает.",
+              uz: "Qisqa javobda asosiy fe’l emas, does / doesn't ishlatiladi. Yana tinglang: dam olish kunlari u ishlamaydi.",
+            },
+          },
+          hint: {
+            en: "Saturday is part of the weekend.",
+            ru: "Суббота — это часть выходных.",
+            uz: "Shanba — dam olish kunlaridan biri.",
+          },
+          why: {
+            en: "He works from Monday to Friday, so he doesn't work on Saturday: No, he doesn't.",
+            ru: "Он работает с понедельника по пятницу, значит, в субботу не работает: No, he doesn't.",
+            uz: "U dushanbadan jumagacha ishlaydi, demak shanba kuni ishlamaydi: No, he doesn't.",
+          },
+        },
+      },
+      {
+        t: "ex",
+        ex: {
+          id: "a1-ps-do-e16", kind: "order", instr: ORDER,
+          words: ["My", "grandfather", "doesn't", "drink", "coffee."], extra: ["drinks"],
+          tr: { ru: "Мой дедушка не пьёт кофе.", uz: "Bobom qahva ichmaydi." },
+          hint: {
+            en: "Subject + doesn't + base verb. One word is extra.",
+            ru: "Подлежащее + doesn't + начальная форма глагола. Одно слово лишнее.",
+            uz: "Ega + doesn't + boshlang‘ich shakl. Bitta so‘z ortiqcha.",
+          },
+          why: {
+            en: "My grandfather doesn't drink coffee. Never doesn't drinks: the -s is already in doesn't.",
+            ru: "My grandfather doesn't drink coffee. Никогда не doesn't drinks: -s уже есть в doesn't.",
+            uz: "My grandfather doesn't drink coffee. Hech qachon doesn't drinks emas: -s allaqachon doesn't ichida.",
+          },
+        },
+      },
+      {
         t: "dialog",
         lines: [
           { who: "Dina", voice: "f", text: "Do you like tea, Olim?", tr: { ru: "Тебе нравится чай, Олим?", uz: "Olim, senga choy yoqadimi?" } },
@@ -800,6 +1326,8 @@ export const LESSONS: ELesson[] = [
           { who: "B", voice: "f", text: "Yes, I do. I get up at six.", tr: { ru: "Да. Я встаю в шесть.", uz: "Ha. Men oltida turaman." } },
           { who: "A", voice: "m", text: "Does your friend play football?", tr: { ru: "Твой друг играет в футбол?", uz: "Do‘sting futbol o‘ynaydimi?" } },
           { who: "B", voice: "f", text: "No, he doesn't. He plays tennis.", tr: { ru: "Нет. Он играет в теннис.", uz: "Yo‘q. U tennis o‘ynaydi." } },
+          { who: "A", voice: "m", text: "Where do you live?", tr: { ru: "Где ты живёшь?", uz: "Qayerda yashaysan?" } },
+          { who: "B", voice: "f", text: "I live in Tashkent, near the park.", tr: { ru: "Я живу в Ташкенте, рядом с парком.", uz: "Men Toshkentda, park yonida yashayman." } },
         ],
       },
       {
@@ -812,6 +1340,7 @@ export const LESSONS: ELesson[] = [
         tips: [
           { en: "don't with I/you/we/they, doesn't with he/she/it.", ru: "don't с I/you/we/they, doesn't с he/she/it.", uz: "I/you/we/they bilan don't, he/she/it bilan doesn't." },
           { en: "After don't, doesn't, do and does the verb has no -s.", ru: "После don't, doesn't, do и does глагол без -s.", uz: "don't, doesn't, do va does dan keyin fe’l -s siz keladi." },
+          { en: "You can also ask a wh-question: Where do you…? What time does she…?", ru: "Можно задать и специальный вопрос: Where do you…? What time does she…?", uz: "Wh-savol ham berishingiz mumkin: Where do you…? What time does she…?" },
         ],
         model: "I don't drink coffee in the evening. My brother doesn't like fish. Do you watch films at the weekend? Does your sister study English? Yes, she does — she studies every day.",
         modelTr: {
