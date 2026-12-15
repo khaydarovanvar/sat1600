@@ -1398,4 +1398,756 @@ export const LESSONS: ELesson[] = [
       },
     ],
   },
+  {
+    id: "prea1-th-sound", level: "prea1", unit: "prea1-u7", title: "Sounds: th in this and three",
+    mins: 15, skills: ["pronunciation", "listening"],
+    goal: {
+      en: "You will be able to hear and say the two th sounds: /θ/ in three and thank, /ð/ in this and mother — and not mix them up with s, z, t or d.",
+      ru: "Вы научитесь слышать и произносить два звука th: /θ/ в three и thank, /ð/ в this и mother — и не путать их с s, z, t или d.",
+      uz: "Siz ikki xil th tovushini eshitish va talaffuz qilishni o‘rganasiz: three va thank dagi /θ/, this va mother dagi /ð/ — va ularni s, z, t yoki d bilan adashtirmaysiz.",
+    },
+    blocks: [
+      {
+        t: "explain",
+        head: { en: "Two th sounds", ru: "Два звука th", uz: "Ikki xil th tovushi" },
+        body: {
+          en: "Russian and Uzbek have no th sound, so this sound is new for you. Put the tip of your tongue between your teeth and blow air. With no voice, you get /θ/: three, thank, think. Add your voice (a buzz), and you get /ð/: this, that, mother. Touch your throat: for /ð/ you feel it move, for /θ/ you don't.",
+          ru: "В русском и узбекском языках звука th нет, поэтому он для вас новый. Положите кончик языка между зубами (он чуть-чуть виден) и выдыхайте воздух. Без голоса получится глухой звук /θ/: three, thank, think. Добавьте голос (жужжание) — получится звонкий /ð/: this, that, mother. Приложите руку к горлу: на /ð/ горло вибрирует, на /θ/ — нет. Проверьте себя в зеркале: язык должен быть виден.",
+          uz: "O‘zbek va rus tillarida th tovushi yo‘q, shuning uchun u siz uchun yangi. Til uchini tishlaringiz orasiga qo‘ying (u biroz ko‘rinib turadi) va havo chiqaring. Ovozsiz aytsangiz, jarangsiz /θ/ hosil bo‘ladi: three, thank, think. Ovoz qo‘shsangiz (g‘uvillash), jarangli /ð/ chiqadi: this, that, mother. Qo‘lingizni tomog‘ingizga qo‘ying: /ð/ da tomoq titraydi, /θ/ da titramaydi. Ko‘zguda tekshiring: til ko‘rinib turishi kerak.",
+        },
+        rules: [
+          { en: "/θ/ = tongue between teeth + air, no voice: three /θriː/, thank /θæŋk/, think /θɪŋk/.", ru: "/θ/ = язык между зубами + воздух, без голоса (глухой): three /θriː/, thank /θæŋk/, think /θɪŋk/.", uz: "/θ/ = til tishlar orasida + havo, ovozsiz (jarangsiz): three /θriː/, thank /θæŋk/, think /θɪŋk/." },
+          { en: "/ð/ = tongue between teeth + voice: this /ðɪs/, they /ðeɪ/, mother /ˈmʌð.ə/.", ru: "/ð/ = язык между зубами + голос (звонкий): this /ðɪs/, they /ðeɪ/, mother /ˈmʌð.ə/.", uz: "/ð/ = til tishlar orasida + ovoz (jarangli): this /ðɪs/, they /ðeɪ/, mother /ˈmʌð.ə/." },
+          { en: "Small words (the, this, that, they, there, with) and mother, father, brother have /ð/. Most other th words have /θ/.", ru: "Маленькие служебные слова (the, this, that, they, there, with) и mother, father, brother — со звонким /ð/. Большинство остальных слов с th — с глухим /θ/.", uz: "Kichik yordamchi so‘zlar (the, this, that, they, there, with) va mother, father, brother — jarangli /ð/ bilan. Qolgan th li so‘zlarning ko‘pchiligi — jarangsiz /θ/ bilan." },
+        ],
+        pattern: "/θ/ = air, no voice · /ð/ = air + voice",
+      },
+      {
+        t: "explain",
+        head: { en: "Don't change the word!", ru: "Не меняйте слово!", uz: "So‘zni o‘zgartirib qo‘ymang!" },
+        body: {
+          en: "Many learners say s, z, t, d or f instead of th. But then the listener hears a different word! think becomes sink, three becomes tree, mouth becomes mouse. Say these pairs slowly and feel the difference.",
+          ru: "Многие вместо th говорят с, з, т, д или ф. Но тогда собеседник слышит другое слово! think (думать) превращается в sink (раковина, тонуть), three (три) — в tree (дерево), mouth (рот) — в mouse (мышь). Произнесите эти пары медленно и почувствуйте разницу: для th язык ВПЕРЕДИ, между зубами; для s и t — за зубами.",
+          uz: "Ko‘pchilik th o‘rniga s, z, t, d yoki f deydi. Lekin unda tinglovchi boshqa so‘zni eshitadi! think (o‘ylamoq) sink (cho‘kmoq) ga, three (uch) tree (daraxt) ga, mouth (og‘iz) mouse (sichqon) ga aylanadi. Bu juftliklarni sekin aytib, farqini his qiling: th da til OLDINDA, tishlar orasida; s va t da esa tishlar orqasida.",
+        },
+        rules: [
+          { en: "think /θɪŋk/ ≠ sink /sɪŋk/ · thank /θæŋk/ ≠ tank /tæŋk/", ru: "think /θɪŋk/ (думать) ≠ sink /sɪŋk/ (тонуть) · thank /θæŋk/ (благодарить) ≠ tank /tæŋk/ (танк, бак)", uz: "think /θɪŋk/ (o‘ylamoq) ≠ sink /sɪŋk/ (cho‘kmoq) · thank /θæŋk/ (rahmat aytmoq) ≠ tank /tæŋk/ (tank)" },
+          { en: "three /θriː/ ≠ tree /triː/ · mouth /maʊθ/ ≠ mouse /maʊs/", ru: "three /θriː/ (три) ≠ tree /triː/ (дерево) · mouth /maʊθ/ (рот) ≠ mouse /maʊs/ (мышь)", uz: "three /θriː/ (uch) ≠ tree /triː/ (daraxt) · mouth /maʊθ/ (og‘iz) ≠ mouse /maʊs/ (sichqon)" },
+          { en: "they /ðeɪ/ ≠ day /deɪ/ · this /ðɪs/ — not “zis” or “dis”", ru: "they /ðeɪ/ (они) ≠ day /deɪ/ (день) · this /ðɪs/ — не «зис» и не «дис»", uz: "they /ðeɪ/ (ular) ≠ day /deɪ/ (kun) · this /ðɪs/ — «zis» ham emas, «dis» ham emas" },
+        ],
+      },
+      {
+        t: "examples",
+        items: [
+          {
+            en: "Thank you very much.", hl: "Thank", tr: { ru: "Большое спасибо.", uz: "Katta rahmat." },
+            note: { en: "/θ/: tongue out, air, no voice. Not “sank you”.", ru: "/θ/: язык между зубами, воздух, без голоса. Не «сэнк ю».", uz: "/θ/: til tishlar orasida, havo, ovozsiz. «senk yu» emas." },
+          },
+          { en: "I have three pens.", hl: "three", tr: { ru: "У меня три ручки.", uz: "Menda uchta ruchka bor." } },
+          { en: "I think it's Thursday.", hl: "think", tr: { ru: "Думаю, сегодня четверг.", uz: "Menimcha, bugun payshanba." } },
+          {
+            en: "This is my mother.", hl: "This", tr: { ru: "Это моя мама.", uz: "Bu mening onam." },
+            note: { en: "/ð/ twice: this and mother. Use your voice.", ru: "Два раза звонкий /ð/: this и mother. Включайте голос.", uz: "Ikki marta jarangli /ð/: this va mother. Ovoz qo‘shing." },
+          },
+          { en: "That is my father.", hl: "father", tr: { ru: "Это мой папа.", uz: "Ana u mening dadam." } },
+          { en: "They are in the classroom.", hl: "They", tr: { ru: "Они в классе.", uz: "Ular sinfda." } },
+          { en: "My brother is thirty.", hl: "thirty", tr: { ru: "Моему брату тридцать лет.", uz: "Akam o‘ttiz yoshda." } },
+          { en: "Open your mouth, please.", hl: "mouth", tr: { ru: "Откройте рот, пожалуйста.", uz: "Iltimos, og‘zingizni oching." } },
+          {
+            en: "There are three trees in the garden.", hl: "three trees", tr: { ru: "В саду три дерева.", uz: "Bog‘da uchta daraxt bor." },
+            note: { en: "three /θriː/ — tongue out; trees /triːz/ — tongue in.", ru: "three /θriː/ — язык между зубами; trees /triːz/ — язык за зубами.", uz: "three /θriː/ — til tishlar orasida; trees /triːz/ — til tishlar orqasida." },
+          },
+          { en: "Come with me.", hl: "with", tr: { ru: "Пойдём со мной.", uz: "Men bilan yur." } },
+        ],
+      },
+      {
+        t: "vocab",
+        words: [
+          { w: "three", ipa: "/θriː/", pos: "number", def: { en: "the number 3", ru: "Число 3. Звук /θ/, не путайте с tree — дерево.", uz: "3 raqami. /θ/ tovushi, tree — daraxt bilan adashtirmang." }, tr: { ru: "три", uz: "uch" }, ex: "I have three sisters.", exTr: { ru: "У меня три сестры.", uz: "Mening uchta opa-singlim bor." } },
+          { w: "thank", ipa: "/θæŋk/", pos: "verb", def: { en: "say you are happy for help", ru: "Благодарить. Звук /θ/, не «сэнк».", uz: "Rahmat aytmoq. /θ/ tovushi, «senk» emas." }, tr: { ru: "благодарить", uz: "rahmat aytmoq" }, ex: "Thank you, teacher!", exTr: { ru: "Спасибо, учитель!", uz: "Rahmat, ustoz!" } },
+          { w: "think", ipa: "/θɪŋk/", pos: "verb", def: { en: "use your head; have an idea", ru: "Думать. Звук /θ/; sink /sɪŋk/ — совсем другое слово.", uz: "O‘ylamoq. /θ/ tovushi; sink /sɪŋk/ — butunlay boshqa so‘z." }, tr: { ru: "думать", uz: "o‘ylamoq" }, ex: "I think you are right.", exTr: { ru: "Я думаю, ты прав.", uz: "Menimcha, sen haqsan." } },
+          { w: "thing", ipa: "/θɪŋ/", pos: "noun", def: { en: "an object", ru: "Вещь, предмет. Звук /θ/.", uz: "Narsa, buyum. /θ/ tovushi." }, tr: { ru: "вещь", uz: "narsa" }, ex: "What is this thing?", exTr: { ru: "Что это за вещь?", uz: "Bu qanaqa narsa?" } },
+          { w: "Thursday", ipa: "/ˈθɜːz.deɪ/", pos: "noun", def: { en: "the day after Wednesday", ru: "Четверг. Звук /θ/, не путайте с Tuesday — вторник.", uz: "Payshanba. /θ/ tovushi, Tuesday — seshanba bilan adashtirmang." }, tr: { ru: "четверг", uz: "payshanba" }, ex: "We have English on Thursday.", exTr: { ru: "У нас английский в четверг.", uz: "Bizda payshanba kuni ingliz tili bor." } },
+          { w: "mouth", ipa: "/maʊθ/", pos: "noun", def: { en: "you eat and speak with it", ru: "Рот. Звук /θ/ в конце; mouse /maʊs/ — мышь.", uz: "Og‘iz. Oxirida /θ/; mouse /maʊs/ — sichqon." }, tr: { ru: "рот", uz: "og‘iz" }, ex: "Close your mouth when you eat.", exTr: { ru: "Закрывай рот, когда ешь.", uz: "Ovqatlanayotganda og‘zingni yop." } },
+          { w: "this", ipa: "/ðɪs/", pos: "determiner", def: { en: "the thing near me", ru: "Это, этот (близко). Звонкий /ð/, не «зис».", uz: "Bu (yaqindagi). Jarangli /ð/, «zis» emas." }, tr: { ru: "это, этот", uz: "bu" }, ex: "This is my desk.", exTr: { ru: "Это моя парта.", uz: "Bu mening partam." } },
+          { w: "that", ipa: "/ðæt/", pos: "determiner", def: { en: "the thing far from me", ru: "То, тот (далеко). Звонкий /ð/.", uz: "U, ana u (uzoqdagi). Jarangli /ð/." }, tr: { ru: "то, тот", uz: "u, ana u" }, ex: "That is the board.", exTr: { ru: "Вон там доска.", uz: "Ana u doska." } },
+          { w: "they", ipa: "/ðeɪ/", pos: "pronoun", def: { en: "more than one person or thing", ru: "Они. Звонкий /ð/; day /deɪ/ — день.", uz: "Ular. Jarangli /ð/; day /deɪ/ — kun." }, tr: { ru: "они", uz: "ular" }, ex: "They are my friends.", exTr: { ru: "Они мои друзья.", uz: "Ular mening do‘stlarim." } },
+          { w: "mother", ipa: "/ˈmʌð.ə/", pos: "noun", def: { en: "your mum", ru: "Мама, мать. В середине звонкий /ð/, не d.", uz: "Ona. O‘rtasida jarangli /ð/, d emas." }, tr: { ru: "мама", uz: "ona" }, ex: "My mother is a doctor.", exTr: { ru: "Моя мама врач.", uz: "Onam shifokor." } },
+          { w: "brother", ipa: "/ˈbrʌð.ə/", pos: "noun", def: { en: "a boy in your family", ru: "Брат. Звонкий /ð/.", uz: "Aka yoki uka. Jarangli /ð/." }, tr: { ru: "брат", uz: "aka, uka" }, ex: "My brother is three.", exTr: { ru: "Моему брату три года.", uz: "Ukam uch yoshda." } },
+          { w: "with", ipa: "/wɪð/", pos: "preposition", def: { en: "together with someone", ru: "С (вместе с кем-то). На конце звонкий /ð/.", uz: "Bilan (kim bilandir birga). Oxirida jarangli /ð/." }, tr: { ru: "с", uz: "bilan" }, ex: "I live with my parents.", exTr: { ru: "Я живу с родителями.", uz: "Men ota-onam bilan yashayman." } },
+          { w: "tree", ipa: "/triː/", pos: "noun", def: { en: "a big plant with leaves", ru: "Дерево. Звук t — язык за зубами. Сравните: three — три.", uz: "Daraxt. t tovushi — til tishlar orqasida. Solishtiring: three — uch." }, tr: { ru: "дерево", uz: "daraxt" }, ex: "There is a tree near my house.", exTr: { ru: "Возле моего дома есть дерево.", uz: "Uyim yonida daraxt bor." } },
+        ],
+      },
+      {
+        t: "listen", title: "My family photo",
+        intro: {
+          en: "Dilnoza shows a photo of her family. Listen for the th sounds: /θ/ in three, /ð/ in this.",
+          ru: "Дильноза показывает фото своей семьи. Слушайте звуки th: /θ/ в three и /ð/ в this.",
+          uz: "Dilnoza oilasining suratini ko‘rsatyapti. th tovushlariga quloq soling: three dagi /θ/ va this dagi /ð/.",
+        },
+        lines: [
+          { who: "Dilnoza", voice: "f", text: "Hello! This is a photo of my family.", tr: { ru: "Привет! Это фото моей семьи.", uz: "Salom! Bu mening oilamning surati." } },
+          { who: "Dilnoza", voice: "f", text: "This is my mother, and that is my father.", tr: { ru: "Это моя мама, а это мой папа.", uz: "Bu onam, ana u esa dadam." } },
+          { who: "Dilnoza", voice: "f", text: "My father is thirty-three.", tr: { ru: "Моему папе тридцать три года.", uz: "Dadam o‘ttiz uch yoshda." } },
+          { who: "Dilnoza", voice: "f", text: "This is my brother, Timur. He is three.", tr: { ru: "Это мой брат Тимур. Ему три года.", uz: "Bu ukam Temur. U uch yoshda." } },
+          { who: "Dilnoza", voice: "f", text: "We have three cats, too!", tr: { ru: "А ещё у нас три кошки!", uz: "Bizda uchta mushuk ham bor!" } },
+          { who: "Dilnoza", voice: "f", text: "On Thursdays we go to my grandmother's house.", tr: { ru: "По четвергам мы ездим к бабушке.", uz: "Payshanba kunlari buvimnikiga boramiz." } },
+          { who: "Dilnoza", voice: "f", text: "Thank you for listening!", tr: { ru: "Спасибо, что послушали!", uz: "Tinglaganingiz uchun rahmat!" } },
+        ],
+      },
+      {
+        t: "mistakes",
+        items: [
+          {
+            wrong: "I sink so.", right: "I think so.",
+            why: { en: "sink is a different word. For think, put your tongue between your teeth: /θɪŋk/.", ru: "sink — другое слово («тонуть»). Для think язык между зубами: /θɪŋk/.", uz: "sink — boshqa so‘z («cho‘kmoq»). think uchun til tishlar orasida: /θɪŋk/." },
+          },
+          {
+            wrong: "I have tree pens.", right: "I have three pens.",
+            why: { en: "tree is a plant! The number is three /θriː/.", ru: "tree — это дерево! Число — three /θriː/, язык между зубами.", uz: "tree — bu daraxt! Raqam — three /θriː/, til tishlar orasida." },
+          },
+          {
+            wrong: "Zis is my bag.", right: "This is my bag.",
+            why: { en: "Don't say z or d. /ð/ is tongue between teeth with voice.", ru: "Не «зис» и не «дис». /ð/ — язык между зубами плюс голос.", uz: "«zis» ham, «dis» ham emas. /ð/ — til tishlar orasida va ovoz bilan." },
+          },
+          {
+            wrong: "Sank you!", right: "Thank you!",
+            why: { en: "Thank starts with /θ/, not s.", ru: "Thank начинается с /θ/, а не с с: язык вперёд, воздух, без голоса.", uz: "Thank s bilan emas, /θ/ bilan boshlanadi: til oldinga, havo, ovozsiz." },
+          },
+          {
+            wrong: "My moder is a teacher.", right: "My mother is a teacher.",
+            why: { en: "mother has /ð/ in the middle, not d.", ru: "В mother в середине звонкий /ð/, а не д — как в русском «мама/мать» привычно.", uz: "mother o‘rtasida d emas, jarangli /ð/ bor." },
+          },
+        ],
+      },
+      {
+        t: "ex", ex: {
+          id: "prea1-th-sound-e1", kind: "mc",
+          instr: { en: "Choose the word with /θ/ (air, no voice).", ru: "Выберите слово с глухим /θ/ (воздух, без голоса).", uz: "Jarangsiz /θ/ li so‘zni tanlang (havo, ovozsiz)." },
+          prompt: "Which word has /θ/?",
+          options: ["three", "this", "mother"], answer: 0,
+          hint: { en: "Numbers with th have /θ/.", ru: "В числах с th — глухой /θ/.", uz: "th li raqamlarda — jarangsiz /θ/." },
+          why: { en: "three /θriː/. this and mother have the voiced /ð/.", ru: "three /θriː/ — глухой. this и mother — со звонким /ð/.", uz: "three /θriː/ — jarangsiz. this va mother — jarangli /ð/ bilan." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "prea1-th-sound-e2", kind: "mc",
+          instr: { en: "Choose the word with /ð/ (air + voice).", ru: "Выберите слово со звонким /ð/ (воздух + голос).", uz: "Jarangli /ð/ li so‘zni tanlang (havo + ovoz)." },
+          prompt: "Which word has /ð/?",
+          options: ["thank", "they", "think"], answer: 1,
+          hint: { en: "Small words like the, this, they have /ð/.", ru: "Маленькие слова (the, this, they) — со звонким /ð/.", uz: "Kichik so‘zlar (the, this, they) — jarangli /ð/ bilan." },
+          why: { en: "they /ðeɪ/ is voiced. thank and think have /θ/.", ru: "they /ðeɪ/ — звонкий. thank и think — с глухим /θ/.", uz: "they /ðeɪ/ — jarangli. thank va think — jarangsiz /θ/ bilan." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "prea1-th-sound-e3", kind: "listen",
+          instr: { en: "Listen. Which word do you hear?", ru: "Послушайте. Какое слово вы слышите?", uz: "Tinglang. Qaysi so‘zni eshityapsiz?" },
+          say: "three", prompt: "Which word?",
+          options: ["three", "tree"], answer: 0,
+          hint: { en: "Is there air before the r?", ru: "Слышен ли воздух перед r?", uz: "r dan oldin havo eshitiladimi?" },
+          why: { en: "three /θriː/ — soft air sound, tongue between teeth.", ru: "three /θriː/ — мягкий звук воздуха, язык между зубами.", uz: "three /θriː/ — yumshoq havo tovushi, til tishlar orasida." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "prea1-th-sound-e4", kind: "listen",
+          instr: { en: "Listen. Which word do you hear?", ru: "Послушайте. Какое слово вы слышите?", uz: "Tinglang. Qaysi so‘zni eshityapsiz?" },
+          say: "tree", prompt: "Which word?",
+          options: ["three", "tree"], answer: 1,
+          hint: { en: "Is it a short, hard t?", ru: "Слышен короткий твёрдый t?", uz: "Qisqa, qattiq t eshitiladimi?" },
+          why: { en: "tree /triː/ — a hard t, tongue behind the teeth.", ru: "tree /triː/ — твёрдый t, язык за зубами.", uz: "tree /triː/ — qattiq t, til tishlar orqasida." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "prea1-th-sound-e5", kind: "listen",
+          instr: { en: "Listen. Which word do you hear?", ru: "Послушайте. Какое слово вы слышите?", uz: "Tinglang. Qaysi so‘zni eshityapsiz?" },
+          say: "sink", prompt: "Which word?",
+          options: ["think", "sink"], answer: 1,
+          hint: { en: "A sharp s, like a snake: sss.", ru: "Резкий с, как у змеи: ссс.", uz: "Ilonnikidek o‘tkir s: sss." },
+          why: { en: "sink /sɪŋk/ — a clear s. think has a soft /θ/.", ru: "sink /sɪŋk/ — чёткий с. В think — мягкий /θ/.", uz: "sink /sɪŋk/ — aniq s. think da — yumshoq /θ/." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "prea1-th-sound-e6", kind: "listen",
+          instr: { en: "Listen. Which word do you hear?", ru: "Послушайте. Какое слово вы слышите?", uz: "Tinglang. Qaysi so‘zni eshityapsiz?" },
+          say: "mouth", prompt: "Which word?",
+          options: ["mouth", "mouse"], answer: 0,
+          hint: { en: "Listen to the end of the word.", ru: "Слушайте конец слова.", uz: "So‘zning oxiriga quloq soling." },
+          why: { en: "mouth /maʊθ/ ends in a soft /θ/. mouse ends in s.", ru: "mouth /maʊθ/ заканчивается мягким /θ/, mouse — звуком s.", uz: "mouth /maʊθ/ yumshoq /θ/ bilan, mouse esa s bilan tugaydi." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "prea1-th-sound-e7", kind: "match",
+          instr: { en: "Match the word with its meaning. Be careful with the pairs!", ru: "Соедините слово с переводом. Осторожно с парами!", uz: "So‘zni tarjimasi bilan moslang. Juftliklarga ehtiyot bo‘ling!" },
+          pairs: [
+            { en: "think", m: { en: "use your head", ru: "думать", uz: "o‘ylamoq" } },
+            { en: "sink", m: { en: "go down under water", ru: "тонуть", uz: "cho‘kmoq" } },
+            { en: "three", m: { en: "the number 3", ru: "три", uz: "uch" } },
+            { en: "tree", m: { en: "a big plant", ru: "дерево", uz: "daraxt" } },
+            { en: "mouth", m: { en: "you eat with it", ru: "рот", uz: "og‘iz" } },
+            { en: "mouse", m: { en: "a small animal", ru: "мышь", uz: "sichqon" } },
+          ],
+          hint: { en: "th words: think, three, mouth.", ru: "Слова с th: think, three, mouth.", uz: "th li so‘zlar: think, three, mouth." },
+          why: { en: "One sound changes the meaning: think/sink, three/tree, mouth/mouse.", ru: "Один звук меняет смысл: think/sink (думать/тонуть), three/tree (три/дерево), mouth/mouse (рот/мышь).", uz: "Bitta tovush ma’noni o‘zgartiradi: think/sink (o‘ylamoq/cho‘kmoq), three/tree (uch/daraxt), mouth/mouse (og‘iz/sichqon)." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "prea1-th-sound-e8", kind: "multi",
+          instr: { en: "Choose all the words with the voiced /ð/.", ru: "Выберите все слова со звонким /ð/.", uz: "Jarangli /ð/ li barcha so‘zlarni tanlang." },
+          prompt: "Which words have /ð/ (air + voice)?",
+          options: ["this", "three", "mother", "thank", "they"], answer: [0, 2, 4],
+          hint: { en: "Touch your throat. Does it move?", ru: "Приложите руку к горлу. Вибрирует?", uz: "Qo‘lingizni tomog‘ingizga qo‘ying. Titrayaptimi?" },
+          why: { en: "this, mother, they — /ð/. three, thank — /θ/.", ru: "this, mother, they — звонкий /ð/. three, thank — глухой /θ/.", uz: "this, mother, they — jarangli /ð/. three, thank — jarangsiz /θ/." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "prea1-th-sound-e9", kind: "fill",
+          instr: { en: "Write the missing th word.", ru: "Впишите пропущенное слово с th.", uz: "Tushirib qoldirilgan th li so‘zni yozing." },
+          prompt: "___ you very much!", answer: ["Thank"],
+          tr: { ru: "Большое спасибо!", uz: "Katta rahmat!" },
+          hint: { en: "спасибо / rahmat", ru: "спасибо", uz: "rahmat" },
+          why: { en: "Thank you — starts with /θ/.", ru: "Thank you — начинается с глухого /θ/.", uz: "Thank you — jarangsiz /θ/ bilan boshlanadi." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "prea1-th-sound-e10", kind: "fill",
+          instr: { en: "Write the missing number.", ru: "Впишите пропущенное число словом.", uz: "Tushirib qoldirilgan raqamni so‘z bilan yozing." },
+          prompt: "One, two, ___, four, five.", answer: ["three"],
+          tr: { ru: "Один, два, три, четыре, пять.", uz: "Bir, ikki, uch, to‘rt, besh." },
+          hint: { en: "The number 3.", ru: "Число 3.", uz: "3 raqami." },
+          why: { en: "three /θriː/ — not tree!", ru: "three /θriː/ — не tree (дерево)!", uz: "three /θriː/ — tree (daraxt) emas!" },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "prea1-th-sound-e11", kind: "listen", instr: LISTEN,
+          say: "My father is thirty-three.",
+          prompt: "How old is Dilnoza's father?",
+          options: ["23", "33", "30"], answer: 1,
+          hint: { en: "thirty = 30, three = 3.", ru: "thirty = 30, three = 3.", uz: "thirty = 30, three = 3." },
+          why: { en: "thirty-three = 33. Both words start with /θ/.", ru: "thirty-three = 33. Оба слова начинаются с /θ/.", uz: "thirty-three = 33. Ikkala so‘z ham /θ/ bilan boshlanadi." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "prea1-th-sound-e12", kind: "listen", instr: LISTEN,
+          say: "This is my brother, Timur. He is three.",
+          prompt: "How old is Timur?",
+          options: ["3", "13", "30"], answer: 0,
+          hint: { en: "Listen to the last word.", ru: "Слушайте последнее слово.", uz: "Oxirgi so‘zga quloq soling." },
+          why: { en: "He is three = 3.", ru: "He is three — ему три года.", uz: "He is three — u uch yoshda." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "prea1-th-sound-e13", kind: "listen", instr: LISTEN,
+          say: "I think it's Thursday.",
+          prompt: "Which day is it?",
+          options: ["Tuesday", "Thursday"], answer: 1,
+          hint: { en: "Is there a soft th at the start?", ru: "В начале мягкий th?", uz: "Boshida yumshoq th bormi?" },
+          why: { en: "Thursday /ˈθɜːz.deɪ/ starts with /θ/. Tuesday starts with t.", ru: "Thursday /ˈθɜːz.deɪ/ (четверг) начинается с /θ/, Tuesday (вторник) — с t.", uz: "Thursday /ˈθɜːz.deɪ/ (payshanba) /θ/ bilan, Tuesday (seshanba) esa t bilan boshlanadi." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "prea1-th-sound-e14", kind: "listen", instr: LISTEN,
+          say: "There are three trees in the garden.",
+          prompt: "How many trees are there?",
+          options: ["two", "three", "thirteen"], answer: 1,
+          hint: { en: "three trees: first /θ/, then t.", ru: "three trees: сначала /θ/, потом t.", uz: "three trees: avval /θ/, keyin t." },
+          why: { en: "three trees = 3 trees.", ru: "three trees — три дерева.", uz: "three trees — uchta daraxt." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "prea1-th-sound-e15", kind: "fix", instr: FIX,
+          sentence: "I sink it is a good idea.", at: 1, answer: ["think"],
+          hint: { en: "думать / o‘ylamoq", ru: "думать", uz: "o‘ylamoq" },
+          why: { en: "I think it is a good idea. — think /θɪŋk/, not sink.", ru: "I think it is a good idea. — think /θɪŋk/ (думать), а не sink (тонуть).", uz: "I think it is a good idea. — think /θɪŋk/ (o‘ylamoq), sink (cho‘kmoq) emas." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "prea1-th-sound-e16", kind: "fix", instr: FIX,
+          sentence: "Zis is my mother.", at: 0, answer: ["This"],
+          hint: { en: "это / bu", ru: "это", uz: "bu" },
+          why: { en: "This is my mother. — this /ðɪs/ with th.", ru: "This is my mother. — this /ðɪs/ пишется с th.", uz: "This is my mother. — this /ðɪs/ th bilan yoziladi." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "prea1-th-sound-e17", kind: "order", instr: ORDER,
+          words: ["Thank", "you", "for", "the", "three", "books"],
+          tr: { ru: "Спасибо за три книги.", uz: "Uchta kitob uchun rahmat." },
+          hint: { en: "Thank you for + thing.", ru: "Thank you for + вещь.", uz: "Thank you for + narsa." },
+          why: { en: "Thank you for the three books. Then say it aloud: four th sounds!", ru: "Thank you for the three books. Теперь скажите вслух: здесь три звука th!", uz: "Thank you for the three books. Endi ovoz chiqarib ayting: bu yerda uchta th tovushi bor!" },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "prea1-th-sound-e18", kind: "dict", instr: DICT,
+          say: "This is my brother.", answer: ["This is my brother."],
+          hint: { en: "Four words. Two /ð/ sounds.", ru: "Четыре слова. Два звука /ð/.", uz: "To‘rt so‘z. Ikkita /ð/ tovushi." },
+          why: { en: "This is my brother. — this and brother have /ð/.", ru: "This is my brother. — в this и brother звонкий /ð/.", uz: "This is my brother. — this va brother da jarangli /ð/." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "prea1-th-sound-e19", kind: "dict", instr: DICT,
+          say: "I think they are at home.", answer: ["I think they are at home.", "I think they're at home."],
+          hint: { en: "Six words. think /θ/, they /ð/.", ru: "Шесть слов. think — /θ/, they — /ð/.", uz: "Olti so‘z. think — /θ/, they — /ð/." },
+          why: { en: "I think they are at home. — /θ/ in think, /ð/ in they.", ru: "I think they are at home. — /θ/ в think, /ð/ в they.", uz: "I think they are at home. — think da /θ/, they da /ð/." },
+        },
+      },
+      {
+        t: "speak", mode: "shadow",
+        prompt: {
+          en: "Listen and repeat slowly. Look in a mirror: your tongue must be between your teeth on every th.",
+          ru: "Послушайте и повторите медленно. Посмотрите в зеркало: на каждом th язык должен быть между зубами.",
+          uz: "Tinglang va sekin takrorlang. Ko‘zguga qarang: har bir th da til tishlaringiz orasida bo‘lishi kerak.",
+        },
+        lines: [
+          { voice: "f", text: "three, thank, think, Thursday", tr: { ru: "три, благодарить, думать, четверг", uz: "uch, rahmat aytmoq, o‘ylamoq, payshanba" } },
+          { voice: "m", text: "this, that, they, mother", tr: { ru: "это, то, они, мама", uz: "bu, u, ular, ona" } },
+          { voice: "f2", text: "Thank you for the three books.", tr: { ru: "Спасибо за три книги.", uz: "Uchta kitob uchun rahmat." } },
+          { voice: "m2", text: "This is my mother and that is my father.", tr: { ru: "Это моя мама, а это мой папа.", uz: "Bu onam, ana u esa dadam." } },
+          { voice: "f", text: "I think they are thirty-three.", tr: { ru: "Думаю, им тридцать три.", uz: "Menimcha, ular o‘ttiz uch yoshda." } },
+        ],
+      },
+      {
+        t: "write", min: 10,
+        prompt: {
+          en: "Write 3–4 sentences about your family or class with at least five th words (this, that, they, three, thank, mother…). Then read them aloud.",
+          ru: "Напишите 3–4 предложения о семье или классе, в которых не меньше пяти слов с th (this, that, they, three, thank, mother…). Затем прочитайте их вслух.",
+          uz: "Oilangiz yoki sinfingiz haqida kamida beshta th li so‘z (this, that, they, three, thank, mother…) ishlatib, 3–4 ta gap yozing. Keyin ularni ovoz chiqarib o‘qing.",
+        },
+        tips: [
+          { en: "Underline every th and say it with your tongue out.", ru: "Подчеркните каждое th и произнесите его с языком между зубами.", uz: "Har bir th ning tagiga chizing va uni til tishlar orasida bo‘lgan holda ayting." },
+          { en: "/ð/ in small words: this, that, they, the.", ru: "/ð/ — в маленьких словах: this, that, they, the.", uz: "/ð/ — kichik so‘zlarda: this, that, they, the." },
+        ],
+        model: "This is my brother. He is three. That is my mother. I think they are at home. Thank you!",
+        modelTr: {
+          ru: "Это мой брат. Ему три года. Это моя мама. Думаю, они дома. Спасибо!",
+          uz: "Bu ukam. U uch yoshda. Ana u onam. Menimcha, ular uyda. Rahmat!",
+        },
+      },
+    ],
+    quiz: [
+      {
+        id: "prea1-th-sound-q1", kind: "listen",
+        instr: { en: "Listen. Which word do you hear?", ru: "Послушайте. Какое слово вы слышите?", uz: "Tinglang. Qaysi so‘zni eshityapsiz?" },
+        say: "mouse", prompt: "Which word?",
+        options: ["mouth", "mouse"], answer: 1,
+        hint: { en: "Listen to the end: s or th?", ru: "Слушайте конец: s или th?", uz: "Oxiriga quloq soling: s mi yoki th mi?" },
+        why: { en: "mouse /maʊs/ ends in s. mouth ends in /θ/.", ru: "mouse /maʊs/ (мышь) кончается на s, mouth (рот) — на /θ/.", uz: "mouse /maʊs/ (sichqon) s bilan, mouth (og‘iz) /θ/ bilan tugaydi." },
+      },
+      {
+        id: "prea1-th-sound-q2", kind: "mc", instr: CHOOSE,
+        prompt: "Which word starts with /θ/, like three?",
+        options: ["thank", "that", "they"], answer: 0,
+        hint: { en: "No voice, only air.", ru: "Без голоса, только воздух.", uz: "Ovozsiz, faqat havo." },
+        why: { en: "thank /θæŋk/. that and they start with the voiced /ð/.", ru: "thank /θæŋk/ — глухой. that и they — со звонким /ð/.", uz: "thank /θæŋk/ — jarangsiz. that va they — jarangli /ð/ bilan." },
+      },
+      {
+        id: "prea1-th-sound-q3", kind: "dict", instr: DICT,
+        say: "I think so.", answer: ["I think so."],
+        hint: { en: "Three words.", ru: "Три слова.", uz: "Uch so‘z." },
+        why: { en: "I think so. — think with /θ/.", ru: "I think so. — Думаю, да. think — с /θ/.", uz: "I think so. — Menimcha, ha. think — /θ/ bilan." },
+      },
+      {
+        id: "prea1-th-sound-q4", kind: "fix", instr: FIX,
+        sentence: "My moder is a teacher.", at: 1, answer: ["mother"],
+        hint: { en: "мама / ona", ru: "мама", uz: "ona" },
+        why: { en: "mother /ˈmʌð.ə/ — th, not d.", ru: "mother /ˈmʌð.ə/ — пишется с th, звучит /ð/, не д.", uz: "mother /ˈmʌð.ə/ — th bilan yoziladi, d emas, /ð/ deb aytiladi." },
+      },
+      {
+        id: "prea1-th-sound-q5", kind: "listen", instr: LISTEN,
+        say: "They are my brothers.",
+        prompt: "Which word do you hear first?",
+        options: ["They", "Day", "Say"], answer: 0,
+        hint: { en: "Tongue between teeth + voice.", ru: "Язык между зубами + голос.", uz: "Til tishlar orasida + ovoz." },
+        why: { en: "They /ðeɪ/ — voiced th. Not day or say.", ru: "They /ðeɪ/ — звонкий th, а не day или say.", uz: "They /ðeɪ/ — jarangli th, day yoki say emas." },
+      },
+    ],
+  },
+  {
+    id: "prea1-stress-q", level: "prea1", unit: "prea1-u7", title: "Word stress and question voice",
+    mins: 15, skills: ["pronunciation", "listening", "speaking"],
+    goal: {
+      en: "You will be able to put the stress on the right syllable in common words (TEAcher, APple, STUdent) and make your voice go up in yes/no questions and down in wh-questions.",
+      ru: "Вы научитесь ставить ударение на правильный слог в частых словах (TEAcher, APple, STUdent) и поднимать голос в вопросах «да/нет» и опускать его в вопросах с what, where, how.",
+      uz: "Siz ko‘p ishlatiladigan so‘zlarda urg‘uni to‘g‘ri bo‘g‘inga qo‘yishni (TEAcher, APple, STUdent) hamda «ha/yo‘q» savollarida ovozni ko‘tarishni, what, where, how li savollarda esa pasaytirishni o‘rganasiz.",
+    },
+    blocks: [
+      {
+        t: "explain",
+        head: { en: "Word stress: one strong syllable", ru: "Ударение: один сильный слог", uz: "Urg‘u: bitta kuchli bo‘g‘in" },
+        body: {
+          en: "Words with two or more syllables have one strong syllable: it is louder, longer and higher. TEA-cher, AP-ple, PEN-cil. Many short English nouns have the stress on the FIRST syllable. Be careful with international words: in English they often have a different stress from Russian or Uzbek.",
+          ru: "В словах из двух и более слогов один слог сильный (ударный): он громче, длиннее и выше. TEA-cher, AP-ple, PEN-cil. У многих коротких английских существительных ударение на ПЕРВОМ слоге. Осторожно с интернациональными словами: в английском ударение в них часто не такое, как в русском. Студент — STU-dent, интернет — IN-ter-net, шоколад — CHOC-late, телевизор — TE-le-vi-sion.",
+          uz: "Ikki va undan ko‘p bo‘g‘inli so‘zlarda bitta bo‘g‘in kuchli (urg‘uli) bo‘ladi: u balandroq, cho‘ziqroq va yuqoriroq eshitiladi. TEA-cher, AP-ple, PEN-cil. Ko‘plab qisqa inglizcha otlarda urg‘u BIRINCHI bo‘g‘inga tushadi. O‘zbek tilida urg‘u odatda oxirgi bo‘g‘inda bo‘ladi, shuning uchun «teaCHER», «stuDENT» deb aytib yuborish oson. Xalqaro so‘zlarga ehtiyot bo‘ling: student — STU-dent, internet — IN-ter-net, shokolad — CHOC-late.",
+        },
+        rules: [
+          { en: "Stressed syllable = louder, longer, higher.", ru: "Ударный слог = громче, длиннее, выше.", uz: "Urg‘uli bo‘g‘in = balandroq, cho‘ziqroq, yuqoriroq." },
+          { en: "First syllable: TEA-cher, AP-ple, STU-dent, DOC-tor, WA-ter, IN-ter-net.", ru: "Первый слог: TEA-cher, AP-ple, STU-dent, DOC-tor, WA-ter, IN-ter-net.", uz: "Birinchi bo‘g‘in: TEA-cher, AP-ple, STU-dent, DOC-tor, WA-ter, IN-ter-net." },
+          { en: "Second syllable: ho-TEL, ba-NA-na, com-PU-ter, to-DAY.", ru: "Второй слог: ho-TEL, ba-NA-na, com-PU-ter, to-DAY.", uz: "Ikkinchi bo‘g‘in: ho-TEL, ba-NA-na, com-PU-ter, to-DAY." },
+          { en: "In a dictionary, the mark ˈ comes before the stressed syllable: /ˈtiː.tʃə/.", ru: "В словаре знак ˈ стоит перед ударным слогом: /ˈtiː.tʃə/.", uz: "Lug‘atda ˈ belgisi urg‘uli bo‘g‘indan oldin turadi: /ˈtiː.tʃə/." },
+        ],
+        pattern: "TEA-cher · AP-ple · STU-dent · ho-TEL",
+      },
+      {
+        t: "explain",
+        head: { en: "Question voice: up ↗ or down ↘", ru: "Голос в вопросе: вверх ↗ или вниз ↘", uz: "Savoldagi ovoz: yuqoriga ↗ yoki pastga ↘" },
+        body: {
+          en: "In a yes/no question, the voice goes UP at the end: Are you a student? ↗ Can you swim? ↗ In a question with What, Where, Who, How, the voice goes DOWN at the end: What's your name? ↘ Where do you live? ↘ Normal sentences also go down.",
+          ru: "В вопросе, на который отвечают «да» или «нет», голос в конце идёт ВВЕРХ: Are you a student? ↗ Can you swim? ↗ В вопросе с What, Where, Who, How голос в конце идёт ВНИЗ: What's your name? ↘ Where do you live? ↘ Обычное утвердительное предложение тоже заканчивается вниз. Внимание: в русском можно задать вопрос одной интонацией («Ты студент?»), а в английском нужен ещё и порядок слов: Are you a student?",
+          uz: "«Ha» yoki «yo‘q» deb javob beriladigan savolda ovoz oxirida YUQORIGA ko‘tariladi: Are you a student? ↗ Can you swim? ↗ What, Where, Who, How li savollarda ovoz oxirida PASTGA tushadi: What's your name? ↘ Where do you live? ↘ Oddiy darak gap ham pastga tushadi. Diqqat: o‘zbek tilida savolni -mi qo‘shimchasi ko‘rsatadi (Talabamisan?), ingliz tilida esa buni so‘z tartibi va ovoz ohangi bajaradi: Are you a student? ↗",
+        },
+        rules: [
+          { en: "Yes/no question ↗: Is this your pen? ↗", ru: "Вопрос «да/нет» ↗: Is this your pen? ↗", uz: "«Ha/yo‘q» savoli ↗: Is this your pen? ↗" },
+          { en: "Wh-question ↘: Where are you from? ↘ How old are you? ↘", ru: "Вопрос с what/where/how ↘: Where are you from? ↘ How old are you? ↘", uz: "what/where/how li savol ↘: Where are you from? ↘ How old are you? ↘" },
+          { en: "Statement ↘: I'm from Tashkent. ↘", ru: "Утверждение ↘: I'm from Tashkent. ↘", uz: "Darak gap ↘: I'm from Tashkent. ↘" },
+        ],
+        pattern: "Yes/no ↗ · What / Where / Who / How ↘",
+      },
+      {
+        t: "examples",
+        items: [
+          {
+            en: "My teacher is from London.", hl: "teacher", tr: { ru: "Мой учитель из Лондона.", uz: "Mening o‘qituvchim Londondan." },
+            note: { en: "TEA-cher: the first syllable is strong.", ru: "TEA-cher: ударный первый слог.", uz: "TEA-cher: birinchi bo‘g‘in urg‘uli." },
+          },
+          { en: "I want an apple.", hl: "apple", tr: { ru: "Я хочу яблоко.", uz: "Men olma xohlayman." } },
+          {
+            en: "I am a student.", hl: "student", tr: { ru: "Я студент.", uz: "Men talabaman." },
+            note: { en: "STU-dent, not stu-DENT.", ru: "STU-dent, а не «стуДЕНТ».", uz: "STU-dent, «stuDENT» emas." },
+          },
+          { en: "I like chocolate.", hl: "chocolate", tr: { ru: "Я люблю шоколад.", uz: "Men shokoladni yaxshi ko‘raman." } },
+          { en: "The internet is slow today.", hl: "internet", tr: { ru: "Сегодня интернет медленный.", uz: "Bugun internet sekin." } },
+          { en: "Our hotel is near the sea.", hl: "hotel", tr: { ru: "Наш отель рядом с морем.", uz: "Mehmonxonamiz dengiz yonida." } },
+          {
+            en: "Are you a student?", hl: "Are you", tr: { ru: "Ты студент? ↗", uz: "Sen talabamisan? ↗" },
+            note: { en: "Yes/no question: voice up ↗ at the end.", ru: "Вопрос «да/нет»: голос в конце вверх ↗.", uz: "«Ha/yo‘q» savoli: oxirida ovoz yuqoriga ↗." },
+          },
+          { en: "Can you swim?", hl: "Can you swim?", tr: { ru: "Ты умеешь плавать? ↗", uz: "Suza olasanmi? ↗" } },
+          { en: "Is this your pen?", hl: "Is this", tr: { ru: "Это твоя ручка? ↗", uz: "Bu sening ruchkangmi? ↗" } },
+          {
+            en: "What's your name?", hl: "What's", tr: { ru: "Как тебя зовут? ↘", uz: "Isming nima? ↘" },
+            note: { en: "Wh-question: voice down ↘ at the end.", ru: "Вопрос с what: голос в конце вниз ↘.", uz: "what li savol: oxirida ovoz pastga ↘." },
+          },
+          { en: "Where do you live?", hl: "Where", tr: { ru: "Где ты живёшь? ↘", uz: "Qayerda yashaysan? ↘" } },
+          { en: "How old are you?", hl: "How old", tr: { ru: "Сколько тебе лет? ↘", uz: "Necha yoshdasan? ↘" } },
+        ],
+      },
+      {
+        t: "vocab",
+        words: [
+          { w: "teacher", ipa: "/ˈtiː.tʃə/", pos: "noun", def: { en: "a person who teaches; stress: TEA-cher", ru: "Учитель. Ударение на первый слог: TEA-cher.", uz: "O‘qituvchi. Urg‘u birinchi bo‘g‘inda: TEA-cher." }, tr: { ru: "учитель", uz: "o‘qituvchi" }, ex: "Our teacher is very kind.", exTr: { ru: "Наш учитель очень добрый.", uz: "O‘qituvchimiz juda mehribon." } },
+          { w: "apple", ipa: "/ˈæp.əl/", pos: "noun", def: { en: "a round fruit; stress: AP-ple", ru: "Яблоко. Ударение: AP-ple.", uz: "Olma. Urg‘u: AP-ple." }, tr: { ru: "яблоко", uz: "olma" }, ex: "This apple is green.", exTr: { ru: "Это яблоко зелёное.", uz: "Bu olma yashil." } },
+          { w: "student", ipa: "/ˈstjuː.dənt/", pos: "noun", def: { en: "a person who studies; stress: STU-dent", ru: "Студент, ученик. Ударение на ПЕРВЫЙ слог: STU-dent (не как в русском «студЕнт»).", uz: "Talaba, o‘quvchi. Urg‘u BIRINCHI bo‘g‘inda: STU-dent (o‘zbekchadagi «studEnt» kabi emas)." }, tr: { ru: "студент", uz: "talaba" }, ex: "She is a student in Samarkand.", exTr: { ru: "Она студентка в Самарканде.", uz: "U Samarqandda talaba." } },
+          { w: "doctor", ipa: "/ˈdɒk.tə/", pos: "noun", def: { en: "a person who helps sick people; stress: DOC-tor", ru: "Врач. Ударение: DOC-tor.", uz: "Shifokor. Urg‘u: DOC-tor." }, tr: { ru: "врач", uz: "shifokor" }, ex: "My aunt is a doctor.", exTr: { ru: "Моя тётя врач.", uz: "Xolam shifokor." } },
+          { w: "water", ipa: "/ˈwɔː.tə/", pos: "noun", def: { en: "you drink it; stress: WA-ter", ru: "Вода. Ударение: WA-ter.", uz: "Suv. Urg‘u: WA-ter." }, tr: { ru: "вода", uz: "suv" }, ex: "Can I have some water?", exTr: { ru: "Можно мне воды?", uz: "Menga suv bera olasizmi?" } },
+          { w: "chocolate", ipa: "/ˈtʃɒk.lət/", pos: "noun", def: { en: "a sweet brown food; stress: CHOC-late (two syllables)", ru: "Шоколад. Ударение на ПЕРВЫЙ слог, всего два слога: CHOC-late (не «шоколАд»).", uz: "Shokolad. Urg‘u BIRINCHI bo‘g‘inda, faqat ikki bo‘g‘in: CHOC-late («shokolAd» emas)." }, tr: { ru: "шоколад", uz: "shokolad" }, ex: "Children love chocolate.", exTr: { ru: "Дети любят шоколад.", uz: "Bolalar shokoladni yaxshi ko‘radi." } },
+          { w: "internet", ipa: "/ˈɪn.tə.net/", pos: "noun", def: { en: "the world computer network; stress: IN-ter-net", ru: "Интернет. Ударение на ПЕРВЫЙ слог: IN-ter-net (не «интернЕт»).", uz: "Internet. Urg‘u BIRINCHI bo‘g‘inda: IN-ter-net («internEt» emas)." }, tr: { ru: "интернет", uz: "internet" }, ex: "I read the news on the internet.", exTr: { ru: "Я читаю новости в интернете.", uz: "Men yangiliklarni internetda o‘qiyman." } },
+          { w: "television", ipa: "/ˈtel.ɪ.vɪʒ.ən/", pos: "noun", def: { en: "you watch films on it; stress: TE-le-vi-sion", ru: "Телевизор, телевидение. Ударение на первый слог: TE-le-vi-sion. Коротко — TV.", uz: "Televizor. Urg‘u birinchi bo‘g‘inda: TE-le-vi-sion. Qisqasi — TV." }, tr: { ru: "телевизор", uz: "televizor" }, ex: "We watch television in the evening.", exTr: { ru: "Вечером мы смотрим телевизор.", uz: "Kechqurun televizor ko‘ramiz." } },
+          { w: "banana", ipa: "/bəˈnɑː.nə/", pos: "noun", def: { en: "a long yellow fruit; stress: ba-NA-na", ru: "Банан. Ударение на второй слог: ba-NA-na.", uz: "Banan. Urg‘u ikkinchi bo‘g‘inda: ba-NA-na." }, tr: { ru: "банан", uz: "banan" }, ex: "I eat a banana every day.", exTr: { ru: "Я ем банан каждый день.", uz: "Men har kuni banan yeyman." } },
+          { w: "computer", ipa: "/kəmˈpjuː.tə/", pos: "noun", def: { en: "a machine for work and games; stress: com-PU-ter", ru: "Компьютер. Ударение на второй слог: com-PU-ter.", uz: "Kompyuter. Urg‘u ikkinchi bo‘g‘inda: com-PU-ter." }, tr: { ru: "компьютер", uz: "kompyuter" }, ex: "My computer is new.", exTr: { ru: "Мой компьютер новый.", uz: "Kompyuterim yangi." } },
+          { w: "hotel", ipa: "/həʊˈtel/", pos: "noun", def: { en: "a place where you sleep on holiday; stress: ho-TEL", ru: "Гостиница, отель. Ударение на второй слог: ho-TEL.", uz: "Mehmonxona. Urg‘u ikkinchi bo‘g‘inda: ho-TEL." }, tr: { ru: "гостиница", uz: "mehmonxona" }, ex: "The hotel is in the city centre.", exTr: { ru: "Гостиница в центре города.", uz: "Mehmonxona shahar markazida." } },
+          { w: "question", ipa: "/ˈkwes.tʃən/", pos: "noun", def: { en: "what you ask; stress: QUES-tion", ru: "Вопрос. Ударение: QUES-tion.", uz: "Savol. Urg‘u: QUES-tion." }, tr: { ru: "вопрос", uz: "savol" }, ex: "Can I ask a question?", exTr: { ru: "Можно задать вопрос?", uz: "Savol bersam bo‘ladimi?" } },
+        ],
+      },
+      {
+        t: "listen", title: "A new student",
+        intro: {
+          en: "Aziz is a new student. Listen to the teacher's questions. Does her voice go up ↗ or down ↘ at the end?",
+          ru: "Азиз — новый ученик. Послушайте вопросы учителя. Голос в конце идёт вверх ↗ или вниз ↘?",
+          uz: "Aziz — yangi o‘quvchi. O‘qituvchining savollarini tinglang. Oxirida ovoz yuqoriga ↗ ketadimi yoki pastga ↘?",
+        },
+        lines: [
+          { who: "Teacher", voice: "f", text: "Hello! What's your name?", tr: { ru: "Привет! Как тебя зовут? ↘", uz: "Salom! Isming nima? ↘" } },
+          { who: "Aziz", voice: "m", text: "My name is Aziz.", tr: { ru: "Меня зовут Азиз. ↘", uz: "Mening ismim Aziz. ↘" } },
+          { who: "Teacher", voice: "f", text: "Are you a new student?", tr: { ru: "Ты новый ученик? ↗", uz: "Sen yangi o‘quvchimisan? ↗" } },
+          { who: "Aziz", voice: "m", text: "Yes, I am.", tr: { ru: "Да. ↘", uz: "Ha. ↘" } },
+          { who: "Teacher", voice: "f", text: "Where are you from?", tr: { ru: "Откуда ты? ↘", uz: "Qayerliksan? ↘" } },
+          { who: "Aziz", voice: "m", text: "I'm from Samarkand.", tr: { ru: "Я из Самарканда. ↘", uz: "Men Samarqanddanman. ↘" } },
+          { who: "Teacher", voice: "f", text: "Can you speak English?", tr: { ru: "Ты говоришь по-английски? ↗", uz: "Inglizcha gapira olasanmi? ↗" } },
+          { who: "Aziz", voice: "m", text: "Yes, a little.", tr: { ru: "Да, немного. ↘", uz: "Ha, ozgina. ↘" } },
+          { who: "Teacher", voice: "f", text: "Great! Is this your bag?", tr: { ru: "Отлично! Это твоя сумка? ↗", uz: "Zo‘r! Bu sening sumkangmi? ↗" } },
+          { who: "Aziz", voice: "m", text: "Yes, it is. Thank you!", tr: { ru: "Да, моя. Спасибо! ↘", uz: "Ha, meniki. Rahmat! ↘" } },
+        ],
+      },
+      {
+        t: "mistakes",
+        items: [
+          {
+            wrong: "I am a stu-DENT.", right: "I am a STU-dent.",
+            why: { en: "student has the stress on the first syllable.", ru: "В student ударение на первом слоге — не как в русском «студЕнт».", uz: "student da urg‘u birinchi bo‘g‘inda — o‘zbekchadagi «studEnt» kabi emas." },
+          },
+          {
+            wrong: "tea-CHER", right: "TEA-cher",
+            why: { en: "Many two-syllable nouns have stress on the first syllable.", ru: "У многих двусложных существительных ударение на первом слоге.", uz: "O‘zbek tilida urg‘u ko‘pincha oxirgi bo‘g‘inga tushadi, ingliz tilida esa ko‘p ikki bo‘g‘inli otlarda — birinchisiga." },
+          },
+          {
+            wrong: "in-ter-NET, cho-co-LATE", right: "IN-ter-net, CHOC-late",
+            why: { en: "International words often have a different stress in English.", ru: "У интернациональных слов в английском часто другое ударение: IN-ter-net, CHOC-late.", uz: "Xalqaro so‘zlarda ingliz tilida urg‘u ko‘pincha boshqacha: IN-ter-net, CHOC-late." },
+          },
+          {
+            wrong: "You are a student? ↗", right: "Are you a student? ↗",
+            why: { en: "In English, a question needs question word order, not only a rising voice.", ru: "В русском «Ты студент?» — вопрос только интонацией. В английском нужен ещё порядок слов: Are you…?", uz: "O‘zbekchada -mi qo‘shimchasi savol yasaydi. Inglizchada esa so‘z tartibi kerak: Are you…?" },
+          },
+          {
+            wrong: "Where do you live? ↗", right: "Where do you live? ↘",
+            why: { en: "Questions with where, what, how go down at the end.", ru: "Вопросы с where, what, how в конце идут вниз ↘.", uz: "where, what, how li savollar oxirida pastga tushadi ↘." },
+          },
+        ],
+      },
+      {
+        t: "ex", ex: {
+          id: "prea1-stress-q-e1", kind: "mc",
+          instr: { en: "Where is the stress?", ru: "Где ударение?", uz: "Urg‘u qayerda?" },
+          prompt: "teacher",
+          options: ["TEA-cher", "tea-CHER"], answer: 0,
+          hint: { en: "Many two-syllable nouns: first syllable.", ru: "Много двусложных существительных — первый слог.", uz: "Ko‘p ikki bo‘g‘inli otlar — birinchi bo‘g‘in." },
+          why: { en: "TEA-cher /ˈtiː.tʃə/.", ru: "TEA-cher /ˈtiː.tʃə/ — знак ˈ перед первым слогом.", uz: "TEA-cher /ˈtiː.tʃə/ — ˈ belgisi birinchi bo‘g‘indan oldin." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "prea1-stress-q-e2", kind: "mc",
+          instr: { en: "Where is the stress?", ru: "Где ударение?", uz: "Urg‘u qayerda?" },
+          prompt: "student",
+          options: ["STU-dent", "stu-DENT"], answer: 0,
+          wrong: { 1: { en: "That is the Russian/Uzbek stress. English is different.", ru: "Это русское ударение. В английском — по-другому.", uz: "Bu o‘zbekcha urg‘u. Inglizchada boshqacha." } },
+          hint: { en: "Not like in Russian or Uzbek.", ru: "Не как в русском.", uz: "O‘zbekchadagidek emas." },
+          why: { en: "STU-dent /ˈstjuː.dənt/.", ru: "STU-dent /ˈstjuː.dənt/ — ударение на первом слоге.", uz: "STU-dent /ˈstjuː.dənt/ — urg‘u birinchi bo‘g‘inda." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "prea1-stress-q-e3", kind: "mc",
+          instr: { en: "Where is the stress?", ru: "Где ударение?", uz: "Urg‘u qayerda?" },
+          prompt: "banana",
+          options: ["BA-na-na", "ba-NA-na", "ba-na-NA"], answer: 1,
+          hint: { en: "The middle syllable is long: /bəˈnɑː.nə/.", ru: "Средний слог долгий: /bəˈnɑː.nə/.", uz: "O‘rta bo‘g‘in cho‘ziq: /bəˈnɑː.nə/." },
+          why: { en: "ba-NA-na — the stress is in the middle.", ru: "ba-NA-na — ударение в середине, как в русском «банан» нет: там на последнем.", uz: "ba-NA-na — urg‘u o‘rtada." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "prea1-stress-q-e4", kind: "match",
+          instr: { en: "Match the word with its stress pattern (● = strong, ○ = weak).", ru: "Соедините слово со схемой ударения (● — ударный слог, ○ — безударный).", uz: "So‘zni urg‘u sxemasi bilan moslang (● — urg‘uli bo‘g‘in, ○ — urg‘usiz)." },
+          pairs: [
+            { en: "teacher", m: { en: "●○", ru: "●○ — ударный первый из двух", uz: "●○ — ikkitadan birinchisi urg‘uli" } },
+            { en: "hotel", m: { en: "○●", ru: "○● — ударный второй из двух", uz: "○● — ikkitadan ikkinchisi urg‘uli" } },
+            { en: "internet", m: { en: "●○○", ru: "●○○ — ударный первый из трёх", uz: "●○○ — uchtadan birinchisi urg‘uli" } },
+            { en: "computer", m: { en: "○●○", ru: "○●○ — ударный средний из трёх", uz: "○●○ — uchtadan o‘rtadagisi urg‘uli" } },
+          ],
+          hint: { en: "Count the syllables first.", ru: "Сначала посчитайте слоги.", uz: "Avval bo‘g‘inlarni sanang." },
+          why: { en: "TEA-cher ●○, ho-TEL ○●, IN-ter-net ●○○, com-PU-ter ○●○.", ru: "TEA-cher ●○, ho-TEL ○●, IN-ter-net ●○○, com-PU-ter ○●○.", uz: "TEA-cher ●○, ho-TEL ○●, IN-ter-net ●○○, com-PU-ter ○●○." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "prea1-stress-q-e5", kind: "multi",
+          instr: { en: "Choose all the words with stress on the FIRST syllable.", ru: "Выберите все слова с ударением на ПЕРВОМ слоге.", uz: "Urg‘usi BIRINCHI bo‘g‘inda bo‘lgan barcha so‘zlarni tanlang." },
+          prompt: "Stress on the first syllable:",
+          options: ["apple", "hotel", "doctor", "computer", "water"], answer: [0, 2, 4],
+          hint: { en: "Say each word aloud and tap the strong part.", ru: "Произнесите каждое слово и отстучите сильный слог.", uz: "Har bir so‘zni ovoz chiqarib ayting va kuchli bo‘g‘inni qarsak bilan belgilang." },
+          why: { en: "AP-ple, DOC-tor, WA-ter. But ho-TEL and com-PU-ter.", ru: "AP-ple, DOC-tor, WA-ter. А вот ho-TEL и com-PU-ter — на втором.", uz: "AP-ple, DOC-tor, WA-ter. ho-TEL va com-PU-ter esa — ikkinchi bo‘g‘inda." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "prea1-stress-q-e6", kind: "listen",
+          instr: { en: "Listen. Does the voice go up or down at the end?", ru: "Послушайте. Голос в конце идёт вверх или вниз?", uz: "Tinglang. Oxirida ovoz yuqoriga ketadimi yoki pastga?" },
+          say: "Are you a student?", prompt: "Are you a student?",
+          options: ["up ↗", "down ↘"], answer: 0,
+          hint: { en: "Can you answer yes or no?", ru: "На него можно ответить «да» или «нет»?", uz: "Unga «ha» yoki «yo‘q» deb javob berish mumkinmi?" },
+          why: { en: "A yes/no question goes up ↗.", ru: "Вопрос «да/нет» — голос вверх ↗.", uz: "«Ha/yo‘q» savoli — ovoz yuqoriga ↗." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "prea1-stress-q-e7", kind: "listen",
+          instr: { en: "Listen. Does the voice go up or down at the end?", ru: "Послушайте. Голос в конце идёт вверх или вниз?", uz: "Tinglang. Oxirida ovoz yuqoriga ketadimi yoki pastga?" },
+          say: "Where are you from?", prompt: "Where are you from?",
+          options: ["up ↗", "down ↘"], answer: 1,
+          hint: { en: "It starts with Where.", ru: "Он начинается с Where.", uz: "U Where bilan boshlanadi." },
+          why: { en: "A Where-question goes down ↘.", ru: "Вопрос с Where — голос вниз ↘.", uz: "Where li savol — ovoz pastga ↘." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "prea1-stress-q-e8", kind: "mc", instr: CHOOSE,
+          prompt: "Which question has a falling voice ↘ at the end?",
+          options: ["What is your name?", "Is this your pen?", "Can you swim?"], answer: 0,
+          hint: { en: "Look for a question word.", ru: "Ищите вопросительное слово.", uz: "So‘roq so‘zini qidiring." },
+          why: { en: "What is your name? ↘ — a wh-question. The other two are yes/no questions ↗.", ru: "What is your name? ↘ — вопрос с what. Два других — вопросы «да/нет» ↗.", uz: "What is your name? ↘ — what li savol. Qolgan ikkitasi — «ha/yo‘q» savollari ↗." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "prea1-stress-q-e9", kind: "mc", instr: CHOOSE,
+          prompt: "Which question has a rising voice ↗ at the end?",
+          options: ["How old are you?", "Are you from Bukhara?", "Where do you live?"], answer: 1,
+          hint: { en: "The answer is yes or no.", ru: "Ответ — «да» или «нет».", uz: "Javob — «ha» yoki «yo‘q»." },
+          why: { en: "Are you from Bukhara? ↗ — Yes, I am. / No, I'm not.", ru: "Are you from Bukhara? ↗ — ответ «да/нет».", uz: "Are you from Bukhara? ↗ — javob «ha/yo‘q»." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "prea1-stress-q-e10", kind: "fill",
+          instr: { en: "Write up or down.", ru: "Впишите up или down.", uz: "up yoki down yozing." },
+          prompt: "In a yes/no question, the voice goes ___ at the end.", answer: ["up"],
+          tr: { ru: "В вопросе «да/нет» голос в конце идёт вверх.", uz: "«Ha/yo‘q» savolida ovoz oxirida yuqoriga ko‘tariladi." },
+          hint: { en: "Can you swim? ↗", ru: "Can you swim? ↗", uz: "Can you swim? ↗" },
+          why: { en: "Yes/no questions go up ↗; wh-questions go down ↘.", ru: "Вопросы «да/нет» — вверх ↗; вопросы с what/where — вниз ↘.", uz: "«Ha/yo‘q» savollari — yuqoriga ↗; what/where li savollar — pastga ↘." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "prea1-stress-q-e11", kind: "order", instr: ORDER_Q,
+          words: ["Are", "you", "a", "new", "student"],
+          tr: { ru: "Ты новый ученик?", uz: "Sen yangi o‘quvchimisan?" },
+          hint: { en: "Are comes first.", ru: "Are стоит первым.", uz: "Are birinchi keladi." },
+          why: { en: "Are you a new student? ↗ — word order AND voice up.", ru: "Are you a new student? ↗ — нужен и порядок слов, и голос вверх.", uz: "Are you a new student? ↗ — ham so‘z tartibi, ham ovoz yuqoriga kerak." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "prea1-stress-q-e12", kind: "order", instr: ORDER_Q,
+          words: ["Where", "do", "you", "live"],
+          tr: { ru: "Где ты живёшь?", uz: "Qayerda yashaysan?" },
+          hint: { en: "Where + do + you + verb.", ru: "Where + do + you + глагол.", uz: "Where + do + you + fe’l." },
+          why: { en: "Where do you live? ↘", ru: "Where do you live? ↘ — голос вниз.", uz: "Where do you live? ↘ — ovoz pastga." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "prea1-stress-q-e13", kind: "fix", instr: FIX,
+          sentence: "Is you a new student?", at: 0, answer: ["Are"],
+          hint: { en: "you + am / is / are?", ru: "you + am / is / are?", uz: "you + am / is / are?" },
+          why: { en: "Are you a new student? — with you we use are.", ru: "Are you a new student? — с you используется are.", uz: "Are you a new student? — you bilan are ishlatiladi." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "prea1-stress-q-e14", kind: "listen", instr: LISTEN,
+          say: "Where are you from? — I'm from Samarkand.",
+          prompt: "Where is Aziz from?",
+          options: ["Samarkand", "Tashkent", "Bukhara"], answer: 0,
+          hint: { en: "Listen to the answer.", ru: "Слушайте ответ.", uz: "Javobni tinglang." },
+          why: { en: "I'm from Samarkand.", ru: "I'm from Samarkand. — Азиз из Самарканда.", uz: "I'm from Samarkand. — Aziz Samarqanddan." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "prea1-stress-q-e15", kind: "listen", instr: LISTEN,
+          say: "Can you speak English? — Yes, a little.",
+          prompt: "Can Aziz speak English?",
+          options: ["Yes, a little.", "No, he can't.", "Yes, very well."], answer: 0,
+          hint: { en: "a little = not very much.", ru: "a little — немного.", uz: "a little — ozgina." },
+          why: { en: "Yes, a little = он говорит немного / ozgina gapiradi.", ru: "Yes, a little — да, немного.", uz: "Yes, a little — ha, ozgina." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "prea1-stress-q-e16", kind: "dict", instr: DICT,
+          say: "Are you a new student?", answer: ["Are you a new student?"],
+          hint: { en: "Five words. A yes/no question.", ru: "Пять слов. Вопрос «да/нет».", uz: "Besh so‘z. «Ha/yo‘q» savoli." },
+          why: { en: "Are you a new student? ↗", ru: "Are you a new student? ↗ — голос вверх.", uz: "Are you a new student? ↗ — ovoz yuqoriga." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "prea1-stress-q-e17", kind: "dict", instr: DICT,
+          say: "What's your name?", answer: ["What's your name?", "What is your name?"],
+          hint: { en: "Three words. What's = What is.", ru: "Три слова. What's = What is.", uz: "Uch so‘z. What's = What is." },
+          why: { en: "What's your name? ↘", ru: "What's your name? ↘ — голос вниз.", uz: "What's your name? ↘ — ovoz pastga." },
+        },
+      },
+      {
+        t: "speak", mode: "shadow",
+        prompt: {
+          en: "Listen and repeat. In the words, make the strong syllable loud and long. In the questions, move your voice up ↗ or down ↘ at the end.",
+          ru: "Послушайте и повторите. В словах делайте ударный слог громким и долгим. В вопросах ведите голос в конце вверх ↗ или вниз ↘.",
+          uz: "Tinglang va takrorlang. So‘zlarda urg‘uli bo‘g‘inni baland va cho‘ziq ayting. Savollarda oxirida ovozni yuqoriga ↗ yoki pastga ↘ yo‘naltiring.",
+        },
+        lines: [
+          { voice: "f", text: "teacher, student, doctor, apple", tr: { ru: "TEA-cher, STU-dent, DOC-tor, AP-ple", uz: "TEA-cher, STU-dent, DOC-tor, AP-ple" } },
+          { voice: "m", text: "banana, computer, hotel", tr: { ru: "ba-NA-na, com-PU-ter, ho-TEL", uz: "ba-NA-na, com-PU-ter, ho-TEL" } },
+          { voice: "f2", text: "Are you a student?", tr: { ru: "Ты студент? ↗", uz: "Talabamisan? ↗" } },
+          { voice: "m2", text: "Where are you from?", tr: { ru: "Откуда ты? ↘", uz: "Qayerliksan? ↘" } },
+          { voice: "f", text: "Can you swim?", tr: { ru: "Ты умеешь плавать? ↗", uz: "Suza olasanmi? ↗" } },
+          { voice: "m", text: "What's your name?", tr: { ru: "Как тебя зовут? ↘", uz: "Isming nima? ↘" } },
+        ],
+      },
+      {
+        t: "write", min: 12,
+        prompt: {
+          en: "Write four questions for a new classmate: two yes/no questions and two questions with What, Where or How. Put ↗ or ↘ after each one, then ask them aloud.",
+          ru: "Напишите четыре вопроса новому однокласснику: два вопроса «да/нет» и два с What, Where или How. Поставьте после каждого ↗ или ↘ и задайте их вслух.",
+          uz: "Yangi sinfdoshingiz uchun to‘rtta savol yozing: ikkita «ha/yo‘q» savoli va ikkita What, Where yoki How li savol. Har biridan keyin ↗ yoki ↘ qo‘ying va ularni ovoz chiqarib bering.",
+        },
+        tips: [
+          { en: "Yes/no: Are you…? Can you…? Is this…? ↗", ru: "«Да/нет»: Are you…? Can you…? Is this…? ↗", uz: "«Ha/yo‘q»: Are you…? Can you…? Is this…? ↗" },
+          { en: "What / Where / How …? ↘", ru: "What / Where / How …? ↘", uz: "What / Where / How …? ↘" },
+        ],
+        model: "What's your name? ↘ Where are you from? ↘ Are you a new student? ↗ Can you speak English? ↗",
+        modelTr: {
+          ru: "Как тебя зовут? ↘ Откуда ты? ↘ Ты новый ученик? ↗ Ты говоришь по-английски? ↗",
+          uz: "Isming nima? ↘ Qayerliksan? ↘ Sen yangi o‘quvchimisan? ↗ Inglizcha gapira olasanmi? ↗",
+        },
+      },
+    ],
+    quiz: [
+      {
+        id: "prea1-stress-q-q1", kind: "mc",
+        instr: { en: "Where is the stress?", ru: "Где ударение?", uz: "Urg‘u qayerda?" },
+        prompt: "doctor",
+        options: ["DOC-tor", "doc-TOR"], answer: 0,
+        hint: { en: "First or second syllable?", ru: "Первый или второй слог?", uz: "Birinchi yoki ikkinchi bo‘g‘in?" },
+        why: { en: "DOC-tor /ˈdɒk.tə/.", ru: "DOC-tor /ˈdɒk.tə/ — первый слог.", uz: "DOC-tor /ˈdɒk.tə/ — birinchi bo‘g‘in." },
+      },
+      {
+        id: "prea1-stress-q-q2", kind: "mc",
+        instr: { en: "Where is the stress?", ru: "Где ударение?", uz: "Urg‘u qayerda?" },
+        prompt: "computer",
+        options: ["COM-pu-ter", "com-PU-ter", "com-pu-TER"], answer: 1,
+        hint: { en: "/kəmˈpjuː.tə/", ru: "/kəmˈpjuː.tə/", uz: "/kəmˈpjuː.tə/" },
+        why: { en: "com-PU-ter — the middle syllable.", ru: "com-PU-ter — средний слог.", uz: "com-PU-ter — o‘rtadagi bo‘g‘in." },
+      },
+      {
+        id: "prea1-stress-q-q3", kind: "listen",
+        instr: { en: "Listen. Does the voice go up or down at the end?", ru: "Послушайте. Голос в конце идёт вверх или вниз?", uz: "Tinglang. Oxirida ovoz yuqoriga ketadimi yoki pastga?" },
+        say: "Can you help me?", prompt: "Can you help me?",
+        options: ["up ↗", "down ↘"], answer: 0,
+        hint: { en: "Yes or no?", ru: "«Да» или «нет»?", uz: "«Ha» yoki «yo‘q»?" },
+        why: { en: "A yes/no question: up ↗.", ru: "Вопрос «да/нет»: вверх ↗.", uz: "«Ha/yo‘q» savoli: yuqoriga ↗." },
+      },
+      {
+        id: "prea1-stress-q-q4", kind: "mc", instr: CHOOSE,
+        prompt: "Where do you live? — the voice at the end goes…",
+        options: ["up ↗", "down ↘"], answer: 1,
+        hint: { en: "It starts with Where.", ru: "Он начинается с Where.", uz: "U Where bilan boshlanadi." },
+        why: { en: "Wh-questions go down ↘.", ru: "Вопросы с where/what/how — вниз ↘.", uz: "where/what/how li savollar — pastga ↘." },
+      },
+      {
+        id: "prea1-stress-q-q5", kind: "multi",
+        instr: { en: "Choose all the words with stress on the SECOND syllable.", ru: "Выберите все слова с ударением на ВТОРОМ слоге.", uz: "Urg‘usi IKKINCHI bo‘g‘inda bo‘lgan barcha so‘zlarni tanlang." },
+        prompt: "Stress on the second syllable:",
+        options: ["hotel", "teacher", "banana", "water"], answer: [0, 2],
+        hint: { en: "Say them aloud.", ru: "Произнесите их вслух.", uz: "Ularni ovoz chiqarib ayting." },
+        why: { en: "ho-TEL, ba-NA-na. But TEA-cher, WA-ter.", ru: "ho-TEL, ba-NA-na. А TEA-cher и WA-ter — на первом.", uz: "ho-TEL, ba-NA-na. TEA-cher va WA-ter esa — birinchisida." },
+      },
+    ],
+  },
 ];
