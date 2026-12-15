@@ -2339,7 +2339,7 @@ export const LESSONS: ELesson[] = [
           prompt: "How long has Dilnoza been training for the marathon?",
           options: ["Since January", "For fifteen years", "For ten days", "Since last year's race in Samarkand"], answer: 0,
           wrong: {
-            1: { en: "Fifteen years is how long her coach has trained runners.", ru: "Пятнадцать лет тренерует бегунов её тренер.", uz: "O‘n besh yildan beri uning murabbiyi yuguruvchilarni tayyorlaydi." },
+            1: { en: "Fifteen years is how long her coach has trained runners.", ru: "Пятнадцать лет тренирует бегунов её тренер.", uz: "O‘n besh yildan beri uning murabbiyi yuguruvchilarni tayyorlaydi." },
             2: { en: "Ten days is how long she didn't run after hurting her knee.", ru: "Десять дней она не бегала после травмы колена.", uz: "O‘n kun u tizzasini shikastlagach yugurmagan." },
           },
           hint: { en: "Look at the first sentence.", ru: "Посмотрите на первое предложение.", uz: "Birinchi gapga qarang." },
