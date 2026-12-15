@@ -1,21 +1,20 @@
 /* Vocabulary (word bank, flashcards with spaced repetition, personal lists) and Grammar Lab helpers. */
 import type { Engine } from "./engine";
 import { enState, XP_EN, type EWord, type Cefr, type ELesson } from "./english";
-import { EN_LESSONS, EN_LESSON } from "./content/english";
+import { EN_SLOT, loadLesson } from "./content/english";
 import { WORDS_EXTRA } from "./content/english/words";
 import { GRAMMAR, GRAM_TOPIC, type GramTopic } from "./content/english/grammar";
 
 export interface VocabWord extends EWord { level: Cefr; from?: string }
 export const wordKey = (w: string) => w.trim().toLowerCase();
 
-/** Every word a student can study: lesson vocabulary first, then the extra pack (duplicates dropped). */
+/** Every word a student can study. Lesson vocabulary is mirrored into the word packs
+    (with a link back to its lesson), so this list never needs the lesson files loaded. */
 export const EN_WORDS: VocabWord[] = (() => {
   const out: VocabWord[] = [], seen = new Set<string>();
-  const add = (w: EWord, level: Cefr, from?: string) => {
-    const k = wordKey(w.w); if (seen.has(k)) return; seen.add(k); out.push({ ...w, level, from });
-  };
-  for (const L of EN_LESSONS) for (const b of L.blocks) if (b.t === "vocab") for (const w of b.words) add(w, L.level, L.id);
-  for (const g of WORDS_EXTRA) for (const w of g.words) add(w, g.level);
+  for (const g of WORDS_EXTRA) for (const w of g.words) {
+    const k = wordKey(w.w); if (seen.has(k)) continue; seen.add(k); out.push({ ...w, level: g.level, from: g.from });
+  }
   return out;
 })();
 export const EN_WORD: Record<string, VocabWord> = Object.fromEntries(EN_WORDS.map((w) => [wordKey(w.w), w]));
@@ -74,8 +73,7 @@ export function finishGramRun(E: Engine, topic: GramTopic, right: number, total:
   const first = r.runs === 0;
   s.gram[topic.id] = { right: r.right + right, total: r.total + total, runs: r.runs + 1, best: Math.max(r.best, total ? Math.round((right / total) * 100) : 0), at: Date.now() };
   E.set("english", s);
-  const L = topic.lesson ? EN_LESSON[topic.lesson] : undefined;
-  E.logMinutes(Math.max(2, Math.round((L?.mins || 10) / 3)));
+  E.logMinutes(Math.max(2, Math.round((EN_SLOT[topic.lesson || ""]?.mins || 10) / 3)));
   return { first, xp: first ? XP_EN.gram : 0 };
 }
 /** Mastery 0–100: the best drill result, or the lesson's first-try score before any drill. */
@@ -86,9 +84,10 @@ export function gramMastery(E: Engine, topic: GramTopic): { pct: number; tried: 
   if (les?.done && les.score) return { pct: les.score[1] ? Math.round((les.score[0] / les.score[1]) * 100) : 0, tried: true };
   return { pct: 0, tried: false };
 }
-export const gramExercises = (topic: GramTopic) => {
-  const L: ELesson | undefined = topic.lesson ? EN_LESSON[topic.lesson] : undefined;
-  return L ? L.blocks.filter((b) => b.t === "ex").map((b) => (b as Extract<typeof b, { t: "ex" }>).ex) : [];
-};
+export async function gramExercises(topic: GramTopic) {
+  const L: ELesson | undefined = topic.lesson ? await loadLesson(topic.lesson) : undefined;
+  const list = L ? L.blocks.filter((b) => b.t === "ex").map((b) => (b as Extract<typeof b, { t: "ex" }>).ex) : [];
+  return L?.quiz ? [...list, ...L.quiz] : list;
+}
 export { GRAMMAR, GRAM_TOPIC };
 export type { GramTopic };

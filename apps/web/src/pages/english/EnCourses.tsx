@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { Link, Navigate, useParams } from "react-router-dom";
 import { ArrowRight, BookOpenText, CheckCircle2, Circle, Clock, Languages, Lock, PlayCircle, Search } from "lucide-react";
-import { CEFR, CEFR_CODE, EN_LESSON, EN_LEVEL, EN_PATH, EN_UNIT, enState, lessonStatus, levelProgress, supportFor, unitProgress, unitsOf, type Cefr, type ESkill } from "@sat1600/shared";
+import { CEFR, CEFR_CODE, EN_LEVEL, EN_PATH, EN_SLOT, EN_TRACKS, EN_UNIT, KIND_SKILL, enState, lessonStatus, levelProgress, supportFor, trackUnits, unitProgress, unitsOf, type Cefr, type ESkill } from "@sat1600/shared";
 import { useEngine } from "@/lib/store";
 import { useT, useTitle } from "@/lib/hooks";
 import { cn } from "@/lib/utils";
@@ -24,12 +24,13 @@ function StatusIcon({ s }: { s: ReturnType<typeof lessonStatus> }) {
 function LessonRow({ id, title, n }: { id: string; title: string; n?: number }) {
   const { t } = useT();
   const E = useEngine();
-  const s = lessonStatus(E, id), L = EN_LESSON[id];
+  const s = lessonStatus(E, id), slot = EN_SLOT[id];
   const body = <>
     {n != null && <span className="w-6 text-center text-xs font-bold text-ink-2">{n}</span>}
     <StatusIcon s={s} />
     <span lang="en" className={cn("flex-1 font-semibold", s === "soon" ? "text-ink-2" : "text-ink")}>{title}</span>
-    {L && <span className="text-xs text-ink-2 max-sm:hidden">{t("eng_min_n", { n: L.mins })}</span>}
+    {slot?.k && <span className="rounded-full bg-canvas px-2 py-0.5 text-[11px] font-semibold text-ink-2 max-md:hidden">{t("eng_k_" + slot.k)}</span>}
+    {slot?.mins != null && <span className="text-xs text-ink-2 max-sm:hidden">{t("eng_min_n", { n: slot.mins })}</span>}
     <span className={cn("rounded-full px-2 py-0.5 text-[11px] font-bold", s === "done" ? "bg-mint text-green-ink" : s === "started" ? "bg-gold-bg text-gold-ink" : s === "soon" ? "bg-track text-ink-2" : "bg-canvas text-ink-2")}>{t("eng_st_" + s)}</span>
   </>;
   return s === "soon"
@@ -77,6 +78,20 @@ export function EnCourses() {
           );
         })}
       </div>
+
+      <div className="grid gap-1 pt-2"><h2 className="text-xl font-extrabold">{t("eng_tracks_h")}</h2><p className="text-sm text-ink-2">{t("eng_tracks_p")}</p></div>
+      <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
+        {EN_TRACKS.map((tr) => {
+          const slots = trackUnits(tr.id).flatMap((u) => u.lessons);
+          return (
+            <Card key={tr.id}><CardContent className="grid gap-2 pt-5">
+              <div className="flex items-center justify-between gap-2"><b className="text-base">{tr.name}</b><CefrBadge level={tr.level} /></div>
+              <p lang={x.xl} className="text-sm text-ink-2">{x.x3(tr.desc)}</p>
+              <div className="flex flex-wrap gap-2 text-xs font-semibold text-ink-2"><span>{t("eng_lessons_n", { n: slots.length })}</span><span className="rounded-full bg-track px-2 py-0.5 font-bold">{t("eng_in_prep")}</span></div>
+            </CardContent></Card>
+          );
+        })}
+      </div>
     </div>
   );
 }
@@ -92,7 +107,7 @@ export function EnLevel() {
   if (!c) return <Navigate to="/english/courses" replace />;
   const L = EN_LEVEL[c], p = levelProgress(E, c), units = unitsOf(c), st = enState(E);
   const sup = supportFor(c, st.imm);
-  const skills = [...new Set(units.flatMap((u) => u.lessons.map((l) => EN_LESSON[l.id]).filter(Boolean).flatMap((l) => l!.skills)))] as ESkill[];
+  const skills = [...new Set(units.flatMap((u) => u.lessons.map((l) => KIND_SKILL[l.k || "grammar"])))] as ESkill[];
   return (
     <div className="grid gap-5">
       <Crumbs items={[{ to: "/english/courses", label: t("eng_nav_courses") }, { label: `${CEFR_CODE[c]} · ${L.name}` }]} />
@@ -198,7 +213,7 @@ export function EnUnit() {
   useTitle(u?.title || "");
   if (!u) return <Navigate to="/english/path" replace />;
   const up = unitProgress(E, u.id);
-  const first = u.lessons.find((l) => EN_LESSON[l.id] && !enState(E).les[l.id]?.done);
+  const first = u.lessons.find((l) => l.ready && !enState(E).les[l.id]?.done);
   return (
     <div className="grid gap-5">
       <Crumbs items={[{ to: "/english/path", label: t("eng_nav_path") }, { to: "/english/level/" + u.level, label: `${CEFR_CODE[u.level]} · ${EN_LEVEL[u.level].name}` }, { label: u.title }]} />
@@ -209,15 +224,9 @@ export function EnUnit() {
           {first && <Button asChild><Link to={"/english/lesson/" + first.id}>{t("eng_start_lesson")}<ArrowRight /></Link></Button>}</div>
       </section>
       <Card><CardHeader><CardTitle>{t("eng_lessons_h")}</CardTitle></CardHeader><CardContent className="grid gap-1">
-        {u.lessons.map((l, i) => {
-          const L = EN_LESSON[l.id];
-          return (
-            <div key={l.id} className="grid gap-1 rounded-xl border border-line p-1">
-              <LessonRow id={l.id} title={l.title} n={i + 1} />
-              {L && <p lang={x.xl} className="px-12 pb-2 text-sm text-ink-2 max-sm:px-3">{x.x3(L.goal)}</p>}
-            </div>
-          );
-        })}
+        {u.lessons.map((l, i) => (
+          <div key={l.id} className="grid gap-1 rounded-xl border border-line p-1"><LessonRow id={l.id} title={l.title} n={i + 1} /></div>
+        ))}
       </CardContent></Card>
     </div>
   );

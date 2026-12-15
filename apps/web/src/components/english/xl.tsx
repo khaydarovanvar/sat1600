@@ -7,7 +7,7 @@ import { CEFR_CODE, enState, explainLang, setExplainLang, supportFor, type Cefr,
 import i18n from "@/lib/i18n";
 import { useEngine } from "@/lib/store";
 import { useT } from "@/lib/hooks";
-import { canSpeak, sayEn } from "@/lib/speech";
+import { canAudio, say, stopAudio } from "@/lib/audio";
 import { cn } from "@/lib/utils";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 
@@ -126,11 +126,11 @@ export function SkillBadge({ skill }: { skill: ESkill }) {
 export function Say({ text, className, label, rate }: { text: string; className?: string; label?: string; rate?: number }) {
   const { t } = useT();
   const [on, setOn] = useState(false);
-  const ok = canSpeak();
-  useEffect(() => () => { if (on && canSpeak()) window.speechSynthesis.cancel(); }, [on]);
+  const ok = canAudio();
+  useEffect(() => () => { if (on) stopAudio(); }, [on]);
   return (
     <button type="button" disabled={!ok} title={ok ? t("eng_say_t") : t("eng_say_none")} aria-label={label || `${t("eng_listen")}: ${text}`}
-      onClick={() => { setOn(true); sayEn(text, { rate, onEnd: () => setOn(false) }); }}
+      onClick={() => { setOn(true); say(text, { slow: rate != null && rate < 0.8, onEnd: () => setOn(false) }); }}
       className={cn("inline-grid size-8 shrink-0 place-items-center rounded-full bg-mint text-green-ink hover:bg-green hover:text-white disabled:opacity-40 [&_svg]:size-4", on && "bg-green text-white", className)}>
       <Volume2 aria-hidden />
     </button>

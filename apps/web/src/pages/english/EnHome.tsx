@@ -2,7 +2,7 @@
    words and grammar from finished lessons, recent activity and a rule-based tip. All numbers come from the student's own work. */
 import { Link, Navigate } from "react-router-dom";
 import { ArrowRight, Award, BookOpenText, CalendarDays, CheckCircle2, Circle, ClipboardCheck, Flame, GraduationCap, Languages, Lightbulb, Map as MapIcon, Sparkles, Star, Target, Trophy } from "lucide-react";
-import { CEFR, CEFR_CODE, EN_LESSON, EN_LESSONS, EN_LEVEL, EN_PATH, EN_UNIT, GRAMMAR, enState, enXp, gramMastery, lessonsThisWeek, levelProgress, nextLesson, vocabStats, type ESkill } from "@sat1600/shared";
+import { CEFR, CEFR_CODE, EN_LEVEL, EN_PATH, EN_SLOT, EN_UNIT, GRAMMAR, KIND_SKILL, enState, enXp, gramMastery, lessonsThisWeek, levelProgress, nextLesson, vocabStats, type ESkill } from "@sat1600/shared";
 import { useEngine } from "@/lib/store";
 import { useT, useTitle } from "@/lib/hooks";
 import { cn } from "@/lib/utils";
@@ -24,16 +24,16 @@ export default function EnHome() {
   const level = su.level || "prea1", target = su.target || CEFR[Math.min(6, CEFR.indexOf(level) + 1)];
   const lp = levelProgress(E, level);
   const ready = EN_PATH.filter((p) => p.ready), doneAll = ready.filter((p) => st.les[p.id]?.done);
-  const nxt = nextLesson(E), nl = nxt && EN_LESSON[nxt.id];
+  const nl = nextLesson(E);
   const week = lessonsThisWeek(E), goal = su.days || 5;
   const xp = enXp(E);
-  const done = EN_LESSONS.filter((l) => st.les[l.id]?.done);
+  const done = doneAll;
   const vs = vocabStats(E);
   const topics = GRAMMAR.filter((g) => g.lesson), gDone = topics.filter((g) => gramMastery(E, g).tried);
-  const skillPct = (k: ESkill) => { const all = EN_LESSONS.filter((l) => l.skills.includes(k)); return all.length ? { d: all.filter((l) => st.les[l.id]?.done).length, n: all.length } : null; };
+  const skillPct = (k: ESkill) => { const all = ready.filter((p) => KIND_SKILL[p.k || "grammar"] === k); return all.length ? { d: all.filter((p) => st.les[p.id]?.done).length, n: all.length } : null; };
   const place = st.place?.[st.place.length - 1];
   const recent = [
-    ...Object.entries(st.les).filter(([id]) => EN_LESSON[id]).map(([id, r]) => ({ at: r.at, title: EN_LESSON[id].title, what: r.done ? t("eng_act_done", { s: r.score ? `${r.score[0]}/${r.score[1]}` : "" }) : t("eng_act_started"), to: "/english/lesson/" + id, icon: r.done ? <CheckCircle2 /> : <BookOpenText /> })),
+    ...Object.entries(st.les).filter(([id]) => EN_SLOT[id]).map(([id, r]) => ({ at: r.at, title: EN_SLOT[id].title, what: r.done ? t("eng_act_done", { s: r.score ? `${r.score[0]}/${r.score[1]}` : "" }) : t("eng_act_started"), to: "/english/lesson/" + id, icon: r.done ? <CheckCircle2 /> : <BookOpenText /> })),
     ...(st.place || []).map((p) => ({ at: p.at, title: t("eng_pl_t"), what: t("eng_act_place", { l: CEFR_CODE[p.level] }), to: "/english/placement", icon: <ClipboardCheck /> })),
   ].sort((a, b) => b.at - a.at).slice(0, 5);
   // Tip: rule-based, from the student's own progress.
@@ -86,11 +86,11 @@ export default function EnHome() {
         </CardContent></Card>
 
         <Card className="overflow-hidden"><CardHeader><CardTitle>{t("eng_next_h")}</CardTitle></CardHeader><CardContent className="grid gap-3">
-          {nl && nxt ? <>
+          {nl ? <>
             <div className="flex items-center gap-2"><CefrBadge level={nl.level} /><span className="text-xs font-semibold text-ink-2">{EN_UNIT[nl.unit]?.title}</span></div>
             <b lang="en" className="text-lg leading-snug">{nl.title}</b>
-            <p lang={x.xl} className="text-sm text-ink-2">{x.x3(nl.goal)}</p>
-            <div className="flex flex-wrap gap-1.5 text-xs text-ink-2"><span>{t("eng_min_n", { n: nl.mins })}</span>·<span>{nl.skills.map((s) => t("eng_sk_" + s)).join(", ")}</span></div>
+            {EN_UNIT[nl.unit] && <p lang={x.xl} className="text-sm text-ink-2">{x.x3(EN_UNIT[nl.unit].desc)}</p>}
+            <div className="flex flex-wrap gap-1.5 text-xs text-ink-2"><span>{t("eng_min_n", { n: nl.mins || 15 })}</span>·<span>{t("eng_k_" + (nl.k || "grammar"))}</span></div>
             <Button asChild><Link to={"/english/lesson/" + nl.id}>{st.les[nl.id] ? t("eng_continue") : t("eng_start_lesson")}<ArrowRight /></Link></Button>
           </> : <p className="text-sm text-ink-2">{t("eng_all_done")}</p>}
         </CardContent></Card>

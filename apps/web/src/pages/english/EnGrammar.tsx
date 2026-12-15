@@ -1,11 +1,11 @@
 /* Grammar Lab: topics by CEFR level with theory from the lessons, common mistakes,
    a quick drill of the lesson's exercises, and a mastery score. */
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { ArrowLeft, ArrowRight, BookOpenText, CheckCircle2, Dumbbell, Lightbulb, PartyPopper, RotateCcw, XCircle } from "lucide-react";
 import {
-  CEFR, EN_LESSON, GRAMMAR, GRAM_TOPIC, XP_EN, checkEx, enState, finishGramRun, gramExercises, gramMastery, gramRec,
-  type EAns, type EBlock, type EEx, type GramTopic,
+  CEFR, GRAMMAR, GRAM_TOPIC, XP_EN, checkEx, enState, finishGramRun, gramMastery, gramRec, loadLesson,
+  type EAns, type EBlock, type EEx, type ELesson, type GramTopic,
 } from "@sat1600/shared";
 import { useEngine } from "@/lib/store";
 import { useT, useTitle } from "@/lib/hooks";
@@ -70,20 +70,25 @@ export function EnGrammarTopic() {
   const { id = "" } = useParams();
   const g = GRAM_TOPIC[id];
   useTitle(g ? g.title : t("eng_gl_t"));
-  if (!g || !g.lesson) return (
+  const [L, setL] = useState<ELesson | null | undefined>(undefined);
+  useEffect(() => { let on = true; setL(undefined); if (g?.lesson) void loadLesson(g.lesson).then((l) => on && setL(l || null)); else setL(null); return () => { on = false; }; }, [g]);
+  if (!g || !g.lesson || L === null) return (
     <div className="grid gap-3"><p className="text-ink-2">{t("eng_gt_soon")}</p>
       <Button asChild className="justify-self-start"><Link to="/english/grammar"><ArrowLeft />{t("eng_gl_t")}</Link></Button></div>
   );
-  return <Topic g={g} />;
+  if (!L) return <p className="p-6 text-center text-ink-2">…</p>;
+  return <Topic g={g} L={L} />;
 }
 
-function Topic({ g }: { g: GramTopic }) {
+function Topic({ g, L }: { g: GramTopic; L: ELesson }) {
   const { t } = useT();
   const E = useEngine();
   const x = useXL();
   const support = useSupport(g.level);
-  const L = EN_LESSON[g.lesson!];
-  const exs = useMemo(() => gramExercises(g), [g]);
+  const exs = useMemo(() => {
+    const list = L.blocks.filter((b) => b.t === "ex").map((b) => (b as Extract<EBlock, { t: "ex" }>).ex);
+    return L.quiz ? [...list, ...L.quiz] : list;
+  }, [L]);
   const [phase, setPhase] = useState<"view" | "run" | "done">("view");
   const [order, setOrder] = useState<EEx[]>([]);
   const [i, setI] = useState(0);

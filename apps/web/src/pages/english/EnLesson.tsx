@@ -4,10 +4,10 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { ArrowLeft, ArrowRight, BookOpenText, CheckCircle2, CircleDot, Clock, Cloud, Lightbulb, ListChecks, PartyPopper, Play, RotateCcw, Square, Target, XCircle } from "lucide-react";
-import { CEFR_CODE, EN_LESSON, EN_PATH, EN_UNIT, EN_LEVEL, XP_EN, enState, finishLesson, lessonRec, saveLesson, type EAns, type EBlock, type ELesson, type Support } from "@sat1600/shared";
+import { CEFR_CODE, EN_PATH, EN_SLOT, EN_UNIT, EN_LEVEL, QUIZ_PASS, XP_EN, enState, finishLesson, lessonRec, loadLesson, saveLesson, saveQuizRun, type EAns, type EBlock, type ELesson, type Support } from "@sat1600/shared";
 import { useEngine } from "@/lib/store";
 import { useT, useTitle } from "@/lib/hooks";
-import { canSpeak, playLines } from "@/lib/speech";
+import { canAudio, playSeq } from "@/lib/audio";
 import { cn } from "@/lib/utils";
 import { Bar, Crumbs } from "@/components/kit";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -19,15 +19,17 @@ export default function EnLessonPage() {
   return <XLTemp><EnLesson /></XLTemp>;
 }
 
-const BLOCK_KEY: Record<EBlock["t"], string> = { explain: "eng_b_explain", examples: "eng_b_examples", vocab: "eng_b_vocab", dialog: "eng_b_dialog", mistakes: "eng_b_mistakes", ex: "eng_b_ex" };
+const BLOCK_KEY: Record<EBlock["t"], string> = { explain: "eng_b_explain", examples: "eng_b_examples", vocab: "eng_b_vocab", dialog: "eng_b_dialog", reading: "eng_b_reading", mistakes: "eng_b_mistakes", speak: "eng_b_speak", write: "eng_b_write", ex: "eng_b_ex" };
 
 function EnLesson() {
   const { t } = useT();
   const { id = "" } = useParams();
   const E = useEngine();
-  const L = EN_LESSON[id];
-  const slot = EN_PATH.find((p) => p.id === id);
+  const slot = EN_SLOT[id];
+  const [L, setL] = useState<ELesson | null | undefined>(undefined);
+  useEffect(() => { let on = true; setL(undefined); void loadLesson(id).then((l) => { if (on) setL(l || null); }); return () => { on = false; }; }, [id]);
   useTitle(L?.title || slot?.title || "");
+  if (L === undefined && slot?.ready) return <p className="p-10 text-center text-ink-2" aria-busy="true">…</p>;
   if (!L) return (
     <div className="mx-auto grid max-w-[640px] justify-items-center gap-3 rounded-3xl border border-line bg-surface p-8 text-center shadow-card">
       <img src="./assets/m-pencil.webp" alt="" className="h-[140px] w-auto" />
@@ -51,7 +53,9 @@ function Player({ L, rec0 }: { L: ELesson; rec0: ReturnType<typeof lessonRec> })
   const [checked, setChecked] = useState<Record<string, boolean>>(rec0.checked);
   const [retry, setRetry] = useState<string[]>(rec0.retry || []);
   const [seen, setSeen] = useState(Math.max(rec0.seen || 0, rec0.step));
-  const [finished, setFinished] = useState<null | { right: number; total: number; first: boolean }>(null);
+  const [finished, setFinished] = useState<null | { right: number; total: number; first: boolean; qz?: [number, number] }>(null);
+  const [quiz, setQuiz] = useState<null | { i: number; ans: Record<string, EAns>; checked: Record<string, boolean>; retry: string[] }>(null);
+  const [quizFail, setQuizFail] = useState<[number, number] | null>(null);
   const [allTr, setAllTr] = useState(support === 0);
   const [saved, setSaved] = useState(false);
   const top = useRef<HTMLDivElement>(null);
@@ -71,14 +75,60 @@ function Player({ L, rec0 }: { L: ELesson; rec0: ReturnType<typeof lessonRec> })
   const exId = b.t === "ex" ? b.ex.id : "";
   const result = b.t === "ex" && exId in checked && !retry.includes(exId) ? checkAnswer(b.ex, ans[exId]) : undefined;
   const canNext = b.t !== "ex" || result !== undefined;
+  const startQuiz = () => { setQuizFail(null); setQuiz({ i: 0, ans: {}, checked: {}, retry: [] }); top.current?.scrollIntoView({ block: "start" }); };
   const next = () => {
     if (step < L.blocks.length - 1) go(step + 1);
+    else if (L.quiz?.length) startQuiz();
     else { setFinished(finishLesson(E, L)); top.current?.scrollIntoView({ block: "start" }); }
   };
 
   if (!started) return <Overview L={L} support={support} onStart={() => setStarted(true)} />;
   if (finished) return <Done L={L} r={finished} checked={checked} onReview={() => { setFinished(null); go(0); }}
-    onAgain={() => { setAns({}); setChecked({}); setRetry([]); setFinished(null); go(0); }} onNext={(to) => nav(to)} />;
+    onAgain={() => { setAns({}); setChecked({}); setRetry([]); setFinished(null); setQuiz(null); setQuizFail(null); go(0); }} onNext={(to) => nav(to)} />;
+  if (quizFail) {
+    const [qr, qn] = quizFail;
+    return (
+      <div ref={top} className="mx-auto grid w-full max-w-xl scroll-mt-24 gap-4 text-center">
+        <img src="./assets/m-pencil.webp" alt="" className="mx-auto h-[120px] w-auto" />
+        <h1 className="text-2xl font-extrabold">{t("eng_quiz_failed_t")}</h1>
+        <p lang={x.xl} className="text-ink-2">{x.xt("eng_quiz_failed_d", { r: qr, n: qn, p: Math.round(QUIZ_PASS * 100) })}</p>
+        <Bar value={qn ? (qr / qn) * 100 : 0} tone="warn" />
+        <div className="flex flex-wrap justify-center gap-2">
+          <Button size="lg" onClick={() => { setQuizFail(null); go(0); }}><BookOpenText />{t("eng_review_lesson")}</Button>
+          <Button size="lg" variant="outline" onClick={startQuiz}><RotateCcw />{t("eng_quiz_retry")}</Button>
+        </div>
+      </div>
+    );
+  }
+  if (quiz && L.quiz?.length) {
+    const qs = L.quiz, qx = qs[quiz.i], qid = qx.id;
+    const qDone = qid in quiz.checked && !quiz.retry.includes(qid);
+    const qResult = qDone ? checkAnswer(qx, quiz.ans[qid]) : undefined;
+    return (
+      <div ref={top} className="mx-auto grid w-full max-w-3xl scroll-mt-24 gap-4">
+        <div className="grid gap-1">
+          <span className="text-xs font-extrabold uppercase tracking-[.12em] text-green-ink">{x.xt("eng_quiz")} · <span lang="en">{L.title}</span></span>
+          <p lang={x.xl} className="text-sm text-ink-2">{x.xt("eng_quiz_note", { n: qs.length, p: Math.round(QUIZ_PASS * 100) })}</p>
+        </div>
+        <div className="flex items-center gap-3"><Bar value={(quiz.i / qs.length) * 100} className="flex-1" /><span className="shrink-0 text-xs font-bold text-ink-2">{t("eng_quiz_q_of", { n: quiz.i + 1, of: qs.length })}</span></div>
+        <Card><CardContent className="grid gap-5 p-6 max-sm:p-4">
+          <Exercise ex={qx} support={allTr ? 0 : support} value={quiz.ans[qid]} result={qResult}
+            onChange={(v) => setQuiz({ ...quiz, ans: { ...quiz.ans, [qid]: v as EAns } })}
+            onCheck={() => { const ok = checkAnswer(qx, quiz.ans[qid]); setQuiz({ ...quiz, checked: qid in quiz.checked ? quiz.checked : { ...quiz.checked, [qid]: ok }, retry: quiz.retry.filter((z) => z !== qid) }); }}
+            onRetry={() => { const a = { ...quiz.ans }; delete a[qid]; setQuiz({ ...quiz, ans: a, retry: [...quiz.retry, qid] }); }}
+            onNext={() => {
+              if (quiz.i + 1 < qs.length) { setQuiz({ ...quiz, i: quiz.i + 1 }); top.current?.scrollIntoView({ block: "start" }); return; }
+              const right = qs.filter((z) => quiz.checked[z.id]).length;
+              setQuiz(null);
+              if (right / qs.length >= QUIZ_PASS) { setFinished(finishLesson(E, L, [right, qs.length])); }
+              else { saveQuizRun(E, L.id, [right, qs.length]); setQuizFail([right, qs.length]); }
+              top.current?.scrollIntoView({ block: "start" });
+            }}
+            nextLabel={quiz.i + 1 >= qs.length ? t("eng_finish") : undefined} />
+        </CardContent></Card>
+      </div>
+    );
+  }
 
   return (
     <div ref={top} className="grid scroll-mt-24 gap-4">
@@ -96,7 +146,7 @@ function Player({ L, rec0 }: { L: ELesson; rec0: ReturnType<typeof lessonRec> })
       <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_300px]">
         <Card><CardContent className="grid gap-5 p-6 max-sm:p-4">
           <span className="text-xs font-extrabold uppercase tracking-[.12em] text-green-ink">{x.xt(BLOCK_KEY[b.t])}</span>
-          <BlockView b={b} support={allTr ? 0 : support} L={L}
+          <BlockView b={b} support={allTr ? 0 : support} L={L} wr={b.t === "write" ? { value: (ans["wr" + step] as string) || "", onChange: (v) => setAns({ ...ans, ["wr" + step]: v }) } : undefined}
             ex={b.t === "ex" ? { value: ans[exId], result,
               onChange: (v) => setAns({ ...ans, [exId]: v as EAns }),
               onCheck: () => { const ok = checkAnswer(b.ex, ans[exId]); if (!(exId in checked)) setChecked({ ...checked, [exId]: ok }); setRetry(retry.filter((r) => r !== exId)); },
@@ -104,7 +154,7 @@ function Player({ L, rec0 }: { L: ELesson; rec0: ReturnType<typeof lessonRec> })
             } : undefined} />
           <div className="flex items-center justify-between gap-2 border-t border-line pt-4">
             <Button variant="outline" onClick={() => go(step - 1)} disabled={step === 0}><ArrowLeft />{t("eng_prev")}</Button>
-            <Button onClick={next} disabled={!canNext}>{step === L.blocks.length - 1 ? t("eng_finish") : t("eng_next")}<ArrowRight /></Button>
+            <Button onClick={next} disabled={!canNext}>{step === L.blocks.length - 1 ? (L.quiz?.length ? x.xt("eng_quiz") : t("eng_finish")) : t("eng_next")}<ArrowRight /></Button>
           </div>
         </CardContent></Card>
 
@@ -149,7 +199,7 @@ function Overview({ L, support, onStart }: { L: ELesson; support: Support; onSta
           <h1 lang="en" className="text-[clamp(26px,3vw,36px)] font-extrabold leading-tight">{L.title}</h1>
           <p lang={x.xl} className="text-ink">{x.x3(L.goal)}</p>
           <div className="flex flex-wrap gap-1.5">{L.skills.map((s) => <SkillBadge key={s} skill={s} />)}</div>
-          <div className="flex flex-wrap gap-4 text-sm font-semibold text-ink-2"><span className="flex items-center gap-1"><Clock className="size-4" />{t("eng_min_n", { n: L.mins })}</span><span className="flex items-center gap-1"><BookOpenText className="size-4" />{t("eng_steps_n", { n: L.blocks.length })}</span><span>{t("eng_ex_n", { n: exs })}</span><span>{t("eng_words_n", { n: words.length })}</span></div>
+          <div className="flex flex-wrap gap-4 text-sm font-semibold text-ink-2"><span className="flex items-center gap-1"><Clock className="size-4" />{t("eng_min_n", { n: L.mins })}</span><span className="flex items-center gap-1"><BookOpenText className="size-4" />{t("eng_steps_n", { n: L.blocks.length })}</span><span>{t("eng_ex_n", { n: exs })}</span><span>{t("eng_words_n", { n: words.length })}</span>{(L.quiz?.length || 0) > 0 && <span className="flex items-center gap-1"><ListChecks className="size-4" />{t("eng_quiz_n", { n: L.quiz!.length })}</span>}</div>
           <div className="flex flex-wrap items-center gap-2 pt-1"><Button size="lg" onClick={onStart}><Play />{t("eng_start_lesson")}</Button><ExplainLangSelect /></div>
           <p className="text-xs text-ink-2">{t("eng_sup_" + support)} — {t("eng_sup_d_" + support, { l: x.xl === "en" ? "English" : x.xl === "ru" ? "Русский" : "O‘zbekcha" })}</p>
         </div>
@@ -163,7 +213,7 @@ function Overview({ L, support, onStart }: { L: ELesson; support: Support; onSta
 }
 
 type ExProps = { value: EAns | undefined; result: boolean | undefined; onChange: (v: EAns | undefined) => void; onCheck: () => void; onRetry: () => void };
-function BlockView({ b, support, ex }: { b: EBlock; support: Support; L: ELesson; ex?: ExProps }) {
+function BlockView({ b, support, ex, wr }: { b: EBlock; support: Support; L: ELesson; ex?: ExProps; wr?: { value: string; onChange: (v: string) => void } }) {
   const x = useXL();
   const { t } = useT();
   switch (b.t) {
@@ -175,6 +225,37 @@ function BlockView({ b, support, ex }: { b: EBlock; support: Support; L: ELesson
         {b.rules && <ul className="grid gap-2">{b.rules.map((r, i) => <li key={i} lang={x.xl} className="flex gap-2 rounded-xl bg-canvas p-3 text-sm"><CheckCircle2 className="mt-0.5 size-4 shrink-0 text-green-ink" />{x.x3(r)}</li>)}</ul>}
       </div>
     );
+    case "reading": return (
+      <div className="grid gap-4">
+        {b.title && <h2 lang="en" className="text-2xl font-extrabold">{b.title}</h2>}
+        <div className="grid gap-3 rounded-2xl border border-line bg-canvas p-4">
+          <div className="flex items-center gap-2"><Say text={b.text} /><span className="text-xs font-bold text-ink-2">{t("eng_audio_en")}</span></div>
+          {b.text.split(/\n+/).map((p, i) => <p key={i} lang="en" className="text-[16px] leading-relaxed">{p}</p>)}
+        </div>
+        <TrLine tr={b.tr} support={support} />
+        {b.note && <p lang={x.xl} className="flex gap-2 rounded-xl bg-mint p-3 text-sm"><Lightbulb className="mt-0.5 size-4 shrink-0 text-green-ink" />{x.x3(b.note)}</p>}
+      </div>
+    );
+    case "speak": return (
+      <div className="grid gap-4">
+        <p lang={x.xl} className="text-[16px] font-semibold">{x.x3(b.prompt)}</p>
+        <p lang={x.xl} className="text-sm text-ink-2">{x.xt(b.mode === "shadow" ? "eng_speak_shadow" : "eng_speak_role")}</p>
+        <ul className="grid gap-2">
+          {b.lines.map((l, i) => (
+            <li key={i} className="flex items-start gap-3 rounded-2xl border border-line p-3">
+              <Say text={l.text} />
+              <div className="grid flex-1 gap-1">
+                {l.who && <small className="font-bold text-ink-2">{l.who}</small>}
+                <p lang="en" className="text-[17px] font-bold">{l.text}</p>
+                <TrLine tr={l.tr} support={support} />
+              </div>
+            </li>
+          ))}
+        </ul>
+        <p lang={x.xl} className="text-xs text-ink-2">{x.xt("eng_speak_rec_soon")}</p>
+      </div>
+    );
+    case "write": return <WriteTask b={b} support={support} value={wr?.value || ""} onChange={wr?.onChange || (() => {})} />;
     case "examples": return (
       <ul className="grid gap-2">
         {b.items.map((e, i) => (
@@ -218,6 +299,35 @@ function BlockView({ b, support, ex }: { b: EBlock; support: Support; L: ELesson
   }
 }
 
+function WriteTask({ b, support, value, onChange }: { b: Extract<EBlock, { t: "write" }>; support: Support; value: string; onChange: (v: string) => void }) {
+  const x = useXL();
+  const [showModel, setShowModel] = useState(false);
+  const min = b.min || 20;
+  const words = value.trim() ? value.trim().split(/\s+/).length : 0;
+  const enough = words >= min;
+  return (
+    <div className="grid gap-4">
+      <p lang={x.xl} className="text-[16px] font-semibold">{x.x3(b.prompt)}</p>
+      {b.tips && <ul className="grid gap-1.5">{b.tips.map((p, i) => <li key={i} lang={x.xl} className="flex gap-2 text-sm text-ink-2"><Lightbulb className="mt-0.5 size-4 shrink-0 text-gold-ink" />{x.x3(p)}</li>)}</ul>}
+      <textarea lang="en" value={value} onChange={(e) => onChange(e.target.value)} rows={6} spellCheck placeholder={x.xt("eng_write_here")}
+        className="w-full resize-y rounded-2xl border border-line bg-surface p-4 text-[16px] leading-relaxed outline-none transition focus:border-green focus:ring-2 focus:ring-green/25" />
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <span className={cn("text-sm font-bold", enough ? "text-green-ink" : "text-ink-2")}>{x.xt("eng_write_words", { n: words, min })}</span>
+        {!showModel
+          ? <Button type="button" variant="outline" disabled={!enough} onClick={() => setShowModel(true)}><BookOpenText />{x.xt(enough ? "eng_write_model_b" : "eng_write_locked")}</Button>
+          : null}
+      </div>
+      {showModel && (
+        <div className="grid gap-2 rounded-2xl border border-green/40 bg-mint p-4">
+          <b className="text-sm uppercase tracking-wide text-green-ink">{x.xt("eng_write_model")}</b>
+          <p lang="en" className="text-[16px] leading-relaxed">{b.model}</p>
+          <TrLine tr={b.modelTr} support={support} />
+        </div>
+      )}
+    </div>
+  );
+}
+
 function hl(s: string, part: string): ReactNode {
   const i = s.indexOf(part);
   if (i < 0) return s;
@@ -227,24 +337,24 @@ function hl(s: string, part: string): ReactNode {
 function Dialog({ lines, support }: { lines: Extract<EBlock, { t: "dialog" }>["lines"]; support: Support }) {
   const { t } = useT();
   const [cur, setCur] = useState<number | null>(null);
-  const ctl = useRef<ReturnType<typeof playLines> | null>(null);
+  const ctl = useRef<ReturnType<typeof playSeq> | null>(null);
   useEffect(() => () => ctl.current?.stop(), []);
   const play = () => {
     ctl.current?.stop();
-    ctl.current = playLines(lines.map((l) => ({ voice: l.voice, text: l.text })), { rate: 0.9, onLine: setCur, onEnd: () => setCur(null), onError: () => setCur(null) });
+    ctl.current = playSeq(lines.map((l) => ({ voice: l.voice, text: l.text })), { onLine: setCur, onEnd: () => setCur(null), onError: () => setCur(null) });
   };
   return (
     <div className="grid gap-3">
       <div className="flex items-center gap-2">
-        {cur == null ? <Button onClick={play} disabled={!canSpeak()}><Play />{t("eng_play_dialog")}</Button> : <Button variant="outline" onClick={() => { ctl.current?.stop(); setCur(null); }}><Square />{t("eng_stop")}</Button>}
-        <span className="text-xs text-ink-2">{canSpeak() ? t("eng_audio_en") : t("eng_say_none")}</span>
+        {cur == null ? <Button onClick={play} disabled={!canAudio()}><Play />{t("eng_play_dialog")}</Button> : <Button variant="outline" onClick={() => { ctl.current?.stop(); setCur(null); }}><Square />{t("eng_stop")}</Button>}
+        <span className="text-xs text-ink-2">{canAudio() ? t("eng_audio_en") : t("eng_say_none")}</span>
       </div>
       <ul className="grid gap-2">
         {lines.map((l, i) => (
-          <li key={i} className={cn("flex gap-3", l.voice === "m" && "flex-row-reverse text-right")}>
-            <span className={cn("grid size-9 shrink-0 place-items-center rounded-full text-sm font-extrabold text-white", l.voice === "f" ? "bg-green" : "bg-[#2D6FB2]")}>{l.who[0]}</span>
+          <li key={i} className={cn("flex gap-3", !l.voice.startsWith("f") && "flex-row-reverse text-right")}>
+            <span className={cn("grid size-9 shrink-0 place-items-center rounded-full text-sm font-extrabold text-white", l.voice.startsWith("f") ? "bg-green" : "bg-[#2D6FB2]")}>{(l.who || "?")[0]}</span>
             <div className={cn("grid max-w-[80%] gap-1 rounded-2xl border px-3 py-2", cur === i ? "border-green bg-mint" : "border-line bg-surface")}>
-              <small className="font-bold text-ink-2">{l.who}</small>
+              {l.who && <small className="font-bold text-ink-2">{l.who}</small>}
               <p lang="en" className="font-semibold">{l.text}</p>
               <TrLine tr={l.tr} support={support} />
             </div>
@@ -255,7 +365,7 @@ function Dialog({ lines, support }: { lines: Extract<EBlock, { t: "dialog" }>["l
   );
 }
 
-function Done({ L, r, checked, onReview, onAgain, onNext }: { L: ELesson; r: { right: number; total: number; first: boolean }; checked: Record<string, boolean>; onReview: () => void; onAgain: () => void; onNext: (to: string) => void }) {
+function Done({ L, r, checked, onReview, onAgain, onNext }: { L: ELesson; r: { right: number; total: number; first: boolean; qz?: [number, number] }; checked: Record<string, boolean>; onReview: () => void; onAgain: () => void; onNext: (to: string) => void }) {
   const { t } = useT();
   const x = useXL();
   const E = useEngine();
@@ -273,6 +383,7 @@ function Done({ L, r, checked, onReview, onAgain, onNext }: { L: ELesson; r: { r
           <p className="text-white/85">{t("eng_done_score", { r: r.right, n: r.total })}</p>
           <div className="flex flex-wrap gap-2 pt-1">
             <span className="rounded-full bg-white/15 px-3 py-1 text-sm font-bold">{pct}%</span>
+            {r.qz && <span className="rounded-full bg-white/15 px-3 py-1 text-sm font-bold">{t("eng_quiz_score", { r: r.qz[0], n: r.qz[1] })}</span>}
             {r.first && <span className="rounded-full bg-gold px-3 py-1 text-sm font-extrabold text-deep">+{XP_EN.lesson} XP</span>}
             <span className="rounded-full bg-white/15 px-3 py-1 text-sm font-bold">{t("eng_words_n", { n: words.length })}</span>
           </div>

@@ -1,12 +1,10 @@
-/* English Academy curriculum: CEFR levels, units and lessons.
-   Lessons with content are in lessons-*.ts; the others are listed so the path is visible, and shown as "in preparation". */
-import type { Cefr, ELesson, ELevel, EUnit } from "../../english";
-import { LESSONS_STARTER } from "./lessons-starter";
-import { LESSONS_CORE } from "./lessons-core";
+/* English Academy content: levels, the full curriculum (units + lesson slots) and the lazy lesson loader.
+   The curriculum is small and loads with the app; lesson content is split per level and loaded on demand,
+   so the course can grow to hundreds of lessons without slowing any page down. */
+import type { Cefr, ELesson, ELevel, EUnit, ESlot } from "../../english";
+export { EN_UNITS, EN_TRACKS, EN_TRACK_UNITS, type ETrack } from "./curriculum";
+import { EN_UNITS, EN_TRACK_UNITS } from "./curriculum";
 export { PLACEMENT } from "./placement";
-
-export const EN_LESSONS: ELesson[] = [...LESSONS_STARTER, ...LESSONS_CORE];
-export const EN_LESSON: Record<string, ELesson> = Object.fromEntries(EN_LESSONS.map((l) => [l.id, l]));
 
 export const EN_LEVELS: ELevel[] = [
   { id: "prea1", name: "Starter", hours: 40,
@@ -61,42 +59,40 @@ export const EN_LEVELS: ELevel[] = [
 ];
 export const EN_LEVEL: Record<Cefr, ELevel> = Object.fromEntries(EN_LEVELS.map((l) => [l.id, l])) as Record<Cefr, ELevel>;
 
-const U = (id: string, level: Cefr, n: number, title: string, desc: [string, string, string], lessons: [string, string][]): EUnit =>
-  ({ id, level, n, title, desc: { en: desc[0], ru: desc[1], uz: desc[2] }, lessons: lessons.map(([i, t]) => ({ id: i, title: t })) });
 
-export const EN_UNITS: EUnit[] = [
-  U("prea1-u1", "prea1", 1, "Hello, English!", ["Greetings, your name and numbers.", "Приветствия, имя и числа.", "Salomlashish, ism va sonlar."],
-    [["prea1-hello", "Hello and goodbye"], ["prea1-numbers", "Numbers 0–20"], ["prea1-alphabet", "The English alphabet"]]),
-  U("prea1-u2", "prea1", 2, "Me and my world", ["Colours, family and the classroom.", "Цвета, семья и класс.", "Ranglar, oila va sinfxona."],
-    [["prea1-colours", "Colours and things"], ["prea1-family", "My family"], ["prea1-class", "Classroom English"]]),
-  U("a1-u1", "a1", 1, "Hello and introductions", ["Talking about yourself with to be.", "Рассказ о себе с глаголом to be.", "to be fe’li bilan o‘zingiz haqingizda gapirish."],
-    [["a1-be", "The verb to be: am, is, are"], ["a1-countries", "Countries and nationalities"], ["a1-friend", "This is my friend"]]),
-  U("a1-u2", "a1", 2, "Family and friends", ["People you know and what they have.", "Знакомые люди и то, что у них есть.", "Tanishlaringiz va ularda nima borligi."],
-    [["a1-have", "have got"], ["a1-poss", "Possessive 's"]]),
-  U("a1-u3", "a1", 3, "My daily life", ["Routines, habits and time.", "Распорядок дня, привычки и время.", "Kun tartibi, odatlar va vaqt."],
-    [["a1-ps-routines", "Present Simple: daily routines"], ["a1-ps-do", "Present Simple: do and does"], ["a1-freq", "Adverbs of frequency"], ["a1-time", "Telling the time"]]),
-  U("a1-u4", "a1", 4, "Food and shopping", ["Food, prices and quantities.", "Еда, цены и количество.", "Oziq-ovqat, narxlar va miqdor."],
-    [["a1-there", "There is / there are"], ["a1-count", "Countable and uncountable nouns"], ["a1-much", "How much / how many"]]),
-  U("a2-u1", "a2", 1, "Past experiences", ["What happened and when.", "Что произошло и когда.", "Nima bo‘ldi va qachon."],
-    [["a2-past", "Past Simple: regular and irregular verbs"], ["a2-pastq", "Past Simple questions"], ["a2-ago", "Time expressions: ago, last, yesterday"]]),
-  U("a2-u2", "a2", 2, "Plans and the future", ["Plans, arrangements and predictions.", "Планы, договорённости и прогнозы.", "Rejalar, kelishuvlar va bashoratlar."],
-    [["a2-going", "be going to"], ["a2-pcont", "Present Continuous for arrangements"]]),
-  U("b1-u1", "b1", 1, "Life experiences", ["What you have done in your life.", "Что вы делали в жизни.", "Hayotingizda nimalar qilganingiz."],
-    [["b1-pp", "Present Perfect: life experiences"], ["b1-pp-ps", "Present Perfect or Past Simple?"], ["b1-forsince", "for and since"]]),
-  U("b1-u2", "b1", 2, "Stories", ["Telling stories about the past.", "Рассказы о прошлом.", "O‘tmish haqida hikoya qilish."],
-    [["b1-pastcont", "Past Continuous"], ["b1-narr", "Narrative tenses"]]),
-  U("b2-u1", "b2", 1, "Society and change", ["Processes, news and reporting.", "Процессы, новости и пересказ.", "Jarayonlar, yangiliklar va xabar berish."],
-    [["b2-passive", "The passive"], ["b2-reported", "Reported speech"]]),
-  U("b2-u2", "b2", 2, "What if?", ["Imagined situations and regrets.", "Воображаемые ситуации и сожаления.", "Xayoliy vaziyatlar va afsuslar."],
-    [["b2-cond", "Second and third conditionals"], ["b2-wish", "Wishes and regrets"]]),
-  U("c1-u1", "c1", 1, "Academic English", ["Formal structures for study.", "Формальные конструкции для учёбы.", "O‘qish uchun rasmiy tuzilmalar."],
-    [["c1-inversion", "Inversion for emphasis"], ["c1-hedging", "Hedging in academic writing"]]),
-  U("c1-u2", "c1", 2, "Persuasion", ["Making a strong, clear case.", "Убедительная и ясная аргументация.", "Kuchli va aniq dalillash."],
-    [["c1-cleft", "Cleft sentences"], ["c1-linking", "Advanced linking"]]),
-  U("c2-u1", "c2", 1, "Mastery", ["Register, nuance and idiom.", "Стиль, нюансы и идиомы.", "Uslub, nozik ma’nolar va iboralar."],
-    [["c2-register", "Register and nuance"], ["c2-idiom", "Idiomatic language"]]),
-];
-export const EN_UNIT: Record<string, EUnit> = Object.fromEntries(EN_UNITS.map((u) => [u.id, u]));
+export const EN_UNIT: Record<string, EUnit> = Object.fromEntries([...EN_UNITS, ...EN_TRACK_UNITS].map((u) => [u.id, u]));
 export const unitsOf = (l: Cefr) => EN_UNITS.filter((u) => u.level === l);
-/** Every lesson slot on the path, in order, with whether its content exists yet. */
-export const EN_PATH = EN_UNITS.flatMap((u) => u.lessons.map((x) => ({ ...x, unit: u.id, level: u.level, ready: !!EN_LESSON[x.id] })));
+export const trackUnits = (t: string) => EN_TRACK_UNITS.filter((u) => u.track === t);
+
+export interface PathSlot extends ESlot { unit: string; level: Cefr; track?: string; ready: boolean }
+const slotsOf = (us: EUnit[]): PathSlot[] => us.flatMap((u) => u.lessons.map((x) => ({ ...x, unit: u.id, level: u.level, track: u.track, ready: !!x.ready })));
+/** Every lesson slot on the main path, in order. */
+export const EN_PATH: PathSlot[] = slotsOf(EN_UNITS);
+/** Lesson slots of the extra tracks (pronunciation, survival, business, academic). */
+export const EN_TRACK_PATH: PathSlot[] = slotsOf(EN_TRACK_UNITS);
+export const EN_SLOT: Record<string, PathSlot> = Object.fromEntries([...EN_PATH, ...EN_TRACK_PATH].map((p) => [p.id, p]));
+
+/* ---------- lazy lesson loading ---------- */
+const FILES: Record<string, () => Promise<{ LESSONS: ELesson[] }>> = {
+  prea1: () => import("./lessons/prea1"),
+  a1: () => import("./lessons/a1"),
+  a2: () => import("./lessons/a2"),
+  b1: () => import("./lessons/b1"),
+};
+const cache: Record<string, ELesson> = {};
+const loading: Record<string, Promise<void> | undefined> = {};
+/** The lesson if its level file is already loaded (the player loads it first). */
+export const getLesson = (id: string): ELesson | undefined => cache[id];
+async function loadFile(key: string) {
+  const f = FILES[key];
+  if (!f) return;
+  await (loading[key] ||= f().then((m) => { for (const l of m.LESSONS) cache[l.id] ||= l; }, () => { delete loading[key]; }));
+}
+/** Loads the lesson's level file on first use; undefined for slots whose content is not written yet. */
+export async function loadLesson(id: string): Promise<ELesson | undefined> {
+  if (cache[id]) return cache[id];
+  const s = EN_SLOT[id];
+  if (!s?.ready) return undefined;
+  await loadFile(s.track ? "tr-" + s.track : s.level);
+  return cache[id];
+}
