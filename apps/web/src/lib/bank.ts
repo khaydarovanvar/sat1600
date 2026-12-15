@@ -44,3 +44,35 @@ export interface BankSet { ids: string[]; label: string; back: string }
 const SET_KEY = "sat1600.bankset";
 export const saveSet = (s: BankSet) => { try { sessionStorage.setItem(SET_KEY, JSON.stringify(s)); } catch { /* ignore */ } };
 export const loadSet = (): BankSet | null => { try { return JSON.parse(sessionStorage.getItem(SET_KEY) || "null"); } catch { return null; } };
+
+/* How many questions in a row the student has just got right, for the mascot's streak celebration.
+ * It is only ever a display counter: XP and progress come from the attempts the server records. */
+const STREAK_KEY = "sat1600.bankstreak";
+export const bankStreak = (): number => { try { return Math.max(0, Number(sessionStorage.getItem(STREAK_KEY)) || 0); } catch { return 0; } };
+/** Counts a freshly checked answer and returns the new streak. */
+export function bumpStreak(correct: boolean): number {
+  const n = correct ? bankStreak() + 1 : 0;
+  try { sessionStorage.setItem(STREAK_KEY, String(n)); } catch { /* ignore */ }
+  return n;
+}
+
+/* What the student got right in the set they are working through, so the end of a set can be
+ * celebrated. These are the server's own verdicts, kept per question id so answering the same
+ * question twice cannot count twice. Progress, XP and mistakes all still come from the server. */
+const TALLY_KEY = "sat1600.banktally";
+export type BankTally = Record<string, boolean>;
+export const bankTally = (): BankTally => { try { return JSON.parse(sessionStorage.getItem(TALLY_KEY) || "{}") as BankTally; } catch { return {}; } };
+export function noteResult(id: string, correct: boolean): BankTally {
+  const all = { ...bankTally(), [id]: correct };
+  try { sessionStorage.setItem(TALLY_KEY, JSON.stringify(all)); } catch { /* ignore */ }
+  return all;
+}
+/** Right and answered counts for one set of question ids. */
+export function tallyOf(ids: string[], all: BankTally = bankTally()) {
+  const done = ids.filter((x) => x in all);
+  return { right: done.filter((x) => all[x]).length, done: done.length, total: ids.length };
+}
+/** Forgets the set tally and streak — used when a new set starts. */
+export function resetTally() {
+  try { sessionStorage.removeItem(TALLY_KEY); sessionStorage.removeItem(STREAK_KEY); } catch { /* ignore */ }
+}

@@ -7,6 +7,7 @@ import { useT, useTitle } from "@/lib/hooks";
 import { useEngine } from "@/lib/store";
 import { EmptyState, IconBox, LETTERS, PageHeader, SubjectBadge, SubjectIcon } from "@/components/common";
 import { Bar, CheckList, Grid, Table, TLink } from "@/components/kit";
+import { SessionCelebration } from "@/components/Mascot";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -39,6 +40,8 @@ export default function MockResults() {
   return (
     <>
       {head(picker)}
+      {/* The mascot congratulates the finished test using the counts already worked out above. */}
+      <SessionCelebration right={R.atts.filter((a) => a.ok).length} total={R.atts.length} className="mx-auto w-full max-w-xl" />
       <div className="grid min-w-0 gap-4 md:grid-cols-2 xl:grid-cols-[1.3fr_1fr_1fr]">
         <Card className="p-6 md:col-span-2 xl:col-span-1">
           <Badge variant="warn" className="uppercase">{t("unoff_est")}</Badge>

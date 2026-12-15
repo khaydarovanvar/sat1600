@@ -9,6 +9,7 @@ import { cloudOn, isSample, useCloud } from "@/lib/cloud";
 import { DiffBadge, IconBox, LETTERS, Note, PageHeader, SubjectBadge, SubjectIcon } from "@/components/common";
 import { Bar, CheckList, Grid } from "@/components/kit";
 import { QuestionBody } from "@/components/Choices";
+import { MascotReaction, SessionCelebration } from "@/components/Mascot";
 import { Calculator } from "@/components/Calculator";
 import { DesmosCalc } from "@/components/Desmos";
 import { MathText } from "@/components/MathText";
@@ -178,6 +179,8 @@ function Session({ S, setS, onExit, onRestart }: { S: PracSession; setS: (s: Pra
       <Card className="mx-auto mt-5 w-full max-w-xl p-8 text-center">
         <h1 className="text-[28px] font-extrabold">{t("sum_t")}</h1>
         {S.tu && <Note tone="warn" className="mt-3 text-left">{t("time_up_p")}</Note>}
+        {/* The mascot reads the counts this page already has; it never recounts or awards anything. */}
+        <SessionCelebration className="mt-4" right={c} total={a} />
         <p className="mt-2.5 text-ink-2">{t("sum_d", { a, n: S.ids.length, c, p: a ? pct(c / a) : "–" })}</p>
         <div className="my-6 grid grid-cols-2 gap-3">
           <div className="rounded-xl bg-mint p-4"><b className="block font-display text-2xl">{c} / {a}</b><span className="text-sm text-ink-2">{t("st_ok")}</span></div>
@@ -193,6 +196,9 @@ function Session({ S, setS, onExit, onRestart }: { S: PracSession; setS: (s: Pra
   }
   const id = S.ids[S.i], q = BANK[id], sub = S.done[id], ch = S.ans[id], n = S.ids.length;
   const okN = S.ids.filter((x) => S.done[x] && S.ans[x] === BANK[x].answer).length, badN = Object.keys(S.done).length - okN;
+  // Correct answers in a row ending at the question on screen, for the mascot's streak celebration.
+  let run = 0;
+  for (let k = S.i; k >= 0; k--) { const x = S.ids[k]; if (S.done[x] && S.ans[x] === BANK[x].answer) run++; else break; }
   const bm = E.isBookmarked("q", id);
   const tab = q.sub === "math" ? P.tab : "ai";
   const open = (tb: "ai" | "calc") => { savP({ open: true, tab: tb }); setView("tools"); };
@@ -240,7 +246,7 @@ function Session({ S, setS, onExit, onRestart }: { S: PracSession; setS: (s: Pra
               <Button variant="ghost" size="icon-sm" aria-label={t("bookmark")} aria-pressed={bm} onClick={() => E.toggleBookmark("q", id)}><Bookmark className={cn(bm && "fill-green text-green-ink")} /></Button>
             </div>
             <QuestionBody q={q} name={"p" + id} value={ch} reveal={sub} onChange={(i) => upd({ ans: { ...S.ans, [id]: i } })} />
-            {sub ? <Feedback q={q} ch={ch} onTutor={() => open("ai")} /> : <Button className="mt-5" disabled={ch == null} onClick={submit}>{t("submit_a")}</Button>}
+            {sub ? <Feedback q={q} ch={ch} streak={run} onTutor={() => open("ai")} /> : <Button className="mt-5" disabled={ch == null} onClick={submit}>{t("submit_a")}</Button>}
           </div>
           <div className="flex items-center justify-between gap-3 border-t border-line px-6 py-4 max-sm:px-4">
             <Button variant="outline" disabled={S.i === 0} onClick={() => go(S.i - 1)}><ArrowLeft /><span className="max-sm:sr-only">{t("prev")}</span></Button>
@@ -262,7 +268,7 @@ function Session({ S, setS, onExit, onRestart }: { S: PracSession; setS: (s: Pra
                 <Button variant="ghost" size="icon-sm" aria-label={t("bookmark")} aria-pressed={bm} onClick={() => E.toggleBookmark("q", id)}><Bookmark className={cn(bm && "fill-green text-green-ink")} /></Button>
               </div>
               <QuestionBody q={q} name={"p" + id} value={ch} reveal={sub} onChange={(i) => upd({ ans: { ...S.ans, [id]: i } })} />
-              {sub ? <Feedback q={q} ch={ch} onTutor={() => open("ai")} /> : <Button className="mt-5" disabled={ch == null} onClick={submit}>{t("submit_a")}</Button>}
+              {sub ? <Feedback q={q} ch={ch} streak={run} onTutor={() => open("ai")} /> : <Button className="mt-5" disabled={ch == null} onClick={submit}>{t("submit_a")}</Button>}
             </div>
             <div className="flex items-center justify-between gap-3 border-t border-line px-6 py-4 max-sm:px-4">
               <Button variant="outline" disabled={S.i === 0} onClick={() => go(S.i - 1)}><ArrowLeft /><span className="max-sm:sr-only">{t("prev")}</span></Button>
@@ -317,19 +323,20 @@ function Session({ S, setS, onExit, onRestart }: { S: PracSession; setS: (s: Pra
 }
 
 /** Correct/incorrect feedback with the worked steps. */
-export function Feedback({ q, ch, onTutor }: { q: Question; ch: number | undefined; onTutor?: () => void }) {
+export function Feedback({ q, ch, onTutor, streak = 0 }: { q: Question; ch: number | undefined; onTutor?: () => void; streak?: number }) {
   const { t } = useT();
   const ok = ch === q.answer;
   return (
-    <div role="status" className={cn("mt-5 rounded-xl border p-4", ok ? "border-mint-2 bg-mint" : "border-err-line bg-err-bg")}>
-      <b className={cn("flex items-center gap-2", ok ? "text-green-ink" : "text-err")}>{ok ? <CheckCircle2 className="size-5" /> : <XCircle className="size-5" />}{t(ok ? "correct_t" : "wrong_t")}</b>
+    <MascotReaction className="mt-5" state={ok ? "correct" : "incorrect"} streak={ok ? streak : 0}
+      section={q.sub === "math" ? "math" : "rw"} token={q.id}>
+      <b className={cn("flex items-center gap-2 text-sm", ok ? "text-green-ink" : "text-err")}>{ok ? <CheckCircle2 className="size-4" /> : <XCircle className="size-4" />}{t(ok ? "correct_t" : "wrong_t")}</b>
       {!ok && <p className="mt-1 text-sm">{t("correct_is", { l: LETTERS[q.answer] })}</p>}
       <h3 className="mt-3 font-bold">{t("explanation")}</h3>
       <ol className="mt-1.5 list-decimal space-y-1 pl-5 text-sm">{q.steps.map((s, i) => <li key={i}><MathText text={s} /></li>)}</ol>
       {onTutor
         ? <button type="button" onClick={onTutor} className="mt-3 inline-flex items-center gap-1.5 text-sm font-semibold text-green-ink hover:underline"><Bot className="size-4" />{t("pq_ask_ai")} →</button>
         : <Link to={`/solution?q=${q.id}`} className="mt-3 inline-block text-sm font-semibold text-green-ink hover:underline">{t("tutor_link")} →</Link>}
-    </div>
+    </MascotReaction>
   );
 }
 export type { Difficulty };

@@ -6,6 +6,8 @@ import { useT } from "@/lib/hooks";
 import { LETTERS } from "@/components/common";
 import { MathText, SafeMathText } from "@/components/MathText";
 import { aiOn } from "@/lib/ai";
+import { MascotImg } from "@/components/Mascot";
+import type { Pose } from "@/lib/mascot";
 
 /** A solution is usable only if it has steps and the keyed answer exists. Otherwise we show a content issue, never an invented solution. */
 export const verified = (q: Question) => q.steps.length > 0 && q.answer >= 0 && q.answer < q.choices.length;
@@ -60,6 +62,15 @@ export function Reply({ m, q, picked }: { m: AiMsg; q: Question; picked?: number
   if (m.kind === "off") return <OffNote reason={m.text} />;
   if (m.kind === "ai") return <SafeMathText as="div" text={m.text || ""} />;
   return <p>{m.text}</p>;
+}
+
+/** The pose the mascot wears beside a tutor reply: a lightbulb for a hint, the AI penguin to explain. */
+export const replyPose = (m: AiMsg): Pose =>
+  m.kind === "hint" ? "idea" : m.kind === "off" ? "thinking" : m.kind === "steps" || m.kind === "why" ? "studying" : "ai";
+
+/** The little mascot beside what the tutor says. Decorative: the words carry the meaning. */
+export function TutorFace({ m, className }: { m: AiMsg; className?: string }) {
+  return <MascotImg pose={replyPose(m)} size="sm" className={"mt-0.5 shrink-0 " + (className ?? "")} />;
 }
 
 /** Why this reply comes from the written solution instead of the live AI. */

@@ -16,7 +16,7 @@ import { Grapher } from "@/components/Grapher";
 import { DesmosCalc } from "@/components/Desmos";
 import { clock } from "@/components/exam";
 import { Bar } from "@/components/kit";
-import { hintCount, Reply, verified, ContentIssue, Thinking, TutorNote } from "@/components/tutor";
+import { hintCount, Reply, verified, ContentIssue, Thinking, TutorNote, TutorFace } from "@/components/tutor";
 import { aiOn, askTutor, historyOf, type AiFail } from "@/lib/ai";
 import { Ring } from "@/components/charts";
 import { Button } from "@/components/ui/button";
@@ -163,7 +163,7 @@ function Workspace({ init }: { init: Sess }) {
             <div className="grid gap-2">
               {(S.chat[id] || []).map((m, k) => m.r === "me"
                 ? <div key={k} className="max-w-[85%] justify-self-end rounded-2xl rounded-br-sm bg-green px-3.5 py-2 text-white">{m.text}</div>
-                : <div key={k} className="rounded-2xl rounded-bl-sm bg-canvas px-3.5 py-2.5"><Reply q={q} m={m} picked={S.ans[id]} /></div>)}
+                : <div key={k} className="flex gap-2"><TutorFace m={m} /><div className="min-w-0 flex-1 rounded-2xl rounded-bl-sm bg-canvas px-3.5 py-2.5"><Reply q={q} m={m} picked={S.ans[id]} /></div></div>)}
               {waiting === id && <Thinking />}
             </div>
             <div ref={endRef} />

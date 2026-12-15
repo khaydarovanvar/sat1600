@@ -6,13 +6,14 @@ import { toast } from "sonner";
 import { ArrowLeft, ArrowRight, Bot, Calculator, CheckCircle2, Loader2, LogIn, PanelRightClose, RotateCcw, XCircle } from "lucide-react";
 import { useT, useTitle } from "@/lib/hooks";
 import { cloudOn, isSample, useCloud } from "@/lib/cloud";
-import { bankAnswer, bankErr, bankQuestion, bankReveal, domainLabel, loadSet, type PracticeQ } from "@/lib/bank";
+import { bankAnswer, bankErr, bankQuestion, bankReveal, bankStreak, bumpStreak, domainLabel, loadSet, noteResult, tallyOf, type BankTally, type PracticeQ } from "@/lib/bank";
 import type { Ans, Checked } from "@/lib/mocks";
 import { BankQuestion, BankText } from "@/components/BankText";
 import { MockTutor, type ChatMsg } from "@/components/MockTutor";
 import { DesmosCalc } from "@/components/Desmos";
 import { Grapher } from "@/components/Grapher";
 import { Note } from "@/components/common";
+import { MascotReaction, SessionCelebration } from "@/components/Mascot";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -30,6 +31,9 @@ export default function BankPractice() {
   const [q, setQ] = useState<PracticeQ | null>(null), [err, setErr] = useState("");
   const [ans, setAns] = useState<Ans | undefined>(undefined);
   const [res, setRes] = useState<Checked | null>(null), [busy, setBusy] = useState(false);
+  // Streak counts only answers checked here and now, so re-opening an old question cannot inflate it.
+  const [streak, setStreak] = useState(bankStreak), [fresh, setFresh] = useState(false);
+  const [tally, setTally] = useState<BankTally | null>(null);
   const [chat, setChat] = useState<Record<string, ChatMsg[]>>({});
   const [tool, setToolS] = useState<Tool>(() => { try { const v = localStorage.getItem(TOOL_KEY); return v === "ai" || v === "calc" ? v : null; } catch { return null; } });
   const setTool = (v: Tool) => { setToolS(v); try { if (v) localStorage.setItem(TOOL_KEY, v); else localStorage.removeItem(TOOL_KEY); } catch { /* ignore */ } };
@@ -41,7 +45,7 @@ export default function BankPractice() {
 
   useEffect(() => {
     if (!ready || !session) return;
-    setQ(null); setErr(""); setRes(null); setAns(undefined);
+    setQ(null); setErr(""); setRes(null); setAns(undefined); setFresh(false);
     let live = true;
     bankQuestion(id).then(async (x) => {
       if (!live) return;
@@ -68,11 +72,14 @@ export default function BankPractice() {
   const check = async () => {
     if (!q || ans == null || ans === "" || busy) return;
     setBusy(true);
-    try { setRes(await bankAnswer(q.id, ans)); }
-    catch (e) { toast.error(t("qb_err_" + bankErr(e), { defaultValue: t("mk_err_error") })); }
+    try {
+      // The server is the only judge of the answer; the mascot just reacts to what it says.
+      const r = await bankAnswer(q.id, ans);
+      setRes(r); setFresh(true); setStreak(bumpStreak(r.correct)); setTally(noteResult(q.id, r.correct));
+    } catch (e) { toast.error(t("qb_err_" + bankErr(e), { defaultValue: t("mk_err_error") })); }
     finally { setBusy(false); }
   };
-  const retry = () => { setRes(null); setAns(undefined); };
+  const retry = () => { setRes(null); setAns(undefined); setFresh(false); };
   const isMath = q?.section === "math";
 
   const nav2 = (
@@ -101,6 +108,8 @@ export default function BankPractice() {
   }
   if (!q) return <>{nav2}<div className="grid place-items-center py-24"><Loader2 className="size-7 animate-spin text-ink-2" aria-label={t("loading")} /></div></>;
 
+  // When the last question of a set has just been checked, the set is finished: celebrate it.
+  const done = set && fresh && at === set.ids.length - 1 && res ? tallyOf(set.ids, tally ?? undefined) : null;
   const blank = ans == null || ans === "";
   return (
     <>
@@ -127,15 +136,30 @@ export default function BankPractice() {
                   <span className="text-xs text-ink-2">{t("qb_check_note")}</span>
                 </div>
               ) : (
-                <div className={cn("rounded-2xl border px-4 py-3", res.correct ? "border-green/40 bg-mint" : "border-err-line bg-err-bg")} role="status">
-                  <p className="flex items-center gap-2 font-bold">{res.correct ? <CheckCircle2 className="size-5 text-green-ink" /> : <XCircle className="size-5 text-err" />}{t(res.correct ? "mk_right" : "mk_wrong")}</p>
+                <>
+                <MascotReaction
+                  state={res.correct ? "correct" : "incorrect"} streak={fresh && res.correct ? streak : 0}
+                  section={q.section} token={q.id + (fresh ? "f" : "s")} quiet={!fresh}>
+                  <p className="mt-0.5 flex items-center gap-1.5 text-sm font-semibold">
+                    {res.correct ? <CheckCircle2 className="size-4 text-green-ink" /> : <XCircle className="size-4 text-err" />}
+                    {t(res.correct ? "mk_right" : "mk_wrong")}
+                    {fresh && res.correct && streak > 1 && <span className="rounded-full bg-gold/20 px-2 py-0.5 text-xs font-bold text-gold-ink">{t("ms_streak_on", { n: streak })}</span>}
+                  </p>
                   {res.rationale ? <BankText text={res.rationale} className="mt-2 text-sm" /> : <p className="mt-1 text-sm text-ink-2">{t("mk_no_expl")}</p>}
                   <div className="mt-2 flex flex-wrap gap-2">
                     <Button variant="outline" size="sm" onClick={retry}><RotateCcw />{t("qb_try_again")}</Button>
                     <Button variant="link" size="sm" className="px-0" onClick={() => setTool("ai")}><Bot className="size-4" />{t("mk_ask_tutor")}</Button>
                     {set && at >= 0 && at < set.ids.length - 1 && <Button size="sm" className="ml-auto" onClick={() => go(at + 1)}>{t("next")}<ArrowRight /></Button>}
                   </div>
-                </div>
+                </MascotReaction>
+                {done && (
+                  <SessionCelebration className="mt-4" right={done.right} total={done.done}>
+                    <div className="mt-1 flex flex-wrap justify-center gap-2">
+                      <Button variant="outline" size="sm" asChild><Link to={back}>{t("qb_back")}</Link></Button>
+                    </div>
+                  </SessionCelebration>
+                )}
+                </>
               )}
             </div>
           </div>
