@@ -181,7 +181,7 @@ export const LESSONS: ELesson[] = [
         t: "ex", ex: {
           id: "b1-cond2-e4", kind: "fill", instr: FILL_VERB,
           prompt: "Don't worry about the exam. I ___ (not / worry) if I were you.",
-          answer: ["wouldn't worry", "would not worry", "'d not worry"],
+          answer: ["wouldn't worry", "would not worry"],
           tr: { ru: "Не переживай из-за экзамена. На твоём месте я бы не волновался.", uz: "Imtihondan xavotir olma. Sening o‘rningda bo‘lsam, xavotir olmasdim." },
           hint: { en: "Negative: wouldn't + verb.", ru: "Отрицание: wouldn't + глагол.", uz: "Inkor: wouldn't + fe’l." },
           why: { en: "Advice with If I were you: I wouldn't worry.", ru: "Совет с If I were you: I wouldn't worry.", uz: "If I were you bilan maslahat: I wouldn't worry." },
@@ -1379,7 +1379,7 @@ export const LESSONS: ELesson[] = [
             2: { en: "That is Anna's answer, not Timur's.", ru: "Это ответ Анны, а не Тимура.", uz: "Bu Annaning javobi, Temurniki emas." },
           },
           hint: { en: "Listen for hand in and guilty.", ru: "Обратите внимание на hand in и guilty.", uz: "hand in va guilty so‘zlariga quloq soling." },
-          why: { en: "I'd hand it in to the police. If I kept the money, I'd feel guilty.", ru: "I'd hand it in to the police. If I kept the money, I'd feel guilty.", uz: "I'd hand it in to the police. If I kept the money, I'd feel guilty." },
+          why: { en: "The text says: I'd hand it in to the police. If I kept the money, I'd feel guilty.", ru: "В тексте: I'd hand it in to the police. If I kept the money, I'd feel guilty.", uz: "Matnda shunday deyilgan: I'd hand it in to the police. If I kept the money, I'd feel guilty." },
         },
       },
       {
@@ -1806,7 +1806,7 @@ export const LESSONS: ELesson[] = [
             1: { en: "She says she finds it really boring.", ru: "Она пишет, что ей это очень скучно.", uz: "U bu juda zerikarli ekanini yozadi." },
           },
           hint: { en: "Look at the second sentence of the letter.", ru: "Посмотрите на второе предложение письма.", uz: "Xatning ikkinchi gapiga qarang." },
-          why: { en: "My parents chose this subject for me because they believe it will lead to a safe, well-paid job.", ru: "My parents chose this subject for me because they believe it will lead to a safe, well-paid job.", uz: "My parents chose this subject for me because they believe it will lead to a safe, well-paid job." },
+          why: { en: "The text says: My parents chose this subject for me because they believe it will lead to a safe, well-paid job.", ru: "В тексте: My parents chose this subject for me because they believe it will lead to a safe, well-paid job.", uz: "Matnda shunday deyilgan: My parents chose this subject for me because they believe it will lead to a safe, well-paid job." },
         },
       },
       {
@@ -1816,7 +1816,7 @@ export const LESSONS: ELesson[] = [
           prompt: "What does Kamola do in her free time?",
           options: ["She designs logos and posters.", "She works in her father's office.", "She studies for her economics exams."], answer: 0,
           hint: { en: "Find every free evening.", ru: "Найдите every free evening.", uz: "every free evening ni toping." },
-          why: { en: "I spend every free evening making logos and posters for friends.", ru: "I spend every free evening making logos and posters for friends.", uz: "I spend every free evening making logos and posters for friends." },
+          why: { en: "The text says: I spend every free evening making logos and posters for friends.", ru: "В тексте: I spend every free evening making logos and posters for friends.", uz: "Matnda shunday deyilgan: I spend every free evening making logos and posters for friends." },
         },
       },
       {
@@ -1857,7 +1857,7 @@ export const LESSONS: ELesson[] = [
           prompt: "What is Dilya's FIRST piece of advice?",
           options: ["Don't leave university in a hurry.", "Change to a design course immediately.", "Stop making logos and focus on economics."], answer: 0,
           hint: { en: "Find First of all.", ru: "Найдите First of all.", uz: "First of all ni toping." },
-          why: { en: "First of all, don't make any quick decisions. If I were you, I wouldn't leave university tomorrow.", ru: "First of all, don't make any quick decisions. If I were you, I wouldn't leave university tomorrow.", uz: "First of all, don't make any quick decisions. If I were you, I wouldn't leave university tomorrow." },
+          why: { en: "The text says: First of all, don't make any quick decisions. If I were you, I wouldn't leave university tomorrow.", ru: "В тексте: First of all, don't make any quick decisions. If I were you, I wouldn't leave university tomorrow.", uz: "Matnda shunday deyilgan: First of all, don't make any quick decisions. If I were you, I wouldn't leave university tomorrow." },
         },
       },
       {
@@ -1988,7 +1988,7 @@ export const LESSONS: ELesson[] = [
             1: { en: "whatever your degree = the degree is not the most important thing.", ru: "whatever your degree = диплом здесь не главное.", uz: "whatever your degree = diplom bu yerda asosiy narsa emas." },
           },
           hint: { en: "Listen for If you had…", ru: "Слушайте If you had…", uz: "If you had… ga quloq soling." },
-          why: { en: "If you had a strong portfolio, it would be much easier to find design work.", ru: "If you had a strong portfolio, it would be much easier to find design work.", uz: "If you had a strong portfolio, it would be much easier to find design work." },
+          why: { en: "The text says: If you had a strong portfolio, it would be much easier to find design work.", ru: "В тексте: If you had a strong portfolio, it would be much easier to find design work.", uz: "Matnda shunday deyilgan: If you had a strong portfolio, it would be much easier to find design work." },
         },
       },
       {
@@ -2049,7 +2049,7 @@ export const LESSONS: ELesson[] = [
         prompt: "What does Dilya think about Kamola's parents?",
         options: ["They probably want the best for her and might understand.", "They are wrong and Kamola should ignore them.", "They will never accept design as a job."], answer: 0,
         hint: { en: "Find They might be more understanding…", ru: "Найдите They might be more understanding…", uz: "They might be more understanding… ni toping." },
-        why: { en: "Most parents simply want their children to be safe and happy… They might be more understanding than you think.", ru: "Most parents simply want their children to be safe and happy… They might be more understanding than you think.", uz: "Most parents simply want their children to be safe and happy… They might be more understanding than you think." },
+        why: { en: "The text says: Most parents simply want their children to be safe and happy… They might be more understanding than you think.", ru: "В тексте: Most parents simply want their children to be safe and happy… They might be more understanding than you think.", uz: "Matnda shunday deyilgan: Most parents simply want their children to be safe and happy… They might be more understanding than you think." },
       },
       {
         id: "b1-advice-col-q3", kind: "fill",
