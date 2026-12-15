@@ -1531,4 +1531,407 @@ export const LESSONS: ELesson[] = [
       },
     ],
   },
+  {
+    id: "b1-crime-words", level: "b1", unit: "b1-u8", title: "Crime and law (basic)",
+    mins: 15, skills: ["vocabulary", "reading", "speaking"],
+    goal: {
+      en: "You will be able to use basic words for crime and the law (crime, thief, burglar, witness, arrest, court, guilty, fine, prison…), tell the difference between steal and rob, and report a simple crime story.",
+      ru: "Вы научитесь использовать базовые слова о преступлениях и законе (crime, thief, burglar, witness, arrest, court, guilty, fine, prison…), различать steal и rob и пересказывать простую историю о преступлении.",
+      uz: "Siz jinoyat va qonun haqidagi asosiy so‘zlarni (crime, thief, burglar, witness, arrest, court, guilty, fine, prison…) ishlatishni, steal va rob farqini ajratishni hamda oddiy jinoyat voqeasini hikoya qilishni o‘rganasiz.",
+    },
+    blocks: [
+      {
+        t: "explain",
+        head: { en: "Crimes and criminals", ru: "Преступления и преступники", uz: "Jinoyatlar va jinoyatchilar" },
+        body: {
+          en: "A crime is something that is against the law, and a person who does it is a criminal. We say commit a crime (not make or do a crime). For many crimes, English has three related words: the crime, the person and the verb. Learn them together as a family.",
+          ru: "Crime — это действие, нарушающее закон, а человек, который его совершает, — criminal (преступник). Говорят commit a crime — совершить преступление (а не make или do a crime). Для многих преступлений в английском есть три связанных слова: само преступление, человек и глагол. Учите их вместе, как семью слов.",
+          uz: "Crime — qonunga zid harakat, uni qilgan odam esa criminal (jinoyatchi). commit a crime — jinoyat sodir etmoq deyiladi (make yoki do a crime emas). Ko‘p jinoyatlar uchun ingliz tilida bir-biriga bog‘liq uchta so‘z bor: jinoyatning o‘zi, odam va fe’l. Ularni bitta so‘zlar oilasi sifatida birga o‘rganing.",
+        },
+        rules: [
+          { en: "theft – a thief – steal (stole, stolen): taking something that isn't yours", ru: "theft (кража) – a thief (вор) – steal (stole, stolen): взять чужое", uz: "theft (o‘g‘irlik) – a thief (o‘g‘ri) – steal (stole, stolen): o‘zganikini olmoq" },
+          { en: "robbery – a robber – rob (robbed): taking from a person or a place, often with violence", ru: "robbery (ограбление) – a robber (грабитель) – rob (robbed): отнять у человека или из места, часто с насилием", uz: "robbery (talonchilik) – a robber (talonchi) – rob (robbed): odamdan yoki joydan, ko‘pincha zo‘ravonlik bilan tortib olmoq" },
+          { en: "burglary – a burglar – break into a house: entering a building to steal", ru: "burglary (кража со взломом) – a burglar (взломщик) – break into a house: проникнуть в здание, чтобы украсть", uz: "burglary (uyni o‘marish) – a burglar (uy o‘g‘risi) – break into a house: o‘g‘irlik qilish uchun binoga bostirib kirmoq" },
+          { en: "commit a crime · a serious / minor crime · report a crime to the police", ru: "commit a crime (совершить преступление) · a serious / minor crime (тяжкое / мелкое) · report a crime to the police (заявить в полицию)", uz: "commit a crime (jinoyat sodir etmoq) · a serious / minor crime (og‘ir / yengil) · report a crime to the police (politsiyaga xabar bermoq)" },
+        ],
+        pattern: "crime – person – verb: theft – thief – steal",
+      },
+      {
+        t: "explain",
+        head: { en: "steal or rob? A common trap", ru: "steal или rob? Частая ловушка", uz: "steal yoki rob? Ko‘p uchraydigan tuzoq" },
+        body: {
+          en: "In Russian and Uzbek one verb (украсть / o‘g‘irlamoq) often covers both, but English has two patterns. You steal a THING (from a person or a place). You rob a PERSON or a PLACE (of a thing). So: Someone stole my phone. / Someone robbed me. In the passive: My phone was stolen. / I was robbed. Never say \"robbed my phone\" or \"stole me\".",
+          ru: "В русском одним глаголом «украсть, ограбить» часто передают оба значения, а в английском две разные конструкции. Steal — ВЕЩЬ (from a person / place: у кого / откуда). Rob — ЧЕЛОВЕКА или МЕСТО (of a thing: лишить чего-то). Поэтому: Someone stole my phone. (У меня украли телефон.) / Someone robbed me. (Меня ограбили.) В страдательном залоге: My phone was stolen. / I was robbed. Никогда не говорите «robbed my phone» или «stole me».",
+          uz: "O‘zbek tilida bitta fe’l (o‘g‘irlamoq, talamoq) ko‘pincha ikkala ma’noni beradi, ingliz tilida esa ikki xil qolip bor. Steal — NARSAni o‘g‘irlamoq (from a person / place: kimdan / qayerdan). Rob — ODAMni yoki JOYni talamoq (of a thing). Shuning uchun: Someone stole my phone. (Telefonimni o‘g‘irlashdi.) / Someone robbed me. (Meni talashdi.) Majhul nisbatda: My phone was stolen. / I was robbed. Hech qachon «robbed my phone» yoki «stole me» demang.",
+        },
+        rules: [
+          { en: "steal + thing (+ from + person / place): He stole a bike from the shop.", ru: "steal + вещь (+ from + человек / место): He stole a bike from the shop.", uz: "steal + narsa (+ from + odam / joy): He stole a bike from the shop." },
+          { en: "rob + person / place (+ of + thing): They robbed a bank. They robbed him of his watch.", ru: "rob + человек / место (+ of + вещь): They robbed a bank. They robbed him of his watch.", uz: "rob + odam / joy (+ of + narsa): They robbed a bank. They robbed him of his watch." },
+          { en: "Passive: My wallet was stolen. (thing) · The bank was robbed. (place) · I was robbed. (person)", ru: "Пассив: My wallet was stolen. (вещь) · The bank was robbed. (место) · I was robbed. (человек)", uz: "Majhul nisbat: My wallet was stolen. (narsa) · The bank was robbed. (joy) · I was robbed. (odam)" },
+          { en: "Forms: steal – stole – stolen · rob – robbed – robbed (double b)", ru: "Формы: steal – stole – stolen · rob – robbed – robbed (двойная b)", uz: "Shakllar: steal – stole – stolen · rob – robbed – robbed (ikkita b)" },
+        ],
+        pattern: "steal a THING · rob a PERSON / PLACE",
+      },
+      {
+        t: "explain",
+        head: { en: "From crime to court", ru: "От преступления до суда", uz: "Jinoyatdan sudgacha" },
+        body: {
+          en: "Here is the usual story of a crime. A witness sees the crime and tells the police. A police officer arrests the suspect (arrest someone for doing something). Then the case goes to court, where a judge (and sometimes a jury) decides if the person is guilty or innocent. If they are guilty, the punishment might be a fine (money) or prison. Note the prepositions: guilty of theft, arrested for stealing, go to prison, sent to prison, in prison.",
+          ru: "Обычная история преступления такова. Свидетель (witness) видит преступление и сообщает в полицию. Полицейский арестовывает (arrest) подозреваемого: arrest someone for doing something. Потом дело передают в суд (court), где судья (judge), а иногда присяжные, решает, виновен человек (guilty) или невиновен (innocent). Если он виновен, наказанием может быть штраф (fine) или тюрьма (prison). Обратите внимание на предлоги: guilty of theft, arrested for stealing, go to prison, sent to prison, in prison.",
+          uz: "Jinoyatning odatiy tarixi shunday. Guvoh (witness) jinoyatni ko‘radi va politsiyaga xabar beradi. Politsiyachi gumondorni hibsga oladi (arrest): arrest someone for doing something. Keyin ish sudga (court) o‘tadi, u yerda sudya (judge), ba’zan esa hakamlar hay’ati odam aybdor (guilty) yoki aybsiz (innocent) ekanini hal qiladi. Agar u aybdor bo‘lsa, jazo jarima (fine) yoki qamoq (prison) bo‘lishi mumkin. Predloglarga e’tibor bering: guilty of theft, arrested for stealing, go to prison, sent to prison, in prison.",
+        },
+        rules: [
+          { en: "witness a crime → report it → the police arrest the suspect", ru: "witness a crime (стать свидетелем) → report it (заявить) → the police arrest the suspect (арестовать подозреваемого)", uz: "witness a crime (guvoh bo‘lmoq) → report it (xabar bermoq) → the police arrest the suspect (gumondorni hibsga olmoq)" },
+          { en: "go to court → the judge finds him guilty (of…) / innocent", ru: "go to court (предстать перед судом) → the judge finds him guilty (of…) / innocent (судья признаёт виновным / невиновным)", uz: "go to court (sudga bormoq) → the judge finds him guilty (of…) / innocent (sudya aybdor / aybsiz deb topadi)" },
+          { en: "pay a fine · go to prison / be sent to prison · spend two years in prison", ru: "pay a fine (заплатить штраф) · go to prison / be sent to prison (сесть в тюрьму) · spend two years in prison (провести два года в тюрьме)", uz: "pay a fine (jarima to‘lamoq) · go to prison / be sent to prison (qamalmoq) · spend two years in prison (ikki yil qamoqda o‘tirmoq)" },
+          { en: "the police is plural: The police are… / The police have arrested…", ru: "the police — множественное число: The police are… / The police have arrested…", uz: "the police — ko‘plikda: The police are… / The police have arrested…" },
+        ],
+        pattern: "witness → police → arrest → court → judge → guilty / innocent → fine / prison",
+      },
+      {
+        t: "examples",
+        items: [
+          { en: "Someone stole my phone on the metro.", tr: { ru: "В метро у меня украли телефон.", uz: "Metroda telefonimni o‘g‘irlab ketishdi." }, hl: "stole my phone" },
+          { en: "Two men robbed a jewellery shop in the city centre.", tr: { ru: "Двое мужчин ограбили ювелирный магазин в центре города.", uz: "Ikki erkak shahar markazidagi zargarlik do‘konini talon-toroj qildi." }, hl: "robbed a jewellery shop" },
+          { en: "My grandmother was robbed on her way home from the market.", tr: { ru: "Мою бабушку ограбили по дороге с рынка.", uz: "Buvimni bozordan uyga qaytayotganda talab ketishdi." }, hl: "was robbed", note: { en: "A person is robbed; a thing is stolen.", ru: "Человека грабят (robbed), а вещь крадут (stolen).", uz: "Odam talanadi (robbed), narsa esa o‘g‘irlanadi (stolen)." } },
+          { en: "A burglar broke into our neighbours' flat while they were on holiday.", tr: { ru: "Пока соседи были в отпуске, в их квартиру залез вор.", uz: "Qo‘shnilarimiz ta’tilda bo‘lganida, ularning kvartirasiga o‘g‘ri tushdi." }, hl: "broke into" },
+          { en: "A witness saw the thief and called the police.", tr: { ru: "Свидетель увидел вора и вызвал полицию.", uz: "Guvoh o‘g‘rini ko‘rib, politsiyani chaqirdi." }, hl: "A witness" },
+          { en: "The police arrested him for stealing a car.", tr: { ru: "Полиция арестовала его за кражу машины.", uz: "Politsiya uni mashina o‘g‘irlagani uchun hibsga oldi." }, hl: "arrested him for stealing" },
+          { en: "The judge found her guilty of theft.", tr: { ru: "Судья признал её виновной в краже.", uz: "Sudya uni o‘g‘irlikda aybdor deb topdi." }, hl: "guilty of theft" },
+          { en: "He said he was innocent, but nobody believed him.", tr: { ru: "Он сказал, что невиновен, но ему никто не поверил.", uz: "U aybsiz ekanini aytdi, lekin unga hech kim ishonmadi." }, hl: "innocent" },
+          { en: "She had to pay a fine for parking in the wrong place.", tr: { ru: "Ей пришлось заплатить штраф за парковку в неположенном месте.", uz: "Noto‘g‘ri joyda mashina qo‘ygani uchun jarima to‘lashiga to‘g‘ri keldi." }, hl: "pay a fine" },
+          { en: "The robber was sent to prison for five years.", tr: { ru: "Грабителя посадили в тюрьму на пять лет.", uz: "Talonchi besh yilga qamoqqa yuborildi." }, hl: "sent to prison" },
+        ],
+      },
+      {
+        t: "vocab",
+        words: [
+          { w: "crime", ipa: "/kraɪm/", pos: "noun", def: { en: "an action that is against the law", ru: "действие, нарушающее закон; преступление", uz: "qonunga zid harakat; jinoyat" }, tr: { ru: "преступление", uz: "jinoyat" }, ex: "Crime in our city has fallen this year.", exTr: { ru: "В этом году преступность в нашем городе снизилась.", uz: "Bu yil shahrimizda jinoyatchilik kamaydi." } },
+          { w: "criminal", ipa: "/ˈkrɪm.ɪ.nəl/", pos: "noun", def: { en: "a person who has committed a crime", ru: "человек, совершивший преступление; преступник", uz: "jinoyat sodir etgan odam; jinoyatchi" }, tr: { ru: "преступник", uz: "jinoyatchi" }, ex: "The police are looking for a dangerous criminal.", exTr: { ru: "Полиция ищет опасного преступника.", uz: "Politsiya xavfli jinoyatchini qidiryapti." } },
+          { w: "thief", ipa: "/θiːf/", pos: "noun", def: { en: "a person who steals things, usually secretly (plural: thieves)", ru: "человек, который ворует, обычно тайно (мн. ч. thieves); вор", uz: "odatda yashirincha narsa o‘g‘irlaydigan odam (ko‘plik: thieves); o‘g‘ri" }, tr: { ru: "вор", uz: "o‘g‘ri" }, ex: "A thief took my bag while I was paying.", exTr: { ru: "Пока я расплачивалась, вор забрал мою сумку.", uz: "Men pul to‘layotganimda o‘g‘ri sumkamni olib ketdi." } },
+          { w: "steal", ipa: "/stiːl/", pos: "verb", def: { en: "to take something that belongs to someone else (stole, stolen)", ru: "взять то, что принадлежит другому (stole, stolen); красть", uz: "boshqa birovga tegishli narsani olmoq (stole, stolen); o‘g‘irlamoq" }, tr: { ru: "красть", uz: "o‘g‘irlamoq" }, ex: "Someone stole my bike from outside the shop.", exTr: { ru: "Кто-то украл мой велосипед у магазина.", uz: "Kimdir do‘kon oldidan velosipedimni o‘g‘irladi." } },
+          { w: "robber", ipa: "/ˈrɒb.ə/", pos: "noun", def: { en: "a person who takes money or things from a person or a place, often using violence", ru: "человек, который отнимает деньги или вещи у людей или из мест, часто с применением силы; грабитель", uz: "odamdan yoki joydan, ko‘pincha kuch ishlatib, pul yoki narsa tortib oladigan odam; talonchi" }, tr: { ru: "грабитель", uz: "talonchi" }, ex: "The bank robbers escaped in a black car.", exTr: { ru: "Грабители банка скрылись на чёрной машине.", uz: "Bank talonchilari qora mashinada qochib ketishdi." } },
+          { w: "rob", ipa: "/rɒb/", pos: "verb", def: { en: "to take money or things from a person or a place (robbed, robbed)", ru: "отнять деньги или вещи у человека или из какого-то места (robbed, robbed); грабить", uz: "odamdan yoki biror joydan pul yoki narsa tortib olmoq (robbed, robbed); talamoq" }, tr: { ru: "грабить", uz: "talamoq" }, ex: "Two men robbed the petrol station last night.", exTr: { ru: "Вчера ночью двое мужчин ограбили заправку.", uz: "Kecha kechasi ikki erkak yoqilg‘i quyish shoxobchasini talab ketdi." } },
+          { w: "burglar", ipa: "/ˈbɜː.ɡlə/", pos: "noun", def: { en: "a person who goes into a building, usually at night, to steal things", ru: "человек, который проникает в здание (обычно ночью), чтобы украсть; взломщик, квартирный вор", uz: "odatda kechasi narsa o‘g‘irlash uchun binoga kiradigan odam; uy o‘g‘risi" }, tr: { ru: "взломщик", uz: "uy o‘g‘risi" }, ex: "The burglar came in through the kitchen window.", exTr: { ru: "Взломщик проник через кухонное окно.", uz: "Uy o‘g‘risi oshxona derazasidan kirgan." } },
+          { w: "witness", ipa: "/ˈwɪt.nəs/", pos: "noun", def: { en: "a person who sees a crime or an accident happen", ru: "человек, который видел преступление или происшествие; свидетель", uz: "jinoyat yoki baxtsiz hodisa sodir bo‘lganini ko‘rgan odam; guvoh" }, tr: { ru: "свидетель", uz: "guvoh" }, ex: "The police are asking witnesses to call them.", exTr: { ru: "Полиция просит свидетелей позвонить.", uz: "Politsiya guvohlardan qo‘ng‘iroq qilishni so‘ramoqda." } },
+          { w: "arrest", ipa: "/əˈrest/", pos: "verb", def: { en: "(of the police) to take someone away because they may have committed a crime", ru: "(о полиции) задержать человека, который, возможно, совершил преступление; арестовать", uz: "(politsiya haqida) jinoyat qilgan bo‘lishi mumkin bo‘lgan odamni olib ketmoq; hibsga olmoq" }, tr: { ru: "арестовать", uz: "hibsga olmoq" }, ex: "The police arrested three men after the robbery.", exTr: { ru: "После ограбления полиция арестовала троих мужчин.", uz: "Talonchilikdan keyin politsiya uch erkakni hibsga oldi." } },
+          { w: "court", ipa: "/kɔːt/", pos: "noun", def: { en: "the place where a judge decides if someone is guilty", ru: "место, где судья решает, виновен ли человек; суд", uz: "sudya odamning aybdor yoki aybsizligini hal qiladigan joy; sud" }, tr: { ru: "суд", uz: "sud" }, ex: "The case will go to court next month.", exTr: { ru: "Дело рассмотрят в суде в следующем месяце.", uz: "Ish keyingi oy sudda ko‘riladi." } },
+          { w: "judge", ipa: "/dʒʌdʒ/", pos: "noun", def: { en: "the person who controls a court and decides the punishment", ru: "человек, который руководит судом и назначает наказание; судья", uz: "sudni boshqaradigan va jazoni belgilaydigan odam; sudya" }, tr: { ru: "судья", uz: "sudya" }, ex: "The judge sent him to prison for two years.", exTr: { ru: "Судья приговорил его к двум годам тюрьмы.", uz: "Sudya uni ikki yilga qamoqqa hukm qildi." } },
+          { w: "guilty", ipa: "/ˈɡɪl.ti/", pos: "adjective", def: { en: "having done a crime (guilty of…); also feeling bad about something you did", ru: "совершивший преступление (guilty of…); также чувствующий вину; виновный", uz: "jinoyat qilgan (guilty of…); shuningdek, qilgan ishidan o‘zini aybdor his qiladigan; aybdor" }, tr: { ru: "виновный", uz: "aybdor" }, ex: "He was found guilty of robbery.", exTr: { ru: "Его признали виновным в ограблении.", uz: "U talonchilikda aybdor deb topildi." } },
+          { w: "innocent", ipa: "/ˈɪn.ə.sənt/", pos: "adjective", def: { en: "not guilty; did not do the crime", ru: "не виновный; не совершавший преступления; невиновный", uz: "aybdor emas; jinoyatni qilmagan; aybsiz" }, tr: { ru: "невиновный", uz: "aybsiz" }, ex: "She was innocent, so the judge let her go.", exTr: { ru: "Она была невиновна, поэтому судья её отпустил.", uz: "U aybsiz edi, shuning uchun sudya uni qo‘yib yubordi." } },
+          { w: "fine", ipa: "/faɪn/", pos: "noun", def: { en: "money you must pay as a punishment", ru: "деньги, которые нужно заплатить в качестве наказания; штраф", uz: "jazo sifatida to‘lanishi kerak bo‘lgan pul; jarima" }, tr: { ru: "штраф", uz: "jarima" }, ex: "I got a fine for driving too fast.", exTr: { ru: "Я получил штраф за превышение скорости.", uz: "Juda tez haydaganim uchun jarima oldim." } },
+          { w: "prison", ipa: "/ˈprɪz.ən/", pos: "noun", def: { en: "a building where criminals must stay as a punishment", ru: "здание, где преступники отбывают наказание; тюрьма", uz: "jinoyatchilar jazo sifatida saqlanadigan bino; qamoqxona" }, tr: { ru: "тюрьма", uz: "qamoqxona" }, ex: "He spent three years in prison.", exTr: { ru: "Он провёл три года в тюрьме.", uz: "U uch yil qamoqda o‘tirdi." } },
+        ],
+      },
+      {
+        t: "reading",
+        title: "Bike thief caught by \"balcony detective\"",
+        text: "Tashkent, Tuesday. A 72-year-old woman has helped the police to catch a thief who stole more than twenty bicycles from outside a sports centre in the city.\n\nNodira Yusupova was sitting on her balcony on Saturday morning when she saw a young man cutting the lock of a blue bicycle. \"He looked very calm, as if it was his own bike,\" she said. She took a photo with her phone and called the police. Twenty minutes later, two police officers arrested the man in a nearby street. He still had the bike with him.\n\nOn Monday the 24-year-old man appeared in court. He said he was innocent, but the judge looked at Mrs Yusupova's photo and found him guilty of theft. He had to pay a large fine and give back the bikes, and he will spend six months in prison.\n\nMrs Yusupova's neighbours now have a new name for her: \"the balcony detective\".",
+        tr: {
+          ru: "Ташкент, вторник. 72-летняя женщина помогла полиции поймать вора, который украл более двадцати велосипедов у одного из спортивных центров города.\n\nВ субботу утром Нодира Юсупова сидела на балконе, когда увидела, как молодой человек перерезает замок синего велосипеда. «Он выглядел очень спокойным, как будто это был его собственный велосипед», — рассказала она. Она сфотографировала его на телефон и позвонила в полицию. Через двадцать минут двое полицейских задержали мужчину на соседней улице. Велосипед всё ещё был при нём.\n\nВ понедельник 24-летний мужчина предстал перед судом. Он заявил, что невиновен, но судья посмотрел на фотографию госпожи Юсуповой и признал его виновным в краже. Ему пришлось заплатить крупный штраф и вернуть велосипеды, а ещё он проведёт шесть месяцев в тюрьме.\n\nТеперь у соседей есть для госпожи Юсуповой новое прозвище: «детектив с балкона».",
+          uz: "Toshkent, seshanba. 72 yoshli ayol shahardagi sport markazi oldidan yigirmadan ortiq velosipedni o‘g‘irlagan o‘g‘rini qo‘lga olishda politsiyaga yordam berdi.\n\nShanba kuni ertalab Nodira Yusupova balkonida o‘tirgan edi, shunda u bir yigitning ko‘k velosiped qulfini kesayotganini ko‘rib qoldi. «U juda xotirjam ko‘rinardi, go‘yo bu o‘zining velosipedidek», — dedi u. U telefonida suratga oldi va politsiyaga qo‘ng‘iroq qildi. Yigirma daqiqadan keyin ikki politsiyachi o‘sha erkakni yaqin ko‘chada hibsga oldi. Velosiped hali ham uning yonida edi.\n\nDushanba kuni 24 yoshli erkak sudga keltirildi. U o‘zini aybsiz deb aytdi, lekin sudya Yusupova opaning suratini ko‘rib, uni o‘g‘irlikda aybdor deb topdi. U katta jarima to‘lashi va velosipedlarni qaytarib berishiga to‘g‘ri keldi, shuningdek, olti oy qamoqda o‘tiradi.\n\nEndi qo‘shnilari Yusupova opani yangi nom bilan atashadi: «balkondagi detektiv».",
+        },
+        note: {
+          en: "Find the crime words in the text: thief, stole, police officers, arrested, court, innocent, judge, guilty of theft, fine, prison.",
+          ru: "Найдите в тексте слова о преступлении: thief, stole, police officers, arrested, court, innocent, judge, guilty of theft, fine, prison.",
+          uz: "Matndan jinoyat haqidagi so‘zlarni toping: thief, stole, police officers, arrested, court, innocent, judge, guilty of theft, fine, prison.",
+        },
+      },
+      {
+        t: "mistakes",
+        items: [
+          {
+            wrong: "Someone robbed my phone.", right: "Someone stole my phone.",
+            why: { en: "You steal a thing. You rob a person or a place: Someone robbed me.", ru: "Вещь крадут — steal. Человека или место грабят — rob: Someone robbed me.", uz: "Narsa o‘g‘irlanadi — steal. Odam yoki joy talanadi — rob: Someone robbed me." },
+          },
+          {
+            wrong: "A thief stole me in the market.", right: "A thief robbed me in the market. / A thief stole my bag in the market.",
+            why: { en: "steal is not used with a person as the object. Use rob + person, or steal + thing.", ru: "После steal не ставится человек. Используйте rob + человек или steal + вещь.", uz: "steal dan keyin odam kelmaydi. rob + odam yoki steal + narsa ishlating." },
+          },
+          {
+            wrong: "He made a crime.", right: "He committed a crime.",
+            why: { en: "The collocation is commit a crime (совершить / sodir etmoq), not make or do.", ru: "Устойчивое сочетание — commit a crime (совершить преступление), а не make или do.", uz: "Barqaror birikma — commit a crime (jinoyat sodir etmoq), make yoki do emas." },
+          },
+          {
+            wrong: "The police has arrested the robber.", right: "The police have arrested the robber.",
+            why: { en: "the police is always plural in English: the police are / have.", ru: "the police в английском всегда во множественном числе: the police are / have.", uz: "Ingliz tilida the police har doim ko‘plikda: the police are / have." },
+          },
+          {
+            wrong: "She was found guilty in the robbery.", right: "She was found guilty of the robbery.",
+            why: { en: "guilty of + crime (виновен в… / …da aybdor). Don't translate «в» / «-da» as in.", ru: "guilty of + преступление. Не переводите «в» как in.", uz: "guilty of + jinoyat. «-da» ni in deb tarjima qilmang." },
+          },
+          {
+            wrong: "He was sent in prison for three years.", right: "He was sent to prison for three years.",
+            why: { en: "go / be sent to prison (movement), but be in prison (place). No the in both.", ru: "go / be sent to prison (движение), но be in prison (место). Артикль the не нужен.", uz: "go / be sent to prison (harakat), lekin be in prison (joy). Ikkalasida ham the kerak emas." },
+          },
+        ],
+      },
+      {
+        t: "ex", ex: {
+          id: "b1-crime-words-e1", kind: "match",
+          instr: { en: "Match each person with the correct description.", ru: "Соедините каждого человека с правильным описанием.", uz: "Har bir odamni to‘g‘ri tavsif bilan moslang." },
+          pairs: [
+            { en: "thief", m: { en: "takes things secretly", ru: "тайно берёт чужие вещи", uz: "yashirincha birovning narsasini oladi" } },
+            { en: "robber", m: { en: "takes money from a person or a bank, often with violence", ru: "отнимает деньги у человека или из банка, часто с насилием", uz: "odamdan yoki bankdan, ko‘pincha zo‘ravonlik bilan pul tortib oladi" } },
+            { en: "burglar", m: { en: "breaks into houses to steal", ru: "проникает в дома, чтобы красть", uz: "o‘g‘irlik qilish uchun uylarga bostirib kiradi" } },
+            { en: "witness", m: { en: "sees a crime and tells the police", ru: "видит преступление и сообщает полиции", uz: "jinoyatni ko‘radi va politsiyaga aytadi" } },
+            { en: "judge", m: { en: "decides the punishment in court", ru: "назначает наказание в суде", uz: "sudda jazoni belgilaydi" } },
+            { en: "police officer", m: { en: "arrests suspects", ru: "арестовывает подозреваемых", uz: "gumondorlarni hibsga oladi" } },
+          ],
+          hint: { en: "Think about what each person does.", ru: "Подумайте, что делает каждый человек.", uz: "Har bir odam nima qilishini o‘ylang." },
+          why: { en: "thief – steals, robber – robs, burglar – breaks in, witness – sees, judge – decides, police officer – arrests.", ru: "thief – крадёт, robber – грабит, burglar – взламывает, witness – видит, judge – решает, police officer – арестовывает.", uz: "thief – o‘g‘irlaydi, robber – talaydi, burglar – bostirib kiradi, witness – ko‘radi, judge – hal qiladi, police officer – hibsga oladi." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "b1-crime-words-e2", kind: "mc", instr: CHOOSE,
+          prompt: "Someone ___ my wallet on the bus.",
+          options: ["stole", "robbed", "stolen"], answer: 0,
+          wrong: { 1: { en: "You rob a person or a place, not a thing. A wallet is a thing.", ru: "rob — человека или место, а не вещь. Кошелёк — вещь.", uz: "rob — odamni yoki joyni, narsani emas. Hamyon — narsa." } },
+          hint: { en: "A wallet is a thing.", ru: "Кошелёк — это вещь.", uz: "Hamyon — narsa." },
+          why: { en: "steal + thing: Someone stole my wallet.", ru: "steal + вещь: Someone stole my wallet.", uz: "steal + narsa: Someone stole my wallet." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "b1-crime-words-e3", kind: "mc", instr: CHOOSE,
+          prompt: "Three men in masks ___ the bank and escaped in a car.",
+          options: ["robbed", "stole", "burgled"], answer: 0,
+          wrong: { 1: { en: "You steal money FROM a bank, but you rob a bank.", ru: "Деньги крадут ИЗ банка (steal from), а сам банк грабят (rob).", uz: "Pulni bankdan o‘g‘irlashadi (steal from), bankning o‘zini esa talashadi (rob)." } },
+          hint: { en: "A bank is a place.", ru: "Банк — это место.", uz: "Bank — joy." },
+          why: { en: "rob + place: They robbed the bank.", ru: "rob + место: They robbed the bank.", uz: "rob + joy: They robbed the bank." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "b1-crime-words-e4", kind: "mc", instr: CHOOSE,
+          prompt: "I was ___ on my way home last night. They took my phone and my watch.",
+          options: ["robbed", "stolen", "stole"], answer: 0,
+          wrong: { 1: { en: "A person is robbed. Things are stolen: My phone was stolen.", ru: "Человека грабят (robbed). Вещи крадут: My phone was stolen.", uz: "Odam talanadi (robbed). Narsalar o‘g‘irlanadi: My phone was stolen." } },
+          hint: { en: "The subject I is a person.", ru: "Подлежащее I — это человек.", uz: "I ega — odam." },
+          why: { en: "Person + was robbed: I was robbed.", ru: "Человек + was robbed: I was robbed.", uz: "Odam + was robbed: I was robbed." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "b1-crime-words-e5", kind: "fill", instr: FILL_VERB,
+          prompt: "My bike was ___ (steal) from outside the library yesterday.",
+          answer: ["stolen"],
+          tr: { ru: "Вчера мой велосипед украли у библиотеки.", uz: "Kecha velosipedimni kutubxona oldidan o‘g‘irlab ketishdi." },
+          hint: { en: "Passive: was + 3rd form. steal – stole – ?", ru: "Пассив: was + 3-я форма. steal – stole – ?", uz: "Majhul nisbat: was + 3-shakl. steal – stole – ?" },
+          why: { en: "steal – stole – stolen: My bike was stolen.", ru: "steal – stole – stolen: My bike was stolen.", uz: "steal – stole – stolen: My bike was stolen." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "b1-crime-words-e6", kind: "fill",
+          instr: { en: "Complete with one word from the vocabulary.", ru: "Дополните одним словом из словаря урока.", uz: "Dars lug‘atidan bitta so‘z bilan to‘ldiring." },
+          prompt: "Two hours after the robbery, the police ___ a man at the train station.",
+          answer: ["arrested"],
+          tr: { ru: "Через два часа после ограбления полиция арестовала мужчину на вокзале.", uz: "Talonchilikdan ikki soat o‘tib politsiya vokzalda bir erkakni hibsga oldi." },
+          hint: { en: "What do the police do to a suspect? Past form.", ru: "Что полиция делает с подозреваемым? Прошедшая форма.", uz: "Politsiya gumondorga nima qiladi? O‘tgan zamon shakli." },
+          why: { en: "The police arrested a man (took him to the police station).", ru: "The police arrested a man — полиция задержала мужчину.", uz: "The police arrested a man — politsiya erkakni hibsga oldi." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "b1-crime-words-e7", kind: "fill",
+          instr: { en: "Complete with one word from the vocabulary.", ru: "Дополните одним словом из словаря урока.", uz: "Dars lug‘atidan bitta so‘z bilan to‘ldiring." },
+          prompt: "The judge decided that she was ___ and she went home free.",
+          answer: ["innocent"],
+          tr: { ru: "Судья решил, что она невиновна, и она ушла домой свободной.", uz: "Sudya uni aybsiz deb topdi va u ozod holda uyiga ketdi." },
+          hint: { en: "The opposite of guilty.", ru: "Противоположность guilty.", uz: "guilty ning teskarisi." },
+          why: { en: "innocent = not guilty, so she was free.", ru: "innocent = невиновна, поэтому её отпустили.", uz: "innocent = aybsiz, shuning uchun u ozod bo‘ldi." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "b1-crime-words-e8", kind: "fill",
+          instr: { en: "Complete with one word from the vocabulary.", ru: "Дополните одним словом из словаря урока.", uz: "Dars lug‘atidan bitta so‘z bilan to‘ldiring." },
+          prompt: "He parked in front of the hospital entrance, so he had to pay a ___.",
+          answer: ["fine"],
+          tr: { ru: "Он припарковался у входа в больницу, поэтому ему пришлось заплатить штраф.", uz: "U mashinasini kasalxona kirish joyi oldida qo‘ydi, shuning uchun jarima to‘lashiga to‘g‘ri keldi." },
+          hint: { en: "Money you pay as a punishment.", ru: "Деньги, которые платят в наказание.", uz: "Jazo sifatida to‘lanadigan pul." },
+          why: { en: "pay a fine = pay money as a punishment.", ru: "pay a fine = заплатить штраф.", uz: "pay a fine = jarima to‘lamoq." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "b1-crime-words-e9", kind: "multi", instr: CHOOSE_ALL,
+          prompt: "steal or rob? Which sentences are correct?",
+          options: ["Someone stole my laptop from the car.", "They robbed an old man in the park.", "A thief robbed my bike.", "My car was stolen last week.", "He stole the bank in 2019."], answer: [0, 1, 3],
+          hint: { en: "steal a thing, rob a person or a place.", ru: "steal — вещь, rob — человека или место.", uz: "steal — narsani, rob — odamni yoki joyni." },
+          why: { en: "A thief stole my bike (a thing). He robbed the bank (a place).", ru: "A thief stole my bike (вещь). He robbed the bank (место).", uz: "A thief stole my bike (narsa). He robbed the bank (joy)." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "b1-crime-words-e10", kind: "order", instr: ORDER,
+          words: ["The", "police", "arrested", "him", "for", "stealing", "a", "car."],
+          tr: { ru: "Полиция арестовала его за кражу машины.", uz: "Politsiya uni mashina o‘g‘irlagani uchun hibsga oldi." },
+          hint: { en: "arrest someone for + -ing.", ru: "arrest someone for + -ing.", uz: "arrest someone for + -ing." },
+          why: { en: "arrest + person + for + -ing: The police arrested him for stealing a car.", ru: "arrest + человек + for + -ing: The police arrested him for stealing a car.", uz: "arrest + odam + for + -ing: The police arrested him for stealing a car." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "b1-crime-words-e11", kind: "order", instr: ORDER_Q,
+          words: ["Did", "anyone", "see", "who", "robbed", "the", "shop?"],
+          tr: { ru: "Кто-нибудь видел, кто ограбил магазин?", uz: "Do‘konni kim talaganini birortasi ko‘rdimi?" },
+          hint: { en: "Did + anyone + see + who…?", ru: "Did + anyone + see + who…?", uz: "Did + anyone + see + who…?" },
+          why: { en: "Did anyone see who robbed the shop? (rob + place).", ru: "Did anyone see who robbed the shop? (rob + место).", uz: "Did anyone see who robbed the shop? (rob + joy)." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "b1-crime-words-e12", kind: "fix", instr: FIX,
+          sentence: "A thief robbed my bicycle from the garden.", at: 2, answer: ["stole", "took"],
+          hint: { en: "A bicycle is a thing.", ru: "Велосипед — вещь.", uz: "Velosiped — narsa." },
+          why: { en: "steal + thing: A thief stole my bicycle from the garden.", ru: "steal + вещь: A thief stole my bicycle from the garden.", uz: "steal + narsa: A thief stole my bicycle from the garden." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "b1-crime-words-e13", kind: "fix", instr: FIX,
+          sentence: "Two men stole a jewellery shop in the city centre.", at: 2, answer: ["robbed"],
+          hint: { en: "A shop is a place.", ru: "Магазин — это место.", uz: "Do‘kon — joy." },
+          why: { en: "rob + place: Two men robbed a jewellery shop.", ru: "rob + место: Two men robbed a jewellery shop.", uz: "rob + joy: Two men robbed a jewellery shop." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "b1-crime-words-e14", kind: "fix", instr: FIX,
+          sentence: "The judge decided he was innocent, so he went to prison for five years.", at: 5, answer: ["guilty"],
+          hint: { en: "Who goes to prison?", ru: "Кто попадает в тюрьму?", uz: "Kim qamoqqa tushadi?" },
+          why: { en: "Only a guilty person goes to prison: The judge decided he was guilty.", ru: "В тюрьму попадает только виновный: The judge decided he was guilty.", uz: "Faqat aybdor odam qamoqqa tushadi: The judge decided he was guilty." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "b1-crime-words-e15", kind: "mc",
+          instr: { en: "Read the news story. Choose the correct answer.", ru: "Прочитайте новость. Выберите правильный ответ.", uz: "Yangilikni o‘qing. To‘g‘ri javobni tanlang." },
+          prompt: "What did Mrs Yusupova do when she saw the thief?",
+          options: ["She took a photo and called the police.", "She ran after him.", "She shouted at him from the balcony."], answer: 0,
+          hint: { en: "Look at the second paragraph.", ru: "Посмотрите на второй абзац.", uz: "Ikkinchi xatboshiga qarang." },
+          why: { en: "She took a photo with her phone and called the police. She was the witness.", ru: "Она сфотографировала его на телефон и позвонила в полицию. Она была свидетелем.", uz: "U telefonida suratga oldi va politsiyaga qo‘ng‘iroq qildi. U guvoh edi." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "b1-crime-words-e16", kind: "mc",
+          instr: { en: "Read the news story. Choose the correct answer.", ru: "Прочитайте новость. Выберите правильный ответ.", uz: "Yangilikni o‘qing. To‘g‘ri javobni tanlang." },
+          prompt: "What happened in court?",
+          options: ["The judge found the man guilty of theft.", "The judge decided the man was innocent.", "Mrs Yusupova had to pay a fine."], answer: 0,
+          hint: { en: "Look at the third paragraph.", ru: "Посмотрите на третий абзац.", uz: "Uchinchi xatboshiga qarang." },
+          why: { en: "He said he was innocent, but the judge found him guilty of theft because of the photo.", ru: "Он утверждал, что невиновен, но судья из-за фотографии признал его виновным в краже.", uz: "U aybsizman dedi, lekin sudya surat tufayli uni o‘g‘irlikda aybdor deb topdi." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "b1-crime-words-e17", kind: "listen", instr: LISTEN,
+          say: "The judge said she was guilty, but she didn't have to go to prison. She only had to pay a fine.",
+          prompt: "What was her punishment?",
+          options: ["A fine", "Prison", "No punishment"], answer: 0,
+          wrong: { 1: { en: "Listen again: she didn't have to go to prison.", ru: "Послушайте ещё раз: she didn't have to go to prison.", uz: "Yana tinglang: she didn't have to go to prison." } },
+          hint: { en: "Listen for only had to…", ru: "Слушайте only had to…", uz: "only had to… ga quloq soling." },
+          why: { en: "She was guilty, but her only punishment was a fine.", ru: "Она была виновна, но её единственным наказанием был штраф.", uz: "U aybdor edi, lekin uning yagona jazosi jarima bo‘ldi." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "b1-crime-words-e18", kind: "listen", instr: LISTEN,
+          say: "My car was stolen last night, but luckily a neighbour saw the thief and called the police.",
+          prompt: "Who was the witness?",
+          options: ["A neighbour", "The speaker", "A police officer"], answer: 0,
+          hint: { en: "Who saw the thief?", ru: "Кто видел вора?", uz: "O‘g‘rini kim ko‘rdi?" },
+          why: { en: "A witness is the person who saw the crime: the neighbour.", ru: "Свидетель — тот, кто видел преступление: сосед.", uz: "Guvoh — jinoyatni ko‘rgan odam: qo‘shni." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "b1-crime-words-e19", kind: "dict", instr: DICT,
+          say: "Someone stole my bike from outside the shop.",
+          answer: ["Someone stole my bike from outside the shop."],
+          hint: { en: "Eight words. steal → stole.", ru: "Восемь слов. steal → stole.", uz: "Sakkiz so‘z. steal → stole." },
+          why: { en: "steal + thing + from + place.", ru: "steal + вещь + from + место.", uz: "steal + narsa + from + joy." },
+        },
+      },
+      {
+        t: "speak", mode: "shadow",
+        prompt: {
+          en: "Listen and repeat. Be careful with thief /θiːf/ (th, not s or t) and with the stress: WIT-ness, ar-REST, IN-no-cent.",
+          ru: "Послушайте и повторите. Следите за thief /θiːf/ (звук th, а не s или t) и за ударением: WIT-ness, ar-REST, IN-no-cent.",
+          uz: "Tinglang va takrorlang. thief /θiːf/ ga ehtiyot bo‘ling (th, s yoki t emas) va urg‘uga e’tibor bering: WIT-ness, ar-REST, IN-no-cent.",
+        },
+        lines: [
+          { voice: "f", text: "Someone stole my phone on the metro.", tr: { ru: "В метро у меня украли телефон.", uz: "Metroda telefonimni o‘g‘irlashdi." } },
+          { voice: "m", text: "Two men robbed a bank in the city centre.", tr: { ru: "Двое мужчин ограбили банк в центре города.", uz: "Ikki erkak shahar markazidagi bankni taladi." } },
+          { voice: "f2", text: "A witness saw the thief and called the police.", tr: { ru: "Свидетель увидел вора и вызвал полицию.", uz: "Guvoh o‘g‘rini ko‘rib, politsiyani chaqirdi." } },
+          { voice: "m2", text: "The police arrested him the same day.", tr: { ru: "Полиция арестовала его в тот же день.", uz: "Politsiya uni o‘sha kuniyoq hibsga oldi." } },
+          { voice: "f", text: "The judge found him guilty, and he went to prison.", tr: { ru: "Судья признал его виновным, и он сел в тюрьму.", uz: "Sudya uni aybdor deb topdi va u qamoqqa tushdi." } },
+        ],
+      },
+      {
+        t: "write", min: 100,
+        prompt: {
+          en: "Write a short news story (at least 100 words) about a crime in your town. You can invent it. Say what was stolen or who was robbed, who the witness was, how the police caught the criminal, and what happened in court.",
+          ru: "Напишите короткую новость (не меньше 100 слов) о преступлении в вашем городе. Можно придумать. Расскажите, что украли или кого ограбили, кто был свидетелем, как полиция поймала преступника и что было в суде.",
+          uz: "Shahringizdagi jinoyat haqida qisqa yangilik yozing (kamida 100 so‘z). Uni o‘ylab topishingiz mumkin. Nima o‘g‘irlangani yoki kim talanganini, guvoh kim bo‘lganini, politsiya jinoyatchini qanday ushlaganini va sudda nima bo‘lganini ayting.",
+        },
+        tips: [
+          { en: "steal a thing, rob a person or a place.", ru: "steal — вещь, rob — человека или место.", uz: "steal — narsani, rob — odamni yoki joyni." },
+          { en: "Use collocations: arrest someone for…, found guilty of…, pay a fine, sent to prison.", ru: "Используйте сочетания: arrest someone for…, found guilty of…, pay a fine, sent to prison.", uz: "Birikmalarni ishlating: arrest someone for…, found guilty of…, pay a fine, sent to prison." },
+          { en: "Start like a real news story: place, day, and the main fact in one sentence.", ru: "Начните как настоящая новость: место, день и главный факт в одном предложении.", uz: "Haqiqiy yangilik kabi boshlang: joy, kun va asosiy fakt bitta gapda." },
+        ],
+        model: "Samarkand, Friday. A young man who robbed a small shop near the Registan has been sent to prison. Last month he walked into the shop late in the evening and asked for some water. When the shop assistant opened the cash register, he took all the money and ran away. A taxi driver was waiting outside and saw everything. He was an excellent witness: he remembered the man's red jacket and his car number. The police arrested the robber the next morning at his flat. Last week he appeared in court. The judge found him guilty of robbery and sent him to prison for two years. He also had to pay back all the money.",
+        modelTr: {
+          ru: "Самарканд, пятница. Молодой человек, ограбивший небольшой магазин недалеко от Регистана, отправлен в тюрьму. В прошлом месяце он поздно вечером зашёл в магазин и попросил воды. Когда продавщица открыла кассу, он забрал все деньги и убежал. Снаружи ждал таксист, который всё видел. Он оказался прекрасным свидетелем: запомнил красную куртку мужчины и номер его машины. На следующее утро полиция арестовала грабителя у него в квартире. На прошлой неделе он предстал перед судом. Судья признал его виновным в ограблении и приговорил к двум годам тюрьмы. Ему также пришлось вернуть все деньги.",
+          uz: "Samarqand, juma. Registon yaqinidagi kichik do‘konni talagan yigit qamoqqa yuborildi. O‘tgan oy u kechqurun kech do‘konga kirib, suv so‘ragan. Sotuvchi kassani ochganida, u barcha pulni olib qochib ketgan. Tashqarida taksi haydovchisi kutib turgan va hammasini ko‘rgan. U a’lo guvoh bo‘lib chiqdi: erkakning qizil kurtkasini va mashinasining raqamini eslab qoldi. Politsiya ertasi kuni ertalab talonchini o‘z kvartirasida hibsga oldi. O‘tgan hafta u sudga keltirildi. Sudya uni talonchilikda aybdor deb topdi va ikki yilga qamoqqa hukm qildi. Shuningdek, u barcha pulni qaytarib berishiga to‘g‘ri keldi.",
+        },
+      },
+    ],
+    quiz: [
+      {
+        id: "b1-crime-words-q1", kind: "mc", instr: CHOOSE,
+        prompt: "A person who breaks into houses to steal things is a ___.",
+        options: ["burglar", "judge", "witness", "police officer"], answer: 0,
+        hint: { en: "breaks into houses…", ru: "проникает в дома…", uz: "uylarga bostirib kiradi…" },
+        why: { en: "A burglar breaks into buildings to steal.", ru: "Burglar — тот, кто проникает в здания, чтобы красть.", uz: "Burglar — o‘g‘irlik uchun binolarga bostirib kiradigan odam." },
+      },
+      {
+        id: "b1-crime-words-q2", kind: "mc", instr: CHOOSE,
+        prompt: "Help! I've been ___!",
+        options: ["robbed", "stolen", "stole"], answer: 0,
+        hint: { en: "I is a person.", ru: "I — человек.", uz: "I — odam." },
+        why: { en: "A person is robbed: I've been robbed!", ru: "Человека грабят: I've been robbed!", uz: "Odam talanadi: I've been robbed!" },
+      },
+      {
+        id: "b1-crime-words-q3", kind: "fill",
+        instr: { en: "Complete with one word.", ru: "Дополните одним словом.", uz: "Bitta so‘z bilan to‘ldiring." },
+        prompt: "He was found guilty ___ theft and sent to prison.",
+        answer: ["of"],
+        tr: { ru: "Его признали виновным в краже и отправили в тюрьму.", uz: "U o‘g‘irlikda aybdor deb topildi va qamoqqa yuborildi." },
+        hint: { en: "guilty + preposition + crime.", ru: "guilty + предлог + преступление.", uz: "guilty + predlog + jinoyat." },
+        why: { en: "guilty of + crime: guilty of theft.", ru: "guilty of + преступление: guilty of theft.", uz: "guilty of + jinoyat: guilty of theft." },
+      },
+      {
+        id: "b1-crime-words-q4", kind: "fix", instr: FIX,
+        sentence: "Somebody robbed my passport at the airport.", at: 1, answer: ["stole", "took"],
+        hint: { en: "A passport is a thing.", ru: "Паспорт — вещь.", uz: "Pasport — narsa." },
+        why: { en: "steal + thing: Somebody stole my passport.", ru: "steal + вещь: Somebody stole my passport.", uz: "steal + narsa: Somebody stole my passport." },
+      },
+      {
+        id: "b1-crime-words-q5", kind: "match",
+        instr: { en: "Match the beginnings and endings.", ru: "Соедините начала и окончания.", uz: "Boshlanish va tugallanishlarni moslang." },
+        pairs: [
+          { en: "commit", m: { en: "a crime", ru: "a crime (совершить преступление)", uz: "a crime (jinoyat sodir etmoq)" } },
+          { en: "pay", m: { en: "a fine", ru: "a fine (заплатить штраф)", uz: "a fine (jarima to‘lamoq)" } },
+          { en: "go to", m: { en: "prison", ru: "prison (сесть в тюрьму)", uz: "prison (qamalmoq)" } },
+          { en: "report a crime to", m: { en: "the police", ru: "the police (заявить в полицию)", uz: "the police (politsiyaga xabar bermoq)" } },
+        ],
+        hint: { en: "These are fixed collocations.", ru: "Это устойчивые сочетания.", uz: "Bular barqaror birikmalar." },
+        why: { en: "commit a crime, pay a fine, go to prison, report a crime to the police.", ru: "commit a crime, pay a fine, go to prison, report a crime to the police.", uz: "commit a crime, pay a fine, go to prison, report a crime to the police." },
+      },
+    ],
+  },
 ];
