@@ -1,100 +1,178 @@
 /* English Academy · unit a1-u1 — lesson content, loaded on demand. */
 import type { ELesson } from "../../../english";
+import { CHOOSE, CHOOSE_ALL, ORDER, ORDER_Q, FIX, LISTEN, DICT } from "./shared";
 
 export const LESSONS: ELesson[] = [
   {
-    id: "a1-be", level: "a1", unit: "a1-u1", title: "The verb to be: am, is, are", mins: 15,
-    skills: ["grammar", "reading", "writing"],
+    id: "a1-be", level: "a1", unit: "a1-u1", title: "The verb to be: am, is, are",
+    mins: 20, skills: ["grammar", "reading", "writing"],
     goal: {
-      en: "You will be able to use am, is and are to talk about people, make negatives and questions, and give short answers.",
-      ru: "Вы сможете использовать am, is и are, чтобы рассказывать о людях, строить отрицания и вопросы и давать краткие ответы.",
-      uz: "Siz odamlar haqida gapirishda am, is va are fe’llarini ishlata olasiz, inkor va so‘roq gaplar tuza olasiz hamda qisqa javob bera olasiz.",
+      en: "You will be able to use am, is and are with every subject, in full and short forms, to say your name, age, job, nationality, feelings and where you are.",
+      ru: "Вы сможете уверенно использовать am, is и are с любым подлежащим, в полной и сокращённой форме, чтобы назвать своё имя, возраст, профессию, национальность, сказать, как вы себя чувствуете и где вы находитесь.",
+      uz: "Siz am, is va are ni har qanday ega bilan, to‘liq va qisqa shaklda ishlata olasiz: ismingiz, yoshingiz, kasbingiz, millatingiz, kayfiyatingiz va qayerdaligingiz haqida ayta olasiz.",
     },
     blocks: [
       {
         t: "explain",
-        head: { en: "am, is, are", ru: "Глагол to be: am, is, are", uz: "To be fe’li: am, is, are" },
+        head: { en: "The full table: am, is, are", ru: "Полная таблица: am, is, are", uz: "To‘liq jadval: am, is, are" },
         body: {
-          en: "The verb “to be” has three forms in the present: am, is and are. We use it to say who people are, how old they are, how they feel and where they are. An English sentence needs this verb: She is a student (not “She a student”).",
-          ru: "Глагол to be («быть», «являться», «находиться») в настоящем времени имеет три формы: am, is и are. С ним говорят, кто человек, сколько ему лет, как он себя чувствует и где находится. По-русски мы говорим «Она студентка» без глагола, а в английском глагол обязателен: She is a student.",
-          uz: "To be fe’li («bo‘lmoq») hozirgi zamonda uch shaklga ega: am, is va are. U orqali odamning kimligi, yoshi, holati va qayerdaligi aytiladi. O‘zbek tilida «Men talabaman», «U talaba» deymiz, ingliz tilida esa bu fe’l shart: I am a student, She is a student.",
+          en: "The verb “to be” has three present forms. Choose the form by the subject. A name or a noun is also a subject: my mother = she, the book = it, Aziz and Timur = they. In speaking and in friendly writing we usually use short forms (contractions).",
+          ru: "У глагола to be в настоящем времени три формы. Форма зависит от подлежащего (того, кто действует или о ком говорят). Подлежащим может быть и имя, и существительное: my mother = she, the book = it, Aziz and Timur = they. В устной речи и в дружеских сообщениях почти всегда используют сокращённые формы: I'm, she's, they're. В русском языке в настоящем времени глагол «быть» обычно пропускают («Я студент»), а в английском он нужен всегда.",
+          uz: "To be fe’li hozirgi zamonda uchta shaklga ega. Qaysi shakl ishlatilishi egaga bog‘liq. Ega faqat olmosh emas, ism yoki ot ham bo‘lishi mumkin: my mother = she, the book = it, Aziz and Timur = they. Og‘zaki nutqda va do‘stona xabarlarda deyarli doim qisqartma shakllar ishlatiladi: I'm, she's, they're. O‘zbek tilida «-man, -san» qo‘shimchalari bor, ingliz tilida esa ularning o‘rnida alohida fe’l keladi: Men talabaman = I am a student.",
         },
         rules: [
-          { en: "I + am: I am ready.", ru: "I (я) + am: I am ready.", uz: "I (men) + am: I am ready." },
-          { en: "he / she / it + is: She is from Tashkent.", ru: "he / she / it (он / она / оно) + is: She is from Tashkent. Это третье лицо единственного числа.", uz: "he / she / it (u) + is: She is from Tashkent. Bu uchinchi shaxs birlik." },
-          { en: "you / we / they + are: We are friends.", ru: "you / we / they (ты, вы / мы / они) + are: We are friends.", uz: "you / we / they (sen, siz / biz / ular) + are: We are friends." },
-          { en: "Short forms: I'm, you're, he's, she's, it's, we're, they're.", ru: "Сокращённые формы: I'm, you're, he's, she's, it's, we're, they're. Их часто используют в разговоре.", uz: "Qisqartma shakllar: I'm, you're, he's, she's, it's, we're, they're. Ular og‘zaki nutqda ko‘p ishlatiladi." },
+          { en: "I am → I'm: I'm Aziz.", ru: "I am → I'm (я): I'm Aziz.", uz: "I am → I'm (men): I'm Aziz." },
+          { en: "you are → you're: You're my friend.", ru: "you are → you're (ты / вы): You're my friend.", uz: "you are → you're (sen / siz): You're my friend." },
+          { en: "he is → he's · she is → she's · it is → it's: She's a nurse. It's hot.", ru: "he is → he's (он) · she is → she's (она) · it is → it's (оно, это — для предметов, животных, погоды): She's a nurse. It's hot.", uz: "he is → he's · she is → she's · it is → it's (narsa, hayvon, ob-havo uchun): She's a nurse. It's hot. O‘zbek tilidagi «u» inglizchada uch xil: he (erkak), she (ayol), it (narsa)." },
+          { en: "we are → we're · they are → they're: We're from Tashkent. They're at home.", ru: "we are → we're (мы) · they are → they're (они): We're from Tashkent. They're at home.", uz: "we are → we're (biz) · they are → they're (ular): We're from Tashkent. They're at home." },
+          { en: "Two people = are: Aziz and I are friends (= we). My parents are doctors (= they).", ru: "Два человека и больше = are: Aziz and I are friends (= we). My parents are doctors (= they).", uz: "Ikki va undan ko‘p kishi = are: Aziz and I are friends (= we). My parents are doctors (= they)." },
+          { en: "Sounds: they're sounds like “there”; it's (= it is) is not its (= его/uning).", ru: "Произношение: they're звучит как there /ðeə/. Не путайте it's (= it is, «это есть») и its («его» — о предмете или животном).", uz: "Talaffuz: they're xuddi there /ðeə/ kabi eshitiladi. it's (= it is) va its («uning» — narsa yoki hayvon haqida) ni adashtirmang." },
         ],
-        pattern: "I + am · he / she / it + is · you / we / they + are",
+        pattern: "I'm · you're · he's / she's / it's · we're · they're",
       },
       {
         t: "explain",
-        head: { en: "Negatives, questions and short answers", ru: "Отрицание, вопрос и краткий ответ", uz: "Inkor gap, so‘roq gap va qisqa javob" },
+        head: { en: "What do we say with to be?", ru: "Что мы говорим с помощью to be?", uz: "To be yordamida nimalarni aytamiz?" },
         body: {
-          en: "For a negative, put “not” after am, is or are: I'm not tired. He isn't at home. For a question, put am, is or are before the subject: Are you ready? Is she your sister? Answer with a short answer: Yes, I am. / No, she isn't.",
-          ru: "Отрицание: после am, is или are ставим not: I'm not tired. He isn't at home. Вопрос: ставим am, is или are перед подлежащим: Are you ready? Is she your sister? Отвечаем кратким ответом: Yes, I am. / No, she isn't.",
-          uz: "Inkor gap: am, is yoki are dan keyin not qo‘yiladi: I'm not tired. He isn't at home. So‘roq gap: am, is yoki are egadan oldinga chiqadi: Are you ready? Is she your sister? Bunday savolga qisqa javob beriladi: Yes, I am. / No, she isn't.",
+          en: "We use to be to talk about ourselves and other people: name, age, job, nationality and city, feelings and place. Some ideas need a different structure in Russian or Uzbek, but in English they all use be: I'm cold, I'm 16, I'm hungry.",
+          ru: "С помощью to be мы рассказываем о себе и о других: имя, возраст, профессия, национальность и город, чувства и место. Многие фразы по-русски строятся иначе («Мне холодно», «Мне 16 лет», «Я хочу есть»), но в английском во всех них нужен to be: I'm cold, I'm 16, I'm hungry.",
+          uz: "To be yordamida o‘zimiz va boshqalar haqida gapiramiz: ism, yosh, kasb, millat va shahar, his-tuyg‘u va joy. Ba’zi gaplar o‘zbek tilida boshqacha tuziladi («Men 16 yoshdaman», «Qornim och», «Sovqotyapman»), lekin ingliz tilida hammasida to be ishlatiladi: I'm 16, I'm hungry, I'm cold.",
         },
         rules: [
-          { en: "is not = isn't, are not = aren't, but am not = I'm not (no “amn't”).", ru: "is not = isn't, are not = aren't, а am not сокращается только так: I'm not (формы «amn't» нет).", uz: "is not = isn't, are not = aren't, am not esa faqat I'm not shaklida qisqaradi («amn't» shakli yo‘q)." },
-          { en: "Short answers: Yes, I am. / No, I'm not. Yes, he is. / No, he isn't. Yes, they are. / No, they aren't.", ru: "Краткие ответы: Yes, I am. / No, I'm not. Yes, he is. / No, he isn't. Yes, they are. / No, they aren't.", uz: "Qisqa javoblar: Yes, I am. / No, I'm not. Yes, he is. / No, he isn't. Yes, they are. / No, they aren't." },
-          { en: "Do not end a Yes answer with a short form: Yes, I am (not “Yes, I'm”).", ru: "В утвердительном кратком ответе сокращение в конце не используется: Yes, I am (а не «Yes, I'm»).", uz: "Ijobiy qisqa javob oxirida qisqartma ishlatilmaydi: Yes, I am («Yes, I'm» emas)." },
+          { en: "Name: I'm Dilnoza. / My name is Dilnoza.", ru: "Имя: I'm Dilnoza. / My name is Dilnoza.", uz: "Ism: I'm Dilnoza. / My name is Dilnoza." },
+          { en: "Age: I'm 16. / I'm 16 years old. (NOT I have 16 years. NOT I'm 16 years.)", ru: "Возраст: I'm 16. / I'm 16 years old. Нельзя: I have 16 years или I'm 16 years (без old).", uz: "Yosh: I'm 16. / I'm 16 years old. Mumkin emas: I have 16 years yoki I'm 16 years (old so‘zisiz)." },
+          { en: "Job: She's a doctor. He's an engineer.", ru: "Профессия: She's a doctor. He's an engineer.", uz: "Kasb: She's a doctor. He's an engineer." },
+          { en: "Nationality and city: He's Uzbek. He's from Samarkand.", ru: "Национальность и город: He's Uzbek. He's from Samarkand.", uz: "Millat va shahar: He's Uzbek. He's from Samarkand." },
+          { en: "Feelings: I'm happy / tired / hungry / cold.", ru: "Чувства и состояние: I'm happy / tired / hungry / cold — «мне весело / я устал / я голоден / мне холодно».", uz: "His-tuyg‘u va holat: I'm happy / tired / hungry / cold — «xursandman / charchadim / qornim och / sovqotyapman»." },
+          { en: "Place: We're at school. The keys are on the table.", ru: "Место: We're at school. The keys are on the table. (В русском «Ключи на столе» — без глагола, в английском — are.)", uz: "Joy: We're at school. The keys are on the table. (O‘zbekcha «Kalitlar stol ustida» — fe’lsiz, inglizchada esa are kerak.)" },
         ],
-        pattern: "Am / Is / Are + subject + …?",
+        pattern: "name · age · job · nationality · feeling · place → be",
+      },
+      {
+        t: "explain",
+        head: { en: "be + adjective or be + a/an + noun", ru: "be + прилагательное или be + a/an + существительное", uz: "be + sifat yoki be + a/an + ot" },
+        body: {
+          en: "After be we put an adjective (kind, tired, Uzbek) or a noun (a student, an engineer). An adjective alone has no a/an. One person or thing + noun needs a or an. Use an before a vowel sound: an engineer, an English teacher. Plural nouns have no a/an. Be careful: do not put am/is/are before another verb.",
+          ru: "После be ставим либо прилагательное (kind, tired, Uzbek), либо существительное (a student, an engineer). Перед одним прилагательным артикль не нужен: She is kind. Перед существительным в единственном числе нужен артикль a или an — даже если перед ним есть прилагательное: She is a kind teacher. an ставим перед гласным звуком: an engineer, an English teacher. Во множественном числе артикля нет: They are students. Важно: не ставьте am/is/are перед другим глаголом — «I am live» неверно, правильно I live.",
+          uz: "be dan keyin yo sifat (kind, tired, Uzbek), yo ot (a student, an engineer) keladi. Yolg‘iz sifatdan oldin artikl qo‘yilmaydi: She is kind. Birlikdagi otdan oldin a yoki an artikli kerak — oldida sifat bo‘lsa ham: She is a kind teacher. Unli tovushdan oldin an ishlatiladi: an engineer, an English teacher. Ko‘plikda artikl yo‘q: They are students. Muhim: am/is/are ni boshqa fe’ldan oldin qo‘ymang — «I am live» xato, to‘g‘risi I live.",
+        },
+        rules: [
+          { en: "be + adjective: She is kind. (NOT She is a kind.)", ru: "be + прилагательное, без артикля: She is kind. (НЕ She is a kind.)", uz: "be + sifat, artiklsiz: She is kind. (She is a kind — XATO.)" },
+          { en: "be + a/an + noun: He is a student. She is an engineer.", ru: "be + a/an + существительное: He is a student. She is an engineer.", uz: "be + a/an + ot: He is a student. She is an engineer." },
+          { en: "be + a/an + adjective + noun: He is a good doctor. It's an old car.", ru: "be + a/an + прилагательное + существительное: He is a good doctor. It's an old car. Артикль выбираем по первому звуку: an old car, a big car.", uz: "be + a/an + sifat + ot: He is a good doctor. It's an old car. Artikl birinchi tovushga qarab tanlanadi: an old car, a big car." },
+          { en: "Plural: no a/an: They are teachers. We are good friends.", ru: "Множественное число — без артикля: They are teachers. We are good friends.", uz: "Ko‘plik — artiklsiz: They are teachers. We are good friends." },
+          { en: "Not with another verb: I live in Tashkent. (NOT I am live.) I agree. (NOT I am agree.)", ru: "Не с другим глаголом: I live in Tashkent (НЕ I am live). I agree (НЕ I am agree).", uz: "Boshqa fe’l bilan emas: I live in Tashkent (I am live — XATO). I agree (I am agree — XATO)." },
+        ],
+        pattern: "be + adjective · be + a/an + noun · be + a/an + adjective + noun",
       },
       {
         t: "examples",
         items: [
           {
-            en: "I'm a student.", hl: "I'm",
-            tr: { ru: "Я студент.", uz: "Men talabaman." },
-            note: { en: "I'm = I am", ru: "I'm — сокращённая форма от I am.", uz: "I'm — I am ning qisqartma shakli." },
+            en: "I'm Aziz, and I'm sixteen.", hl: "I'm",
+            tr: { ru: "Я Азиз, мне шестнадцать.", uz: "Men Azizman, o‘n olti yoshdaman." },
+            note: { en: "For age, the number alone is fine: I'm sixteen.", ru: "Для возраста достаточно числа: I'm sixteen. Можно и полностью: I'm sixteen years old.", uz: "Yosh uchun sonning o‘zi yetarli: I'm sixteen. To‘liq ham aytish mumkin: I'm sixteen years old." },
           },
-          { en: "She is from Samarkand.", hl: "is", tr: { ru: "Она из Самарканда.", uz: "U Samarqanddan." } },
-          { en: "We are friends.", hl: "are", tr: { ru: "Мы друзья.", uz: "Biz do‘stmiz." } },
-          { en: "My brother isn't a doctor. He's a teacher.", hl: "isn't", tr: { ru: "Мой брат не врач. Он учитель.", uz: "Akam shifokor emas. U o‘qituvchi." } },
-          { en: "Are you tired? — No, I'm not.", hl: "Are you", tr: { ru: "Ты устал? — Нет, не устал.", uz: "Charchadingmi? — Yo‘q, charchamadim." } },
+          { en: "You're a good student.", hl: "You're", tr: { ru: "Ты хороший ученик.", uz: "Sen yaxshi o‘quvchisan." } },
+          { en: "My sister is a nurse.", hl: "is a nurse", tr: { ru: "Моя сестра — медсестра.", uz: "Opam hamshira." } },
           {
-            en: "Is it cold today? — Yes, it is.", hl: "Yes, it is",
-            tr: { ru: "Сегодня холодно? — Да, холодно.", uz: "Bugun sovuqmi? — Ha, sovuq." },
-            note: { en: "For the weather we use “it”: It is cold.", ru: "О погоде говорят с местоимением it: It is cold — «Холодно». Его нельзя пропускать.", uz: "Ob-havo haqida it olmoshi bilan gapiriladi: It is cold — «Sovuq». Uni tushirib qoldirib bo‘lmaydi." },
+            en: "He's an engineer from Samarkand.", hl: "an engineer",
+            tr: { ru: "Он инженер из Самарканда.", uz: "U Samarqandlik muhandis." },
+            note: { en: "engineer starts with a vowel sound, so we say an.", ru: "engineer начинается с гласного звука, поэтому an.", uz: "engineer unli tovush bilan boshlanadi, shuning uchun an." },
           },
+          { en: "It's very cold today.", hl: "It's", tr: { ru: "Сегодня очень холодно.", uz: "Bugun juda sovuq." } },
+          {
+            en: "We're hungry. Let's eat!", hl: "We're hungry",
+            tr: { ru: "Мы голодные. Давай поедим!", uz: "Qornimiz och. Keling, ovqatlanamiz!" },
+            note: { en: "Feelings use be + adjective.", ru: "Чувства и состояния выражаются через be + прилагательное: «Я хочу есть» = I'm hungry.", uz: "His-tuyg‘u va holat be + sifat bilan aytiladi: «Qornim och» = I'm hungry." },
+          },
+          { en: "Madina and Olga are at school.", hl: "are", tr: { ru: "Мадина и Ольга в школе.", uz: "Madina va Olga maktabda." } },
+          {
+            en: "Our teacher is very kind.", hl: "is very kind",
+            tr: { ru: "Наш учитель очень добрый.", uz: "Ustozimiz juda mehribon." },
+            note: { en: "Only an adjective after is, so no a/an.", ru: "После is только прилагательное, поэтому артикля нет.", uz: "is dan keyin faqat sifat, shuning uchun artikl yo‘q." },
+          },
+          { en: "They're doctors.", hl: "doctors", tr: { ru: "Они врачи.", uz: "Ular shifokorlar." } },
+          { en: "Tom is British. He's from London.", hl: "is British", tr: { ru: "Том британец. Он из Лондона.", uz: "Tom britaniyalik. U Londondan." } },
         ],
       },
       {
         t: "vocab",
         words: [
           {
-            w: "student", ipa: "/ˈstjuːdnt/", pos: "noun",
-            def: { en: "a person who studies at a school, college or university", ru: "Человек, который учится в школе, колледже или университете.", uz: "Maktab, kollej yoki universitetda o‘qiydigan odam." },
-            tr: { ru: "студент; ученик", uz: "talaba; o‘quvchi" },
-            ex: "Are you a student?", exTr: { ru: "Вы студент?", uz: "Siz talabamisiz?" },
+            w: "name", ipa: "/neɪm/", pos: "noun",
+            def: { en: "the word people call you: Aziz, Anna, Tom", ru: "Слово, которым вас называют: Aziz, Anna, Tom. My name is… = Меня зовут…", uz: "Sizni chaqiradigan so‘z: Aziz, Anna, Tom. My name is… = Mening ismim…" },
+            tr: { ru: "имя", uz: "ism" },
+            ex: "My name is Timur.", exTr: { ru: "Меня зовут Тимур.", uz: "Mening ismim Timur." },
           },
           {
-            w: "teacher", ipa: "/ˈtiːtʃə/", pos: "noun",
-            def: { en: "a person whose job is to help people learn", ru: "Человек, чья работа — учить других, например в школе.", uz: "Kasbi boshqalarga ta’lim berish bo‘lgan odam, masalan, maktabda." },
-            tr: { ru: "учитель; преподаватель", uz: "o‘qituvchi; ustoz" },
-            ex: "Our teacher is very kind.", exTr: { ru: "Наш учитель очень добрый.", uz: "Ustozimiz juda mehribon." },
+            w: "years old", ipa: "/jɪəz əʊld/", pos: "phrase",
+            def: { en: "we use it after a number to say age", ru: "Ставится после числа, чтобы сказать возраст: I'm 15 years old. Можно и без него: I'm 15.", uz: "Yoshni aytish uchun sondan keyin qo‘yiladi: I'm 15 years old. Usiz ham bo‘ladi: I'm 15." },
+            tr: { ru: "… лет", uz: "… yosh" },
+            ex: "My brother is ten years old.", exTr: { ru: "Моему брату десять лет.", uz: "Ukam o‘n yoshda." },
           },
           {
-            w: "friend", ipa: "/frend/", pos: "noun",
-            def: { en: "a person you know well and like", ru: "Человек, которого вы хорошо знаете и с которым вам приятно проводить время.", uz: "Siz yaxshi taniydigan va u bilan vaqt o‘tkazish sizga yoqadigan odam." },
-            tr: { ru: "друг; подруга", uz: "do‘st; o‘rtoq" },
-            ex: "Tom and I are friends.", exTr: { ru: "Мы с Томом друзья.", uz: "Tom bilan do‘stmiz." },
+            w: "job", ipa: "/dʒɒb/", pos: "noun",
+            def: { en: "the work you do for money", ru: "Работа, профессия, за которую платят деньги.", uz: "Pul uchun qilinadigan ish, kasb." },
+            tr: { ru: "работа, профессия", uz: "ish, kasb" },
+            ex: "Her job is very interesting.", exTr: { ru: "У неё очень интересная работа.", uz: "Uning ishi juda qiziq." },
+          },
+          {
+            w: "engineer", ipa: "/ˌen.dʒɪˈnɪə/", pos: "noun",
+            def: { en: "a person who plans and builds machines, roads or buildings", ru: "Человек, который проектирует и строит машины, дороги или здания. Помните: an engineer.", uz: "Mashina, yo‘l yoki binolarni loyihalab quradigan odam. Yodda tuting: an engineer." },
+            tr: { ru: "инженер", uz: "muhandis" },
+            ex: "My father is an engineer.", exTr: { ru: "Мой папа инженер.", uz: "Dadam muhandis." },
+          },
+          {
+            w: "nurse", ipa: "/nɜːs/", pos: "noun",
+            def: { en: "a person who looks after ill people in a hospital", ru: "Человек, который ухаживает за больными в больнице. Слово подходит и для мужчин, и для женщин.", uz: "Kasalxonada bemorlarga qaraydigan odam. Bu so‘z erkak va ayol uchun bir xil." },
+            tr: { ru: "медсестра, медбрат", uz: "hamshira" },
+            ex: "She's a nurse at City Hospital.", exTr: { ru: "Она медсестра в городской больнице.", uz: "U shahar kasalxonasida hamshira." },
+          },
+          {
+            w: "hungry", ipa: "/ˈhʌŋ.ɡri/", pos: "adjective",
+            def: { en: "wanting to eat", ru: "Голодный, когда хочется есть. Говорим с be: I'm hungry = Я хочу есть.", uz: "Ovqat yegisi kelgan. be bilan aytiladi: I'm hungry = Qornim och." },
+            tr: { ru: "голодный", uz: "och, qorni och" },
+            ex: "Are you hungry? Here's some bread.", exTr: { ru: "Ты голоден? Вот хлеб.", uz: "Qorning ochmi? Mana non." },
           },
           {
             w: "tired", ipa: "/ˈtaɪəd/", pos: "adjective",
-            def: { en: "needing rest or sleep", ru: "Так говорят, когда нужен отдых или сон. Используется с to be: I'm tired.", uz: "Dam olish yoki uxlash kerak bo‘lgan holat. To be bilan ishlatiladi: I'm tired." },
+            def: { en: "needing rest or sleep", ru: "Уставший, когда нужен отдых или сон. Говорим с be: I'm tired.", uz: "Dam olish yoki uxlash kerak bo‘lgan holat. be bilan aytiladi: I'm tired." },
             tr: { ru: "уставший", uz: "charchagan" },
-            ex: "She isn't tired.", exTr: { ru: "Она не устала.", uz: "U charchamagan." },
+            ex: "We're tired after school.", exTr: { ru: "Мы устаём после школы.", uz: "Maktabdan keyin charchagan bo‘lamiz." },
           },
           {
-            w: "ready", ipa: "/ˈredi/", pos: "adjective",
-            def: { en: "able to start something now", ru: "Готовый что-то делать прямо сейчас. Тоже используется с to be: Are you ready?", uz: "Biror ishni hozir boshlashga tayyor. Bu ham to be bilan ishlatiladi: Are you ready?" },
-            tr: { ru: "готовый", uz: "tayyor" },
-            ex: "Are you ready? — Yes, we are.", exTr: { ru: "Вы готовы? — Да, готовы.", uz: "Tayyormisizlar? — Ha, tayyormiz." },
+            w: "kind", ipa: "/kaɪnd/", pos: "adjective",
+            def: { en: "nice and helpful to other people", ru: "Добрый, готовый помочь другим.", uz: "Boshqalarga yaxshi munosabatda bo‘ladigan, yordam beradigan; mehribon." },
+            tr: { ru: "добрый", uz: "mehribon" },
+            ex: "Your grandmother is very kind.", exTr: { ru: "Твоя бабушка очень добрая.", uz: "Buving juda mehribon." },
+          },
+          {
+            w: "busy", ipa: "/ˈbɪz.i/", pos: "adjective",
+            def: { en: "with a lot of things to do; no free time", ru: "Занятой: у вас много дел и нет свободного времени. Читается /ˈbɪzi/, а не «бузи».", uz: "Band: ishingiz ko‘p, bo‘sh vaqtingiz yo‘q. /ˈbɪzi/ deb o‘qiladi, «buzi» emas." },
+            tr: { ru: "занятой", uz: "band" },
+            ex: "Mum is busy today.", exTr: { ru: "Мама сегодня занята.", uz: "Oyim bugun band." },
+          },
+          {
+            w: "at home", ipa: "/ət ˈhəʊm/", pos: "phrase",
+            def: { en: "in your house or flat", ru: "Дома, в своём доме или квартире. Без артикля: at home, не at the home.", uz: "Uyda, o‘z uyingiz yoki xonadoningizda. Artiklsiz: at home, at the home emas." },
+            tr: { ru: "дома", uz: "uyda" },
+            ex: "My grandparents are at home.", exTr: { ru: "Бабушка и дедушка дома.", uz: "Buvim va buvam uyda." },
           },
         ],
+      },
+      {
+        t: "reading", title: "Meet Dilnoza",
+        text: "Hi! My name is Dilnoza and I'm seventeen years old. I'm Uzbek. I'm from Bukhara, but now I'm a student in Tashkent. My university is big and my teachers are very kind. My parents are in Bukhara. My father is a doctor and my mother is an English teacher. My brother Timur is twelve. He's a pupil at School 5. We're a happy family. Today is Saturday and it's very hot. I'm at home with my friend Olga. She's from Moscow. She's a student, too, and she's very funny.",
+        tr: {
+          ru: "Привет! Меня зовут Дилноза, мне семнадцать лет. Я узбечка. Я из Бухары, но сейчас я студентка в Ташкенте. Мой университет большой, а мои преподаватели очень добрые. Мои родители в Бухаре. Мой папа врач, а мама учитель английского. Моему брату Тимуру двенадцать. Он ученик школы № 5. Мы счастливая семья. Сегодня суббота, и очень жарко. Я дома со своей подругой Ольгой. Она из Москвы. Она тоже студентка, и она очень весёлая.",
+          uz: "Salom! Mening ismim Dilnoza, o‘n yetti yoshdaman. Men o‘zbekman. Buxorodanman, lekin hozir Toshkentda talabaman. Universitetim katta, ustozlarim esa juda mehribon. Ota-onam Buxoroda. Dadam shifokor, oyim esa ingliz tili o‘qituvchisi. Ukam Timur o‘n ikki yoshda. U 5-maktab o‘quvchisi. Biz baxtli oilamiz. Bugun shanba va havo juda issiq. Men dugonam Olga bilan uydaman. U Moskvadan. U ham talaba va juda quvnoq.",
+        },
+        note: {
+          en: "Find every am, is and are (and 'm, 's, 're) in the text. Who or what is the subject each time?",
+          ru: "Найдите в тексте все am, is и are (и сокращения 'm, 's, 're). Какое подлежащее стоит перед каждым?",
+          uz: "Matndagi barcha am, is va are (hamda 'm, 's, 're qisqartmalari) ni toping. Har biridan oldin qaysi ega turibdi?",
+        },
       },
       {
         t: "mistakes",
@@ -116,14 +194,53 @@ export const LESSONS: ELesson[] = [
             },
           },
           {
-            wrong: "Are you ready? — Yes, I'm.", right: "Are you ready? — Yes, I am.",
+            wrong: "I'm 15 years.", right: "I'm 15. / I'm 15 years old.",
             why: {
-              en: "Do not end a short Yes answer with a short form. Say: Yes, I am. But “No, I'm not” is correct.",
-              ru: "Утвердительный краткий ответ не заканчивается сокращением: Yes, I am. А в отрицательном сокращение возможно: No, I'm not.",
-              uz: "Ijobiy qisqa javob qisqartma bilan tugamaydi: Yes, I am. Inkor javobda esa qisqartma mumkin: No, I'm not.",
+              en: "Say only the number, or the number + years old. “15 years” alone is not correct for age, and “I have 15 years” is wrong too.",
+              ru: "Скажите только число или число + years old. Просто «15 years» о возрасте не говорят, и «I have 15 years» тоже ошибка.",
+              uz: "Faqat sonni yoki son + years old ni ayting. Yosh haqida faqat «15 years» deyilmaydi, «I have 15 years» ham xato.",
+            },
+          },
+          {
+            wrong: "She is a kind.", right: "She is kind. / She is a kind woman.",
+            why: {
+              en: "A or an goes before a noun, not before an adjective alone. kind is an adjective: She is kind.",
+              ru: "Артикль a/an ставится перед существительным, а не перед одним прилагательным. kind — прилагательное: She is kind. С существительным — She is a kind woman.",
+              uz: "a/an artikli otdan oldin keladi, yolg‘iz sifatdan oldin emas. kind — sifat: She is kind. Ot bilan esa — She is a kind woman.",
+            },
+          },
+          {
+            wrong: "My brother is engineer.", right: "My brother is an engineer.",
+            why: {
+              en: "A job after be needs a or an. engineer starts with a vowel sound, so an engineer.",
+              ru: "Перед профессией после be нужен артикль. В русском и узбекском артиклей нет, поэтому их часто забывают. engineer начинается с гласного звука — значит, an engineer.",
+              uz: "be dan keyin kasb nomi oldidan artikl kerak. O‘zbek tilida artikl yo‘q, shuning uchun uni ko‘pincha unutishadi. engineer unli tovush bilan boshlanadi — demak, an engineer.",
+            },
+          },
+          {
+            wrong: "I am live in Tashkent.", right: "I live in Tashkent.",
+            why: {
+              en: "Do not put am/is/are before another verb. live is a verb, so we don't need am.",
+              ru: "Не ставьте am/is/are перед другим глаголом. live — уже глагол, am здесь лишний. Так же: I agree, а не I am agree.",
+              uz: "am/is/are ni boshqa fe’l oldidan qo‘ymang. live — fe’l, shuning uchun am ortiqcha. Xuddi shunday: I agree, I am agree emas.",
             },
           },
         ],
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-be-e9", kind: "match",
+          instr: { en: "Match the full form with the short form.", ru: "Соедините полную форму с сокращённой.", uz: "To‘liq shaklni qisqartma shakl bilan moslang." },
+          pairs: [
+            { en: "I am", m: { en: "I'm", ru: "I'm", uz: "I'm" } },
+            { en: "you are", m: { en: "you're", ru: "you're", uz: "you're" } },
+            { en: "she is", m: { en: "she's", ru: "she's", uz: "she's" } },
+            { en: "it is", m: { en: "it's", ru: "it's", uz: "it's" } },
+            { en: "they are", m: { en: "they're", ru: "they're", uz: "they're" } },
+          ],
+          hint: { en: "The apostrophe (') takes the place of the first letter of am / is / are.", ru: "Апостроф (') заменяет первую букву am / is / are.", uz: "Apostrof (') am / is / are ning birinchi harfi o‘rnida turadi." },
+          why: { en: "I am → I'm, you are → you're, she is → she's, it is → it's, they are → they're.", ru: "Полная форма → сокращённая: I am → I'm, you are → you're, she is → she's, it is → it's, they are → they're.", uz: "To‘liq shakl → qisqartma: I am → I'm, you are → you're, she is → she's, it is → it's, they are → they're." },
+        },
       },
       {
         t: "ex", ex: {
@@ -150,6 +267,66 @@ export const LESSONS: ELesson[] = [
       },
       {
         t: "ex", ex: {
+          id: "a1-be-e10", kind: "mc", instr: CHOOSE,
+          prompt: "Aziz and I ___ good friends.",
+          options: ["am", "is", "are"], answer: 2,
+          wrong: {
+            0: { en: "The subject is not only I. It is Aziz and I = we.", ru: "Подлежащее — не только I, а Aziz and I = we.", uz: "Ega faqat I emas, balki Aziz and I = we." },
+            1: { en: "is is for one person. Here there are two people.", ru: "is — для одного человека, а здесь их двое.", uz: "is — bitta kishi uchun, bu yerda esa ikki kishi." },
+          },
+          hint: { en: "Aziz and I = we.", ru: "Aziz and I («мы с Азизом») = we.", uz: "Aziz and I («Aziz va men») = we." },
+          why: { en: "Aziz and I = we, and we takes are: Aziz and I are good friends.", ru: "Aziz and I = we, а с we нужно are: Aziz and I are good friends.", uz: "Aziz and I = we, we bilan esa are keladi: Aziz and I are good friends." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-be-e11", kind: "fill",
+          instr: { en: "Write is, am or are (full or short form).", ru: "Впишите is, am или are (полную или сокращённую форму).", uz: "is, am yoki are ni yozing (to‘liq yoki qisqa shaklda)." },
+          prompt: "Put on your coat. It ___ very cold today.", answer: ["is", "'s"],
+          tr: { ru: "Надень пальто. Сегодня очень холодно.", uz: "Paltoingni kiy. Bugun juda sovuq." },
+          hint: { en: "For the weather we use it + ?", ru: "О погоде говорим it + ?", uz: "Ob-havo haqida it + ? deymiz." },
+          why: { en: "it takes is: It is (It's) very cold today. In English the weather sentence needs it + is.", ru: "С it используется is: It is (It's) very cold today. «Холодно» по-английски — It's cold: нужны и it, и is.", uz: "it bilan is ishlatiladi: It is (It's) very cold today. «Sovuq» inglizcha It's cold: it ham, is ham kerak." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-be-e12", kind: "mc", instr: CHOOSE,
+          prompt: "My uncle is ___ engineer.",
+          options: ["a", "an", "— (no word)"], answer: 1,
+          wrong: {
+            0: { en: "engineer starts with a vowel sound /e/, so not a.", ru: "engineer начинается с гласного звука /e/, поэтому не a.", uz: "engineer unli /e/ tovushi bilan boshlanadi, shuning uchun a emas." },
+            2: { en: "A job after be needs an article: a or an.", ru: "Перед профессией после be нужен артикль a или an.", uz: "be dan keyin kasb oldidan a yoki an artikli kerak." },
+          },
+          hint: { en: "Listen to the first sound of engineer.", ru: "Послушайте первый звук в слове engineer.", uz: "engineer so‘zining birinchi tovushiga e’tibor bering." },
+          why: { en: "One person + job = a/an. engineer starts with a vowel sound: an engineer.", ru: "Один человек + профессия = a/an. engineer начинается с гласного звука: an engineer.", uz: "Bitta odam + kasb = a/an. engineer unli tovush bilan boshlanadi: an engineer." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-be-e13", kind: "fill",
+          instr: { en: "Write one word from the lesson.", ru: "Впишите одно слово из урока.", uz: "Darsdan bitta so‘z yozing." },
+          prompt: "It's two o'clock and I want lunch. I'm ___.", answer: ["hungry"],
+          tr: { ru: "Уже два часа, и я хочу обедать. Я голоден.", uz: "Soat ikki bo‘ldi, tushlik qilgim keldi. Qornim och." },
+          hint: { en: "How do you feel when you want to eat?", ru: "Как вы себя чувствуете, когда хотите есть?", uz: "Ovqat yegingiz kelsa, o‘zingizni qanday his qilasiz?" },
+          why: { en: "When you want to eat, you are hungry: I'm hungry.", ru: "Когда хочется есть, говорят I'm hungry — «я голоден, хочу есть».", uz: "Ovqat yegingiz kelsa, I'm hungry deysiz — «qornim och»." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-be-e14", kind: "mc",
+          instr: { en: "Choose the correct sentence.", ru: "Выберите правильное предложение.", uz: "To‘g‘ri gapni tanlang." },
+          prompt: "How do you say your age?",
+          options: ["I have sixteen years.", "I am sixteen years old.", "I am sixteen years."], answer: 1,
+          wrong: {
+            0: { en: "In English, age uses be, not have.", ru: "В английском возраст выражается через be, а не через have.", uz: "Ingliz tilida yosh have bilan emas, be bilan aytiladi." },
+            2: { en: "Say I am sixteen or I am sixteen years old — not “sixteen years” alone.", ru: "Скажите I am sixteen или I am sixteen years old — не просто «sixteen years».", uz: "I am sixteen yoki I am sixteen years old deng — faqat «sixteen years» emas." },
+          },
+          hint: { en: "be + number + years old.", ru: "be + число + years old.", uz: "be + son + years old." },
+          why: { en: "Age: I am sixteen. / I am sixteen years old.", ru: "Возраст: I am sixteen. / I am sixteen years old.", uz: "Yosh: I am sixteen. / I am sixteen years old." },
+        },
+      },
+      {
+        t: "ex", ex: {
           id: "a1-be-e3", kind: "fix",
           instr: { en: "Find the wrong word and correct it.", ru: "Найдите неправильное слово и исправьте его.", uz: "Noto‘g‘ri so‘zni toping va uni to‘g‘rilang." },
           sentence: "My sister are a doctor.", at: 2, answer: ["is"],
@@ -159,35 +336,31 @@ export const LESSONS: ELesson[] = [
       },
       {
         t: "ex", ex: {
-          id: "a1-be-e4", kind: "fill",
-          instr: { en: "Complete the sentence with a negative form of “to be”.", ru: "Вставьте отрицательную форму глагола to be.", uz: "To be fe’lining inkor shaklini qo‘ying." },
-          prompt: "Tom ___ at home today. He's at school.", answer: ["isn't", "is not"],
-          tr: { ru: "Тома сегодня нет дома. Он в школе.", uz: "Tom bugun uyda emas. U maktabda." },
-          hint: { en: "Tom = he. The second sentence says where he really is.", ru: "Tom = he. Второе предложение говорит, где он на самом деле.", uz: "Tom = he. Ikkinchi gap u aslida qayerdaligini aytadi." },
-          why: { en: "He is at school, so he is not at home: Tom isn't (is not) at home.", ru: "Том в школе, значит, его нет дома: Tom isn't (is not) at home.", uz: "Tom maktabda, demak, u uyda emas: Tom isn't (is not) at home." },
+          id: "a1-be-e15", kind: "fix", instr: FIX,
+          sentence: "Timur is a engineer.", at: 2, answer: ["an"],
+          hint: { en: "Look at the article before engineer.", ru: "Посмотрите на артикль перед engineer.", uz: "engineer oldidagi artiklga qarang." },
+          why: { en: "engineer starts with a vowel sound, so we need an: Timur is an engineer.", ru: "engineer начинается с гласного звука, поэтому нужен an: Timur is an engineer.", uz: "engineer unli tovush bilan boshlanadi, shuning uchun an kerak: Timur is an engineer." },
         },
       },
       {
         t: "ex", ex: {
-          id: "a1-be-e5", kind: "order",
-          instr: { en: "Put the words in order to make a question.", ru: "Составьте вопрос из слов.", uz: "So‘zlardan so‘roq gap tuzing." },
-          words: ["Are", "they", "your", "friends"], extra: ["is"],
-          tr: { ru: "Они твои друзья?", uz: "Ular sening do‘stlaringmi?" },
-          hint: { en: "In a question, the verb comes first. One word is extra.", ru: "В вопросе глагол стоит на первом месте. Одно слово лишнее.", uz: "So‘roq gapda fe’l birinchi o‘rinda turadi. Bitta so‘z ortiqcha." },
-          why: { en: "Questions with to be start with the verb: Are they your friends? With they we use are, so “is” is extra.", ru: "Вопрос с to be начинается с глагола: Are they your friends? С they нужно are, поэтому is лишнее.", uz: "To be bilan so‘roq gap fe’ldan boshlanadi: Are they your friends? they bilan are ishlatiladi, shuning uchun is ortiqcha." },
+          id: "a1-be-e16", kind: "order", instr: ORDER,
+          words: ["I", "am", "sixteen", "years", "old"], extra: ["have"],
+          tr: { ru: "Мне шестнадцать лет.", uz: "Men o‘n olti yoshdaman." },
+          hint: { en: "Make a positive sentence (it ends with a full stop). One word is extra.", ru: "Составьте утвердительное предложение (в конце точка). Одно слово лишнее.", uz: "Darak gap tuzing (oxirida nuqta). Bitta so‘z ortiqcha." },
+          why: { en: "Age: I am sixteen years old. “have” is extra — we don't use have for age.", ru: "Возраст: I am sixteen years old. have лишнее — с возрастом have не используют.", uz: "Yosh: I am sixteen years old. have ortiqcha — yosh haqida have ishlatilmaydi." },
         },
       },
       {
         t: "ex", ex: {
-          id: "a1-be-e6", kind: "multi",
-          instr: { en: "Choose all the correct answers.", ru: "Выберите все правильные ответы.", uz: "Barcha to‘g‘ri javoblarni tanlang." },
-          prompt: "Which short answers are correct?",
-          options: ["Yes, I am.", "Yes, I'm.", "No, I'm not.", "Yes, she's.", "No, they aren't."], answer: [0, 2, 4],
-          hint: { en: "Look at the end of the Yes answers.", ru: "Обратите внимание на конец ответов с Yes.", uz: "Yes bilan boshlangan javoblarning oxiriga e’tibor bering." },
+          id: "a1-be-e17", kind: "multi", instr: CHOOSE_ALL,
+          prompt: "Which sentences are correct?",
+          options: ["She is kind.", "She is a kind.", "She is a kind teacher.", "They are a doctors.", "They are doctors."], answer: [0, 2, 4],
+          hint: { en: "a/an goes before a singular noun, not before an adjective alone and not before plural nouns.", ru: "a/an ставится перед существительным в единственном числе — не перед одним прилагательным и не перед множественным числом.", uz: "a/an birlikdagi otdan oldin keladi — yolg‘iz sifatdan oldin ham, ko‘plikdan oldin ham emas." },
           why: {
-            en: "Yes, I am. / No, I'm not. / No, they aren't. are correct. A Yes answer cannot end with a short form, so “Yes, I'm.” and “Yes, she's.” are wrong.",
-            ru: "Правильно: Yes, I am. / No, I'm not. / No, they aren't. Утвердительный краткий ответ не может заканчиваться сокращением, поэтому «Yes, I'm.» и «Yes, she's.» неверны.",
-            uz: "To‘g‘ri javoblar: Yes, I am. / No, I'm not. / No, they aren't. Ijobiy qisqa javob qisqartma bilan tugamaydi, shuning uchun «Yes, I'm.» va «Yes, she's.» noto‘g‘ri.",
+            en: "She is kind (adjective, no a). She is a kind teacher (a + adjective + noun). They are doctors (plural, no a). “She is a kind” and “They are a doctors” are wrong.",
+            ru: "She is kind — прилагательное, без a. She is a kind teacher — a + прилагательное + существительное. They are doctors — множественное число, без a. «She is a kind» и «They are a doctors» — ошибки.",
+            uz: "She is kind — sifat, a siz. She is a kind teacher — a + sifat + ot. They are doctors — ko‘plik, a siz. «She is a kind» va «They are a doctors» — xato.",
           },
         },
       },
@@ -204,13 +377,583 @@ export const LESSONS: ELesson[] = [
       },
       {
         t: "ex", ex: {
-          id: "a1-be-e8", kind: "dict",
-          instr: { en: "Listen and write what you hear.", ru: "Послушайте и запишите то, что слышите.", uz: "Tinglang va eshitganingizni yozing." },
-          say: "We aren't ready.", answer: ["We aren't ready.", "We are not ready."],
-          hint: { en: "There are three words. The second word is a negative form of “are”.", ru: "Здесь три слова. Второе — отрицательная форма от are.", uz: "Bu yerda uchta so‘z bor. Ikkinchisi — are ning inkor shakli." },
-          why: { en: "We aren't ready = We are not ready. aren't = are not.", ru: "«We aren't ready.» — «Мы не готовы». aren't = are not.", uz: "«We aren't ready.» — «Biz tayyor emasmiz». aren't = are not." },
+          id: "a1-be-e18", kind: "dict", instr: DICT,
+          say: "We're from Tashkent.", answer: ["We're from Tashkent.", "We are from Tashkent."],
+          hint: { en: "Three words. The first one is a short form of we are.", ru: "Три слова. Первое — сокращение от we are.", uz: "Uchta so‘z. Birinchisi — we are ning qisqartmasi." },
+          why: { en: "We're from Tashkent. We're = We are.", ru: "We're from Tashkent — «Мы из Ташкента». We're = We are.", uz: "We're from Tashkent — «Biz Toshkentdanmiz». We're = We are." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-be-e19", kind: "mc",
+          instr: { en: "Read “Meet Dilnoza” again and choose the correct answer.", ru: "Перечитайте текст «Meet Dilnoza» и выберите правильный ответ.", uz: "«Meet Dilnoza» matnini qayta o‘qing va to‘g‘ri javobni tanlang." },
+          prompt: "Dilnoza's mother is …",
+          options: ["a doctor", "an English teacher", "a student", "a nurse"], answer: 1,
+          wrong: {
+            0: { en: "Her father is a doctor, not her mother.", ru: "Врач — её папа, а не мама.", uz: "Shifokor — uning dadasi, oyisi emas." },
+            2: { en: "Dilnoza and Olga are students.", ru: "Студентки — Дилноза и Ольга.", uz: "Talabalar — Dilnoza va Olga." },
+          },
+          hint: { en: "Find the sentence with “my mother”.", ru: "Найдите предложение со словами my mother.", uz: "my mother so‘zlari bor gapni toping." },
+          why: { en: "The text says: my mother is an English teacher.", ru: "В тексте: my mother is an English teacher — «мама — учитель английского».", uz: "Matnda: my mother is an English teacher — «oyim ingliz tili o‘qituvchisi»." },
+        },
+      },
+      {
+        t: "speak", mode: "shadow",
+        prompt: {
+          en: "Listen and repeat each sentence. Use the short forms (I'm, he's, she's). Then say the sentences again with your own information.",
+          ru: "Послушайте и повторите каждое предложение. Используйте сокращения (I'm, he's, she's). Затем скажите предложения ещё раз, но уже о себе.",
+          uz: "Har bir gapni tinglang va takrorlang. Qisqartmalarni ishlating (I'm, he's, she's). Keyin gaplarni o‘zingiz haqingizdagi ma’lumot bilan qayta ayting.",
+        },
+        lines: [
+          { voice: "m", text: "Hello! I'm Aziz.", tr: { ru: "Привет! Я Азиз.", uz: "Salom! Men Azizman." } },
+          { voice: "m", text: "I'm sixteen years old.", tr: { ru: "Мне шестнадцать лет.", uz: "Men o‘n olti yoshdaman." } },
+          { voice: "m", text: "I'm Uzbek. I'm from Samarkand.", tr: { ru: "Я узбек. Я из Самарканда.", uz: "Men o‘zbekman. Samarqanddanman." } },
+          { voice: "m", text: "My mother is a nurse, and my father is an engineer.", tr: { ru: "Моя мама — медсестра, а папа — инженер.", uz: "Oyim hamshira, dadam esa muhandis." } },
+          { voice: "m", text: "Today I'm at home. I'm tired, but I'm happy.", tr: { ru: "Сегодня я дома. Я устал, но я счастлив.", uz: "Bugun uydaman. Charchadim, lekin xursandman." } },
+        ],
+      },
+      {
+        t: "write", min: 30,
+        prompt: {
+          en: "Write about yourself like Dilnoza: your name, age, nationality and city, student or job, two people in your family (their jobs), and how you feel today.",
+          ru: "Напишите о себе, как Дилноза: имя, возраст, национальность и город, учитесь вы или работаете, два члена семьи (кем они работают) и как вы себя чувствуете сегодня.",
+          uz: "Dilnoza kabi o‘zingiz haqingizda yozing: ismingiz, yoshingiz, millatingiz va shahringiz, o‘qiysizmi yoki ishlaysizmi, oilangizdagi ikki kishi (kasblari) va bugun o‘zingizni qanday his qilyapsiz.",
+        },
+        tips: [
+          { en: "Use a/an before jobs: a doctor, an engineer.", ru: "Перед профессиями ставьте a/an: a doctor, an engineer.", uz: "Kasblardan oldin a/an qo‘ying: a doctor, an engineer." },
+          { en: "Age: I'm 15 (years old) — not “I have 15 years”.", ru: "Возраст: I'm 15 (years old) — не «I have 15 years».", uz: "Yosh: I'm 15 (years old) — «I have 15 years» emas." },
+          { en: "Feelings with be + adjective: I'm happy, I'm tired.", ru: "Чувства: be + прилагательное: I'm happy, I'm tired.", uz: "His-tuyg‘ular: be + sifat: I'm happy, I'm tired." },
+        ],
+        model: "Hello! My name is Timur and I'm fifteen years old. I'm Uzbek and I'm from Namangan. I'm a pupil at School 12. My father is a driver and my mother is a nurse. My sister Lola is an English teacher. She's very kind. Today is Sunday. I'm at home and I'm happy.",
+        modelTr: {
+          ru: "Привет! Меня зовут Тимур, мне пятнадцать лет. Я узбек, я из Намангана. Я ученик школы № 12. Мой папа водитель, а мама медсестра. Моя сестра Лола — учитель английского. Она очень добрая. Сегодня воскресенье. Я дома, и я счастлив.",
+          uz: "Salom! Mening ismim Timur, o‘n besh yoshdaman. Men o‘zbekman, Namangandanman. 12-maktab o‘quvchisiman. Dadam haydovchi, oyim esa hamshira. Opam Lola ingliz tili o‘qituvchisi. U juda mehribon. Bugun yakshanba. Men uydaman va xursandman.",
         },
       },
     ],
+    quiz: [
+      {
+        id: "a1-be-q1", kind: "mc", instr: CHOOSE,
+        prompt: "Olga ___ from Moscow.",
+        options: ["am", "is", "are"], answer: 1,
+        hint: { en: "Olga = she.", ru: "Olga = she.", uz: "Olga = she." },
+        why: { en: "Olga = she, so is: Olga is from Moscow.", ru: "Olga = she, поэтому is: Olga is from Moscow.", uz: "Olga = she, shuning uchun is: Olga is from Moscow." },
+      },
+      {
+        id: "a1-be-q2", kind: "fill",
+        instr: { en: "Write am, is or are (full or short form).", ru: "Впишите am, is или are (полную или сокращённую форму).", uz: "am, is yoki are ni yozing (to‘liq yoki qisqa shaklda)." },
+        prompt: "You ___ my best friend.", answer: ["are", "'re"],
+        tr: { ru: "Ты мой лучший друг.", uz: "Sen mening eng yaqin do‘stimsan." },
+        hint: { en: "you + ?", ru: "you + ?", uz: "you + ?" },
+        why: { en: "you always takes are: You are (You're) my best friend.", ru: "С you всегда are: You are (You're) my best friend.", uz: "you bilan doim are: You are (You're) my best friend." },
+      },
+      {
+        id: "a1-be-q3", kind: "mc", instr: CHOOSE,
+        prompt: "My father is ___ doctor.",
+        options: ["a", "an", "— (no word)"], answer: 0,
+        hint: { en: "One person + job. What is the first sound of doctor?", ru: "Один человек + профессия. Какой первый звук в doctor?", uz: "Bitta odam + kasb. doctor ning birinchi tovushi qanday?" },
+        why: { en: "doctor starts with a consonant sound, so a: My father is a doctor.", ru: "doctor начинается с согласного звука, поэтому a: My father is a doctor.", uz: "doctor undosh tovush bilan boshlanadi, shuning uchun a: My father is a doctor." },
+      },
+      {
+        id: "a1-be-q4", kind: "fix", instr: FIX,
+        sentence: "They is very happy.", at: 1, answer: ["are"],
+        hint: { en: "they + ?", ru: "they + ?", uz: "they + ?" },
+        why: { en: "they takes are: They are very happy.", ru: "С they нужно are: They are very happy.", uz: "they bilan are keladi: They are very happy." },
+      },
+      {
+        id: "a1-be-q5", kind: "order", instr: ORDER,
+        words: ["She", "is", "a", "good", "teacher"], extra: ["an"],
+        tr: { ru: "Она хорошая учительница.", uz: "U yaxshi o‘qituvchi." },
+        hint: { en: "A positive sentence: be + a + adjective + noun. One word is extra.", ru: "Утвердительное предложение: be + a + прилагательное + существительное. Одно слово лишнее.", uz: "Darak gap: be + a + sifat + ot. Bitta so‘z ortiqcha." },
+        why: { en: "She is a good teacher. good starts with a consonant, so a, not an.", ru: "She is a good teacher. good начинается с согласного, поэтому a, а не an.", uz: "She is a good teacher. good undosh bilan boshlanadi, shuning uchun an emas, a." },
+      },
+    ],
   },
+  {
+    id: "a1-be-neg", level: "a1", unit: "a1-u1", title: "to be: negatives and questions",
+    mins: 20, skills: ["grammar", "speaking", "listening"],
+    goal: {
+      en: "You will be able to make negative sentences with to be, ask Yes/No questions like Are you…? and Is she…?, give short answers, and ask Where / What / Who + be questions.",
+      ru: "Вы научитесь строить отрицания с to be, задавать общие вопросы (Are you…? Is she…?), давать краткие ответы и задавать вопросы с Where / What / Who + be.",
+      uz: "Siz to be bilan inkor gap tuzishni, Are you…? va Is she…? kabi umumiy savollar berishni, qisqa javob berishni hamda Where / What / Who + be savollarini berishni o‘rganasiz.",
+    },
+    blocks: [
+      {
+        t: "explain",
+        head: { en: "Negatives: not after am, is, are", ru: "Отрицание: not после am, is, are", uz: "Inkor gap: am, is, are dan keyin not" },
+        body: {
+          en: "To make a negative, put not after am, is or are. In speaking we use short forms. There are two short forms for is not and are not: he isn't = he's not, they aren't = they're not. Both are correct. But there is only ONE short form for am not: I'm not. The word “amn't” does not exist. We never use don't or doesn't with be.",
+          ru: "Чтобы построить отрицание, ставим not после am, is или are. В речи используем сокращения. Для is not и are not есть два варианта: he isn't = he's not, they aren't = they're not — оба правильные. А для am not только ОДИН вариант: I'm not. Слова «amn't» не существует. С глаголом be никогда не используем don't или doesn't: не «I don't tired», а I'm not tired.",
+          uz: "Inkor gap tuzish uchun am, is yoki are dan keyin not qo‘yiladi. Og‘zaki nutqda qisqartmalar ishlatiladi. is not va are not uchun ikki xil qisqartma bor: he isn't = he's not, they aren't = they're not — ikkalasi ham to‘g‘ri. am not uchun esa faqat BITTA shakl bor: I'm not. «amn't» degan so‘z yo‘q. be fe’li bilan hech qachon don't yoki doesn't ishlatilmaydi: «I don't tired» emas, I'm not tired.",
+        },
+        rules: [
+          { en: "I am not → I'm not: I'm not hungry.", ru: "I am not → I'm not: I'm not hungry. (Никогда не «I amn't».)", uz: "I am not → I'm not: I'm not hungry. («I amn't» hech qachon emas.)" },
+          { en: "he / she / it is not → isn't (or he's not): She isn't at home.", ru: "he / she / it is not → isn't (или he's not): She isn't at home.", uz: "he / she / it is not → isn't (yoki he's not): She isn't at home." },
+          { en: "you / we / they are not → aren't (or they're not): We aren't late.", ru: "you / we / they are not → aren't (или they're not): We aren't late.", uz: "you / we / they are not → aren't (yoki they're not): We aren't late." },
+          { en: "No do / don't with be: I'm not tired. (NOT I don't tired.)", ru: "С be нет do / don't: I'm not tired. (НЕ I don't tired.)", uz: "be bilan do / don't ishlatilmaydi: I'm not tired. (I don't tired — XATO.)" },
+        ],
+        pattern: "I'm not · he / she / it isn't · you / we / they aren't",
+      },
+      {
+        t: "explain",
+        head: { en: "Yes/No questions and short answers", ru: "Общие вопросы и краткие ответы", uz: "Umumiy savollar va qisqa javoblar" },
+        body: {
+          en: "To ask a Yes/No question, move am, is or are to the front, before the subject: You are ready → Are you ready? In Russian and Uzbek a question can keep the normal word order, but in English the verb must move. Answer with a short answer: Yes/No + pronoun + am/is/are. Use a pronoun, not the name: Is Aziz here? — Yes, he is. A Yes short answer never ends with a contraction.",
+          ru: "Чтобы задать общий вопрос (на который отвечают «да» или «нет»), ставим am, is или are в начало, перед подлежащим: You are ready → Are you ready? В русском вопрос можно задать одной интонацией («Ты готов?»), а в английском глагол обязательно переходит вперёд. Отвечаем кратко: Yes/No + местоимение + am/is/are. Используем местоимение, а не имя: Is Aziz here? — Yes, he is. Утвердительный краткий ответ никогда не заканчивается сокращением: Yes, I am, а не «Yes, I'm».",
+          uz: "Umumiy savol (javobi «ha» yoki «yo‘q» bo‘lgan savol) berish uchun am, is yoki are egadan oldinga chiqadi: You are ready → Are you ready? O‘zbek tilida savol -mi qo‘shimchasi bilan tuziladi («Tayyormisan?»), ingliz tilida esa fe’l oldinga o‘tadi. Qisqa javob: Yes/No + olmosh + am/is/are. Ism emas, olmosh ishlatiladi: Is Aziz here? — Yes, he is. Ijobiy qisqa javob hech qachon qisqartma bilan tugamaydi: Yes, I am, «Yes, I'm» emas.",
+        },
+        rules: [
+          { en: "Am I…? Is he / she / it…? Are you / we / they…?", ru: "Am I…? Is he / she / it…? Are you / we / they…?", uz: "Am I…? Is he / she / it…? Are you / we / they…?" },
+          { en: "Are you…? → answer with I: Are you tired? — Yes, I am. / No, I'm not.", ru: "Are you…? → отвечаем с I: Are you tired? — Yes, I am. / No, I'm not.", uz: "Are you…? → I bilan javob beriladi: Are you tired? — Yes, I am. / No, I'm not." },
+          { en: "Is your sister…? → she: Is your sister a nurse? — Yes, she is. / No, she isn't.", ru: "Is your sister…? → she: Is your sister a nurse? — Yes, she is. / No, she isn't.", uz: "Is your sister…? → she: Is your sister a nurse? — Yes, she is. / No, she isn't." },
+          { en: "Are they / your friends…? → they: Yes, they are. / No, they aren't.", ru: "Are they / your friends…? → they: Yes, they are. / No, they aren't.", uz: "Are they / your friends…? → they: Yes, they are. / No, they aren't." },
+          { en: "Yes answers: no short form at the end. Yes, I am. (NOT Yes, I'm.)", ru: "В ответе Yes сокращение в конце не используется: Yes, I am. (НЕ Yes, I'm.)", uz: "Yes javobida oxirida qisqartma bo‘lmaydi: Yes, I am. (Yes, I'm — XATO.)" },
+        ],
+        pattern: "Am / Is / Are + subject + …? → Yes, + pronoun + am/is/are. / No, + pronoun + 'm not / isn't / aren't.",
+      },
+      {
+        t: "explain",
+        head: { en: "Question word + be", ru: "Вопросительное слово + be", uz: "So‘roq so‘zi + be" },
+        body: {
+          en: "Many questions start with a question word: where, what, who, how, how old. After the question word comes be, then the subject. The order is the same as in a Yes/No question. Short forms are common: What's, Where's, Who's.",
+          ru: "Многие вопросы начинаются с вопросительного слова: where (где, откуда), what (что, какой), who (кто), how (как), how old (сколько лет). После вопросительного слова идёт be, потом подлежащее — тот же порядок, что и в общем вопросе. Часто используют сокращения: What's, Where's, Who's. Ошибка «Where you are from?» очень частая: глагол должен стоять перед подлежащим.",
+          uz: "Ko‘p savollar so‘roq so‘zi bilan boshlanadi: where (qayerda, qayerdan), what (nima, qanday), who (kim), how (qanday), how old (necha yosh). So‘roq so‘zidan keyin be, undan keyin ega keladi — xuddi umumiy savoldagi tartib. Qisqartmalar ko‘p ishlatiladi: What's, Where's, Who's. «Where you are from?» — juda keng tarqalgan xato: fe’l egadan oldin turishi kerak.",
+        },
+        rules: [
+          { en: "Where are you from? — I'm from Bukhara.", ru: "Where are you from? — I'm from Bukhara. (Откуда ты?)", uz: "Where are you from? — I'm from Bukhara. (Qayerdansan?)" },
+          { en: "What's your name? — My name's Lola.", ru: "What's your name? — My name's Lola. (Как тебя зовут?)", uz: "What's your name? — My name's Lola. (Isming nima?)" },
+          { en: "Who is that man? — He's my uncle.", ru: "Who is that man? — He's my uncle. (Кто этот мужчина?)", uz: "Who is that man? — He's my uncle. (Anavi odam kim?)" },
+          { en: "How old is your brother? — He's ten.", ru: "How old is your brother? — He's ten. (Сколько лет твоему брату?)", uz: "How old is your brother? — He's ten. (Ukang necha yoshda?)" },
+        ],
+        pattern: "Question word + am / is / are + subject + …?",
+      },
+      {
+        t: "examples",
+        items: [
+          { en: "I'm not hungry, thanks.", hl: "I'm not", tr: { ru: "Я не голоден, спасибо.", uz: "Qornim och emas, rahmat." } },
+          { en: "Madina isn't at school today.", hl: "isn't", tr: { ru: "Мадины сегодня нет в школе.", uz: "Madina bugun maktabda emas." } },
+          { en: "We aren't from Samarkand. We're from Khiva.", hl: "aren't", tr: { ru: "Мы не из Самарканда. Мы из Хивы.", uz: "Biz Samarqanddan emasmiz. Xivadanmiz." } },
+          {
+            en: "It's not cold today.", hl: "It's not",
+            tr: { ru: "Сегодня не холодно.", uz: "Bugun sovuq emas." },
+            note: { en: "It's not = It isn't. Both are correct.", ru: "It's not = It isn't. Оба варианта правильные.", uz: "It's not = It isn't. Ikkalasi ham to‘g‘ri." },
+          },
+          { en: "Are you a student? — Yes, I am.", hl: "Yes, I am", tr: { ru: "Ты студент? — Да.", uz: "Talabamisan? — Ha." } },
+          {
+            en: "Is Timur your brother? — No, he isn't.", hl: "No, he isn't",
+            tr: { ru: "Тимур — твой брат? — Нет.", uz: "Timur ukangmi? — Yo‘q." },
+            note: { en: "In the answer, use a pronoun (he), not the name.", ru: "В ответе используем местоимение he, а не имя Timur.", uz: "Javobda ism (Timur) emas, olmosh (he) ishlatiladi." },
+          },
+          { en: "Are they at home? — Yes, they are.", hl: "Are they", tr: { ru: "Они дома? — Да.", uz: "Ular uydami? — Ha." } },
+          { en: "Am I late? — No, you aren't.", hl: "Am I", tr: { ru: "Я опоздал? — Нет.", uz: "Kechikdimmi? — Yo‘q." } },
+          {
+            en: "Where are you from? — I'm from Bukhara.", hl: "Where are you from",
+            tr: { ru: "Откуда ты? — Я из Бухары.", uz: "Qayerdansan? — Buxorodanman." },
+            note: { en: "from goes at the end of the question.", ru: "Предлог from стоит в конце вопроса.", uz: "from predlogi savol oxirida turadi." },
+          },
+          { en: "What's your surname?", hl: "What's", tr: { ru: "Какая у тебя фамилия?", uz: "Familiyang nima?" } },
+          { en: "Who is that woman? — She's our new teacher.", hl: "Who is", tr: { ru: "Кто эта женщина? — Это наша новая учительница.", uz: "Anavi ayol kim? — U bizning yangi o‘qituvchimiz." } },
+        ],
+      },
+      {
+        t: "vocab",
+        words: [
+          {
+            w: "late", ipa: "/leɪt/", pos: "adjective",
+            def: { en: "after the right time", ru: "Опоздавший, позже нужного времени. С be: I'm late = Я опоздал.", uz: "Kerakli vaqtdan keyin; kechikkan. be bilan: I'm late = Kechikdim." },
+            tr: { ru: "опоздавший, поздно", uz: "kech, kechikkan" },
+            ex: "Sorry, I'm late!", exTr: { ru: "Извините, я опоздал!", uz: "Kechirasiz, kechikdim!" },
+          },
+          {
+            w: "married", ipa: "/ˈmær.id/", pos: "adjective",
+            def: { en: "with a husband or a wife", ru: "Женатый или замужняя — у человека есть муж или жена. С be: Are you married?", uz: "Uylangan yoki turmushga chiqqan — eri yoki xotini bor. be bilan: Are you married?" },
+            tr: { ru: "женат, замужем", uz: "uylangan, turmushga chiqqan" },
+            ex: "My sister isn't married.", exTr: { ru: "Моя сестра не замужем.", uz: "Opam turmushga chiqmagan." },
+          },
+          {
+            w: "sure", ipa: "/ʃɔː/", pos: "adjective",
+            def: { en: "knowing that something is true", ru: "Уверенный, что это правда. Are you sure? = Ты уверен?", uz: "Biror narsa to‘g‘ri ekaniga ishongan. Are you sure? = Aniqmi? / Ishonchingiz komilmi?" },
+            tr: { ru: "уверенный", uz: "ishonchi komil, aniq" },
+            ex: "Are you sure? — Yes, I am.", exTr: { ru: "Ты уверен? — Да.", uz: "Aniqmi? — Ha, aniq." },
+          },
+          {
+            w: "right", ipa: "/raɪt/", pos: "adjective",
+            def: { en: "correct, true", ru: "Правильный, верный. You're right = Ты прав. (По-русски «прав» — в английском be + right.)", uz: "To‘g‘ri, haq. You're right = Sen haqsan." },
+            tr: { ru: "правильный; прав", uz: "to‘g‘ri; haq" },
+            ex: "You're right. It isn't Monday.", exTr: { ru: "Ты прав. Сегодня не понедельник.", uz: "Haqsan. Bugun dushanba emas." },
+          },
+          {
+            w: "wrong", ipa: "/rɒŋ/", pos: "adjective",
+            def: { en: "not correct", ru: "Неправильный, ошибочный. I'm wrong = Я неправ.", uz: "Noto‘g‘ri, xato. I'm wrong = Men nohaqman." },
+            tr: { ru: "неправильный; неправ", uz: "noto‘g‘ri; nohaq" },
+            ex: "Sorry, that's the wrong answer.", exTr: { ru: "Извини, это неправильный ответ.", uz: "Kechirasiz, bu noto‘g‘ri javob." },
+          },
+          {
+            w: "here", ipa: "/hɪə/", pos: "adverb",
+            def: { en: "in this place", ru: "Здесь, в этом месте. Is Anna here? = Анна здесь?", uz: "Shu yerda, bu joyda. Is Anna here? = Anna shu yerdami?" },
+            tr: { ru: "здесь", uz: "bu yerda" },
+            ex: "Is your teacher here today?", exTr: { ru: "Твой учитель сегодня здесь?", uz: "O‘qituvching bugun shu yerdami?" },
+          },
+          {
+            w: "surname", ipa: "/ˈsɜː.neɪm/", pos: "noun",
+            def: { en: "your family name, e.g. Karimov, Brown", ru: "Фамилия, например Karimov, Brown. Не путайте с name — это имя.", uz: "Familiya, masalan, Karimov, Brown. name — bu ism, adashtirmang." },
+            tr: { ru: "фамилия", uz: "familiya" },
+            ex: "My surname is Yusupova.", exTr: { ru: "Моя фамилия Юсупова.", uz: "Mening familiyam Yusupova." },
+          },
+          {
+            w: "phone number", ipa: "/ˈfəʊn ˌnʌm.bə/", pos: "noun",
+            def: { en: "the numbers you use to call someone", ru: "Номер телефона. What's your phone number? = Какой у тебя номер телефона?", uz: "Telefon raqami. What's your phone number? = Telefon raqaming qanday?" },
+            tr: { ru: "номер телефона", uz: "telefon raqami" },
+            ex: "What's your phone number?", exTr: { ru: "Какой у тебя номер телефона?", uz: "Telefon raqaming qanday?" },
+          },
+          {
+            w: "at work", ipa: "/ət ˈwɜːk/", pos: "phrase",
+            def: { en: "at the place where you do your job", ru: "На работе. Без артикля: at work.", uz: "Ishda, ishxonada. Artiklsiz: at work." },
+            tr: { ru: "на работе", uz: "ishda" },
+            ex: "Dad isn't at home. He's at work.", exTr: { ru: "Папы нет дома. Он на работе.", uz: "Dadam uyda emas. U ishda." },
+          },
+          {
+            w: "classmate", ipa: "/ˈklɑːs.meɪt/", pos: "noun",
+            def: { en: "a person in the same class as you", ru: "Одноклассник, однокурсник — человек из вашего класса или группы.", uz: "Sinfdosh, kursdosh — siz bilan bir sinf yoki guruhda o‘qiydigan odam." },
+            tr: { ru: "одноклассник", uz: "sinfdosh" },
+            ex: "Are they your classmates?", exTr: { ru: "Это твои одноклассники?", uz: "Ular sening sinfdoshlaringmi?" },
+          },
+        ],
+      },
+      {
+        t: "dialog",
+        lines: [
+          { who: "Anna", voice: "f", text: "Good morning! Are you here for the English course?", tr: { ru: "Доброе утро! Вы на курс английского?", uz: "Xayrli tong! Ingliz tili kursiga keldingizmi?" } },
+          { who: "Timur", voice: "m", text: "Yes, I am.", tr: { ru: "Да.", uz: "Ha." } },
+          { who: "Anna", voice: "f", text: "Great. What's your name?", tr: { ru: "Отлично. Как вас зовут?", uz: "Ajoyib. Ismingiz nima?" } },
+          { who: "Timur", voice: "m", text: "Timur. My surname is Karimov.", tr: { ru: "Тимур. Моя фамилия Каримов.", uz: "Timur. Familiyam Karimov." } },
+          { who: "Anna", voice: "f", text: "Are you from Tashkent, Timur?", tr: { ru: "Вы из Ташкента, Тимур?", uz: "Toshkentdanmisiz, Timur?" } },
+          { who: "Timur", voice: "m", text: "No, I'm not. I'm from Samarkand.", tr: { ru: "Нет. Я из Самарканда.", uz: "Yo‘q. Men Samarqanddanman." } },
+          { who: "Anna", voice: "f", text: "Are you a student?", tr: { ru: "Вы студент?", uz: "Talabamisiz?" } },
+          { who: "Timur", voice: "m", text: "No, I'm not a student. I'm a taxi driver.", tr: { ru: "Нет, я не студент. Я таксист.", uz: "Yo‘q, men talaba emasman. Taksi haydovchisiman." } },
+          { who: "Anna", voice: "f", text: "OK. Your class is in Room 5. Your teacher is Mr Brown.", tr: { ru: "Хорошо. Ваш класс — кабинет 5. Ваш преподаватель — мистер Браун.", uz: "Yaxshi. Darsingiz 5-xonada. O‘qituvchingiz — janob Braun." } },
+          { who: "Timur", voice: "m", text: "Is he British?", tr: { ru: "Он британец?", uz: "U britaniyalikmi?" } },
+          { who: "Anna", voice: "f", text: "Yes, he is. He's from London, and he's very kind.", tr: { ru: "Да. Он из Лондона, и он очень добрый.", uz: "Ha. U Londondan, juda mehribon." } },
+        ],
+      },
+      {
+        t: "mistakes",
+        items: [
+          {
+            wrong: "I amn't tired.", right: "I'm not tired.",
+            why: {
+              en: "There is no word “amn't”. The only short form is I'm not.",
+              ru: "Слова «amn't» нет. Единственная краткая форма — I'm not.",
+              uz: "«amn't» degan so‘z yo‘q. Yagona qisqa shakl — I'm not.",
+            },
+          },
+          {
+            wrong: "She not at home.", right: "She isn't at home.",
+            why: {
+              en: "not cannot stand alone. It needs be: She is not (isn't) at home.",
+              ru: "not не может стоять один — ему нужен глагол be: She is not (isn't) at home. По-русски «Она не дома» — без глагола, но в английском он обязателен.",
+              uz: "not yolg‘iz turolmaydi — unga be fe’li kerak: She is not (isn't) at home. O‘zbekcha «U uyda emas» — inglizchada is ham kerak.",
+            },
+          },
+          {
+            wrong: "I don't tired.", right: "I'm not tired.",
+            why: {
+              en: "tired is an adjective, so we need be, not do: I'm not tired.",
+              ru: "tired — прилагательное, поэтому нужен be, а не do: I'm not tired. don't используется только с обычными глаголами: I don't know.",
+              uz: "tired — sifat, shuning uchun do emas, be kerak: I'm not tired. don't faqat oddiy fe’llar bilan ishlatiladi: I don't know.",
+            },
+          },
+          {
+            wrong: "You are a student?", right: "Are you a student?",
+            why: {
+              en: "In English the question is made by word order, not only by your voice. Put are first.",
+              ru: "В русском вопрос можно задать интонацией («Ты студент?»), а в английском нужно поменять порядок слов: are ставится первым.",
+              uz: "O‘zbek tilida savol -mi qo‘shimchasi bilan tuziladi, ingliz tilida esa so‘z tartibi o‘zgaradi: are birinchi o‘ringa chiqadi.",
+            },
+          },
+          {
+            wrong: "Are you ready? — Yes, I'm.", right: "Are you ready? — Yes, I am.",
+            why: {
+              en: "A Yes short answer cannot end with a short form. Say: Yes, I am. But “No, I'm not” is correct.",
+              ru: "Утвердительный краткий ответ не заканчивается сокращением: Yes, I am. А в отрицательном сокращение возможно: No, I'm not.",
+              uz: "Ijobiy qisqa javob qisqartma bilan tugamaydi: Yes, I am. Inkor javobda esa qisqartma mumkin: No, I'm not.",
+            },
+          },
+          {
+            wrong: "Where you are from?", right: "Where are you from?",
+            why: {
+              en: "After a question word, put be before the subject: Where + are + you.",
+              ru: "После вопросительного слова be стоит перед подлежащим: Where + are + you + from?",
+              uz: "So‘roq so‘zidan keyin be egadan oldin turadi: Where + are + you + from?",
+            },
+          },
+        ],
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-be-neg-e1", kind: "match",
+          instr: { en: "Match the full form with the short form.", ru: "Соедините полную форму с сокращённой.", uz: "To‘liq shaklni qisqartma bilan moslang." },
+          pairs: [
+            { en: "is not", m: { en: "isn't", ru: "isn't", uz: "isn't" } },
+            { en: "are not", m: { en: "aren't", ru: "aren't", uz: "aren't" } },
+            { en: "I am not", m: { en: "I'm not", ru: "I'm not", uz: "I'm not" } },
+            { en: "what is", m: { en: "what's", ru: "what's", uz: "what's" } },
+            { en: "where is", m: { en: "where's", ru: "where's", uz: "where's" } },
+          ],
+          hint: { en: "Remember: there is no “amn't”.", ru: "Помните: формы «amn't» нет.", uz: "Yodda tuting: «amn't» shakli yo‘q." },
+          why: { en: "is not → isn't, are not → aren't, I am not → I'm not, what is → what's, where is → where's.", ru: "Полная форма → сокращённая: is not → isn't, are not → aren't, I am not → I'm not, what is → what's, where is → where's.", uz: "To‘liq shakl → qisqartma: is not → isn't, are not → aren't, I am not → I'm not, what is → what's, where is → where's." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-be-neg-e2", kind: "mc", instr: CHOOSE,
+          prompt: "I ___ hungry, thank you.",
+          options: ["amn't", "am not", "isn't", "don't"], answer: 1,
+          wrong: {
+            0: { en: "There is no word “amn't” in English.", ru: "Слова «amn't» в английском нет.", uz: "Ingliz tilida «amn't» degan so‘z yo‘q." },
+            2: { en: "isn't is for he, she, it — not for I.", ru: "isn't — для he, she, it, а не для I.", uz: "isn't — he, she, it uchun, I uchun emas." },
+            3: { en: "hungry is an adjective, so we need be, not do.", ru: "hungry — прилагательное, нужен be, а не do.", uz: "hungry — sifat, do emas, be kerak." },
+          },
+          hint: { en: "I + am + not.", ru: "I + am + not.", uz: "I + am + not." },
+          why: { en: "I am not hungry (I'm not hungry).", ru: "I am not hungry — сокращённо I'm not hungry.", uz: "I am not hungry — qisqacha I'm not hungry." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-be-neg-e3", kind: "fill",
+          instr: { en: "Write the negative form of to be.", ru: "Впишите отрицательную форму to be.", uz: "to be ning inkor shaklini yozing." },
+          prompt: "Olga and Anna ___ sisters. They're friends.", answer: ["aren't", "are not"],
+          tr: { ru: "Ольга и Анна не сёстры. Они подруги.", uz: "Olga va Anna opa-singil emas. Ular dugonalar." },
+          hint: { en: "Olga and Anna = they.", ru: "Olga and Anna = they.", uz: "Olga and Anna = they." },
+          why: { en: "they + are not = aren't: Olga and Anna aren't sisters.", ru: "Olga and Anna = they, а they + are not = aren't: Olga and Anna aren't sisters.", uz: "they + are not = aren't: Olga and Anna aren't sisters." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-be-neg-e4", kind: "fill",
+          instr: { en: "Write the negative form of to be.", ru: "Впишите отрицательную форму to be.", uz: "to be ning inkor shaklini yozing." },
+          prompt: "Dad ___ at home. He's at work.", answer: ["isn't", "is not"],
+          tr: { ru: "Папы нет дома. Он на работе.", uz: "Dadam uyda emas. U ishda." },
+          hint: { en: "Dad = he. The second sentence says where he really is.", ru: "Dad = he. Второе предложение говорит, где он на самом деле.", uz: "Dad = he. Ikkinchi gap u aslida qayerdaligini aytadi." },
+          why: { en: "He is at work, so he is not at home: Dad isn't (is not) at home.", ru: "Он на работе, значит, его нет дома: Dad isn't (is not) at home.", uz: "U ishda, demak, uyda emas: Dad isn't (is not) at home." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-be-neg-e5", kind: "mc", instr: CHOOSE,
+          prompt: "___ your brother a doctor?",
+          options: ["Is", "Are", "Does", "Am"], answer: 0,
+          wrong: {
+            1: { en: "are is for you, we, they. Your brother = he.", ru: "are — для you, we, they, а your brother = he.", uz: "are — you, we, they uchun. your brother = he." },
+            2: { en: "No does with be. The question starts with is.", ru: "С be не используется does. Вопрос начинается с is.", uz: "be bilan does ishlatilmaydi. Savol is bilan boshlanadi." },
+          },
+          hint: { en: "Your brother = he.", ru: "Your brother = he.", uz: "Your brother = he." },
+          why: { en: "he takes is, and is moves to the front: Is your brother a doctor?", ru: "С he нужен is, и в вопросе он стоит первым: Is your brother a doctor?", uz: "he bilan is ishlatiladi va savolda u birinchi turadi: Is your brother a doctor?" },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-be-neg-e6", kind: "order", instr: ORDER_Q,
+          words: ["Are", "you", "from", "Moscow"], extra: ["Do"],
+          tr: { ru: "Ты из Москвы?", uz: "Sen Moskvadanmisan?" },
+          hint: { en: "A question with be: the verb comes first. One word is extra.", ru: "Вопрос с be: глагол стоит первым. Одно слово лишнее.", uz: "be bilan savol: fe’l birinchi turadi. Bitta so‘z ortiqcha." },
+          why: { en: "Are you from Moscow? With be we don't need do.", ru: "Are you from Moscow? С be вспомогательный глагол do не нужен.", uz: "Are you from Moscow? be bilan do yordamchi fe’li kerak emas." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-be-neg-e7", kind: "mc", instr: CHOOSE,
+          prompt: "Is your mother a teacher? — Yes, ___",
+          options: ["she is.", "she's.", "is.", "it is."], answer: 0,
+          wrong: {
+            1: { en: "A Yes short answer can't end with a short form.", ru: "Утвердительный краткий ответ не заканчивается сокращением.", uz: "Ijobiy qisqa javob qisqartma bilan tugamaydi." },
+            2: { en: "The short answer needs a pronoun: she.", ru: "В кратком ответе нужно местоимение: she.", uz: "Qisqa javobda olmosh kerak: she." },
+            3: { en: "Your mother is a woman: she, not it.", ru: "Мама — женщина: she, а не it.", uz: "Oyi — ayol: it emas, she." },
+          },
+          hint: { en: "mother = she. No short form at the end.", ru: "mother = she. В конце без сокращения.", uz: "mother = she. Oxirida qisqartma yo‘q." },
+          why: { en: "Yes, she is. — pronoun she + full is.", ru: "Yes, she is. — местоимение she + полная форма is.", uz: "Yes, she is. — she olmoshi + to‘liq is." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-be-neg-e8", kind: "fill",
+          instr: { en: "Complete the short answer.", ru: "Закончите краткий ответ.", uz: "Qisqa javobni to‘ldiring." },
+          prompt: "Are your friends in the park? — No, they ___.", answer: ["aren't", "are not"],
+          tr: { ru: "Твои друзья в парке? — Нет.", uz: "Do‘stlaring parkdami? — Yo‘q." },
+          hint: { en: "they + negative of are.", ru: "they + отрицательная форма are.", uz: "they + are ning inkor shakli." },
+          why: { en: "No, they aren't. (= No, they are not.)", ru: "Краткий отрицательный ответ: No, they aren't. (= No, they are not.)", uz: "No, they aren't. (= No, they are not.)" },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-be-neg-e9", kind: "multi",
+          instr: { en: "Choose all the correct short answers.", ru: "Выберите все правильные краткие ответы.", uz: "Barcha to‘g‘ri qisqa javoblarni tanlang." },
+          prompt: "Which short answers are correct?",
+          options: ["Yes, I am.", "Yes, I'm.", "No, I'm not.", "Yes, she's.", "No, they aren't."], answer: [0, 2, 4],
+          hint: { en: "Look at the end of the Yes answers.", ru: "Обратите внимание на конец ответов с Yes.", uz: "Yes bilan boshlangan javoblarning oxiriga e’tibor bering." },
+          why: {
+            en: "Yes, I am. / No, I'm not. / No, they aren't. are correct. A Yes answer cannot end with a short form, so “Yes, I'm.” and “Yes, she's.” are wrong.",
+            ru: "Правильно: Yes, I am. / No, I'm not. / No, they aren't. Утвердительный краткий ответ не может заканчиваться сокращением, поэтому «Yes, I'm.» и «Yes, she's.» неверны.",
+            uz: "To‘g‘ri javoblar: Yes, I am. / No, I'm not. / No, they aren't. Ijobiy qisqa javob qisqartma bilan tugamaydi, shuning uchun «Yes, I'm.» va «Yes, she's.» noto‘g‘ri.",
+          },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-be-neg-e10", kind: "fix", instr: FIX,
+          sentence: "She aren't my sister.", at: 1, answer: ["isn't"],
+          hint: { en: "she + ?", ru: "she + ?", uz: "she + ?" },
+          why: { en: "she takes is, so the negative is isn't: She isn't my sister.", ru: "С she используется is, поэтому отрицание — isn't: She isn't my sister.", uz: "she bilan is ishlatiladi, demak inkor shakli isn't: She isn't my sister." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-be-neg-e11", kind: "fix", instr: FIX,
+          sentence: "Is they at home now?", at: 0, answer: ["Are"],
+          hint: { en: "Look at the subject: they.", ru: "Посмотрите на подлежащее: they.", uz: "Egaga qarang: they." },
+          why: { en: "they takes are: Are they at home now?", ru: "С they нужно are: Are they at home now?", uz: "they bilan are kerak: Are they at home now?" },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-be-neg-e12", kind: "mc", instr: CHOOSE,
+          prompt: "Which question has the answer “I'm from Bukhara.”?",
+          options: ["Where are you from?", "Where you are from?", "Where do you from?", "What are you from?"], answer: 0,
+          wrong: {
+            1: { en: "After Where, put are before you.", ru: "После Where глагол are стоит перед you.", uz: "Where dan keyin are you dan oldin turadi." },
+            2: { en: "No do with be: Where are you from?", ru: "С be не нужен do: Where are you from?", uz: "be bilan do kerak emas: Where are you from?" },
+            3: { en: "To ask about a place, use Where.", ru: "О месте спрашиваем словом Where.", uz: "Joy haqida Where bilan so‘raladi." },
+          },
+          hint: { en: "Question word + be + subject + from?", ru: "Вопросительное слово + be + подлежащее + from?", uz: "So‘roq so‘zi + be + ega + from?" },
+          why: { en: "Where are you from? — I'm from Bukhara.", ru: "Вопрос о месте: Where are you from? — I'm from Bukhara.", uz: "Joy haqida savol: Where are you from? — I'm from Bukhara." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-be-neg-e13", kind: "order", instr: ORDER_Q,
+          words: ["How", "old", "is", "your", "sister"],
+          tr: { ru: "Сколько лет твоей сестре?", uz: "Opang necha yoshda?" },
+          hint: { en: "How old + be + subject?", ru: "How old + be + подлежащее?", uz: "How old + be + ega?" },
+          why: { en: "How old is your sister? — question word(s) + is + subject.", ru: "How old is your sister? — вопросительное слово + is + подлежащее.", uz: "How old is your sister? — so‘roq so‘zi + is + ega." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-be-neg-e14", kind: "fill",
+          instr: { en: "Write the missing word.", ru: "Впишите пропущенное слово.", uz: "Tushib qolgan so‘zni yozing." },
+          prompt: "___ your name Aziz? — Yes, it is.", answer: ["Is"],
+          tr: { ru: "Тебя зовут Азиз? — Да.", uz: "Isming Azizmi? — Ha." },
+          hint: { en: "your name = it.", ru: "your name = it.", uz: "your name = it." },
+          why: { en: "your name = it, so the question starts with Is: Is your name Aziz?", ru: "your name = it, поэтому вопрос начинается с Is: Is your name Aziz?", uz: "your name = it, shuning uchun savol Is bilan boshlanadi: Is your name Aziz?" },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-be-neg-e15", kind: "listen", instr: LISTEN,
+          say: "Hi, I'm Kamila. I'm not from Tashkent. I'm from Fergana. I'm not a student. I'm a nurse.",
+          prompt: "Where is Kamila from?",
+          options: ["Tashkent", "Fergana", "Samarkand"], answer: 1,
+          wrong: {
+            0: { en: "She says: I'm NOT from Tashkent.", ru: "Она говорит: I'm NOT from Tashkent — она НЕ из Ташкента.", uz: "U: I'm NOT from Tashkent deydi — Toshkentdan EMAS." },
+          },
+          hint: { en: "Listen for “not”.", ru: "Обратите внимание на not.", uz: "not so‘ziga quloq soling." },
+          why: { en: "I'm not from Tashkent. I'm from Fergana.", ru: "I'm not from Tashkent. I'm from Fergana. — Она из Ферганы.", uz: "I'm not from Tashkent. I'm from Fergana. — U Farg‘onadan." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-be-neg-e16", kind: "listen", instr: LISTEN,
+          say: "Is Tom at home? — No, he isn't. He's at work.",
+          prompt: "Where is Tom?",
+          options: ["At home", "At work", "At school"], answer: 1,
+          wrong: {
+            0: { en: "The answer is “No, he isn't” — he isn't at home.", ru: "Ответ «No, he isn't» — его нет дома.", uz: "Javob «No, he isn't» — u uyda emas." },
+          },
+          hint: { en: "Listen to the end.", ru: "Дослушайте до конца.", uz: "Oxirigacha tinglang." },
+          why: { en: "No, he isn't (at home). He's at work.", ru: "No, he isn't — его нет дома. He's at work — он на работе.", uz: "No, he isn't — u uyda emas. He's at work — u ishda." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-be-neg-e17", kind: "dict", instr: DICT,
+          say: "Are they your classmates?", answer: ["Are they your classmates?"],
+          hint: { en: "A question with four words. It starts with Are.", ru: "Вопрос из четырёх слов. Начинается с Are.", uz: "To‘rt so‘zli savol. Are bilan boshlanadi." },
+          why: { en: "Are they your classmates? — are + they + …", ru: "Are they your classmates? — «Это твои одноклассники?»", uz: "Are they your classmates? — «Ular sening sinfdoshlaringmi?»" },
+        },
+      },
+      {
+        t: "speak", mode: "role",
+        prompt: {
+          en: "You are a new student. Read the part “You” aloud and answer the questions. Then answer again with your own information.",
+          ru: "Вы — новый студент. Прочитайте вслух реплики «You» и ответьте на вопросы. Затем ответьте ещё раз, но уже правду о себе.",
+          uz: "Siz yangi talabasiz. «You» qismini ovoz chiqarib o‘qing va savollarga javob bering. Keyin o‘zingiz haqingizdagi haqiqiy ma’lumot bilan qayta javob bering.",
+        },
+        lines: [
+          { who: "Teacher", voice: "f", text: "Hello! Are you a new student?", tr: { ru: "Здравствуйте! Вы новый студент?", uz: "Salom! Siz yangi talabamisiz?" } },
+          { who: "You", voice: "m", text: "Yes, I am.", tr: { ru: "Да.", uz: "Ha." } },
+          { who: "Teacher", voice: "f", text: "Where are you from?", tr: { ru: "Откуда вы?", uz: "Qayerdansiz?" } },
+          { who: "You", voice: "m", text: "I'm from Andijan.", tr: { ru: "Я из Андижана.", uz: "Andijondanman." } },
+          { who: "Teacher", voice: "f", text: "Are you eighteen?", tr: { ru: "Вам восемнадцать?", uz: "O‘n sakkiz yoshdamisiz?" } },
+          { who: "You", voice: "m", text: "No, I'm not. I'm seventeen.", tr: { ru: "Нет. Мне семнадцать.", uz: "Yo‘q. O‘n yetti yoshdaman." } },
+          { who: "Teacher", voice: "f", text: "Is your sister a student here, too?", tr: { ru: "Ваша сестра тоже здесь учится?", uz: "Opangiz ham shu yerda o‘qiydimi?" } },
+          { who: "You", voice: "m", text: "No, she isn't. She's a doctor.", tr: { ru: "Нет. Она врач.", uz: "Yo‘q. U shifokor." } },
+        ],
+      },
+      {
+        t: "write", min: 30,
+        prompt: {
+          en: "Write 4 sentences about you with negatives (I'm not…, My… isn't…, My… aren't…) and the true information. Then write 3 questions for a new classmate.",
+          ru: "Напишите 4 предложения о себе с отрицаниями (I'm not…, My… isn't…, My… aren't…) и правдой. Затем напишите 3 вопроса новому однокласснику.",
+          uz: "O‘zingiz haqingizda inkor shaklidagi 4 ta gap (I'm not…, My… isn't…, My… aren't…) va haqiqiy ma’lumotni yozing. Keyin yangi sinfdoshingizga 3 ta savol yozing.",
+        },
+        tips: [
+          { en: "No “amn't”: I'm not.", ru: "Никаких «amn't»: только I'm not.", uz: "«amn't» yo‘q: faqat I'm not." },
+          { en: "Questions: Are you…? Is your…? Where are you from?", ru: "Вопросы: Are you…? Is your…? Where are you from?", uz: "Savollar: Are you…? Is your…? Where are you from?" },
+        ],
+        model: "I'm not from Tashkent. I'm from Termez. I'm not a teacher. I'm a student. My brother isn't at home today. He's at work. My parents aren't tired. They're happy. Where are you from? How old are you? Is your sister a student, too?",
+        modelTr: {
+          ru: "Я не из Ташкента. Я из Термеза. Я не учитель. Я студент. Моего брата сегодня нет дома. Он на работе. Мои родители не устали. Они довольны. Откуда ты? Сколько тебе лет? Твоя сестра тоже студентка?",
+          uz: "Men Toshkentdan emasman. Termizdanman. Men o‘qituvchi emasman. Talabaman. Akam bugun uyda emas. U ishda. Ota-onam charchamagan. Ular xursand. Qayerdansan? Necha yoshdasan? Opang ham talabami?",
+        },
+      },
+    ],
+    quiz: [
+      {
+        id: "a1-be-neg-q1", kind: "mc", instr: CHOOSE,
+        prompt: "He ___ my brother. He's my cousin.",
+        options: ["isn't", "aren't", "not", "don't"], answer: 0,
+        hint: { en: "he + is + not.", ru: "he + is + not.", uz: "he + is + not." },
+        why: { en: "he takes is: He isn't my brother.", ru: "С he используется is: He isn't my brother.", uz: "he bilan is ishlatiladi: He isn't my brother." },
+      },
+      {
+        id: "a1-be-neg-q2", kind: "fill",
+        instr: { en: "Write the negative form of to be.", ru: "Впишите отрицательную форму to be.", uz: "to be ning inkor shaklini yozing." },
+        prompt: "I ___ tired. I'm OK.", answer: ["am not", "'m not"],
+        tr: { ru: "Я не устал. Я в порядке.", uz: "Charchamadim. Yaxshiman." },
+        hint: { en: "I + am + not. There is no “amn't”.", ru: "I + am + not. Формы «amn't» нет.", uz: "I + am + not. «amn't» shakli yo‘q." },
+        why: { en: "I am not tired (I'm not tired).", ru: "I am not tired — сокращённо I'm not tired.", uz: "I am not tired — qisqacha I'm not tired." },
+      },
+      {
+        id: "a1-be-neg-q3", kind: "mc", instr: CHOOSE,
+        prompt: "Are you from Russia? — No, ___",
+        options: ["I'm not.", "I amn't.", "I don't.", "I aren't."], answer: 0,
+        hint: { en: "Are you…? → answer with I + am.", ru: "Are you…? → ответ с I + am.", uz: "Are you…? → I + am bilan javob." },
+        why: { en: "No, I'm not. — the only short form of I am not.", ru: "No, I'm not. — единственная краткая форма от I am not.", uz: "No, I'm not. — I am not ning yagona qisqa shakli." },
+      },
+      {
+        id: "a1-be-neg-q4", kind: "order", instr: ORDER_Q,
+        words: ["What", "is", "your", "surname"],
+        tr: { ru: "Какая у тебя фамилия?", uz: "Familiyang nima?" },
+        hint: { en: "Question word + is + subject?", ru: "Вопросительное слово + is + подлежащее?", uz: "So‘roq so‘zi + is + ega?" },
+        why: { en: "What is your surname?", ru: "What is your surname? — «Какая у тебя фамилия?»", uz: "What is your surname? — «Familiyang nima?»" },
+      },
+      {
+        id: "a1-be-neg-q5", kind: "fix", instr: FIX,
+        sentence: "Are she your teacher?", at: 0, answer: ["Is"],
+        hint: { en: "she + ?", ru: "she + ?", uz: "she + ?" },
+        why: { en: "she takes is: Is she your teacher?", ru: "С she нужно is: Is she your teacher?", uz: "she bilan is kerak: Is she your teacher?" },
+      },
+    ],
+  },
+  // @@MORE@@
 ];

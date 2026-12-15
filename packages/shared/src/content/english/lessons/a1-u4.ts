@@ -1,0 +1,740 @@
+/* English Academy · unit a1-u4 — lesson content, loaded on demand. */
+import type { ELesson } from "../../../english";
+import { CHOOSE, CHOOSE_ALL, ORDER, ORDER_Q, FIX, LISTEN, DICT } from "./shared";
+
+export const LESSONS: ELesson[] = [
+  {
+    id: "a1-there", level: "a1", unit: "a1-u4", title: "There is / there are",
+    mins: 20, skills: ["grammar", "vocabulary", "speaking"],
+    goal: {
+      en: "You will be able to say what is in a place (a kitchen, a fridge, a town) with there is and there are, make negatives and ask Is there…? and Are there…?",
+      ru: "Вы сможете рассказать, что где находится (на кухне, в холодильнике, в городе), с помощью there is и there are, строить отрицания и задавать вопросы Is there…? и Are there…?",
+      uz: "Siz there is va there are yordamida biror joyda (oshxonada, muzlatgichda, shaharda) nima borligini ayta olasiz, inkor gap tuza olasiz va Is there…? hamda Are there…? savollarini bera olasiz.",
+    },
+    blocks: [
+      {
+        t: "explain",
+        head: { en: "There is or there are?", ru: "There is или there are?", uz: "There is mi yoki there are mi?" },
+        body: {
+          en: "We use there is / there are to say that something exists in a place. Use there is with ONE thing (a/an + noun) and with things we cannot count, like milk or rice. Use there are with two or more things. In speaking, there is becomes there's. The place usually comes at the end: There is milk in the fridge.",
+          ru: "There is / there are говорят, что что-то есть (находится) в каком-то месте. There is — с ОДНИМ предметом (a/an + существительное) и с тем, что нельзя посчитать, например milk или rice. There are — с двумя и больше предметами. В разговоре there is сокращается до there's. Место обычно ставится в конце: There is milk in the fridge. — В холодильнике есть молоко.",
+          uz: "There is / there are biror joyda nimadir borligini bildiradi. There is BITTA narsa bilan (a/an + ot) va sanab bo‘lmaydigan narsalar bilan, masalan milk yoki rice bilan ishlatiladi. There are ikki va undan ko‘p narsa bilan ishlatiladi. Og‘zaki nutqda there is → there's bo‘ladi. Joy odatda oxirida keladi: There is milk in the fridge. — Muzlatgichda sut bor.",
+        },
+        rules: [
+          { en: "There is + a/an + singular noun: There is a cup on the table.", ru: "There is + a/an + существительное в единственном числе: There is a cup on the table.", uz: "There is + a/an + birlikdagi ot: There is a cup on the table." },
+          { en: "There is + uncountable noun (milk, rice, water, bread): There is rice in the bowl.", ru: "There is + неисчисляемое существительное (milk, rice, water, bread): There is rice in the bowl.", uz: "There is + sanalmaydigan ot (milk, rice, water, bread): There is rice in the bowl." },
+          { en: "There are + plural noun: There are two plates on the shelf.", ru: "There are + существительное во множественном числе: There are two plates on the shelf.", uz: "There are + ko‘plikdagi ot: There are two plates on the shelf." },
+        ],
+        pattern: "There is (There's) + a/an + noun · There is + milk/rice · There are + nouns (-s)",
+      },
+      {
+        t: "explain",
+        head: { en: "Negatives, questions and short answers", ru: "Отрицания, вопросы и краткие ответы", uz: "Inkor gaplar, savollar va qisqa javoblar" },
+        body: {
+          en: "For the negative, add not: there isn't, there aren't. With plurals and uncountable nouns we usually add any: There aren't any eggs. There isn't any milk. For a question, put is / are before there: Is there a fridge? Are there any cups? Short answers: Yes, there is. / No, there isn't. Yes, there are. / No, there aren't. In a short Yes answer, do not use the contraction: Yes, there is (NOT Yes, there's).",
+          ru: "Отрицание: добавляем not — there isn't, there aren't. С множественным числом и неисчисляемыми обычно добавляем any: There aren't any eggs. — Яиц нет. There isn't any milk. — Молока нет. Вопрос: ставим is / are перед there: Is there a fridge? Are there any cups? Краткие ответы: Yes, there is. / No, there isn't. Yes, there are. / No, there aren't. В кратком ответе «да» сокращение не используется: Yes, there is (НЕ Yes, there's).",
+          uz: "Inkor: not qo‘shiladi — there isn't, there aren't. Ko‘plik va sanalmaydigan otlar bilan odatda any qo‘shiladi: There aren't any eggs. — Tuxum yo‘q. There isn't any milk. — Sut yo‘q. So‘roq gap: is / are there dan oldinga chiqadi: Is there a fridge? Are there any cups? Qisqa javoblar: Yes, there is. / No, there isn't. Yes, there are. / No, there aren't. “Ha” qisqa javobida qisqartma ishlatilmaydi: Yes, there is (Yes, there's — XATO).",
+        },
+        rules: [
+          { en: "− There isn't a microwave. · There aren't any bananas.", ru: "− There isn't a microwave. · There aren't any bananas.", uz: "− There isn't a microwave. · There aren't any bananas." },
+          { en: "? Is there a café near here? — Yes, there is. / No, there isn't.", ru: "? Is there a café near here? — Yes, there is. / No, there isn't.", uz: "? Is there a café near here? — Yes, there is. / No, there isn't." },
+          { en: "? Are there any eggs? — Yes, there are. / No, there aren't.", ru: "? Are there any eggs? — Yes, there are. / No, there aren't.", uz: "? Are there any eggs? — Yes, there are. / No, there aren't." },
+        ],
+        pattern: "+ There is / are … · − There isn't / aren't … · ? Is / Are there …?",
+      },
+      {
+        t: "explain",
+        head: { en: "“есть” and “bor” are NOT “has”", ru: "«Есть» — это не has", uz: "“Bor” — bu has emas" },
+        body: {
+          en: "In Russian (В холодильнике есть молоко) and Uzbek (Muzlatgichda sut bor) the sentence starts with the place. English starts with There is / There are, and the place goes at the end. Do not translate есть / bor as has: “It has a park near my house” is wrong — say There is a park near my house. Use have / have got only for what a person owns: I have got a brother. Use there is / are for what is in a place.",
+          ru: "По-русски предложение начинается с места: «В холодильнике есть молоко». По-английски начинаем с There is / There are, а место ставим в конец: There is milk in the fridge. Не переводите «есть» как has: «It has a park near my house» — ошибка, правильно There is a park near my house. Have / have got — только для того, что принадлежит человеку: I have got a brother. There is / are — для того, что находится в каком-то месте.",
+          uz: "O‘zbek tilida gap joydan boshlanadi: “Muzlatgichda sut bor”. Ingliz tilida esa gap There is / There are bilan boshlanadi, joy esa oxiriga o‘tadi: There is milk in the fridge. “Bor” so‘zini has deb tarjima qilmang: “It has a park near my house” — xato, to‘g‘risi There is a park near my house. Have / have got faqat odamga tegishli narsa uchun: I have got a brother. There is / are esa biror joyda bor narsa uchun.",
+        },
+        rules: [
+          { en: "Place at the end: There are two cafés in our street.", ru: "Место в конце: There are two cafés in our street.", uz: "Joy oxirida: There are two cafés in our street." },
+          { en: "NOT “It has…” / “In the fridge is…” → There is…", ru: "НЕ «It has…» / «In the fridge is…» → There is…", uz: "“It has…” / “In the fridge is…” EMAS → There is…" },
+          { en: "Owner + have got: Anna has got a big fridge. Place + there is: There is a big fridge in Anna's kitchen.", ru: "Владелец + have got: Anna has got a big fridge. Место + there is: There is a big fridge in Anna's kitchen.", uz: "Egasi + have got: Anna has got a big fridge. Joy + there is: There is a big fridge in Anna's kitchen." },
+        ],
+      },
+      {
+        t: "examples",
+        items: [
+          { en: "There is a bottle of water on the table.", tr: { ru: "На столе бутылка воды.", uz: "Stol ustida bir shisha suv bor." }, hl: "There is" },
+          { en: "There's an apple in my bag.", tr: { ru: "У меня в сумке есть яблоко.", uz: "Sumkamda bitta olma bor." }, hl: "There's" },
+          {
+            en: "There is milk in the fridge.", tr: { ru: "В холодильнике есть молоко.", uz: "Muzlatgichda sut bor." }, hl: "There is milk",
+            note: { en: "milk cannot be counted, so we use is, not are.", ru: "milk нельзя посчитать, поэтому is, а не are.", uz: "milk ni sanab bo‘lmaydi, shuning uchun are emas, is ishlatiladi." },
+          },
+          { en: "There are three eggs in the box.", tr: { ru: "В коробке три яйца.", uz: "Qutida uchta tuxum bor." }, hl: "There are" },
+          {
+            en: "There are two cafés near my school.", tr: { ru: "Рядом с моей школой два кафе.", uz: "Maktabim yaqinida ikkita kafe bor." }, hl: "There are two cafés",
+            note: { en: "Russian and Uzbek start with the place; English starts with There are and puts the place at the end.", ru: "По-русски начинаем с места («Рядом со школой…»), по-английски — с There are, а место в конце.", uz: "O‘zbekchada gap joydan boshlanadi (“Maktabim yaqinida…”), inglizchada esa There are bilan, joy oxirida." },
+          },
+          { en: "There isn't a microwave in our kitchen.", tr: { ru: "На нашей кухне нет микроволновки.", uz: "Oshxonamizda mikroto‘lqinli pech yo‘q." }, hl: "There isn't" },
+          { en: "There aren't any bananas today.", tr: { ru: "Сегодня бананов нет.", uz: "Bugun banan yo‘q." }, hl: "There aren't any" },
+          { en: "Is there a market near your house? — Yes, there is.", tr: { ru: "Рядом с твоим домом есть рынок? — Да, есть.", uz: "Uyingiz yaqinida bozor bormi? — Ha, bor." }, hl: "Is there" },
+          {
+            en: "Are there any chairs in the kitchen? — No, there aren't.", tr: { ru: "На кухне есть стулья? — Нет.", uz: "Oshxonada stul bormi? — Yo‘q." }, hl: "Are there",
+            note: { en: "Short answers repeat there + is/are. Not “No, there isn't” for plurals.", ru: "В кратком ответе повторяем there + is/are. С множественным числом — aren't, а не isn't.", uz: "Qisqa javobda there + is/are takrorlanadi. Ko‘plikda isn't emas, aren't." },
+          },
+          { en: "There is a big market in Samarkand.", tr: { ru: "В Самарканде есть большой рынок.", uz: "Samarqandda katta bozor bor." }, hl: "There is a big market" },
+        ],
+      },
+      {
+        t: "vocab",
+        words: [
+          { w: "fridge", ipa: "/frɪdʒ/", pos: "noun", def: { en: "a cold box in the kitchen that keeps food fresh", ru: "холодный шкаф на кухне, где продукты остаются свежими", uz: "oshxonadagi ovqatni yangi saqlaydigan sovuq shkaf" }, tr: { ru: "холодильник", uz: "muzlatgich" }, ex: "There is some juice in the fridge.", exTr: { ru: "В холодильнике есть сок.", uz: "Muzlatgichda sharbat bor." } },
+          { w: "kitchen", ipa: "/ˈkɪtʃ.ɪn/", pos: "noun", def: { en: "the room where you cook", ru: "комната, где готовят еду", uz: "ovqat pishiriladigan xona" }, tr: { ru: "кухня", uz: "oshxona" }, ex: "There are four chairs in our kitchen.", exTr: { ru: "На нашей кухне четыре стула.", uz: "Oshxonamizda to‘rtta stul bor." } },
+          { w: "cupboard", ipa: "/ˈkʌb.əd/", pos: "noun", def: { en: "furniture with doors for plates, cups and food. The p is silent!", ru: "мебель с дверцами для тарелок, чашек и продуктов. Буква p не читается!", uz: "tarelka, chashka va oziq-ovqat uchun eshikli mebel. p harfi o‘qilmaydi!" }, tr: { ru: "шкаф (кухонный)", uz: "shkaf (oshxona javoni)" }, ex: "The cups are in the cupboard.", exTr: { ru: "Чашки в шкафу.", uz: "Chashkalar shkafda." } },
+          { w: "shelf", ipa: "/ʃelf/", pos: "noun", def: { en: "a flat board on a wall or in a cupboard; you put things on it", ru: "плоская доска на стене или в шкафу, на неё ставят вещи", uz: "devordagi yoki shkafdagi yassi taxta, ustiga narsa qo‘yiladi" }, tr: { ru: "полка", uz: "tokcha, javon" }, ex: "There are three jars on the shelf.", exTr: { ru: "На полке три банки.", uz: "Tokchada uchta banka bor." } },
+          { w: "plate", ipa: "/pleɪt/", pos: "noun", def: { en: "a flat round dish for food", ru: "плоская круглая посуда для еды", uz: "ovqat uchun yassi dumaloq idish" }, tr: { ru: "тарелка", uz: "tarelka" }, ex: "There is bread on my plate.", exTr: { ru: "У меня на тарелке хлеб.", uz: "Tarelkamda non bor." } },
+          { w: "bowl", ipa: "/bəʊl/", pos: "noun", def: { en: "a deep round dish for soup, rice or fruit", ru: "глубокая круглая посуда для супа, риса или фруктов", uz: "sho‘rva, guruch yoki meva uchun chuqur dumaloq idish" }, tr: { ru: "миска", uz: "kosa" }, ex: "There are five apples in the bowl.", exTr: { ru: "В миске пять яблок.", uz: "Kosada beshta olma bor." } },
+          { w: "cup", ipa: "/kʌp/", pos: "noun", def: { en: "a small container with a handle for hot drinks", ru: "небольшая посуда с ручкой для горячих напитков", uz: "issiq ichimliklar uchun dastali kichik idish" }, tr: { ru: "чашка", uz: "chashka" }, ex: "Is there a clean cup?", exTr: { ru: "Есть чистая чашка?", uz: "Toza chashka bormi?" } },
+          { w: "glass", ipa: "/ɡlɑːs/", pos: "noun", def: { en: "a container made of glass for cold drinks", ru: "стеклянная посуда для холодных напитков", uz: "sovuq ichimliklar uchun shisha idish" }, tr: { ru: "стакан", uz: "stakan" }, ex: "There are six glasses in the cupboard.", exTr: { ru: "В шкафу шесть стаканов.", uz: "Shkafda oltita stakan bor." } },
+          { w: "bottle", ipa: "/ˈbɒt.əl/", pos: "noun", def: { en: "a tall container for water, juice or milk", ru: "высокая ёмкость для воды, сока или молока", uz: "suv, sharbat yoki sut uchun baland idish" }, tr: { ru: "бутылка", uz: "shisha, butilka" }, ex: "There's a bottle of milk on the table.", exTr: { ru: "На столе бутылка молока.", uz: "Stolda bir shisha sut bor." } },
+          { w: "market", ipa: "/ˈmɑː.kɪt/", pos: "noun", def: { en: "a place where people sell fruit, vegetables, meat and other things", ru: "место, где продают фрукты, овощи, мясо и другое", uz: "meva, sabzavot, go‘sht va boshqa narsalar sotiladigan joy" }, tr: { ru: "рынок", uz: "bozor" }, ex: "Is there a market in your town?", exTr: { ru: "В твоём городе есть рынок?", uz: "Shahringizda bozor bormi?" } },
+        ],
+      },
+      {
+        t: "dialog",
+        lines: [
+          { who: "Madina", voice: "f", text: "Timur, is there any milk in the fridge?", tr: { ru: "Тимур, в холодильнике есть молоко?", uz: "Timur, muzlatgichda sut bormi?" } },
+          { who: "Timur", voice: "m", text: "Yes, there is. There's a big bottle.", tr: { ru: "Да, есть. Большая бутылка.", uz: "Ha, bor. Katta bir shisha." } },
+          { who: "Madina", voice: "f", text: "Good. Are there any eggs?", tr: { ru: "Хорошо. А яйца есть?", uz: "Yaxshi. Tuxum-chi, bormi?" } },
+          { who: "Timur", voice: "m", text: "No, there aren't. But there are some tomatoes and there's some cheese.", tr: { ru: "Нет. Но есть помидоры и немного сыра.", uz: "Yo‘q. Lekin pomidor va ozgina pishloq bor." } },
+          { who: "Madina", voice: "f", text: "Is there any bread?", tr: { ru: "А хлеб есть?", uz: "Non bormi?" } },
+          { who: "Timur", voice: "m", text: "Yes, there's bread on the table. Let's have breakfast!", tr: { ru: "Да, хлеб на столе. Давай завтракать!", uz: "Ha, non stol ustida. Qani, nonushta qilamiz!" } },
+        ],
+      },
+      {
+        t: "mistakes",
+        items: [
+          {
+            wrong: "In the fridge is milk.", right: "There is milk in the fridge.",
+            why: { en: "English needs There is at the start. The place goes at the end.", ru: "По-английски нужно начать с There is, а место поставить в конец — не копируйте порядок русского «В холодильнике есть молоко».", uz: "Ingliz tilida gap There is bilan boshlanadi, joy oxiriga o‘tadi — “Muzlatgichda sut bor” tartibini ko‘chirmang." },
+          },
+          {
+            wrong: "It has a park near my house.", right: "There is a park near my house.",
+            why: { en: "есть / bor about a place = there is, not has. has is for an owner: She has got a car.", ru: "«Есть» о месте = there is, а не has. has — для владельца: She has got a car.", uz: "Joy haqidagi “bor” = there is, has emas. has — egasi uchun: She has got a car." },
+          },
+          {
+            wrong: "There is two cups on the table.", right: "There are two cups on the table.",
+            why: { en: "Two cups is plural, so use there are.", ru: "Two cups — множественное число, поэтому there are.", uz: "Two cups — ko‘plik, shuning uchun there are." },
+          },
+          {
+            wrong: "There are milk in the bottle.", right: "There is milk in the bottle.",
+            why: { en: "milk is uncountable: it takes is, like one thing.", ru: "milk — неисчисляемое, с ним is, как с одним предметом.", uz: "milk — sanalmaydigan ot, u bitta narsa kabi is bilan keladi." },
+          },
+          {
+            wrong: "Is there a bank here? — Yes, there's.", right: "Is there a bank here? — Yes, there is.",
+            why: { en: "Never shorten a short Yes answer: Yes, there is. (No, there isn't is fine.)", ru: "Краткий ответ «да» не сокращают: Yes, there is. (No, there isn't — можно.)", uz: "“Ha” qisqa javobi qisqartirilmaydi: Yes, there is. (No, there isn't — mumkin.)" },
+          },
+        ],
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-there-e1", kind: "mc", instr: CHOOSE,
+          prompt: "___ a bottle of water on the table.",
+          options: ["There is", "There are", "It has"], answer: 0,
+          wrong: {
+            1: { en: "a bottle is ONE thing — use there is.", ru: "a bottle — ОДИН предмет, нужно there is.", uz: "a bottle — BITTA narsa, there is kerak." },
+            2: { en: "For a place, English says there is, not it has.", ru: "О месте говорят there is, а не it has.", uz: "Joy haqida there is deyiladi, it has emas." },
+          },
+          hint: { en: "a bottle = one thing.", ru: "a bottle = один предмет.", uz: "a bottle = bitta narsa." },
+          why: { en: "One thing (a + noun) → There is a bottle of water on the table.", ru: "Один предмет (a + существительное) → There is a bottle of water on the table.", uz: "Bitta narsa (a + ot) → There is a bottle of water on the table." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-there-e2", kind: "mc", instr: CHOOSE,
+          prompt: "___ five apples in the bowl.",
+          options: ["There is", "There are", "There have"], answer: 1,
+          wrong: {
+            0: { en: "five apples is plural — use are.", ru: "five apples — множественное число, нужно are.", uz: "five apples — ko‘plik, are kerak." },
+            2: { en: "There have is not English. Use there is / there are.", ru: "There have — так не говорят. Только there is / there are.", uz: "There have deb aytilmaydi. Faqat there is / there are." },
+          },
+          hint: { en: "How many apples? One or more?", ru: "Сколько яблок — одно или больше?", uz: "Nechta olma — bitta yoki ko‘pmi?" },
+          why: { en: "Plural noun → There are five apples in the bowl.", ru: "Множественное число → There are five apples in the bowl.", uz: "Ko‘plikdagi ot → There are five apples in the bowl." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-there-e3", kind: "fill",
+          instr: { en: "Write is or are.", ru: "Впишите is или are.", uz: "is yoki are yozing." },
+          prompt: "There ___ rice in the big bowl.",
+          answer: ["is"],
+          tr: { ru: "В большой миске есть рис.", uz: "Katta kosada guruch bor." },
+          hint: { en: "Can you count rice?", ru: "Можно ли посчитать рис?", uz: "Guruchni sanab bo‘ladimi?" },
+          why: { en: "rice is uncountable, so it takes is: There is rice in the big bowl.", ru: "rice — неисчисляемое, поэтому is: There is rice in the big bowl.", uz: "rice — sanalmaydigan ot, shuning uchun is: There is rice in the big bowl." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-there-e4", kind: "fill",
+          instr: { en: "Write the negative form: isn't or aren't.", ru: "Напишите отрицательную форму: isn't или aren't.", uz: "Inkor shaklini yozing: isn't yoki aren't." },
+          prompt: "There ___ any eggs in the fridge. Let's buy some.",
+          answer: ["aren't", "are not"],
+          tr: { ru: "В холодильнике нет яиц. Давай купим.", uz: "Muzlatgichda tuxum yo‘q. Keling, sotib olamiz." },
+          hint: { en: "eggs is plural.", ru: "eggs — множественное число.", uz: "eggs — ko‘plik." },
+          why: { en: "Plural + negative → there aren't (are not) any eggs.", ru: "Множественное число + отрицание → there aren't (are not) any eggs.", uz: "Ko‘plik + inkor → there aren't (are not) any eggs." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-there-e5", kind: "fill",
+          instr: { en: "Complete the question with one word.", ru: "Дополните вопрос одним словом.", uz: "Savolni bitta so‘z bilan to‘ldiring." },
+          prompt: "___ there any bananas in the bowl? — Yes, there are.",
+          answer: ["Are"],
+          tr: { ru: "В миске есть бананы? — Да, есть.", uz: "Kosada banan bormi? — Ha, bor." },
+          hint: { en: "Look at the answer: Yes, there are.", ru: "Посмотрите на ответ: Yes, there are.", uz: "Javobga qarang: Yes, there are." },
+          why: { en: "bananas is plural, so the question starts with Are: Are there any bananas…?", ru: "bananas — множественное число, вопрос начинается с Are: Are there any bananas…?", uz: "bananas — ko‘plik, savol Are bilan boshlanadi: Are there any bananas…?" },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-there-e6", kind: "match",
+          instr: { en: "Match the word with its meaning.", ru: "Соедините слово с его значением.", uz: "So‘zni ma’nosi bilan moslang." },
+          pairs: [
+            { en: "fridge", m: { en: "keeps food cold", ru: "хранит еду холодной", uz: "ovqatni sovuq saqlaydi" } },
+            { en: "cupboard", m: { en: "furniture with doors for plates and cups", ru: "мебель с дверцами для тарелок и чашек", uz: "tarelka va chashkalar uchun eshikli mebel" } },
+            { en: "bowl", m: { en: "a deep dish for soup", ru: "глубокая посуда для супа", uz: "sho‘rva uchun chuqur idish" } },
+            { en: "glass", m: { en: "you drink cold water from it", ru: "из него пьют холодную воду", uz: "undan sovuq suv ichiladi" } },
+            { en: "market", m: { en: "a place where people sell fruit and meat", ru: "место, где продают фрукты и мясо", uz: "meva va go‘sht sotiladigan joy" } },
+          ],
+          hint: { en: "Think of your own kitchen and your town.", ru: "Представьте свою кухню и свой город.", uz: "O‘z oshxonangiz va shahringizni tasavvur qiling." },
+          why: { en: "fridge — cold; cupboard — doors; bowl — soup; glass — cold drinks; market — selling food.", ru: "fridge — холод; cupboard — дверцы; bowl — суп; glass — холодные напитки; market — продают еду.", uz: "fridge — sovuq; cupboard — eshiklar; bowl — sho‘rva; glass — sovuq ichimlik; market — ovqat sotiladi." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-there-e7", kind: "order", instr: ORDER_Q,
+          words: ["Is", "there", "a", "market", "near", "your", "house?"],
+          tr: { ru: "Рядом с твоим домом есть рынок?", uz: "Uyingiz yaqinida bozor bormi?" },
+          hint: { en: "Is + there + a + thing + place?", ru: "Is + there + a + предмет + место?", uz: "Is + there + a + narsa + joy?" },
+          why: { en: "In a question, is comes before there: Is there a market near your house?", ru: "В вопросе is стоит перед there: Is there a market near your house?", uz: "So‘roq gapda is there dan oldin keladi: Is there a market near your house?" },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-there-e8", kind: "order", instr: ORDER_Q,
+          words: ["Are", "there", "any", "glasses", "on", "the", "table?"], extra: ["is"],
+          tr: { ru: "На столе есть стаканы?", uz: "Stolda stakan bormi?" },
+          hint: { en: "glasses is plural. One word is extra.", ru: "glasses — множественное число. Одно слово лишнее.", uz: "glasses — ko‘plik. Bitta so‘z ortiqcha." },
+          why: { en: "Plural → Are there any glasses on the table? “is” is extra.", ru: "Множественное число → Are there any glasses on the table? is — лишнее.", uz: "Ko‘plik → Are there any glasses on the table? is — ortiqcha." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-there-e9", kind: "fix", instr: FIX,
+          sentence: "There is three bananas on the plate.", at: 1, answer: ["are"],
+          hint: { en: "three bananas — one or many?", ru: "three bananas — один или много?", uz: "three bananas — bitta yoki ko‘p?" },
+          why: { en: "Three bananas is plural: There are three bananas on the plate.", ru: "Три банана — множественное число: There are three bananas on the plate.", uz: "Uchta banan — ko‘plik: There are three bananas on the plate." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-there-e10", kind: "fix", instr: FIX,
+          sentence: "In our town there has a big market.", at: 4, answer: ["is"],
+          hint: { en: "“bor” / “есть” about a place is not has.", ru: "«Есть» о месте — это не has.", uz: "Joy haqidagi “bor” — bu has emas." },
+          why: { en: "There + is: In our town there is a big market. There has is never correct.", ru: "There + is: In our town there is a big market. There has — всегда ошибка.", uz: "There + is: In our town there is a big market. There has — har doim xato." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-there-e11", kind: "mc",
+          instr: { en: "Choose the correct short answer.", ru: "Выберите правильный краткий ответ.", uz: "To‘g‘ri qisqa javobni tanlang." },
+          prompt: "Is there a café near here?",
+          options: ["Yes, there's.", "Yes, there is.", "Yes, it is."], answer: 1,
+          wrong: {
+            0: { en: "A short Yes answer is never shortened.", ru: "Краткий ответ «да» не сокращают.", uz: "“Ha” qisqa javobi qisqartirilmaydi." },
+            2: { en: "The question has there, so the answer has there too.", ru: "В вопросе there — значит, и в ответе there.", uz: "Savolda there bor — javobda ham there bo‘ladi." },
+          },
+          hint: { en: "Repeat there + is.", ru: "Повторите there + is.", uz: "there + is ni takrorlang." },
+          why: { en: "Is there…? — Yes, there is. / No, there isn't.", ru: "Is there…? — Yes, there is. / No, there isn't.", uz: "Is there…? — Yes, there is. / No, there isn't." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-there-e12", kind: "multi", instr: CHOOSE_ALL,
+          prompt: "Which sentences are correct?",
+          options: ["There is some bread on the table.", "There are a big cake in the kitchen.", "Are there any tomatoes?", "Is there two cups on the shelf?", "There's an orange in my bag."],
+          answer: [0, 2, 4],
+          hint: { en: "Check: one thing / uncountable → is; plural → are.", ru: "Проверьте: один предмет / неисчисляемое → is; множественное → are.", uz: "Tekshiring: bitta narsa / sanalmaydigan → is; ko‘plik → are." },
+          why: { en: "bread (uncountable) → is; tomatoes (plural) → are; an orange (one) → is. “a big cake” needs is, and “two cups” needs Are there.", ru: "bread (неисчисляемое) → is; tomatoes (мн. ч.) → are; an orange (один) → is. С a big cake нужно is, а с two cups — Are there.", uz: "bread (sanalmaydigan) → is; tomatoes (ko‘plik) → are; an orange (bitta) → is. a big cake bilan is, two cups bilan Are there kerak." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-there-e13", kind: "listen", instr: LISTEN,
+          say: "In our kitchen there is a big table and there are four chairs, but there isn't a microwave.",
+          prompt: "How many chairs are there in the kitchen?",
+          options: ["Two", "Three", "Four"], answer: 2,
+          hint: { en: "Listen for “there are … chairs”.", ru: "Слушайте «there are … chairs».", uz: "“there are … chairs” ga quloq soling." },
+          why: { en: "She says: there are four chairs.", ru: "Говорится: there are four chairs — четыре стула.", uz: "Aytiladi: there are four chairs — to‘rtta stul." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-there-e14", kind: "listen", instr: LISTEN,
+          say: "Mum, there isn't any bread, but there are six eggs and there's a lot of milk.",
+          prompt: "What is NOT in the house?",
+          options: ["bread", "eggs", "milk"], answer: 0,
+          wrong: {
+            1: { en: "There ARE six eggs.", ru: "Яйца ЕСТЬ — шесть штук.", uz: "Tuxum BOR — oltita." },
+            2: { en: "There's a lot of milk.", ru: "Молока много: there's a lot of milk.", uz: "Sut ko‘p: there's a lot of milk." },
+          },
+          hint: { en: "Listen for isn't.", ru: "Слушайте isn't.", uz: "isn't so‘ziga quloq soling." },
+          why: { en: "There isn't any bread — the bread is missing.", ru: "There isn't any bread — хлеба нет.", uz: "There isn't any bread — non yo‘q." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-there-e15", kind: "dict", instr: DICT,
+          say: "There are two cups on the shelf.",
+          answer: ["There are two cups on the shelf.", "There are 2 cups on the shelf."],
+          hint: { en: "Seven words. Plural → are.", ru: "Семь слов. Множественное число → are.", uz: "Yetti so‘z. Ko‘plik → are." },
+          why: { en: "There are two cups on the shelf. — two cups is plural, so there are.", ru: "There are two cups on the shelf. — two cups во множественном числе, поэтому there are.", uz: "There are two cups on the shelf. — two cups ko‘plikda, shuning uchun there are." },
+        },
+      },
+      {
+        t: "speak", mode: "shadow",
+        prompt: {
+          en: "Listen and repeat each sentence. Then say two true sentences about your kitchen.",
+          ru: "Послушайте и повторите каждое предложение. Затем скажите два правдивых предложения о своей кухне.",
+          uz: "Har bir gapni tinglang va takrorlang. Keyin oshxonangiz haqida ikkita rost gap ayting.",
+        },
+        lines: [
+          { voice: "f", text: "There is a big fridge in my kitchen.", tr: { ru: "На моей кухне большой холодильник.", uz: "Oshxonamda katta muzlatgich bor." } },
+          { voice: "m", text: "There are three cups on the shelf.", tr: { ru: "На полке три чашки.", uz: "Tokchada uchta chashka bor." } },
+          { voice: "f2", text: "There isn't any bread today.", tr: { ru: "Сегодня хлеба нет.", uz: "Bugun non yo‘q." } },
+          { voice: "m2", text: "Is there a market near your house?", tr: { ru: "Рядом с твоим домом есть рынок?", uz: "Uyingiz yaqinida bozor bormi?" } },
+          { voice: "f", text: "Yes, there is. There's a big market.", tr: { ru: "Да, есть. Там большой рынок.", uz: "Ha, bor. Katta bozor bor." } },
+        ],
+      },
+      {
+        t: "write", min: 25,
+        prompt: {
+          en: "Describe your kitchen in 5–6 sentences. Use there is, there are, there isn't and there aren't. What is in the fridge today?",
+          ru: "Опишите свою кухню в 5–6 предложениях. Используйте there is, there are, there isn't и there aren't. Что сегодня в холодильнике?",
+          uz: "Oshxonangizni 5–6 ta gapda tasvirlang. there is, there are, there isn't va there aren't dan foydalaning. Bugun muzlatgichda nima bor?",
+        },
+        tips: [
+          { en: "One thing or milk/rice → there is; plural → there are.", ru: "Один предмет или milk/rice → there is; множественное → there are.", uz: "Bitta narsa yoki milk/rice → there is; ko‘plik → there are." },
+          { en: "Put the place at the end: …in the fridge.", ru: "Место ставьте в конец: …in the fridge.", uz: "Joyni oxiriga qo‘ying: …in the fridge." },
+          { en: "Negative with plurals: There aren't any…", ru: "Отрицание с множественным числом: There aren't any…", uz: "Ko‘plik bilan inkor: There aren't any…" },
+        ],
+        model: "There is a small kitchen in our flat. There is a big fridge and there are six chairs. In the fridge there is milk, cheese and some eggs. There aren't any bananas today. There isn't a microwave, but there is a new oven.",
+        modelTr: {
+          ru: "В нашей квартире маленькая кухня. Там большой холодильник и шесть стульев. В холодильнике есть молоко, сыр и несколько яиц. Сегодня бананов нет. Микроволновки нет, но есть новая духовка.",
+          uz: "Kvartiramizda kichkina oshxona bor. Unda katta muzlatgich va oltita stul bor. Muzlatgichda sut, pishloq va bir nechta tuxum bor. Bugun banan yo‘q. Mikroto‘lqinli pech yo‘q, lekin yangi duxovka bor.",
+        },
+      },
+    ],
+    quiz: [
+      {
+        id: "a1-there-q1", kind: "mc", instr: CHOOSE,
+        prompt: "There ___ some water in the bottle.",
+        options: ["is", "are"], answer: 0,
+        hint: { en: "Can you count water?", ru: "Можно ли посчитать воду?", uz: "Suvni sanab bo‘ladimi?" },
+        why: { en: "water is uncountable → There is some water in the bottle.", ru: "water — неисчисляемое → There is some water in the bottle.", uz: "water — sanalmaydigan → There is some water in the bottle." },
+      },
+      {
+        id: "a1-there-q2", kind: "fill",
+        instr: { en: "Write the negative form: isn't or aren't.", ru: "Напишите отрицательную форму: isn't или aren't.", uz: "Inkor shaklini yozing: isn't yoki aren't." },
+        prompt: "There ___ a fridge in the classroom.",
+        answer: ["isn't", "is not"],
+        tr: { ru: "В классе нет холодильника.", uz: "Sinfda muzlatgich yo‘q." },
+        hint: { en: "a fridge = one thing.", ru: "a fridge = один предмет.", uz: "a fridge = bitta narsa." },
+        why: { en: "One thing + negative → There isn't (is not) a fridge.", ru: "Один предмет + отрицание → There isn't (is not) a fridge.", uz: "Bitta narsa + inkor → There isn't (is not) a fridge." },
+      },
+      {
+        id: "a1-there-q3", kind: "mc", instr: CHOOSE,
+        prompt: "Are there any cups in the cupboard? — No, there ___.",
+        options: ["isn't", "aren't", "don't"], answer: 1,
+        wrong: {
+          0: { en: "cups is plural → aren't.", ru: "cups — множественное число → aren't.", uz: "cups — ko‘plik → aren't." },
+          2: { en: "No do/don't with there is / there are.", ru: "С there is / there are не используют do/don't.", uz: "there is / there are bilan do/don't ishlatilmaydi." },
+        },
+        hint: { en: "The question starts with Are.", ru: "Вопрос начинается с Are.", uz: "Savol Are bilan boshlanadi." },
+        why: { en: "Are there…? — No, there aren't.", ru: "Are there…? — No, there aren't.", uz: "Are there…? — No, there aren't." },
+      },
+      {
+        id: "a1-there-q4", kind: "order", instr: ORDER_Q,
+        words: ["Is", "there", "a", "fridge", "in", "the", "kitchen?"],
+        tr: { ru: "На кухне есть холодильник?", uz: "Oshxonada muzlatgich bormi?" },
+        hint: { en: "Is + there + a + thing + place?", ru: "Is + there + a + предмет + место?", uz: "Is + there + a + narsa + joy?" },
+        why: { en: "Is there a fridge in the kitchen? — is comes before there in a question.", ru: "Is there a fridge in the kitchen? — в вопросе is стоит перед there.", uz: "Is there a fridge in the kitchen? — so‘roq gapda is there dan oldin." },
+      },
+      {
+        id: "a1-there-q5", kind: "fix", instr: FIX,
+        sentence: "There are a bottle of juice in the fridge.", at: 1, answer: ["is"],
+        hint: { en: "a bottle = one thing.", ru: "a bottle = один предмет.", uz: "a bottle = bitta narsa." },
+        why: { en: "a bottle is singular: There is a bottle of juice in the fridge.", ru: "a bottle — единственное число: There is a bottle of juice in the fridge.", uz: "a bottle — birlik: There is a bottle of juice in the fridge." },
+      },
+    ],
+  },
+  {
+    id: "a1-count", level: "a1", unit: "a1-u4", title: "Countable and uncountable nouns",
+    mins: 20, skills: ["grammar", "vocabulary", "listening"],
+    goal: {
+      en: "You will be able to tell countable nouns (an egg, two eggs) from uncountable ones (rice, water, money, advice) and count food with a bottle of, a cup of, a piece of.",
+      ru: "Вы научитесь отличать исчисляемые существительные (an egg, two eggs) от неисчисляемых (rice, water, money, advice) и считать продукты с помощью a bottle of, a cup of, a piece of.",
+      uz: "Siz sanaladigan otlarni (an egg, two eggs) sanalmaydigan otlardan (rice, water, money, advice) ajrata olasiz va ovqatni a bottle of, a cup of, a piece of yordamida sanay olasiz.",
+    },
+    blocks: [
+      {
+        t: "explain",
+        head: { en: "Can you count it?", ru: "Можно ли это посчитать?", uz: "Buni sanab bo‘ladimi?" },
+        body: {
+          en: "Countable nouns are things you can count: one apple, two apples; an egg, six eggs. They take a/an in the singular and -s in the plural. Uncountable nouns are things you cannot count one by one: rice, water, milk, sugar, bread, meat, cheese, tea, money, information, advice. They have NO a/an, NO -s, and the verb is singular: The rice is hot.",
+          ru: "Исчисляемые существительные можно посчитать: one apple, two apples; an egg, six eggs. В единственном числе у них a/an, во множественном — окончание -s. Неисчисляемые нельзя посчитать по одному: rice, water, milk, sugar, bread, meat, cheese, tea, money, information, advice. У них НЕТ a/an, НЕТ -s, а глагол в единственном числе: The rice is hot. — Рис горячий.",
+          uz: "Sanaladigan otlarni sanash mumkin: one apple, two apples; an egg, six eggs. Birlikda a/an, ko‘plikda -s oladi. Sanalmaydigan otlarni bittalab sanab bo‘lmaydi: rice, water, milk, sugar, bread, meat, cheese, tea, money, information, advice. Ularda a/an ham, -s ham YO‘Q, fe’l esa birlikda bo‘ladi: The rice is hot. — Guruch issiq.",
+        },
+        rules: [
+          { en: "Countable: an egg · two eggs · a tomato · three tomatoes.", ru: "Исчисляемые: an egg · two eggs · a tomato · three tomatoes.", uz: "Sanaladigan: an egg · two eggs · a tomato · three tomatoes." },
+          { en: "Uncountable: rice, bread, water — NOT a rice, a bread, breads, waters.", ru: "Неисчисляемые: rice, bread, water — НЕ a rice, a bread, breads, waters.", uz: "Sanalmaydigan: rice, bread, water — a rice, a bread, breads, waters EMAS." },
+          { en: "Careful! money, information and advice are uncountable in English, but деньги, советы and maslahatlar are plural. Say: The money is here. She gives good advice.", ru: "Внимание! money, information, advice в английском неисчисляемые, хотя «деньги» и «советы» по-русски во множественном числе. Говорим: The money is here. She gives good advice.", uz: "Diqqat! money, information va advice ingliz tilida sanalmaydi, garchi “maslahatlar” ko‘plikda bo‘lsa ham. To‘g‘risi: The money is here. She gives good advice." },
+        ],
+        pattern: "a/an + countable · countable + -s · uncountable: no a/an, no -s, + is",
+      },
+      {
+        t: "explain",
+        head: { en: "A bottle of water, a piece of bread", ru: "A bottle of water, a piece of bread", uz: "A bottle of water, a piece of bread" },
+        body: {
+          en: "To count uncountable things, use a container or a unit + of: a bottle of water, a glass of juice, a cup of tea, a bowl of soup, a piece of cake, a loaf of bread, a kilo of rice. For more than one, put -s on the container, not on the food: two cups of tea, three kilos of rice. A piece of works for advice too: a piece of advice.",
+          ru: "Чтобы посчитать неисчисляемое, используем ёмкость или меру + of: a bottle of water (бутылка воды), a glass of juice (стакан сока), a cup of tea (чашка чая), a bowl of soup (тарелка супа), a piece of cake (кусок торта), a loaf of bread (буханка хлеба), a kilo of rice (килограмм риса). Если больше одного, -s добавляем к ёмкости, а не к продукту: two cups of tea, three kilos of rice. A piece of подходит и для совета: a piece of advice — один совет.",
+          uz: "Sanalmaydigan narsani sanash uchun idish yoki o‘lchov + of ishlatiladi: a bottle of water (bir shisha suv), a glass of juice (bir stakan sharbat), a cup of tea (bir chashka choy), a bowl of soup (bir kosa sho‘rva), a piece of cake (bir bo‘lak tort), a loaf of bread (bitta non), a kilo of rice (bir kilo guruch). Birdan ko‘p bo‘lsa, -s ovqatga emas, idishga qo‘shiladi: two cups of tea, three kilos of rice. A piece of maslahat uchun ham ishlatiladi: a piece of advice — bitta maslahat.",
+        },
+        rules: [
+          { en: "a bottle of water · a glass of milk · a cup of tea · a bowl of soup", ru: "a bottle of water · a glass of milk · a cup of tea · a bowl of soup", uz: "a bottle of water · a glass of milk · a cup of tea · a bowl of soup" },
+          { en: "a piece of bread / cake / cheese / advice · a loaf of bread · a kilo of meat", ru: "a piece of bread / cake / cheese / advice · a loaf of bread · a kilo of meat", uz: "a piece of bread / cake / cheese / advice · a loaf of bread · a kilo of meat" },
+          { en: "Plural: two cups of tea — NOT two cup of teas.", ru: "Множественное число: two cups of tea — НЕ two cup of teas.", uz: "Ko‘plik: two cups of tea — two cup of teas EMAS." },
+        ],
+        pattern: "a / two + container(-s) + of + uncountable noun",
+      },
+      {
+        t: "examples",
+        items: [
+          { en: "I eat an apple every day.", tr: { ru: "Я каждый день съедаю яблоко.", uz: "Men har kuni bitta olma yeyman." }, hl: "an apple" },
+          { en: "There are three tomatoes in the bag.", tr: { ru: "В пакете три помидора.", uz: "Paketda uchta pomidor bor." }, hl: "three tomatoes" },
+          { en: "We usually eat rice with meat.", tr: { ru: "Мы обычно едим рис с мясом.", uz: "Biz odatda guruchni go‘sht bilan yeymiz." }, hl: "rice" },
+          {
+            en: "My mother buys bread every morning.", tr: { ru: "Мама каждое утро покупает хлеб.", uz: "Onam har kuni ertalab non sotib oladi." }, hl: "bread",
+            note: { en: "bread is uncountable: no a, no -s. One whole bread = a loaf of bread.", ru: "bread — неисчисляемое: без a и без -s. Одна буханка = a loaf of bread.", uz: "bread — sanalmaydigan: a ham, -s ham yo‘q. Bitta butun non = a loaf of bread." },
+          },
+          {
+            en: "The money is on the table.", tr: { ru: "Деньги на столе.", uz: "Pul stol ustida." }, hl: "money is",
+            note: { en: "деньги is plural in Russian, but money is singular: is, not are.", ru: "«Деньги» по-русски во множественном числе, а money — в единственном: is, а не are.", uz: "money birlikda: are emas, is ishlatiladi." },
+          },
+          { en: "Thank you for the information.", tr: { ru: "Спасибо за информацию.", uz: "Ma’lumot uchun rahmat." }, hl: "information" },
+          {
+            en: "My grandmother gives me good advice.", tr: { ru: "Бабушка даёт мне хорошие советы.", uz: "Buvim menga yaxshi maslahatlar beradi." }, hl: "advice",
+            note: { en: "No -s on advice. One = a piece of advice.", ru: "У advice нет -s. Один совет = a piece of advice.", uz: "advice -s olmaydi. Bitta maslahat = a piece of advice." },
+          },
+          { en: "I drink a glass of water in the morning.", tr: { ru: "Утром я выпиваю стакан воды.", uz: "Ertalab bir stakan suv ichaman." }, hl: "a glass of water" },
+          { en: "She has a piece of cake after lunch.", tr: { ru: "После обеда она съедает кусочек торта.", uz: "U tushlikdan keyin bir bo‘lak tort yeydi." }, hl: "a piece of cake" },
+          {
+            en: "He drinks two cups of tea in the morning.", tr: { ru: "Утром он выпивает две чашки чая.", uz: "U ertalab ikki chashka choy ichadi." }, hl: "two cups of tea",
+            note: { en: "The -s goes on cups, not on tea.", ru: "-s добавляется к cups, а не к tea.", uz: "-s tea ga emas, cups ga qo‘shiladi." },
+          },
+          { en: "Can you buy a kilo of sugar?", tr: { ru: "Можешь купить килограмм сахара?", uz: "Bir kilo shakar olib kela olasanmi?" }, hl: "a kilo of sugar" },
+        ],
+      },
+      {
+        t: "vocab",
+        words: [
+          { w: "rice", ipa: "/raɪs/", pos: "noun (uncountable)", def: { en: "small white grains; we cook plov with it", ru: "мелкие белые зёрна, из них готовят плов", uz: "mayda oq donlar, undan palov pishiriladi" }, tr: { ru: "рис", uz: "guruch" }, ex: "There is a lot of rice in the plov.", exTr: { ru: "В плове много риса.", uz: "Palovda guruch ko‘p." } },
+          { w: "bread", ipa: "/bred/", pos: "noun (uncountable)", def: { en: "food made from flour and baked; we eat it every day", ru: "еда из муки, которую пекут; её едят каждый день", uz: "undan yopiladigan ovqat; uni har kuni yeymiz" }, tr: { ru: "хлеб", uz: "non" }, ex: "This bread is still warm.", exTr: { ru: "Этот хлеб ещё тёплый.", uz: "Bu non hali iliq." } },
+          { w: "meat", ipa: "/miːt/", pos: "noun (uncountable)", def: { en: "food from animals, for example beef or lamb", ru: "еда из животных, например говядина или баранина", uz: "hayvondan olinadigan ovqat, masalan mol yoki qo‘y go‘shti" }, tr: { ru: "мясо", uz: "go‘sht" }, ex: "We need a kilo of meat for the soup.", exTr: { ru: "Для супа нам нужен килограмм мяса.", uz: "Sho‘rva uchun bir kilo go‘sht kerak." } },
+          { w: "cheese", ipa: "/tʃiːz/", pos: "noun (uncountable)", def: { en: "a yellow or white food made from milk", ru: "жёлтый или белый продукт из молока", uz: "sutdan tayyorlanadigan sariq yoki oq mahsulot" }, tr: { ru: "сыр", uz: "pishloq" }, ex: "Can I have a piece of cheese?", exTr: { ru: "Можно мне кусочек сыра?", uz: "Menga bir bo‘lak pishloq bera olasizmi?" } },
+          { w: "sugar", ipa: "/ˈʃʊɡ.ə/", pos: "noun (uncountable)", def: { en: "something sweet you put in tea or cakes", ru: "сладкое вещество, его кладут в чай или торты", uz: "choy yoki tortga solinadigan shirin narsa" }, tr: { ru: "сахар", uz: "shakar" }, ex: "I don't take sugar in my tea.", exTr: { ru: "Я не кладу сахар в чай.", uz: "Men choyga shakar solmayman." } },
+          { w: "juice", ipa: "/dʒuːs/", pos: "noun (uncountable)", def: { en: "a drink made from fruit", ru: "напиток из фруктов", uz: "mevadan tayyorlangan ichimlik" }, tr: { ru: "сок", uz: "sharbat" }, ex: "She drinks a glass of apple juice.", exTr: { ru: "Она выпивает стакан яблочного сока.", uz: "U bir stakan olma sharbati ichadi." } },
+          { w: "money", ipa: "/ˈmʌn.i/", pos: "noun (uncountable)", def: { en: "what you pay with: coins and notes. It takes is, not are.", ru: "то, чем платят: монеты и купюры. С ним is, а не are.", uz: "to‘lov uchun ishlatiladigan narsa: tanga va qog‘oz pul. are emas, is bilan keladi." }, tr: { ru: "деньги", uz: "pul" }, ex: "The money is in my bag.", exTr: { ru: "Деньги у меня в сумке.", uz: "Pul sumkamda." } },
+          { w: "information", ipa: "/ˌɪn.fəˈmeɪ.ʃən/", pos: "noun (uncountable)", def: { en: "facts about something; no -s and no an", ru: "сведения о чём-то; без -s и без an", uz: "biror narsa haqidagi dalillar; -s va an olmaydi" }, tr: { ru: "информация", uz: "ma’lumot" }, ex: "The information is on the website.", exTr: { ru: "Информация есть на сайте.", uz: "Ma’lumot saytda bor." } },
+          { w: "advice", ipa: "/ədˈvaɪs/", pos: "noun (uncountable)", def: { en: "words that tell someone what is good to do; one = a piece of advice", ru: "слова о том, что лучше сделать; один совет = a piece of advice", uz: "nima qilish yaxshi ekanini aytadigan so‘zlar; bittasi = a piece of advice" }, tr: { ru: "совет, советы", uz: "maslahat" }, ex: "Thank you for your advice.", exTr: { ru: "Спасибо за совет.", uz: "Maslahatingiz uchun rahmat." } },
+          { w: "piece", ipa: "/piːs/", pos: "noun", def: { en: "one part of something: a piece of cake, a piece of bread", ru: "часть чего-то: a piece of cake, a piece of bread", uz: "biror narsaning bir qismi: a piece of cake, a piece of bread" }, tr: { ru: "кусок", uz: "bo‘lak" }, ex: "Have a piece of cake!", exTr: { ru: "Возьми кусочек торта!", uz: "Bir bo‘lak tort oling!" } },
+          { w: "loaf", ipa: "/ləʊf/", pos: "noun", def: { en: "one whole bread; plural: loaves", ru: "целый хлеб, буханка; мн. ч. loaves", uz: "bitta butun non; ko‘pligi: loaves" }, tr: { ru: "буханка", uz: "bitta non" }, ex: "Please buy a loaf of bread.", exTr: { ru: "Купи, пожалуйста, буханку хлеба.", uz: "Iltimos, bitta non olib keling." } },
+          { w: "kilo", ipa: "/ˈkiː.ləʊ/", pos: "noun", def: { en: "1,000 grams: a kilo of rice, two kilos of apples", ru: "1000 граммов: a kilo of rice, two kilos of apples", uz: "1000 gramm: a kilo of rice, two kilos of apples" }, tr: { ru: "килограмм", uz: "kilogramm" }, ex: "Two kilos of carrots, please.", exTr: { ru: "Два килограмма моркови, пожалуйста.", uz: "Ikki kilo sabzi, iltimos." } },
+        ],
+      },
+      {
+        t: "dialog",
+        lines: [
+          { who: "Grandma", voice: "f2", text: "Aziz, I want to cook plov today. Is there any rice?", tr: { ru: "Азиз, я хочу сегодня приготовить плов. Рис есть?", uz: "Aziz, bugun palov qilmoqchiman. Guruch bormi?" } },
+          { who: "Aziz", voice: "m", text: "Yes, there's a kilo of rice in the cupboard.", tr: { ru: "Да, в шкафу килограмм риса.", uz: "Ha, shkafda bir kilo guruch bor." } },
+          { who: "Grandma", voice: "f2", text: "Good. Are there any carrots?", tr: { ru: "Хорошо. А морковь есть?", uz: "Yaxshi. Sabzi bormi?" } },
+          { who: "Aziz", voice: "m", text: "Only two carrots. And there isn't any meat.", tr: { ru: "Только две морковки. И мяса нет.", uz: "Faqat ikkita sabzi. Go‘sht esa yo‘q." } },
+          { who: "Grandma", voice: "f2", text: "Then please go to the market. Buy two kilos of carrots, a kilo of meat and a loaf of bread.", tr: { ru: "Тогда сходи, пожалуйста, на рынок. Купи два килограмма моркови, килограмм мяса и буханку хлеба.", uz: "Unda bozorga borib kel. Ikki kilo sabzi, bir kilo go‘sht va bitta non ol." } },
+          { who: "Aziz", voice: "m", text: "OK. Where is the money?", tr: { ru: "Хорошо. Где деньги?", uz: "Xo‘p. Pul qayerda?" } },
+          { who: "Grandma", voice: "f2", text: "The money is on the table. And a piece of advice: buy the bread from Aunt Lola. Her bread is the best!", tr: { ru: "Деньги на столе. И один совет: хлеб покупай у тёти Лолы. У неё самый лучший хлеб!", uz: "Pul stol ustida. Va bitta maslahat: nonni Lola xoladan ol. Uning noni eng zo‘ri!" } },
+        ],
+      },
+      {
+        t: "mistakes",
+        items: [
+          {
+            wrong: "I buy a bread every day.", right: "I buy bread every day.",
+            why: { en: "bread is uncountable: no a. For one whole bread, say a loaf of bread.", ru: "bread — неисчисляемое: без a. Если речь об одной буханке — a loaf of bread.", uz: "bread — sanalmaydigan: a qo‘yilmaydi. Bitta butun non haqida — a loaf of bread." },
+          },
+          {
+            wrong: "The money are in my bag.", right: "The money is in my bag.",
+            why: { en: "money is singular in English, so it takes is.", ru: "«Деньги» по-русски во множественном числе, но money — в единственном, поэтому is.", uz: "money ingliz tilida birlikda, shuning uchun is bilan keladi." },
+          },
+          {
+            wrong: "She gives me good advices.", right: "She gives me good advice.",
+            why: { en: "advice never takes -s. One = a piece of advice.", ru: "advice никогда не получает -s (хотя «советы» — мн. ч.). Один совет = a piece of advice.", uz: "advice hech qachon -s olmaydi (“maslahatlar” ko‘plikda bo‘lsa ham). Bitta = a piece of advice." },
+          },
+          {
+            wrong: "I need an information about the train.", right: "I need some information about the train.",
+            why: { en: "information is uncountable: no an, no -s. Use some or the.", ru: "information — неисчисляемое: без an и без -s. Используйте some или the.", uz: "information — sanalmaydigan: an va -s yo‘q. some yoki the ishlating." },
+          },
+          {
+            wrong: "He drinks two cup of teas.", right: "He drinks two cups of tea.",
+            why: { en: "The container takes -s (cups); the uncountable food does not (tea).", ru: "-s получает ёмкость (cups), а неисчисляемый продукт (tea) — нет.", uz: "-s ni idish oladi (cups), sanalmaydigan ovqat (tea) esa olmaydi." },
+          },
+        ],
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-count-e1", kind: "mc", instr: CHOOSE,
+          prompt: "Which word is uncountable?",
+          options: ["apple", "egg", "rice", "tomato"], answer: 2,
+          hint: { en: "Which one can you NOT count one by one?", ru: "Что НЕЛЬЗЯ посчитать по одному?", uz: "Qaysi birini bittalab sanab BO‘LMAYDI?" },
+          why: { en: "You can say two apples, three eggs, four tomatoes — but not two rices. rice is uncountable.", ru: "Можно сказать two apples, three eggs, four tomatoes, но не two rices. rice — неисчисляемое.", uz: "two apples, three eggs, four tomatoes deyish mumkin, lekin two rices emas. rice — sanalmaydigan." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-count-e2", kind: "multi",
+          instr: { en: "Choose all the uncountable nouns.", ru: "Выберите все неисчисляемые существительные.", uz: "Barcha sanalmaydigan otlarni tanlang." },
+          prompt: "Which nouns are uncountable?",
+          options: ["water", "banana", "money", "advice", "cup", "bread"], answer: [0, 2, 3, 5],
+          hint: { en: "Can you say two …s? If not, it is uncountable.", ru: "Можно ли сказать two …s? Если нет — неисчисляемое.", uz: "two …s deyish mumkinmi? Yo‘q bo‘lsa — sanalmaydigan." },
+          why: { en: "water, money, advice and bread are uncountable. two bananas and two cups are fine, so banana and cup are countable.", ru: "water, money, advice и bread — неисчисляемые. two bananas и two cups — можно, значит, banana и cup исчисляемые.", uz: "water, money, advice va bread — sanalmaydigan. two bananas va two cups deyish mumkin, demak banana va cup sanaladigan." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-count-e3", kind: "mc", instr: CHOOSE,
+          prompt: "I have ___ orange in my bag.",
+          options: ["a", "an", "(no word)"], answer: 1,
+          wrong: {
+            0: { en: "orange starts with a vowel sound — use an.", ru: "orange начинается с гласного звука — нужно an.", uz: "orange unli tovush bilan boshlanadi — an kerak." },
+            2: { en: "orange is countable: one orange needs an.", ru: "orange — исчисляемое: перед одним апельсином нужно an.", uz: "orange — sanaladigan: bitta apelsin oldidan an kerak." },
+          },
+          hint: { en: "Countable + vowel sound.", ru: "Исчисляемое + гласный звук.", uz: "Sanaladigan + unli tovush." },
+          why: { en: "orange is countable and starts with a vowel sound: an orange.", ru: "orange — исчисляемое и начинается с гласного: an orange.", uz: "orange — sanaladigan va unli bilan boshlanadi: an orange." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-count-e4", kind: "mc", instr: CHOOSE,
+          prompt: "Let's buy ___ for the tea.",
+          options: ["a milk", "milk", "milks"], answer: 1,
+          wrong: {
+            0: { en: "milk is uncountable: no a.", ru: "milk — неисчисляемое: без a.", uz: "milk — sanalmaydigan: a qo‘yilmaydi." },
+            2: { en: "Uncountable nouns have no -s.", ru: "У неисчисляемых нет -s.", uz: "Sanalmaydigan otlar -s olmaydi." },
+          },
+          hint: { en: "Can you count milk?", ru: "Можно ли посчитать молоко?", uz: "Sutni sanab bo‘ladimi?" },
+          why: { en: "milk is uncountable — no a/an and no -s: Let's buy milk.", ru: "milk — неисчисляемое: без a/an и без -s: Let's buy milk.", uz: "milk — sanalmaydigan: a/an ham, -s ham yo‘q: Let's buy milk." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-count-e5", kind: "match",
+          instr: { en: "Match the phrase with its meaning.", ru: "Соедините выражение с его значением.", uz: "Iborani ma’nosi bilan moslang." },
+          pairs: [
+            { en: "a loaf of bread", m: { en: "one whole bread", ru: "буханка хлеба", uz: "bitta butun non" } },
+            { en: "a piece of advice", m: { en: "one helpful idea from a person", ru: "один совет", uz: "bitta maslahat" } },
+            { en: "a bottle of water", m: { en: "water in a plastic or glass container", ru: "бутылка воды", uz: "bir shisha suv" } },
+            { en: "a kilo of rice", m: { en: "1,000 grams of rice", ru: "килограмм риса", uz: "bir kilo guruch" } },
+            { en: "a cup of tea", m: { en: "a hot drink in a cup", ru: "чашка чая", uz: "bir chashka choy" } },
+          ],
+          hint: { en: "Look at the container: loaf, piece, bottle, kilo, cup.", ru: "Смотрите на ёмкость: loaf, piece, bottle, kilo, cup.", uz: "Idishga qarang: loaf, piece, bottle, kilo, cup." },
+          why: { en: "loaf = a whole bread; a piece of advice = one advice; bottle, kilo and cup tell us how much.", ru: "loaf — целый хлеб; a piece of advice — один совет; bottle, kilo и cup показывают количество.", uz: "loaf — butun non; a piece of advice — bitta maslahat; bottle, kilo va cup miqdorni bildiradi." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-count-e6", kind: "fill",
+          instr: { en: "Write the missing word.", ru: "Впишите пропущенное слово.", uz: "Tushirib qoldirilgan so‘zni yozing." },
+          prompt: "She eats a ___ of cake after dinner.",
+          answer: ["piece", "slice"],
+          tr: { ru: "После ужина она съедает кусок торта.", uz: "U kechki ovqatdan keyin bir bo‘lak tort yeydi." },
+          hint: { en: "One part of the cake.", ru: "Одна часть торта.", uz: "Tortning bir qismi." },
+          why: { en: "a piece of cake = one part of a cake.", ru: "a piece of cake — кусок торта.", uz: "a piece of cake — bir bo‘lak tort." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-count-e7", kind: "fill",
+          instr: { en: "Write the container in the plural.", ru: "Напишите ёмкость во множественном числе.", uz: "Idish nomini ko‘plikda yozing." },
+          prompt: "He drinks three ___ of tea every day.",
+          answer: ["cups", "glasses", "mugs"],
+          tr: { ru: "Он выпивает три чашки чая каждый день.", uz: "U har kuni uch chashka choy ichadi." },
+          hint: { en: "The -s goes on the container, not on tea.", ru: "-s добавляется к ёмкости, а не к tea.", uz: "-s tea ga emas, idishga qo‘shiladi." },
+          why: { en: "three cups of tea — the container is plural, tea stays the same.", ru: "three cups of tea — ёмкость во множественном числе, tea не меняется.", uz: "three cups of tea — idish ko‘plikda, tea o‘zgarmaydi." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-count-e8", kind: "fix", instr: FIX,
+          sentence: "My father gives me good advices.", at: 5, answer: ["advice"],
+          hint: { en: "Which noun never takes -s?", ru: "Какое существительное никогда не получает -s?", uz: "Qaysi ot hech qachon -s olmaydi?" },
+          why: { en: "advice is uncountable: My father gives me good advice.", ru: "advice — неисчисляемое: My father gives me good advice.", uz: "advice — sanalmaydigan: My father gives me good advice." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-count-e9", kind: "fix", instr: FIX,
+          sentence: "The money are on the table.", at: 2, answer: ["is"],
+          hint: { en: "Is money singular or plural in English?", ru: "money в английском — единственное или множественное число?", uz: "money ingliz tilida birlikmi yoki ko‘plikmi?" },
+          why: { en: "money is uncountable and takes is: The money is on the table.", ru: "money — неисчисляемое, с ним is: The money is on the table.", uz: "money — sanalmaydigan, is bilan keladi: The money is on the table." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-count-e10", kind: "fix", instr: FIX,
+          sentence: "I need an information about the bus.", at: 2, answer: ["some", "the"],
+          hint: { en: "information is uncountable.", ru: "information — неисчисляемое.", uz: "information — sanalmaydigan." },
+          why: { en: "No an with uncountable nouns: I need some information about the bus.", ru: "С неисчисляемыми an не ставится: I need some information about the bus.", uz: "Sanalmaydigan ot bilan an qo‘yilmaydi: I need some information about the bus." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-count-e11", kind: "mc",
+          instr: { en: "Choose the correct sentence.", ru: "Выберите правильное предложение.", uz: "To‘g‘ri gapni tanlang." },
+          prompt: "Which sentence is correct?",
+          options: ["I eat a rice every day.", "I eat rices every day.", "I eat rice every day."], answer: 2,
+          wrong: {
+            0: { en: "rice is uncountable: no a.", ru: "rice — неисчисляемое: без a.", uz: "rice — sanalmaydigan: a yo‘q." },
+            1: { en: "rice has no plural -s.", ru: "У rice нет множественного -s.", uz: "rice ko‘plik -s olmaydi." },
+          },
+          hint: { en: "No a/an, no -s.", ru: "Без a/an и без -s.", uz: "a/an ham, -s ham yo‘q." },
+          why: { en: "Uncountable nouns stand alone: I eat rice every day.", ru: "Неисчисляемое существительное — без a и -s: I eat rice every day.", uz: "Sanalmaydigan ot a va -s siz keladi: I eat rice every day." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-count-e12", kind: "order", instr: ORDER_Q,
+          words: ["Is", "there", "a", "bottle", "of", "water", "in", "the", "fridge?"],
+          tr: { ru: "В холодильнике есть бутылка воды?", uz: "Muzlatgichda bir shisha suv bormi?" },
+          hint: { en: "Is there + a bottle of water + place?", ru: "Is there + a bottle of water + место?", uz: "Is there + a bottle of water + joy?" },
+          why: { en: "Is there a bottle of water in the fridge? — container + of + water.", ru: "Is there a bottle of water in the fridge? — ёмкость + of + water.", uz: "Is there a bottle of water in the fridge? — idish + of + water." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-count-e13", kind: "order", instr: ORDER,
+          words: ["We", "need", "two", "kilos", "of", "rice"], extra: ["rices"],
+          tr: { ru: "Нам нужно два килограмма риса.", uz: "Bizga ikki kilo guruch kerak." },
+          hint: { en: "-s on the container, not on rice. One word is extra.", ru: "-s у ёмкости, не у rice. Одно слово лишнее.", uz: "-s idishda, rice da emas. Bitta so‘z ortiqcha." },
+          why: { en: "We need two kilos of rice. “rices” is wrong — rice has no plural.", ru: "We need two kilos of rice. rices — ошибка, у rice нет множественного числа.", uz: "We need two kilos of rice. rices — xato, rice ko‘plik shakliga ega emas." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-count-e14", kind: "listen", instr: LISTEN,
+          say: "For breakfast I usually have a cup of tea and a piece of bread with cheese.",
+          prompt: "What does she drink?",
+          options: ["a glass of milk", "a cup of tea", "a bottle of juice"], answer: 1,
+          hint: { en: "Listen for a container + of.", ru: "Слушайте ёмкость + of.", uz: "Idish + of ga quloq soling." },
+          why: { en: "She has a cup of tea (and a piece of bread with cheese).", ru: "Она пьёт чашку чая (и ест кусок хлеба с сыром).", uz: "U bir chashka choy ichadi (va pishloqli bir bo‘lak non yeydi)." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-count-e15", kind: "listen", instr: LISTEN,
+          say: "Please buy two bottles of water and a kilo of sugar.",
+          prompt: "What do they need?",
+          options: ["two bottles of water and a kilo of sugar", "a bottle of water and two kilos of sugar", "two kilos of water and a bottle of sugar"], answer: 0,
+          wrong: {
+            1: { en: "Listen again: TWO bottles, ONE kilo.", ru: "Послушайте ещё раз: ДВЕ бутылки, ОДИН килограмм.", uz: "Yana tinglang: IKKI shisha, BIR kilo." },
+            2: { en: "Water comes in bottles, sugar in kilos.", ru: "Воду продают в бутылках, сахар — килограммами.", uz: "Suv shishada, shakar kiloda sotiladi." },
+          },
+          hint: { en: "Count the bottles.", ru: "Посчитайте бутылки.", uz: "Shishalarni sanang." },
+          why: { en: "two bottles of water and a kilo of sugar.", ru: "Две бутылки воды и килограмм сахара.", uz: "Ikki shisha suv va bir kilo shakar." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-count-e16", kind: "dict", instr: DICT,
+          say: "I drink a glass of milk every evening.",
+          answer: ["I drink a glass of milk every evening."],
+          hint: { en: "Eight words: a glass of …", ru: "Восемь слов: a glass of …", uz: "Sakkiz so‘z: a glass of …" },
+          why: { en: "I drink a glass of milk every evening. — milk is uncountable, so we use a glass of.", ru: "I drink a glass of milk every evening. — milk неисчисляемое, поэтому a glass of.", uz: "I drink a glass of milk every evening. — milk sanalmaydi, shuning uchun a glass of." },
+        },
+      },
+      {
+        t: "speak", mode: "shadow",
+        prompt: {
+          en: "Listen and repeat. Be careful: no a and no -s with bread, money and advice.",
+          ru: "Послушайте и повторите. Внимание: с bread, money и advice нет a и нет -s.",
+          uz: "Tinglang va takrorlang. Diqqat: bread, money va advice bilan a ham, -s ham yo‘q.",
+        },
+        lines: [
+          { voice: "f", text: "I have a glass of milk in the morning.", tr: { ru: "Утром я выпиваю стакан молока.", uz: "Ertalab bir stakan sut ichaman." } },
+          { voice: "m", text: "Can you buy a loaf of bread?", tr: { ru: "Можешь купить буханку хлеба?", uz: "Bitta non olib kela olasanmi?" } },
+          { voice: "f2", text: "The money is on the table.", tr: { ru: "Деньги на столе.", uz: "Pul stol ustida." } },
+          { voice: "m2", text: "Thank you for the information.", tr: { ru: "Спасибо за информацию.", uz: "Ma’lumot uchun rahmat." } },
+          { voice: "f", text: "My grandmother gives me good advice.", tr: { ru: "Бабушка даёт мне хорошие советы.", uz: "Buvim menga yaxshi maslahatlar beradi." } },
+        ],
+      },
+      {
+        t: "write", min: 25,
+        prompt: {
+          en: "What do you eat and drink on a normal day? Write 4–5 sentences. Use at least four phrases with of: a cup of, a glass of, a piece of, a bowl of, a bottle of.",
+          ru: "Что вы едите и пьёте в обычный день? Напишите 4–5 предложений. Используйте минимум четыре выражения с of: a cup of, a glass of, a piece of, a bowl of, a bottle of.",
+          uz: "Oddiy kunda nima yeysiz va ichasiz? 4–5 ta gap yozing. of bilan kamida to‘rtta ibora ishlating: a cup of, a glass of, a piece of, a bowl of, a bottle of.",
+        },
+        tips: [
+          { en: "No a with rice, bread, milk: I eat rice.", ru: "Без a с rice, bread, milk: I eat rice.", uz: "rice, bread, milk bilan a yo‘q: I eat rice." },
+          { en: "Two or more: two cups of tea.", ru: "Больше одного: two cups of tea.", uz: "Ikki va undan ko‘p: two cups of tea." },
+        ],
+        model: "In the morning I have a cup of tea and a piece of bread with cheese. At school I drink a bottle of water. For lunch I have a bowl of soup. In the evening I eat rice with meat and drink a glass of milk.",
+        modelTr: {
+          ru: "Утром я пью чашку чая и ем кусок хлеба с сыром. В школе я выпиваю бутылку воды. На обед у меня тарелка супа. Вечером я ем рис с мясом и выпиваю стакан молока.",
+          uz: "Ertalab bir chashka choy ichaman va pishloqli bir bo‘lak non yeyman. Maktabda bir shisha suv ichaman. Tushlikka bir kosa sho‘rva ichaman. Kechqurun go‘shtli guruch yeyman va bir stakan sut ichaman.",
+        },
+      },
+    ],
+    quiz: [
+      {
+        id: "a1-count-q1", kind: "mc", instr: CHOOSE,
+        prompt: "Which is correct?",
+        options: ["two breads", "two loaves of bread", "two bread"], answer: 1,
+        hint: { en: "bread is uncountable — use a container.", ru: "bread — неисчисляемое, нужна мера.", uz: "bread — sanalmaydi, o‘lchov kerak." },
+        why: { en: "To count bread, use loaf: two loaves of bread.", ru: "Чтобы посчитать хлеб, используем loaf: two loaves of bread.", uz: "Nonni sanash uchun loaf ishlatiladi: two loaves of bread." },
+      },
+      {
+        id: "a1-count-q2", kind: "fill",
+        instr: { en: "Write a container.", ru: "Впишите ёмкость.", uz: "Idish nomini yozing." },
+        prompt: "I drink a ___ of milk every evening.",
+        answer: ["glass", "cup", "mug", "bottle"],
+        tr: { ru: "Каждый вечер я выпиваю стакан молока.", uz: "Har kuni kechqurun bir stakan sut ichaman." },
+        hint: { en: "What do you drink milk from?", ru: "Из чего пьют молоко?", uz: "Sut nimadan ichiladi?" },
+        why: { en: "a glass of milk (or a cup / a mug of milk).", ru: "a glass of milk — стакан молока (можно и a cup / a mug).", uz: "a glass of milk — bir stakan sut (a cup / a mug ham bo‘ladi)." },
+      },
+      {
+        id: "a1-count-q3", kind: "mc", instr: CHOOSE,
+        prompt: "The money ___ in my bag.",
+        options: ["is", "are"], answer: 0,
+        hint: { en: "money is uncountable.", ru: "money — неисчисляемое.", uz: "money — sanalmaydigan." },
+        why: { en: "Uncountable nouns take is: The money is in my bag.", ru: "С неисчисляемыми — is: The money is in my bag.", uz: "Sanalmaydigan otlar is bilan keladi: The money is in my bag." },
+      },
+      {
+        id: "a1-count-q4", kind: "fix", instr: FIX,
+        sentence: "Can you give me some advices?", at: 5, answer: ["advice"],
+        hint: { en: "One noun never takes -s.", ru: "Одно существительное никогда не получает -s.", uz: "Bitta ot hech qachon -s olmaydi." },
+        why: { en: "advice is uncountable: Can you give me some advice?", ru: "advice — неисчисляемое: Can you give me some advice?", uz: "advice — sanalmaydigan: Can you give me some advice?" },
+      },
+      {
+        id: "a1-count-q5", kind: "mc", instr: CHOOSE,
+        prompt: "There ___ two cups of coffee on the table.",
+        options: ["is", "are"], answer: 1,
+        hint: { en: "Look at cups.", ru: "Посмотрите на cups.", uz: "cups ga qarang." },
+        why: { en: "two cups is plural: There are two cups of coffee.", ru: "two cups — множественное число: There are two cups of coffee.", uz: "two cups — ko‘plik: There are two cups of coffee." },
+      },
+    ],
+  },
+];
