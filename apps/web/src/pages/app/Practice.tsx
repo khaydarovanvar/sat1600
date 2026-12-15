@@ -18,6 +18,7 @@ import { Badge } from "@/components/ui/badge";
 import { Label } from "@/components/ui/label";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { TutorChat } from "@/components/TutorChat";
+import { MascotReaction, streakStep } from "@/components/reaction";
 import { Select, SelectContent, SelectGroup, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { cn } from "@/lib/utils";
@@ -26,6 +27,8 @@ type Sub = Subject | "both";
 export interface PracSession {
   ids: string[]; i: number; ans: Record<string, number>; done: Record<string, boolean>; mk: Record<string, boolean>;
   timed: boolean; left: number; el: number; src: AttemptSource | "retry"; label: string; fin?: boolean; tu?: boolean;
+  /** Run of correct answers right now, and the best run of the session. */
+  streak?: number; best?: number;
   /** AI tutor chat and hints used, per question. */
   chat?: Record<string, AiMsg[]>; hints?: Record<string, number>;
 }
@@ -33,6 +36,8 @@ export interface PracSession {
 interface PanelSt { open: boolean; tab: "ai" | "calc"; split: number }
 const SPLIT_MIN = 0.35, SPLIT_MAX = 0.7;
 const ANY = "_any";
+/** Stable number from a question id, so one question always shows one pose. */
+const seedOf = (id: string) => { let h = 0; for (let i = 0; i < id.length; i++) h = (h * 31 + id.charCodeAt(i)) | 0; return h; };
 const mmss = (ms: number) => { const s = Math.max(0, Math.round(ms / 1000)); return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0"); };
 
 export default function Practice() {
@@ -179,9 +184,11 @@ function Session({ S, setS, onExit, onRestart }: { S: PracSession; setS: (s: Pra
         <h1 className="text-[28px] font-extrabold">{t("sum_t")}</h1>
         {S.tu && <Note tone="warn" className="mt-3 text-left">{t("time_up_p")}</Note>}
         <p className="mt-2.5 text-ink-2">{t("sum_d", { a, n: S.ids.length, c, p: a ? pct(c / a) : "–" })}</p>
-        <div className="my-6 grid grid-cols-2 gap-3">
+        <MascotReaction state="done" seed={c * 7 + a} className="mt-5 text-left" size={96} note={t("sum_d", { a, n: S.ids.length, c, p: a ? pct(c / a) : "–" })} />
+        <div className="my-6 grid gap-3 sm:grid-cols-3">
           <div className="rounded-xl bg-mint p-4"><b className="block font-display text-2xl">{c} / {a}</b><span className="text-sm text-ink-2">{t("st_ok")}</span></div>
           <div className="rounded-xl bg-mint p-4"><b className="block font-display text-2xl">{mmss(S.el)}</b><span className="text-sm text-ink-2">{t("time_used")}</span></div>
+          <div className="rounded-xl bg-gold-bg p-4"><b className="block font-display text-2xl text-gold-ink">{S.best ?? 0}</b><span className="text-sm text-ink-2">{t("rx_best")}</span></div>
         </div>
         <div className="flex flex-wrap justify-center gap-2">
           <Button variant="outline" asChild><Link to="/mistakes">{t("rev_mist")}</Link></Button>
@@ -198,7 +205,13 @@ function Session({ S, setS, onExit, onRestart }: { S: PracSession; setS: (s: Pra
   const open = (tb: "ai" | "calc") => { savP({ open: true, tab: tb }); setView("tools"); };
   const toggle = (tb: "ai" | "calc") => (P.open && tab === tb ? savP({ open: false }) : open(tb));
   const hide = () => { savP({ open: false }); setView("q"); };
-  const submit = () => { if (ch == null) return; E.addAttempt({ qid: id, ch, ms: Date.now() - qT0.current, src: S.src === "retry" ? "practice" : S.src }); upd({ done: { ...S.done, [id]: true } }); setTimeout(() => headRef.current?.focus(), 0); };
+  const submit = () => {
+    if (ch == null || S.done[id]) return; // a second click must not score the question twice
+    E.addAttempt({ qid: id, ch, ms: Date.now() - qT0.current, src: S.src === "retry" ? "practice" : S.src });
+    const run = ch === q.answer ? (S.streak ?? 0) + 1 : 0;
+    upd({ done: { ...S.done, [id]: true }, streak: run, best: Math.max(S.best ?? 0, run) });
+    setTimeout(() => headRef.current?.focus(), 0);
+  };
 
   return (
     <>
@@ -240,7 +253,7 @@ function Session({ S, setS, onExit, onRestart }: { S: PracSession; setS: (s: Pra
               <Button variant="ghost" size="icon-sm" aria-label={t("bookmark")} aria-pressed={bm} onClick={() => E.toggleBookmark("q", id)}><Bookmark className={cn(bm && "fill-green text-green-ink")} /></Button>
             </div>
             <QuestionBody q={q} name={"p" + id} value={ch} reveal={sub} onChange={(i) => upd({ ans: { ...S.ans, [id]: i } })} />
-            {sub ? <Feedback q={q} ch={ch} onTutor={() => open("ai")} /> : <Button className="mt-5" disabled={ch == null} onClick={submit}>{t("submit_a")}</Button>}
+            {sub ? <Feedback q={q} ch={ch} streak={S.streak ?? 0} onTutor={() => open("ai")} /> : <Button className="mt-5" disabled={ch == null} onClick={submit}>{t("submit_a")}</Button>}
           </div>
           <div className="flex items-center justify-between gap-3 border-t border-line px-6 py-4 max-sm:px-4">
             <Button variant="outline" disabled={S.i === 0} onClick={() => go(S.i - 1)}><ArrowLeft /><span className="max-sm:sr-only">{t("prev")}</span></Button>
@@ -262,7 +275,7 @@ function Session({ S, setS, onExit, onRestart }: { S: PracSession; setS: (s: Pra
                 <Button variant="ghost" size="icon-sm" aria-label={t("bookmark")} aria-pressed={bm} onClick={() => E.toggleBookmark("q", id)}><Bookmark className={cn(bm && "fill-green text-green-ink")} /></Button>
               </div>
               <QuestionBody q={q} name={"p" + id} value={ch} reveal={sub} onChange={(i) => upd({ ans: { ...S.ans, [id]: i } })} />
-              {sub ? <Feedback q={q} ch={ch} onTutor={() => open("ai")} /> : <Button className="mt-5" disabled={ch == null} onClick={submit}>{t("submit_a")}</Button>}
+              {sub ? <Feedback q={q} ch={ch} streak={S.streak ?? 0} onTutor={() => open("ai")} /> : <Button className="mt-5" disabled={ch == null} onClick={submit}>{t("submit_a")}</Button>}
             </div>
             <div className="flex items-center justify-between gap-3 border-t border-line px-6 py-4 max-sm:px-4">
               <Button variant="outline" disabled={S.i === 0} onClick={() => go(S.i - 1)}><ArrowLeft /><span className="max-sm:sr-only">{t("prev")}</span></Button>
@@ -317,18 +330,21 @@ function Session({ S, setS, onExit, onRestart }: { S: PracSession; setS: (s: Pra
 }
 
 /** Correct/incorrect feedback with the worked steps. */
-export function Feedback({ q, ch, onTutor }: { q: Question; ch: number | undefined; onTutor?: () => void }) {
+export function Feedback({ q, ch, streak = 0, onTutor }: { q: Question; ch: number | undefined; streak?: number; onTutor?: () => void }) {
   const { t } = useT();
   const ok = ch === q.answer;
   return (
-    <div role="status" className={cn("mt-5 rounded-xl border p-4", ok ? "border-mint-2 bg-mint" : "border-err-line bg-err-bg")}>
-      <b className={cn("flex items-center gap-2", ok ? "text-green-ink" : "text-err")}>{ok ? <CheckCircle2 className="size-5" /> : <XCircle className="size-5" />}{t(ok ? "correct_t" : "wrong_t")}</b>
+    <div className="mt-5 grid gap-3">
+      <MascotReaction state={ok ? "correct" : "incorrect"} seed={seedOf(q.id)} streak={streak} />
+    <div role="status" className={cn("rounded-xl border p-4", ok ? "border-mint-2 bg-mint" : "border-err-line bg-err-bg")}>
+      <b className={cn("flex items-center gap-2", ok ? "text-green-ink" : "text-err")}>{ok ? <CheckCircle2 className="size-5" /> : <XCircle className="size-5" />}{t(ok ? "correct_t" : "wrong_t")}{ok && streak > 1 && <Badge variant="gold" className="ml-auto">{t("rx_streak")} {streak}</Badge>}</b>
       {!ok && <p className="mt-1 text-sm">{t("correct_is", { l: LETTERS[q.answer] })}</p>}
       <h3 className="mt-3 font-bold">{t("explanation")}</h3>
       <ol className="mt-1.5 list-decimal space-y-1 pl-5 text-sm">{q.steps.map((s, i) => <li key={i}><MathText text={s} /></li>)}</ol>
       {onTutor
         ? <button type="button" onClick={onTutor} className="mt-3 inline-flex items-center gap-1.5 text-sm font-semibold text-green-ink hover:underline"><Bot className="size-4" />{t("pq_ask_ai")} →</button>
         : <Link to={`/solution?q=${q.id}`} className="mt-3 inline-block text-sm font-semibold text-green-ink hover:underline">{t("tutor_link")} →</Link>}
+    </div>
     </div>
   );
 }

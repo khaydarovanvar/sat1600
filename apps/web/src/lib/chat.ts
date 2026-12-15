@@ -122,6 +122,7 @@ async function cnFetch() {
   if (!sb) return;
   try {
     const [ns, inbox] = await Promise.all([cnList(), cvList()]);
+    if (!Array.isArray(ns) || !Array.isArray(inbox)) return; // an odd answer must not break the whole shell
     cnState.notices = ns;
     cnState.unreadNotices = ns.filter((n) => !n.read).length;
     cnState.unreadMsgs = inbox.reduce((s, r) => s + (r.muted ? 0 : r.unread), 0);

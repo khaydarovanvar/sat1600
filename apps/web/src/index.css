@@ -140,3 +140,23 @@
   .dark [stroke="#14231C" i] { stroke: rgb(var(--c-ink-2)); }
   .dark ::selection { background: rgb(var(--c-green) / .45); }
 }
+
+/* ---- Mascot reactions (Question Bank and practice feedback) ---- */
+@keyframes rx-in { from { opacity: 0; transform: translateY(10px) scale(.94); } to { opacity: 1; transform: none; } }
+@keyframes rx-pop { 0% { opacity: 0; transform: translateY(14px) scale(.82); } 55% { opacity: 1; transform: translateY(-5px) scale(1.06); } 100% { opacity: 1; transform: none; } }
+@keyframes rx-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+@keyframes rx-shake { 0%, 100% { transform: translateX(0); } 20% { transform: translateX(-4px); } 40% { transform: translateX(4px); } 60% { transform: translateX(-2px); } 80% { transform: translateX(2px); } }
+@keyframes rx-fall { 0% { opacity: 0; transform: translate3d(0, -10px, 0) rotate(0); } 12% { opacity: 1; } 100% { opacity: 0; transform: translate3d(var(--dx), 120px, 0) rotate(var(--rot)); } }
+@keyframes rx-glow { 0%, 100% { opacity: .35; transform: scale(1); } 50% { opacity: .7; transform: scale(1.12); } }
+
+.rx-card { animation: rx-in .32s cubic-bezier(.22, 1, .36, 1) both; }
+.rx-pop { animation: rx-pop .5s cubic-bezier(.22, 1, .36, 1) both; }
+.rx-float { animation: rx-float 3.6s ease-in-out infinite; }
+.rx-shake { animation: rx-shake .5s ease-in-out both; }
+.rx-bit { position: absolute; top: 0; width: 7px; height: 11px; border-radius: 2px; animation: rx-fall 1.25s ease-in forwards; }
+.rx-glow { animation: rx-glow 2.4s ease-in-out infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .rx-card, .rx-pop, .rx-float, .rx-shake, .rx-bit, .rx-glow { animation: none !important; }
+  .rx-bit { display: none; }
+}
