@@ -719,7 +719,7 @@ export const LESSONS: ELesson[] = [
       },
       {
         id: "a2-past-q4", kind: "fix", instr: FIX,
-        sentence: "We eated plov at my aunt's house.", at: 1, answer: ["ate"],
+        sentence: "We eated plov at my aunt's house.", at: 1, answer: ["ate", "had"],
         hint: { en: "Eat is irregular.", ru: "Eat — неправильный глагол.", uz: "Eat — noto‘g‘ri fe’l." },
         why: { en: "eat → ate: We ate plov at my aunt's house.", ru: "eat → ate — неправильный глагол: We ate plov at my aunt's house.", uz: "eat → ate — noto‘g‘ri fe’l: We ate plov at my aunt's house." },
       },
@@ -2317,7 +2317,7 @@ export const LESSONS: ELesson[] = [
           id: "a2-irreg-e11", kind: "fix", instr: FIX,
           sentence: "Our teacher teached us a new word today.", at: 2, answer: ["taught"],
           hint: { en: "teach is irregular.", ru: "teach — неправильный глагол.", uz: "teach — noto‘g‘ri fe’l." },
-          why: { en: "teach → taught: Our teacher taught us a new word today.", ru: "teach → taught: Our teacher taught us a new word today.", uz: "teach → taught: Our teacher taught us a new word today." },
+          why: { en: "teach → taught: Our teacher taught us a new word today.", ru: "teach → taught (неправильный глагол): Our teacher taught us a new word today.", uz: "teach → taught (noto‘g‘ri fe’l): Our teacher taught us a new word today." },
         },
       },
       {
@@ -2326,7 +2326,7 @@ export const LESSONS: ELesson[] = [
           id: "a2-irreg-e12", kind: "fix", instr: FIX,
           sentence: "I thinked about my holiday all day.", at: 1, answer: ["thought"],
           hint: { en: "The -ought group.", ru: "Группа -ought.", uz: "-ought guruhi." },
-          why: { en: "think → thought: I thought about my holiday all day.", ru: "think → thought: I thought about my holiday all day.", uz: "think → thought: I thought about my holiday all day." },
+          why: { en: "think → thought: I thought about my holiday all day.", ru: "think → thought (группа -ought): I thought about my holiday all day.", uz: "think → thought (-ought guruhi): I thought about my holiday all day." },
         },
       },
       {
@@ -2335,7 +2335,7 @@ export const LESSONS: ELesson[] = [
           id: "a2-irreg-e13", kind: "fix", instr: FIX,
           sentence: "Yesterday I readed a funny story.", at: 2, answer: ["read"],
           hint: { en: "This verb does not change its spelling.", ru: "Написание этого глагола не меняется.", uz: "Bu fe’lning yozilishi o‘zgarmaydi." },
-          why: { en: "read → read (/red/): Yesterday I read a funny story.", ru: "read → read (/red/): Yesterday I read a funny story.", uz: "read → read (/red/): Yesterday I read a funny story." },
+          why: { en: "read → read (/red/): Yesterday I read a funny story.", ru: "read → read — пишется так же, звучит /red/: Yesterday I read a funny story.", uz: "read → read — yozilishi bir xil, /red/ deb o‘qiladi: Yesterday I read a funny story." },
         },
       },
       {
@@ -2383,7 +2383,7 @@ export const LESSONS: ELesson[] = [
           answer: ["brought"],
           tr: { ru: "Брат Дилнозы принёс большой торт.", uz: "Dilnozaning akasi katta tort olib keldi." },
           hint: { en: "He carried it to the flat: bring → ?", ru: "Он принёс его в квартиру: bring → ?", uz: "U uni uyga olib keldi: bring → ?" },
-          why: { en: "Her brother brought a big cake — bring → brought.", ru: "Her brother brought a big cake — bring → brought.", uz: "Her brother brought a big cake — bring → brought." },
+          why: { en: "Her brother brought a big cake — bring → brought.", ru: "Её брат принёс большой торт: bring → brought.", uz: "Uning akasi katta tort olib keldi: bring → brought." },
         },
       },
       {
@@ -2478,9 +2478,9 @@ export const LESSONS: ELesson[] = [
       },
       {
         id: "a2-irreg-q4", kind: "fix", instr: FIX,
-        sentence: "He losed his keys on the bus.", at: 1, answer: ["lost"],
+        sentence: "He losed his keys on the bus.", at: 1, answer: ["lost", "left"],
         hint: { en: "lose is irregular.", ru: "lose — неправильный глагол.", uz: "lose — noto‘g‘ri fe’l." },
-        why: { en: "lose → lost: He lost his keys on the bus.", ru: "lose → lost: He lost his keys on the bus.", uz: "lose → lost: He lost his keys on the bus." },
+        why: { en: "lose → lost: He lost his keys on the bus.", ru: "lose → lost (неправильный глагол): He lost his keys on the bus.", uz: "lose → lost (noto‘g‘ri fe’l): He lost his keys on the bus." },
       },
       {
         id: "a2-irreg-q5", kind: "mc", instr: CHOOSE,
@@ -2488,6 +2488,564 @@ export const LESSONS: ELesson[] = [
         options: ["met", "meeted", "meet"], answer: 0,
         hint: { en: "Long ee → short e.", ru: "Долгий ee → краткий e.", uz: "Cho‘ziq ee → qisqa e." },
         why: { en: "meet → met. The sentence is about the past (drove).", ru: "meet → met. Предложение о прошлом (drove).", uz: "meet → met. Gap o‘tmish haqida (drove)." },
+      },
+    ],
+  },
+  {
+    id: "a2-weekend-speak", level: "a2", unit: "a2-u1", title: "Speaking: last weekend",
+    mins: 15, skills: ["speaking", "listening", "vocabulary"],
+    goal: {
+      en: "You will be able to talk about your last weekend for one or two minutes, put events in order with first, then, after that and finally, and ask friends about their weekend and react with Really? That sounds fun!",
+      ru: "Вы сможете одну-две минуты рассказывать о прошедших выходных, выстраивать события по порядку с помощью first, then, after that и finally, а также расспрашивать друзей об их выходных и реагировать: Really? That sounds fun!",
+      uz: "Siz o‘tgan dam olish kunlaringiz haqida bir-ikki daqiqa gapira olasiz, voqealarni first, then, after that va finally yordamida tartib bilan aytasiz, do‘stlaringizdan dam olish kunlari haqida so‘rab, Really? That sounds fun! kabi iboralar bilan munosabat bildirasiz.",
+    },
+    blocks: [
+      {
+        t: "explain",
+        head: { en: "Tell the story of your weekend", ru: "Расскажите историю своих выходных", uz: "Dam olish kunlaringiz hikoyasini aytib bering" },
+        body: {
+          en: "A good weekend story has a beginning, a middle and an end. Start with one sentence about the whole weekend. Then tell three or four events in order, using sequencing words. Add a detail to each event: where, who with, how it was. Finish with how you felt. All the verbs are in the Past Simple.",
+          ru: "У хорошего рассказа о выходных есть начало, середина и конец. Начните с одной фразы обо всех выходных. Затем расскажите о трёх-четырёх событиях по порядку, используя слова-связки. К каждому событию добавьте деталь: где, с кем, как это было. Закончите тем, что вы чувствовали. Все глаголы — в Past Simple.",
+          uz: "Dam olish kunlari haqidagi yaxshi hikoyaning boshi, o‘rtasi va oxiri bo‘ladi. Butun dam olish kunlari haqida bitta gap bilan boshlang. Keyin uch-to‘rtta voqeani bog‘lovchi so‘zlar yordamida tartib bilan aytib bering. Har bir voqeaga tafsilot qo‘shing: qayerda, kim bilan, qanday o‘tdi. Oxirida nimani his qilganingizni ayting. Barcha fe’llar Past Simple da bo‘ladi.",
+        },
+        rules: [
+          {
+            en: "Start: My weekend was great / quiet / really busy.",
+            ru: "Начало: My weekend was great / quiet / really busy.",
+            uz: "Boshlanishi: My weekend was great / quiet / really busy.",
+          },
+          {
+            en: "Middle: First, … Then … After that, … Later, … — one event in each sentence.",
+            ru: "Середина: First, … Then … After that, … Later, … — по одному событию в предложении.",
+            uz: "O‘rtasi: First, … Then … After that, … Later, … — har bir gapda bitta voqea.",
+          },
+          {
+            en: "End: Finally, … / In the end, … + a feeling: I was tired but happy.",
+            ru: "Конец: Finally, … / In the end, … + чувство: I was tired but happy.",
+            uz: "Oxiri: Finally, … / In the end, … + his-tuyg‘u: I was tired but happy.",
+          },
+          {
+            en: "Say After that (= next), not just After: After that, we went home. (After alone needs an action: After lunch, we went home.)",
+            ru: "Говорите After that (= после этого), а не просто After: After that, we went home. (Одному After нужно действие: After lunch, we went home.)",
+            uz: "Faqat After emas, After that (= shundan keyin) deng: After that, we went home. (Yolg‘iz After dan keyin harakat kerak: After lunch, we went home.)",
+          },
+        ],
+        pattern: "My weekend was… → First, … → Then … → After that, … → Finally, … → I felt…",
+      },
+      {
+        t: "explain",
+        head: { en: "Ask, listen and react", ru: "Спрашивайте, слушайте и реагируйте", uz: "So‘rang, tinglang va munosabat bildiring" },
+        body: {
+          en: "A conversation is not two speeches. When your friend tells you about their weekend, show interest: react with a short phrase, then ask another question. In Russian and Uzbek we often just say «Да?» or «Shundaymi?», but English speakers react more with their voice and with phrases like That sounds fun! Your voice goes up on Really? ↗",
+          ru: "Разговор — это не два монолога. Когда друг рассказывает о выходных, проявляйте интерес: отреагируйте короткой фразой, а потом задайте ещё вопрос. По-русски мы часто просто говорим «Да?», а англоговорящие реагируют выразительнее — голосом и фразами вроде That sounds fun! На Really? голос поднимается ↗.",
+          uz: "Suhbat — bu ikkita nutq emas. Do‘stingiz dam olish kunlari haqida gapirganda qiziqish bildiring: qisqa ibora bilan munosabat bildiring, keyin yana savol bering. O‘zbek tilida ko‘pincha shunchaki «Shundaymi?» deymiz, inglizlar esa ovoz ohangi va That sounds fun! kabi iboralar bilan ko‘proq munosabat bildiradi. Really? da ovoz ko‘tariladi ↗.",
+        },
+        rules: [
+          {
+            en: "Questions: How was your weekend? Did you do anything special? What did you do on Saturday? Who did you go with?",
+            ru: "Вопросы: How was your weekend? Did you do anything special? What did you do on Saturday? Who did you go with?",
+            uz: "Savollar: How was your weekend? Did you do anything special? What did you do on Saturday? Who did you go with?",
+          },
+          {
+            en: "Good news: Really? That sounds fun! · How nice! · Lucky you! · Wow, well done!",
+            ru: "Хорошие новости: Really? That sounds fun! · How nice! · Lucky you! · Wow, well done!",
+            uz: "Yaxshi xabar: Really? That sounds fun! · How nice! · Lucky you! · Wow, well done!",
+          },
+          {
+            en: "Bad news: Oh no! · Poor you! · That sounds terrible. · I'm sorry to hear that.",
+            ru: "Плохие новости: Oh no! · Poor you! · That sounds terrible. · I'm sorry to hear that.",
+            uz: "Yomon xabar: Oh no! · Poor you! · That sounds terrible. · I'm sorry to hear that.",
+          },
+          {
+            en: "sounds + adjective: That sounds fun / great / boring. fun = enjoyable; funny = it makes you laugh.",
+            ru: "sounds + прилагательное: That sounds fun / great / boring. fun — весёлый, приятный; funny — смешной.",
+            uz: "sounds + sifat: That sounds fun / great / boring. fun — maroqli, qiziqarli; funny — kulgili.",
+          },
+        ],
+        pattern: "News → reaction (Really? That sounds fun!) → new question (Who did you go with?)",
+      },
+      {
+        t: "explain",
+        head: { en: "Strategy: speaking for one or two minutes", ru: "Стратегия: говорим одну-две минуты", uz: "Strategiya: bir-ikki daqiqa gapirish" },
+        body: {
+          en: "Before you speak, write four or five key words on paper (Saturday – bazaar – plov – park – tired). Don't write full sentences, and don't try to remember a text. Speak slowly, look at your key words and keep going: if you make a small mistake, don't stop. If you did nothing special, that is fine too: Nothing special — I just stayed at home and relaxed.",
+          ru: "Перед тем как говорить, запишите на бумаге четыре-пять ключевых слов (Saturday – bazaar – plov – park – tired). Не пишите целые предложения и не заучивайте текст. Говорите медленно, смотрите на ключевые слова и продолжайте: если сделали небольшую ошибку — не останавливайтесь. Если ничего особенного не было, это тоже нормально: Nothing special — I just stayed at home and relaxed.",
+          uz: "Gapirishdan oldin qog‘ozga to‘rt-beshta kalit so‘z yozing (Saturday – bazaar – plov – park – tired). To‘liq gaplarni yozmang va matnni yodlamang. Sekin gapiring, kalit so‘zlarga qarang va davom eting: kichik xato qilsangiz, to‘xtamang. Agar hech qanday maxsus ish qilmagan bo‘lsangiz, bu ham joyida: Nothing special — I just stayed at home and relaxed.",
+        },
+        rules: [
+          {
+            en: "Choose 3–4 events, not 15. Details make a story interesting, not a long list.",
+            ru: "Выберите 3–4 события, а не 15. Интересным рассказ делают детали, а не длинный список.",
+            uz: "15 ta emas, 3–4 ta voqeani tanlang. Hikoyani uzun ro‘yxat emas, tafsilotlar qiziqarli qiladi.",
+          },
+          {
+            en: "Check your verbs: every action is in the past: I went, we had, it was.",
+            ru: "Проверяйте глаголы: каждое действие — в прошедшем времени: I went, we had, it was.",
+            uz: "Fe’llarni tekshiring: har bir harakat o‘tgan zamonda: I went, we had, it was.",
+          },
+        ],
+      },
+      {
+        t: "examples",
+        items: [
+          { en: "My weekend was really busy.", tr: { ru: "Мои выходные были очень насыщенными.", uz: "Dam olish kunlarim juda band o‘tdi." }, hl: "was really busy" },
+          { en: "First, I went to the bazaar with my mum.", tr: { ru: "Сначала я сходил с мамой на базар.", uz: "Avval oyim bilan bozorga bordim." }, hl: "First," },
+          { en: "Then we cooked plov for the whole family.", tr: { ru: "Потом мы приготовили плов для всей семьи.", uz: "Keyin butun oila uchun palov damladik." }, hl: "Then" },
+          {
+            en: "After that, I met my friends in the park.", tr: { ru: "После этого я встретился с друзьями в парке.", uz: "Shundan keyin do‘stlarim bilan bog‘da uchrashdim." }, hl: "After that,",
+            note: { en: "After that = next. Don't drop that.", ru: "After that = после этого. Не теряйте that.", uz: "After that = shundan keyin. that ni tushirib qoldirmang." },
+          },
+          { en: "Finally, I went to bed at midnight — I was exhausted!", tr: { ru: "Наконец, я лёг спать в полночь — я был без сил!", uz: "Nihoyat, yarim tunda uxlagani yotdim — juda charchagan edim!" }, hl: "Finally," },
+          { en: "How was your weekend?", tr: { ru: "Как прошли твои выходные?", uz: "Dam olish kunlaring qanday o‘tdi?" }, hl: "How was your weekend?" },
+          { en: "Did you do anything special?", tr: { ru: "Ты делал что-нибудь особенное?", uz: "Biror maxsus ish qildingmi?" }, hl: "anything special" },
+          {
+            en: "Really? That sounds fun!", tr: { ru: "Правда? Звучит здорово!", uz: "Rostdanmi? Qiziq ekan!" }, hl: "That sounds fun!",
+            note: { en: "Your voice goes up on Really? ↗", ru: "На Really? голос поднимается ↗", uz: "Really? da ovoz ko‘tariladi ↗" },
+          },
+          { en: "Oh no! That sounds terrible.", tr: { ru: "Ой, нет! Звучит ужасно.", uz: "Voy! Dahshat-ku." }, hl: "That sounds terrible." },
+          { en: "Lucky you! I had to work all weekend.", tr: { ru: "Везёт тебе! А мне пришлось работать все выходные.", uz: "Baxtingni qara! Men esa dam olish kunlari bo‘yi ishladim." }, hl: "Lucky you!" },
+          {
+            en: "Nothing special. I just stayed at home and relaxed.", tr: { ru: "Ничего особенного. Просто сидел дома и отдыхал.", uz: "Hech narsa qilmadim. Shunchaki uyda dam oldim." }, hl: "Nothing special.",
+            note: { en: "A good answer when your weekend was quiet.", ru: "Хороший ответ, если выходные прошли спокойно.", uz: "Dam olish kunlari tinch o‘tgan bo‘lsa, yaxshi javob." },
+          },
+          { en: "Who did you go with?", tr: { ru: "С кем ты ходил?", uz: "Kim bilan bording?" }, hl: "Who did you go with?" },
+        ],
+      },
+      {
+        t: "vocab",
+        words: [
+          {
+            w: "sleep in", ipa: "/ˌsliːp ˈɪn/", pos: "phrasal verb",
+            def: { en: "to sleep later than usual in the morning (past: slept in)", ru: "поспать утром дольше обычного (прош.: slept in)", uz: "ertalab odatdagidan uzoqroq uxlamoq (o‘tgan zamon: slept in)" },
+            tr: { ru: "отоспаться, поспать подольше", uz: "uzoqroq uxlamoq" },
+            ex: "On Sunday I slept in until ten.",
+            exTr: { ru: "В воскресенье я спал до десяти.", uz: "Yakshanba kuni soat o‘ngacha uxladim." },
+          },
+          {
+            w: "tidy up", ipa: "/ˌtaɪdi ˈʌp/", pos: "phrasal verb",
+            def: { en: "to put things in their places and make a room clean (past: tidied up)", ru: "навести порядок, прибраться (прош.: tidied up)", uz: "narsalarni joyiga qo‘yib, xonani tartibga keltirmoq (o‘tgan zamon: tidied up)" },
+            tr: { ru: "прибираться", uz: "yig‘ishtirmoq" },
+            ex: "We tidied up the flat before the guests came.",
+            exTr: { ru: "Мы прибрались в квартире до прихода гостей.", uz: "Mehmonlar kelishidan oldin uyni yig‘ishtirdik." },
+          },
+          {
+            w: "relatives", ipa: "/ˈrelətɪvz/", pos: "noun (plural)",
+            def: { en: "people in your family: aunts, uncles, cousins and so on", ru: "члены семьи: тёти, дяди, двоюродные братья и сёстры и т. д.", uz: "oila a’zolari, qarindoshlar: xolalar, amakilar, amakivachchalar va h.k." },
+            tr: { ru: "родственники", uz: "qarindoshlar" },
+            ex: "On Saturday we visited our relatives in Jizzakh.",
+            exTr: { ru: "В субботу мы навестили родственников в Джизаке.", uz: "Shanba kuni Jizzaxdagi qarindoshlarimiznikiga bordik." },
+          },
+          {
+            w: "go for a walk", ipa: "/ˌɡəʊ fər ə ˈwɔːk/", pos: "phrase",
+            def: { en: "to walk somewhere for pleasure (past: went for a walk)", ru: "пойти погулять (прош.: went for a walk)", uz: "sayr qilishga chiqmoq (o‘tgan zamon: went for a walk)" },
+            tr: { ru: "пойти погулять", uz: "sayrga chiqmoq" },
+            ex: "After lunch we went for a walk by the river.",
+            exTr: { ru: "После обеда мы пошли погулять у реки.", uz: "Tushlikdan keyin daryo bo‘yida sayr qildik." },
+          },
+          {
+            w: "have a picnic", ipa: "/ˌhæv ə ˈpɪknɪk/", pos: "phrase",
+            def: { en: "to eat a meal outside, in a park or the countryside (past: had a picnic)", ru: "устроить пикник, поесть на природе (прош.: had a picnic)", uz: "tabiat qo‘ynida ovqatlanmoq, piknik qilmoq (o‘tgan zamon: had a picnic)" },
+            tr: { ru: "устроить пикник", uz: "piknik qilmoq" },
+            ex: "We had a picnic in the mountains.",
+            exTr: { ru: "Мы устроили пикник в горах.", uz: "Tog‘da piknik qildik." },
+          },
+          {
+            w: "hang out", ipa: "/ˌhæŋ ˈaʊt/", pos: "phrasal verb",
+            def: { en: "to spend free time with friends, informal (past: hung out)", ru: "проводить время с друзьями, тусоваться — разг. (прош.: hung out)", uz: "do‘stlar bilan bo‘sh vaqt o‘tkazmoq — so‘zlashuvda (o‘tgan zamon: hung out)" },
+            tr: { ru: "тусоваться, проводить время", uz: "vaqt o‘tkazmoq, aylanmoq" },
+            ex: "I hung out with my friends at the shopping centre.",
+            exTr: { ru: "Я тусовался с друзьями в торговом центре.", uz: "Do‘stlarim bilan savdo markazida vaqt o‘tkazdim." },
+          },
+          {
+            w: "relax", ipa: "/rɪˈlæks/", pos: "verb",
+            def: { en: "to rest and not worry about anything (past: relaxed)", ru: "отдыхать, расслабляться (прош.: relaxed)", uz: "dam olmoq, hordiq chiqarmoq (o‘tgan zamon: relaxed)" },
+            tr: { ru: "отдыхать, расслабляться", uz: "dam olmoq" },
+            ex: "On Sunday I just relaxed and read a book.",
+            exTr: { ru: "В воскресенье я просто отдыхал и читал книгу.", uz: "Yakshanba kuni shunchaki dam olib, kitob o‘qidim." },
+          },
+          {
+            w: "amazing", ipa: "/əˈmeɪzɪŋ/", pos: "adjective",
+            def: { en: "very, very good", ru: "потрясающий, очень-очень хороший", uz: "ajoyib, juda zo‘r" },
+            tr: { ru: "потрясающий", uz: "ajoyib" },
+            ex: "The view from the mountain was amazing.",
+            exTr: { ru: "Вид с горы был потрясающий.", uz: "Tog‘dan ko‘rinish ajoyib edi." },
+          },
+          {
+            w: "boring", ipa: "/ˈbɔːrɪŋ/", pos: "adjective",
+            def: { en: "not interesting at all", ru: "совсем неинтересный", uz: "umuman qiziq emas" },
+            tr: { ru: "скучный", uz: "zerikarli" },
+            ex: "My Saturday was boring — I did homework all day.",
+            exTr: { ru: "Моя суббота была скучной — я весь день делал уроки.", uz: "Shanbam zerikarli o‘tdi — kun bo‘yi uy vazifasi qildim." },
+          },
+          {
+            w: "exhausted", ipa: "/ɪɡˈzɔːstɪd/", pos: "adjective",
+            def: { en: "very, very tired", ru: "очень сильно уставший", uz: "juda qattiq charchagan" },
+            tr: { ru: "измотанный, без сил", uz: "holdan toygan" },
+            ex: "After the football match I was exhausted.",
+            exTr: { ru: "После футбольного матча я был без сил.", uz: "Futbol o‘yinidan keyin holdan toydim." },
+          },
+          {
+            w: "fun", ipa: "/fʌn/", pos: "adjective / noun",
+            def: { en: "enjoyable; something you like doing (not the same as funny = it makes you laugh)", ru: "весёлый, приятный; то, что приятно делать (не путать с funny — смешной)", uz: "maroqli, qiziqarli; qilish yoqimli bo‘lgan narsa (funny — kulgili bilan adashtirmang)" },
+            tr: { ru: "весёлый, весело", uz: "maroqli, qiziqarli" },
+            ex: "The party was really fun.",
+            exTr: { ru: "Вечеринка была очень весёлой.", uz: "Bazm juda maroqli o‘tdi." },
+          },
+          {
+            w: "finally", ipa: "/ˈfaɪnəli/", pos: "adverb",
+            def: { en: "used to introduce the last thing in a list or story", ru: "наконец, в конце — вводит последнее событие", uz: "nihoyat, oxirida — oxirgi voqeani kiritadi" },
+            tr: { ru: "наконец", uz: "nihoyat" },
+            ex: "Finally, we came home at nine.",
+            exTr: { ru: "Наконец, мы вернулись домой в девять.", uz: "Nihoyat, soat to‘qqizda uyga qaytdik." },
+          },
+        ],
+      },
+      {
+        t: "listen",
+        title: "Madina's weekend",
+        intro: {
+          en: "Listen to Madina talking about her weekend. Listen for the sequencing words (first, then, after that, finally) and the past verbs. Then answer the questions.",
+          ru: "Послушайте, как Мадина рассказывает о своих выходных. Обратите внимание на слова-связки (first, then, after that, finally) и глаголы в прошедшем времени. Затем ответьте на вопросы.",
+          uz: "Madinaning dam olish kunlari haqidagi hikoyasini tinglang. Bog‘lovchi so‘zlarga (first, then, after that, finally) va o‘tgan zamon fe’llariga e’tibor bering. Keyin savollarga javob bering.",
+        },
+        lines: [
+          { who: "Madina", voice: "f", text: "Hi! I'd like to tell you about my weekend. It was busy, but really fun.", tr: { ru: "Привет! Хочу рассказать вам о своих выходных. Они были насыщенными, но очень весёлыми.", uz: "Salom! Sizga dam olish kunlarim haqida gapirib bermoqchiman. Ular band, lekin juda maroqli o‘tdi." } },
+          { who: "Madina", voice: "f", text: "On Saturday morning I slept in until ten. That was amazing!", tr: { ru: "В субботу утром я спала до десяти. Это было потрясающе!", uz: "Shanba kuni ertalab soat o‘ngacha uxladim. Bu ajoyib edi!" } },
+          { who: "Madina", voice: "f", text: "First, I had a big breakfast with my family. Then I helped my mum tidy up the flat.", tr: { ru: "Сначала я плотно позавтракала с семьёй. Потом помогла маме прибраться в квартире.", uz: "Avval oilam bilan to‘yib nonushta qildim. Keyin oyimga uyni yig‘ishtirishga yordam berdim." } },
+          { who: "Madina", voice: "f", text: "After that, I met my friend Olga, and we went for a walk in the Japanese Garden. We took lots of photos and had ice cream.", tr: { ru: "После этого я встретилась с подругой Ольгой, и мы пошли гулять в Японский сад. Мы сделали много фотографий и ели мороженое.", uz: "Shundan keyin dugonam Olga bilan uchrashdim va Yapon bog‘ida sayr qildik. Ko‘p rasmga tushdik va muzqaymoq yedik." } },
+          { who: "Madina", voice: "f", text: "On Sunday we visited our relatives in Chirchiq. My aunt made manti, and my little cousins showed me their new kittens.", tr: { ru: "В воскресенье мы навестили родственников в Чирчике. Тётя приготовила манты, а младшие двоюродные братья показали мне своих новых котят.", uz: "Yakshanba kuni Chirchiqdagi qarindoshlarimiznikiga bordik. Xolam manti qildi, kichkina xolavachchalarim esa menga yangi mushukchalarini ko‘rsatishdi." } },
+          { who: "Madina", voice: "f", text: "We came back home at about eight in the evening.", tr: { ru: "Мы вернулись домой примерно в восемь вечера.", uz: "Kechki soat sakkizlarda uyga qaytdik." } },
+          { who: "Madina", voice: "f", text: "Finally, I did my homework and went to bed early. I was exhausted, but happy!", tr: { ru: "Наконец, я сделала домашнее задание и рано легла спать. Я была без сил, но счастлива!", uz: "Nihoyat, uy vazifamni qildim va erta yotdim. Juda charchagan, lekin baxtli edim!" } },
+        ],
+      },
+      {
+        t: "mistakes",
+        items: [
+          {
+            wrong: "It was a very funny weekend.", right: "It was a really fun weekend.",
+            why: {
+              en: "fun = enjoyable. funny = it makes you laugh. A good weekend is fun.",
+              ru: "fun — весёлый, приятный. funny — смешной. Хорошие выходные — fun.",
+              uz: "fun — maroqli, yoqimli. funny — kulgili. Yaxshi dam olish kunlari — fun.",
+            },
+          },
+          {
+            wrong: "After I went to the cinema.", right: "After that, I went to the cinema.",
+            why: {
+              en: "To say “next”, use After that (or Then). After alone needs something after it: After lunch, …",
+              ru: "Чтобы сказать «после этого», используйте After that (или Then). Одному After нужно продолжение: After lunch, …",
+              uz: "“Shundan keyin” deyish uchun After that (yoki Then) ishlating. Yolg‘iz After dan keyin nimadir kelishi kerak: After lunch, …",
+            },
+          },
+          {
+            wrong: "Yesterday I go to the park with my friends.", right: "Yesterday I went to the park with my friends.",
+            why: {
+              en: "When we speak fast, it is easy to forget the past form. The weekend is finished: went.",
+              ru: "Когда говоришь быстро, легко забыть про прошедшее время. Выходные уже прошли: went.",
+              uz: "Tez gapirganda o‘tgan zamonni unutish oson. Dam olish kunlari o‘tib ketgan: went.",
+            },
+          },
+          {
+            wrong: "What you did on Sunday?", right: "What did you do on Sunday?",
+            why: {
+              en: "Wh-questions need did + base verb: What did you do…?",
+              ru: "Специальному вопросу нужен did + начальная форма: What did you do…?",
+              uz: "Maxsus savolda did + boshlang‘ich shakl kerak: What did you do…?",
+            },
+          },
+          {
+            wrong: "I was at home and was relax.", right: "I stayed at home and relaxed.",
+            why: {
+              en: "Don't use was + verb. Relax is a normal verb: relaxed.",
+              ru: "Не используйте was + глагол. Relax — обычный глагол: relaxed.",
+              uz: "was + fe’l ishlatmang. Relax — oddiy fe’l: relaxed.",
+            },
+          },
+          {
+            wrong: "How was you weekend?", right: "How was your weekend?",
+            why: {
+              en: "you is the person; your shows that something belongs to you. Before a noun, use your.",
+              ru: "you — ты, your — твой. Перед существительным нужно your.",
+              uz: "you — sen, your — sening. Ot oldidan your kerak.",
+            },
+          },
+        ],
+      },
+      {
+        t: "ex",
+        ex: {
+          id: "a2-weekend-speak-e1", kind: "listen", instr: LISTEN,
+          say: "On Saturday morning I slept in until ten. That was amazing!",
+          prompt: "What did Madina do on Saturday morning?",
+          options: ["She slept late.", "She went to the bazaar.", "She tidied up.", "She met Olga."], answer: 0,
+          hint: { en: "sleep in = sleep later than usual.", ru: "sleep in = поспать дольше обычного.", uz: "sleep in = odatdagidan uzoqroq uxlamoq." },
+          why: { en: "She slept in until ten — she slept late.", ru: "She slept in until ten — она спала до десяти, то есть дольше обычного.", uz: "She slept in until ten — u soat o‘ngacha, ya’ni odatdagidan uzoqroq uxladi." },
+        },
+      },
+      {
+        t: "ex",
+        ex: {
+          id: "a2-weekend-speak-e2", kind: "mc",
+          instr: { en: "Think about Madina's talk and choose the correct answer.", ru: "Вспомните рассказ Мадины и выберите правильный ответ.", uz: "Madinaning hikoyasini eslang va to‘g‘ri javobni tanlang." },
+          prompt: "What did Madina do FIRST after she got up on Saturday?",
+          options: ["She had a big breakfast.", "She tidied up the flat.", "She went for a walk."], answer: 0,
+          hint: { en: "Listen for the word First.", ru: "Вспомните слово First.", uz: "First so‘zini eslang." },
+          why: { en: "First, I had a big breakfast. Then I helped my mum tidy up. After that, I met Olga.", ru: "First — завтрак, Then — уборка, After that — встреча с Ольгой.", uz: "First — nonushta, Then — yig‘ishtirish, After that — Olga bilan uchrashuv." },
+        },
+      },
+      {
+        t: "ex",
+        ex: {
+          id: "a2-weekend-speak-e3", kind: "mc",
+          instr: { en: "Think about Madina's talk and choose the correct answer.", ru: "Вспомните рассказ Мадины и выберите правильный ответ.", uz: "Madinaning hikoyasini eslang va to‘g‘ri javobni tanlang." },
+          prompt: "Who did Madina go for a walk with?",
+          options: ["Olga", "Her mum", "Her cousins", "Her aunt"], answer: 0,
+          hint: { en: "Where did they go? The Japanese Garden. With who?", ru: "Куда они пошли? В Японский сад. С кем?", uz: "Ular qayerga bordi? Yapon bog‘iga. Kim bilan?" },
+          why: { en: "I met my friend Olga, and we went for a walk in the Japanese Garden.", ru: "I met my friend Olga, and we went for a walk — она гуляла с подругой Ольгой.", uz: "I met my friend Olga, and we went for a walk — u dugonasi Olga bilan sayr qildi." },
+        },
+      },
+      {
+        t: "ex",
+        ex: {
+          id: "a2-weekend-speak-e4", kind: "listen", instr: LISTEN,
+          say: "On Sunday we visited our relatives in Chirchiq. My aunt made manti, and my little cousins showed me their new kittens.",
+          prompt: "What did Madina's aunt make?",
+          options: ["Manti", "Plov", "Lagman", "Ice cream"], answer: 0,
+          hint: { en: "Listen for “My aunt made…”.", ru: "Слушайте “My aunt made…”.", uz: "“My aunt made…” ga quloq soling." },
+          why: { en: "My aunt made manti. The ice cream was on Saturday, with Olga.", ru: "My aunt made manti — тётя приготовила манты. Мороженое было в субботу, с Ольгой.", uz: "My aunt made manti — xolasi manti qildi. Muzqaymoq shanba kuni, Olga bilan edi." },
+        },
+      },
+      {
+        t: "ex",
+        ex: {
+          id: "a2-weekend-speak-e5", kind: "match",
+          instr: { en: "Match the news with the best reaction.", ru: "Соедините новость с самой подходящей реакцией.", uz: "Xabarni eng mos munosabat bilan moslashtiring." },
+          pairs: [
+            { en: "I won a chess tournament!", m: { en: "Wow, well done!", ru: "Wow, well done!", uz: "Wow, well done!" } },
+            { en: "I lost my phone on the bus.", m: { en: "Oh no! That's terrible.", ru: "Oh no! That's terrible.", uz: "Oh no! That's terrible." } },
+            { en: "We had a picnic by the river.", m: { en: "That sounds lovely!", ru: "That sounds lovely!", uz: "That sounds lovely!" } },
+            { en: "I went to Istanbul for the weekend.", m: { en: "Lucky you!", ru: "Lucky you!", uz: "Lucky you!" } },
+            { en: "I cleaned the flat all weekend.", m: { en: "That sounds tiring.", ru: "That sounds tiring.", uz: "That sounds tiring." } },
+          ],
+          hint: { en: "Is the news good or bad? Is it a success, a nice time, or hard work?", ru: "Новость хорошая или плохая? Это успех, приятное время или тяжёлая работа?", uz: "Xabar yaxshimi yoki yomonmi? Bu yutuqmi, yoqimli vaqtmi yoki og‘ir ishmi?" },
+          why: { en: "A success → Well done! Bad news → Oh no! A nice time → That sounds lovely! A trip → Lucky you! Hard work → That sounds tiring.", ru: "Успех → Well done! Плохая новость → Oh no! Приятное время → That sounds lovely! Поездка → Lucky you! (Везёт тебе!) Тяжёлая работа → That sounds tiring.", uz: "Yutuq → Well done! Yomon xabar → Oh no! Yoqimli vaqt → That sounds lovely! Sayohat → Lucky you! (Baxtingni qara!) Og‘ir ish → That sounds tiring." },
+        },
+      },
+      {
+        t: "ex",
+        ex: {
+          id: "a2-weekend-speak-e6", kind: "mc", instr: CHOOSE,
+          prompt: "Friend: “We went to the water park on Sunday.” You: “Really? That sounds ___!”",
+          options: ["fun", "funny", "a fun"], answer: 0,
+          wrong: {
+            1: { en: "funny = it makes you laugh. A water park is enjoyable: fun.", ru: "funny — смешной. Аквапарк — это весело и приятно: fun.", uz: "funny — kulgili. Akvapark maroqli: fun." },
+            2: { en: "After sounds we use an adjective, without a.", ru: "После sounds — прилагательное, без a.", uz: "sounds dan keyin a siz sifat keladi." },
+          },
+          hint: { en: "sounds + adjective. Enjoyable or making you laugh?", ru: "sounds + прилагательное. Приятный или смешной?", uz: "sounds + sifat. Maroqlimi yoki kulgilimi?" },
+          why: { en: "That sounds fun! — fun means enjoyable.", ru: "That sounds fun! — fun значит «весело, здорово».", uz: "That sounds fun! — fun “maroqli, zo‘r” degani." },
+        },
+      },
+      {
+        t: "ex",
+        ex: {
+          id: "a2-weekend-speak-e7", kind: "fill",
+          instr: { en: "Write the missing question word.", ru: "Впишите пропущенное вопросительное слово.", uz: "Tushib qolgan so‘roq so‘zini yozing." },
+          prompt: "___ was your weekend? — It was great, thanks!",
+          answer: ["How"],
+          tr: { ru: "Как прошли твои выходные? — Отлично, спасибо!", uz: "Dam olish kunlaring qanday o‘tdi? — Zo‘r, rahmat!" },
+          hint: { en: "The answer describes the weekend: great.", ru: "Ответ описывает выходные: great.", uz: "Javob dam olish kunlarini tasvirlaydi: great." },
+          why: { en: "How was your weekend? is the most common question on Monday morning.", ru: "How was your weekend? — самый частый вопрос в понедельник утром.", uz: "How was your weekend? — dushanba ertalab eng ko‘p beriladigan savol." },
+        },
+      },
+      {
+        t: "ex",
+        ex: {
+          id: "a2-weekend-speak-e8", kind: "fill",
+          instr: { en: "Write one word.", ru: "Впишите одно слово.", uz: "Bitta so‘z yozing." },
+          prompt: "Did you do ___ special at the weekend?",
+          answer: ["anything"],
+          tr: { ru: "Ты делал что-нибудь особенное на выходных?", uz: "Dam olish kunlari biror maxsus ish qildingmi?" },
+          hint: { en: "In questions we use any-: any…?", ru: "В вопросах используем any-: any…?", uz: "Savollarda any- ishlatamiz: any…?" },
+          why: { en: "Did you do anything special? — anything in questions, something in positive sentences.", ru: "Did you do anything special? — в вопросах anything, в утвердительных предложениях something.", uz: "Did you do anything special? — savolda anything, bo‘lishli gapda something." },
+        },
+      },
+      {
+        t: "ex",
+        ex: {
+          id: "a2-weekend-speak-e9", kind: "order", instr: ORDER_Q,
+          words: ["Who", "did", "you", "go", "with?"], extra: ["went"],
+          tr: { ru: "С кем ты ходил?", uz: "Kim bilan bording?" },
+          hint: { en: "Who + did + you + base verb + with?", ru: "Who + did + you + начальная форма + with?", uz: "Who + did + you + boshlang‘ich shakl + with?" },
+          why: { en: "Who did you go with? — in English the preposition (with) often goes at the end of the question.", ru: "Who did you go with? — в английском предлог (with) часто стоит в конце вопроса, а в русском — в начале: «С кем…?»", uz: "Who did you go with? — ingliz tilida predlog (with) ko‘pincha savol oxirida turadi." },
+        },
+      },
+      {
+        t: "ex",
+        ex: {
+          id: "a2-weekend-speak-e10", kind: "order", instr: ORDER_Q,
+          words: ["Where", "did", "you", "have", "lunch?"], extra: ["had"],
+          tr: { ru: "Где ты обедал?", uz: "Qayerda tushlik qilding?" },
+          hint: { en: "Where + did + you + base verb.", ru: "Where + did + you + начальная форма.", uz: "Where + did + you + boshlang‘ich shakl." },
+          why: { en: "Where did you have lunch? — have, not had, after did.", ru: "Where did you have lunch? — после did have, а не had.", uz: "Where did you have lunch? — did dan keyin had emas, have." },
+        },
+      },
+      {
+        t: "ex",
+        ex: {
+          id: "a2-weekend-speak-e11", kind: "mc", instr: CHOOSE,
+          prompt: "First, I had breakfast. ___, I went to the gym. Finally, I came home and slept.",
+          options: ["Then", "First", "Finally"], answer: 0,
+          wrong: {
+            1: { en: "First is already used for the first action.", ru: "First уже использован для первого действия.", uz: "First birinchi harakat uchun allaqachon ishlatilgan." },
+            2: { en: "Finally is for the last action, and it is already at the end.", ru: "Finally — для последнего действия, и оно уже стоит в конце.", uz: "Finally — oxirgi harakat uchun, u allaqachon oxirida turibdi." },
+          },
+          hint: { en: "This is the middle of the story.", ru: "Это середина рассказа.", uz: "Bu hikoyaning o‘rtasi." },
+          why: { en: "First → Then → Finally: the middle action takes Then (or After that).", ru: "First → Then → Finally: для среднего действия — Then (или After that).", uz: "First → Then → Finally: o‘rtadagi harakat uchun — Then (yoki After that)." },
+        },
+      },
+      {
+        t: "ex",
+        ex: {
+          id: "a2-weekend-speak-e12", kind: "fix", instr: FIX,
+          sentence: "After that, I go to the cinema with my brother.", at: 3, answer: ["went"],
+          hint: { en: "This happened last weekend.", ru: "Это было на прошлых выходных.", uz: "Bu o‘tgan dam olish kunlari bo‘lgan." },
+          why: { en: "The weekend is finished: After that, I went to the cinema with my brother.", ru: "Выходные прошли: After that, I went to the cinema with my brother.", uz: "Dam olish kunlari o‘tgan: After that, I went to the cinema with my brother." },
+        },
+      },
+      {
+        t: "ex",
+        ex: {
+          id: "a2-weekend-speak-e13", kind: "fix", instr: FIX,
+          sentence: "On Sunday I visit my relatives in Chirchiq.", at: 3, answer: ["visited", "saw"],
+          hint: { en: "Last Sunday is in the past.", ru: "Прошлое воскресенье — это прошлое.", uz: "O‘tgan yakshanba — o‘tgan vaqt." },
+          why: { en: "visit → visited (with /ɪd/): On Sunday I visited my relatives in Chirchiq.", ru: "visit → visited (с /ɪd/): On Sunday I visited my relatives in Chirchiq.", uz: "visit → visited (/ɪd/ bilan): On Sunday I visited my relatives in Chirchiq." },
+        },
+      },
+      {
+        t: "ex",
+        ex: {
+          id: "a2-weekend-speak-e14", kind: "multi",
+          instr: { en: "Choose all the friendly, correct reactions.", ru: "Выберите все дружелюбные и правильные реакции.", uz: "Barcha samimiy va to‘g‘ri munosabatlarni tanlang." },
+          prompt: "Your friend says: “I climbed Big Chimgan on Saturday!” What can you say?",
+          options: ["Really? That sounds amazing!", "Wow, well done!", "That sounds funny.", "Poor you!", "How long did it take?"], answer: [0, 1, 4],
+          hint: { en: "It is good news. A question also shows interest.", ru: "Это хорошая новость. Вопрос тоже показывает интерес.", uz: "Bu yaxshi xabar. Savol ham qiziqish bildiradi." },
+          why: { en: "Amazing! / Well done! are good reactions, and a follow-up question keeps the talk going. Funny = it makes you laugh; Poor you is for bad news.", ru: "Amazing! / Well done! — хорошие реакции, а уточняющий вопрос поддерживает разговор. Funny — смешной; Poor you — для плохих новостей.", uz: "Amazing! / Well done! — yaxshi munosabat, qo‘shimcha savol esa suhbatni davom ettiradi. Funny — kulgili; Poor you — yomon xabar uchun." },
+        },
+      },
+      {
+        t: "ex",
+        ex: {
+          id: "a2-weekend-speak-e15", kind: "listen", instr: LISTEN,
+          say: "How was your weekend, Tom? — Not great, actually. I was ill, so I stayed in bed.",
+          prompt: "What is the best reaction to Tom?",
+          options: ["Oh no! I'm sorry to hear that.", "Lucky you!", "That sounds fun!"], answer: 0,
+          wrong: {
+            1: { en: "Lucky you is for good news.", ru: "Lucky you — для хороших новостей.", uz: "Lucky you — yaxshi xabar uchun." },
+            2: { en: "Being ill is not fun!", ru: "Болеть — это совсем не весело!", uz: "Kasal bo‘lish umuman maroqli emas!" },
+          },
+          hint: { en: "Is Tom's news good or bad?", ru: "У Тома хорошая или плохая новость?", uz: "Tomning xabari yaxshimi yoki yomonmi?" },
+          why: { en: "Tom was ill — bad news. React with Oh no! I'm sorry to hear that.", ru: "Том болел — плохая новость. Реагируем: Oh no! I'm sorry to hear that.", uz: "Tom kasal bo‘lgan — yomon xabar. Munosabat: Oh no! I'm sorry to hear that." },
+        },
+      },
+      {
+        t: "ex",
+        ex: {
+          id: "a2-weekend-speak-e16", kind: "dict", instr: DICT,
+          say: "Then we went for a walk in the park.",
+          answer: ["Then we went for a walk in the park."],
+          hint: { en: "go for a walk → went for a walk.", ru: "Пойти погулять: go for a walk → went for a walk.", uz: "Sayrga chiqmoq: go for a walk → went for a walk." },
+          why: { en: "Then we went for a walk in the park. — Then starts the next event.", ru: "Then we went for a walk in the park. — Then вводит следующее событие.", uz: "Then we went for a walk in the park. — Then keyingi voqeani boshlaydi." },
+        },
+      },
+      {
+        t: "speak", mode: "shadow",
+        prompt: {
+          en: "Listen and repeat Madina's sentences. Copy the pauses after First, Then, After that and Finally.",
+          ru: "Послушайте и повторите фразы Мадины. Повторяйте паузы после First, Then, After that и Finally.",
+          uz: "Madinaning gaplarini tinglang va takrorlang. First, Then, After that va Finally dan keyingi to‘xtamlarni takrorlang.",
+        },
+        lines: [
+          { voice: "f", text: "My weekend was busy, but really fun.", tr: { ru: "Мои выходные были насыщенными, но очень весёлыми.", uz: "Dam olish kunlarim band, lekin juda maroqli o‘tdi." } },
+          { voice: "f", text: "First, I had a big breakfast with my family.", tr: { ru: "Сначала я плотно позавтракала с семьёй.", uz: "Avval oilam bilan to‘yib nonushta qildim." } },
+          { voice: "f", text: "Then I helped my mum tidy up the flat.", tr: { ru: "Потом я помогла маме прибраться в квартире.", uz: "Keyin oyimga uyni yig‘ishtirishga yordam berdim." } },
+          { voice: "f", text: "After that, I went for a walk with Olga.", tr: { ru: "После этого я пошла гулять с Ольгой.", uz: "Shundan keyin Olga bilan sayr qildim." } },
+          { voice: "f", text: "Finally, I went to bed early. I was exhausted, but happy!", tr: { ru: "Наконец, я рано легла спать. Я была без сил, но счастлива!", uz: "Nihoyat, erta yotdim. Juda charchagan, lekin baxtli edim!" } },
+        ],
+      },
+      {
+        t: "speak", mode: "role",
+        prompt: {
+          en: "Role-play: you are Sara. Read Sara's lines aloud and react to Aziz with feeling. Then do it again and talk about YOUR real weekend for one or two minutes.",
+          ru: "Ролевая игра: вы — Сара. Прочитайте реплики Сары вслух и эмоционально реагируйте на слова Азиза. Затем повторите и расскажите о СВОИХ настоящих выходных в течение одной-двух минут.",
+          uz: "Rolli o‘yin: siz — Sarasiz. Saraning gaplarini ovoz chiqarib o‘qing va Azizga hissiyot bilan munosabat bildiring. Keyin yana bir bor bajaring va O‘Z haqiqiy dam olish kunlaringiz haqida bir-ikki daqiqa gapiring.",
+        },
+        lines: [
+          { who: "Aziz", voice: "m", text: "Hi, Sara! How was your weekend?", tr: { ru: "Привет, Сара! Как прошли выходные?", uz: "Salom, Sara! Dam olish kunlaring qanday o‘tdi?" } },
+          { who: "Sara", voice: "f", text: "It was great, thanks! I went to Samarkand with my family.", tr: { ru: "Отлично, спасибо! Я ездила в Самарканд с семьёй.", uz: "Zo‘r, rahmat! Oilam bilan Samarqandga bordim." } },
+          { who: "Aziz", voice: "m", text: "Really? That sounds amazing! What did you do there?", tr: { ru: "Правда? Звучит потрясающе! Что вы там делали?", uz: "Rostdanmi? Ajoyib-ku! U yerda nima qildingiz?" } },
+          { who: "Sara", voice: "f", text: "First, we visited the Registan. Then we had lunch in a little café near Siab Bazaar.", tr: { ru: "Сначала мы посетили Регистан. Потом пообедали в маленьком кафе возле Сиабского базара.", uz: "Avval Registonni ziyorat qildik. Keyin Siyob bozori yonidagi kichkina kafeda tushlik qildik." } },
+          { who: "Aziz", voice: "m", text: "Lucky you! Did you buy anything?", tr: { ru: "Везёт тебе! Купила что-нибудь?", uz: "Baxtingni qara! Biror narsa oldingmi?" } },
+          { who: "Sara", voice: "f", text: "Yes, I did. I bought some bread and a beautiful scarf. And you? Did you do anything special?", tr: { ru: "Да. Я купила хлеб и красивый платок. А ты? Делал что-нибудь особенное?", uz: "Ha. Non va chiroyli ro‘mol sotib oldim. Sen-chi? Biror maxsus ish qildingmi?" } },
+          { who: "Aziz", voice: "m", text: "Not really. I stayed at home and tidied up. It was boring!", tr: { ru: "Не особо. Сидел дома и прибирался. Было скучно!", uz: "Unchalik emas. Uyda qolib, yig‘ishtirdim. Zerikarli bo‘ldi!" } },
+          { who: "Sara", voice: "f", text: "Oh well. Maybe next weekend we can all go for a picnic!", tr: { ru: "Ну ничего. Может, в следующие выходные мы все вместе устроим пикник!", uz: "Mayli. Balki keyingi dam olish kunlari hammamiz piknikka borarmiz!" } },
+        ],
+      },
+      {
+        t: "write", min: 50,
+        prompt: {
+          en: "Prepare your talk: write about your last weekend (50–80 words). Use First, Then, After that and Finally, at least six past verbs, and finish with how you felt. Then say it aloud without reading.",
+          ru: "Подготовьте рассказ: напишите о своих прошедших выходных (50–80 слов). Используйте First, Then, After that и Finally, минимум шесть глаголов в прошедшем времени и закончите тем, что вы чувствовали. Затем расскажите это вслух, не читая.",
+          uz: "Hikoyangizni tayyorlang: o‘tgan dam olish kunlaringiz haqida yozing (50–80 so‘z). First, Then, After that va Finally, kamida oltita o‘tgan zamon fe’lini ishlating va oxirida nimani his qilganingizni ayting. Keyin uni o‘qimasdan ovoz chiqarib aytib bering.",
+        },
+        tips: [
+          { en: "One sentence about the whole weekend first: My weekend was quiet / busy / great.", ru: "Сначала одна фраза обо всех выходных: My weekend was quiet / busy / great.", uz: "Avval butun dam olish kunlari haqida bitta gap: My weekend was quiet / busy / great." },
+          { en: "Add who and where: with my cousin, in the park.", ru: "Добавьте, с кем и где: with my cousin, in the park.", uz: "Kim bilan va qayerda ekanini qo‘shing: with my cousin, in the park." },
+          { en: "Then make 4–5 key words and practise speaking from them.", ru: "Потом выпишите 4–5 ключевых слов и потренируйтесь говорить по ним.", uz: "Keyin 4–5 kalit so‘z yozib oling va ularga qarab gapirishni mashq qiling." },
+        ],
+        model: "My weekend was quiet, but nice. On Saturday I slept in until nine. First, I had breakfast with my parents. Then I helped my father in the garden. After that, I hung out with my friends at the shopping centre, and we watched a funny film. On Sunday my aunt came to visit us and brought a big cake. Finally, I did my homework and went to bed early. I felt relaxed and happy.",
+        modelTr: {
+          ru: "Мои выходные прошли спокойно, но приятно. В субботу я спал до девяти. Сначала я позавтракал с родителями. Потом помог папе в саду. После этого я проводил время с друзьями в торговом центре, и мы посмотрели смешной фильм. В воскресенье к нам приехала тётя и привезла большой торт. Наконец, я сделал уроки и рано лёг спать. Я чувствовал себя отдохнувшим и счастливым.",
+          uz: "Dam olish kunlarim tinch, lekin yoqimli o‘tdi. Shanba kuni soat to‘qqizgacha uxladim. Avval ota-onam bilan nonushta qildim. Keyin dadamga bog‘da yordam berdim. Shundan keyin do‘stlarim bilan savdo markazida vaqt o‘tkazdim va kulgili film ko‘rdik. Yakshanba kuni xolam bizni yo‘qlab keldi va katta tort olib keldi. Nihoyat, uy vazifamni qildim va erta yotdim. O‘zimni yengil va baxtli his qildim.",
+        },
+      },
+    ],
+    quiz: [
+      {
+        id: "a2-weekend-speak-q1", kind: "mc", instr: CHOOSE,
+        prompt: "How was your weekend? — ___",
+        options: ["It was great, thanks!", "It is great, thanks!", "Yes, I did."], answer: 0,
+        hint: { en: "The weekend is finished. And this is not a yes/no question.", ru: "Выходные уже прошли. И это не общий вопрос.", uz: "Dam olish kunlari o‘tgan. Bu umumiy savol ham emas." },
+        why: { en: "How was…? → It was great. Yes, I did answers a Did…? question.", ru: "How was…? → It was great. Yes, I did — ответ на вопрос Did…?", uz: "How was…? → It was great. Yes, I did — Did…? savoliga javob." },
+      },
+      {
+        id: "a2-weekend-speak-q2", kind: "mc",
+        instr: { en: "Choose the best reaction.", ru: "Выберите лучшую реакцию.", uz: "Eng mos munosabatni tanlang." },
+        prompt: "“Our team won the football match on Sunday!”",
+        options: ["Wow, well done! That's great!", "Oh no! Poor you.", "That sounds boring."], answer: 0,
+        hint: { en: "Good news!", ru: "Хорошая новость!", uz: "Yaxshi xabar!" },
+        why: { en: "A win is good news: Well done! That's great!", ru: "Победа — хорошая новость: Well done! That's great!", uz: "G‘alaba — yaxshi xabar: Well done! That's great!" },
+      },
+      {
+        id: "a2-weekend-speak-q3", kind: "fill",
+        instr: { en: "Write one word.", ru: "Впишите одно слово.", uz: "Bitta so‘z yozing." },
+        prompt: "First, I cleaned my room. After ___, I went shopping.",
+        answer: ["that"],
+        tr: { ru: "Сначала я убрал комнату. После этого пошёл по магазинам.", uz: "Avval xonamni yig‘ishtirdim. Shundan keyin xarid qilgani bordim." },
+        hint: { en: "After ___ = next.", ru: "After ___ = после этого.", uz: "After ___ = shundan keyin." },
+        why: { en: "After that = next. After alone is not enough.", ru: "After that = после этого. Одного After недостаточно.", uz: "After that = shundan keyin. Yolg‘iz After yetarli emas." },
+      },
+      {
+        id: "a2-weekend-speak-q4", kind: "fix", instr: FIX,
+        sentence: "Did you went anywhere nice?", at: 2, answer: ["go"],
+        hint: { en: "Did + base verb.", ru: "Did + начальная форма.", uz: "Did + boshlang‘ich shakl." },
+        why: { en: "Did you go anywhere nice? — go, not went, after did.", ru: "Did you go anywhere nice? — после did go, а не went.", uz: "Did you go anywhere nice? — did dan keyin went emas, go." },
+      },
+      {
+        id: "a2-weekend-speak-q5", kind: "order", instr: ORDER_Q,
+        words: ["How", "was", "your", "weekend?"], extra: ["you"],
+        tr: { ru: "Как прошли твои выходные?", uz: "Dam olish kunlaring qanday o‘tdi?" },
+        hint: { en: "How + was + your + …? One word is extra.", ru: "How + was + your + …? Одно слово лишнее.", uz: "How + was + your + …? Bitta so‘z ortiqcha." },
+        why: { en: "How was your weekend? — your (not you) before a noun.", ru: "How was your weekend? — перед существительным your (а не you).", uz: "How was your weekend? — ot oldidan your (you emas)." },
       },
     ],
   },
