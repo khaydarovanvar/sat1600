@@ -64,6 +64,7 @@ create table if not exists public.mock_attempts (
   answers     jsonb not null default '{}'::jsonb,  -- {qid: {"a": int|text, "s": stage, "c": bool?}}
   stage_started_at timestamptz,
   stage_ends_at    timestamptz,
+  paused_left interval,                            -- Exam Mode time left when the student chose Save & exit
   result      jsonb,
   created_at  timestamptz not null default now(),
   completed_at timestamptz
@@ -243,6 +244,11 @@ begin
     return jsonb_build_object('id', a.id, 'status', a.status, 'mode', a.mode,
                               'test', a.test_id, 'result', a.result);
   end if;
+  -- coming back after Save & exit: the clock starts again with the time that was left
+  if a.paused_left is not null then
+    update mock_attempts set stage_ends_at = now() + a.paused_left, paused_left = null
+     where id = a.id returning * into a;
+  end if;
   sg := a.stages -> a.stage;
   saved := coalesce((select jsonb_object_agg(k, (v -> 'a'))
                        from jsonb_each(a.answers) e(k, v)
@@ -331,6 +337,10 @@ begin
     if public.bank_mark(q, a.answers -> q.id -> 'a') then correct := correct + 1; end if;
   end loop;
   frac := correct::numeric / greatest(total, 1);
+  -- time used on this module (Exam Mode: its minutes minus what was left, so paused time is not counted)
+  a.stages := jsonb_set(a.stages, array[a.stage::text, 'secs'], to_jsonb(greatest(0, case when a.mode = 'exam'
+    then ((sg ->> 'minutes')::int * 60 - extract(epoch from (a.stage_ends_at - now())))::int
+    else extract(epoch from (now() - a.stage_started_at))::int end)));
 
   -- if this was a routing module, fill in the matching module-2 stage
   if (sg ->> 'module')::int = 1 then
@@ -382,6 +392,21 @@ begin
                             'test', a.test_id, 'result', res);
 end $$;
 
+-- Save & exit in Exam Mode: keep the time that is left until the student comes back
+create or replace function public.mock_pause(p_attempt uuid) returns jsonb
+language plpgsql volatile security definer set search_path = public as $$
+declare uid uuid := auth.uid(); a record;
+begin
+  if uid is null then raise exception 'signin'; end if;
+  select * into a from mock_attempts where id = p_attempt and user_id = uid for update;
+  if not found then raise exception 'not_found'; end if;
+  if a.status <> 'in_progress' then raise exception 'closed'; end if;
+  if a.mode = 'exam' and a.paused_left is null and a.stage_ends_at > now() then
+    update mock_attempts set paused_left = a.stage_ends_at - now() where id = a.id;
+  end if;
+  return jsonb_build_object('ok', true);
+end $$;
+
 -- give up an attempt
 create or replace function public.mock_abandon(p_attempt uuid) returns jsonb
 language plpgsql volatile security definer set search_path = public as $$
@@ -405,9 +430,11 @@ begin
   if a.status <> 'completed' then raise exception 'closed'; end if;
   return jsonb_build_object(
     'id', a.id, 'test', a.test_id, 'mode', a.mode, 'result', a.result,
+    'title', (select title from bank_tests where id = a.test_id),
     'completed', a.completed_at,
     'stages', (select jsonb_agg(jsonb_build_object(
         'sec', s ->> 'sec', 'module', (s ->> 'module')::int, 'variant', s ->> 'variant',
+        'minutes', (s ->> 'minutes')::int, 'secs', (s ->> 'secs')::int,
         'questions', (select jsonb_agg(jsonb_build_object(
             'id', q.id, 'qtype', q.qtype, 'domain', q.domain, 'skill', q.skill,
             'difficulty', q.difficulty, 'stimulus', q.stimulus, 'stem', q.stem,
@@ -428,6 +455,7 @@ grant execute on function public.mock_save(uuid, jsonb) to authenticated;
 grant execute on function public.mock_check(uuid, text, jsonb) to authenticated;
 grant execute on function public.mock_next(uuid, jsonb) to authenticated;
 grant execute on function public.mock_abandon(uuid) to authenticated;
+grant execute on function public.mock_pause(uuid) to authenticated;
 grant execute on function public.mock_review(uuid) to authenticated;
 
 -- ---------- admin functions (existing roles; content staff manage the bank) ----------

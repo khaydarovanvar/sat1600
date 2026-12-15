@@ -28,12 +28,12 @@ export function tidy(s: string) {
     .trim();
 }
 
-export async function askTutor(o: { q: Question; message: string; history: Turn[]; lang: Lang; revealed: boolean; picked?: number }): Promise<{ text: string } | { fail: AiFail }> {
+export async function askTutor(o: { q: Question; message: string; history: Turn[]; lang: Lang; revealed: boolean; picked?: number; answerText?: string }): Promise<{ text: string } | { fail: AiFail }> {
   if (!aiOn || !sb) return { fail: "busy" };
   if (!cloudState().session) return { fail: "signin" };
   const { q } = o;
   const body = {
-    q: { id: q.id, sub: q.sub, stem: q.stem, passage: q.passage, choices: q.choices, answer: q.answer, steps: q.steps, whyWrong: q.whyWrong },
+    q: { id: q.id, sub: q.sub, stem: q.stem, passage: q.passage, choices: q.choices, answer: q.answer, answerText: o.answerText, steps: q.steps, whyWrong: q.whyWrong },
     message: o.message.slice(0, 1000), history: o.history, lang: o.lang, revealed: o.revealed, picked: o.picked,
   };
   try {
