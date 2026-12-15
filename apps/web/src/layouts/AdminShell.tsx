@@ -151,11 +151,11 @@ export function AdminShell() {
           <b className="font-display text-lg max-sm:hidden">SAT1600</b>
           <span className="rounded-md bg-white/15 px-2 py-0.5 text-xs font-bold uppercase tracking-wide max-sm:hidden">{t("adm_admin")}</span>
         </Link>
-        <div className="ml-auto flex items-center gap-2">
+        <div className="ml-auto flex min-w-0 items-center gap-2 max-sm:gap-1">
           <ShieldCheck className="size-4 text-white/80 max-md:hidden" aria-hidden />
           {canPreview
             ? <Select value={a.role} onValueChange={(v) => setRole(v as AdminRole)}>
-                <SelectTrigger className="h-9 w-44 border-white/25 bg-white/10 text-white max-sm:w-36" aria-label={t("adm_view_as")}><SelectValue /></SelectTrigger>
+                <SelectTrigger className="h-9 w-44 border-white/25 bg-white/10 text-white max-sm:w-32" aria-label={t("adm_view_as")}><SelectValue /></SelectTrigger>
                 <SelectContent>{ROLES.map((r) => <SelectItem key={r} value={r}>{t("adm_r_" + r)}</SelectItem>)}</SelectContent>
               </Select>
             : <span className="rounded-lg bg-white/10 px-3 py-1.5 text-sm font-semibold">{t("adm_r_" + a.role)}</span>}
