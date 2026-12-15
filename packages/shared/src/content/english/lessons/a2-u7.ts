@@ -980,10 +980,10 @@ export const LESSONS: ELesson[] = [
       {
         t: "ex", ex: {
           id: "a2-time-clauses-e11", kind: "order", instr: ORDER,
-          words: ["I'll", "call", "you", "as", "soon", "as", "I", "arrive."],
+          words: ["As", "soon", "as", "I", "arrive,", "I'll", "call", "you."],
           tr: { ru: "Я позвоню тебе, как только приеду.", uz: "Yetib borishim bilanoq senga qo‘ng‘iroq qilaman." },
-          hint: { en: "Start with I'll call you…", ru: "Начните с I'll call you…", uz: "I'll call you… bilan boshlang." },
-          why: { en: "will in the main part, present after as soon as: I'll call you as soon as I arrive.", ru: "will в главной части, настоящее после as soon as: I'll call you as soon as I arrive.", uz: "Bosh qismda will, as soon as dan keyin hozirgi zamon: I'll call you as soon as I arrive." },
+          hint: { en: "Start with As soon as… The comma ends the time part.", ru: "Начните с As soon as… Запятая закрывает часть со словом времени.", uz: "As soon as… bilan boshlang. Vergul vaqt qismini yakunlaydi." },
+          why: { en: "Present after as soon as, will in the main part: As soon as I arrive, I'll call you.", ru: "Настоящее время после as soon as, will в главной части: As soon as I arrive, I'll call you.", uz: "as soon as dan keyin hozirgi zamon, bosh qismda will: As soon as I arrive, I'll call you." },
         },
       },
       {
