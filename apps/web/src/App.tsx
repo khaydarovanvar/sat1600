@@ -14,6 +14,8 @@ import { DiagnosticIntro, ExamDatePage, RoutinePage, TargetPage } from "@/pages/
 
 const DiagnosticTest = lazy(() => import("@/pages/onboarding/DiagnosticTest"));
 const Results = lazy(() => import("@/pages/app/Results"));
+const LcGallery = lazy(() => import("@/pages/lc/Gallery"));
+const LcScreen = lazy(() => import("@/pages/lc/Gallery").then((m) => ({ default: m.LcScreen })));
 const Dashboard = lazy(() => import("@/pages/app/Dashboard"));
 const Leaderboard = lazy(() => import("@/pages/game/Leaderboard"));
 const ConnectHome = lazy(() => import("@/pages/connect/ConnectHome"));
@@ -185,6 +187,8 @@ const router = createHashRouter([
         element: <AppShell />,
         children: [
           { path: "/results", element: <Results /> },
+          { path: "/lc-design", element: <AdminGate><LcGallery /></AdminGate> },
+          { path: "/lc-design/:id", element: <AdminGate><LcScreen /></AdminGate> },
           { path: "/dashboard", element: <Dashboard /> },
           { path: "/learn", element: <Learn /> },
           { path: "/learn/:sub", element: <Course /> },
@@ -287,6 +291,8 @@ const router = createHashRouter([
         element: <AdminGate><AdminShell /></AdminGate>,
         children: [
           { path: "/admin", element: <AdminDashboard /> },
+          { path: "/admin/lc-design", element: <LcGallery /> },
+          { path: "/admin/lc-design/:id", element: <LcScreen /> },
           { path: "/admin/students", element: <AdminStudents /> },
           { path: "/admin/questions", element: <AdminQuestions /> },
           { path: "/admin/bank", element: <AdminBank /> },

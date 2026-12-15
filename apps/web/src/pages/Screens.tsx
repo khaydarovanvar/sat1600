@@ -34,6 +34,7 @@ export const SCREENS: [string, string, string][] = [
   ["W-A19", "Notification Management", "/admin/notifications"], ["W-A20", "AI Tutor Configuration", "/admin/ai-tutor"], ["W-A21", "Desmos Settings", "/admin/desmos"],
   ["W-A22", "Platform Settings", "/admin/settings"], ["W-A23", "System & Maintenance", "/admin/system"],
   ["W-A24", "Integrations", "/admin/integrations"], ["AI-A01", "Exam Blueprint Builder", "/admin/blueprints"], ["AI-A02", "Mock Test Assembly", "/admin/assembly"],
+  ["LC", "Learning Center design gallery (41 screens)", "/lc-design"], ["LC-A", "Learning Center admin designs", "/admin/lc-design"],
   ["AI-A03", "AI Tutor Configuration", "/admin/ai-tutor"], ["AI-A04", "AI Output QA Queue", "/admin/ai-qa"],
   ["AI-A05", "Mistake Taxonomy & Skill Map", "/admin/taxonomy"], ["AI-A06", "Similar-Question Review", "/admin/similar"],
   ["AI-A07", "AI Usage & Cost Dashboard", "/admin/ai-usage"], ["AI-A08", "Exam Integrity & Audit", "/admin/integrity"],
