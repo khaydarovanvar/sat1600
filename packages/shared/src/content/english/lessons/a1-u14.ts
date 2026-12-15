@@ -1136,5 +1136,368 @@ export const LESSONS: ELesson[] = [
       },
     ],
   },
+  {
+    id: "a1-my-day-write", level: "a1", unit: "a1-u14", title: "Writing: my day and my family",
+    mins: 25, skills: ["writing", "reading", "grammar"],
+    goal: {
+      en: "You will be able to write a longer text (70–90 words) about your family and your day, in paragraphs, with first, then, after that, finally and with and, but, because.",
+      ru: "Вы сможете написать более длинный текст (70–90 слов) о своей семье и своём дне — по абзацам, со словами first, then, after that, finally и and, but, because.",
+      uz: "Siz oilangiz va kuningiz haqida uzunroq matn (70–90 so‘z) yoza olasiz — xatboshilarga bo‘lib, first, then, after that, finally hamda and, but, because so‘zlari bilan.",
+    },
+    blocks: [
+      {
+        t: "explain",
+        head: { en: "First, then, after that, finally", ru: "First, then, after that, finally", uz: "First, then, after that, finally" },
+        body: {
+          en: "When you write about your day, sequence words show the order of your actions. First = the first action. Then and After that = the next action. Finally = the last action. Put them at the start of a sentence. Write a comma after First, After that and Finally; after Then the comma is not needed. Don’t use a sequence word in every sentence — two or three in a paragraph is enough. Be careful: Finally is not the same as At last. At last means “after a long, long wait” (I waited two hours. At last the bus came!).",
+          ru: "Когда вы пишете о своём дне, слова-связки показывают порядок действий. First — первое действие. Then и After that — следующее. Finally — последнее. Ставьте их в начале предложения. После First, After that и Finally пишут запятую; после Then она не обязательна. Не ставьте такое слово в каждое предложение — двух-трёх на абзац достаточно. Осторожно: Finally — не то же самое, что At last. At last значит «наконец-то, после долгого ожидания» (I waited two hours. At last the bus came!).",
+          uz: "Kuningiz haqida yozganda bog‘lovchi so‘zlar harakatlar tartibini ko‘rsatadi. First — birinchi harakat. Then va After that — keyingi harakat. Finally — oxirgi harakat. Ularni gap boshiga qo‘ying. First, After that va Finally dan keyin vergul qo‘yiladi; Then dan keyin shart emas. Bunday so‘zni har bir gapga qo‘ymang — bir xatboshida ikki-uchta yetarli. Ehtiyot bo‘ling: Finally va At last bir xil emas. At last “uzoq kutishdan keyin, nihoyat” degani (I waited two hours. At last the bus came!).",
+        },
+        rules: [
+          { en: "First, … → Then … → After that, … → Finally, …", ru: "First, … → Then … → After that, … → Finally, …", uz: "First, … → Then … → After that, … → Finally, …" },
+          { en: "Finally = the last thing in a list. At last = after a long wait.", ru: "Finally — последнее в списке. At last — наконец-то, после долгого ожидания.", uz: "Finally — ro‘yxatdagi oxirgi narsa. At last — uzoq kutishdan keyin, nihoyat." },
+          { en: "Not in every sentence: two or three sequence words per paragraph.", ru: "Не в каждом предложении: два-три слова-связки на абзац.", uz: "Har bir gapda emas: bir xatboshiga ikki-uchta bog‘lovchi so‘z." },
+        ],
+        pattern: "First, I get up. Then I have breakfast. After that, I go to school. Finally, I come home.",
+      },
+      {
+        t: "explain",
+        head: { en: "and, but, because — and paragraphs", ru: "and, but, because — и абзацы", uz: "and, but, because — va xatboshilar" },
+        body: {
+          en: "Join short sentences to make your writing better. and adds a similar idea: My father is a driver and my mother is a teacher. but shows a different or opposite idea: I like school, but I don’t like Mondays. because gives a reason (it answers Why?): I go to bed early because I get up at six. Don’t write a sentence with only because: “Because I am tired.” is not a full sentence. Then organise your text in paragraphs. Paragraph 1: you and your family. Paragraph 2: your day (morning → afternoon). Paragraph 3: your evening and a feeling (I love…, I like… because…). Start each paragraph on a new line.",
+          ru: "Соединяйте короткие предложения — текст станет лучше. and добавляет похожую мысль: My father is a driver and my mother is a teacher. but показывает другую или противоположную мысль: I like school, but I don’t like Mondays. because называет причину (отвечает на вопрос Why?): I go to bed early because I get up at six. Не пишите предложение только с because: «Because I am tired.» — неполное предложение. Затем разделите текст на абзацы. Абзац 1: вы и ваша семья. Абзац 2: ваш день (утро → день). Абзац 3: вечер и ваши чувства (I love…, I like… because…). Каждый абзац — с новой строки.",
+          uz: "Qisqa gaplarni bog‘lang — matningiz yaxshiroq bo‘ladi. and o‘xshash fikr qo‘shadi: My father is a driver and my mother is a teacher. but boshqa yoki qarama-qarshi fikrni ko‘rsatadi: I like school, but I don’t like Mondays. because sababni bildiradi (Why? savoliga javob): I go to bed early because I get up at six. Faqat because bilan gap yozmang: “Because I am tired.” — to‘liq gap emas. Keyin matnni xatboshilarga bo‘ling. 1-xatbosh: siz va oilangiz. 2-xatbosh: kuningiz (ertalab → tushdan keyin). 3-xatbosh: kechqurun va his-tuyg‘ularingiz (I love…, I like… because…). Har bir xatbosh yangi qatordan boshlanadi.",
+        },
+        rules: [
+          { en: "and = plus · but = a different idea · because = the reason (Why?).", ru: "and — «и», добавление · but — «но», другая мысль · because — «потому что», причина.", uz: "and — “va”, qo‘shish · but — “lekin”, boshqa fikr · because — “chunki”, sabab." },
+          { en: "Because needs two parts: I’m happy because it’s Friday.", ru: "С because нужны две части: I’m happy because it’s Friday.", uz: "because bilan ikki qism kerak: I’m happy because it’s Friday." },
+          { en: "Say “There are five people in my family”, not “My family is consist of…”.", ru: "Говорите «There are five people in my family», а не «My family is consist of…».", uz: "“There are five people in my family” deng, “My family is consist of…” emas." },
+          { en: "Plan: ¶1 family → ¶2 my day → ¶3 evening + feeling.", ru: "План: ¶1 семья → ¶2 мой день → ¶3 вечер + чувства.", uz: "Reja: ¶1 oila → ¶2 kunim → ¶3 kechqurun + his-tuyg‘u." },
+        ],
+        pattern: "idea + and / but / because + idea",
+      },
+      {
+        t: "examples",
+        items: [
+          { en: "There are four people in my family.", tr: { ru: "В моей семье четыре человека.", uz: "Oilamizda to‘rt kishi bor." }, hl: "There are four people" },
+          { en: "My father is a driver and my mother is a nurse.", tr: { ru: "Мой папа водитель, а мама медсестра.", uz: "Dadam haydovchi, oyim esa hamshira." }, hl: "and" },
+          { en: "I've got an older brother, but I haven't got a sister.", tr: { ru: "У меня есть старший брат, но нет сестры.", uz: "Mening akam bor, lekin opam yo‘q." }, hl: "but" },
+          {
+            en: "First, I wash my face and get dressed.", tr: { ru: "Сначала я умываюсь и одеваюсь.", uz: "Avval yuzimni yuvaman va kiyinaman." }, hl: "First,",
+            note: { en: "Comma after First.", ru: "После First — запятая.", uz: "First dan keyin vergul." },
+          },
+          { en: "Then I have breakfast with my family.", tr: { ru: "Потом я завтракаю с семьёй.", uz: "Keyin oilam bilan nonushta qilaman." }, hl: "Then" },
+          { en: "After that, I take the bus to school.", tr: { ru: "После этого я еду в школу на автобусе.", uz: "Shundan keyin avtobusda maktabga boraman." }, hl: "After that," },
+          {
+            en: "Finally, I go to bed at ten.", tr: { ru: "И наконец, в десять я ложусь спать.", uz: "Va nihoyat, soat o‘nda uxlashga yotaman." }, hl: "Finally,",
+            note: { en: "The last action of the day — Finally, not At last.", ru: "Последнее действие дня — Finally, а не At last.", uz: "Kunning oxirgi harakati — At last emas, Finally." },
+          },
+          { en: "I like Sundays because I can sleep late.", tr: { ru: "Я люблю воскресенья, потому что можно поспать подольше.", uz: "Yakshanbani yaxshi ko‘raman, chunki kech turishim mumkin." }, hl: "because" },
+          { en: "My grandmother lives with us and she cooks delicious plov.", tr: { ru: "Бабушка живёт с нами и готовит вкусный плов.", uz: "Buvim biz bilan yashaydi va mazali palov pishiradi." }, hl: "lives with us" },
+          { en: "In the evening we have dinner together.", tr: { ru: "Вечером мы ужинаем вместе.", uz: "Kechqurun birga kechki ovqat qilamiz." }, hl: "together" },
+          { en: "I'm always tired on Mondays because I've got seven lessons.", tr: { ru: "По понедельникам я всегда устаю, потому что у меня семь уроков.", uz: "Dushanba kunlari doim charchayman, chunki yettita darsim bor." }, hl: "because I've got seven lessons" },
+        ],
+      },
+      {
+        t: "vocab",
+        words: [
+          { w: "first", ipa: "/fɜːst/", pos: "adverb", def: { en: "before all the other actions", ru: "раньше всех других действий", uz: "boshqa barcha harakatlardan oldin" }, tr: { ru: "сначала", uz: "avval" }, ex: "First, I make my bed.", exTr: { ru: "Сначала я заправляю кровать.", uz: "Avval o‘rnimni yig‘ishtiraman." } },
+          { w: "then", ipa: "/ðen/", pos: "adverb", def: { en: "next, after this", ru: "дальше, после этого", uz: "keyin, shundan so‘ng" }, tr: { ru: "потом", uz: "keyin" }, ex: "Then I brush my teeth.", exTr: { ru: "Потом я чищу зубы.", uz: "Keyin tishimni yuvaman." } },
+          { w: "after that", ipa: "/ˌɑːftə ˈðæt/", pos: "phrase", def: { en: "next, after the last thing", ru: "после этого, затем", uz: "shundan keyin" }, tr: { ru: "после этого", uz: "shundan keyin" }, ex: "After that, I walk to school.", exTr: { ru: "После этого я иду в школу пешком.", uz: "Shundan keyin maktabga piyoda boraman." } },
+          { w: "finally", ipa: "/ˈfaɪnəli/", pos: "adverb", def: { en: "as the last thing", ru: "в последнюю очередь, в конце", uz: "eng oxirida" }, tr: { ru: "в конце, наконец", uz: "nihoyat, oxirida" }, ex: "Finally, I read a book and go to sleep.", exTr: { ru: "В конце я читаю книгу и засыпаю.", uz: "Oxirida kitob o‘qiyman va uxlayman." } },
+          { w: "because", ipa: "/bɪˈkɒz/", pos: "conjunction", def: { en: "for this reason; it answers Why?", ru: "по этой причине; отвечает на вопрос Why?", uz: "shu sababli; Why? savoliga javob beradi" }, tr: { ru: "потому что", uz: "chunki" }, ex: "I'm happy because it's my birthday.", exTr: { ru: "Я рад, потому что у меня день рождения.", uz: "Xursandman, chunki bugun tug‘ilgan kunim." } },
+          { w: "but", ipa: "/bʌt/", pos: "conjunction", def: { en: "joins two different or opposite ideas", ru: "соединяет две разные или противоположные мысли", uz: "ikki xil yoki qarama-qarshi fikrni bog‘laydi" }, tr: { ru: "но", uz: "lekin" }, ex: "Our flat is small, but it's very cosy.", exTr: { ru: "Наша квартира маленькая, но очень уютная.", uz: "Kvartiramiz kichik, lekin juda shinam." } },
+          { w: "paragraph", ipa: "/ˈpærəɡrɑːf/", pos: "noun", def: { en: "a group of sentences about one idea, on a new line", ru: "группа предложений об одной мысли, с новой строки", uz: "bitta fikr haqidagi gaplar guruhi, yangi qatordan" }, tr: { ru: "абзац", uz: "xatbosh" }, ex: "Write three short paragraphs.", exTr: { ru: "Напишите три коротких абзаца.", uz: "Uchta qisqa xatbosh yozing." } },
+          { w: "routine", ipa: "/ruːˈtiːn/", pos: "noun", def: { en: "the things you do every day in the same order", ru: "то, что вы делаете каждый день в одном порядке", uz: "har kuni bir xil tartibda qiladigan ishlaringiz" }, tr: { ru: "распорядок дня", uz: "kun tartibi" }, ex: "My morning routine is very short.", exTr: { ru: "Мой утренний распорядок очень короткий.", uz: "Ertalabki kun tartibim juda qisqa." } },
+          { w: "older", ipa: "/ˈəʊldə/", pos: "adjective", def: { en: "born before you", ru: "родившийся раньше вас", uz: "sizdan oldin tug‘ilgan" }, tr: { ru: "старший", uz: "katta (aka, opa)" }, ex: "I've got an older sister.", exTr: { ru: "У меня есть старшая сестра.", uz: "Mening opam bor." } },
+          { w: "younger", ipa: "/ˈjʌŋɡə/", pos: "adjective", def: { en: "born after you", ru: "родившийся позже вас", uz: "sizdan keyin tug‘ilgan" }, tr: { ru: "младший", uz: "kichik (uka, singil)" }, ex: "My younger brother is six.", exTr: { ru: "Моему младшему брату шесть лет.", uz: "Ukam olti yoshda." } },
+          { w: "together", ipa: "/təˈɡeðə/", pos: "adverb", def: { en: "with each other", ru: "друг с другом, все вместе", uz: "bir-biri bilan, hammasi birga" }, tr: { ru: "вместе", uz: "birga" }, ex: "We watch films together.", exTr: { ru: "Мы смотрим фильмы вместе.", uz: "Biz birga film ko‘ramiz." } },
+          { w: "busy", ipa: "/ˈbɪzi/", pos: "adjective", def: { en: "with a lot to do", ru: "с большим количеством дел", uz: "ishi ko‘p" }, tr: { ru: "занятой", uz: "band" }, ex: "My mother is very busy on weekdays.", exTr: { ru: "Мама очень занята в будни.", uz: "Oyim ish kunlari juda band." } },
+        ],
+      },
+      {
+        t: "reading",
+        title: "My day and my family — by Aziz",
+        text: "My name is Aziz and I live in Tashkent with my family. There are five people in my family: my parents, my older sister Nilufar, my younger brother Bobur and me. My father is a driver and my mother is a teacher.\nOn weekdays I get up at half past six. First, I wash my face and get dressed. Then I have breakfast with my family. After that, I take the bus to school. Lessons start at eight and finish at two. Finally, I come home, have lunch and do my homework.\nIn the evening we have dinner together. My mother cooks, and Bobur and I wash the dishes. I like evenings because we talk and laugh a lot. I want to watch TV, but I usually go to bed at ten.",
+        tr: {
+          ru: "Меня зовут Азиз, я живу в Ташкенте со своей семьёй. В моей семье пять человек: родители, моя старшая сестра Нилуфар, мой младший брат Бобур и я. Мой папа — водитель, а мама — учительница. В будни я встаю в половине седьмого. Сначала я умываюсь и одеваюсь. Потом завтракаю с семьёй. После этого еду в школу на автобусе. Уроки начинаются в восемь и заканчиваются в два. В конце я прихожу домой, обедаю и делаю уроки. Вечером мы ужинаем вместе. Мама готовит, а мы с Бобуром моем посуду. Я люблю вечера, потому что мы много разговариваем и смеёмся. Мне хочется посмотреть телевизор, но обычно я ложусь спать в десять.",
+          uz: "Mening ismim Aziz, men oilam bilan Toshkentda yashayman. Oilamizda besh kishi bor: ota-onam, opam Nilufar, ukam Bobur va men. Dadam haydovchi, oyim esa o‘qituvchi. Ish kunlari soat olti yarimda turaman. Avval yuzimni yuvaman va kiyinaman. Keyin oilam bilan nonushta qilaman. Shundan keyin avtobusda maktabga boraman. Darslar soat sakkizda boshlanib, ikkida tugaydi. Oxirida uyga kelaman, tushlik qilaman va uy vazifamni bajaraman. Kechqurun birga kechki ovqat qilamiz. Oyim ovqat pishiradi, Bobur ikkalamiz idish yuvamiz. Kechqurunlarni yaxshi ko‘raman, chunki ko‘p gaplashamiz va kulamiz. Televizor ko‘rgim keladi, lekin odatda soat o‘nda uxlashga yotaman.",
+        },
+        note: {
+          en: "Three paragraphs: 1) family, 2) the day in order (First, Then, After that, Finally), 3) the evening and a feeling with because and but.",
+          ru: "Три абзаца: 1) семья, 2) день по порядку (First, Then, After that, Finally), 3) вечер и чувства с because и but.",
+          uz: "Uchta xatbosh: 1) oila, 2) kun tartib bilan (First, Then, After that, Finally), 3) kechqurun va his-tuyg‘ular, because va but bilan.",
+        },
+      },
+      {
+        t: "mistakes",
+        items: [
+          {
+            wrong: "My family is consist of five people.", right: "There are five people in my family.",
+            why: { en: "This is a translation of «Моя семья состоит из…» / «Oilam … dan iborat». The easy, natural English is There are five people in my family.", ru: "Это перевод фразы «Моя семья состоит из…». Простой и естественный английский вариант — There are five people in my family.", uz: "Bu “Oilam … dan iborat” ning tarjimasi. Oddiy va tabiiy inglizcha variant — There are five people in my family." },
+          },
+          {
+            wrong: "At last, I go to bed at ten.", right: "Finally, I go to bed at ten.",
+            why: { en: "At last = after a long wait (наконец-то / nihoyat, uzoq kutishdan keyin). For the last thing in your routine, use Finally.", ru: "At last — «наконец-то», после долгого ожидания. Для последнего действия в распорядке дня — Finally.", uz: "At last — “nihoyat”, uzoq kutishdan keyin. Kun tartibidagi oxirgi harakat uchun Finally ishlatiladi." },
+          },
+          {
+            wrong: "Because I am tired.", right: "I go to bed early because I am tired.",
+            why: { en: "because joins two ideas. A sentence with only the reason is not complete.", ru: "because соединяет две мысли. Предложение только с причиной — неполное.", uz: "because ikki fikrni bog‘laydi. Faqat sababdan iborat gap — to‘liq emas." },
+          },
+          {
+            wrong: "My sister she is a doctor.", right: "My sister is a doctor.",
+            why: { en: "Don’t repeat the subject: My sister = she. Use one or the other.", ru: "Не повторяйте подлежащее: My sister = she. Нужно что-то одно.", uz: "Egani takrorlamang: My sister = she. Faqat bittasi kerak." },
+          },
+          {
+            wrong: "I have got older sister.", right: "I have got an older sister.",
+            why: { en: "One person or thing → a / an. Before a vowel sound (older) use an.", ru: "Один человек или предмет → a / an. Перед гласным звуком (older) — an.", uz: "Bitta shaxs yoki narsa → a / an. Unli tovush oldidan (older) an ishlatiladi." },
+          },
+          {
+            wrong: "My younger brother go to school.", right: "My younger brother goes to school.",
+            why: { en: "In a long text it is easy to forget -s. Check every he / she / it verb at the end.", ru: "В длинном тексте легко забыть -s. В конце проверьте каждый глагол после he / she / it.", uz: "Uzun matnda -s ni unutish oson. Oxirida he / she / it dan keyingi har bir fe’lni tekshiring." },
+          },
+        ],
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-my-day-write-e1", kind: "mc", instr: CHOOSE,
+          prompt: "The last thing in your day: “___, I go to bed at ten.”",
+          options: ["Finally", "First", "At last"], answer: 0,
+          wrong: {
+            1: { en: "First is for the first action, not the last.", ru: "First — для первого действия, а не последнего.", uz: "First — birinchi harakat uchun, oxirgisi uchun emas." },
+            2: { en: "At last = after a long wait. In a routine, use Finally.", ru: "At last — «наконец-то» после долгого ожидания. В распорядке дня — Finally.", uz: "At last — uzoq kutishdan keyin “nihoyat”. Kun tartibida Finally." },
+          },
+          hint: { en: "The last action in a list.", ru: "Последнее действие в списке.", uz: "Ro‘yxatdagi oxirgi harakat." },
+          why: { en: "Finally introduces the last action: Finally, I go to bed at ten.", ru: "Finally вводит последнее действие: Finally, I go to bed at ten.", uz: "Finally oxirgi harakatni boshlaydi: Finally, I go to bed at ten." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-my-day-write-e2", kind: "match",
+          instr: { en: "Match the word with what it does in a text.", ru: "Соедините слово с его ролью в тексте.", uz: "So‘zni matndagi vazifasi bilan moslang." },
+          pairs: [
+            { en: "and", m: { en: "adds a similar idea", ru: "добавляет похожую мысль", uz: "o‘xshash fikr qo‘shadi" } },
+            { en: "but", m: { en: "shows a different idea", ru: "показывает другую, противоположную мысль", uz: "boshqa, qarama-qarshi fikrni ko‘rsatadi" } },
+            { en: "because", m: { en: "gives the reason", ru: "называет причину", uz: "sababni bildiradi" } },
+            { en: "First,", m: { en: "starts the list of actions", ru: "начинает список действий", uz: "harakatlar ro‘yxatini boshlaydi" } },
+            { en: "Finally,", m: { en: "shows the last action", ru: "показывает последнее действие", uz: "oxirgi harakatni ko‘rsatadi" } },
+          ],
+          hint: { en: "Think: plus, different, why?, start, end.", ru: "Подумайте: плюс, другое, почему?, начало, конец.", uz: "O‘ylang: qo‘shish, boshqa, nega?, boshlanish, oxir." },
+          why: { en: "and = plus · but = different · because = why · First = start · Finally = end.", ru: "and — плюс · but — другое · because — почему · First — начало · Finally — конец.", uz: "and — qo‘shish · but — boshqa · because — nega · First — boshlanish · Finally — oxir." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-my-day-write-e3", kind: "fill",
+          instr: { en: "Write and, but or because.", ru: "Впишите and, but или because.", uz: "and, but yoki because ni yozing." },
+          prompt: "I don't go to school on Sunday ___ it's my day off.",
+          answer: ["because"],
+          tr: { ru: "В воскресенье я не хожу в школу, потому что это мой выходной.", uz: "Yakshanba kuni maktabga bormayman, chunki bu dam olish kunim." },
+          hint: { en: "The second part is the reason.", ru: "Вторая часть — причина.", uz: "Ikkinchi qism — sabab." },
+          why: { en: "“It’s my day off” is the reason → because.", ru: "«Это мой выходной» — причина → because.", uz: "“Bu dam olish kunim” — sabab → because." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-my-day-write-e4", kind: "mc",
+          instr: { en: "Choose and, but or because.", ru: "Выберите and, but или because.", uz: "and, but yoki because ni tanlang." },
+          prompt: "Our flat is small, ___ we love it.",
+          options: ["and", "but", "because"], answer: 1,
+          wrong: {
+            0: { en: "small and we love it — the ideas are opposite here, so use but.", ru: "Маленькая — и при этом любим: мысли противоположные, нужно but.", uz: "Kichik — lekin yaxshi ko‘ramiz: fikrlar qarama-qarshi, but kerak." },
+            2: { en: "“We love it” is not the reason why the flat is small.", ru: "«Мы её любим» — не причина того, что квартира маленькая.", uz: "“Biz uni yaxshi ko‘ramiz” — kvartira kichikligining sababi emas." },
+          },
+          hint: { en: "small (−) … love (+): opposite ideas.", ru: "small (−) … love (+): противоположные мысли.", uz: "small (−) … love (+): qarama-qarshi fikrlar." },
+          why: { en: "A minus and a plus → but: Our flat is small, but we love it.", ru: "Минус и плюс → but: Our flat is small, but we love it.", uz: "Minus va plyus → but: Our flat is small, but we love it." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-my-day-write-e5", kind: "order", instr: ORDER,
+          words: ["First,", "I", "wash", "my", "face."],
+          tr: { ru: "Сначала я умываюсь.", uz: "Avval yuzimni yuvaman." },
+          hint: { en: "The word with the comma starts the sentence.", ru: "Слово с запятой начинает предложение.", uz: "Vergulli so‘z gapni boshlaydi." },
+          why: { en: "Sequence word + comma + subject + verb: First, I wash my face.", ru: "Слово-связка + запятая + подлежащее + глагол: First, I wash my face.", uz: "Bog‘lovchi so‘z + vergul + ega + fe’l: First, I wash my face." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-my-day-write-e6", kind: "order", instr: ORDER,
+          words: ["After", "that,", "I", "take", "the", "bus", "to", "school."],
+          tr: { ru: "После этого я еду в школу на автобусе.", uz: "Shundan keyin avtobusda maktabga boraman." },
+          hint: { en: "Start with After that,", ru: "Начните с After that,", uz: "After that, bilan boshlang." },
+          why: { en: "After that, + subject + verb + the bus + to school.", ru: "After that, + подлежащее + глагол + the bus + to school.", uz: "After that, + ega + fe’l + the bus + to school." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-my-day-write-e7", kind: "fix", instr: FIX,
+          sentence: "My younger sister go to school by bus.", at: 3, answer: ["goes"],
+          hint: { en: "My younger sister = she.", ru: "My younger sister = she.", uz: "My younger sister = she." },
+          why: { en: "she → goes (go + es).", ru: "she → goes (go + es).", uz: "she → goes (go + es)." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-my-day-write-e8", kind: "fix", instr: FIX,
+          sentence: "I have got a older brother.", at: 3, answer: ["an"],
+          hint: { en: "older starts with a vowel sound.", ru: "older начинается с гласного звука.", uz: "older unli tovush bilan boshlanadi." },
+          why: { en: "Before a vowel sound we use an: an older brother.", ru: "Перед гласным звуком — an: an older brother.", uz: "Unli tovush oldidan an: an older brother." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-my-day-write-e9", kind: "mc",
+          instr: { en: "Read Aziz’s text and choose the correct answer.", ru: "Прочитайте текст Азиза и выберите правильный ответ.", uz: "Azizning matnini o‘qing va to‘g‘ri javobni tanlang." },
+          prompt: "How many people are there in Aziz's family?",
+          options: ["five", "four", "six"], answer: 0,
+          hint: { en: "Look at the first paragraph.", ru: "Посмотрите на первый абзац.", uz: "Birinchi xatboshiga qarang." },
+          why: { en: "There are five people in my family: parents (2) + Nilufar + Bobur + Aziz.", ru: "There are five people in my family: родители (2) + Нилуфар + Бобур + Азиз.", uz: "There are five people in my family: ota-ona (2) + Nilufar + Bobur + Aziz." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-my-day-write-e10", kind: "mc",
+          instr: { en: "Read Aziz’s text and choose the correct answer.", ru: "Прочитайте текст Азиза и выберите правильный ответ.", uz: "Azizning matnini o‘qing va to‘g‘ri javobni tanlang." },
+          prompt: "What does Aziz do after breakfast?",
+          options: ["He takes the bus to school.", "He does his homework.", "He washes the dishes."], answer: 0,
+          hint: { en: "Find After that.", ru: "Найдите After that.", uz: "After that ni toping." },
+          why: { en: "Then I have breakfast… After that, I take the bus to school.", ru: "Then I have breakfast… After that, I take the bus to school — после завтрака он едет в школу.", uz: "Then I have breakfast… After that, I take the bus to school — nonushtadan keyin maktabga boradi." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-my-day-write-e11", kind: "multi",
+          instr: { en: "Read Aziz’s text. Which sentences are true?", ru: "Прочитайте текст Азиза. Какие предложения верны?", uz: "Azizning matnini o‘qing. Qaysi gaplar to‘g‘ri?" },
+          prompt: "Choose all the true sentences.",
+          options: ["Aziz's mother is a teacher.", "Aziz has got an older brother.", "Aziz and Bobur wash the dishes.", "Aziz usually goes to bed at eleven."], answer: [0, 2],
+          hint: { en: "Check the family paragraph and the evening paragraph.", ru: "Проверьте абзацы о семье и о вечере.", uz: "Oila va kechqurun haqidagi xatboshilarni tekshiring." },
+          why: { en: "His mother is a teacher; he and Bobur wash the dishes. He has got an older SISTER, and he goes to bed at ten.", ru: "Мама — учительница; Азиз и Бобур моют посуду. У него старшая СЕСТРА, а спать он ложится в десять.", uz: "Oyisi — o‘qituvchi; Aziz va Bobur idish yuvadi. Uning OPASI bor, uxlashga esa soat o‘nda yotadi." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-my-day-write-e12", kind: "mc",
+          instr: { en: "Look at the plan of Aziz’s text.", ru: "Посмотрите на план текста Азиза.", uz: "Azizning matni rejasiga qarang." },
+          prompt: "What is the second paragraph about?",
+          options: ["his weekday routine", "his family members", "his favourite TV programme"], answer: 0,
+          hint: { en: "It has First, Then, After that and Finally.", ru: "В нём есть First, Then, After that и Finally.", uz: "Unda First, Then, After that va Finally bor." },
+          why: { en: "Paragraph 2 describes his weekday in order, from getting up to homework.", ru: "Абзац 2 описывает его будний день по порядку — от подъёма до уроков.", uz: "2-xatbosh uning ish kunini tartib bilan tasvirlaydi — turishdan uy vazifasigacha." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-my-day-write-e13", kind: "listen", instr: LISTEN,
+          say: "First, I feed the cat. Then I have a cup of tea. After that, I go to work.",
+          prompt: "What does she do first?",
+          options: ["She feeds the cat.", "She has a cup of tea.", "She goes to work."], answer: 0,
+          wrong: { 1: { en: "Tea comes second — after Then.", ru: "Чай — второе действие, после Then.", uz: "Choy — ikkinchi harakat, Then dan keyin." } },
+          hint: { en: "Listen for First.", ru: "Слушайте после First.", uz: "First dan keyin tinglang." },
+          why: { en: "First, I feed the cat. Then tea, after that work.", ru: "First, I feed the cat — сначала кормит кошку, потом чай, потом работа.", uz: "First, I feed the cat — avval mushukni boqadi, keyin choy, keyin ish." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-my-day-write-e14", kind: "dict", instr: DICT,
+          say: "Then I have breakfast with my family.",
+          answer: ["Then I have breakfast with my family."],
+          hint: { en: "Seven words. It starts with Then.", ru: "Семь слов. Начинается с Then.", uz: "Yetti so‘z. Then bilan boshlanadi." },
+          why: { en: "Then I have breakfast with my family. — have breakfast, no article.", ru: "Then I have breakfast with my family. — have breakfast, без артикля.", uz: "Then I have breakfast with my family. — have breakfast, artiklsiz." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-my-day-write-e15", kind: "multi", instr: CHOOSE_ALL,
+          prompt: "Which sentences are correct and complete?",
+          options: ["I like Sundays because I can sleep late.", "Because I like Sundays.", "There are three people in my family.", "My family is consist of three people."], answer: [0, 2],
+          hint: { en: "because needs two parts; remember There are…", ru: "because нужны две части; вспомните There are…", uz: "because ga ikki qism kerak; There are… ni eslang." },
+          why: { en: "Sentence 2 has only the reason, and sentence 4 is a translation mistake. The natural sentences are 1 and 3.", ru: "Во втором предложении только причина, а четвёртое — ошибка перевода. Правильные — 1 и 3.", uz: "Ikkinchi gapda faqat sabab bor, to‘rtinchisi — tarjima xatosi. To‘g‘rilari — 1 va 3." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-my-day-write-e16", kind: "fill",
+          instr: { en: "Read Aziz’s text and write one word.", ru: "Прочитайте текст Азиза и впишите одно слово.", uz: "Azizning matnini o‘qing va bitta so‘z yozing." },
+          prompt: "Bobur is Aziz's ___ brother.",
+          answer: ["younger"],
+          tr: { ru: "Бобур — младший брат Азиза.", uz: "Bobur — Azizning ukasi." },
+          hint: { en: "Older or younger?", ru: "Старший или младший?", uz: "Katta yoki kichik?" },
+          why: { en: "Aziz writes: my younger brother Bobur.", ru: "Азиз пишет: my younger brother Bobur — младший брат.", uz: "Aziz yozadi: my younger brother Bobur — ukam." },
+        },
+      },
+      {
+        t: "speak", mode: "shadow",
+        prompt: {
+          en: "Listen and repeat. Then tell your own morning in the same order.",
+          ru: "Послушайте и повторите. Затем расскажите о своём утре в том же порядке.",
+          uz: "Tinglang va takrorlang. Keyin o‘z ertalabingizni xuddi shu tartibda gapirib bering.",
+        },
+        lines: [
+          { voice: "m", text: "First, I get up and open the window.", tr: { ru: "Сначала я встаю и открываю окно.", uz: "Avval turaman va derazani ochaman." } },
+          { voice: "f", text: "Then I have breakfast with my family.", tr: { ru: "Потом я завтракаю с семьёй.", uz: "Keyin oilam bilan nonushta qilaman." } },
+          { voice: "m2", text: "After that, I walk to school with my friend.", tr: { ru: "После этого я иду в школу с другом.", uz: "Shundan keyin do‘stim bilan maktabga piyoda boraman." } },
+          { voice: "f2", text: "Finally, I come home at three because lessons finish at half past two.", tr: { ru: "В конце я прихожу домой в три, потому что уроки заканчиваются в половине третьего.", uz: "Oxirida soat uchda uyga kelaman, chunki darslar ikki yarimda tugaydi." } },
+        ],
+      },
+      {
+        t: "write", min: 70,
+        prompt: {
+          en: "Write about your family and your day (70–90 words) in three paragraphs: 1) your family, 2) your day — use First, Then, After that, Finally, 3) your evening and how you feel — use and, but and because.",
+          ru: "Напишите о своей семье и своём дне (70–90 слов) в трёх абзацах: 1) ваша семья, 2) ваш день — используйте First, Then, After that, Finally, 3) ваш вечер и ваши чувства — используйте and, but и because.",
+          uz: "Oilangiz va kuningiz haqida uchta xatboshida yozing (70–90 so‘z): 1) oilangiz, 2) kuningiz — First, Then, After that, Finally dan foydalaning, 3) kechqurun va his-tuyg‘ularingiz — and, but va because dan foydalaning.",
+        },
+        tips: [
+          { en: "Start with: There are … people in my family.", ru: "Начните с: There are … people in my family.", uz: "Shunday boshlang: There are … people in my family." },
+          { en: "Comma after First, After that and Finally.", ru: "Запятая после First, After that и Finally.", uz: "First, After that va Finally dan keyin vergul." },
+          { en: "At the end, check every he / she verb for -s.", ru: "В конце проверьте -s у каждого глагола после he / she.", uz: "Oxirida he / she dan keyingi har bir fe’lda -s borligini tekshiring." },
+        ],
+        model: "There are four people in my family: my parents, my younger sister Laylo and me. My father works in a bank and my mother is a doctor. On weekdays I get up at seven. First, I take a shower and get dressed. Then I have breakfast. After that, I walk to school with Laylo. Finally, I come home at three and do my homework. In the evening we have dinner together. I like evenings because my father tells funny stories, but I go to bed early because I'm tired.",
+        modelTr: {
+          ru: "В моей семье четыре человека: родители, моя младшая сестра Лайло и я. Папа работает в банке, а мама — врач. В будни я встаю в семь. Сначала я принимаю душ и одеваюсь. Потом завтракаю. После этого иду в школу пешком с Лайло. В конце я прихожу домой в три и делаю уроки. Вечером мы ужинаем вместе. Я люблю вечера, потому что папа рассказывает смешные истории, но ложусь спать рано, потому что устаю.",
+          uz: "Oilamizda to‘rt kishi bor: ota-onam, singlim Laylo va men. Dadam bankda ishlaydi, oyim esa shifokor. Ish kunlari soat yettida turaman. Avval dush qabul qilaman va kiyinaman. Keyin nonushta qilaman. Shundan keyin Laylo bilan maktabga piyoda boraman. Oxirida soat uchda uyga kelaman va uy vazifamni bajaraman. Kechqurun birga kechki ovqat qilamiz. Kechqurunlarni yaxshi ko‘raman, chunki dadam kulgili hikoyalar aytib beradi, lekin erta uxlayman, chunki charchayman.",
+        },
+      },
+    ],
+    quiz: [
+      {
+        id: "a1-my-day-write-q1", kind: "mc", instr: CHOOSE,
+        prompt: "Which word starts the list of your morning actions?",
+        options: ["First", "Finally", "But"], answer: 0,
+        hint: { en: "The beginning.", ru: "Начало.", uz: "Boshlanish." },
+        why: { en: "First, … starts the list; Finally, … ends it.", ru: "First, … начинает список; Finally, … заканчивает его.", uz: "First, … ro‘yxatni boshlaydi; Finally, … tugatadi." },
+      },
+      {
+        id: "a1-my-day-write-q2", kind: "mc",
+        instr: { en: "Choose and, but or because.", ru: "Выберите and, but или because.", uz: "and, but yoki because ni tanlang." },
+        prompt: "I'm very happy today ___ it's my birthday.",
+        options: ["and", "but", "because"], answer: 2,
+        wrong: {
+          1: { en: "There is no opposite idea here.", ru: "Здесь нет противоположной мысли.", uz: "Bu yerda qarama-qarshi fikr yo‘q." },
+        },
+        hint: { en: "Why are you happy?", ru: "Почему вы счастливы?", uz: "Nega xursandsiz?" },
+        why: { en: "“It’s my birthday” is the reason → because.", ru: "«У меня день рождения» — причина → because.", uz: "“Tug‘ilgan kunim” — sabab → because." },
+      },
+      {
+        id: "a1-my-day-write-q3", kind: "mc", instr: CHOOSE,
+        prompt: "Which sentence is correct?",
+        options: ["There are six people in my family.", "My family is consist of six people.", "In my family is six people."], answer: 0,
+        hint: { en: "There are + number + people…", ru: "There are + число + people…", uz: "There are + son + people…" },
+        why: { en: "The natural way: There are six people in my family.", ru: "Естественный вариант: There are six people in my family.", uz: "Tabiiy variant: There are six people in my family." },
+      },
+      {
+        id: "a1-my-day-write-q4", kind: "fix", instr: FIX,
+        sentence: "My younger brother watch cartoons every evening.", at: 3, answer: ["watches"],
+        hint: { en: "My younger brother = he.", ru: "My younger brother = he.", uz: "My younger brother = he." },
+        why: { en: "he → watches (after -ch we add -es).", ru: "he → watches (после -ch добавляем -es).", uz: "he → watches (-ch dan keyin -es qo‘shiladi)." },
+      },
+      {
+        id: "a1-my-day-write-q5", kind: "order", instr: ORDER,
+        words: ["Finally,", "I", "do", "my", "homework."],
+        tr: { ru: "В конце я делаю уроки.", uz: "Oxirida uy vazifamni bajaraman." },
+        hint: { en: "Start with the word with a comma.", ru: "Начните со слова с запятой.", uz: "Vergulli so‘zdan boshlang." },
+        why: { en: "Finally, + subject + verb: Finally, I do my homework.", ru: "Finally, + подлежащее + глагол: Finally, I do my homework.", uz: "Finally, + ega + fe’l: Finally, I do my homework." },
+      },
+    ],
+  },
   //@@NEXT
 ];
