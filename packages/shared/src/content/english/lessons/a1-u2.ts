@@ -1152,5 +1152,400 @@ export const LESSONS: ELesson[] = [
       },
     ],
   },
+  {
+    id: "a1-describe", level: "a1", unit: "a1-u2", title: "Describing people",
+    mins: 15, skills: ["vocabulary", "speaking", "listening"],
+    goal: {
+      en: "You will be able to describe how people look and what they are like, and understand the difference between What does he look like? and What is he like?",
+      ru: "Вы сможете описать внешность и характер человека и поймёте разницу между What does he look like? и What is he like?",
+      uz: "Siz odamlarning tashqi ko‘rinishi va fe’l-atvorini tasvirlay olasiz hamda What does he look like? va What is he like? savollarining farqini tushunasiz.",
+    },
+    blocks: [
+      {
+        t: "explain",
+        head: { en: "He is tall. She has got curly hair.", ru: "He is tall. She has got curly hair.", uz: "He is tall. She has got curly hair." },
+        body: {
+          en: "Use be + adjective for height, age and body: He is tall. She is young. My uncle is slim. Use have got for hair, eyes and a beard: She has got curly hair and blue eyes. He has got a beard. For glasses say He wears glasses or He has got glasses. Adjectives never change in English: blue eyes, tall women — no -s on the adjective. Hair is one thing (uncountable): long hair, NOT long hairs.",
+          ru: "Для роста, возраста и фигуры используйте be + прилагательное: He is tall — он высокий. She is young. My uncle is slim — мой дядя стройный. Для волос, глаз и бороды — have got: She has got curly hair and blue eyes — у неё кудрявые волосы и голубые глаза. He has got a beard. Про очки: He wears glasses или He has got glasses. Прилагательные в английском не изменяются: blue eyes, tall women — без -s. Hair — неисчисляемое существительное: long hair, а НЕ long hairs (хотя по-русски «волосы» во множественном числе).",
+          uz: "Bo‘y, yosh va gavda uchun be + sifat ishlatiladi: He is tall — u baland bo‘yli. She is young. My uncle is slim — amakim ozg‘in. Soch, ko‘z va soqol uchun have got: She has got curly hair and blue eyes — uning sochi jingalak, ko‘zlari ko‘k. He has got a beard. Ko‘zoynak uchun: He wears glasses yoki He has got glasses. Inglizchada sifatlar o‘zgarmaydi: blue eyes, tall women — sifatga -s qo‘shilmaydi. Hair — sanalmaydigan ot, xuddi o‘zbekcha «soch» kabi: long hair, long hairs emas.",
+        },
+        rules: [
+          { en: "be + tall / short · young / old · slim", ru: "be + tall / short (высокий / низкий) · young / old · slim (стройный)", uz: "be + tall / short (baland / past bo‘yli) · young / old · slim (ozg‘in)" },
+          { en: "have got + long / short hair · curly / straight hair · blue / brown eyes · a beard", ru: "have got + long / short hair · curly / straight hair (кудрявые / прямые) · blue / brown eyes · a beard", uz: "have got + long / short hair · curly / straight hair (jingalak / tekis) · blue / brown eyes · a beard" },
+          { en: "glasses: She wears glasses. / She's got glasses.", ru: "очки: She wears glasses. / She's got glasses.", uz: "ko‘zoynak: She wears glasses. / She's got glasses." },
+          { en: "No -s on adjectives, no -s on hair: blue eyes, long hair.", ru: "Без -s у прилагательных и у hair: blue eyes, long hair.", uz: "Sifatlarga va hair ga -s qo‘shilmaydi: blue eyes, long hair." },
+        ],
+        pattern: "person + be + adjective · person + have / has got + adjective + noun",
+      },
+      {
+        t: "explain",
+        head: { en: "What does he look like? or What is he like?", ru: "What does he look like? или What is he like?", uz: "What does he look like? yoki What is he like?" },
+        body: {
+          en: "These two questions look similar but ask different things. What does he look like? asks about appearance: He's tall with short dark hair. What is he like? asks about character: He's kind and funny. How is he? asks about health: He's fine, thanks. In What is he like?, like is not the verb “to like”, so don't answer He likes football.",
+          ru: "Эти вопросы похожи, но спрашивают о разном. What does he look like? — как он выглядит? (внешность): He's tall with short dark hair. What is he like? — какой он? (характер): He's kind and funny. How is he? — как он? (здоровье, дела): He's fine, thanks. В вопросе What is he like? слово like — не глагол «нравиться», поэтому не отвечайте He likes football.",
+          uz: "Bu savollar o‘xshash, lekin har xil narsani so‘raydi. What does he look like? — u qanday ko‘rinishda? (tashqi ko‘rinish): He's tall with short dark hair. What is he like? — u qanday odam? (fe’l-atvor): He's kind and funny. How is he? — u qalay? (sog‘lig‘i, ahvoli): He's fine, thanks. What is he like? savolidagi like — «yoqtirmoq» fe’li emas, shuning uchun He likes football deb javob bermang.",
+        },
+        rules: [
+          { en: "What does she look like? → She's slim. She's got long hair. (appearance)", ru: "What does she look like? → She's slim. She's got long hair. (внешность)", uz: "What does she look like? → She's slim. She's got long hair. (tashqi ko‘rinish)" },
+          { en: "What is she like? → She's friendly and kind. (character)", ru: "What is she like? → She's friendly and kind. (характер)", uz: "What is she like? → She's friendly and kind. (fe’l-atvor)" },
+          { en: "How is she? → She's fine. (health)", ru: "How is she? → She's fine. (самочувствие)", uz: "How is she? → She's fine. (ahvoli)" },
+        ],
+        pattern: "look like = appearance · be like = character · How is…? = health",
+      },
+      {
+        t: "explain",
+        head: { en: "Two adjectives: long black hair", ru: "Два прилагательных: long black hair", uz: "Ikki sifat: long black hair" },
+        body: {
+          en: "With two adjectives before a noun, use this order: size or length → shape or style → colour. So: long black hair, short curly hair, big brown eyes. Opinion words (nice, beautiful) go first: beautiful long hair. We usually don't put and between two adjectives before a noun: long black hair.",
+          ru: "Если перед существительным два прилагательных, порядок такой: размер или длина → форма или вид → цвет. Поэтому: long black hair, short curly hair, big brown eyes. Слова-оценки (nice, beautiful) идут первыми: beautiful long hair. Обычно между двумя прилагательными перед существительным and не ставится: long black hair.",
+          uz: "Ot oldida ikkita sifat bo‘lsa, tartib shunday: o‘lcham yoki uzunlik → shakl yoki ko‘rinish → rang. Shuning uchun: long black hair, short curly hair, big brown eyes. Baho bildiruvchi so‘zlar (nice, beautiful) birinchi keladi: beautiful long hair. Odatda ot oldidagi ikki sifat orasiga and qo‘yilmaydi: long black hair.",
+        },
+        rules: [
+          { en: "size / length → shape / style → colour + noun", ru: "размер / длина → форма / вид → цвет + существительное", uz: "o‘lcham / uzunlik → shakl / ko‘rinish → rang + ot" },
+          { en: "long straight hair · short dark hair · big blue eyes", ru: "long straight hair · short dark hair · big blue eyes", uz: "long straight hair · short dark hair · big blue eyes" },
+        ],
+        pattern: "long → curly → black + hair",
+      },
+      {
+        t: "examples",
+        items: [
+          { en: "My brother is tall and slim.", tr: { ru: "Мой брат высокий и стройный.", uz: "Akam baland bo‘yli va ozg‘in." }, hl: "tall and slim" },
+          { en: "Madina has got long straight hair.", tr: { ru: "У Мадины длинные прямые волосы.", uz: "Madinaning sochi uzun va tekis." }, hl: "long straight hair" },
+          {
+            en: "Olga has got big blue eyes.", tr: { ru: "У Ольги большие голубые глаза.", uz: "Olganing ko‘zlari katta va ko‘k." }, hl: "big blue eyes",
+            note: { en: "Size first, then colour.", ru: "Сначала размер, потом цвет.", uz: "Avval o‘lcham, keyin rang." },
+          },
+          { en: "My grandfather has got a white beard.", tr: { ru: "У моего дедушки белая борода.", uz: "Bobomning oq soqoli bor." }, hl: "a white beard" },
+          { en: "Our teacher wears glasses.", tr: { ru: "Наш учитель носит очки.", uz: "O‘qituvchimiz ko‘zoynak taqadi." }, hl: "wears glasses" },
+          { en: "Timur is short with curly hair.", tr: { ru: "Тимур невысокий, с кудрявыми волосами.", uz: "Temur past bo‘yli, sochi jingalak." }, hl: "short with curly hair" },
+          {
+            en: "What does your sister look like? — She's tall with dark hair.", tr: { ru: "Как выглядит твоя сестра? — Она высокая, с тёмными волосами.", uz: "Opang qanday ko‘rinishda? — U baland bo‘yli, sochi qora." }, hl: "look like",
+            note: { en: "look like = appearance.", ru: "look like — о внешности.", uz: "look like — tashqi ko‘rinish haqida." },
+          },
+          {
+            en: "What is your sister like? — She's kind and funny.", tr: { ru: "Какая твоя сестра? — Она добрая и весёлая.", uz: "Opang qanday odam? — U mehribon va quvnoq." }, hl: "What is your sister like",
+            note: { en: "be like = character.", ru: "be like — о характере.", uz: "be like — fe’l-atvor haqida." },
+          },
+          { en: "My cousin is very friendly.", tr: { ru: "Мой двоюродный брат очень дружелюбный.", uz: "Amakivachcham juda xushmuomala." }, hl: "friendly" },
+          { en: "Sara is a bit shy, but she's very kind.", tr: { ru: "Сара немного стеснительная, но очень добрая.", uz: "Sara biroz uyatchan, lekin juda mehribon." }, hl: "shy" },
+        ],
+      },
+      {
+        t: "vocab",
+        words: [
+          { w: "tall", ipa: "/tɔːl/", pos: "adjective", def: { en: "high, bigger than most people from head to feet", ru: "высокий ростом", uz: "bo‘yi baland" }, tr: { ru: "высокий", uz: "baland bo‘yli" }, ex: "My father is very tall.", exTr: { ru: "Мой папа очень высокий.", uz: "Dadam juda baland bo‘yli." } },
+          { w: "short", ipa: "/ʃɔːt/", pos: "adjective", def: { en: "not tall; also not long (short hair)", ru: "невысокий; также короткий (short hair)", uz: "past bo‘yli; shuningdek kalta (short hair)" }, tr: { ru: "низкий; короткий", uz: "past; kalta" }, ex: "She is short and she has got short hair.", exTr: { ru: "Она невысокая, у неё короткие волосы.", uz: "U past bo‘yli va sochi kalta." } },
+          { w: "young", ipa: "/jʌŋ/", pos: "adjective", def: { en: "not old; in the early part of life", ru: "не старый, молодой", uz: "qari emas, yosh" }, tr: { ru: "молодой", uz: "yosh" }, ex: "Our aunt is young.", exTr: { ru: "Наша тётя молодая.", uz: "Xolamiz yosh." } },
+          { w: "old", ipa: "/əʊld/", pos: "adjective", def: { en: "having lived a long time", ru: "проживший много лет", uz: "ko‘p yil yashagan" }, tr: { ru: "старый, пожилой", uz: "keksa, qari" }, ex: "My grandmother is old but very active.", exTr: { ru: "Моя бабушка пожилая, но очень активная.", uz: "Buvim keksa, lekin juda harakatchan." } },
+          { w: "slim", ipa: "/slɪm/", pos: "adjective", def: { en: "thin in a nice way", ru: "худой в хорошем смысле, стройный", uz: "yaxshi ma’noda ozg‘in, qomatli" }, tr: { ru: "стройный", uz: "qomatli, ozg‘in" }, ex: "Dilnoza is tall and slim.", exTr: { ru: "Дильноза высокая и стройная.", uz: "Dilnoza baland bo‘yli va qomatli." } },
+          { w: "curly", ipa: "/ˈkɜː.li/", pos: "adjective", def: { en: "(hair) with a lot of small circles", ru: "(о волосах) вьющиеся, в завитках", uz: "(soch) jingalak" }, tr: { ru: "кудрявый", uz: "jingalak" }, ex: "The baby has got curly hair.", exTr: { ru: "У малыша кудрявые волосы.", uz: "Chaqaloqning sochi jingalak." } },
+          { w: "straight", ipa: "/streɪt/", pos: "adjective", def: { en: "(hair) not curly", ru: "(о волосах) не вьющиеся, прямые", uz: "(soch) jingalak emas, tekis" }, tr: { ru: "прямой", uz: "tekis, to‘g‘ri" }, ex: "Anna has got long straight hair.", exTr: { ru: "У Анны длинные прямые волосы.", uz: "Annaning sochi uzun va tekis." } },
+          { w: "dark", ipa: "/dɑːk/", pos: "adjective", def: { en: "(hair) black or dark brown", ru: "(о волосах) чёрные или тёмно-каштановые", uz: "(soch) qora yoki to‘q jigarrang" }, tr: { ru: "тёмный", uz: "qora, to‘q" }, ex: "He has got short dark hair.", exTr: { ru: "У него короткие тёмные волосы.", uz: "Uning sochi kalta va qora." } },
+          { w: "fair", ipa: "/feə/", pos: "adjective", def: { en: "(hair) light, yellow", ru: "(о волосах) светлые", uz: "(soch) och rangli, sariq" }, tr: { ru: "светлый", uz: "sariq, och" }, ex: "Tom has got fair hair.", exTr: { ru: "У Тома светлые волосы.", uz: "Tomning sochi sariq." } },
+          { w: "beard", ipa: "/bɪəd/", pos: "noun", def: { en: "hair on a man's face, under the mouth", ru: "волосы на лице мужчины, на подбородке", uz: "erkakning yuzidagi, iyagidagi soch" }, tr: { ru: "борода", uz: "soqol" }, ex: "My uncle has got a black beard.", exTr: { ru: "У моего дяди чёрная борода.", uz: "Amakimning qora soqoli bor." } },
+          { w: "glasses", ipa: "/ˈɡlɑː.sɪz/", pos: "noun", def: { en: "two pieces of glass you wear to see better", ru: "то, что носят на глазах, чтобы лучше видеть", uz: "yaxshiroq ko‘rish uchun taqiladigan narsa" }, tr: { ru: "очки", uz: "ko‘zoynak" }, ex: "My grandmother wears glasses.", exTr: { ru: "Моя бабушка носит очки.", uz: "Buvim ko‘zoynak taqadi." } },
+          { w: "friendly", ipa: "/ˈfrend.li/", pos: "adjective", def: { en: "nice to other people, easy to talk to", ru: "приятный в общении, легко заводит друзей", uz: "boshqalarga yoqimli, gaplashish oson" }, tr: { ru: "дружелюбный", uz: "xushmuomala, do‘stona" }, ex: "Our neighbours are very friendly.", exTr: { ru: "Наши соседи очень дружелюбные.", uz: "Qo‘shnilarimiz juda xushmuomala." } },
+          { w: "kind", ipa: "/kaɪnd/", pos: "adjective", def: { en: "good to other people, likes to help", ru: "хорошо относится к людям, любит помогать", uz: "boshqalarga yaxshilik qiladi, yordam berishni yoqtiradi" }, tr: { ru: "добрый", uz: "mehribon" }, ex: "My aunt is very kind.", exTr: { ru: "Моя тётя очень добрая.", uz: "Xolam juda mehribon." } },
+          { w: "funny", ipa: "/ˈfʌn.i/", pos: "adjective", def: { en: "makes people laugh", ru: "смешит людей", uz: "odamlarni kuldiradi" }, tr: { ru: "смешной, весёлый", uz: "kulgili, quvnoq" }, ex: "My little brother is really funny.", exTr: { ru: "Мой младший брат очень смешной.", uz: "Ukam juda kulgili." } },
+          { w: "shy", ipa: "/ʃaɪ/", pos: "adjective", def: { en: "quiet and a bit afraid to talk to new people", ru: "тихий, стесняется новых людей", uz: "jim, yangi odamlar bilan gaplashishga tortinadi" }, tr: { ru: "застенчивый", uz: "uyatchan" }, ex: "Kamila is shy at first.", exTr: { ru: "Сначала Камила стесняется.", uz: "Kamila avvaliga tortinadi." } },
+        ],
+      },
+      {
+        t: "dialog",
+        lines: [
+          { who: "Olga", voice: "f", text: "Your cousin arrives today, right? What does he look like?", tr: { ru: "Твой двоюродный брат сегодня приезжает, да? Как он выглядит?", uz: "Amakivachchang bugun keladi, shundaymi? U qanday ko‘rinishda?" } },
+          { who: "Timur", voice: "m", text: "He's tall and slim. He's got short dark hair, and he wears glasses.", tr: { ru: "Он высокий и стройный. У него короткие тёмные волосы, и он носит очки.", uz: "U baland bo‘yli va qomatli. Sochi kalta va qora, ko‘zoynak taqadi." } },
+          { who: "Olga", voice: "f", text: "Has he got a beard?", tr: { ru: "У него есть борода?", uz: "Soqoli bormi?" } },
+          { who: "Timur", voice: "m", text: "No, he hasn't. He's only nineteen!", tr: { ru: "Нет. Ему всего девятнадцать!", uz: "Yo‘q. U endi o‘n to‘qqiz yoshda!" } },
+          { who: "Olga", voice: "f", text: "And what's he like?", tr: { ru: "А какой он по характеру?", uz: "Fe’l-atvori qanday?" } },
+          { who: "Timur", voice: "m", text: "He's really friendly and funny. You'll like him.", tr: { ru: "Он очень дружелюбный и весёлый. Он тебе понравится.", uz: "U juda xushmuomala va quvnoq. Senga yoqadi." } },
+        ],
+      },
+      {
+        t: "mistakes",
+        items: [
+          {
+            wrong: "She has got long black hairs.", right: "She has got long black hair.",
+            why: { en: "hair on your head is uncountable: no -s. (Russian волосы is plural, but English hair is not.)", ru: "hair (волосы на голове) — неисчисляемое, без -s, хотя по-русски «волосы» во множественном числе.", uz: "hair (boshdagi soch) — sanalmaydigan ot, -s qo‘shilmaydi. O‘zbekcha «soch» kabi." },
+          },
+          {
+            wrong: "He has got blues eyes.", right: "He has got blue eyes.",
+            why: { en: "Adjectives never take -s in English.", ru: "Прилагательные в английском не получают -s.", uz: "Inglizchada sifatlar -s olmaydi." },
+          },
+          {
+            wrong: "My father is a beard.", right: "My father has got a beard.",
+            why: { en: "Hair, eyes and beards go with have got, not be.", ru: "Волосы, глаза, борода — с have got, а не с be. «У папы борода» = My father has got a beard.", uz: "Soch, ko‘z, soqol — be bilan emas, have got bilan. «Dadamning soqoli bor» = My father has got a beard." },
+          },
+          {
+            wrong: "What is he look like?", right: "What does he look like?",
+            why: { en: "look is a normal verb, so the question needs does.", ru: "look — обычный глагол, поэтому в вопросе нужно does.", uz: "look — oddiy fe’l, shuning uchun savolda does kerak." },
+          },
+          {
+            wrong: "What is she like? — She likes music.", right: "What is she like? — She's kind and funny.",
+            why: { en: "What is she like? asks about character, not about things she likes.", ru: "What is she like? — вопрос о характере, а не о том, что ей нравится.", uz: "What is she like? — fe’l-atvor haqida savol, u nimani yoqtirishi haqida emas." },
+          },
+          {
+            wrong: "She has got black long hair.", right: "She has got long black hair.",
+            why: { en: "Length comes before colour: long black hair.", ru: "Длина идёт перед цветом: long black hair.", uz: "Uzunlik rangdan oldin keladi: long black hair." },
+          },
+        ],
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-describe-e1", kind: "mc", instr: CHOOSE,
+          prompt: "What does she look like?",
+          options: ["She's kind.", "She's tall with long hair.", "She likes tea."], answer: 1,
+          wrong: {
+            0: { en: "kind is character. This question asks about appearance.", ru: "kind — это характер. А вопрос о внешности.", uz: "kind — fe’l-atvor. Savol esa tashqi ko‘rinish haqida." },
+            2: { en: "The question is not about what she likes.", ru: "Вопрос не о том, что ей нравится.", uz: "Savol u nimani yoqtirishi haqida emas." },
+          },
+          hint: { en: "look like = how she looks.", ru: "look like — как она выглядит.", uz: "look like — qanday ko‘rinishda." },
+          why: { en: "What does she look like? asks about appearance: She's tall with long hair.", ru: "What does she look like? — о внешности: She's tall with long hair.", uz: "What does she look like? — tashqi ko‘rinish haqida: She's tall with long hair." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-describe-e2", kind: "mc", instr: CHOOSE,
+          prompt: "What is your teacher like?",
+          options: ["He's friendly and funny.", "He's got a beard.", "He likes books."], answer: 0,
+          wrong: {
+            1: { en: "A beard is appearance. be like asks about character.", ru: "Борода — это внешность. be like спрашивает о характере.", uz: "Soqol — tashqi ko‘rinish. be like fe’l-atvor haqida so‘raydi." },
+            2: { en: "like here is not the verb “to like”.", ru: "like здесь — не глагол «нравиться».", uz: "Bu yerda like — «yoqtirmoq» fe’li emas." },
+          },
+          hint: { en: "be like = character.", ru: "be like — характер.", uz: "be like — fe’l-atvor." },
+          why: { en: "What is he like? = What kind of person is he? → He's friendly and funny.", ru: "What is he like? = Какой он человек? → He's friendly and funny.", uz: "What is he like? = U qanday odam? → He's friendly and funny." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-describe-e3", kind: "match",
+          instr: { en: "Match the opposites.", ru: "Соедините антонимы.", uz: "Qarama-qarshi ma’noli so‘zlarni moslang." },
+          pairs: [
+            { en: "tall", m: { en: "short", ru: "short (низкий)", uz: "short (past bo‘yli)" } },
+            { en: "young", m: { en: "old", ru: "old (старый)", uz: "old (keksa)" } },
+            { en: "curly", m: { en: "straight", ru: "straight (прямые)", uz: "straight (tekis)" } },
+            { en: "dark", m: { en: "fair", ru: "fair (светлые)", uz: "fair (sariq)" } },
+            { en: "friendly", m: { en: "unfriendly", ru: "unfriendly (недружелюбный)", uz: "unfriendly (do‘stona emas)" } },
+          ],
+          hint: { en: "Think of hair for curly and dark.", ru: "Для curly и dark подумайте о волосах.", uz: "curly va dark uchun soch haqida o‘ylang." },
+          why: { en: "tall ↔ short · young ↔ old · curly ↔ straight · dark ↔ fair · friendly ↔ unfriendly.", ru: "tall ↔ short · young ↔ old · curly ↔ straight · dark ↔ fair · friendly ↔ unfriendly.", uz: "tall ↔ short · young ↔ old · curly ↔ straight · dark ↔ fair · friendly ↔ unfriendly." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-describe-e4", kind: "fill",
+          instr: { en: "Write is or has got.", ru: "Впишите is или has got.", uz: "is yoki has got ni yozing." },
+          prompt: "My grandfather ___ a white beard.",
+          answer: ["has got", "has"],
+          tr: { ru: "У моего дедушки белая борода.", uz: "Bobomning oq soqoli bor." },
+          hint: { en: "A beard is something you have.", ru: "Борода — это то, что «есть у» человека.", uz: "Soqol — odamda «bor» narsa." },
+          why: { en: "Beards, hair and eyes go with have got: My grandfather has got a white beard.", ru: "Борода, волосы, глаза — с have got: My grandfather has got a white beard.", uz: "Soqol, soch, ko‘z — have got bilan: My grandfather has got a white beard." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-describe-e5", kind: "fill",
+          instr: { en: "Write is or has got.", ru: "Впишите is или has got.", uz: "is yoki has got ni yozing." },
+          prompt: "Olga ___ tall and slim.",
+          answer: ["is"],
+          tr: { ru: "Ольга высокая и стройная.", uz: "Olga baland bo‘yli va qomatli." },
+          hint: { en: "tall and slim are adjectives with no noun after them.", ru: "tall и slim — прилагательные, после них нет существительного.", uz: "tall va slim — sifatlar, ulardan keyin ot yo‘q." },
+          why: { en: "Height and body: be + adjective → Olga is tall and slim.", ru: "Рост и фигура: be + прилагательное → Olga is tall and slim.", uz: "Bo‘y va gavda: be + sifat → Olga is tall and slim." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-describe-e6", kind: "order", instr: ORDER,
+          words: ["She", "has", "got", "long", "curly", "hair"], extra: ["hairs"],
+          tr: { ru: "У неё длинные кудрявые волосы.", uz: "Uning sochi uzun va jingalak." },
+          hint: { en: "Length → style → hair. One word is extra.", ru: "Длина → вид → hair. Одно слово лишнее.", uz: "Uzunlik → ko‘rinish → hair. Bitta so‘z ortiqcha." },
+          why: { en: "She has got long curly hair. hairs is wrong — hair has no -s.", ru: "She has got long curly hair. hairs — ошибка: hair без -s.", uz: "She has got long curly hair. hairs — xato: hair -s olmaydi." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-describe-e7", kind: "mc", instr: CHOOSE,
+          prompt: "He has got ___ eyes.",
+          options: ["blue big", "big blue", "bigs blue"], answer: 1,
+          wrong: {
+            0: { en: "Colour comes last, just before the noun.", ru: "Цвет идёт последним, прямо перед существительным.", uz: "Rang oxirida, otdan darhol oldin keladi." },
+            2: { en: "Adjectives never take -s.", ru: "Прилагательные не получают -s.", uz: "Sifatlar -s olmaydi." },
+          },
+          hint: { en: "Size → colour.", ru: "Размер → цвет.", uz: "O‘lcham → rang." },
+          why: { en: "Size before colour: big blue eyes.", ru: "Размер перед цветом: big blue eyes.", uz: "O‘lcham rangdan oldin: big blue eyes." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-describe-e8", kind: "fix", instr: FIX,
+          sentence: "She has got blues eyes.", at: 3, answer: ["blue"],
+          hint: { en: "Check the adjective.", ru: "Проверьте прилагательное.", uz: "Sifatni tekshiring." },
+          why: { en: "Adjectives don't change for plural: blue eyes.", ru: "Прилагательные не изменяются по числам: blue eyes.", uz: "Sifatlar ko‘plikda o‘zgarmaydi: blue eyes." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-describe-e9", kind: "fix", instr: FIX,
+          sentence: "My father is got a beard.", at: 2, answer: ["has"],
+          hint: { en: "has got, not is got.", ru: "has got, а не is got.", uz: "is got emas, has got." },
+          why: { en: "A beard is something he has: My father has got a beard.", ru: "Борода «есть у» папы: My father has got a beard.", uz: "Soqol dadamda «bor»: My father has got a beard." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-describe-e10", kind: "multi", instr: CHOOSE_ALL,
+          prompt: "Which sentences are correct?",
+          options: ["She has got long black hair.", "He wears glasses.", "My brother is tall and slim.", "She has got black long hair.", "He has got a long hair."], answer: [0, 1, 2],
+          hint: { en: "Check the adjective order and the word hair.", ru: "Проверьте порядок прилагательных и слово hair.", uz: "Sifatlar tartibi va hair so‘zini tekshiring." },
+          why: {
+            en: "The first three are correct. black long hair → long black hair (length before colour). a long hair = one single hair; say long hair.",
+            ru: "Первые три верны. black long hair → long black hair (длина перед цветом). a long hair — это «один длинный волос»; нужно long hair.",
+            uz: "Dastlabki uchtasi to‘g‘ri. black long hair → long black hair (uzunlik rangdan oldin). a long hair — «bitta uzun tuk»; long hair deyish kerak.",
+          },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-describe-e11", kind: "fill",
+          instr: { en: "Write one word to complete the question.", ru: "Впишите одно слово, чтобы закончить вопрос.", uz: "Savolni to‘ldirish uchun bitta so‘z yozing." },
+          prompt: "What ___ your sister look like?",
+          answer: ["does"],
+          tr: { ru: "Как выглядит твоя сестра?", uz: "Opang qanday ko‘rinishda?" },
+          hint: { en: "look is a normal verb; your sister = she.", ru: "look — обычный глагол; your sister = she.", uz: "look — oddiy fe’l; your sister = she." },
+          why: { en: "What does she look like? — does for he/she.", ru: "What does she look like? — does для he/she.", uz: "What does she look like? — he/she uchun does." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-describe-e12", kind: "mc", instr: CHOOSE,
+          prompt: "How is your grandmother?",
+          options: ["She's fine, thanks.", "She's old and kind.", "She's got grey hair."], answer: 0,
+          wrong: {
+            1: { en: "That answers What is she like?", ru: "Это ответ на What is she like?", uz: "Bu What is she like? ga javob." },
+            2: { en: "That answers What does she look like?", ru: "Это ответ на What does she look like?", uz: "Bu What does she look like? ga javob." },
+          },
+          hint: { en: "How is…? = health.", ru: "How is…? — о самочувствии.", uz: "How is…? — ahvoli haqida." },
+          why: { en: "How is she? asks about health: She's fine, thanks.", ru: "How is she? — о самочувствии: She's fine, thanks.", uz: "How is she? — ahvoli haqida: She's fine, thanks." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-describe-e13", kind: "listen", instr: LISTEN,
+          say: "My friend Sara is short and she's got curly red hair. She's very funny.",
+          prompt: "What does Sara look like?",
+          options: ["Tall with straight red hair", "Short with curly red hair", "Short with straight black hair"], answer: 1,
+          wrong: {
+            0: { en: "She is short, and her hair is curly.", ru: "Она невысокая, а волосы кудрявые.", uz: "U past bo‘yli, sochi jingalak." },
+            2: { en: "Her hair is curly and red.", ru: "Волосы у неё кудрявые и рыжие.", uz: "Uning sochi jingalak va malla." },
+          },
+          hint: { en: "Listen for short and curly.", ru: "Слушайте short и curly.", uz: "short va curly ga quloq soling." },
+          why: { en: "Sara is short and she's got curly red hair.", ru: "Сара невысокая, у неё кудрявые рыжие волосы.", uz: "Sara past bo‘yli, sochi jingalak va malla." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-describe-e14", kind: "listen", instr: LISTEN,
+          say: "What's your brother like? — Oh, he's quiet and a bit shy, but he's very kind.",
+          prompt: "What is the brother like?",
+          options: ["Friendly and funny", "Shy and kind", "Tall and slim"], answer: 1,
+          wrong: {
+            0: { en: "He is quiet and shy — not funny.", ru: "Он тихий и стеснительный — не весёлый.", uz: "U jim va uyatchan — quvnoq emas." },
+            2: { en: "That is appearance. The question is about character.", ru: "Это внешность, а вопрос о характере.", uz: "Bu tashqi ko‘rinish, savol esa fe’l-atvor haqida." },
+          },
+          hint: { en: "Character words: shy, kind, quiet…", ru: "Слова о характере: shy, kind, quiet…", uz: "Fe’l-atvor so‘zlari: shy, kind, quiet…" },
+          why: { en: "He's quiet and a bit shy, but very kind.", ru: "Он тихий, немного стеснительный, но очень добрый.", uz: "U jim, biroz uyatchan, lekin juda mehribon." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-describe-e15", kind: "dict", instr: DICT,
+          say: "He's tall and he's got short dark hair.",
+          answer: ["He's tall and he's got short dark hair.", "He is tall and he has got short dark hair.", "He is tall and he's got short dark hair.", "He's tall and he has got short dark hair."],
+          hint: { en: "He's tall = he is; he's got = he has got.", ru: "He's tall = he is; he's got = he has got.", uz: "He's tall = he is; he's got = he has got." },
+          why: { en: "He's tall (is) and he's got (has got) short dark hair — length before colour.", ru: "He's tall (is) and he's got (has got) short dark hair — длина перед цветом.", uz: "He's tall (is) and he's got (has got) short dark hair — uzunlik rangdan oldin." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-describe-e16", kind: "order", instr: ORDER_Q,
+          words: ["What", "does", "your", "brother", "look", "like"],
+          tr: { ru: "Как выглядит твой брат?", uz: "Akang qanday ko‘rinishda?" },
+          hint: { en: "What + does + person + look like?", ru: "What + does + кто + look like?", uz: "What + does + kim + look like?" },
+          why: { en: "What does your brother look like? — does before the person, look like at the end.", ru: "What does your brother look like? — does перед подлежащим, look like в конце.", uz: "What does your brother look like? — does egadan oldin, look like oxirida." },
+        },
+      },
+      {
+        t: "speak", mode: "role",
+        prompt: {
+          en: "Read B's part aloud: describe your best friend. Play A's question, answer about your real friend, then listen to B.",
+          ru: "Прочитайте вслух реплики B: опишите своего лучшего друга. Включите вопрос A, ответьте о своём настоящем друге, затем послушайте B.",
+          uz: "B ning gaplarini ovoz chiqarib o‘qing: eng yaqin do‘stingizni tasvirlang. A ning savolini ijro eting, haqiqiy do‘stingiz haqida javob bering, so‘ng B ni tinglang.",
+        },
+        lines: [
+          { who: "A", voice: "m", text: "What does your best friend look like?", tr: { ru: "Как выглядит твой лучший друг?", uz: "Eng yaqin do‘sting qanday ko‘rinishda?" } },
+          { who: "B", voice: "f", text: "She's short and slim. She's got long straight hair and brown eyes.", tr: { ru: "Она невысокая и стройная. У неё длинные прямые волосы и карие глаза.", uz: "U past bo‘yli va qomatli. Sochi uzun va tekis, ko‘zlari jigarrang." } },
+          { who: "A", voice: "m", text: "And what is she like?", tr: { ru: "А какая она по характеру?", uz: "Fe’l-atvori qanday?" } },
+          { who: "B", voice: "f", text: "She's very kind and a bit shy.", tr: { ru: "Она очень добрая и немного стеснительная.", uz: "U juda mehribon va biroz uyatchan." } },
+        ],
+      },
+      {
+        t: "write", min: 30,
+        prompt: {
+          en: "Describe a person in your family or a friend. What does he or she look like? What is he or she like?",
+          ru: "Опишите члена вашей семьи или друга. Как он или она выглядит? Какой у него или неё характер?",
+          uz: "Oilangizdagi bir kishini yoki do‘stingizni tasvirlang. U qanday ko‘rinishda? U qanday odam?",
+        },
+        tips: [
+          { en: "be for height and age: He is tall. have got for hair and eyes: He has got brown eyes.", ru: "be — для роста и возраста: He is tall. have got — для волос и глаз: He has got brown eyes.", uz: "Bo‘y va yosh uchun be: He is tall. Soch va ko‘z uchun have got: He has got brown eyes." },
+          { en: "Length → colour: short black hair.", ru: "Длина → цвет: short black hair.", uz: "Uzunlik → rang: short black hair." },
+          { en: "Finish with character: kind, funny, friendly, shy.", ru: "Закончите характером: kind, funny, friendly, shy.", uz: "Fe’l-atvor bilan yakunlang: kind, funny, friendly, shy." },
+        ],
+        model: "My grandfather's name is Karim. He is quite old, but he is tall and strong. He has got short white hair and a white beard, and he wears glasses. He is very kind and funny. He always tells us interesting stories.",
+        modelTr: {
+          ru: "Моего дедушку зовут Карим. Он довольно пожилой, но высокий и сильный. У него короткие белые волосы и белая борода, и он носит очки. Он очень добрый и весёлый. Он всегда рассказывает нам интересные истории.",
+          uz: "Bobomning ismi Karim. U ancha keksa, lekin baland bo‘yli va baquvvat. Sochi kalta va oq, soqoli ham oq, ko‘zoynak taqadi. U juda mehribon va quvnoq. U bizga doim qiziqarli hikoyalar aytib beradi.",
+        },
+      },
+    ],
+    quiz: [
+      {
+        id: "a1-describe-q1", kind: "mc", instr: CHOOSE,
+        prompt: "What is your brother like?",
+        options: ["He's kind and funny.", "He's got short hair.", "He likes football."], answer: 0,
+        hint: { en: "be like = character.", ru: "be like — характер.", uz: "be like — fe’l-atvor." },
+        why: { en: "What is he like? asks about character: He's kind and funny.", ru: "What is he like? — о характере: He's kind and funny.", uz: "What is he like? — fe’l-atvor haqida: He's kind and funny." },
+      },
+      {
+        id: "a1-describe-q2", kind: "mc", instr: CHOOSE,
+        prompt: "She ___ green eyes.",
+        options: ["is", "has got", "have got"], answer: 1,
+        hint: { en: "Eyes → have got; she → has.", ru: "Глаза → have got; she → has.", uz: "Ko‘z → have got; she → has." },
+        why: { en: "She has got green eyes.", ru: "She has got green eyes — у неё зелёные глаза.", uz: "She has got green eyes — uning ko‘zlari yashil." },
+      },
+      {
+        id: "a1-describe-q3", kind: "fill",
+        instr: { en: "Write the missing word.", ru: "Впишите пропущенное слово.", uz: "Tushirib qoldirilgan so‘zni yozing." },
+        prompt: "My uncle can't read without his ___.",
+        answer: ["glasses"],
+        tr: { ru: "Мой дядя не может читать без очков.", uz: "Amakim ko‘zoynaksiz o‘qiy olmaydi." },
+        hint: { en: "You wear them on your eyes.", ru: "Их носят на глазах.", uz: "Ularni ko‘zga taqishadi." },
+        why: { en: "glasses help you see better — always with -es: glasses.", ru: "glasses — очки, всегда во множественном числе.", uz: "glasses — ko‘zoynak, doim ko‘plik shaklida." },
+      },
+      {
+        id: "a1-describe-q4", kind: "fix", instr: FIX,
+        sentence: "What is your mother look like?", at: 1, answer: ["does"],
+        hint: { en: "look is a normal verb.", ru: "look — обычный глагол.", uz: "look — oddiy fe’l." },
+        why: { en: "What does your mother look like?", ru: "What does your mother look like? — Как выглядит твоя мама?", uz: "What does your mother look like? — Onang qanday ko‘rinishda?" },
+      },
+      {
+        id: "a1-describe-q5", kind: "mc",
+        instr: { en: "Choose the correct sentence.", ru: "Выберите правильное предложение.", uz: "To‘g‘ri gapni tanlang." },
+        prompt: "Which sentence is correct?",
+        options: ["He has got short dark hair.", "He has got dark short hair.", "He has got short dark hairs."], answer: 0,
+        hint: { en: "Length before colour; hair has no -s.", ru: "Длина перед цветом; hair без -s.", uz: "Uzunlik rangdan oldin; hair -s siz." },
+        why: { en: "short (length) → dark (colour) → hair: He has got short dark hair.", ru: "short (длина) → dark (цвет) → hair: He has got short dark hair.", uz: "short (uzunlik) → dark (rang) → hair: He has got short dark hair." },
+      },
+    ],
+  },
   /* @@NEXT@@ */
 ];

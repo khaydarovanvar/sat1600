@@ -1096,4 +1096,345 @@ export const LESSONS: ELesson[] = [
       },
     ],
   },
+  {
+    id: "a1-food-meals", level: "a1", unit: "a1-u4", title: "Food and meals",
+    mins: 15, skills: ["vocabulary", "reading", "writing"],
+    goal: {
+      en: "You will be able to name meals and common food, say what you have for breakfast, lunch and dinner, and talk about cooking with cook, bake, fry and boil.",
+      ru: "Вы сможете называть приёмы пищи и обычные продукты, рассказывать, что едите на завтрак, обед и ужин, и говорить о готовке с помощью cook, bake, fry и boil.",
+      uz: "Siz ovqatlanish vaqtlari va oddiy taomlarni nomlay olasiz, nonushta, tushlik va kechki ovqatda nima yeyishingizni ayta olasiz hamda cook, bake, fry va boil yordamida ovqat pishirish haqida gapira olasiz.",
+    },
+    blocks: [
+      {
+        t: "explain",
+        head: { en: "Meals of the day", ru: "Приёмы пищи", uz: "Kunlik ovqatlar" },
+        body: {
+          en: "There are three main meals: breakfast in the morning, lunch in the middle of the day and dinner in the evening. A snack is a small food between meals, like an apple or a few nuts. Dessert is something sweet after a meal: ice cream, cake or fruit. With meals we use the verb have, with no a/an: have breakfast, have lunch, have dinner. To ask about food, say: What do you have for breakfast?",
+          ru: "Три основных приёма пищи: breakfast — завтрак (утром), lunch — обед (в середине дня), dinner — ужин (вечером). Snack — перекус между едой, например яблоко или несколько орехов. Dessert — сладкое после еды: мороженое, торт или фрукты. С приёмами пищи используется глагол have, без a/an: have breakfast, have lunch, have dinner. Чтобы спросить о еде: What do you have for breakfast? — Что ты ешь на завтрак?",
+          uz: "Uchta asosiy ovqat bor: breakfast — nonushta (ertalab), lunch — tushlik (kun o‘rtasida), dinner — kechki ovqat (kechqurun). Snack — ovqatlar orasidagi yengil tamaddi, masalan olma yoki bir nechta yong‘oq. Dessert — ovqatdan keyingi shirinlik: muzqaymoq, tort yoki meva. Ovqatlar bilan have fe’li a/an siz ishlatiladi: have breakfast, have lunch, have dinner. Ovqat haqida so‘rash: What do you have for breakfast? — Nonushtaga nima yeysan?",
+        },
+        rules: [
+          { en: "have breakfast / lunch / dinner / a snack — NOT have a breakfast.", ru: "have breakfast / lunch / dinner / a snack — НЕ have a breakfast.", uz: "have breakfast / lunch / dinner / a snack — have a breakfast EMAS." },
+          { en: "for + meal: What do you have for lunch? — Soup and salad.", ru: "for + приём пищи: What do you have for lunch? — Soup and salad.", uz: "for + ovqat: What do you have for lunch? — Soup and salad." },
+          { en: "завтракать / nonushta qilmoq = have breakfast. NOT “I breakfast” and NOT “I do breakfast”. (You may also hear eat breakfast, but have breakfast is the usual way.)", ru: "«Завтракать» = have breakfast. НЕ «I breakfast». (Можно услышать и eat breakfast, но обычно говорят have breakfast.)", uz: "“Nonushta qilmoq” = have breakfast. “I do breakfast” EMAS. (eat breakfast ham uchraydi, lekin odatda have breakfast deyiladi.)" },
+        ],
+        pattern: "have + breakfast / lunch / dinner · for + breakfast / lunch / dinner",
+      },
+      {
+        t: "explain",
+        head: { en: "Food groups and cooking verbs", ru: "Группы продуктов и глаголы готовки", uz: "Oziq-ovqat guruhlari va pishirish fe’llari" },
+        body: {
+          en: "Learn food words in groups — it is easier to remember them. Vegetables: carrots, onions, potatoes, tomatoes. Fruit: apples, grapes, melons. Dairy: milk, cheese, yoghurt. Dishes: plov, soup, salad. Cooking verbs: cook = make hot food (cook plov); bake = in the oven (bake bread, bake a cake); fry = in a pan with hot oil (fry eggs); boil = in very hot water (boil eggs, boil water). Strategy: put each new word in a sentence about your family: My grandmother bakes bread.",
+          ru: "Учите слова о еде группами — так легче запомнить. Vegetables (овощи): carrots, onions, potatoes, tomatoes. Fruit (фрукты): apples, grapes, melons. Dairy (молочные продукты): milk, cheese, yoghurt. Блюда: plov, soup, salad. Глаголы готовки: cook — готовить горячую еду (cook plov); bake — печь в духовке (bake bread, bake a cake); fry — жарить на сковороде с маслом (fry eggs); boil — варить, кипятить (boil eggs, boil water). Совет: придумайте с каждым новым словом предложение о своей семье: My grandmother bakes bread.",
+          uz: "Ovqat haqidagi so‘zlarni guruhlab o‘rganing — shunda oson eslab qolasiz. Vegetables (sabzavotlar): carrots, onions, potatoes, tomatoes. Fruit (mevalar): apples, grapes, melons. Dairy (sut mahsulotlari): milk, cheese, yoghurt. Taomlar: plov, soup, salad. Pishirish fe’llari: cook — issiq ovqat tayyorlamoq (cook plov); bake — pechda yopmoq/pishirmoq (bake bread, bake a cake); fry — tovada yog‘da qovurmoq (fry eggs); boil — qaynatmoq (boil eggs, boil water). Maslahat: har bir yangi so‘z bilan oilangiz haqida gap tuzing: My grandmother bakes bread.",
+        },
+        rules: [
+          { en: "cook plov / soup · bake bread / a cake · fry eggs / fish · boil eggs / water", ru: "cook plov / soup · bake bread / a cake · fry eggs / fish · boil eggs / water", uz: "cook plov / soup · bake bread / a cake · fry eggs / fish · boil eggs / water" },
+          { en: "vegetables is countable (two carrots); fruit is usually uncountable: I eat a lot of fruit.", ru: "vegetables — исчисляемое (two carrots); fruit обычно неисчисляемое: I eat a lot of fruit.", uz: "vegetables — sanaladigan (two carrots); fruit odatda sanalmaydi: I eat a lot of fruit." },
+          { en: "In English you have or eat soup — you do not drink soup.", ru: "Суп по-английски едят: have / eat soup, а не drink soup.", uz: "Ingliz tilida sho‘rva “ichilmaydi”: have / eat soup deyiladi, drink soup emas." },
+        ],
+        pattern: "cook (hot food) · bake (oven) · fry (pan + oil) · boil (hot water)",
+      },
+      {
+        t: "examples",
+        items: [
+          {
+            en: "I have breakfast at seven o'clock.", tr: { ru: "Я завтракаю в семь часов.", uz: "Men soat yettida nonushta qilaman." }, hl: "have breakfast",
+            note: { en: "One Russian/Uzbek verb = have + meal in English.", ru: "Один русский глагол «завтракаю» = have breakfast.", uz: "“Nonushta qilaman” = have breakfast (do emas)." },
+          },
+          { en: "We usually have lunch at school.", tr: { ru: "Обычно мы обедаем в школе.", uz: "Biz odatda maktabda tushlik qilamiz." }, hl: "have lunch" },
+          { en: "What do you have for dinner?", tr: { ru: "Что ты ешь на ужин?", uz: "Kechki ovqatga nima yeysan?" }, hl: "for dinner" },
+          { en: "On Fridays my mother cooks plov.", tr: { ru: "По пятницам мама готовит плов.", uz: "Juma kunlari onam palov pishiradi." }, hl: "cooks plov" },
+          { en: "My grandmother bakes bread in the oven.", tr: { ru: "Бабушка печёт хлеб в духовке.", uz: "Buvim pechda non yopadi." }, hl: "bakes" },
+          { en: "He fries eggs for breakfast.", tr: { ru: "На завтрак он жарит яйца.", uz: "U nonushtaga tuxum qovuradi." }, hl: "fries" },
+          { en: "I have a snack after school.", tr: { ru: "После школы я перекусываю.", uz: "Maktabdan keyin tamaddi qilaman." }, hl: "a snack" },
+          {
+            en: "For dessert we have ice cream.", tr: { ru: "На десерт у нас мороженое.", uz: "Desertga muzqaymoq yeymiz." }, hl: "For dessert",
+            note: { en: "dessert /dɪˈzɜːt/ has ss. desert /ˈdez.ət/ (one s) is the Sahara!", ru: "dessert /dɪˈzɜːt/ — с двумя s. desert /ˈdez.ət/ (одна s) — это пустыня!", uz: "dessert /dɪˈzɜːt/ — ikkita s bilan. desert /ˈdez.ət/ (bitta s) — bu cho‘l!" },
+          },
+          { en: "Milk, cheese and yoghurt are dairy products.", tr: { ru: "Молоко, сыр и йогурт — молочные продукты.", uz: "Sut, pishloq va yogurt — sut mahsulotlari." }, hl: "dairy" },
+          { en: "There are a lot of vegetables in this soup.", tr: { ru: "В этом супе много овощей.", uz: "Bu sho‘rvada sabzavot ko‘p." }, hl: "vegetables" },
+          { en: "We have salad with tomatoes and cucumbers.", tr: { ru: "У нас салат с помидорами и огурцами.", uz: "Bizda pomidor va bodringli salat bor." }, hl: "salad" },
+        ],
+      },
+      {
+        t: "vocab",
+        words: [
+          { w: "breakfast", ipa: "/ˈbrek.fəst/", pos: "noun", def: { en: "the first meal of the day, in the morning", ru: "первый приём пищи, утром", uz: "kunning birinchi ovqati, ertalab" }, tr: { ru: "завтрак", uz: "nonushta" }, ex: "I have breakfast at seven.", exTr: { ru: "Я завтракаю в семь.", uz: "Men yettida nonushta qilaman." } },
+          { w: "lunch", ipa: "/lʌntʃ/", pos: "noun", def: { en: "the meal in the middle of the day", ru: "еда в середине дня", uz: "kun o‘rtasidagi ovqat" }, tr: { ru: "обед", uz: "tushlik" }, ex: "We have lunch at one o'clock.", exTr: { ru: "Мы обедаем в час.", uz: "Biz soat birda tushlik qilamiz." } },
+          { w: "dinner", ipa: "/ˈdɪn.ə/", pos: "noun", def: { en: "the main meal in the evening", ru: "основная еда вечером", uz: "kechqurungi asosiy ovqat" }, tr: { ru: "ужин", uz: "kechki ovqat" }, ex: "What's for dinner tonight?", exTr: { ru: "Что сегодня на ужин?", uz: "Bugun kechki ovqatga nima?" } },
+          { w: "snack", ipa: "/snæk/", pos: "noun", def: { en: "a small amount of food between meals", ru: "немного еды между основными приёмами пищи", uz: "asosiy ovqatlar orasida yeyiladigan oz ovqat" }, tr: { ru: "перекус", uz: "tamaddi, yengil ovqat" }, ex: "An apple is a good snack.", exTr: { ru: "Яблоко — хороший перекус.", uz: "Olma — yaxshi tamaddi." } },
+          { w: "dessert", ipa: "/dɪˈzɜːt/", pos: "noun", def: { en: "sweet food after a meal; spelt with ss", ru: "сладкое после еды; пишется с ss", uz: "ovqatdan keyingi shirinlik; ss bilan yoziladi" }, tr: { ru: "десерт", uz: "desert, shirinlik" }, ex: "What's for dessert?", exTr: { ru: "Что на десерт?", uz: "Desertga nima bor?" } },
+          { w: "plov", ipa: "/plɒv/", pos: "noun", def: { en: "a dish of rice cooked with meat, carrots and onions", ru: "блюдо из риса с мясом, морковью и луком", uz: "go‘sht, sabzi va piyoz bilan pishirilgan guruchli taom" }, tr: { ru: "плов", uz: "palov, osh" }, ex: "We cook plov for guests.", exTr: { ru: "Для гостей мы готовим плов.", uz: "Mehmonlarga palov qilamiz." } },
+          { w: "soup", ipa: "/suːp/", pos: "noun", def: { en: "hot liquid food made with water, meat or vegetables; you eat it with a spoon", ru: "горячее жидкое блюдо из воды, мяса или овощей; его едят ложкой", uz: "suv, go‘sht yoki sabzavotdan tayyorlangan suyuq issiq taom; qoshiqda yeyiladi" }, tr: { ru: "суп", uz: "sho‘rva" }, ex: "I have soup for lunch.", exTr: { ru: "На обед я ем суп.", uz: "Tushlikka sho‘rva ichaman." } },
+          { w: "salad", ipa: "/ˈsæl.əd/", pos: "noun", def: { en: "cold vegetables cut into pieces and mixed", ru: "нарезанные и смешанные холодные овощи", uz: "to‘g‘ralgan va aralashtirilgan sovuq sabzavotlar" }, tr: { ru: "салат", uz: "salat" }, ex: "This salad has tomatoes and onions.", exTr: { ru: "В этом салате помидоры и лук.", uz: "Bu salatda pomidor va piyoz bor." } },
+          { w: "vegetables", ipa: "/ˈvedʒ.tə.bəlz/", pos: "noun", def: { en: "plants we eat, like carrots and potatoes. Say three syllables: VEJ-ta-bls", ru: "растения, которые едят, например морковь и картофель. Три слога: VEJ-ta-bls", uz: "yeyiladigan o‘simliklar, masalan sabzi va kartoshka. Uch bo‘g‘in: VEJ-ta-bls" }, tr: { ru: "овощи", uz: "sabzavotlar" }, ex: "Eat a lot of vegetables!", exTr: { ru: "Ешь побольше овощей!", uz: "Ko‘proq sabzavot yeng!" } },
+          { w: "fruit", ipa: "/fruːt/", pos: "noun", def: { en: "sweet food from trees and plants, like apples and grapes", ru: "сладкие плоды деревьев и растений, например яблоки и виноград", uz: "daraxt va o‘simliklarning shirin mevasi, masalan olma va uzum" }, tr: { ru: "фрукты", uz: "meva" }, ex: "We have fruit for dessert.", exTr: { ru: "На десерт у нас фрукты.", uz: "Desertga meva yeymiz." } },
+          { w: "dairy", ipa: "/ˈdeə.ri/", pos: "noun", def: { en: "milk and food made from milk: cheese, yoghurt, butter", ru: "молоко и продукты из него: сыр, йогурт, масло", uz: "sut va sutdan tayyorlangan mahsulotlar: pishloq, yogurt, sariyog‘" }, tr: { ru: "молочные продукты", uz: "sut mahsulotlari" }, ex: "Dairy is good for your teeth.", exTr: { ru: "Молочные продукты полезны для зубов.", uz: "Sut mahsulotlari tishlar uchun foydali." } },
+          { w: "cook", ipa: "/kʊk/", pos: "verb", def: { en: "to make hot food", ru: "готовить горячую еду", uz: "issiq ovqat tayyorlamoq" }, tr: { ru: "готовить", uz: "pishirmoq, ovqat qilmoq" }, ex: "My father cooks on Sundays.", exTr: { ru: "Папа готовит по воскресеньям.", uz: "Dadam yakshanba kunlari ovqat qiladi." } },
+          { w: "bake", ipa: "/beɪk/", pos: "verb", def: { en: "to cook bread or cakes in an oven", ru: "печь хлеб или торты в духовке", uz: "non yoki tortni pechda pishirmoq" }, tr: { ru: "печь", uz: "yopmoq, pishirmoq (pechda)" }, ex: "We bake a cake for her birthday.", exTr: { ru: "Мы печём торт на её день рождения.", uz: "Uning tug‘ilgan kuniga tort pishiramiz." } },
+          { w: "fry", ipa: "/fraɪ/", pos: "verb", def: { en: "to cook in a pan with hot oil", ru: "готовить на сковороде с горячим маслом", uz: "tovada qizigan yog‘da pishirmoq" }, tr: { ru: "жарить", uz: "qovurmoq" }, ex: "She fries potatoes with onions.", exTr: { ru: "Она жарит картошку с луком.", uz: "U kartoshkani piyoz bilan qovuradi." } },
+          { w: "boil", ipa: "/bɔɪl/", pos: "verb", def: { en: "to cook in very hot water; to make water very hot", ru: "варить в кипящей воде; кипятить воду", uz: "qaynoq suvda pishirmoq; suvni qaynatmoq" }, tr: { ru: "варить, кипятить", uz: "qaynatmoq" }, ex: "Boil the eggs for ten minutes.", exTr: { ru: "Вари яйца десять минут.", uz: "Tuxumni o‘n daqiqa qaynating." } },
+        ],
+      },
+      {
+        t: "reading",
+        title: "Meals in Dilnoza's family",
+        text: "Dilnoza lives in Tashkent with her parents, her brother and her grandmother. She has breakfast at seven o'clock. There is always tea, bread, cheese and honey on the table, and sometimes her father fries eggs. Dilnoza has lunch at school at one o'clock: usually soup and a salad. After school she has a snack — an apple or a few nuts. The family has dinner together at seven in the evening. On Fridays her grandmother cooks plov with rice, meat, carrots and onions. It is everyone's favourite dish! For dessert they usually have fruit: grapes or melon in summer. On Sundays Dilnoza and her grandmother bake a cake. Dilnoza never has a big dinner after nine o'clock.",
+        tr: {
+          ru: "Дилноза живёт в Ташкенте с родителями, братом и бабушкой. Она завтракает в семь часов. На столе всегда чай, хлеб, сыр и мёд, а иногда папа жарит яйца. Дилноза обедает в школе в час: обычно суп и салат. После школы она перекусывает — яблоком или несколькими орехами. Вся семья ужинает вместе в семь вечера. По пятницам бабушка готовит плов с рисом, мясом, морковью и луком. Это любимое блюдо всех! На десерт обычно фрукты: летом виноград или дыня. По воскресеньям Дилноза с бабушкой пекут торт. Дилноза никогда не ест плотный ужин после девяти часов.",
+          uz: "Dilnoza Toshkentda ota-onasi, akasi va buvisi bilan yashaydi. U soat yettida nonushta qiladi. Dasturxonda doim choy, non, pishloq va asal bo‘ladi, ba’zan dadasi tuxum qovuradi. Dilnoza maktabda soat birda tushlik qiladi: odatda sho‘rva va salat. Maktabdan keyin tamaddi qiladi — olma yoki bir nechta yong‘oq. Oila kechqurun soat yettida birga kechki ovqat qiladi. Juma kunlari buvisi guruch, go‘sht, sabzi va piyoz bilan palov pishiradi. Bu hammaning sevimli taomi! Desertga odatda meva yeyishadi: yozda uzum yoki qovun. Yakshanba kunlari Dilnoza buvisi bilan tort pishiradi. Dilnoza soat to‘qqizdan keyin hech qachon ko‘p ovqat yemaydi.",
+        },
+        note: { en: "Find every have + meal in the text. How many can you see?", ru: "Найдите в тексте все сочетания have + приём пищи. Сколько их?", uz: "Matndan barcha have + ovqat birikmalarini toping. Nechta ekan?" },
+      },
+      {
+        t: "mistakes",
+        items: [
+          {
+            wrong: "I breakfast at seven.", right: "I have breakfast at seven.",
+            why: { en: "breakfast is a noun, not a verb. Use have + breakfast.", ru: "breakfast — существительное, а не глагол, как «завтракать». Нужно have breakfast.", uz: "breakfast — ot, fe’l emas. have breakfast deyiladi." },
+          },
+          {
+            wrong: "I do breakfast at seven.", right: "I have breakfast at seven.",
+            why: { en: "Do not translate qilmoq as do: nonushta qilmoq = have breakfast.", ru: "С приёмами пищи используется have, а не do.", uz: "“qilmoq” ni do deb tarjima qilmang: nonushta qilmoq = have breakfast." },
+          },
+          {
+            wrong: "We have a lunch at one o'clock.", right: "We have lunch at one o'clock.",
+            why: { en: "No a/an before breakfast, lunch and dinner.", ru: "Перед breakfast, lunch и dinner артикль a/an не ставится.", uz: "breakfast, lunch va dinner oldidan a/an qo‘yilmaydi." },
+          },
+          {
+            wrong: "I drink soup for lunch.", right: "I have soup for lunch.",
+            why: { en: "In English you have or eat soup — you don't drink it.", ru: "Суп по-английски «едят»: have / eat soup.", uz: "O‘zbekchada sho‘rva “ichiladi”, inglizchada esa have / eat soup deyiladi." },
+          },
+          {
+            wrong: "For desert we have ice cream.", right: "For dessert we have ice cream.",
+            why: { en: "dessert (ss, /dɪˈzɜːt/) = sweet food. desert (one s, /ˈdez.ət/) = a hot, dry place.", ru: "dessert (две s, /dɪˈzɜːt/) — сладкое. desert (одна s, /ˈdez.ət/) — пустыня.", uz: "dessert (ikkita s, /dɪˈzɜːt/) — shirinlik. desert (bitta s, /ˈdez.ət/) — cho‘l." },
+          },
+        ],
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-food-meals-e1", kind: "match",
+          instr: { en: "Match the meal with its meaning.", ru: "Соедините приём пищи с его значением.", uz: "Ovqat nomini ma’nosi bilan moslang." },
+          pairs: [
+            { en: "breakfast", m: { en: "the first meal, in the morning", ru: "первая еда, утром", uz: "birinchi ovqat, ertalab" } },
+            { en: "lunch", m: { en: "the meal in the middle of the day", ru: "еда в середине дня", uz: "kun o‘rtasidagi ovqat" } },
+            { en: "dinner", m: { en: "the main meal in the evening", ru: "основная еда вечером", uz: "kechqurungi asosiy ovqat" } },
+            { en: "snack", m: { en: "a small food between meals", ru: "небольшой перекус между едой", uz: "ovqatlar orasidagi yengil tamaddi" } },
+            { en: "dessert", m: { en: "something sweet after a meal", ru: "сладкое после еды", uz: "ovqatdan keyingi shirinlik" } },
+          ],
+          hint: { en: "Think about the time of day.", ru: "Подумайте о времени дня.", uz: "Kunning qaysi vaqti ekanini o‘ylang." },
+          why: { en: "breakfast — morning; lunch — midday; dinner — evening; snack — between meals; dessert — sweet, after a meal.", ru: "breakfast — утро; lunch — середина дня; dinner — вечер; snack — между едой; dessert — сладкое после еды.", uz: "breakfast — ertalab; lunch — kun o‘rtasi; dinner — kechqurun; snack — ovqatlar orasi; dessert — ovqatdan keyingi shirinlik." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-food-meals-e2", kind: "match",
+          instr: { en: "Match the cooking verb with its meaning.", ru: "Соедините глагол с его значением.", uz: "Pishirish fe’lini ma’nosi bilan moslang." },
+          pairs: [
+            { en: "bake", m: { en: "cook in the oven", ru: "готовить в духовке", uz: "pechda pishirmoq" } },
+            { en: "fry", m: { en: "cook in a pan with hot oil", ru: "готовить на сковороде в масле", uz: "tovada yog‘da pishirmoq" } },
+            { en: "boil", m: { en: "cook in very hot water", ru: "готовить в кипящей воде", uz: "qaynoq suvda pishirmoq" } },
+            { en: "cook", m: { en: "make any hot food", ru: "готовить любую горячую еду", uz: "har qanday issiq ovqat tayyorlamoq" } },
+          ],
+          hint: { en: "Oven, pan, water — or any hot food.", ru: "Духовка, сковорода, вода — или любая горячая еда.", uz: "Pech, tova, suv — yoki har qanday issiq ovqat." },
+          why: { en: "bake — oven; fry — pan and oil; boil — hot water; cook — the general word.", ru: "bake — духовка; fry — сковорода и масло; boil — кипящая вода; cook — общее слово.", uz: "bake — pech; fry — tova va yog‘; boil — qaynoq suv; cook — umumiy so‘z." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-food-meals-e3", kind: "mc", instr: CHOOSE,
+          prompt: "Which is a dairy product?",
+          options: ["cheese", "carrot", "rice", "apple"], answer: 0,
+          hint: { en: "Dairy is made from milk.", ru: "Молочные продукты делают из молока.", uz: "Sut mahsulotlari sutdan tayyorlanadi." },
+          why: { en: "Cheese is made from milk, so it is dairy. A carrot is a vegetable, an apple is fruit.", ru: "Сыр делают из молока — это молочный продукт. Морковь — овощ, яблоко — фрукт.", uz: "Pishloq sutdan tayyorlanadi — bu sut mahsuloti. Sabzi — sabzavot, olma — meva." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-food-meals-e4", kind: "multi",
+          instr: { en: "Choose all the vegetables.", ru: "Выберите все овощи.", uz: "Barcha sabzavotlarni tanlang." },
+          prompt: "Which words are vegetables?",
+          options: ["carrot", "onion", "banana", "potato", "cheese", "grapes"], answer: [0, 1, 3],
+          hint: { en: "Three words. Fruit and dairy are not vegetables.", ru: "Три слова. Фрукты и молочное — не овощи.", uz: "Uchta so‘z. Meva va sut mahsulotlari sabzavot emas." },
+          why: { en: "carrot, onion and potato are vegetables. banana and grapes are fruit; cheese is dairy.", ru: "carrot, onion, potato — овощи. banana и grapes — фрукты, cheese — молочный продукт.", uz: "carrot, onion, potato — sabzavotlar. banana va grapes — meva, cheese — sut mahsuloti." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-food-meals-e5", kind: "mc", instr: CHOOSE,
+          prompt: "I ___ breakfast at seven o'clock.",
+          options: ["do", "have", "drink"], answer: 1,
+          wrong: {
+            0: { en: "nonushta qilmoq is not “do breakfast”. Use have.", ru: "С приёмами пищи не используют do. Нужно have.", uz: "“Nonushta qilmoq” — do breakfast emas. have ishlatiladi." },
+            2: { en: "You drink tea, but you have breakfast.", ru: "Чай пьют (drink), а завтракают — have breakfast.", uz: "Choy ichiladi (drink), nonushta esa have breakfast." },
+          },
+          hint: { en: "The verb for all meals.", ru: "Глагол для всех приёмов пищи.", uz: "Barcha ovqatlar uchun bitta fe’l." },
+          why: { en: "have + meal: I have breakfast at seven o'clock.", ru: "have + приём пищи: I have breakfast at seven o'clock.", uz: "have + ovqat: I have breakfast at seven o'clock." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-food-meals-e6", kind: "fill",
+          instr: { en: "Write the cooking verb with the right ending.", ru: "Напишите глагол готовки с правильным окончанием.", uz: "Pishirish fe’lini to‘g‘ri qo‘shimcha bilan yozing." },
+          prompt: "My grandmother ___ bread in the oven every Saturday.",
+          answer: ["bakes", "makes"],
+          tr: { ru: "Бабушка каждую субботу печёт хлеб в духовке.", uz: "Buvim har shanba pechda non yopadi." },
+          hint: { en: "In the oven… and she → -s.", ru: "В духовке… и she → -s.", uz: "Pechda… va she → -s." },
+          why: { en: "We bake bread in an oven; with she the verb takes -s: bakes.", ru: "Хлеб пекут (bake) в духовке; с she глагол получает -s: bakes.", uz: "Non pechda yopiladi (bake); she bilan fe’l -s oladi: bakes." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-food-meals-e7", kind: "fill",
+          instr: { en: "Write the missing preposition.", ru: "Впишите пропущенный предлог.", uz: "Tushirib qoldirilgan predlogni yozing." },
+          prompt: "What do you usually have ___ lunch?",
+          answer: ["for"],
+          tr: { ru: "Что ты обычно ешь на обед?", uz: "Tushlikka odatda nima yeysan?" },
+          hint: { en: "на обед / tushlikka = ___ lunch.", ru: "«на обед» = ___ lunch.", uz: "“tushlikka” = ___ lunch." },
+          why: { en: "for + meal: What do you have for lunch?", ru: "for + приём пищи: What do you have for lunch?", uz: "for + ovqat: What do you have for lunch?" },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-food-meals-e8", kind: "fix", instr: FIX,
+          sentence: "We drink soup for lunch every day.", at: 1, answer: ["have", "eat"],
+          hint: { en: "What verb do we use with soup in English?", ru: "Какой глагол используется с супом в английском?", uz: "Inglizchada sho‘rva bilan qaysi fe’l ishlatiladi?" },
+          why: { en: "In English you have or eat soup: We have soup for lunch every day.", ru: "Суп по-английски едят: We have (eat) soup for lunch every day.", uz: "Inglizchada sho‘rva “yeyiladi”: We have (eat) soup for lunch every day." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-food-meals-e9", kind: "fix", instr: FIX,
+          sentence: "For desert we have ice cream.", at: 1, answer: ["dessert"],
+          hint: { en: "Check the spelling: sweet food has ss.", ru: "Проверьте написание: сладкое пишется с ss.", uz: "Imloni tekshiring: shirinlik ss bilan yoziladi." },
+          why: { en: "dessert (ss) = sweet food; desert (one s) = a hot, dry place.", ru: "dessert (ss) — сладкое; desert (одна s) — пустыня.", uz: "dessert (ss) — shirinlik; desert (bitta s) — cho‘l." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-food-meals-e10", kind: "order", instr: ORDER_Q,
+          words: ["What", "do", "you", "have", "for", "breakfast?"],
+          tr: { ru: "Что ты ешь на завтрак?", uz: "Nonushtaga nima yeysan?" },
+          hint: { en: "What + do + you + have + for + meal?", ru: "What + do + you + have + for + приём пищи?", uz: "What + do + you + have + for + ovqat?" },
+          why: { en: "What do you have for breakfast? — a Present Simple question with have.", ru: "What do you have for breakfast? — вопрос в Present Simple с have.", uz: "What do you have for breakfast? — have bilan Present Simple so‘roq gapi." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-food-meals-e11", kind: "mc",
+          instr: { en: "Read the text and choose the answer.", ru: "Прочитайте текст и выберите ответ.", uz: "Matnni o‘qing va javobni tanlang." },
+          prompt: "When does Dilnoza's grandmother cook plov?",
+          options: ["Every day", "On Fridays", "On Sundays"], answer: 1,
+          wrong: { 2: { en: "On Sundays they bake a cake.", ru: "По воскресеньям они пекут торт.", uz: "Yakshanba kunlari ular tort pishiradi." } },
+          hint: { en: "Find the word plov in the text.", ru: "Найдите в тексте слово plov.", uz: "Matndan plov so‘zini toping." },
+          why: { en: "On Fridays her grandmother cooks plov.", ru: "On Fridays her grandmother cooks plov — по пятницам.", uz: "On Fridays her grandmother cooks plov — juma kunlari." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-food-meals-e12", kind: "multi",
+          instr: { en: "Read the text again. Choose all the true sentences.", ru: "Прочитайте текст ещё раз. Выберите все верные утверждения.", uz: "Matnni yana o‘qing. Barcha to‘g‘ri gaplarni tanlang." },
+          prompt: "What is true about Dilnoza?",
+          options: ["She has breakfast at seven.", "Her father cooks plov.", "She has lunch at school.", "She has a snack after school.", "She has dinner alone."],
+          answer: [0, 2, 3],
+          hint: { en: "Check each sentence in the text.", ru: "Проверьте каждое утверждение по тексту.", uz: "Har bir gapni matndan tekshiring." },
+          why: { en: "Her grandmother (not her father) cooks plov, and the family has dinner together. The other three sentences are true.", ru: "Плов готовит бабушка, а не папа, и ужинает семья вместе. Остальные три утверждения верны.", uz: "Palovni dadasi emas, buvisi pishiradi, kechki ovqatni esa oila birga qiladi. Qolgan uchtasi to‘g‘ri." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-food-meals-e13", kind: "listen", instr: LISTEN,
+          say: "For dinner we have chicken soup and a big salad, and for dessert there is ice cream.",
+          prompt: "What is for dessert?",
+          options: ["soup", "salad", "ice cream"], answer: 2,
+          hint: { en: "Listen for “for dessert”.", ru: "Слушайте «for dessert».", uz: "“for dessert” ga quloq soling." },
+          why: { en: "…and for dessert there is ice cream.", ru: "…and for dessert there is ice cream — на десерт мороженое.", uz: "…and for dessert there is ice cream — desertga muzqaymoq." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-food-meals-e14", kind: "dict", instr: DICT,
+          say: "We have dinner at seven in the evening.",
+          answer: ["We have dinner at seven in the evening.", "We have dinner at 7 in the evening."],
+          hint: { en: "Eight words. have + dinner, no a.", ru: "Восемь слов. have + dinner, без a.", uz: "Sakkiz so‘z. have + dinner, a siz." },
+          why: { en: "We have dinner at seven in the evening. — have + meal, at + time, in the evening.", ru: "We have dinner at seven in the evening. — have + приём пищи, at + время, in the evening.", uz: "We have dinner at seven in the evening. — have + ovqat, at + vaqt, in the evening." },
+        },
+      },
+      {
+        t: "speak", mode: "shadow",
+        prompt: {
+          en: "Listen and repeat. Then say what YOU have for breakfast, lunch and dinner.",
+          ru: "Послушайте и повторите. Затем расскажите, что ВЫ едите на завтрак, обед и ужин.",
+          uz: "Tinglang va takrorlang. Keyin SIZ nonushta, tushlik va kechki ovqatda nima yeyishingizni ayting.",
+        },
+        lines: [
+          { voice: "f", text: "I have breakfast at seven o'clock.", tr: { ru: "Я завтракаю в семь часов.", uz: "Men soat yettida nonushta qilaman." } },
+          { voice: "m", text: "For breakfast I have tea, bread and cheese.", tr: { ru: "На завтрак у меня чай, хлеб и сыр.", uz: "Nonushtaga choy, non va pishloq yeyman." } },
+          { voice: "f2", text: "My mother cooks plov on Fridays.", tr: { ru: "По пятницам мама готовит плов.", uz: "Onam juma kunlari palov pishiradi." } },
+          { voice: "m2", text: "My grandmother bakes bread.", tr: { ru: "Бабушка печёт хлеб.", uz: "Buvim non yopadi." } },
+          { voice: "f", text: "For dessert we have fruit.", tr: { ru: "На десерт у нас фрукты.", uz: "Desertga meva yeymiz." } },
+        ],
+      },
+      {
+        t: "write", min: 30,
+        prompt: {
+          en: "Write about your meals on a normal day: when you have breakfast, lunch and dinner, what you have, and who cooks. Use have + meal and at least two cooking verbs (cook, bake, fry, boil).",
+          ru: "Напишите о своих приёмах пищи в обычный день: когда вы завтракаете, обедаете и ужинаете, что едите и кто готовит. Используйте have + приём пищи и минимум два глагола готовки (cook, bake, fry, boil).",
+          uz: "Oddiy kundagi ovqatlanishingiz haqida yozing: qachon nonushta, tushlik va kechki ovqat qilasiz, nima yeysiz va kim ovqat pishiradi. have + ovqat va kamida ikkita pishirish fe’lini (cook, bake, fry, boil) ishlating.",
+        },
+        tips: [
+          { en: "have breakfast — no a, no do.", ru: "have breakfast — без a и без do.", uz: "have breakfast — a ham, do ham yo‘q." },
+          { en: "for + meal: For lunch I have…", ru: "for + приём пищи: For lunch I have…", uz: "for + ovqat: For lunch I have…" },
+          { en: "he / she + verb-s: My mother cooks…", ru: "he / she + глагол с -s: My mother cooks…", uz: "he / she + fe’l -s: My mother cooks…" },
+        ],
+        model: "I have breakfast at half past seven. For breakfast I have tea, bread and cheese, and sometimes my mother fries eggs. I have lunch at school: soup and salad. We have dinner at seven. On Fridays my father cooks plov, and on Sundays my sister bakes a cake for dessert.",
+        modelTr: {
+          ru: "Я завтракаю в половине восьмого. На завтрак у меня чай, хлеб и сыр, а иногда мама жарит яйца. Обедаю я в школе: суп и салат. Ужинаем мы в семь. По пятницам папа готовит плов, а по воскресеньям сестра печёт торт на десерт.",
+          uz: "Men yetti yarimda nonushta qilaman. Nonushtaga choy, non va pishloq yeyman, ba’zan onam tuxum qovuradi. Tushlikni maktabda qilaman: sho‘rva va salat. Kechki ovqatni yettida qilamiz. Juma kunlari dadam palov pishiradi, yakshanba kunlari esa singlim desertga tort pishiradi.",
+        },
+      },
+    ],
+    quiz: [
+      {
+        id: "a1-food-meals-q1", kind: "mc", instr: CHOOSE,
+        prompt: "Ice cream or cake after dinner is ___.",
+        options: ["a snack", "dessert", "lunch"], answer: 1,
+        hint: { en: "Sweet, after a meal.", ru: "Сладкое после еды.", uz: "Ovqatdan keyingi shirinlik." },
+        why: { en: "Sweet food after a meal is dessert.", ru: "Сладкое после еды — dessert.", uz: "Ovqatdan keyingi shirinlik — dessert." },
+      },
+      {
+        id: "a1-food-meals-q2", kind: "mc", instr: CHOOSE,
+        prompt: "You ___ eggs in a pan with hot oil.",
+        options: ["bake", "fry", "boil"], answer: 1,
+        hint: { en: "pan + oil", ru: "сковорода + масло", uz: "tova + yog‘" },
+        why: { en: "fry = cook in a pan with hot oil. boil = in water, bake = in the oven.", ru: "fry — жарить на сковороде в масле. boil — в воде, bake — в духовке.", uz: "fry — tovada yog‘da qovurmoq. boil — suvda, bake — pechda." },
+      },
+      {
+        id: "a1-food-meals-q3", kind: "fill",
+        instr: { en: "Write the meal.", ru: "Напишите приём пищи.", uz: "Ovqat nomini yozing." },
+        prompt: "I have ___ at school at one o'clock.",
+        answer: ["lunch"],
+        tr: { ru: "Я обедаю в школе в час.", uz: "Men maktabda soat birda tushlik qilaman." },
+        hint: { en: "The meal in the middle of the day.", ru: "Еда в середине дня.", uz: "Kun o‘rtasidagi ovqat." },
+        why: { en: "The midday meal is lunch: I have lunch at one o'clock.", ru: "Еда в середине дня — lunch: I have lunch at one o'clock.", uz: "Kun o‘rtasidagi ovqat — lunch: I have lunch at one o'clock." },
+      },
+      {
+        id: "a1-food-meals-q4", kind: "multi", instr: CHOOSE_ALL,
+        prompt: "Which sentences are correct?",
+        options: ["I have breakfast at seven.", "I breakfast at seven.", "We have lunch at school.", "We have a dinner at eight."],
+        answer: [0, 2],
+        hint: { en: "have + meal, no a.", ru: "have + приём пищи, без a.", uz: "have + ovqat, a siz." },
+        why: { en: "have breakfast / have lunch are correct. “I breakfast” has no verb have, and “a dinner” has an extra a.", ru: "have breakfast / have lunch — правильно. В «I breakfast» нет глагола have, а в «a dinner» лишнее a.", uz: "have breakfast / have lunch — to‘g‘ri. “I breakfast” da have yo‘q, “a dinner” da esa a ortiqcha." },
+      },
+      {
+        id: "a1-food-meals-q5", kind: "listen", instr: LISTEN,
+        say: "I usually have a snack at four o'clock: some fruit or a yoghurt.",
+        prompt: "When does he have a snack?",
+        options: ["At two", "At four", "At ten"], answer: 1,
+        hint: { en: "Listen for the time.", ru: "Слушайте время.", uz: "Vaqtga quloq soling." },
+        why: { en: "He has a snack at four o'clock.", ru: "Он перекусывает в четыре часа.", uz: "U soat to‘rtda tamaddi qiladi." },
+      },
+    ],
+  },
 ];

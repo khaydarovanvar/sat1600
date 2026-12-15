@@ -1432,5 +1432,499 @@ export const LESSONS: ELesson[] = [
       },
     ],
   },
+  {
+    id: "a1-friend", level: "a1", unit: "a1-u1", title: "This is my friend",
+    mins: 15, skills: ["speaking", "listening", "vocabulary"],
+    goal: {
+      en: "You will be able to introduce other people (This is…, These are…), answer “Nice to meet you”, greet people formally and informally, use Mr, Mrs and Ms, and answer “How are you?”.",
+      ru: "Вы научитесь представлять других людей (This is…, These are…), отвечать на «Nice to meet you», здороваться официально и неофициально, использовать Mr, Mrs и Ms и отвечать на «How are you?».",
+      uz: "Siz boshqa odamlarni tanishtirishni (This is…, These are…), «Nice to meet you» ga javob berishni, rasmiy va norasmiy salomlashishni, Mr, Mrs va Ms ni ishlatishni hamda «How are you?» ga javob berishni o‘rganasiz.",
+    },
+    blocks: [
+      {
+        t: "explain",
+        head: { en: "Introducing people", ru: "Как представить человека", uz: "Odamni qanday tanishtirish kerak" },
+        body: {
+          en: "To introduce one person, say This is + name or This is my + friend / sister / teacher. For two or more people, say These are… When you meet someone new, say Nice to meet you. The other person answers Nice to meet you, too. In a formal situation you can also hear Pleased to meet you. Use Nice to meet you only the first time. With people you already know, say Nice to see you.",
+          ru: "Чтобы представить одного человека, говорим This is + имя или This is my + friend / sister / teacher. Для двух и более людей — These are… При знакомстве говорят Nice to meet you («Приятно познакомиться»). Второй человек отвечает Nice to meet you, too («Мне тоже»). В официальной обстановке можно услышать Pleased to meet you. Важно: при знакомстве говорят This is…, а не «He is my friend». И Nice to meet you говорят только при первой встрече — знакомым людям говорят Nice to see you («Рад тебя видеть»).",
+          uz: "Bitta odamni tanishtirish uchun This is + ism yoki This is my + friend / sister / teacher deyiladi. Ikki va undan ko‘p odam uchun — These are… Tanishganda Nice to meet you («Tanishganimdan xursandman») deyiladi. Ikkinchi odam Nice to meet you, too («Men ham») deb javob beradi. Rasmiy vaziyatda Pleased to meet you ham eshitiladi. Muhim: tanishtirishda «He is my friend» emas, This is… deyiladi. Nice to meet you faqat birinchi uchrashuvda aytiladi — tanish odamlarga Nice to see you («Seni ko‘rganimdan xursandman») deyiladi.",
+        },
+        rules: [
+          { en: "One person: This is my friend Olga. / This is Mr Karimov.", ru: "Один человек: This is my friend Olga. / This is Mr Karimov.", uz: "Bitta odam: This is my friend Olga. / This is Mr Karimov." },
+          { en: "Two or more: These are my parents. / These are my classmates.", ru: "Двое и больше: These are my parents. / These are my classmates.", uz: "Ikki va undan ko‘p: These are my parents. / These are my classmates." },
+          { en: "Nice to meet you. → Nice to meet you, too. (NOT Me too.)", ru: "Nice to meet you. → Nice to meet you, too. («Me too» в ответ звучит неправильно.)", uz: "Nice to meet you. → Nice to meet you, too. (Javob sifatida «Me too» noto‘g‘ri.)" },
+          { en: "People you know: Nice to see you (again)!", ru: "Знакомым людям: Nice to see you (again)! — «Рад тебя (снова) видеть!»", uz: "Tanish odamlarga: Nice to see you (again)! — «Seni (yana) ko‘rganimdan xursandman!»" },
+        ],
+        pattern: "This is + one person · These are + two or more · Nice to meet you. — Nice to meet you, too.",
+      },
+      {
+        t: "explain",
+        head: { en: "Formal and informal greetings, Mr / Mrs / Ms", ru: "Официальные и неофициальные приветствия, Mr / Mrs / Ms", uz: "Rasmiy va norasmiy salomlashish, Mr / Mrs / Ms" },
+        body: {
+          en: "With friends and family we say Hi or Hello. With teachers, older people and in offices we say Good morning (before 12), Good afternoon (12 to about 6 pm) or Good evening (after 6 pm). Good night is NOT a greeting: we say it when we leave in the evening or go to bed. In formal English we use a title + surname: Mr (a man), Mrs (a married woman), Ms (any woman — the safe choice).",
+          ru: "С друзьями и семьёй говорим Hi или Hello. С учителями, старшими и на работе — Good morning (до 12), Good afternoon (с 12 примерно до 6 вечера) или Good evening (после 6 вечера). Good night — это НЕ приветствие: так говорят, когда уходят вечером или ложатся спать. В официальной речи используем обращение + фамилию: Mr (мужчина), Mrs (замужняя женщина), Ms (любая женщина — самый безопасный вариант). В русском мы говорим по имени-отчеству («Иван Петрович»), а в английском — Mr Petrov, никогда не Mr Ivan.",
+          uz: "Do‘stlar va oila bilan Hi yoki Hello deymiz. O‘qituvchilar, kattalar bilan va ishxonada — Good morning (soat 12 gacha), Good afternoon (12 dan taxminan kechki 6 gacha) yoki Good evening (kechki 6 dan keyin). Good night — salomlashish EMAS: uni kechqurun ketayotganda yoki uxlashga yotayotganda aytamiz. Rasmiy nutqda unvon + familiya ishlatiladi: Mr (erkak), Mrs (turmushga chiqqan ayol), Ms (har qanday ayol — eng xavfsiz variant). O‘zbek tilida «Aziz aka», «Malika opa» deymiz, ingliz tilida esa Mr Karimov deyiladi, Mr Aziz hech qachon emas.",
+        },
+        rules: [
+          { en: "Informal: Hi! / Hello! / Hi, Tom!", ru: "Неофициально: Hi! / Hello! / Hi, Tom!", uz: "Norasmiy: Hi! / Hello! / Hi, Tom!" },
+          { en: "Formal: Good morning / Good afternoon / Good evening.", ru: "Официально: Good morning (утро) / Good afternoon (день) / Good evening (вечер).", uz: "Rasmiy: Good morning (ertalab) / Good afternoon (kunduzi) / Good evening (kechqurun)." },
+          { en: "Good night = goodbye at night, not hello.", ru: "Good night = «спокойной ночи», прощание вечером, а не приветствие.", uz: "Good night = «xayrli tun», kechqurun xayrlashish, salomlashish emas." },
+          { en: "Mr / Mrs / Ms + SURNAME: Mr Karimov, Ms Brown. (NOT Mr Aziz)", ru: "Mr / Mrs / Ms + ФАМИЛИЯ: Mr Karimov, Ms Brown. (НЕ Mr Aziz)", uz: "Mr / Mrs / Ms + FAMILIYA: Mr Karimov, Ms Brown. (Mr Aziz — XATO)" },
+          { en: "Say them: Mr /ˈmɪstə/, Mrs /ˈmɪsɪz/, Ms /mɪz/.", ru: "Произношение: Mr /ˈmɪstə/, Mrs /ˈmɪsɪz/, Ms /mɪz/.", uz: "Talaffuz: Mr /ˈmɪstə/, Mrs /ˈmɪsɪz/, Ms /mɪz/." },
+        ],
+        pattern: "Hi / Hello (informal) · Good morning / afternoon / evening (formal) · Mr / Mrs / Ms + surname",
+      },
+      {
+        t: "explain",
+        head: { en: "How are you?", ru: "How are you?", uz: "How are you?" },
+        body: {
+          en: "How are you? is a friendly greeting, not a real question about your health. Give a short, positive answer and ask the same question back: I'm fine, thanks. And you? This is polite. Be careful: the Russian word «нормально» is not “normal” in this answer — say I'm OK or Not bad.",
+          ru: "How are you? — это дружеское приветствие, а не настоящий вопрос о здоровье. Отвечаем коротко и позитивно и задаём вопрос в ответ: I'm fine, thanks. And you? Так вежливо. Осторожно: «нормально» по-английски в этом ответе — не «normal». Говорите I'm OK или Not bad («неплохо»).",
+          uz: "How are you? — bu do‘stona salomlashish, sog‘ligingiz haqidagi haqiqiy savol emas. Qisqa va ijobiy javob berib, xuddi shu savolni qaytarib so‘raymiz: I'm fine, thanks. And you? Bu odobli. Ehtiyot bo‘ling: ruscha «нормально» so‘zini bu javobda «normal» deb tarjima qilmang. I'm OK yoki Not bad («yomon emas») deng.",
+        },
+        rules: [
+          { en: "Very good: I'm very well, thank you. / Great, thanks!", ru: "Очень хорошо: I'm very well, thank you. / Great, thanks!", uz: "Juda yaxshi: I'm very well, thank you. / Great, thanks!" },
+          { en: "Good: I'm fine, thanks. / I'm good, thanks.", ru: "Хорошо: I'm fine, thanks. / I'm good, thanks.", uz: "Yaxshi: I'm fine, thanks. / I'm good, thanks." },
+          { en: "OK: Not bad. / I'm OK.", ru: "Нормально: Not bad. / I'm OK. (НЕ I'm normal.)", uz: "Yomon emas: Not bad. / I'm OK. (I'm normal — XATO.)" },
+          { en: "Always ask back: And you? / How about you?", ru: "Всегда спрашивайте в ответ: And you? / How about you?", uz: "Doim qaytarib so‘rang: And you? / How about you?" },
+        ],
+        pattern: "How are you? — I'm fine, thanks. And you? — Not bad, thank you.",
+      },
+      {
+        t: "examples",
+        items: [
+          { en: "This is my friend Dilnoza.", hl: "This is", tr: { ru: "Это моя подруга Дилноза.", uz: "Bu mening dugonam Dilnoza." } },
+          { en: "These are my parents.", hl: "These are", tr: { ru: "Это мои родители.", uz: "Bular mening ota-onam." } },
+          { en: "Nice to meet you. — Nice to meet you, too.", hl: "Nice to meet you, too", tr: { ru: "Приятно познакомиться. — Мне тоже.", uz: "Tanishganimdan xursandman. — Men ham." } },
+          {
+            en: "Good morning, Mr Karimov.", hl: "Mr Karimov",
+            tr: { ru: "Доброе утро, господин Каримов.", uz: "Xayrli tong, janob Karimov." },
+            note: { en: "Mr + surname, not first name.", ru: "Mr + фамилия, а не имя.", uz: "Mr + familiya, ism emas." },
+          },
+          { en: "Hello, Ms Brown. This is my mother.", hl: "Ms Brown", tr: { ru: "Здравствуйте, госпожа Браун. Это моя мама.", uz: "Assalomu alaykum, Braun xonim. Bu mening oyim." } },
+          { en: "Hi, Tom! How are you? — I'm fine, thanks. And you?", hl: "And you?", tr: { ru: "Привет, Том! Как дела? — Хорошо, спасибо. А у тебя?", uz: "Salom, Tom! Qalaysan? — Yaxshi, rahmat. O‘zing-chi?" } },
+          { en: "Not bad, thank you.", hl: "Not bad", tr: { ru: "Неплохо, спасибо.", uz: "Yomon emas, rahmat." } },
+          { en: "Good evening, Mrs Petrova.", hl: "Good evening", tr: { ru: "Добрый вечер, госпожа Петрова.", uz: "Xayrli kech, Petrova xonim." } },
+          {
+            en: "Anna, this is Timur. Timur, this is Anna.", hl: "Timur, this is Anna",
+            tr: { ru: "Анна, это Тимур. Тимур, это Анна.", uz: "Anna, bu Timur. Timur, bu Anna." },
+            note: { en: "Introduce both people to each other.", ru: "Представьте обоих людей друг другу.", uz: "Ikkala odamni bir-biriga tanishtiring." },
+          },
+          {
+            en: "Hi, Lola! Nice to see you again!", hl: "Nice to see you",
+            tr: { ru: "Привет, Лола! Рада снова тебя видеть!", uz: "Salom, Lola! Seni yana ko‘rganimdan xursandman!" },
+            note: { en: "see, not meet — we know Lola already.", ru: "see, а не meet — мы уже знаем Лолу.", uz: "meet emas, see — Lolani allaqachon taniymiz." },
+          },
+          { en: "Good night, Mum! See you tomorrow.", hl: "Good night", tr: { ru: "Спокойной ночи, мама! До завтра.", uz: "Xayrli tun, oyi! Ertagacha." } },
+        ],
+      },
+      {
+        t: "vocab",
+        words: [
+          {
+            w: "Nice to meet you", ipa: "/ˌnaɪs tə ˈmiːt juː/", pos: "phrase",
+            def: { en: "what you say when you meet someone for the first time", ru: "Что говорят при первом знакомстве: «Приятно познакомиться».", uz: "Birinchi marta tanishganda aytiladi: «Tanishganimdan xursandman»." },
+            tr: { ru: "приятно познакомиться", uz: "tanishganimdan xursandman" },
+            ex: "Hello, I'm Madina. Nice to meet you.", exTr: { ru: "Здравствуйте, я Мадина. Приятно познакомиться.", uz: "Salom, men Madinaman. Tanishganimdan xursandman." },
+          },
+          {
+            w: "too", ipa: "/tuː/", pos: "adverb",
+            def: { en: "also; at the end of a sentence", ru: "Тоже, также. Ставится в конце предложения: Nice to meet you, too.", uz: "Ham, shuningdek. Gap oxirida keladi: Nice to meet you, too." },
+            tr: { ru: "тоже", uz: "ham" },
+            ex: "I'm a student, too.", exTr: { ru: "Я тоже студент.", uz: "Men ham talabaman." },
+          },
+          {
+            w: "Mr", ipa: "/ˈmɪs.tə/", pos: "title",
+            def: { en: "a title for a man, before his surname", ru: "Обращение к мужчине, ставится перед фамилией: Mr Brown — «господин Браун».", uz: "Erkakka murojaat, familiyadan oldin qo‘yiladi: Mr Brown — «janob Braun»." },
+            tr: { ru: "господин, мистер", uz: "janob" },
+            ex: "Mr Saidov is our new teacher.", exTr: { ru: "Господин Саидов — наш новый учитель.", uz: "Janob Saidov — yangi o‘qituvchimiz." },
+          },
+          {
+            w: "Mrs", ipa: "/ˈmɪs.ɪz/", pos: "title",
+            def: { en: "a title for a married woman, before her surname", ru: "Обращение к замужней женщине, перед фамилией: Mrs Petrova.", uz: "Turmushga chiqqan ayolga murojaat, familiyadan oldin: Mrs Petrova." },
+            tr: { ru: "госпожа (замужняя)", uz: "xonim (turmushga chiqqan)" },
+            ex: "Good morning, Mrs Petrova!", exTr: { ru: "Доброе утро, госпожа Петрова!", uz: "Xayrli tong, Petrova xonim!" },
+          },
+          {
+            w: "Ms", ipa: "/mɪz/", pos: "title",
+            def: { en: "a title for any woman, married or not", ru: "Обращение к любой женщине, замужней или нет. Самый безопасный вариант, если вы не знаете.", uz: "Har qanday ayolga murojaat, turmushga chiqqan yoki chiqmagan. Bilmasangiz — eng xavfsiz variant." },
+            tr: { ru: "госпожа", uz: "xonim" },
+            ex: "Ms Brown is from London.", exTr: { ru: "Госпожа Браун из Лондона.", uz: "Braun xonim Londondan." },
+          },
+          {
+            w: "fine", ipa: "/faɪn/", pos: "adjective",
+            def: { en: "well, OK, healthy", ru: "Хорошо, в порядке. I'm fine = У меня всё хорошо.", uz: "Yaxshi, joyida. I'm fine = Yaxshiman." },
+            tr: { ru: "хорошо, в порядке", uz: "yaxshi" },
+            ex: "I'm fine, thanks. And you?", exTr: { ru: "Хорошо, спасибо. А у тебя?", uz: "Yaxshi, rahmat. O‘zing-chi?" },
+          },
+          {
+            w: "not bad", ipa: "/ˌnɒt ˈbæd/", pos: "phrase",
+            def: { en: "OK, quite good", ru: "Неплохо, нормально. Хороший ответ на How are you?", uz: "Yomon emas, durust. How are you? ga yaxshi javob." },
+            tr: { ru: "неплохо", uz: "yomon emas" },
+            ex: "How are you? — Not bad, thanks.", exTr: { ru: "Как дела? — Неплохо, спасибо.", uz: "Qalaysan? — Yomon emas, rahmat." },
+          },
+          {
+            w: "good afternoon", ipa: "/ɡʊd ˌɑːf.təˈnuːn/", pos: "phrase",
+            def: { en: "a formal hello from 12 o'clock to about 6 pm", ru: "Официальное приветствие примерно с 12 до 6 вечера: «Добрый день».", uz: "Soat 12 dan taxminan kechki 6 gacha rasmiy salomlashish: «Xayrli kun»." },
+            tr: { ru: "добрый день", uz: "xayrli kun" },
+            ex: "Good afternoon, Mr Green.", exTr: { ru: "Добрый день, господин Грин.", uz: "Xayrli kun, janob Grin." },
+          },
+          {
+            w: "good evening", ipa: "/ɡʊd ˈiːv.nɪŋ/", pos: "phrase",
+            def: { en: "a formal hello after about 6 pm", ru: "Официальное приветствие после 6 вечера: «Добрый вечер».", uz: "Kechki 6 dan keyin rasmiy salomlashish: «Xayrli kech»." },
+            tr: { ru: "добрый вечер", uz: "xayrli kech" },
+            ex: "Good evening! Welcome to our home.", exTr: { ru: "Добрый вечер! Добро пожаловать к нам домой.", uz: "Xayrli kech! Uyimizga xush kelibsiz." },
+          },
+          {
+            w: "colleague", ipa: "/ˈkɒl.iːɡ/", pos: "noun",
+            def: { en: "a person you work with", ru: "Коллега — человек, с которым вы работаете.", uz: "Hamkasb — siz bilan birga ishlaydigan odam." },
+            tr: { ru: "коллега", uz: "hamkasb" },
+            ex: "This is my colleague, Mrs Rahimova.", exTr: { ru: "Это моя коллега, госпожа Рахимова.", uz: "Bu mening hamkasbim, Rahimova xonim." },
+          },
+          {
+            w: "neighbour", ipa: "/ˈneɪ.bə/", pos: "noun",
+            def: { en: "a person who lives next to you", ru: "Сосед — человек, который живёт рядом с вами.", uz: "Qo‘shni — yoningizda yashaydigan odam." },
+            tr: { ru: "сосед", uz: "qo‘shni" },
+            ex: "Our neighbours are very kind.", exTr: { ru: "Наши соседи очень добрые.", uz: "Qo‘shnilarimiz juda mehribon." },
+          },
+          {
+            w: "cousin", ipa: "/ˈkʌz.ən/", pos: "noun",
+            def: { en: "the child of your aunt or uncle", ru: "Двоюродный брат или сестра — ребёнок вашей тёти или дяди. Одно слово для мальчика и девочки.", uz: "Amakivachcha, xolavachcha, tog‘avachcha — xola, amma, amaki yoki tog‘aning farzandi. O‘g‘il va qiz uchun bitta so‘z." },
+            tr: { ru: "двоюродный брат / сестра", uz: "amakivachcha, xolavachcha" },
+            ex: "This is my cousin Jasur.", exTr: { ru: "Это мой двоюродный брат Жасур.", uz: "Bu mening amakivachcham Jasur." },
+          },
+        ],
+      },
+      {
+        t: "dialog",
+        lines: [
+          { who: "Tom", voice: "m", text: "Hi, Madina! How are you?", tr: { ru: "Привет, Мадина! Как дела?", uz: "Salom, Madina! Qalaysan?" } },
+          { who: "Madina", voice: "f", text: "I'm fine, thanks. And you?", tr: { ru: "Хорошо, спасибо. А у тебя?", uz: "Yaxshi, rahmat. O‘zing-chi?" } },
+          { who: "Tom", voice: "m", text: "Not bad, thank you.", tr: { ru: "Неплохо, спасибо.", uz: "Yomon emas, rahmat." } },
+          { who: "Madina", voice: "f", text: "Tom, this is my friend Olga. She's from Moscow. Olga, this is Tom. He's my classmate.", tr: { ru: "Том, это моя подруга Ольга. Она из Москвы. Ольга, это Том. Он мой одноклассник.", uz: "Tom, bu dugonam Olga. U Moskvadan. Olga, bu Tom. U mening sinfdoshim." } },
+          { who: "Olga", voice: "f2", text: "Hi, Tom. Nice to meet you.", tr: { ru: "Привет, Том. Приятно познакомиться.", uz: "Salom, Tom. Tanishganimdan xursandman." } },
+          { who: "Tom", voice: "m", text: "Nice to meet you, too. Oh, and this is my teacher, Mr Green.", tr: { ru: "Мне тоже. О, а это мой учитель, мистер Грин.", uz: "Men ham. Aytgancha, bu mening o‘qituvchim, janob Grin." } },
+          { who: "Mr Green", voice: "m2", text: "Good afternoon. Nice to meet you both.", tr: { ru: "Добрый день. Рад познакомиться с вами обеими.", uz: "Xayrli kun. Ikkalangiz bilan tanishganimdan xursandman." } },
+          { who: "Olga", voice: "f2", text: "Good afternoon, Mr Green. Nice to meet you, too.", tr: { ru: "Добрый день, мистер Грин. Нам тоже приятно.", uz: "Xayrli kun, janob Grin. Biz ham xursandmiz." } },
+        ],
+      },
+      {
+        t: "mistakes",
+        items: [
+          {
+            wrong: "He is my friend Aziz. (introducing)", right: "This is my friend Aziz.",
+            why: {
+              en: "When you introduce someone, start with This is…, not He is / She is.",
+              ru: "Когда вы представляете человека, начинайте с This is…, а не He is / She is.",
+              uz: "Odamni tanishtirganda This is… bilan boshlang, He is / She is bilan emas.",
+            },
+          },
+          {
+            wrong: "Nice to meet you. — Me too.", right: "Nice to meet you. — Nice to meet you, too.",
+            why: {
+              en: "Repeat the phrase and add too. “Me too” here sounds strange.",
+              ru: "Повторите фразу и добавьте too. «Me too» здесь звучит странно — получается «мне тоже приятно познакомиться с собой».",
+              uz: "Iborani takrorlab, oxiriga too qo‘shing. Bu yerda «Me too» g‘alati eshitiladi.",
+            },
+          },
+          {
+            wrong: "Good morning, Mr Aziz.", right: "Good morning, Mr Karimov.",
+            why: {
+              en: "Mr, Mrs and Ms go with the surname, not the first name.",
+              ru: "Mr, Mrs и Ms ставятся перед фамилией, а не перед именем. Вместо «Азиз ака» или «Азиз Каримович» — Mr Karimov.",
+              uz: "Mr, Mrs va Ms familiya bilan ishlatiladi, ism bilan emas. «Aziz aka» o‘rniga — Mr Karimov.",
+            },
+          },
+          {
+            wrong: "How are you? — I'm normal.", right: "How are you? — I'm OK. / Not bad, thanks.",
+            why: {
+              en: "“I'm normal” is not an answer to How are you? Say I'm OK, Not bad or I'm fine.",
+              ru: "«Нормально» здесь — не «normal». I'm normal значит «я нормальный (не странный)». Говорите I'm OK, Not bad или I'm fine.",
+              uz: "«I'm normal» — How are you? ga javob emas, u «men g‘alati emasman» degan ma’noni beradi. I'm OK, Not bad yoki I'm fine deng.",
+            },
+          },
+          {
+            wrong: "Good night! (meeting a neighbour at 8 pm)", right: "Good evening!",
+            why: {
+              en: "Good night is only for goodbye or bedtime. To say hello in the evening, use Good evening.",
+              ru: "Good night — только прощание или «спокойной ночи». Здороваться вечером нужно Good evening.",
+              uz: "Good night — faqat xayrlashish yoki «xayrli tun». Kechqurun salomlashish uchun Good evening deyiladi.",
+            },
+          },
+          {
+            wrong: "This are my parents.", right: "These are my parents.",
+            why: {
+              en: "For two or more people use These are.",
+              ru: "Для двух и более людей используем These are: These are my parents.",
+              uz: "Ikki va undan ko‘p odam uchun These are ishlatiladi: These are my parents.",
+            },
+          },
+        ],
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-friend-e1", kind: "match",
+          instr: { en: "Match the greeting with when we use it.", ru: "Соедините приветствие с ситуацией, когда его используют.", uz: "Salomlashishni u qachon ishlatilishi bilan moslang." },
+          pairs: [
+            { en: "Good morning", m: { en: "formal, before 12 o'clock", ru: "официально, до 12 часов", uz: "rasmiy, soat 12 gacha" } },
+            { en: "Good afternoon", m: { en: "formal, from 12 to about 6 pm", ru: "официально, с 12 до 6 вечера", uz: "rasmiy, soat 12 dan kechki 6 gacha" } },
+            { en: "Good evening", m: { en: "formal, after 6 pm", ru: "официально, после 6 вечера", uz: "rasmiy, kechki 6 dan keyin" } },
+            { en: "Good night", m: { en: "goodbye at night / going to bed", ru: "прощание вечером / перед сном", uz: "kechqurun xayrlashish / uxlashdan oldin" } },
+            { en: "Hi", m: { en: "informal hello to friends", ru: "неофициальное «привет» друзьям", uz: "do‘stlarga norasmiy «salom»" } },
+          ],
+          hint: { en: "Good night is not a hello.", ru: "Good night — не приветствие.", uz: "Good night — salomlashish emas." },
+          why: { en: "morning → before 12, afternoon → 12–6, evening → after 6, Good night → goodbye at night, Hi → friends.", ru: "Утро → до 12, день → 12–6, вечер → после 6, Good night → прощание на ночь, Hi → друзьям.", uz: "Ertalab → 12 gacha, kunduzi → 12–6, kechqurun → 6 dan keyin, Good night → tungi xayrlashuv, Hi → do‘stlarga." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-friend-e2", kind: "mc",
+          instr: { en: "Choose the best reply.", ru: "Выберите лучший ответ.", uz: "Eng yaxshi javobni tanlang." },
+          prompt: "Nice to meet you.",
+          options: ["Nice to meet you, too.", "Me too.", "Yes, I am.", "Good night."], answer: 0,
+          wrong: {
+            1: { en: "“Me too” sounds strange here. Repeat the phrase + too.", ru: "«Me too» здесь звучит странно. Повторите фразу + too.", uz: "«Me too» bu yerda g‘alati. Iborani takrorlang + too." },
+            2: { en: "This is not a Yes/No question.", ru: "Это не вопрос, на него не отвечают Yes, I am.", uz: "Bu savol emas, unga Yes, I am deb javob berilmaydi." },
+          },
+          hint: { en: "Repeat the phrase and add one word.", ru: "Повторите фразу и добавьте одно слово.", uz: "Iborani takrorlang va bitta so‘z qo‘shing." },
+          why: { en: "Nice to meet you. — Nice to meet you, too.", ru: "Nice to meet you. — Nice to meet you, too. («Мне тоже приятно».)", uz: "Nice to meet you. — Nice to meet you, too. («Men ham xursandman».)" },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-friend-e3", kind: "mc",
+          instr: { en: "Choose the best reply.", ru: "Выберите лучший ответ.", uz: "Eng yaxshi javobni tanlang." },
+          prompt: "Hi, Dilnoza! How are you?",
+          options: ["I'm fine, thanks. And you?", "I'm sixteen.", "I'm from Tashkent.", "I'm normal."], answer: 0,
+          wrong: {
+            1: { en: "That answers How old are you?", ru: "Это ответ на How old are you?", uz: "Bu How old are you? ga javob." },
+            2: { en: "That answers Where are you from?", ru: "Это ответ на Where are you from?", uz: "Bu Where are you from? ga javob." },
+            3: { en: "“I'm normal” means you are not strange. Say I'm OK or Not bad.", ru: "«I'm normal» значит «я нормальный, не странный». Скажите I'm OK или Not bad.", uz: "«I'm normal» — «men g‘alati emasman» degani. I'm OK yoki Not bad deng." },
+          },
+          hint: { en: "A short positive answer + a question back.", ru: "Короткий позитивный ответ + вопрос в ответ.", uz: "Qisqa ijobiy javob + qaytarib so‘rash." },
+          why: { en: "How are you? — I'm fine, thanks. And you?", ru: "How are you? — I'm fine, thanks. And you? — «Хорошо, спасибо. А ты?»", uz: "How are you? — I'm fine, thanks. And you? — «Yaxshi, rahmat. O‘zing-chi?»" },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-friend-e4", kind: "fill",
+          instr: { en: "Write this or these.", ru: "Впишите this или these.", uz: "this yoki these ni yozing." },
+          prompt: "Aziz, ___ is my sister, Lola.", answer: ["this"],
+          tr: { ru: "Азиз, это моя сестра Лола.", uz: "Aziz, bu mening singlim Lola." },
+          hint: { en: "One person.", ru: "Один человек.", uz: "Bitta odam." },
+          why: { en: "For one person: This is my sister.", ru: "Для одного человека: This is my sister.", uz: "Bitta odam uchun: This is my sister." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-friend-e5", kind: "fill",
+          instr: { en: "Write this or these.", ru: "Впишите this или these.", uz: "this yoki these ni yozing." },
+          prompt: "Mum, Dad, ___ are my friends, Tom and Sara.", answer: ["these"],
+          tr: { ru: "Мама, папа, это мои друзья, Том и Сара.", uz: "Oyi, dada, bular mening do‘stlarim Tom va Sara." },
+          hint: { en: "Two people + are.", ru: "Два человека + are.", uz: "Ikki odam + are." },
+          why: { en: "For two or more people: These are my friends.", ru: "Для двух и более людей: These are my friends.", uz: "Ikki va undan ko‘p odam uchun: These are my friends." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-friend-e6", kind: "mc", instr: CHOOSE,
+          prompt: "Your new teacher is a woman. You don't know if she is married. “Good morning, ___ Brown.”",
+          options: ["Mr", "Mrs", "Ms"], answer: 2,
+          wrong: {
+            0: { en: "Mr is for a man.", ru: "Mr — для мужчины.", uz: "Mr — erkak uchun." },
+            1: { en: "Mrs is for a married woman, and you don't know that.", ru: "Mrs — для замужней женщины, а вы этого не знаете.", uz: "Mrs — turmushga chiqqan ayol uchun, siz esa buni bilmaysiz." },
+          },
+          hint: { en: "Which title is for any woman?", ru: "Какое обращение подходит любой женщине?", uz: "Qaysi murojaat har qanday ayolga mos?" },
+          why: { en: "Ms is for any woman, married or not — the safe choice.", ru: "Ms подходит любой женщине, замужней или нет, — самый безопасный вариант.", uz: "Ms har qanday ayolga mos — turmushga chiqqan yoki yo‘q. Eng xavfsiz variant." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-friend-e7", kind: "mc", instr: CHOOSE,
+          prompt: "Your teacher's name is Akmal Rahimov. Say hello politely.",
+          options: ["Good morning, Mr Rahimov.", "Good morning, Mr Akmal.", "Good morning, Mrs Rahimov.", "Hey, Rahimov!"], answer: 0,
+          wrong: {
+            1: { en: "Mr goes with the surname (Rahimov), not the first name.", ru: "Mr ставится перед фамилией (Rahimov), а не перед именем.", uz: "Mr familiya (Rahimov) bilan ishlatiladi, ism bilan emas." },
+            2: { en: "Mrs is for a woman.", ru: "Mrs — для женщины.", uz: "Mrs — ayol uchun." },
+            3: { en: "Hey is very informal, and the title is missing.", ru: "Hey — очень неофициально, и нет обращения Mr.", uz: "Hey — juda norasmiy, Mr murojaati ham yo‘q." },
+          },
+          hint: { en: "Title + surname.", ru: "Обращение + фамилия.", uz: "Murojaat + familiya." },
+          why: { en: "Good morning, Mr Rahimov. — Mr + surname.", ru: "Good morning, Mr Rahimov. — Mr + фамилия.", uz: "Good morning, Mr Rahimov. — Mr + familiya." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-friend-e8", kind: "mc", instr: CHOOSE,
+          prompt: "It's 7 pm. You meet your friend's father, Mr Saidov. What do you say?",
+          options: ["Good evening, Mr Saidov.", "Good night, Mr Saidov.", "Hey, Saidov!"], answer: 0,
+          wrong: {
+            1: { en: "Good night is for goodbye, not hello.", ru: "Good night — прощание, а не приветствие.", uz: "Good night — xayrlashish, salomlashish emas." },
+            2: { en: "Too informal for an older person.", ru: "Слишком неофициально для старшего человека.", uz: "Katta yoshdagi odam uchun juda norasmiy." },
+          },
+          hint: { en: "Evening + formal.", ru: "Вечер + официально.", uz: "Kechqurun + rasmiy." },
+          why: { en: "After 6 pm, a formal hello is Good evening + Mr + surname.", ru: "После 6 вечера официально здороваются так: Good evening + Mr + фамилия.", uz: "Kechki 6 dan keyin rasmiy salom: Good evening + Mr + familiya." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-friend-e9", kind: "multi",
+          instr: { en: "Choose all the formal greetings.", ru: "Выберите все официальные приветствия.", uz: "Barcha rasmiy salomlashishlarni tanlang." },
+          prompt: "You meet the director of your school. Which greetings are good?",
+          options: ["Good morning.", "Hey!", "Good afternoon.", "Hi, guys!", "Good evening."], answer: [0, 2, 4],
+          hint: { en: "Good + time of day.", ru: "Good + время суток.", uz: "Good + kun vaqti." },
+          why: { en: "Good morning / afternoon / evening are formal. Hey! and Hi, guys! are for friends.", ru: "Good morning / afternoon / evening — официальные. Hey! и Hi, guys! — для друзей.", uz: "Good morning / afternoon / evening — rasmiy. Hey! va Hi, guys! — do‘stlar uchun." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-friend-e10", kind: "fix", instr: FIX,
+          sentence: "Nice to meet you, to.", at: 4, answer: ["too"],
+          hint: { en: "Which word means “also”?", ru: "Какое слово значит «тоже»?", uz: "Qaysi so‘z «ham» degan ma’noni beradi?" },
+          why: { en: "too (= also) has two o's: Nice to meet you, too.", ru: "too («тоже») пишется с двумя o: Nice to meet you, too. А to — это предлог.", uz: "too («ham») ikkita o bilan yoziladi: Nice to meet you, too. to esa — predlog." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-friend-e11", kind: "fix", instr: FIX,
+          sentence: "This are my parents.", at: 0, answer: ["These"],
+          hint: { en: "Parents = two people.", ru: "Parents — это два человека.", uz: "Parents — ikki kishi." },
+          why: { en: "For two people: These are my parents.", ru: "Для двух людей: These are my parents.", uz: "Ikki kishi uchun: These are my parents." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-friend-e12", kind: "order", instr: ORDER,
+          words: ["Nice", "to", "meet", "you", "too"], extra: ["me"],
+          tr: { ru: "Мне тоже приятно познакомиться.", uz: "Men ham tanishganimdan xursandman." },
+          hint: { en: "Reply to “Nice to meet you.” One word is extra.", ru: "Ответ на «Nice to meet you.» Одно слово лишнее.", uz: "«Nice to meet you.» ga javob. Bitta so‘z ortiqcha." },
+          why: { en: "Nice to meet you, too. — too goes at the end.", ru: "Nice to meet you, too. — too стоит в конце.", uz: "Nice to meet you, too. — too oxirida turadi." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-friend-e13", kind: "order", instr: ORDER_Q,
+          words: ["How", "is", "your", "mother"],
+          tr: { ru: "Как поживает твоя мама?", uz: "Oying qalaylar?" },
+          hint: { en: "How + is + subject?", ru: "How + is + подлежащее?", uz: "How + is + ega?" },
+          why: { en: "How is your mother? — She's fine, thanks.", ru: "How is your mother? — She's fine, thanks.", uz: "How is your mother? — She's fine, thanks." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-friend-e14", kind: "listen", instr: LISTEN,
+          say: "Good evening, Mrs Ahmedova. This is my friend Sara. She's from London.",
+          prompt: "Who is Sara?",
+          options: ["the speaker's friend", "the speaker's teacher", "the speaker's sister"], answer: 0,
+          hint: { en: "Listen for “This is my…”.", ru: "Слушайте фразу This is my…", uz: "This is my… iborasiga quloq soling." },
+          why: { en: "This is my friend Sara.", ru: "This is my friend Sara. — Сара — подруга говорящего.", uz: "This is my friend Sara. — Sara gapiruvchining dugonasi." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-friend-e15", kind: "listen", instr: LISTEN,
+          say: "Hi, Anna! How are you? — Not bad, thanks. And you?",
+          prompt: "How is Anna?",
+          options: ["She's OK.", "She's very ill.", "She's very sad."], answer: 0,
+          hint: { en: "What does “not bad” mean?", ru: "Что значит not bad?", uz: "not bad nimani anglatadi?" },
+          why: { en: "Not bad = OK, quite good.", ru: "Not bad = неплохо, нормально.", uz: "Not bad = yomon emas, durust." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-friend-e16", kind: "dict", instr: DICT,
+          say: "Nice to meet you, too.", answer: ["Nice to meet you, too.", "Nice to meet you too."],
+          hint: { en: "Five words. The last one means “also”.", ru: "Пять слов. Последнее значит «тоже».", uz: "Beshta so‘z. Oxirgisi «ham» degan ma’noni beradi." },
+          why: { en: "Nice to meet you, too. — too with two o's.", ru: "Nice to meet you, too. — too пишется с двумя o.", uz: "Nice to meet you, too. — too ikkita o bilan yoziladi." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-friend-e17", kind: "mc",
+          instr: { en: "Read the dialogue again and choose the correct answer.", ru: "Перечитайте диалог и выберите правильный ответ.", uz: "Dialogni qayta o‘qing va to‘g‘ri javobni tanlang." },
+          prompt: "Who is Mr Green?",
+          options: ["Tom's teacher", "Olga's father", "Madina's classmate"], answer: 0,
+          wrong: {
+            2: { en: "Tom is Madina's classmate.", ru: "Одноклассник Мадины — Том.", uz: "Madinaning sinfdoshi — Tom." },
+          },
+          hint: { en: "Find “this is my teacher”.", ru: "Найдите фразу this is my teacher.", uz: "this is my teacher iborasini toping." },
+          why: { en: "Tom says: this is my teacher, Mr Green.", ru: "Том говорит: this is my teacher, Mr Green.", uz: "Tom aytadi: this is my teacher, Mr Green." },
+        },
+      },
+      {
+        t: "speak", mode: "role",
+        prompt: {
+          en: "You meet your teacher, Mr Brown, with your friend Aziz. Read the part “You” aloud: greet the teacher, answer “How are you?” and introduce Aziz.",
+          ru: "Вы встречаете своего учителя, мистера Брауна, вместе с другом Азизом. Прочитайте вслух реплики «You»: поздоровайтесь, ответьте на «How are you?» и представьте Азиза.",
+          uz: "Siz do‘stingiz Aziz bilan o‘qituvchingiz janob Braunni uchratdingiz. «You» qismini ovoz chiqarib o‘qing: salomlashing, «How are you?» ga javob bering va Azizni tanishtiring.",
+        },
+        lines: [
+          { who: "Mr Brown", voice: "m2", text: "Good morning!", tr: { ru: "Доброе утро!", uz: "Xayrli tong!" } },
+          { who: "You", voice: "f", text: "Good morning, Mr Brown. How are you?", tr: { ru: "Доброе утро, мистер Браун. Как у вас дела?", uz: "Xayrli tong, janob Braun. Qalaysiz?" } },
+          { who: "Mr Brown", voice: "m2", text: "I'm very well, thank you. And you?", tr: { ru: "Очень хорошо, спасибо. А у тебя?", uz: "Juda yaxshi, rahmat. O‘zing-chi?" } },
+          { who: "You", voice: "f", text: "I'm fine, thanks. Mr Brown, this is my friend Aziz.", tr: { ru: "Хорошо, спасибо. Мистер Браун, это мой друг Азиз.", uz: "Yaxshi, rahmat. Janob Braun, bu mening do‘stim Aziz." } },
+          { who: "Mr Brown", voice: "m2", text: "Nice to meet you, Aziz.", tr: { ru: "Приятно познакомиться, Азиз.", uz: "Tanishganimdan xursandman, Aziz." } },
+          { who: "Aziz", voice: "m", text: "Nice to meet you, too.", tr: { ru: "Мне тоже приятно.", uz: "Men ham xursandman." } },
+        ],
+      },
+      {
+        t: "write", min: 30,
+        prompt: {
+          en: "Write a short message to your English teacher. Introduce two people: a friend and a family member (This is… / These are…). Say where they are from and one more thing about them.",
+          ru: "Напишите короткое сообщение своему учителю английского. Представьте двух людей: друга и члена семьи (This is… / These are…). Скажите, откуда они, и ещё одну вещь о каждом.",
+          uz: "Ingliz tili o‘qituvchingizga qisqa xabar yozing. Ikki kishini tanishtiring: do‘stingiz va oila a’zongiz (This is… / These are…). Ular qayerdan ekanini va har biri haqida yana bitta narsani yozing.",
+        },
+        tips: [
+          { en: "Start politely: Dear Ms… / Dear Mr… + surname.", ru: "Начните вежливо: Dear Ms… / Dear Mr… + фамилия.", uz: "Odob bilan boshlang: Dear Ms… / Dear Mr… + familiya." },
+          { en: "One person: This is… Two people: These are…", ru: "Один человек: This is… Двое: These are…", uz: "Bitta odam: This is… Ikki odam: These are…" },
+        ],
+        model: "Dear Ms Brown, this is my friend Kamola. She's from Bukhara and she's a student at my school. She's very kind. And these are my grandparents, Malika and Rustam. They're from Khiva. My grandfather is a doctor. Nice to meet you! Best wishes, Lola",
+        modelTr: {
+          ru: "Уважаемая госпожа Браун, это моя подруга Камола. Она из Бухары и учится в моей школе. Она очень добрая. А это мои бабушка и дедушка, Малика и Рустам. Они из Хивы. Мой дедушка — врач. Приятно познакомиться! С наилучшими пожеланиями, Лола",
+          uz: "Hurmatli Braun xonim, bu mening dugonam Kamola. U Buxorodan, mening maktabimda o‘qiydi. U juda mehribon. Bular esa buvim va buvam, Malika va Rustam. Ular Xivadan. Buvam shifokor. Tanishganimdan xursandman! Eng yaxshi tilaklar bilan, Lola",
+        },
+      },
+    ],
+    quiz: [
+      {
+        id: "a1-friend-q1", kind: "mc",
+        instr: { en: "Choose the best reply.", ru: "Выберите лучший ответ.", uz: "Eng yaxshi javobni tanlang." },
+        prompt: "Olga, this is Timur. — Hi, Timur. Nice to meet you. — ___",
+        options: ["Nice to meet you, too.", "Me too.", "Yes, I am.", "Good night."], answer: 0,
+        hint: { en: "Repeat the phrase + too.", ru: "Повторите фразу + too.", uz: "Iborani takrorlang + too." },
+        why: { en: "The reply is Nice to meet you, too.", ru: "Ответ: Nice to meet you, too.", uz: "Javob: Nice to meet you, too." },
+      },
+      {
+        id: "a1-friend-q2", kind: "fill",
+        instr: { en: "It's 8 pm. Write the missing word.", ru: "Сейчас 8 вечера. Впишите пропущенное слово.", uz: "Hozir kechki soat 8. Tushib qolgan so‘zni yozing." },
+        prompt: "Good ___, Mr Karimov. How are you?", answer: ["evening"],
+        tr: { ru: "Добрый вечер, господин Каримов. Как поживаете?", uz: "Xayrli kech, janob Karimov. Qalaysiz?" },
+        hint: { en: "8 pm is not night-time goodbye. It's a hello.", ru: "Это приветствие в 8 вечера, а не прощание.", uz: "Bu kechki 8 dagi salomlashish, xayrlashish emas." },
+        why: { en: "After 6 pm we say hello with Good evening.", ru: "После 6 вечера здороваются Good evening.", uz: "Kechki 6 dan keyin Good evening deb salomlashiladi." },
+      },
+      {
+        id: "a1-friend-q3", kind: "mc", instr: CHOOSE,
+        prompt: "Which title is good for ANY woman, married or not?",
+        options: ["Mr", "Mrs", "Ms"], answer: 2,
+        hint: { en: "/mɪz/", ru: "Произносится /mɪz/.", uz: "/mɪz/ deb o‘qiladi." },
+        why: { en: "Ms is for any woman. Mrs is for a married woman, Mr for a man.", ru: "Ms — для любой женщины. Mrs — для замужней, Mr — для мужчины.", uz: "Ms — har qanday ayol uchun. Mrs — turmushga chiqqan ayol, Mr — erkak uchun." },
+      },
+      {
+        id: "a1-friend-q4", kind: "fill",
+        instr: { en: "Write this or these.", ru: "Впишите this или these.", uz: "this yoki these ni yozing." },
+        prompt: "___ are my brothers, Aziz and Timur.", answer: ["These"],
+        tr: { ru: "Это мои братья, Азиз и Тимур.", uz: "Bular mening akalarim, Aziz va Timur." },
+        hint: { en: "Two people.", ru: "Два человека.", uz: "Ikki kishi." },
+        why: { en: "Two people → These are…", ru: "Два человека → These are…", uz: "Ikki kishi → These are…" },
+      },
+      {
+        id: "a1-friend-q5", kind: "mc",
+        instr: { en: "Choose the best reply.", ru: "Выберите лучший ответ.", uz: "Eng yaxshi javobni tanlang." },
+        prompt: "Good morning, Lola. How are you?",
+        options: ["Very well, thank you. And you?", "I'm a teacher.", "I'm normal.", "Nice to meet you, too."], answer: 0,
+        hint: { en: "Answer + ask back.", ru: "Ответьте и спросите в ответ.", uz: "Javob bering va qaytarib so‘rang." },
+        why: { en: "Very well, thank you. And you? — a polite answer to How are you?", ru: "Very well, thank you. And you? — вежливый ответ на How are you?", uz: "Very well, thank you. And you? — How are you? ga odobli javob." },
+      },
+    ],
+  },
   // @@MORE@@
 ];

@@ -1118,5 +1118,374 @@ export const LESSONS: ELesson[] = [
       },
     ],
   },
+  {
+    id: "a1-imper", level: "a1", unit: "a1-u7", title: "Instructions and imperatives",
+    mins: 20, skills: ["grammar", "reading", "writing"],
+    goal: {
+      en: "You will be able to give and understand instructions (Open… / Don't…), make suggestions with Let's…, and read signs and simple recipes.",
+      ru: "Вы сможете давать и понимать указания (Open… / Don't…), предлагать что-то с помощью Let's…, а также читать вывески и простые рецепты.",
+      uz: "Siz ko‘rsatmalar bera olasiz va tushuna olasiz (Open… / Don't…), Let's… bilan taklif qila olasiz hamda yozuvlar va oddiy retseptlarni o‘qiy olasiz.",
+    },
+    blocks: [
+      {
+        t: "explain",
+        head: { en: "Open the door. Don't run.", ru: "Open the door. Don't run.", uz: "Open the door. Don't run." },
+        body: {
+          en: "An imperative tells someone what to do. It is the easiest form in English: just the verb, with no subject (no you) and no -s: Open the window. Sit down. Turn left. For the negative, put Don't (= do not) before the verb: Don't run. Don't touch. With adjectives, use be: Be careful! Don't be late! Add please at the start or at the end to sound polite: Please sit down. / Sit down, please. Always and never can start the sentence: Always wash your hands. Never open the door to strangers. Never is already negative, so we don't add don't.",
+          ru: "Повелительное наклонение говорит человеку, что делать. Это самая простая форма в английском: только глагол, без подлежащего (без you) и без -s: Open the window (Откройте окно). Sit down (Садитесь). Turn left (Поверните налево). Для отрицания ставим Don't (= do not) перед глаголом: Don't run (Не бегайте). Don't touch (Не трогайте). С прилагательными нужен be: Be careful! (Будь осторожен!) Don't be late! (Не опаздывай!) Чтобы звучать вежливо, добавьте please в начале или в конце: Please sit down. / Sit down, please. Always и never могут стоять в начале: Always wash your hands (Всегда мойте руки). Never open the door to strangers (Никогда не открывайте дверь незнакомым). Never уже отрицание, поэтому don't не добавляем.",
+          uz: "Buyruq mayli kimgadir nima qilish kerakligini aytadi. Bu ingliz tilidagi eng oson shakl: faqat fe’l, egasiz (you siz) va -s siz: Open the window (Derazani oching). Sit down (O‘tiring). Turn left (Chapga buriling). Inkor uchun fe’ldan oldin Don't (= do not) qo‘yiladi: Don't run (Yugurmang). Don't touch (Tegmang). Sifatlar bilan be ishlatiladi: Be careful! (Ehtiyot bo‘l!) Don't be late! (Kechikma!) Xushmuomala bo‘lish uchun please ni boshida yoki oxirida qo‘shing: Please sit down. / Sit down, please. Always va never gap boshida kela oladi: Always wash your hands (Qo‘lingizni doim yuving). Never open the door to strangers (Notanishlarga hech qachon eshikni ochmang). Never o‘zi inkor, shuning uchun don't qo‘shilmaydi.",
+        },
+        rules: [
+          { en: "+ verb: Close the door. · Be quiet.", ru: "+ глагол: Close the door. · Be quiet.", uz: "+ fe’l: Close the door. · Be quiet." },
+          { en: "− Don't + verb: Don't close the door. · Don't be late.", ru: "− Don't + глагол: Don't close the door. · Don't be late.", uz: "− Don't + fe’l: Don't close the door. · Don't be late." },
+          { en: "Polite: Please + verb… / verb…, please.", ru: "Вежливо: Please + глагол… / глагол…, please.", uz: "Xushmuomala: Please + fe’l… / fe’l…, please." },
+          { en: "Always + verb · Never + verb (NOT Never don't…).", ru: "Always + глагол · Never + глагол (НЕ Never don't…).", uz: "Always + fe’l · Never + fe’l (Never don't… — XATO)." },
+          { en: "Don't add you, to or -s: NOT You open…, Don't to run, Opens the door.", ru: "Не добавляйте you, to или -s: НЕ You open…, Don't to run, Opens the door.", uz: "you, to yoki -s qo‘shmang: You open…, Don't to run, Opens the door — XATO." },
+        ],
+        pattern: "Verb … ! · Don't + verb … ! · Please + verb … · Never + verb …",
+      },
+      {
+        t: "explain",
+        head: { en: "Let's… and where we see imperatives", ru: "Let's… и где мы встречаем повелительное наклонение", uz: "Let's… va buyruq mayli qayerda uchraydi" },
+        body: {
+          en: "Use Let's + verb to suggest doing something together (you and me): Let's go to the park. Let's take the metro. Let's = let us, but we almost always say Let's. Answer with Good idea! or OK! Imperatives are everywhere in town: on signs (Push, Pull, Keep quiet, Don't walk on the grass), in recipes (Boil the water. Add salt. Mix.), in directions (Turn right) and in announcements (Please stand away from the doors). Be careful: to an adult you don't know, a bare imperative can sound rude. Add please, or ask Can you…, please?",
+          ru: "Let's + глагол — предложение сделать что-то вместе (ты и я): Let's go to the park (Пойдём в парк). Let's take the metro (Давай поедем на метро). Let's = let us, но почти всегда говорят Let's. Ответ: Good idea! (Хорошая идея!) или OK! Повелительное наклонение повсюду в городе: на вывесках (Push — «От себя», Pull — «К себе», Keep quiet — «Соблюдайте тишину», Don't walk on the grass — «По газонам не ходить»), в рецептах (Boil the water. Add salt. Mix.), в указаниях дороги (Turn right) и в объявлениях (Please stand away from the doors). Осторожно: незнакомому взрослому голый императив может показаться грубым. Добавьте please или спросите Can you…, please?",
+          uz: "Let's + fe’l — biror ishni birga (sen va men) qilishni taklif qilish: Let's go to the park (Parkka boraylik). Let's take the metro (Metroda boraylik). Let's = let us, lekin deyarli doim Let's deyiladi. Javob: Good idea! (Yaxshi fikr!) yoki OK! Shaharda buyruq mayli hamma joyda: yozuvlarda (Push — «Itaring», Pull — «Torting», Keep quiet — «Jim bo‘ling», Don't walk on the grass — «Maysaga kirmang»), retseptlarda (Boil the water. Add salt. Mix.), yo‘l ko‘rsatishda (Turn right) va e’lonlarda (Please stand away from the doors). Ehtiyot bo‘ling: notanish kattalarga faqat buyruq shakli qo‘pol eshitilishi mumkin. please qo‘shing yoki Can you…, please? deb so‘rang.",
+        },
+        rules: [
+          { en: "Let's + verb: Let's go! Let's have lunch. (NOT Let's to go, NOT Let's going.)", ru: "Let's + глагол: Let's go! Let's have lunch. (НЕ Let's to go, НЕ Let's going.)", uz: "Let's + fe’l: Let's go! Let's have lunch. (Let's to go, Let's going — XATO.)" },
+          { en: "Signs: Push · Pull · Keep quiet · Don't touch · Wait here", ru: "Вывески: Push · Pull · Keep quiet · Don't touch · Wait here", uz: "Yozuvlar: Push · Pull · Keep quiet · Don't touch · Wait here" },
+          { en: "Recipes: Boil… · Cut… · Add… · Mix… · Pour…", ru: "Рецепты: Boil… (вскипятите) · Cut… (нарежьте) · Add… (добавьте) · Mix… (перемешайте) · Pour… (налейте)", uz: "Retseptlar: Boil… (qaynating) · Cut… (to‘g‘rang) · Add… (qo‘shing) · Mix… (aralashtiring) · Pour… (quying)" },
+        ],
+        pattern: "Let's + verb … → Good idea! / OK!",
+      },
+      {
+        t: "examples",
+        items: [
+          { en: "Open your books at page ten.", tr: { ru: "Откройте учебники на странице десять.", uz: "Kitoblaringizni o‘ninchi betdan oching." }, hl: "Open" },
+          { en: "Please sit down.", tr: { ru: "Садитесь, пожалуйста.", uz: "Iltimos, o‘tiring." }, hl: "Please sit down" },
+          { en: "Don't run in the corridor!", tr: { ru: "Не бегайте по коридору!", uz: "Yo‘lakda yugurmang!" }, hl: "Don't run" },
+          {
+            en: "Be careful! The floor is wet.", tr: { ru: "Осторожно! Пол мокрый.", uz: "Ehtiyot bo‘ling! Pol ho‘l." }, hl: "Be careful",
+            note: { en: "With adjectives (careful, quiet, late) use be / don't be.", ru: "С прилагательными (careful, quiet, late) нужен be / don't be.", uz: "Sifatlar (careful, quiet, late) bilan be / don't be ishlatiladi." },
+          },
+          { en: "Don't be late for the train.", tr: { ru: "Не опоздай на поезд.", uz: "Poyezdga kechikma." }, hl: "Don't be late" },
+          { en: "Always wear a helmet on your bike.", tr: { ru: "Всегда надевай шлем на велосипеде.", uz: "Velosipedda doim dubulg‘a kiy." }, hl: "Always wear" },
+          {
+            en: "Never cross the road on a red light.", tr: { ru: "Никогда не переходи дорогу на красный свет.", uz: "Hech qachon qizil chiroqda yo‘ldan o‘tma." }, hl: "Never cross",
+            note: { en: "Never + verb. No don't!", ru: "Never + глагол. Без don't!", uz: "Never + fe’l. don't siz!" },
+          },
+          { en: "Let's take the metro. It's faster.", tr: { ru: "Давай поедем на метро. Так быстрее.", uz: "Metroda boraylik. Tezroq." }, hl: "Let's take" },
+          { en: "Let's meet at the bus stop at six. — Good idea!", tr: { ru: "Давай встретимся на остановке в шесть. — Хорошая идея!", uz: "Soat oltida bekatda uchrashaylik. — Yaxshi fikr!" }, hl: "Let's meet" },
+          { en: "Cut the carrots and add them to the rice.", tr: { ru: "Нарежьте морковь и добавьте её в рис.", uz: "Sabzini to‘g‘rang va guruchga qo‘shing." }, hl: "Cut" },
+          { en: "Push the door to open it.", tr: { ru: "Толкните дверь, чтобы открыть её.", uz: "Eshikni ochish uchun uni itaring." }, hl: "Push" },
+        ],
+      },
+      {
+        t: "vocab",
+        words: [
+          { w: "push", ipa: "/pʊʃ/", pos: "verb", def: { en: "to move something away from you with your hands", ru: "двигать что-то от себя руками", uz: "biror narsani qo‘l bilan o‘zingizdan nariga surmoq" }, tr: { ru: "толкать, «от себя»", uz: "itarmoq" }, ex: "Push the door, don't pull it.", exTr: { ru: "Толкайте дверь, не тяните её.", uz: "Eshikni itaring, tortmang." } },
+          { w: "pull", ipa: "/pʊl/", pos: "verb", def: { en: "to move something towards you", ru: "тянуть что-то к себе", uz: "biror narsani o‘zingizga tortmoq" }, tr: { ru: "тянуть, «к себе»", uz: "tortmoq" }, ex: "Pull the door to open it.", exTr: { ru: "Потяните дверь, чтобы открыть.", uz: "Ochish uchun eshikni torting." } },
+          { w: "wait", ipa: "/weɪt/", pos: "verb", def: { en: "to stay in a place until something happens", ru: "оставаться на месте, пока что-то не произойдёт", uz: "biror narsa bo‘lguncha bir joyda turmoq" }, tr: { ru: "ждать", uz: "kutmoq" }, ex: "Please wait here.", exTr: { ru: "Пожалуйста, подождите здесь.", uz: "Iltimos, shu yerda kuting." } },
+          { w: "touch", ipa: "/tʌtʃ/", pos: "verb", def: { en: "to put your hand on something", ru: "положить руку на что-то, дотронуться", uz: "biror narsaga qo‘l tekkizmoq" }, tr: { ru: "трогать", uz: "tegmoq" }, ex: "Don't touch the paintings.", exTr: { ru: "Не трогайте картины.", uz: "Rasmlarga tegmang." } },
+          { w: "careful", ipa: "/ˈkeə.fəl/", pos: "adjective", def: { en: "thinking about danger and trying not to make mistakes", ru: "думающий об опасности, внимательный", uz: "xavf haqida o‘ylaydigan, e’tiborli" }, tr: { ru: "осторожный", uz: "ehtiyotkor" }, ex: "Be careful with that knife!", exTr: { ru: "Осторожно с этим ножом!", uz: "O‘sha pichoq bilan ehtiyot bo‘l!" } },
+          { w: "quiet", ipa: "/ˈkwaɪ.ət/", pos: "adjective", def: { en: "making very little or no noise", ru: "тихий, почти без шума", uz: "deyarli shovqinsiz, jim" }, tr: { ru: "тихий", uz: "jim, tinch" }, ex: "Be quiet, please. The baby is sleeping.", exTr: { ru: "Тише, пожалуйста. Малыш спит.", uz: "Iltimos, jim bo‘ling. Chaqaloq uxlayapti." } },
+          { w: "boil", ipa: "/bɔɪl/", pos: "verb", def: { en: "to make water very hot, until it bubbles", ru: "нагревать воду, пока она не закипит", uz: "suvni qaynaguncha isitmoq" }, tr: { ru: "кипятить, варить", uz: "qaynatmoq" }, ex: "Boil the water for the tea.", exTr: { ru: "Вскипятите воду для чая.", uz: "Choy uchun suv qaynating." } },
+          { w: "pour", ipa: "/pɔː/", pos: "verb", def: { en: "to make a liquid go from one thing into another", ru: "переливать жидкость из одного в другое", uz: "suyuqlikni bir idishdan boshqasiga quymoq" }, tr: { ru: "наливать", uz: "quymoq" }, ex: "Pour the tea into the cup.", exTr: { ru: "Налейте чай в чашку.", uz: "Choyni piyolaga quying." } },
+          { w: "add", ipa: "/æd/", pos: "verb", def: { en: "to put one thing with another", ru: "положить одно к другому, добавить", uz: "bir narsani boshqasiga qo‘shmoq" }, tr: { ru: "добавлять", uz: "qo‘shmoq" }, ex: "Add some salt to the soup.", exTr: { ru: "Добавьте немного соли в суп.", uz: "Sho‘rvaga ozgina tuz qo‘shing." } },
+          { w: "mix", ipa: "/mɪks/", pos: "verb", def: { en: "to put things together and move them around with a spoon", ru: "соединить продукты и перемешать ложкой", uz: "narsalarni birga qo‘yib, qoshiq bilan aralashtirmoq" }, tr: { ru: "смешивать, перемешивать", uz: "aralashtirmoq" }, ex: "Mix the eggs and the milk.", exTr: { ru: "Смешайте яйца и молоко.", uz: "Tuxum bilan sutni aralashtiring." } },
+          { w: "cut", ipa: "/kʌt/", pos: "verb", def: { en: "to make something into pieces with a knife", ru: "разделить на куски ножом", uz: "pichoq bilan bo‘laklarga bo‘lmoq" }, tr: { ru: "резать", uz: "kesmoq, to‘g‘ramoq" }, ex: "Cut the onions into small pieces.", exTr: { ru: "Нарежьте лук мелкими кусочками.", uz: "Piyozni mayda qilib to‘g‘rang." } },
+          { w: "let's", ipa: "/lets/", pos: "phrase", def: { en: "let us: used to suggest doing something together", ru: "давай(те): предложение сделать что-то вместе", uz: "keling, …-aylik: birga biror ish qilishni taklif qilish" }, tr: { ru: "давай(те)", uz: "keling, …-aylik" }, ex: "Let's go home. It's late.", exTr: { ru: "Пойдём домой. Уже поздно.", uz: "Uyga ketaylik. Kech bo‘ldi." } },
+        ],
+      },
+      {
+        t: "reading",
+        title: "Green tea, the Uzbek way",
+        text: "Do you want to make green tea like an Uzbek grandmother? It's easy. First, boil some fresh water. Then put two small spoons of green tea in a teapot. Pour the hot water into the teapot, but don't fill it to the top. Close the lid and wait for three or four minutes. Now pour some tea into a bowl, called a piyola, and pour it back into the teapot. Do this three times. In Uzbek this is called qaytarish, and it makes the tea strong. Don't add sugar. Eat sweets or dried fruit with your tea. And remember: always pour only a little tea for your guest — half a bowl is polite. Your guest can ask for more. Enjoy your tea!",
+        tr: {
+          ru: "Хотите заварить зелёный чай, как узбекская бабушка? Это просто. Сначала вскипятите свежую воду. Потом положите две маленькие ложки зелёного чая в чайник. Налейте горячую воду в чайник, но не до самого верха. Закройте крышку и подождите три-четыре минуты. Теперь налейте немного чая в пиалу и вылейте обратно в чайник. Сделайте так три раза. По-узбекски это называется «кайтариш», и от этого чай становится крепким. Не добавляйте сахар. Ешьте с чаем сладости или сухофрукты. И помните: гостю всегда наливайте немного чая — полпиалы считается вежливым. Гость может попросить ещё. Приятного чаепития!",
+          uz: "O‘zbek buvisidek ko‘k choy damlamoqchimisiz? Bu oson. Avval toza suv qaynating. Keyin choynakka ikki kichik qoshiq ko‘k choy soling. Issiq suvni choynakka quying, lekin to‘ldirib yubormang. Qopqog‘ini yoping va uch-to‘rt daqiqa kuting. Endi piyolaga ozgina choy quying va uni qaytadan choynakka quying. Buni uch marta qiling. Buni o‘zbekchada qaytarish deyiladi, u choyni quyuq qiladi. Shakar qo‘shmang. Choy bilan shirinlik yoki quruq meva yeng. Va esda tuting: mehmonga doim ozgina choy quying — yarim piyola quyish odobdan. Mehmon yana so‘rashi mumkin. Choyingiz yoqimli bo‘lsin!",
+        },
+        note: {
+          en: "Find all the imperatives: boil, put, pour, don't fill, close, wait, do, don't add, eat, remember, enjoy.",
+          ru: "Найдите все глаголы в повелительном наклонении: boil, put, pour, don't fill, close, wait, do, don't add, eat, remember, enjoy.",
+          uz: "Buyruq maylidagi barcha fe’llarni toping: boil, put, pour, don't fill, close, wait, do, don't add, eat, remember, enjoy.",
+        },
+      },
+      {
+        t: "mistakes",
+        items: [
+          {
+            wrong: "Not touch the paintings!", right: "Don't touch the paintings!",
+            why: { en: "The negative imperative is Don't + verb, not Not + verb (Russian «Не трогайте» / Uzbek “Tegmang” have no do).", ru: "Отрицательная форма — Don't + глагол, а не Not + глагол. В русском «Не трогайте» нет do, а в английском он нужен.", uz: "Inkor buyruq — Don't + fe’l, Not + fe’l emas. O‘zbekcha “Tegmang” da do yo‘q, inglizchada esa kerak." },
+          },
+          {
+            wrong: "Don't to run in the library.", right: "Don't run in the library.",
+            why: { en: "No to after Don't: Don't + verb.", ru: "После Don't не нужна частица to: Don't + глагол.", uz: "Don't dan keyin to kerak emas: Don't + fe’l." },
+          },
+          {
+            wrong: "Never don't cross on a red light.", right: "Never cross on a red light.",
+            why: { en: "Never is already negative. One negative is enough in English (Russian «никогда не» uses two!).", ru: "Never — уже отрицание. В английском достаточно одного (в русском «никогда не» их два!).", uz: "Never — o‘zi inkor. Ingliz tilida bitta inkor yetarli (o‘zbekcha “hech qachon o‘tma” da ikkita!)." },
+          },
+          {
+            wrong: "Don't late!", right: "Don't be late!",
+            why: { en: "late is an adjective, not a verb, so it needs be: Don't be late! Be careful!", ru: "late — прилагательное, а не глагол, поэтому нужно be: Don't be late! Be careful!", uz: "late — sifat, fe’l emas, shuning uchun be kerak: Don't be late! Be careful!" },
+          },
+          {
+            wrong: "Let's to go to the park!", right: "Let's go to the park!",
+            why: { en: "Let's + verb, with no to.", ru: "Let's + глагол, без to.", uz: "Let's + fe’l, to siz." },
+          },
+          {
+            wrong: "Please, opens the window.", right: "Please open the window.",
+            why: { en: "The imperative never takes -s. It is always the base verb.", ru: "Повелительное наклонение никогда не получает -s. Это всегда начальная форма глагола.", uz: "Buyruq mayli hech qachon -s olmaydi. Bu doim fe’lning asosiy shakli." },
+          },
+        ],
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-imper-e1", kind: "mc", instr: CHOOSE,
+          prompt: "___ the door, please. It's cold.",
+          options: ["Close", "Closes", "To close"], answer: 0,
+          wrong: {
+            1: { en: "The imperative has no -s.", ru: "В повелительном наклонении нет -s.", uz: "Buyruq maylida -s yo‘q." },
+            2: { en: "No to — just the verb.", ru: "Без to — только глагол.", uz: "to siz — faqat fe’l." },
+          },
+          hint: { en: "Just the verb.", ru: "Только глагол.", uz: "Faqat fe’l." },
+          why: { en: "Imperative = base verb: Close the door, please.", ru: "Повелительное наклонение = начальная форма: Close the door, please.", uz: "Buyruq mayli = asosiy shakl: Close the door, please." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-imper-e2", kind: "mc", instr: CHOOSE,
+          prompt: "In the museum: “___ touch the paintings!”",
+          options: ["No", "Not", "Don't"], answer: 2,
+          wrong: {
+            0: { en: "No + noun is for signs (No smoking). Before a verb use Don't.", ru: "No + существительное — для табличек (No smoking). Перед глаголом — Don't.", uz: "No + ot — yozuvlar uchun (No smoking). Fe’ldan oldin — Don't." },
+            1: { en: "Not alone can't start an instruction. Use Don't.", ru: "Одно Not не начинает указание. Нужно Don't.", uz: "Yolg‘iz Not ko‘rsatmani boshlay olmaydi. Don't kerak." },
+          },
+          hint: { en: "Negative imperative = ? + verb", ru: "Отрицательный императив = ? + глагол", uz: "Inkor buyruq = ? + fe’l" },
+          why: { en: "Don't + verb: Don't touch the paintings!", ru: "Don't + глагол: Don't touch the paintings!", uz: "Don't + fe’l: Don't touch the paintings!" },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-imper-e3", kind: "fill",
+          instr: { en: "Write the negative word.", ru: "Впишите отрицание.", uz: "Inkor so‘zni yozing." },
+          prompt: "___ run in the library! People are reading.",
+          answer: ["Don't", "Do not", "Never"],
+          tr: { ru: "Не бегайте в библиотеке! Люди читают.", uz: "Kutubxonada yugurmang! Odamlar kitob o‘qiyapti." },
+          hint: { en: "Do + not = ?", ru: "Do + not = ?", uz: "Do + not = ?" },
+          why: { en: "Don't run — a negative instruction.", ru: "Don't run — запрет, отрицательное указание.", uz: "Don't run — taqiq, inkor ko‘rsatma." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-imper-e4", kind: "fill",
+          instr: { en: "Write the word for a suggestion (you and me).", ru: "Впишите слово для предложения (ты и я).", uz: "Taklif uchun so‘z yozing (sen va men)." },
+          prompt: "It's a nice day. ___ go to the park!",
+          answer: ["Let's", "Let us"],
+          tr: { ru: "Хороший день. Пойдём в парк!", uz: "Bugun havo yaxshi. Parkka boraylik!" },
+          hint: { en: "let + us", ru: "let + us", uz: "let + us" },
+          why: { en: "Let's + verb = a suggestion for us both: Let's go to the park!", ru: "Let's + глагол — предложение для нас обоих: Let's go to the park!", uz: "Let's + fe’l — ikkalamiz uchun taklif: Let's go to the park!" },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-imper-e5", kind: "match",
+          instr: { en: "Match each sign with its meaning.", ru: "Соедините табличку с её значением.", uz: "Har bir yozuvni ma’nosi bilan moslang." },
+          pairs: [
+            { en: "PUSH", m: { en: "move the door away from you", ru: "толкайте дверь от себя", uz: "eshikni o‘zingizdan nariga itaring" } },
+            { en: "PULL", m: { en: "move the door towards you", ru: "тяните дверь к себе", uz: "eshikni o‘zingizga torting" } },
+            { en: "KEEP QUIET", m: { en: "don't make noise", ru: "не шумите", uz: "shovqin qilmang" } },
+            { en: "DON'T WALK ON THE GRASS", m: { en: "stay on the path", ru: "ходите только по дорожке", uz: "faqat yo‘lakdan yuring" } },
+            { en: "WAIT HERE", m: { en: "stop and stay until it's your turn", ru: "остановитесь и ждите своей очереди", uz: "to‘xtang va navbatingiz kelguncha turing" } },
+          ],
+          hint: { en: "push → away · pull → towards you", ru: "push → от себя · pull → к себе", uz: "push → nariga · pull → o‘zingizga" },
+          why: { en: "Signs use imperatives: push, pull, keep quiet, don't walk, wait.", ru: "На табличках используется повелительное наклонение: push, pull, keep quiet, don't walk, wait.", uz: "Yozuvlarda buyruq mayli ishlatiladi: push, pull, keep quiet, don't walk, wait." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-imper-e6", kind: "order", instr: ORDER,
+          words: ["Don't", "touch", "the", "hot", "pan"], extra: ["not"],
+          tr: { ru: "Не трогай горячую сковородку.", uz: "Issiq tovaga tegma." },
+          hint: { en: "Don't + verb + object. One word is extra.", ru: "Don't + глагол + предмет. Одно слово лишнее.", uz: "Don't + fe’l + narsa. Bitta so‘z ortiqcha." },
+          why: { en: "Don't touch the hot pan. — Don't already contains not.", ru: "Don't touch the hot pan. — not уже есть внутри Don't.", uz: "Don't touch the hot pan. — not allaqachon Don't ichida bor." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-imper-e7", kind: "order", instr: ORDER,
+          words: ["Let's", "take", "a", "taxi"], extra: ["to"],
+          tr: { ru: "Давай возьмём такси.", uz: "Taksi olaylik." },
+          hint: { en: "Let's + verb. One word is extra.", ru: "Let's + глагол. Одно слово лишнее.", uz: "Let's + fe’l. Bitta so‘z ortiqcha." },
+          why: { en: "Let's take a taxi. — no to after Let's.", ru: "Let's take a taxi. — после Let's не нужно to.", uz: "Let's take a taxi. — Let's dan keyin to kerak emas." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-imper-e8", kind: "fix", instr: FIX,
+          sentence: "Not touch the hot pan!", at: 0, answer: ["Don't", "Never"],
+          hint: { en: "How does a negative instruction start?", ru: "С чего начинается запрет?", uz: "Taqiq nimadan boshlanadi?" },
+          why: { en: "Don't touch the hot pan! (Never touch… is also correct.)", ru: "Don't touch the hot pan! (Never touch… тоже верно.)", uz: "Don't touch the hot pan! (Never touch… ham to‘g‘ri.)" },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-imper-e9", kind: "fix", instr: FIX,
+          sentence: "Please sits down and open your books.", at: 1, answer: ["sit"],
+          hint: { en: "Imperatives never have -s.", ru: "У императива никогда нет -s.", uz: "Buyruq maylida hech qachon -s bo‘lmaydi." },
+          why: { en: "Please sit down — base verb, like open.", ru: "Please sit down — начальная форма, как и open.", uz: "Please sit down — asosiy shakl, open kabi." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-imper-e10", kind: "fix", instr: FIX,
+          sentence: "Let's goes to the cinema tonight.", at: 1, answer: ["go"],
+          hint: { en: "Let's + base verb.", ru: "Let's + начальная форма глагола.", uz: "Let's + fe’lning asosiy shakli." },
+          why: { en: "Let's go — after Let's, the verb has no -s.", ru: "Let's go — после Let's глагол без -s.", uz: "Let's go — Let's dan keyin fe’l -s siz." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-imper-e11", kind: "multi", instr: CHOOSE_ALL,
+          prompt: "Which instructions are correct?",
+          options: ["Always wash your hands before dinner.", "Don't be sad.", "Don't late for school.", "Never to swim here alone."], answer: [0, 1],
+          hint: { en: "Adjectives need be. No to after Never.", ru: "С прилагательными нужен be. После Never нет to.", uz: "Sifatlarga be kerak. Never dan keyin to yo‘q." },
+          why: {
+            en: "Always wash… and Don't be sad are correct. “Don't late” needs be: Don't be late. “Never to swim” — no to: Never swim here alone.",
+            ru: "Always wash… и Don't be sad — верно. В «Don't late» нужен be: Don't be late. В «Never to swim» лишнее to: Never swim here alone.",
+            uz: "Always wash… va Don't be sad — to‘g‘ri. “Don't late” da be kerak: Don't be late. “Never to swim” da to ortiqcha: Never swim here alone.",
+          },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-imper-e12", kind: "mc",
+          instr: { en: "Read “Green tea, the Uzbek way” again and answer.", ru: "Перечитайте текст «Green tea, the Uzbek way» и ответьте.", uz: "“Green tea, the Uzbek way” matnini qayta o‘qing va javob bering." },
+          prompt: "How many times do you pour the tea into the bowl and back?",
+          options: ["two times", "three times", "four times"], answer: 1,
+          wrong: { 2: { en: "Four is the number of minutes you wait (three or four).", ru: "Четыре — это минуты ожидания (три-четыре).", uz: "To‘rt — kutish daqiqalari (uch-to‘rt)." } },
+          hint: { en: "Find “Do this … times.”", ru: "Найдите «Do this … times».", uz: "“Do this … times” ni toping." },
+          why: { en: "“Do this three times.” It is called qaytarish.", ru: "«Do this three times» — три раза. Это называется «кайтариш».", uz: "“Do this three times” — uch marta. Bu qaytarish deyiladi." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-imper-e13", kind: "mc",
+          instr: { en: "Read “Green tea, the Uzbek way” again and answer.", ru: "Перечитайте текст «Green tea, the Uzbek way» и ответьте.", uz: "“Green tea, the Uzbek way” matnini qayta o‘qing va javob bering." },
+          prompt: "Which instruction is in the text?",
+          options: ["Don't add sugar.", "Fill the teapot to the top.", "Pour a full bowl for your guest."], answer: 0,
+          wrong: {
+            1: { en: "The text says: don't fill it to the top.", ru: "В тексте: don't fill it to the top — не до верха.", uz: "Matnda: don't fill it to the top — to‘ldirmang." },
+            2: { en: "The text says half a bowl is polite.", ru: "В тексте: вежливо наливать полпиалы.", uz: "Matnda: yarim piyola quyish odobdan." },
+          },
+          hint: { en: "Look for the negative instructions.", ru: "Ищите отрицательные указания.", uz: "Inkor ko‘rsatmalarni qidiring." },
+          why: { en: "“Don't add sugar. Eat sweets or dried fruit with your tea.”", ru: "«Don't add sugar» — сахар не добавляют, едят сладости.", uz: "“Don't add sugar” — shakar qo‘shilmaydi, shirinlik yeyiladi." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-imper-e14", kind: "listen", instr: LISTEN,
+          say: "Please don't use your phone in the cinema, and always keep your ticket.",
+          prompt: "What should you always do?",
+          options: ["keep your ticket", "use your phone", "buy a new ticket"], answer: 0,
+          wrong: { 1: { en: "He says don't use your phone.", ru: "Он говорит don't use your phone — не пользуйтесь.", uz: "U don't use your phone deydi — ishlatmang." } },
+          hint: { en: "Listen for always.", ru: "Слушайте always.", uz: "always ga quloq soling." },
+          why: { en: "“…and always keep your ticket.”", ru: "«…and always keep your ticket» — всегда сохраняйте билет.", uz: "“…and always keep your ticket” — chiptangizni doim saqlang." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-imper-e15", kind: "dict", instr: DICT,
+          say: "Turn off the light and close the door, please.",
+          answer: ["Turn off the light and close the door, please.", "Turn off the light and close the door please"],
+          hint: { en: "Two instructions joined by and, then please.", ru: "Два указания через and, потом please.", uz: "and bilan ulangan ikki ko‘rsatma, keyin please." },
+          why: { en: "Turn off the light and close the door, please. — two imperatives.", ru: "Turn off the light and close the door, please. — два глагола в повелительном наклонении.", uz: "Turn off the light and close the door, please. — buyruq maylidagi ikki fe’l." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-imper-e16", kind: "mc", instr: CHOOSE,
+          prompt: "Which sentence is a suggestion for you AND your friend?",
+          options: ["Let's go to the park.", "Go to the park.", "Don't go to the park."], answer: 0,
+          hint: { en: "let + us = you and me.", ru: "let + us = ты и я.", uz: "let + us = sen va men." },
+          why: { en: "Let's… = we do it together. Go… and Don't go… are instructions for another person.", ru: "Let's… — делаем вместе. Go… и Don't go… — указания другому человеку.", uz: "Let's… — birga qilamiz. Go… va Don't go… — boshqa odamga ko‘rsatma." },
+        },
+      },
+      {
+        t: "speak", mode: "shadow",
+        prompt: {
+          en: "You are a guide in a museum. Listen and repeat the instructions. Then give two of your own instructions for your school or home.",
+          ru: "Вы — экскурсовод в музее. Послушайте и повторите указания. Затем придумайте два своих указания для школы или дома.",
+          uz: "Siz muzeyda gidsiz. Ko‘rsatmalarni tinglang va takrorlang. Keyin maktabingiz yoki uyingiz uchun o‘zingiz ikkita ko‘rsatma o‘ylab toping.",
+        },
+        lines: [
+          { voice: "m2", text: "Welcome! Please stay together.", tr: { ru: "Добро пожаловать! Пожалуйста, держитесь вместе.", uz: "Xush kelibsiz! Iltimos, birga yuring." } },
+          { voice: "m2", text: "Don't touch the paintings.", tr: { ru: "Не трогайте картины.", uz: "Rasmlarga tegmang." } },
+          { voice: "f", text: "Be quiet in this room, please.", tr: { ru: "В этом зале, пожалуйста, тише.", uz: "Iltimos, bu xonada jim bo‘ling." } },
+          { voice: "m2", text: "Never take photos with a flash.", tr: { ru: "Никогда не фотографируйте со вспышкой.", uz: "Hech qachon chaqnoq bilan suratga olmang." } },
+          { voice: "f", text: "Let's go to the next room.", tr: { ru: "Пойдёмте в следующий зал.", uz: "Keyingi xonaga o‘taylik." } },
+        ],
+      },
+      {
+        t: "write", min: 30,
+        prompt: {
+          en: "Write instructions for something you know how to do: a simple recipe, or rules for your classroom or a park. Use at least two positive imperatives, two with Don't, and one with Always or Never.",
+          ru: "Напишите инструкцию для того, что вы умеете делать: простой рецепт или правила для класса или парка. Используйте не меньше двух утвердительных императивов, двух с Don't и одного с Always или Never.",
+          uz: "O‘zingiz qila oladigan biror ish uchun ko‘rsatma yozing: oddiy retsept yoki sinf yoki park qoidalari. Kamida ikkita bo‘lishli buyruq, ikkita Don't bilan va bittasini Always yoki Never bilan ishlating.",
+        },
+        tips: [
+          { en: "Start each step with the verb: Cut… Add… Mix…", ru: "Начинайте каждый шаг с глагола: Cut… Add… Mix…", uz: "Har bir qadamni fe’l bilan boshlang: Cut… Add… Mix…" },
+          { en: "Use first, then, after that to show the order.", ru: "Используйте first, then, after that, чтобы показать порядок.", uz: "Tartibni ko‘rsatish uchun first, then, after that dan foydalaning." },
+          { en: "Don't + verb; with adjectives: Don't be…", ru: "Don't + глагол; с прилагательными: Don't be…", uz: "Don't + fe’l; sifatlar bilan: Don't be…" },
+        ],
+        model: "How to make a fruit salad. First, wash two apples, a banana and some grapes. Always wash your hands too! Then cut the fruit into small pieces. Be careful with the knife. Don't use old bananas. Put everything in a big bowl and add some honey. Mix it, but don't mix too much. Enjoy!",
+        modelTr: {
+          ru: "Как приготовить фруктовый салат. Сначала помойте два яблока, банан и немного винограда. И всегда мойте руки! Потом нарежьте фрукты маленькими кусочками. Осторожно с ножом. Не берите старые бананы. Положите всё в большую миску и добавьте немного мёда. Перемешайте, но не слишком сильно. Приятного аппетита!",
+          uz: "Meva salatini qanday tayyorlash kerak. Avval ikkita olma, bitta banan va ozgina uzumni yuving. Qo‘lingizni ham doim yuving! Keyin mevalarni mayda bo‘laklarga to‘g‘rang. Pichoq bilan ehtiyot bo‘ling. Eski bananni ishlatmang. Hammasini katta idishga soling va ozgina asal qo‘shing. Aralashtiring, lekin juda ko‘p aralashtirmang. Yoqimli ishtaha!",
+        },
+      },
+    ],
+    quiz: [
+      {
+        id: "a1-imper-q1", kind: "mc", instr: CHOOSE,
+        prompt: "___ careful! The road is very busy.",
+        options: ["Be", "Are", "Is"], answer: 0,
+        hint: { en: "careful is an adjective → imperative of be.", ru: "careful — прилагательное → императив от be.", uz: "careful — sifat → be ning buyruq shakli." },
+        why: { en: "Be careful! — the imperative of to be is be.", ru: "Be careful! — повелительная форма to be — это be.", uz: "Be careful! — to be ning buyruq shakli — be." },
+      },
+      {
+        id: "a1-imper-q2", kind: "fill",
+        instr: { en: "Write the negative word.", ru: "Впишите отрицание.", uz: "Inkor so‘zni yozing." },
+        prompt: "___ forget your passport! You need it at the airport.",
+        answer: ["Don't", "Do not", "Never"],
+        tr: { ru: "Не забудь паспорт! Он нужен в аэропорту.", uz: "Pasportingni unutma! U aeroportda kerak." },
+        hint: { en: "Negative imperative.", ru: "Отрицательный императив.", uz: "Inkor buyruq." },
+        why: { en: "Don't forget your passport! — Don't + verb.", ru: "Don't forget your passport! — Don't + глагол.", uz: "Don't forget your passport! — Don't + fe’l." },
+      },
+      {
+        id: "a1-imper-q3", kind: "fix", instr: FIX,
+        sentence: "Don't runs near the pool.", at: 1, answer: ["run"],
+        hint: { en: "Don't + base verb.", ru: "Don't + начальная форма.", uz: "Don't + asosiy shakl." },
+        why: { en: "Don't run near the pool. No -s after Don't.", ru: "Don't run near the pool. После Don't глагол без -s.", uz: "Don't run near the pool. Don't dan keyin fe’l -s siz." },
+      },
+      {
+        id: "a1-imper-q4", kind: "order", instr: ORDER,
+        words: ["Let's", "watch", "a", "film"], extra: ["to"],
+        tr: { ru: "Давай посмотрим фильм.", uz: "Film ko‘raylik." },
+        hint: { en: "Let's + verb. One word is extra.", ru: "Let's + глагол. Одно слово лишнее.", uz: "Let's + fe’l. Bitta so‘z ortiqcha." },
+        why: { en: "Let's watch a film. — no to after Let's.", ru: "Let's watch a film. — после Let's нет to.", uz: "Let's watch a film. — Let's dan keyin to yo‘q." },
+      },
+      {
+        id: "a1-imper-q5", kind: "listen", instr: LISTEN,
+        say: "Cut the onions, add some salt, and don't forget the carrots.",
+        prompt: "What should you not forget?",
+        options: ["the carrots", "the onions", "the salt"], answer: 0,
+        hint: { en: "Listen for don't forget.", ru: "Слушайте don't forget.", uz: "don't forget ga quloq soling." },
+        why: { en: "“…and don't forget the carrots.”", ru: "«…and don't forget the carrots» — не забудьте морковь.", uz: "“…and don't forget the carrots” — sabzini unutmang." },
+      },
+    ],
+  },
   /* @@APPEND@@ */
 ];
