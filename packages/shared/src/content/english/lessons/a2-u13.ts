@@ -245,7 +245,7 @@ export const LESSONS: ELesson[] = [
       {
         t: "ex", ex: {
           id: "a2-work-e12", kind: "order", instr: ORDER_Q,
-          words: ["Who", "do", "you", "work", "for?"], extra: ["as"],
+          words: ["Who", "do", "you", "work", "for?"], extra: ["in"],
           tr: { ru: "На кого (в какой компании) вы работаете?", uz: "Qaysi kompaniyada (kim uchun) ishlaysiz?" },
           hint: { en: "The preposition goes at the end of the question.", ru: "Предлог ставится в конце вопроса.", uz: "Predlog savolning oxirida keladi." },
           why: { en: "Who do you work for? — in English questions the preposition often goes at the end.", ru: "Who do you work for? — в английских вопросах предлог часто стоит в конце.", uz: "Who do you work for? — ingliz tilidagi savollarda predlog ko‘pincha oxirida turadi." },
@@ -606,7 +606,7 @@ export const LESSONS: ELesson[] = [
       {
         t: "ex", ex: {
           id: "a2-education-e12", kind: "order", instr: ORDER_Q,
-          words: ["What", "subjects", "do", "you", "study?"], extra: ["learn"],
+          words: ["What", "subjects", "do", "you", "study?"], extra: ["does"],
           tr: { ru: "Какие предметы ты изучаешь?", uz: "Qaysi fanlarni o‘qiysan?" },
           hint: { en: "What + noun + do + you + verb?", ru: "What + существительное + do + you + глагол?", uz: "What + ot + do + you + fe’l?" },
           why: { en: "What subjects do you study? — subjects go with study.", ru: "What subjects do you study? — с предметами употребляется study.", uz: "What subjects do you study? — fanlar bilan study ishlatiladi." },
@@ -1312,7 +1312,7 @@ export const LESSONS: ELesson[] = [
       {
         t: "ex", ex: {
           id: "a2-job-talk-e8", kind: "order", instr: ORDER_Q,
-          words: ["Why", "do", "you", "want", "this", "job?"], extra: ["work"],
+          words: ["Why", "do", "you", "want", "this", "job?"], extra: ["does"],
           tr: { ru: "Почему вы хотите эту работу?", uz: "Nega bu ishni xohlaysiz?" },
           hint: { en: "Why + do + you + verb…?", ru: "Why + do + you + глагол…?", uz: "Why + do + you + fe’l…?" },
           why: { en: "Why do you want this job? — a typical interview question.", ru: "Why do you want this job? — типичный вопрос на собеседовании.", uz: "Why do you want this job? — suhbatdagi odatiy savol." },
