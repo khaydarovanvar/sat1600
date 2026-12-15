@@ -1357,10 +1357,10 @@ export const LESSONS: ELesson[] = [
         t: "ex", ex: {
           id: "a2-fut-compare-e9", kind: "fill", instr: FILL_VERB,
           prompt: "Look at that blue sky. It ___ (be) a beautiful day.",
-          answer: ["is going to be", "'s going to be", "s going to be"],
+          answer: ["is going to be", "'s going to be", "s going to be", "will be", "'ll be"],
           tr: { ru: "Посмотри, какое голубое небо. День будет чудесный.", uz: "Moviy osmonga qara. Kun ajoyib bo‘ladi." },
           hint: { en: "Look at… = evidence.", ru: "Look at… = признак.", uz: "Look at… = belgi." },
-          why: { en: "We can see the blue sky now: It is going to be a beautiful day.", ru: "Мы видим голубое небо сейчас: It is going to be a beautiful day.", uz: "Moviy osmonni hozir ko‘ryapmiz: It is going to be a beautiful day." },
+          why: { en: "We can see the blue sky now, so the best answer is: It is going to be a beautiful day. (will be is also possible, but with evidence we usually say going to.)", ru: "Мы видим голубое небо сейчас, поэтому лучший ответ: It is going to be a beautiful day. (will be тоже возможно, но при видимом признаке обычно говорят going to.)", uz: "Moviy osmonni hozir ko‘ryapmiz, shuning uchun eng yaxshi javob: It is going to be a beautiful day. (will be ham mumkin, lekin belgi bo‘lsa odatda going to ishlatiladi.)" },
         },
       },
       {
