@@ -19,10 +19,17 @@ async function rpc<T>(fn: string, args?: Record<string, unknown>): Promise<T> {
 export type MockMode = "exam" | "ai";
 export type MockKind = "full" | "rw" | "math" | "diagnostic" | "custom";
 export type MockStatus = "not_started" | "in_progress" | "completed";
+/** Which part of a full test an attempt or library row covers: the whole test, or one section of it. */
+export type MockPart = "full" | "rw" | "math";
+/** The test title with "Math only" / "Reading and Writing only" added for a section-only row. */
+export const mockTitle = (t: (k: string) => string, title: string, part?: MockPart | null) =>
+  part && part !== "full" ? `${title} · ${t("mk_part_" + part)}` : title;
+/** A full test scores 400–1600; one section alone scores 200–800. */
+export const mockMax = (part?: MockPart | null) => (part && part !== "full" ? 800 : 1600);
 export type Diff = "easy" | "medium" | "hard";
 
 export interface MockRow {
-  id: string; title: string; description: string; kind: MockKind; series: string; difficulty: Diff | null;
+  id: string; base?: string; part?: MockPart; title: string; description: string; kind: MockKind; series: string; difficulty: Diff | null;
   questions: number; minutes: number; modules: number; popular: number; favorite: boolean; status: MockStatus;
   openId: string | null; openMode: MockMode | null; lastAt: string | null; best: number | null; lastDone: string | null; created: string;
 }
@@ -35,7 +42,7 @@ export interface MockSummary {
   completed: number; completedAi: number; inProgress: number; average: number | null; best: number | null; thisWeek: number;
   series: { series: string; tests: number; done: number }[];
   next: { id: string; title: string } | null;
-  recent: { id: string; test: string; title: string; mode: MockMode; total: number | null; completed: string }[];
+  recent: { id: string; test: string; part?: MockPart; title: string; mode: MockMode; total: number | null; completed: string }[];
 }
 
 /** A question as served during a test: no answer, no explanation. */
@@ -62,7 +69,7 @@ export interface ReviewQ extends BankQ {
   accept: string[] | null; rationale: string | null; mine: Ans | null; correct: boolean;
 }
 export interface Review {
-  id: string; test: string; title: string | null; mode: MockMode; result: MockResult; completed: string;
+  id: string; test: string; part?: MockPart; title: string | null; mode: MockMode; result: MockResult; completed: string;
   stages: { sec: "rw" | "math"; module: 1 | 2; variant: "route" | "easy" | "hard"; minutes: number | null; secs: number | null; questions: ReviewQ[] }[];
 }
 

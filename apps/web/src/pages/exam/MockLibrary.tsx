@@ -10,7 +10,7 @@ import {
 } from "lucide-react";
 import { useT, useTitle } from "@/lib/hooks";
 import { cloudOn, isSample, useCloud } from "@/lib/cloud";
-import { mockAbandon, mockErr, mockFav, mockList, mockStart, mockSummary, type MockList, type MockMode, type MockRow, type MockSummary } from "@/lib/mocks";
+import { mockAbandon, mockErr, mockFav, mockList, mockMax, mockTitle, mockStart, mockSummary, type MockList, type MockMode, type MockRow, type MockSummary } from "@/lib/mocks";
 import { MockModeDialog } from "@/components/MockModeDialog";
 import { EmptyState, Mascot, Note } from "@/components/common";
 import { Button } from "@/components/ui/button";
@@ -82,7 +82,7 @@ function Library() {
   // "Retake" from a report opens the mode dialog for that test
   useEffect(() => {
     const rt = sp.get("retake");
-    if (rt && /^[a-z0-9_-]{3,60}$/.test(rt)) { setPick({ id: rt, title: "" } as MockRow); const n = new URLSearchParams(sp); n.delete("retake"); setSp(n, { replace: true }); }
+    if (rt && /^[a-z0-9_-]{3,60}(~(math|rw))?$/.test(rt)) { setPick({ id: rt, title: "" } as MockRow); const n = new URLSearchParams(sp); n.delete("retake"); setSp(n, { replace: true }); }
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
   const setTab = (v: string) => { const n = new URLSearchParams(sp); if (v) n.set("tab", v); else n.delete("tab"); setSp(n, { replace: true }); };
@@ -276,7 +276,7 @@ function Library() {
               <ul className="mt-2 grid gap-1.5 text-sm">
                 {sum.recent.map((r) => (
                   <li key={r.id}><Link to={`/mock/report/${r.id}`} className="flex items-center gap-2 rounded-lg px-2 py-1.5 hover:bg-mint">
-                    <span className="min-w-0 flex-1 truncate">{r.title}</span>
+                    <span className="min-w-0 flex-1 truncate">{mockTitle(t, r.title, r.part)}</span>
                     {r.mode === "ai" ? <Badge variant="purple">{t("mk_ai_short")}</Badge> : <b className="tabular-nums">{r.total ?? "—"}</b>}
                   </Link></li>
                 ))}
@@ -287,7 +287,7 @@ function Library() {
       </div>
 
       <p className="text-xs text-ink-2">{t("mk_disclaimer")}</p>
-      <MockModeDialog open={!!pick} title={pick?.title} busy={starting} onClose={() => setPick(null)} onStart={start} />
+      <MockModeDialog open={!!pick} title={pick ? mockTitle(t, pick.title, pick.part) : undefined} busy={starting} onClose={() => setPick(null)} onStart={start} />
     </>
   );
 }
@@ -363,7 +363,7 @@ function TestItem({ r, grid, hm, date, onStart, onResume, onReport, onFav, onAba
         <span className={cn("grid size-12 shrink-0 place-items-center rounded-2xl [&_svg]:size-6", tone)} aria-hidden>{icon}</span>
         <div className="min-w-0 flex-1">
           <div className="flex items-start gap-1">
-            <h3 className="min-w-0 flex-1 font-bold leading-snug">{r.title}</h3>
+            <h3 className="min-w-0 flex-1 font-bold leading-snug">{mockTitle(t, r.title, r.part)}</h3>
             <button type="button" onClick={onFav} aria-pressed={r.favorite} aria-label={t(r.favorite ? "mk_unfav" : "mk_fav")} className="grid size-8 shrink-0 place-items-center rounded-lg hover:bg-mint">
               <Star className={cn("size-[18px]", r.favorite ? "fill-gold text-gold" : "text-ink-2")} />
             </button>
@@ -386,7 +386,7 @@ function TestItem({ r, grid, hm, date, onStart, onResume, onReport, onFav, onAba
       <div className="flex min-w-[240px] flex-1 flex-wrap items-center justify-end gap-2 max-sm:min-w-0">
         <div className="min-w-0 flex-1 text-xs">
           {st}
-          {r.best != null && <p className="mt-1">{t("mk_score_lbl")} <b className="tabular-nums">{r.best}</b> / 1600</p>}
+          {r.best != null && <p className="mt-1">{t("mk_score_lbl")} <b className="tabular-nums">{r.best}</b> / {mockMax(r.part)}</p>}
           {r.lastAt && <p className="mt-0.5 text-ink-2">{t("mk_last", { d: date(r.lastAt) })}</p>}
         </div>
         {action}

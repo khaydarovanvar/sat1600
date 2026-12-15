@@ -6479,5 +6479,7 @@
  "qb_time_up": "Vaqt tugadi. Savollarni ko‘rishda davom etishingiz mumkin.",
  "qb_avail": "Mavjud",
  "tu_online": "Yordamga tayyor",
- "qb_over": "Vaqt tugadi"
+ "qb_over": "Vaqt tugadi",
+ "mk_part_math": "Faqat matematika",
+ "mk_part_rw": "Faqat o‘qish va yozish"
 }

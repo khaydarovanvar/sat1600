@@ -6479,5 +6479,7 @@
  "qb_time_up": "Time is up. You can still look through the questions.",
  "qb_avail": "Available",
  "tu_online": "Ready to help",
- "qb_over": "Time is up"
+ "qb_over": "Time is up",
+ "mk_part_math": "Math only",
+ "mk_part_rw": "Reading and Writing only"
 }
