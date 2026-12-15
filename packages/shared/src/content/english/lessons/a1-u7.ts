@@ -1487,5 +1487,388 @@ export const LESSONS: ELesson[] = [
       },
     ],
   },
-  /* @@APPEND@@ */
+  {
+    id: "a1-town-listen", level: "a1", unit: "a1-u7", title: "Listening: around town",
+    mins: 15, skills: ["listening", "vocabulary", "speaking"],
+    goal: {
+      en: "You will be able to follow simple directions, understand a short metro announcement and the main points of a short city tour.",
+      ru: "Вы сможете следить за простыми указаниями, как пройти, понимать короткое объявление в метро и главное в короткой экскурсии по городу.",
+      uz: "Siz oddiy yo‘l ko‘rsatmalarini kuzata olasiz, metrodagi qisqa e’lonni va qisqa shahar ekskursiyasining asosiy fikrlarini tushuna olasiz.",
+    },
+    blocks: [
+      {
+        t: "explain",
+        head: { en: "How to follow directions you hear", ru: "Как понимать указания на слух", uz: "Eshitilgan yo‘l ko‘rsatmalarini qanday kuzatish kerak" },
+        body: {
+          en: "You don't need to understand every word. Listen for four kinds of key words: 1) verbs: go, turn, take, cross, go past; 2) sides: left, right, straight on; 3) numbers and order words: first, second, third; 4) places you can see: the bank, the traffic lights, the park. Make quick notes with arrows: ↑ 2nd ← bank. Order words like first, then and after that tell you a new step is coming. At the end, repeat the directions to check: So, left at the bank?",
+          ru: "Не нужно понимать каждое слово. Слушайте четыре вида ключевых слов: 1) глаголы: go, turn, take, cross, go past; 2) стороны: left, right, straight on; 3) числа и порядковые: first, second, third; 4) ориентиры: the bank, the traffic lights, the park. Делайте быстрые пометки стрелками: ↑ 2-я ← банк. Слова first, then, after that (сначала, потом, после этого) подсказывают, что начинается новый шаг. В конце повторите указания, чтобы проверить: So, left at the bank?",
+          uz: "Har bir so‘zni tushunish shart emas. To‘rt xil kalit so‘zga quloq soling: 1) fe’llar: go, turn, take, cross, go past; 2) tomonlar: left, right, straight on; 3) sonlar va tartib sonlar: first, second, third; 4) mo‘ljallar: the bank, the traffic lights, the park. Strelkalar bilan tez belgi qo‘ying: ↑ 2-chi ← bank. first, then, after that (avval, keyin, shundan so‘ng) so‘zlari yangi qadam boshlanayotganini bildiradi. Oxirida tekshirish uchun takrorlang: So, left at the bank?",
+        },
+        rules: [
+          { en: "Before you listen: read the question and guess the key words.", ru: "До прослушивания: прочитайте вопрос и предположите ключевые слова.", uz: "Tinglashdan oldin: savolni o‘qing va kalit so‘zlarni taxmin qiling." },
+          { en: "While you listen: write arrows and numbers, not full sentences.", ru: "Во время прослушивания: пишите стрелки и цифры, а не целые предложения.", uz: "Tinglash paytida: to‘liq gaplar emas, strelka va raqamlar yozing." },
+          { en: "Be careful with left/right and the side: the street is on the left, but the shop can be on your right.", ru: "Следите за left/right и стороной: улица может быть налево, а магазин — справа от вас.", uz: "left/right va tomonga e’tibor bering: ko‘cha chapda, do‘kon esa o‘ng tomoningizda bo‘lishi mumkin." },
+          { en: "Didn't catch it? Say: Sorry, can you say that again, please?", ru: "Не расслышали? Скажите: Sorry, can you say that again, please?", uz: "Eshitmay qoldingizmi? Ayting: Sorry, can you say that again, please?" },
+        ],
+        pattern: "verb + side + number + place → ↑ 2nd ← bank",
+      },
+      {
+        t: "explain",
+        head: { en: "Announcements and tours", ru: "Объявления и экскурсии", uz: "E’lonlar va ekskursiyalar" },
+        body: {
+          en: "Metro and station announcements use the same short phrases every time: The next station is…, Change here for… (go to another line), Please stand away from the doors, Don't leave your bags. A tour guide often says Welcome to…, On your left / right is…, Let's walk to…, Please stay together. Listen carefully to numbers: fifteen (15) and fifty (50) sound similar. In -teen numbers the stress is at the END (fif-TEEN), in -ty numbers it is at the START (FIF-ty).",
+          ru: "Объявления в метро и на вокзале всегда используют одни и те же короткие фразы: The next station is… (Следующая станция…), Change here for… (Здесь пересадка на…), Please stand away from the doors (Отойдите от дверей), Don't leave your bags (Не оставляйте сумки). Экскурсовод часто говорит Welcome to… (Добро пожаловать в…), On your left / right is… (Слева / справа от вас…), Let's walk to… (Пройдём к…), Please stay together (Держитесь вместе). Внимательно слушайте числа: fifteen (15) и fifty (50) звучат похоже. В числах на -teen ударение в КОНЦЕ (fif-TEEN), в числах на -ty — в НАЧАЛЕ (FIF-ty).",
+          uz: "Metro va vokzal e’lonlarida har doim bir xil qisqa iboralar ishlatiladi: The next station is… (Keyingi bekat…), Change here for… (Bu yerda …ga o‘tish mumkin), Please stand away from the doors (Eshiklardan uzoqroq turing), Don't leave your bags (Sumkalaringizni qoldirmang). Gid ko‘pincha shunday deydi: Welcome to… (…ga xush kelibsiz), On your left / right is… (Chap / o‘ng tomoningizda…), Let's walk to… (…ga boraylik), Please stay together (Birga yuring). Sonlarni diqqat bilan tinglang: fifteen (15) va fifty (50) o‘xshash eshitiladi. -teen bilan tugaydigan sonlarda urg‘u OXIRIDA (fif-TEEN), -ty bilan tugaydiganlarda — BOSHIDA (FIF-ty).",
+        },
+        rules: [
+          { en: "The next station is Paxtakor. · Change here for Alisher Navoiy.", ru: "The next station is Paxtakor. · Change here for Alisher Navoiy. (Пересадка на станцию Алишер Навои.)", uz: "The next station is Paxtakor. · Change here for Alisher Navoiy. (Alisher Navoiy bekatiga o‘tish.)" },
+          { en: "Welcome to Bukhara! · On your left is… · Let's walk to… · Please stay together.", ru: "Welcome to Bukhara! · On your left is… · Let's walk to… · Please stay together.", uz: "Welcome to Bukhara! · On your left is… · Let's walk to… · Please stay together." },
+          { en: "13 thir-TEEN / 30 THIR-ty · 15 fif-TEEN / 50 FIF-ty", ru: "13 thir-TEEN / 30 THIR-ty · 15 fif-TEEN / 50 FIF-ty — ударение решает!", uz: "13 thir-TEEN / 30 THIR-ty · 15 fif-TEEN / 50 FIF-ty — urg‘u hal qiladi!" },
+        ],
+      },
+      {
+        t: "examples",
+        items: [
+          { en: "Go straight on to the traffic lights, then turn right.", tr: { ru: "Идите прямо до светофора, потом поверните направо.", uz: "Svetoforgacha to‘g‘riga yuring, keyin o‘ngga buriling." }, hl: "then" },
+          { en: "Take the second street on the left.", tr: { ru: "Сверните на вторую улицу налево.", uz: "Chapdagi ikkinchi ko‘chaga buriling." }, hl: "second" },
+          { en: "The post office is on your right, next to a pharmacy.", tr: { ru: "Почта будет справа, рядом с аптекой.", uz: "Pochta o‘ng tomoningizda, dorixona yonida." }, hl: "on your right" },
+          {
+            en: "Attention, please. The next station is Paxtakor.", tr: { ru: "Внимание. Следующая станция — Пахтакор.", uz: "Diqqat. Keyingi bekat — Paxtakor." }, hl: "The next station is",
+            note: { en: "Station names are often said slowly — listen for them.", ru: "Названия станций обычно произносят медленно — ловите их.", uz: "Bekat nomlari odatda sekin aytiladi — ularga quloq soling." },
+          },
+          { en: "Change here for Alisher Navoiy station.", tr: { ru: "Здесь пересадка на станцию Алишер Навои.", uz: "Bu yerda Alisher Navoiy bekatiga o‘tish mumkin." }, hl: "Change here for" },
+          { en: "Please stand away from the doors.", tr: { ru: "Пожалуйста, отойдите от дверей.", uz: "Iltimos, eshiklardan uzoqroq turing." }, hl: "stand away from the doors" },
+          { en: "Welcome to Bukhara! My name is Timur and I'm your guide.", tr: { ru: "Добро пожаловать в Бухару! Меня зовут Тимур, я ваш гид.", uz: "Buxoroga xush kelibsiz! Mening ismim Temur, men sizning gidingizman." }, hl: "Welcome to" },
+          { en: "On your left is a very old madrasah.", tr: { ru: "Слева от вас — очень старое медресе.", uz: "Chap tomoningizda juda qadimiy madrasa." }, hl: "On your left is" },
+          { en: "Please stay together and don't forget your water.", tr: { ru: "Пожалуйста, держитесь вместе и не забудьте воду.", uz: "Iltimos, birga yuring va suvingizni unutmang." }, hl: "stay together" },
+          {
+            en: "The bus comes in fifteen minutes, not fifty!", tr: { ru: "Автобус придёт через пятнадцать минут, а не через пятьдесят!", uz: "Avtobus ellik emas, o‘n besh daqiqadan keyin keladi!" }, hl: "fifteen",
+            note: { en: "fif-TEEN (stress at the end) vs FIF-ty (stress at the start).", ru: "fif-TEEN (ударение в конце) и FIF-ty (ударение в начале).", uz: "fif-TEEN (urg‘u oxirida) va FIF-ty (urg‘u boshida)." },
+          },
+        ],
+      },
+      {
+        t: "vocab",
+        words: [
+          { w: "announcement", ipa: "/əˈnaʊns.mənt/", pos: "noun", def: { en: "important information that someone says to many people, e.g. in a station", ru: "важная информация, которую сообщают многим людям, например на вокзале", uz: "ko‘p odamga aytiladigan muhim xabar, masalan, vokzalda" }, tr: { ru: "объявление", uz: "e’lon" }, ex: "Listen to the announcement on the train.", exTr: { ru: "Послушай объявление в поезде.", uz: "Poyezddagi e’lonni tingla." } },
+          { w: "attention", ipa: "/əˈten.ʃən/", pos: "noun", def: { en: "listening or looking carefully; announcements start with Attention, please", ru: "внимание; объявления начинаются с Attention, please", uz: "diqqat; e’lonlar Attention, please bilan boshlanadi" }, tr: { ru: "внимание", uz: "diqqat" }, ex: "Attention, please. The train is late.", exTr: { ru: "Внимание. Поезд опаздывает.", uz: "Diqqat. Poyezd kechikmoqda." } },
+          { w: "next", ipa: "/nekst/", pos: "adjective", def: { en: "coming right after this one", ru: "идущий сразу после этого", uz: "shundan keyin keladigan" }, tr: { ru: "следующий", uz: "keyingi" }, ex: "We get off at the next station.", exTr: { ru: "Мы выходим на следующей станции.", uz: "Biz keyingi bekatda tushamiz." } },
+          { w: "change", ipa: "/tʃeɪndʒ/", pos: "verb", def: { en: "to leave one train or line and get on another one", ru: "перейти с одного поезда или линии на другую", uz: "bir poyezd yoki liniyadan boshqasiga o‘tmoq" }, tr: { ru: "делать пересадку", uz: "o‘tmoq (boshqa liniyaga)" }, ex: "Change at Paxtakor for Alisher Navoiy.", exTr: { ru: "На Пахтакоре сделайте пересадку на Алишер Навои.", uz: "Paxtakorda Alisher Navoiyga o‘ting." } },
+          { w: "line", ipa: "/laɪn/", pos: "noun", def: { en: "one route of the metro, often with its own colour", ru: "один маршрут метро, часто со своим цветом", uz: "metroning bitta yo‘nalishi, ko‘pincha o‘z rangi bilan" }, tr: { ru: "линия (метро)", uz: "liniya (metro)" }, ex: "The Tashkent metro has four lines.", exTr: { ru: "В ташкентском метро четыре линии.", uz: "Toshkent metrosida to‘rtta liniya bor." } },
+          { w: "guide", ipa: "/ɡaɪd/", pos: "noun", def: { en: "a person who shows tourists a place and tells them about it", ru: "человек, который показывает туристам место и рассказывает о нём", uz: "sayyohlarga joyni ko‘rsatib, u haqida gapirib beradigan odam" }, tr: { ru: "гид, экскурсовод", uz: "gid" }, ex: "Our guide speaks English and Russian.", exTr: { ru: "Наш гид говорит по-английски и по-русски.", uz: "Gidimiz ingliz va rus tillarida gapiradi." } },
+          { w: "tour", ipa: "/tʊə/", pos: "noun", def: { en: "a visit to a place where a guide shows you the interesting things", ru: "посещение места, где гид показывает интересное", uz: "gid qiziq narsalarni ko‘rsatadigan sayohat" }, tr: { ru: "экскурсия", uz: "ekskursiya" }, ex: "The tour of the old city takes two hours.", exTr: { ru: "Экскурсия по старому городу длится два часа.", uz: "Eski shahar bo‘ylab ekskursiya ikki soat davom etadi." } },
+          { w: "together", ipa: "/təˈɡeð.ə/", pos: "adverb", def: { en: "with each other, as a group", ru: "вместе, группой", uz: "birga, guruh bo‘lib" }, tr: { ru: "вместе", uz: "birga" }, ex: "Please stay together in the market.", exTr: { ru: "На рынке, пожалуйста, держитесь вместе.", uz: "Iltimos, bozorda birga yuring." } },
+          { w: "middle", ipa: "/ˈmɪd.əl/", pos: "noun", def: { en: "the centre of something", ru: "центр чего-либо", uz: "biror narsaning markazi" }, tr: { ru: "середина", uz: "o‘rta" }, ex: "There's a fountain in the middle of the square.", exTr: { ru: "Посреди площади фонтан.", uz: "Maydonning o‘rtasida favvora bor." } },
+          { w: "pool", ipa: "/puːl/", pos: "noun", def: { en: "an area of water, made by people or natural", ru: "водоём, сделанный людьми или природный", uz: "odamlar yasagan yoki tabiiy suv havzasi" }, tr: { ru: "водоём, бассейн", uz: "hovuz" }, ex: "Old trees grow around the pool.", exTr: { ru: "Вокруг водоёма растут старые деревья.", uz: "Hovuz atrofida keksa daraxtlar o‘sadi." } },
+          { w: "minaret", ipa: "/ˌmɪn.əˈret/", pos: "noun", def: { en: "a tall thin tower, usually next to a mosque", ru: "высокая узкая башня, обычно рядом с мечетью", uz: "odatda masjid yonidagi baland ingichka minora" }, tr: { ru: "минарет", uz: "minora" }, ex: "You can see the minaret from the square.", exTr: { ru: "С площади виден минарет.", uz: "Maydondan minora ko‘rinadi." } },
+        ],
+      },
+      {
+        t: "listen",
+        title: "Around town: three recordings",
+        intro: {
+          en: "Listen to three recordings: 1) Sara asks Aziz the way to the post office; 2) an announcement on the Tashkent metro; 3) a guide starts a tour in Bukhara. Don't read the text first. Listen, make notes with arrows and numbers, then do the tasks.",
+          ru: "Послушайте три записи: 1) Сара спрашивает у Азиза дорогу на почту; 2) объявление в ташкентском метро; 3) гид начинает экскурсию по Бухаре. Не читайте текст заранее. Слушайте, делайте пометки стрелками и цифрами, потом выполняйте задания.",
+          uz: "Uchta yozuvni tinglang: 1) Sara Azizdan pochtaga yo‘l so‘raydi; 2) Toshkent metrosidagi e’lon; 3) gid Buxoroda ekskursiyani boshlaydi. Matnni oldindan o‘qimang. Tinglang, strelka va raqamlar bilan belgi qo‘ying, keyin topshiriqlarni bajaring.",
+        },
+        lines: [
+          { who: "Sara", voice: "f", text: "Excuse me, how do I get to the post office?", tr: { ru: "Извините, как пройти на почту?", uz: "Kechirasiz, pochtaga qanday borsam bo‘ladi?" } },
+          { who: "Aziz", voice: "m", text: "The post office? Go straight on to the traffic lights. Then turn right.", tr: { ru: "На почту? Идите прямо до светофора. Потом поверните направо.", uz: "Pochtagami? Svetoforgacha to‘g‘riga yuring. Keyin o‘ngga buriling." } },
+          { who: "Sara", voice: "f", text: "Right at the traffic lights. OK.", tr: { ru: "На светофоре направо. Хорошо.", uz: "Svetoforda o‘ngga. Xo‘p." } },
+          { who: "Aziz", voice: "m", text: "Then take the second street on the left. The post office is on your right, next to a big pharmacy.", tr: { ru: "Потом сверните на вторую улицу налево. Почта будет справа, рядом с большой аптекой.", uz: "Keyin chapdagi ikkinchi ko‘chaga kiring. Pochta o‘ng tomoningizda, katta dorixona yonida." } },
+          { who: "Sara", voice: "f", text: "Is it far?", tr: { ru: "Это далеко?", uz: "Uzoqmi?" } },
+          { who: "Aziz", voice: "m", text: "No, it's about seven minutes on foot.", tr: { ru: "Нет, примерно семь минут пешком.", uz: "Yo‘q, piyoda taxminan yetti daqiqa." } },
+          { who: "Sara", voice: "f", text: "Thank you very much!", tr: { ru: "Большое спасибо!", uz: "Katta rahmat!" } },
+          { who: "Metro", voice: "f2", text: "Attention, please. The next station is Paxtakor. Change here for Alisher Navoiy station. Please stand away from the doors, and don't leave your bags on the train. Thank you.", tr: { ru: "Внимание. Следующая станция — Пахтакор. Здесь пересадка на станцию Алишер Навои. Пожалуйста, отойдите от дверей и не оставляйте сумки в поезде. Спасибо.", uz: "Diqqat. Keyingi bekat — Paxtakor. Bu yerda Alisher Navoiy bekatiga o‘tish mumkin. Iltimos, eshiklardan uzoqroq turing va sumkalaringizni poyezdda qoldirmang. Rahmat." } },
+          { who: "Timur", voice: "m2", text: "Good morning, everyone, and welcome to Bukhara! My name is Timur and I'm your guide today. We are now in Lyabi-Hauz. It's an old square with a pool in the middle.", tr: { ru: "Доброе утро всем, и добро пожаловать в Бухару! Меня зовут Тимур, сегодня я ваш гид. Сейчас мы на Ляби-Хаузе. Это старая площадь с водоёмом посередине.", uz: "Hammaga xayrli tong va Buxoroga xush kelibsiz! Mening ismim Temur, bugun men sizning gidingizman. Hozir biz Labi hovuzdamiz. Bu o‘rtasida hovuzi bor qadimiy maydon." } },
+          { who: "Timur", voice: "m2", text: "On your left is a very old madrasah, a school. Now let's walk to the Kalon Minaret. It's about ten minutes on foot.", tr: { ru: "Слева от вас — очень старое медресе, то есть школа. А теперь пойдём к минарету Калян. Это примерно десять минут пешком.", uz: "Chap tomoningizda juda qadimiy madrasa, ya’ni maktab. Endi Minorai Kalonga boraylik. Piyoda taxminan o‘n daqiqa." } },
+          { who: "Timur", voice: "m2", text: "Please stay together, and don't forget your water. It's very hot today!", tr: { ru: "Пожалуйста, держитесь вместе и не забудьте воду. Сегодня очень жарко!", uz: "Iltimos, birga yuring va suvingizni unutmang. Bugun juda issiq!" } },
+        ],
+      },
+      {
+        t: "mistakes",
+        items: [
+          {
+            wrong: "The next station Paxtakor.", right: "The next station is Paxtakor.",
+            why: { en: "English needs the verb is. Russian «Следующая станция — Пахтакор» and Uzbek “Keyingi bekat — Paxtakor” have no verb, but English does.", ru: "В английском нужен глагол is. В русском «Следующая станция — Пахтакор» глагола нет, а в английском обязательно.", uz: "Ingliz tilida is fe’li kerak. O‘zbekcha “Keyingi bekat — Paxtakor” da fe’l yo‘q, inglizchada esa majburiy." },
+          },
+          {
+            wrong: "The bus comes in fifty minutes. (You heard fif-TEEN.)", right: "The bus comes in fifteen minutes.",
+            why: { en: "Stress at the end = -teen (15). Stress at the start = -ty (50).", ru: "Ударение в конце — это -teen (15). Ударение в начале — -ty (50).", uz: "Urg‘u oxirida — -teen (15). Urg‘u boshida — -ty (50)." },
+          },
+          {
+            wrong: "Sorry, repeat.", right: "Sorry, can you say that again, please?",
+            why: { en: "A bare “repeat” sounds rude. Ask politely with can you… please?", ru: "Просто «repeat» звучит грубо. Попросите вежливо: can you… please?", uz: "Shunchaki “repeat” qo‘pol eshitiladi. Xushmuomalalik bilan so‘rang: can you… please?" },
+          },
+          {
+            wrong: "Change in Paxtakor.", right: "Change at Paxtakor.",
+            why: { en: "With stations and stops, use at: at Paxtakor, at the next stop.", ru: "Со станциями и остановками используется at: at Paxtakor, at the next stop.", uz: "Bekat va to‘xtash joylari bilan at ishlatiladi: at Paxtakor, at the next stop." },
+          },
+          {
+            wrong: "Please stay together and not forget your water.", right: "Please stay together and don't forget your water.",
+            why: { en: "A negative instruction needs don't: don't forget.", ru: "В отрицательном указании нужно don't: don't forget.", uz: "Inkor ko‘rsatmada don't kerak: don't forget." },
+          },
+        ],
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-town-listen-e1", kind: "listen", instr: LISTEN,
+          say: "The post office? Go straight on to the traffic lights. Then turn right.",
+          prompt: "What does Sara do at the traffic lights?",
+          options: ["She turns right.", "She turns left.", "She goes straight on."], answer: 0,
+          wrong: { 2: { en: "She goes straight on TO the traffic lights, then she turns.", ru: "Прямо она идёт ДО светофора, а там поворачивает.", uz: "U svetoforGACHA to‘g‘riga yuradi, keyin buriladi." } },
+          hint: { en: "Listen for the word after Then.", ru: "Слушайте, что идёт после Then.", uz: "Then dan keyingi so‘zga quloq soling." },
+          why: { en: "“Go straight on to the traffic lights. Then turn right.”", ru: "«Go straight on to the traffic lights. Then turn right» — на светофоре направо.", uz: "“Go straight on to the traffic lights. Then turn right” — svetoforda o‘ngga." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-town-listen-e2", kind: "listen", instr: LISTEN,
+          say: "Then take the second street on the left. The post office is on your right, next to a big pharmacy.",
+          prompt: "Which street does Sara take?",
+          options: ["the second street on the left", "the second street on the right", "the first street on the left"], answer: 0,
+          wrong: { 1: { en: "The post office is on the right, but the street is on the left.", ru: "Почта справа, но улица — налево.", uz: "Pochta o‘ngda, lekin ko‘cha chapda." } },
+          hint: { en: "Two sides in one sentence! Which one is the street?", ru: "Две стороны в одной фразе! Какая относится к улице?", uz: "Bitta gapda ikki tomon! Qaysi biri ko‘chaga tegishli?" },
+          why: { en: "“Take the second street on the left.” The right side is for the post office.", ru: "«Take the second street on the left» — вторая налево. Справа — это о почте.", uz: "“Take the second street on the left” — chapdagi ikkinchi. O‘ng tomon — pochta haqida." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-town-listen-e3", kind: "listen", instr: LISTEN,
+          say: "Then take the second street on the left. The post office is on your right, next to a big pharmacy.",
+          prompt: "What is next to the post office?",
+          options: ["a big pharmacy", "a big bank", "a big park"], answer: 0,
+          hint: { en: "Listen for next to a big…", ru: "Слушайте next to a big…", uz: "next to a big… ga quloq soling." },
+          why: { en: "“…next to a big pharmacy.”", ru: "«…next to a big pharmacy» — рядом с большой аптекой.", uz: "“…next to a big pharmacy” — katta dorixona yonida." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-town-listen-e4", kind: "listen", instr: LISTEN,
+          say: "No, it's about seven minutes on foot.",
+          prompt: "How far is the post office?",
+          options: ["7 minutes on foot", "17 minutes on foot", "7 minutes by bus"], answer: 0,
+          wrong: {
+            1: { en: "seven, not seventeen (seven-TEEN).", ru: "seven, а не seventeen (seven-TEEN).", uz: "seven, seventeen (seven-TEEN) emas." },
+            2: { en: "on foot = walking, not by bus.", ru: "on foot — пешком, а не на автобусе.", uz: "on foot — piyoda, avtobusda emas." },
+          },
+          hint: { en: "A number and how she travels.", ru: "Число и способ передвижения.", uz: "Son va qanday borish." },
+          why: { en: "“About seven minutes on foot.”", ru: "«About seven minutes on foot» — около семи минут пешком.", uz: "“About seven minutes on foot” — piyoda taxminan yetti daqiqa." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-town-listen-e5", kind: "fill",
+          instr: { en: "Complete Sara's notes with one word.", ru: "Дополните записи Сары одним словом.", uz: "Saraning yozuvlarini bitta so‘z bilan to‘ldiring." },
+          prompt: "↑ to traffic lights → right → 2nd street on the ___ → post office on my right",
+          answer: ["left"],
+          tr: { ru: "↑ до светофора → направо → вторая улица налево → почта справа", uz: "↑ svetoforgacha → o‘ngga → chapdagi 2-ko‘cha → pochta o‘ngimda" },
+          hint: { en: "Which side is the second street on?", ru: "С какой стороны вторая улица?", uz: "Ikkinchi ko‘cha qaysi tomonda?" },
+          why: { en: "Aziz says: take the second street on the left.", ru: "Азиз говорит: take the second street on the left.", uz: "Aziz aytadi: take the second street on the left." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-town-listen-e6", kind: "listen", instr: LISTEN,
+          say: "Attention, please. The next station is Paxtakor. Change here for Alisher Navoiy station.",
+          prompt: "Where can passengers change to another line?",
+          options: ["at Paxtakor", "at Alisher Navoiy", "at Chilanzar"], answer: 0,
+          wrong: { 1: { en: "Alisher Navoiy is where you go AFTER you change. You change here, at Paxtakor.", ru: "На Алишер Навои вы попадёте ПОСЛЕ пересадки. Пересаживаются здесь — на Пахтакоре.", uz: "Alisher Navoiyga o‘tgandan KEYIN borasiz. O‘tish shu yerda — Paxtakorda." } },
+          hint: { en: "Change HERE = at the next station.", ru: "Change HERE — здесь, на следующей станции.", uz: "Change HERE — shu yerda, keyingi bekatda." },
+          why: { en: "The next station is Paxtakor, and “change here” means change at Paxtakor.", ru: "Следующая станция — Пахтакор, и «change here» значит пересадка на Пахтакоре.", uz: "Keyingi bekat — Paxtakor, “change here” esa Paxtakorda o‘tish degani." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-town-listen-e7", kind: "listen", instr: LISTEN,
+          say: "Please stand away from the doors, and don't leave your bags on the train.",
+          prompt: "What must passengers NOT do?",
+          options: ["leave their bags on the train", "stand away from the doors", "get off at Paxtakor"], answer: 0,
+          wrong: { 1: { en: "That is a positive instruction: they must stand away.", ru: "Это утвердительное указание: отойти от дверей нужно.", uz: "Bu bo‘lishli ko‘rsatma: eshikdan uzoqroq turish kerak." } },
+          hint: { en: "Listen for don't.", ru: "Слушайте don't.", uz: "don't ga quloq soling." },
+          why: { en: "“…don't leave your bags on the train.”", ru: "«…don't leave your bags on the train» — не оставляйте сумки.", uz: "“…don't leave your bags on the train” — sumkalarni qoldirmang." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-town-listen-e8", kind: "dict", instr: DICT,
+          say: "The next station is Paxtakor.",
+          answer: ["The next station is Paxtakor.", "The next station's Paxtakor."],
+          hint: { en: "Five words. Don't forget is.", ru: "Пять слов. Не забудьте is.", uz: "Beshta so‘z. is ni unutmang." },
+          why: { en: "The next station is Paxtakor. — the standard metro announcement.", ru: "The next station is Paxtakor. — стандартное объявление в метро.", uz: "The next station is Paxtakor. — metrodagi odatiy e’lon." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-town-listen-e9", kind: "listen", instr: LISTEN,
+          say: "We are now in Lyabi-Hauz. It's an old square with a pool in the middle.",
+          prompt: "What is in the middle of the square?",
+          options: ["a pool", "a minaret", "a café"], answer: 0,
+          hint: { en: "Listen for in the middle.", ru: "Слушайте in the middle.", uz: "in the middle ga quloq soling." },
+          why: { en: "“An old square with a pool in the middle.”", ru: "«An old square with a pool in the middle» — водоём посередине.", uz: "“An old square with a pool in the middle” — o‘rtasida hovuz." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-town-listen-e10", kind: "listen", instr: LISTEN,
+          say: "On your left is a very old madrasah, a school. Now let's walk to the Kalon Minaret. It's about ten minutes on foot.",
+          prompt: "How does the group get to the minaret?",
+          options: ["on foot", "by bus", "by taxi"], answer: 0,
+          hint: { en: "Listen for let's walk and on foot.", ru: "Слушайте let's walk и on foot.", uz: "let's walk va on foot ga quloq soling." },
+          why: { en: "“Let's walk to the Kalon Minaret. It's about ten minutes on foot.”", ru: "«Let's walk… It's about ten minutes on foot» — пешком, около десяти минут.", uz: "“Let's walk… It's about ten minutes on foot” — piyoda, taxminan o‘n daqiqa." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-town-listen-e11", kind: "listen", instr: LISTEN,
+          say: "On your left is a very old madrasah, a school. Now let's walk to the Kalon Minaret.",
+          prompt: "What is on the group's left?",
+          options: ["an old madrasah", "the Kalon Minaret", "a pool"], answer: 0,
+          wrong: { 1: { en: "They are going to walk to the minaret — it is not on their left now.", ru: "К минарету они только пойдут — сейчас он не слева.", uz: "Minoraga endi boradilar — hozir u chap tomonda emas." } },
+          hint: { en: "On your left is…", ru: "On your left is…", uz: "On your left is…" },
+          why: { en: "“On your left is a very old madrasah, a school.”", ru: "«On your left is a very old madrasah» — слева старое медресе.", uz: "“On your left is a very old madrasah” — chapda qadimiy madrasa." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-town-listen-e12", kind: "listen", instr: LISTEN,
+          say: "Please stay together, and don't forget your water. It's very hot today!",
+          prompt: "Why does the guide talk about water?",
+          options: ["It's very hot.", "The pool is dirty.", "The café is closed."], answer: 0,
+          hint: { en: "Listen to the last sentence.", ru: "Слушайте последнее предложение.", uz: "Oxirgi gapga quloq soling." },
+          why: { en: "“It's very hot today!” — so take water.", ru: "«It's very hot today!» — сегодня жарко, поэтому нужна вода.", uz: "“It's very hot today!” — bugun issiq, shuning uchun suv kerak." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-town-listen-e13", kind: "dict", instr: DICT,
+          say: "Go straight on to the traffic lights.",
+          answer: ["Go straight on to the traffic lights."],
+          hint: { en: "Seven words. An instruction.", ru: "Семь слов. Это указание.", uz: "Yettita so‘z. Bu ko‘rsatma." },
+          why: { en: "Go straight on to the traffic lights. — go straight on + to + place.", ru: "Go straight on to the traffic lights. — go straight on + to + место.", uz: "Go straight on to the traffic lights. — go straight on + to + joy." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-town-listen-e14", kind: "dict", instr: DICT,
+          say: "Please stay together and don't forget your water.",
+          answer: ["Please stay together and don't forget your water.", "Please stay together and do not forget your water.", "Please stay together, and don't forget your water.", "Please stay together, and do not forget your water."],
+          hint: { en: "Two instructions: one positive, one with don't.", ru: "Два указания: одно утвердительное, одно с don't.", uz: "Ikki ko‘rsatma: biri bo‘lishli, biri don't bilan." },
+          why: { en: "Please stay together and don't forget your water.", ru: "Please stay together and don't forget your water. — держитесь вместе и не забудьте воду.", uz: "Please stay together and don't forget your water. — birga yuring va suvingizni unutmang." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-town-listen-e15", kind: "match",
+          instr: { en: "Who says it? Match the sentence with the speaker.", ru: "Кто это говорит? Соедините фразу с говорящим.", uz: "Buni kim aytadi? Gapni so‘zlovchi bilan moslang." },
+          pairs: [
+            { en: "The next station is Paxtakor.", m: { en: "a metro announcement", ru: "объявление в метро", uz: "metrodagi e’lon" } },
+            { en: "Turn right at the traffic lights.", m: { en: "a person giving directions", ru: "человек, который объясняет дорогу", uz: "yo‘l ko‘rsatayotgan odam" } },
+            { en: "Welcome to Bukhara!", m: { en: "a tour guide", ru: "экскурсовод", uz: "gid" } },
+            { en: "Excuse me, is it far?", m: { en: "a person asking the way", ru: "человек, который спрашивает дорогу", uz: "yo‘l so‘rayotgan odam" } },
+          ],
+          hint: { en: "Think of where you hear each sentence.", ru: "Подумайте, где звучит каждая фраза.", uz: "Har bir gap qayerda eshitilishini o‘ylang." },
+          why: { en: "Announcements name stations; guides welcome you; people asking the way start with Excuse me.", ru: "Объявления называют станции; гид приветствует; тот, кто спрашивает дорогу, начинает с Excuse me.", uz: "E’lonlar bekatlarni aytadi; gid xush kelibsiz deydi; yo‘l so‘rovchi Excuse me bilan boshlaydi." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-town-listen-e16", kind: "listen", instr: LISTEN,
+          say: "The bus to the airport comes in fifteen minutes.",
+          prompt: "When does the bus come?",
+          options: ["in 15 minutes", "in 50 minutes", "in 5 minutes"], answer: 0,
+          wrong: { 1: { en: "fifty has the stress at the start (FIF-ty). You heard fif-TEEN.", ru: "У fifty ударение в начале (FIF-ty). Прозвучало fif-TEEN.", uz: "fifty da urg‘u boshida (FIF-ty). Eshitilgani — fif-TEEN." } },
+          hint: { en: "Where is the stress: at the start or at the end?", ru: "Где ударение: в начале или в конце?", uz: "Urg‘u qayerda: boshidami yoki oxiridami?" },
+          why: { en: "fif-TEEN = 15. The stress is at the end.", ru: "fif-TEEN = 15. Ударение в конце.", uz: "fif-TEEN = 15. Urg‘u oxirida." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-town-listen-e17", kind: "order", instr: ORDER_Q,
+          words: ["How", "far", "is", "the", "station"], extra: ["does"],
+          tr: { ru: "Как далеко вокзал?", uz: "Vokzal qanchalik uzoqda?" },
+          hint: { en: "How far + is + place? One word is extra.", ru: "How far + is + место? Одно слово лишнее.", uz: "How far + is + joy? Bitta so‘z ortiqcha." },
+          why: { en: "How far is the station? — with be, we don't need does.", ru: "How far is the station? — с глаголом be вспомогательный does не нужен.", uz: "How far is the station? — be bilan does kerak emas." },
+        },
+      },
+      {
+        t: "speak", mode: "shadow",
+        prompt: {
+          en: "Listen and repeat like an announcer and a guide: slowly and clearly. Pay attention to the stress in fifteen.",
+          ru: "Послушайте и повторите, как диктор и гид: медленно и чётко. Обратите внимание на ударение в fifteen.",
+          uz: "Diktor va gid kabi sekin va aniq tinglang va takrorlang. fifteen so‘zidagi urg‘uga e’tibor bering.",
+        },
+        lines: [
+          { voice: "f2", text: "Attention, please. The next station is Paxtakor.", tr: { ru: "Внимание. Следующая станция — Пахтакор.", uz: "Diqqat. Keyingi bekat — Paxtakor." } },
+          { voice: "f2", text: "Please stand away from the doors.", tr: { ru: "Пожалуйста, отойдите от дверей.", uz: "Iltimos, eshiklardan uzoqroq turing." } },
+          { voice: "m2", text: "Welcome to Bukhara! On your left is a very old madrasah.", tr: { ru: "Добро пожаловать в Бухару! Слева от вас — очень старое медресе.", uz: "Buxoroga xush kelibsiz! Chap tomoningizda juda qadimiy madrasa." } },
+          { voice: "m2", text: "Let's walk to the minaret. Please stay together.", tr: { ru: "Пойдём к минарету. Пожалуйста, держитесь вместе.", uz: "Minoraga boraylik. Iltimos, birga yuring." } },
+          { voice: "m", text: "The bus comes in fifteen minutes.", tr: { ru: "Автобус придёт через пятнадцать минут.", uz: "Avtobus o‘n besh daqiqadan keyin keladi." } },
+        ],
+      },
+      {
+        t: "write", min: 30,
+        prompt: {
+          en: "A friend is coming to visit you by metro. Write a short message: which station to get off at, and how to walk from the station to your home (or to a café near you).",
+          ru: "Друг едет к вам в гости на метро. Напишите короткое сообщение: на какой станции выйти и как дойти от станции до вашего дома (или до кафе рядом с вами).",
+          uz: "Do‘stingiz sizga metroda mehmonga kelyapti. Qisqa xabar yozing: qaysi bekatda tushish kerak va bekatdan uyingizgacha (yoki yaqindagi kafegacha) qanday piyoda borish mumkin.",
+        },
+        tips: [
+          { en: "Get off at + station name.", ru: "Get off at + название станции.", uz: "Get off at + bekat nomi." },
+          { en: "Give the steps in order with then.", ru: "Давайте шаги по порядку с помощью then.", uz: "Qadamlarni then bilan tartib bo‘yicha yozing." },
+          { en: "Say how long it takes: It's five minutes on foot.", ru: "Скажите, сколько идти: It's five minutes on foot.", uz: "Qancha vaqt ketishini ayting: It's five minutes on foot." },
+        ],
+        model: "Hi Tom! Take the metro and get off at Paxtakor. Go out of the station and turn left. Go straight on to the traffic lights, then take the first street on the right. My building is on your left, opposite a big pharmacy. It's five minutes on foot. Call me if you get lost!",
+        modelTr: {
+          ru: "Привет, Том! Садись на метро и выходи на станции Пахтакор. Выйди со станции и поверни налево. Иди прямо до светофора, потом сверни на первую улицу направо. Мой дом будет слева, напротив большой аптеки. Это пять минут пешком. Позвони мне, если заблудишься!",
+          uz: "Salom, Tom! Metroga chiq va Paxtakor bekatida tush. Bekatdan chiqib, chapga buril. Svetoforgacha to‘g‘riga yur, keyin o‘ngdagi birinchi ko‘chaga kir. Mening binom chap tomoningda, katta dorixona ro‘parasida. Piyoda besh daqiqa. Adashib qolsang, menga qo‘ng‘iroq qil!",
+        },
+      },
+    ],
+    quiz: [
+      {
+        id: "a1-town-listen-q1", kind: "listen", instr: LISTEN,
+        say: "Go past the bank and take the first street on the right. The library is on your left.",
+        prompt: "Which street do you take?",
+        options: ["the first street on the right", "the first street on the left", "the second street on the right"], answer: 0,
+        wrong: { 1: { en: "The library is on the left, but the street is on the right.", ru: "Библиотека слева, но улица — направо.", uz: "Kutubxona chapda, lekin ko‘cha o‘ngda." } },
+        hint: { en: "Separate the street and the building.", ru: "Разделите улицу и здание.", uz: "Ko‘cha va binoni ajrating." },
+        why: { en: "“Take the first street on the right.” The library is on your left after that.", ru: "«Take the first street on the right» — первая направо; библиотека потом слева.", uz: "“Take the first street on the right” — o‘ngdagi birinchi; keyin kutubxona chap tomonda." },
+      },
+      {
+        id: "a1-town-listen-q2", kind: "listen", instr: LISTEN,
+        say: "Attention, please. The next station is Kosmonavtlar.",
+        prompt: "What is the next station?",
+        options: ["Kosmonavtlar", "Paxtakor", "Chilanzar"], answer: 0,
+        hint: { en: "Listen after The next station is…", ru: "Слушайте после The next station is…", uz: "The next station is… dan keyin quloq soling." },
+        why: { en: "“The next station is Kosmonavtlar.”", ru: "«The next station is Kosmonavtlar» — следующая станция Космонавтлар.", uz: "“The next station is Kosmonavtlar” — keyingi bekat Kosmonavtlar." },
+      },
+      {
+        id: "a1-town-listen-q3", kind: "listen", instr: LISTEN,
+        say: "The tour starts at half past nine, in front of the museum.",
+        prompt: "Where does the tour start?",
+        options: ["in front of the museum", "in the museum café", "at the metro station"], answer: 0,
+        hint: { en: "Listen for in front of…", ru: "Слушайте in front of…", uz: "in front of… ga quloq soling." },
+        why: { en: "“…in front of the museum.”", ru: "«…in front of the museum» — перед музеем.", uz: "“…in front of the museum” — muzey oldida." },
+      },
+      {
+        id: "a1-town-listen-q4", kind: "dict", instr: DICT,
+        say: "Change here for the airport.",
+        answer: ["Change here for the airport."],
+        hint: { en: "Five words, an announcement.", ru: "Пять слов, объявление.", uz: "Beshta so‘z, e’lon." },
+        why: { en: "Change here for the airport. — change = go to another line or train.", ru: "Change here for the airport. — change = пересадка на другую линию или поезд.", uz: "Change here for the airport. — change = boshqa liniya yoki poyezdga o‘tish." },
+      },
+      {
+        id: "a1-town-listen-q5", kind: "mc", instr: CHOOSE,
+        prompt: "You hear directions, but they are very fast. What is the best thing to do?",
+        options: ["Say: Sorry, can you say that again, please?", "Say: Repeat!", "Say nothing and walk."], answer: 0,
+        wrong: {
+          1: { en: "This sounds rude. Ask politely.", ru: "Это звучит грубо. Попросите вежливо.", uz: "Bu qo‘pol eshitiladi. Xushmuomalalik bilan so‘rang." },
+          2: { en: "You can get lost! Ask again politely.", ru: "Можно заблудиться! Вежливо переспросите.", uz: "Adashib qolishingiz mumkin! Xushmuomalalik bilan qayta so‘rang." },
+        },
+        hint: { en: "Be polite and ask again.", ru: "Будьте вежливы и переспросите.", uz: "Xushmuomala bo‘ling va qayta so‘rang." },
+        why: { en: "Sorry, can you say that again, please? — polite and useful.", ru: "Sorry, can you say that again, please? — вежливо и полезно.", uz: "Sorry, can you say that again, please? — xushmuomala va foydali." },
+      },
+    ],
+  },
 ];

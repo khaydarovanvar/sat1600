@@ -1437,4 +1437,384 @@ export const LESSONS: ELesson[] = [
       },
     ],
   },
+  {
+    id: "a1-cafe", level: "a1", unit: "a1-u4", title: "Ordering in a café",
+    mins: 15, skills: ["speaking", "listening", "vocabulary"],
+    goal: {
+      en: "You will be able to order food and drinks politely in a café, answer the waiter's questions, and ask for the price and the bill.",
+      ru: "Вы сможете вежливо заказать еду и напитки в кафе, ответить на вопросы официанта, узнать цену и попросить счёт.",
+      uz: "Siz kafeda ovqat va ichimliklarni xushmuomalalik bilan buyurtma qila olasiz, ofitsiantning savollariga javob bera olasiz, narxni so‘rab, hisobni so‘ray olasiz.",
+    },
+    blocks: [
+      {
+        t: "explain",
+        head: { en: "Ordering politely", ru: "Как вежливо заказать", uz: "Qanday qilib xushmuomala buyurtma qilish kerak" },
+        body: {
+          en: "To order, say Can I have…, please? or I'd like…, please. I'd like = I would like: it means I want, but it is softer and more polite. Do not say I like a coffee — I like means you love something in general. Do not translate «Дайте мне…» or “Menga … bering” as Give me… — in English it sounds rude. Always add please, and say thank you.",
+          ru: "Чтобы заказать, говорите Can I have…, please? или I'd like…, please. I'd like = I would like — «я бы хотел(а)»: значит то же, что I want, но мягче и вежливее. Не говорите I like a coffee — I like значит «мне нравится» вообще. Не переводите «Дайте мне…» как Give me… — по-английски это звучит грубо. Всегда добавляйте please и говорите thank you.",
+          uz: "Buyurtma berish uchun Can I have…, please? yoki I'd like…, please. deng. I'd like = I would like — “… istardim”: I want bilan bir xil ma’noda, lekin yumshoqroq va xushmuomalaroq. I like a coffee demang — I like umuman “yoqtiraman” degani. “Menga … bering” ni Give me… deb tarjima qilmang — inglizchada qo‘pol eshitiladi. Doim please qo‘shing va thank you deng.",
+        },
+        rules: [
+          { en: "Can I have a cup of tea, please? · I'd like a chicken sandwich, please.", ru: "Can I have a cup of tea, please? · I'd like a chicken sandwich, please.", uz: "Can I have a cup of tea, please? · I'd like a chicken sandwich, please." },
+          { en: "I'd like (= I would like) ≠ I like. I like tea = tea is my favourite drink.", ru: "I'd like (= I would like) ≠ I like. I like tea = я люблю чай вообще.", uz: "I'd like (= I would like) ≠ I like. I like tea = choyni umuman yoqtiraman." },
+          { en: "NOT Give me a coffee. NOT I want a coffee (too direct).", ru: "НЕ Give me a coffee. НЕ I want a coffee (слишком прямо).", uz: "Give me a coffee — EMAS. I want a coffee — juda to‘g‘ridan-to‘g‘ri." },
+        ],
+        pattern: "Can I have + food / drink, please? · I'd like + food / drink, please.",
+      },
+      {
+        t: "explain",
+        head: { en: "The waiter's questions and paying", ru: "Вопросы официанта и оплата", uz: "Ofitsiantning savollari va to‘lov" },
+        body: {
+          en: "A café conversation usually has five steps. 1. The waiter asks: What would you like? 2. You order. 3. The waiter asks: Anything else? You answer: Yes, … or No, that's all, thank you. 4. In a fast café: Eat in or take away? Eat in = at the café; take away = you take the food with you. 5. You ask: How much is it? or Can I have the bill, please? The waiter says: That's 45,000 so‘m. You can ask: Can I pay by card? When people give you something, they say: Here you are.",
+          ru: "Разговор в кафе обычно состоит из пяти шагов. 1. Официант спрашивает: What would you like? — Что будете заказывать? 2. Вы заказываете. 3. Официант: Anything else? — Что-нибудь ещё? Ответ: Yes, … или No, that's all, thank you. 4. В кафе быстрого питания: Eat in or take away? — Здесь или с собой? 5. Вы спрашиваете: How much is it? или Can I have the bill, please? — Можно счёт? Официант: That's 45,000 so‘m. Можно спросить: Can I pay by card? — Можно картой? Когда что-то дают, говорят: Here you are. — Вот, пожалуйста.",
+          uz: "Kafedagi suhbat odatda besh bosqichdan iborat. 1. Ofitsiant so‘raydi: What would you like? — Nima buyurtma qilasiz? 2. Siz buyurtma berasiz. 3. Ofitsiant: Anything else? — Yana biror narsa? Javob: Yes, … yoki No, that's all, thank you. 4. Tezkor kafeda: Eat in or take away? — Shu yerda yeysizmi yoki olib ketasizmi? 5. Siz so‘raysiz: How much is it? yoki Can I have the bill, please? — Hisobni olib kelsangiz. Ofitsiant: That's 45,000 so‘m. So‘rash mumkin: Can I pay by card? — Karta bilan to‘lasam bo‘ladimi? Biror narsa berganda: Here you are. — Mana, marhamat.",
+        },
+        rules: [
+          { en: "Anything else? → No, that's all, thank you.", ru: "Anything else? → No, that's all, thank you.", uz: "Anything else? → No, that's all, thank you." },
+          { en: "Eat in or take away? → Eat in, please. / Take away, please. («с собой» / “olib ketaman” = take away)", ru: "Eat in or take away? → Eat in, please. / Take away, please. («с собой» = take away)", uz: "Eat in or take away? → Eat in, please. / Take away, please. (“olib ketaman” = take away)" },
+          { en: "счёт / hisob in a café = the bill (NOT the account).", ru: "Счёт в кафе = the bill (НЕ the account).", uz: "Kafedagi hisob = the bill (the account EMAS)." },
+        ],
+        pattern: "order → Anything else? → Eat in or take away? → How much is it? → pay",
+      },
+      {
+        t: "examples",
+        items: [
+          { en: "Can I have a cup of tea, please?", tr: { ru: "Можно мне чашку чая, пожалуйста?", uz: "Menga bir chashka choy bera olasizmi?" }, hl: "Can I have" },
+          {
+            en: "I'd like a chicken sandwich, please.", tr: { ru: "Я бы хотел(а) сэндвич с курицей, пожалуйста.", uz: "Tovuqli sendvich istardim, iltimos." }, hl: "I'd like",
+            note: { en: "I'd = I would. Say it as one word: /aɪd/.", ru: "I'd = I would. Произносится как одно слово: /aɪd/.", uz: "I'd = I would. Bir so‘z kabi aytiladi: /aɪd/." },
+          },
+          { en: "What would you like?", tr: { ru: "Что будете заказывать?", uz: "Nima buyurtma qilasiz?" }, hl: "would you like" },
+          { en: "Anything else? — No, that's all, thank you.", tr: { ru: "Что-нибудь ещё? — Нет, это всё, спасибо.", uz: "Yana biror narsa? — Yo‘q, shu yetarli, rahmat." }, hl: "Anything else" },
+          {
+            en: "Eat in or take away? — Take away, please.", tr: { ru: "Здесь или с собой? — С собой, пожалуйста.", uz: "Shu yerda yeysizmi yoki olib ketasizmi? — Olib ketaman, iltimos." }, hl: "take away",
+            note: { en: "«с собой» / “olib ketaman” = take away (in the USA: to go).", ru: "«С собой» = take away (в США — to go).", uz: "“Olib ketaman” = take away (AQShda — to go)." },
+          },
+          { en: "Could I see the menu, please?", tr: { ru: "Можно посмотреть меню?", uz: "Menyuni ko‘rsam bo‘ladimi?" }, hl: "the menu" },
+          { en: "How much is it? — It's 40,000 so‘m.", tr: { ru: "Сколько это стоит? — 40 000 сумов.", uz: "Bu qancha turadi? — 40 000 so‘m." }, hl: "How much is it" },
+          {
+            en: "Can I have the bill, please?", tr: { ru: "Можно счёт, пожалуйста?", uz: "Hisobni olib kelsangiz, iltimos." }, hl: "the bill",
+            note: { en: "счёт / hisob = the bill. account is for a bank.", ru: "Счёт в кафе = the bill. account — это счёт в банке.", uz: "Kafedagi hisob = the bill. account — bankdagi hisob raqam." },
+          },
+          {
+            en: "Here you are. Your coffee.", tr: { ru: "Вот, пожалуйста. Ваш кофе.", uz: "Mana, marhamat. Kofengiz." }, hl: "Here you are",
+            note: { en: "Say Here you are when you give something to someone.", ru: "Here you are говорят, когда что-то кому-то дают.", uz: "Here you are biror narsani berganda aytiladi." },
+          },
+          { en: "Can I pay by card?", tr: { ru: "Можно оплатить картой?", uz: "Karta bilan to‘lasam bo‘ladimi?" }, hl: "by card" },
+          { en: "A glass of water for me, please.", tr: { ru: "Мне стакан воды, пожалуйста.", uz: "Menga bir stakan suv, iltimos." }, hl: "for me" },
+        ],
+      },
+      {
+        t: "vocab",
+        words: [
+          { w: "menu", ipa: "/ˈmen.juː/", pos: "noun", def: { en: "a list of food and drinks with prices", ru: "список блюд и напитков с ценами", uz: "narxlari bilan taom va ichimliklar ro‘yxati" }, tr: { ru: "меню", uz: "menyu" }, ex: "Can I see the menu, please?", exTr: { ru: "Можно посмотреть меню?", uz: "Menyuni ko‘rsam bo‘ladimi?" } },
+          { w: "waiter", ipa: "/ˈweɪ.tə/", pos: "noun", def: { en: "a person who brings food and drinks in a café", ru: "человек, который приносит еду и напитки в кафе", uz: "kafeda ovqat va ichimlik olib keladigan odam" }, tr: { ru: "официант", uz: "ofitsiant" }, ex: "The waiter brings our tea.", exTr: { ru: "Официант приносит нам чай.", uz: "Ofitsiant choyimizni olib keladi." } },
+          { w: "order", ipa: "/ˈɔː.də/", pos: "verb", def: { en: "to ask for food or drink in a café", ru: "попросить еду или напиток в кафе", uz: "kafeda ovqat yoki ichimlik so‘ramoq" }, tr: { ru: "заказывать", uz: "buyurtma bermoq" }, ex: "Are you ready to order?", exTr: { ru: "Вы готовы сделать заказ?", uz: "Buyurtma berishga tayyormisiz?" } },
+          { w: "I'd like", ipa: "/aɪd laɪk/", pos: "phrase", def: { en: "a polite way to say I want", ru: "вежливый способ сказать «я хочу»", uz: "“men xohlayman” ning xushmuomala shakli" }, tr: { ru: "я бы хотел(а)", uz: "… istardim" }, ex: "I'd like a glass of juice, please.", exTr: { ru: "Я бы хотел(а) стакан сока, пожалуйста.", uz: "Bir stakan sharbat istardim, iltimos." } },
+          { w: "Anything else?", ipa: "/ˈen.i.θɪŋ els/", pos: "phrase", def: { en: "the waiter's question: do you want more?", ru: "вопрос официанта: хотите ещё что-нибудь?", uz: "ofitsiantning savoli: yana biror narsa xohlaysizmi?" }, tr: { ru: "Что-нибудь ещё?", uz: "Yana biror narsa?" }, ex: "Anything else? — No, thank you.", exTr: { ru: "Что-нибудь ещё? — Нет, спасибо.", uz: "Yana biror narsa? — Yo‘q, rahmat." } },
+          { w: "eat in", ipa: "/ˌiːt ˈɪn/", pos: "phrase", def: { en: "to eat your food at the café", ru: "есть в самом кафе", uz: "ovqatni kafening o‘zida yemoq" }, tr: { ru: "есть на месте", uz: "shu yerda yemoq" }, ex: "Eat in, please. We have time.", exTr: { ru: "Здесь, пожалуйста. У нас есть время.", uz: "Shu yerda, iltimos. Vaqtimiz bor." } },
+          { w: "take away", ipa: "/ˌteɪk əˈweɪ/", pos: "phrase", def: { en: "to take your food with you and eat it in another place", ru: "взять еду с собой и съесть в другом месте", uz: "ovqatni o‘zi bilan olib ketib, boshqa joyda yemoq" }, tr: { ru: "с собой", uz: "olib ketmoq" }, ex: "A coffee to take away, please.", exTr: { ru: "Кофе с собой, пожалуйста.", uz: "Bitta kofe, olib ketaman." } },
+          { w: "bill", ipa: "/bɪl/", pos: "noun", def: { en: "a paper that shows how much you must pay", ru: "бумага, где написано, сколько нужно заплатить", uz: "qancha to‘lash kerakligi yozilgan qog‘oz" }, tr: { ru: "счёт", uz: "hisob" }, ex: "Can I have the bill, please?", exTr: { ru: "Можно счёт, пожалуйста?", uz: "Hisobni olib kelsangiz." } },
+          { w: "cash", ipa: "/kæʃ/", pos: "noun", def: { en: "money in coins and notes", ru: "деньги монетами и купюрами", uz: "tanga va qog‘oz ko‘rinishidagi pul" }, tr: { ru: "наличные", uz: "naqd pul" }, ex: "Can I pay in cash?", exTr: { ru: "Можно заплатить наличными?", uz: "Naqd pul bilan to‘lasam bo‘ladimi?" } },
+          { w: "card", ipa: "/kɑːd/", pos: "noun", def: { en: "a small plastic bank card you pay with", ru: "небольшая пластиковая банковская карта для оплаты", uz: "to‘lov uchun kichik plastik bank kartasi" }, tr: { ru: "карта", uz: "karta" }, ex: "I usually pay by card.", exTr: { ru: "Я обычно плачу картой.", uz: "Men odatda karta bilan to‘layman." } },
+          { w: "sandwich", ipa: "/ˈsæn.wɪdʒ/", pos: "noun", def: { en: "two pieces of bread with food between them", ru: "два куска хлеба с начинкой между ними", uz: "orasiga ovqat solingan ikki bo‘lak non" }, tr: { ru: "сэндвич, бутерброд", uz: "sendvich" }, ex: "I'd like a cheese sandwich.", exTr: { ru: "Я бы хотел(а) сэндвич с сыром.", uz: "Pishloqli sendvich istardim." } },
+          { w: "Here you are", ipa: "/ˈhɪə juː ɑː/", pos: "phrase", def: { en: "what you say when you give something to someone", ru: "так говорят, когда что-то кому-то дают", uz: "biror narsani berayotganda aytiladi" }, tr: { ru: "вот, пожалуйста", uz: "mana, marhamat" }, ex: "Here you are — your tea.", exTr: { ru: "Вот, пожалуйста, ваш чай.", uz: "Mana, choyingiz." } },
+        ],
+      },
+      {
+        t: "dialog",
+        lines: [
+          { who: "Waiter", voice: "m", text: "Good afternoon! What would you like?", tr: { ru: "Добрый день! Что будете заказывать?", uz: "Xayrli kun! Nima buyurtma qilasiz?" } },
+          { who: "Sara", voice: "f", text: "Hello. Can I have a coffee with milk, please?", tr: { ru: "Здравствуйте. Можно мне кофе с молоком, пожалуйста?", uz: "Assalomu alaykum. Menga sutli kofe bera olasizmi?" } },
+          { who: "Waiter", voice: "m", text: "Of course. Anything else?", tr: { ru: "Конечно. Что-нибудь ещё?", uz: "Albatta. Yana biror narsa?" } },
+          { who: "Sara", voice: "f", text: "Yes, I'd like a piece of chocolate cake.", tr: { ru: "Да, я бы хотела кусок шоколадного торта.", uz: "Ha, bir bo‘lak shokoladli tort istardim." } },
+          { who: "Waiter", voice: "m", text: "Eat in or take away?", tr: { ru: "Здесь или с собой?", uz: "Shu yerda yeysizmi yoki olib ketasizmi?" } },
+          { who: "Sara", voice: "f", text: "Eat in, please. How much is it?", tr: { ru: "Здесь, пожалуйста. Сколько с меня?", uz: "Shu yerda, iltimos. Qancha bo‘ladi?" } },
+          { who: "Waiter", voice: "m", text: "That's forty-five thousand so‘m.", tr: { ru: "Сорок пять тысяч сумов.", uz: "Qirq besh ming so‘m." } },
+          { who: "Sara", voice: "f", text: "Can I pay by card?", tr: { ru: "Можно картой?", uz: "Karta bilan to‘lasam bo‘ladimi?" } },
+          { who: "Waiter", voice: "m", text: "Yes, of course. Here you are. Enjoy your cake!", tr: { ru: "Да, конечно. Вот, пожалуйста. Приятного аппетита!", uz: "Ha, albatta. Mana, marhamat. Yoqimli ishtaha!" } },
+          { who: "Sara", voice: "f", text: "Thank you very much!", tr: { ru: "Большое спасибо!", uz: "Katta rahmat!" } },
+        ],
+      },
+      {
+        t: "mistakes",
+        items: [
+          {
+            wrong: "Give me a coffee.", right: "Can I have a coffee, please?",
+            why: { en: "Give me… sounds rude in English. Ask with Can I have…, please?", ru: "«Дайте мне…» в английском (Give me…) звучит грубо. Спрашивайте: Can I have…, please?", uz: "“Menga … bering” (Give me…) inglizchada qo‘pol eshitiladi. Can I have…, please? deb so‘rang." },
+          },
+          {
+            wrong: "I like a tea, please.", right: "I'd like a tea, please.",
+            why: { en: "I like = I love it in general. To order, say I'd like (I would like).", ru: "I like — «мне нравится» вообще. Для заказа — I'd like (I would like).", uz: "I like — umuman “yoqtiraman”. Buyurtma uchun — I'd like (I would like)." },
+          },
+          {
+            wrong: "How much it is?", right: "How much is it?",
+            why: { en: "In a question, is comes before it.", ru: "В вопросе is стоит перед it.", uz: "So‘roq gapda is it dan oldin keladi." },
+          },
+          {
+            wrong: "Can I have the account, please?", right: "Can I have the bill, please?",
+            why: { en: "In a café the paper with the price is the bill. An account is in a bank.", ru: "Счёт в кафе — the bill. account — это банковский счёт (ложный друг переводчика).", uz: "Kafedagi hisob — the bill. account — bankdagi hisob raqami." },
+          },
+          {
+            wrong: "With me, please. (= с собой)", right: "Take away, please.",
+            why: { en: "Don't translate «с собой» word for word. Say take away.", ru: "Не переводите «с собой» дословно. Говорите take away.", uz: "“Olib ketaman” ni so‘zma-so‘z tarjima qilmang. take away deng." },
+          },
+        ],
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-cafe-e1", kind: "mc",
+          instr: { en: "Choose the polite way to order.", ru: "Выберите вежливый вариант заказа.", uz: "Xushmuomala buyurtma variantini tanlang." },
+          prompt: "You want a tea. What do you say to the waiter?",
+          options: ["Give me a tea.", "Can I have a tea, please?", "I want tea."], answer: 1,
+          wrong: {
+            0: { en: "Give me… sounds rude.", ru: "Give me… звучит грубо.", uz: "Give me… qo‘pol eshitiladi." },
+            2: { en: "I want… is too direct. Add please and use Can I have…?", ru: "I want… — слишком прямо. Лучше Can I have…, please?", uz: "I want… — juda to‘g‘ridan-to‘g‘ri. Can I have…, please? yaxshiroq." },
+          },
+          hint: { en: "A question + please.", ru: "Вопрос + please.", uz: "Savol + please." },
+          why: { en: "Can I have a tea, please? is polite and natural.", ru: "Can I have a tea, please? — вежливо и естественно.", uz: "Can I have a tea, please? — xushmuomala va tabiiy." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-cafe-e2", kind: "mc", instr: CHOOSE,
+          prompt: "Waiter: Anything else? — You don't want more. You say:",
+          options: ["No, that's all, thank you.", "Yes, I'm fine.", "It's forty thousand."], answer: 0,
+          wrong: {
+            1: { en: "Yes means you want more.", ru: "Yes означает, что вы хотите ещё.", uz: "Yes — yana xohlaysiz degani." },
+            2: { en: "That is a price — the waiter says it, not you.", ru: "Это цена — её говорит официант.", uz: "Bu narx — uni ofitsiant aytadi." },
+          },
+          hint: { en: "You want nothing more.", ru: "Вам больше ничего не нужно.", uz: "Sizga boshqa hech narsa kerak emas." },
+          why: { en: "Anything else? — No, that's all, thank you.", ru: "Anything else? — No, that's all, thank you. (Нет, это всё, спасибо.)", uz: "Anything else? — No, that's all, thank you. (Yo‘q, shu yetarli, rahmat.)" },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-cafe-e3", kind: "match",
+          instr: { en: "Match the question with the answer.", ru: "Соедините вопрос с ответом.", uz: "Savolni javob bilan moslang." },
+          pairs: [
+            { en: "What would you like?", m: { en: "A green tea, please.", ru: "Зелёный чай, пожалуйста.", uz: "Ko‘k choy, iltimos." } },
+            { en: "Eat in or take away?", m: { en: "Take away, please.", ru: "С собой, пожалуйста.", uz: "Olib ketaman, iltimos." } },
+            { en: "How much is it?", m: { en: "It's 30,000 so‘m.", ru: "30 000 сумов.", uz: "30 000 so‘m." } },
+            { en: "Can I pay by card?", m: { en: "Sorry, cash only.", ru: "Извините, только наличными.", uz: "Kechirasiz, faqat naqd pul." } },
+          ],
+          hint: { en: "Order → place → price → how to pay.", ru: "Заказ → где есть → цена → как платить.", uz: "Buyurtma → qayerda yeyish → narx → qanday to‘lash." },
+          why: { en: "What would you like? → your order; Eat in or take away? → the place; How much is it? → the price; Can I pay by card? → cash or card.", ru: "What would you like? → заказ; Eat in or take away? → где есть; How much is it? → цена; Can I pay by card? → карта или наличные.", uz: "What would you like? → buyurtma; Eat in or take away? → joy; How much is it? → narx; Can I pay by card? → karta yoki naqd." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-cafe-e4", kind: "fill",
+          instr: { en: "Write the missing word.", ru: "Впишите пропущенное слово.", uz: "Tushirib qoldirilgan so‘zni yozing." },
+          prompt: "I'd ___ a glass of orange juice, please.",
+          answer: ["like"],
+          tr: { ru: "Я бы хотел(а) стакан апельсинового сока, пожалуйста.", uz: "Bir stakan apelsin sharbati istardim, iltimos." },
+          hint: { en: "I'd ___ = I would ___.", ru: "I'd ___ = I would ___.", uz: "I'd ___ = I would ___." },
+          why: { en: "I'd like = I would like, the polite way to order.", ru: "I'd like = I would like — вежливый способ заказать.", uz: "I'd like = I would like — buyurtma berishning xushmuomala usuli." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-cafe-e5", kind: "fill",
+          instr: { en: "Write the missing word.", ru: "Впишите пропущенное слово.", uz: "Tushirib qoldirilgan so‘zni yozing." },
+          prompt: "We want to pay now. Can I have the ___, please?",
+          answer: ["bill", "check"],
+          tr: { ru: "Мы хотим заплатить. Можно счёт, пожалуйста?", uz: "Hozir to‘lamoqchimiz. Hisobni olib kelsangiz." },
+          hint: { en: "The paper with the price.", ru: "Бумага с суммой.", uz: "Narx yozilgan qog‘oz." },
+          why: { en: "the bill (British) / the check (American) = счёт / hisob.", ru: "the bill (брит.) / the check (амер.) = счёт.", uz: "the bill (Britaniya) / the check (Amerika) = hisob." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-cafe-e6", kind: "fix", instr: FIX,
+          sentence: "Can I has a cup of coffee, please?", at: 2, answer: ["have"],
+          hint: { en: "After Can, use the base verb.", ru: "После Can — глагол в начальной форме.", uz: "Can dan keyin fe’lning asosiy shakli keladi." },
+          why: { en: "Can I have…? — after can, no -s: have, not has.", ru: "Can I have…? — после can глагол без -s: have, а не has.", uz: "Can I have…? — can dan keyin fe’l -s siz: has emas, have." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-cafe-e7", kind: "fix", instr: FIX,
+          sentence: "Can I have the account, please?", at: 4, answer: ["bill", "check"],
+          hint: { en: "счёт / hisob in a café is not account.", ru: "Счёт в кафе — это не account.", uz: "Kafedagi hisob — account emas." },
+          why: { en: "In a café: Can I have the bill, please? account is for banks.", ru: "В кафе: Can I have the bill, please? account — это счёт в банке.", uz: "Kafeda: Can I have the bill, please? account — bankdagi hisob." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-cafe-e8", kind: "order", instr: ORDER_Q,
+          words: ["Can", "I", "pay", "by", "card?"], extra: ["with"],
+          tr: { ru: "Можно оплатить картой?", uz: "Karta bilan to‘lasam bo‘ladimi?" },
+          hint: { en: "pay + by + card. One word is extra.", ru: "pay + by + card. Одно слово лишнее.", uz: "pay + by + card. Bitta so‘z ortiqcha." },
+          why: { en: "Can I pay by card? — we say by card, so “with” is extra.", ru: "Can I pay by card? — говорят by card, with лишнее.", uz: "Can I pay by card? — by card deyiladi, with ortiqcha." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-cafe-e9", kind: "order", instr: ORDER_Q,
+          words: ["How", "much", "are", "these", "cakes?"],
+          tr: { ru: "Сколько стоят эти пирожные?", uz: "Bu keklar qancha turadi?" },
+          hint: { en: "How much + are + these + plural?", ru: "How much + are + these + мн. ч.?", uz: "How much + are + these + ko‘plik?" },
+          why: { en: "How much are these cakes? — price question, plural → are.", ru: "How much are these cakes? — вопрос о цене, мн. ч. → are.", uz: "How much are these cakes? — narx savoli, ko‘plik → are." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-cafe-e10", kind: "order", instr: ORDER,
+          words: ["I'd", "like", "two", "glasses", "of", "water"], extra: ["give"],
+          tr: { ru: "Я бы хотел(а) два стакана воды.", uz: "Ikki stakan suv istardim." },
+          hint: { en: "I'd like + number + glasses of + drink. One word is extra.", ru: "I'd like + число + glasses of + напиток. Одно слово лишнее.", uz: "I'd like + son + glasses of + ichimlik. Bitta so‘z ortiqcha." },
+          why: { en: "I'd like two glasses of water. — polite order; “give” is extra (Give me… sounds rude).", ru: "I'd like two glasses of water. — вежливый заказ; give лишнее (Give me… звучит грубо).", uz: "I'd like two glasses of water. — xushmuomala buyurtma; give ortiqcha (Give me… qo‘pol eshitiladi)." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-cafe-e11", kind: "multi",
+          instr: { en: "Choose all the polite sentences for a café.", ru: "Выберите все вежливые фразы для кафе.", uz: "Kafe uchun barcha xushmuomala gaplarni tanlang." },
+          prompt: "Which sentences are correct and polite?",
+          options: ["Can I have a lemonade, please?", "Give me lemonade.", "I'd like a cheese sandwich, please.", "Could I see the menu, please?", "I like a coffee, please."],
+          answer: [0, 2, 3],
+          hint: { en: "Look for Can I have, I'd like, Could I + please.", ru: "Ищите Can I have, I'd like, Could I + please.", uz: "Can I have, I'd like, Could I + please ni qidiring." },
+          why: { en: "Can I have…, I'd like… and Could I…? are polite. Give me… is rude, and I like… does not mean you are ordering.", ru: "Can I have…, I'd like… и Could I…? — вежливо. Give me… — грубо, а I like… не значит заказ.", uz: "Can I have…, I'd like… va Could I…? — xushmuomala. Give me… — qo‘pol, I like… esa buyurtma degani emas." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-cafe-e12", kind: "listen", instr: LISTEN,
+          say: "Hello! I'd like a cup of black tea and two pieces of apple cake, please.",
+          prompt: "How many pieces of cake does he want?",
+          options: ["One", "Two", "Three"], answer: 1,
+          hint: { en: "Listen for the number before “pieces”.", ru: "Слушайте число перед pieces.", uz: "pieces dan oldingi songa quloq soling." },
+          why: { en: "He orders two pieces of apple cake.", ru: "Он заказывает два куска яблочного пирога.", uz: "U ikki bo‘lak olmali pirog buyurtma qiladi." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-cafe-e13", kind: "listen", instr: LISTEN,
+          say: "That's twelve pounds fifty, please. You can pay by card or in cash.",
+          prompt: "How much is it?",
+          options: ["£2.50", "£12.50", "£20.50"], answer: 1,
+          hint: { en: "twelve, not twenty.", ru: "twelve (12), а не twenty (20).", uz: "twelve (12), twenty (20) emas." },
+          why: { en: "Twelve pounds fifty = £12.50.", ru: "Twelve pounds fifty = 12,50 фунтов.", uz: "Twelve pounds fifty = 12,50 funt." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-cafe-e14", kind: "listen", instr: LISTEN,
+          say: "Is that to eat in or take away?",
+          prompt: "You want to eat your food at home. What do you answer?",
+          options: ["Take away, please.", "Eat in, please.", "Here you are."], answer: 0,
+          wrong: {
+            1: { en: "Eat in = you eat at the café.", ru: "Eat in — значит есть в кафе.", uz: "Eat in — kafeda yeyish degani." },
+            2: { en: "Here you are is for giving something.", ru: "Here you are говорят, когда что-то дают.", uz: "Here you are biror narsa berganda aytiladi." },
+          },
+          hint: { en: "At home = you take the food with you.", ru: "Дома = вы берёте еду с собой.", uz: "Uyda = ovqatni olib ketasiz." },
+          why: { en: "To eat at home you take the food away: Take away, please.", ru: "Чтобы поесть дома, берёте с собой: Take away, please.", uz: "Uyda yeyish uchun olib ketasiz: Take away, please." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-cafe-e15", kind: "mc", instr: CHOOSE,
+          prompt: "The waiter gives you your coffee and says: “___”",
+          options: ["Here you are.", "Here are you.", "You are here."], answer: 0,
+          wrong: {
+            1: { en: "The word order is fixed: Here you are.", ru: "Порядок слов фиксированный: Here you are.", uz: "So‘z tartibi o‘zgarmas: Here you are." },
+            2: { en: "You are here = you are in this place. That's not for giving.", ru: "You are here = вы здесь (о месте). Это не для того, чтобы что-то дать.", uz: "You are here = siz shu yerdasiz (joy haqida). Bu berish uchun emas." },
+          },
+          hint: { en: "A fixed phrase for giving.", ru: "Устойчивая фраза, когда что-то дают.", uz: "Biror narsa berganda aytiladigan turg‘un ibora." },
+          why: { en: "Here you are. = Вот, пожалуйста / Mana, marhamat.", ru: "Here you are. = Вот, пожалуйста.", uz: "Here you are. = Mana, marhamat." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-cafe-e16", kind: "dict", instr: DICT,
+          say: "Can I have the bill, please?",
+          answer: ["Can I have the bill, please?", "Can I have the bill please?"],
+          hint: { en: "Six words. A polite question.", ru: "Шесть слов. Вежливый вопрос.", uz: "Olti so‘z. Xushmuomala savol." },
+          why: { en: "Can I have the bill, please? — the bill = счёт / hisob.", ru: "Can I have the bill, please? — the bill = счёт.", uz: "Can I have the bill, please? — the bill = hisob." },
+        },
+      },
+      {
+        t: "speak", mode: "role",
+        prompt: {
+          en: "You are B, the customer. Play the waiter's line (A), then say B's line aloud. Next time, order your own favourite food and drink.",
+          ru: "Вы — B, посетитель. Включите реплику официанта (A), затем скажите вслух реплику B. В следующий раз закажите свою любимую еду и напиток.",
+          uz: "Siz — B, mijoz. Ofitsiantning gapini (A) ijro eting, so‘ng B ning gapini ovoz chiqarib ayting. Keyingi safar o‘zingizning sevimli taom va ichimligingizni buyurtma qiling.",
+        },
+        lines: [
+          { who: "A", voice: "m", text: "Hello! What would you like?", tr: { ru: "Здравствуйте! Что будете заказывать?", uz: "Assalomu alaykum! Nima buyurtma qilasiz?" } },
+          { who: "B", voice: "f", text: "Can I have a green tea, please?", tr: { ru: "Можно мне зелёный чай, пожалуйста?", uz: "Menga ko‘k choy bera olasizmi?" } },
+          { who: "A", voice: "m", text: "Of course. Anything else?", tr: { ru: "Конечно. Что-нибудь ещё?", uz: "Albatta. Yana biror narsa?" } },
+          { who: "B", voice: "f", text: "Yes, I'd like a cheese sandwich.", tr: { ru: "Да, я бы хотела сэндвич с сыром.", uz: "Ha, pishloqli sendvich istardim." } },
+          { who: "A", voice: "m", text: "Eat in or take away?", tr: { ru: "Здесь или с собой?", uz: "Shu yerda yeysizmi yoki olib ketasizmi?" } },
+          { who: "B", voice: "f", text: "Take away, please. How much is it?", tr: { ru: "С собой, пожалуйста. Сколько с меня?", uz: "Olib ketaman, iltimos. Qancha bo‘ladi?" } },
+          { who: "A", voice: "m", text: "That's thirty thousand so‘m.", tr: { ru: "Тридцать тысяч сумов.", uz: "O‘ttiz ming so‘m." } },
+          { who: "B", voice: "f", text: "Here you are. Thank you!", tr: { ru: "Вот, пожалуйста. Спасибо!", uz: "Mana, marhamat. Rahmat!" } },
+        ],
+      },
+      {
+        t: "write", min: 25,
+        prompt: {
+          en: "Write a short café dialogue (6–8 lines) between you and a waiter. Order a drink and some food, answer Anything else? and Eat in or take away?, and ask the price.",
+          ru: "Напишите короткий диалог (6–8 реплик) между вами и официантом. Закажите напиток и еду, ответьте на Anything else? и Eat in or take away? и спросите цену.",
+          uz: "Siz va ofitsiant o‘rtasida qisqa kafe suhbatini (6–8 qator) yozing. Ichimlik va ovqat buyurtma qiling, Anything else? va Eat in or take away? savollariga javob bering, narxni so‘rang.",
+        },
+        tips: [
+          { en: "Order with Can I have…, please? or I'd like…", ru: "Заказывайте с Can I have…, please? или I'd like…", uz: "Can I have…, please? yoki I'd like… bilan buyurtma bering." },
+          { en: "Use a cup of / a piece of / a glass of.", ru: "Используйте a cup of / a piece of / a glass of.", uz: "a cup of / a piece of / a glass of dan foydalaning." },
+          { en: "End with thank you.", ru: "Закончите словами thank you.", uz: "thank you bilan yakunlang." },
+        ],
+        model: "Waiter: Hello! What would you like? Me: Can I have a cup of black tea, please? Waiter: Anything else? Me: Yes, I'd like a piece of apple cake. Waiter: Eat in or take away? Me: Eat in, please. How much is it? Waiter: That's twenty-five thousand so‘m. Me: Here you are. Thank you!",
+        modelTr: {
+          ru: "Официант: Здравствуйте! Что будете заказывать? Я: Можно мне чашку чёрного чая, пожалуйста? Официант: Что-нибудь ещё? Я: Да, я бы хотел(а) кусок яблочного пирога. Официант: Здесь или с собой? Я: Здесь, пожалуйста. Сколько с меня? Официант: Двадцать пять тысяч сумов. Я: Вот, пожалуйста. Спасибо!",
+          uz: "Ofitsiant: Assalomu alaykum! Nima buyurtma qilasiz? Men: Menga bir chashka qora choy bera olasizmi? Ofitsiant: Yana biror narsa? Men: Ha, bir bo‘lak olmali pirog istardim. Ofitsiant: Shu yerda yeysizmi yoki olib ketasizmi? Men: Shu yerda, iltimos. Qancha bo‘ladi? Ofitsiant: Yigirma besh ming so‘m. Men: Mana, marhamat. Rahmat!",
+        },
+      },
+    ],
+    quiz: [
+      {
+        id: "a1-cafe-q1", kind: "mc", instr: CHOOSE,
+        prompt: "You want a coffee. What do you say?",
+        options: ["I like a coffee, please.", "I'd like a coffee, please.", "Give me a coffee."], answer: 1,
+        wrong: {
+          0: { en: "I like = you love coffee in general.", ru: "I like — вы любите кофе вообще.", uz: "I like — kofeni umuman yoqtirasiz degani." },
+          2: { en: "Give me… sounds rude.", ru: "Give me… звучит грубо.", uz: "Give me… qo‘pol eshitiladi." },
+        },
+        hint: { en: "I would like = I'd like.", ru: "I would like = I'd like.", uz: "I would like = I'd like." },
+        why: { en: "I'd like a coffee, please. is the polite way to order.", ru: "I'd like a coffee, please. — вежливый заказ.", uz: "I'd like a coffee, please. — xushmuomala buyurtma." },
+      },
+      {
+        id: "a1-cafe-q2", kind: "fill",
+        instr: { en: "Complete the waiter's question.", ru: "Дополните вопрос официанта.", uz: "Ofitsiantning savolini to‘ldiring." },
+        prompt: "Eat in or take ___?",
+        answer: ["away"],
+        tr: { ru: "Здесь или с собой?", uz: "Shu yerda yeysizmi yoki olib ketasizmi?" },
+        hint: { en: "с собой / olib ketish = take ___.", ru: "«С собой» = take ___.", uz: "“Olib ketish” = take ___." },
+        why: { en: "Eat in or take away? — take away = с собой / olib ketish.", ru: "Eat in or take away? — take away = с собой.", uz: "Eat in or take away? — take away = olib ketish." },
+      },
+      {
+        id: "a1-cafe-q3", kind: "mc",
+        instr: { en: "How do you ask the price?", ru: "Как спросить цену?", uz: "Narxni qanday so‘raysiz?" },
+        prompt: "Choose the correct question.",
+        options: ["How much is it?", "How many is it?", "How much it costs?"], answer: 0,
+        hint: { en: "How much + is + it?", ru: "How much + is + it?", uz: "How much + is + it?" },
+        why: { en: "How much is it? — prices use How much, and is comes before it.", ru: "How much is it? — о цене спрашивают How much, а is стоит перед it.", uz: "How much is it? — narx How much bilan so‘raladi, is esa it dan oldin." },
+      },
+      {
+        id: "a1-cafe-q4", kind: "order", instr: ORDER_Q,
+        words: ["Can", "I", "have", "a", "glass", "of", "water?"],
+        tr: { ru: "Можно мне стакан воды?", uz: "Menga bir stakan suv bera olasizmi?" },
+        hint: { en: "Can I have + a glass of + drink?", ru: "Can I have + a glass of + напиток?", uz: "Can I have + a glass of + ichimlik?" },
+        why: { en: "Can I have a glass of water? — the polite way to ask for a drink.", ru: "Can I have a glass of water? — вежливая просьба о напитке.", uz: "Can I have a glass of water? — ichimlikni xushmuomala so‘rash." },
+      },
+      {
+        id: "a1-cafe-q5", kind: "listen", instr: LISTEN,
+        say: "Here's your tea and your sandwich. Anything else?",
+        prompt: "What does the waiter want to know?",
+        options: ["if you want more", "the price", "your name"], answer: 0,
+        hint: { en: "Anything else?", ru: "Anything else?", uz: "Anything else?" },
+        why: { en: "Anything else? = Do you want more?", ru: "Anything else? = Хотите что-нибудь ещё?", uz: "Anything else? = Yana biror narsa xohlaysizmi?" },
+      },
+    ],
+  },
 ];

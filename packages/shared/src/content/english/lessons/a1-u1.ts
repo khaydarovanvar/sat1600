@@ -1233,7 +1233,7 @@ export const LESSONS: ELesson[] = [
           prompt: "Aziz is from Uzbekistan. He's ___.", answer: ["Uzbek"],
           tr: { ru: "Азиз из Узбекистана. Он узбек.", uz: "Aziz O‘zbekistondan. U o‘zbek." },
           hint: { en: "Take away -istan.", ru: "Уберите -istan.", uz: "-istan ni olib tashlang." },
-          why: { en: "Uzbekistan → Uzbek: He's Uzbek.", ru: "Uzbekistan → Uzbek: He's Uzbek.", uz: "Uzbekistan → Uzbek: He's Uzbek." },
+          why: { en: "Uzbekistan → Uzbek: He's Uzbek.", ru: "Убираем -istan: Uzbekistan → Uzbek: He's Uzbek.", uz: "Uzbekistan → Uzbek: He's Uzbek." },
         },
       },
       {
@@ -1312,7 +1312,7 @@ export const LESSONS: ELesson[] = [
           words: ["What", "is", "your", "nationality"],
           tr: { ru: "Какой ты национальности?", uz: "Millating nima?" },
           hint: { en: "Question word + is + your + noun?", ru: "Вопросительное слово + is + your + существительное?", uz: "So‘roq so‘zi + is + your + ot?" },
-          why: { en: "What is your nationality? — I'm Uzbek.", ru: "What is your nationality? — I'm Uzbek.", uz: "What is your nationality? — I'm Uzbek." },
+          why: { en: "What is your nationality? — I'm Uzbek.", ru: "Вопрос о национальности: What is your nationality? — I'm Uzbek.", uz: "What is your nationality? — I'm Uzbek." },
         },
       },
       {
@@ -1478,9 +1478,9 @@ export const LESSONS: ELesson[] = [
         t: "explain",
         head: { en: "How are you?", ru: "How are you?", uz: "How are you?" },
         body: {
-          en: "How are you? is a friendly greeting, not a real question about your health. Give a short, positive answer and ask the same question back: I'm fine, thanks. And you? This is polite. Be careful: the Russian word «нормально» is not “normal” in this answer — say I'm OK or Not bad.",
+          en: "How are you? is a friendly greeting, not a real question about your health. Give a short, positive answer and ask the same question back: I'm fine, thanks. And you? This is polite. Be careful: don't translate the Russian word “normalno” as “normal” here — say I'm OK or Not bad.",
           ru: "How are you? — это дружеское приветствие, а не настоящий вопрос о здоровье. Отвечаем коротко и позитивно и задаём вопрос в ответ: I'm fine, thanks. And you? Так вежливо. Осторожно: «нормально» по-английски в этом ответе — не «normal». Говорите I'm OK или Not bad («неплохо»).",
-          uz: "How are you? — bu do‘stona salomlashish, sog‘ligingiz haqidagi haqiqiy savol emas. Qisqa va ijobiy javob berib, xuddi shu savolni qaytarib so‘raymiz: I'm fine, thanks. And you? Bu odobli. Ehtiyot bo‘ling: ruscha «нормально» so‘zini bu javobda «normal» deb tarjima qilmang. I'm OK yoki Not bad («yomon emas») deng.",
+          uz: "How are you? — bu do‘stona salomlashish, sog‘ligingiz haqidagi haqiqiy savol emas. Qisqa va ijobiy javob berib, xuddi shu savolni qaytarib so‘raymiz: I'm fine, thanks. And you? Bu odobli. Ehtiyot bo‘ling: «normal» so‘zi bu javobga to‘g‘ri kelmaydi (ruscha «normalno» ni so‘zma-so‘z tarjima qilmang). I'm OK yoki Not bad («yomon emas») deng.",
         },
         rules: [
           { en: "Very good: I'm very well, thank you. / Great, thanks!", ru: "Очень хорошо: I'm very well, thank you. / Great, thanks!", uz: "Juda yaxshi: I'm very well, thank you. / Great, thanks!" },
@@ -1806,7 +1806,7 @@ export const LESSONS: ELesson[] = [
           words: ["How", "is", "your", "mother"],
           tr: { ru: "Как поживает твоя мама?", uz: "Oying qalaylar?" },
           hint: { en: "How + is + subject?", ru: "How + is + подлежащее?", uz: "How + is + ega?" },
-          why: { en: "How is your mother? — She's fine, thanks.", ru: "How is your mother? — She's fine, thanks.", uz: "How is your mother? — She's fine, thanks." },
+          why: { en: "How is your mother? — She's fine, thanks.", ru: "How + is + подлежащее: How is your mother? — She's fine, thanks.", uz: "How is your mother? — She's fine, thanks." },
         },
       },
       {
@@ -1926,5 +1926,495 @@ export const LESSONS: ELesson[] = [
       },
     ],
   },
-  // @@MORE@@
+  {
+    id: "a1-q-words", level: "a1", unit: "a1-u1", title: "Question words",
+    mins: 20, skills: ["grammar", "speaking", "listening"],
+    goal: {
+      en: "You will be able to use ten question words (what, where, who, when, how, how old, how many, why, which, whose) with to be, put the words in the right order and answer these questions.",
+      ru: "Вы научитесь использовать десять вопросительных слов (what, where, who, when, how, how old, how many, why, which, whose) с глаголом to be, ставить слова в правильном порядке и отвечать на такие вопросы.",
+      uz: "Siz o‘nta so‘roq so‘zini (what, where, who, when, how, how old, how many, why, which, whose) to be bilan ishlatishni, so‘zlarni to‘g‘ri tartibda qo‘yishni va bunday savollarga javob berishni o‘rganasiz.",
+    },
+    blocks: [
+      {
+        t: "explain",
+        head: { en: "Ten question words", ru: "Десять вопросительных слов", uz: "O‘nta so‘roq so‘zi" },
+        body: {
+          en: "Question words ask for information, not Yes or No. Each word asks about one thing: a place, a person, a time and so on. Learn them with an answer, so you remember what each one asks about.",
+          ru: "Вопросительные слова спрашивают о конкретной информации, а не «да» или «нет». Каждое слово спрашивает об одном: о месте, человеке, времени и т. д. Учите их вместе с примером ответа — так легче запомнить, о чём спрашивает каждое слово.",
+          uz: "So‘roq so‘zlari «ha» yoki «yo‘q» emas, aniq ma’lumot so‘raydi. Har bir so‘z bitta narsa haqida so‘raydi: joy, odam, vaqt va hokazo. Ularni javob misoli bilan birga yodlang — shunda har bir so‘z nima haqida so‘rashini eslab qolish oson bo‘ladi.",
+        },
+        rules: [
+          { en: "what = thing / information: What's your name? · where = place: Where's the bank?", ru: "what — что, какой (вещь, информация): What's your name? · where — где, куда (место): Where's the bank?", uz: "what — nima, qanday (narsa, ma’lumot): What's your name? · where — qayerda (joy): Where's the bank?" },
+          { en: "who = person: Who's that? · when = time: When is your birthday?", ru: "who — кто (человек): Who's that? · when — когда (время): When is your birthday?", uz: "who — kim (odam): Who's that? · when — qachon (vaqt): When is your birthday?" },
+          { en: "how = in what way / condition: How are you? · how old = age: How old is she?", ru: "how — как (способ, состояние): How are you? · how old — сколько лет (возраст): How old is she?", uz: "how — qanday (usul, holat): How are you? · how old — necha yosh (yosh): How old is she?" },
+          { en: "how many = number, + plural noun: How many students are in your class?", ru: "how many — сколько (количество), + существительное во множественном числе: How many students are in your class?", uz: "how many — nechta (son), + ko‘plikdagi ot: How many students are in your class?" },
+          { en: "why = reason (answer: Because…): Why are you sad? — Because…", ru: "why — почему (причина), ответ начинается с Because…: Why are you sad? — Because…", uz: "why — nega (sabab), javob Because… bilan boshlanadi: Why are you sad? — Because…" },
+          { en: "which = choice from a few: Which is your bag, the red one or the blue one? · whose = owner: Whose phone is this?", ru: "which — который (выбор из нескольких): Which is your bag, the red one or the blue one? · whose — чей (владелец): Whose phone is this?", uz: "which — qaysi (bir nechtadan tanlash): Which is your bag, the red one or the blue one? · whose — kimning (egasi): Whose phone is this?" },
+        ],
+        pattern: "what · where · who · when · how · how old · how many · why · which · whose",
+      },
+      {
+        t: "explain",
+        head: { en: "Word order: question word + be + subject", ru: "Порядок слов: вопросительное слово + be + подлежащее", uz: "So‘z tartibi: so‘roq so‘zi + be + ega" },
+        body: {
+          en: "The question word comes first. Then be (am / is / are). Then the subject. This is different from a normal sentence, where the subject comes first. How many, whose and which are often followed by a noun: How many brothers…, Whose bag…, Which room… Short forms are common: What's, Where's, Who's, How's. But who's (= who is) and whose (= who owns it) sound the same, so be careful when you write.",
+          ru: "Сначала вопросительное слово, затем be (am / is / are), затем подлежащее. В обычном предложении подлежащее стоит первым, а в вопросе — после глагола. После how many, whose и which часто идёт существительное: How many brothers…, Whose bag…, Which room… Часто используются сокращения: What's, Where's, Who's, How's. Но who's (= who is, «кто есть») и whose («чей») звучат одинаково — будьте внимательны на письме.",
+          uz: "Avval so‘roq so‘zi, keyin be (am / is / are), keyin ega keladi. Oddiy gapda ega birinchi turadi, savolda esa fe’ldan keyin. how many, whose va which dan keyin ko‘pincha ot keladi: How many brothers…, Whose bag…, Which room… Qisqartmalar ko‘p ishlatiladi: What's, Where's, Who's, How's. Lekin who's (= who is, «kim») va whose («kimning») bir xil eshitiladi — yozganda ehtiyot bo‘ling.",
+        },
+        rules: [
+          { en: "Question word + am/is/are + subject: Where are your keys?", ru: "Вопросительное слово + am/is/are + подлежащее: Where are your keys?", uz: "So‘roq so‘zi + am/is/are + ega: Where are your keys?" },
+          { en: "Question word + noun + be + subject: Whose bag is this? How many students are here?", ru: "Вопросительное слово + существительное + be + подлежащее: Whose bag is this? How many students are here?", uz: "So‘roq so‘zi + ot + be + ega: Whose bag is this? How many students are here?" },
+          { en: "Who's = Who is: Who's your teacher? · Whose asks about the owner: Whose pen is this?", ru: "Who's = Who is («кто»): Who's your teacher? · Whose = «чей»: Whose pen is this?", uz: "Who's = Who is («kim»): Who's your teacher? · Whose = «kimning»: Whose pen is this?" },
+          { en: "Not: Where you are? / What your name? — the verb be must be there, before the subject.", ru: "Нельзя: Where you are? / What your name? — be обязательно и стоит перед подлежащим.", uz: "Mumkin emas: Where you are? / What your name? — be shart va u egadan oldin turadi." },
+        ],
+        pattern: "Question word (+ noun) + am / is / are + subject + …?",
+      },
+      {
+        t: "explain",
+        head: { en: "Answering questions", ru: "Как отвечать на вопросы", uz: "Savollarga qanday javob berish kerak" },
+        body: {
+          en: "We don't answer a question word question with Yes or No. Give the information. A short answer is natural in speaking: Where's Aziz? — At the library. A full answer is also good: He's at the library. Answer why with because. Careful with Russian and Uzbek: «Как тебя зовут?» is What's your name? (not How), and «Сколько тебе лет? / Necha yoshdasan?» is How old are you? (not How many years).",
+          ru: "На вопрос с вопросительным словом не отвечают Yes или No — нужно дать информацию. В разговоре естественен короткий ответ: Where's Aziz? — At the library. Полный ответ тоже хорош: He's at the library. На why отвечаем с because. Осторожно с переводом: «Как тебя зовут?» — это What's your name? (а не How), а «Сколько тебе лет?» — How old are you? (а не How many years).",
+          uz: "So‘roq so‘zli savolga Yes yoki No deb javob berilmaydi — ma’lumot berish kerak. Og‘zaki nutqda qisqa javob tabiiy: Where's Aziz? — At the library. To‘liq javob ham yaxshi: He's at the library. why ga because bilan javob beriladi. Tarjimada ehtiyot bo‘ling: «Isming nima?» — What's your name? (How emas), «Necha yoshdasan?» — How old are you? (How many years emas).",
+        },
+        rules: [
+          { en: "Where…? → a place: At home. / In Tashkent.", ru: "Where…? → место: At home. / In Tashkent.", uz: "Where…? → joy: At home. / In Tashkent." },
+          { en: "When…? → a time: In May. / On Monday. / At 5 o'clock.", ru: "When…? → время: In May. / On Monday. / At 5 o'clock.", uz: "When…? → vaqt: In May. / On Monday. / At 5 o'clock." },
+          { en: "Why…? → Because…: Why are you late? — Because the bus is late.", ru: "Why…? → Because…: Why are you late? — Because the bus is late.", uz: "Why…? → Because…: Why are you late? — Because the bus is late." },
+          { en: "Whose…? → name + 's: Whose bag is this? — It's Madina's.", ru: "Whose…? → имя + 's: Whose bag is this? — It's Madina's. («Это Мадинина».)", uz: "Whose…? → ism + 's: Whose bag is this? — It's Madina's. («Bu Madinaniki».)" },
+        ],
+        pattern: "Where? → place · When? → time · Why? → Because… · Whose? → name + 's",
+      },
+      {
+        t: "examples",
+        items: [
+          { en: "What's your name? — My name's Timur.", hl: "What's", tr: { ru: "Как тебя зовут? — Меня зовут Тимур.", uz: "Isming nima? — Ismim Timur." } },
+          { en: "Where is your school? — It's in Chilanzar.", hl: "Where", tr: { ru: "Где твоя школа? — В Чиланзаре.", uz: "Maktabing qayerda? — Chilonzorda." } },
+          { en: "Who is that girl? — She's my cousin.", hl: "Who", tr: { ru: "Кто эта девочка? — Это моя двоюродная сестра.", uz: "Anavi qiz kim? — U mening xolavachcham." } },
+          { en: "When is your birthday? — It's in May.", hl: "When", tr: { ru: "Когда у тебя день рождения? — В мае.", uz: "Tug‘ilgan kuning qachon? — Mayda." } },
+          { en: "How are your parents? — They're fine, thanks.", hl: "How", tr: { ru: "Как твои родители? — Хорошо, спасибо.", uz: "Ota-onang qalay? — Yaxshi, rahmat." } },
+          { en: "How old is your brother? — He's ten.", hl: "How old", tr: { ru: "Сколько лет твоему брату? — Десять.", uz: "Ukang necha yoshda? — O‘n yoshda." } },
+          {
+            en: "How many students are in your class? — Twenty-five.", hl: "How many students",
+            tr: { ru: "Сколько учеников в твоём классе? — Двадцать пять.", uz: "Sinfingizda nechta o‘quvchi bor? — Yigirma besh." },
+            note: { en: "how many + plural noun: students, not student.", ru: "how many + существительное во множественном числе: students, а не student.", uz: "how many + ko‘plikdagi ot: student emas, students." },
+          },
+          {
+            en: "Why are you sad? — Because my cat is ill.", hl: "Why",
+            tr: { ru: "Почему ты грустный? — Потому что мой кот болеет.", uz: "Nega xafasan? — Chunki mushugim kasal." },
+            note: { en: "Answer why with because.", ru: "На why отвечаем с because.", uz: "why ga because bilan javob beriladi." },
+          },
+          { en: "Which is your bag, the red one or the blue one?", hl: "Which", tr: { ru: "Какая сумка твоя, красная или синяя?", uz: "Qaysi biri sening sumkang, qizilimi yoki ko‘ki?" } },
+          {
+            en: "Whose phone is this? — It's Anna's.", hl: "Whose",
+            tr: { ru: "Чей это телефон? — Аннин.", uz: "Bu kimning telefoni? — Annaniki." },
+            note: { en: "Whose (asks about the owner) sounds like Who's (= Who is).", ru: "Whose («чей») звучит так же, как Who's (= Who is).", uz: "Whose («kimning») xuddi Who's (= Who is) kabi eshitiladi." },
+          },
+          { en: "Who's your English teacher?", hl: "Who's", tr: { ru: "Кто твой учитель английского?", uz: "Ingliz tili o‘qituvching kim?" } },
+        ],
+      },
+      {
+        t: "vocab",
+        words: [
+          {
+            w: "question", ipa: "/ˈkwes.tʃən/", pos: "noun",
+            def: { en: "something you ask", ru: "Вопрос — то, что вы спрашиваете.", uz: "Savol — siz so‘raydigan narsa." },
+            tr: { ru: "вопрос", uz: "savol" },
+            ex: "Can I ask a question?", exTr: { ru: "Можно задать вопрос?", uz: "Savol bersam bo‘ladimi?" },
+          },
+          {
+            w: "answer", ipa: "/ˈɑːn.sə/", pos: "noun, verb",
+            def: { en: "what you say or write after a question", ru: "Ответ — то, что вы говорите или пишете после вопроса. Также глагол «отвечать». Буква w не читается.", uz: "Javob — savoldan keyin aytiladigan yoki yoziladigan narsa. «Javob bermoq» fe’li ham. w harfi o‘qilmaydi." },
+            tr: { ru: "ответ; отвечать", uz: "javob; javob bermoq" },
+            ex: "What's the answer to question 3?", exTr: { ru: "Какой ответ на третий вопрос?", uz: "3-savolning javobi nima?" },
+          },
+          {
+            w: "birthday", ipa: "/ˈbɜːθ.deɪ/", pos: "noun",
+            def: { en: "the day you were born, every year", ru: "День рождения — день, когда вы родились, каждый год.", uz: "Tug‘ilgan kun — har yili siz tug‘ilgan kun." },
+            tr: { ru: "день рождения", uz: "tug‘ilgan kun" },
+            ex: "When is your birthday? — It's in April.", exTr: { ru: "Когда у тебя день рождения? — В апреле.", uz: "Tug‘ilgan kuning qachon? — Aprelda." },
+          },
+          {
+            w: "because", ipa: "/bɪˈkɒz/", pos: "conjunction",
+            def: { en: "we use it to give a reason; it answers Why?", ru: "Потому что — так объясняем причину и отвечаем на Why?", uz: "Chunki — sababni bildiradi va Why? ga javob beradi." },
+            tr: { ru: "потому что", uz: "chunki" },
+            ex: "I'm happy because it's Friday.", exTr: { ru: "Я рад, потому что сегодня пятница.", uz: "Xursandman, chunki bugun juma." },
+          },
+          {
+            w: "favourite", ipa: "/ˈfeɪ.vər.ɪt/", pos: "adjective",
+            def: { en: "the one you like best", ru: "Любимый — тот, который нравится больше всего. В американском английском пишется favorite.", uz: "Eng yoqtirgan, sevimli. Amerika inglizchasida favorite deb yoziladi." },
+            tr: { ru: "любимый", uz: "sevimli, eng yoqtirgan" },
+            ex: "What's your favourite colour?", exTr: { ru: "Какой твой любимый цвет?", uz: "Sevimli ranging qaysi?" },
+          },
+          {
+            w: "address", ipa: "/əˈdres/", pos: "noun",
+            def: { en: "the number, street and town where you live", ru: "Адрес — номер дома, улица и город, где вы живёте. Пишется с двумя d и двумя s.", uz: "Manzil — siz yashaydigan uy raqami, ko‘cha va shahar. Ikkita d va ikkita s bilan yoziladi." },
+            tr: { ru: "адрес", uz: "manzil" },
+            ex: "What's your address?", exTr: { ru: "Какой у тебя адрес?", uz: "Manziling qanday?" },
+          },
+          {
+            w: "colour", ipa: "/ˈkʌl.ə/", pos: "noun",
+            def: { en: "red, blue, green and so on", ru: "Цвет — красный, синий, зелёный и т. д. В американском английском — color.", uz: "Rang — qizil, ko‘k, yashil va hokazo. Amerika inglizchasida — color." },
+            tr: { ru: "цвет", uz: "rang" },
+            ex: "What colour is your car?", exTr: { ru: "Какого цвета твоя машина?", uz: "Mashinang qanday rangda?" },
+          },
+          {
+            w: "subject", ipa: "/ˈsʌb.dʒɪkt/", pos: "noun",
+            def: { en: "something you study at school, e.g. maths, history", ru: "Предмет — то, что изучают в школе: maths, history, English.", uz: "Fan — maktabda o‘qitiladigan narsa: maths, history, English." },
+            tr: { ru: "предмет (школьный)", uz: "fan" },
+            ex: "Which subject is your favourite?", exTr: { ru: "Какой предмет у тебя любимый?", uz: "Qaysi fan sening sevimli faning?" },
+          },
+          {
+            w: "sad", ipa: "/sæd/", pos: "adjective",
+            def: { en: "not happy", ru: "Грустный, печальный — противоположность happy.", uz: "Xafa, g‘amgin — happy ning teskarisi." },
+            tr: { ru: "грустный", uz: "xafa, g‘amgin" },
+            ex: "Why are you sad?", exTr: { ru: "Почему ты грустишь?", uz: "Nega xafasan?" },
+          },
+          {
+            w: "ill", ipa: "/ɪl/", pos: "adjective",
+            def: { en: "not well, with a health problem", ru: "Больной — когда вы плохо себя чувствуете. С be: He's ill = Он болен.", uz: "Kasal — o‘zini yomon his qilayotgan. be bilan: He's ill = U kasal." },
+            tr: { ru: "больной", uz: "kasal" },
+            ex: "Timur is at home because he's ill.", exTr: { ru: "Тимур дома, потому что он болен.", uz: "Timur uyda, chunki u kasal." },
+          },
+        ],
+      },
+      {
+        t: "dialog",
+        lines: [
+          { who: "Dilnoza", voice: "f", text: "Hi! I'm from the school newspaper. What's your name?", tr: { ru: "Привет! Я из школьной газеты. Как тебя зовут?", uz: "Salom! Men maktab gazetasidanman. Isming nima?" } },
+          { who: "Tom", voice: "m", text: "I'm Tom. Tom Wilson.", tr: { ru: "Я Том. Том Уилсон.", uz: "Men Tom. Tom Uilson." } },
+          { who: "Dilnoza", voice: "f", text: "Where are you from, Tom?", tr: { ru: "Откуда ты, Том?", uz: "Qayerdansan, Tom?" } },
+          { who: "Tom", voice: "m", text: "I'm from Manchester, in the UK.", tr: { ru: "Я из Манчестера, в Великобритании.", uz: "Men Buyuk Britaniyadagi Manchesterdanman." } },
+          { who: "Dilnoza", voice: "f", text: "How old are you?", tr: { ru: "Сколько тебе лет?", uz: "Necha yoshdasan?" } },
+          { who: "Tom", voice: "m", text: "I'm fifteen. My birthday is in October.", tr: { ru: "Мне пятнадцать. Мой день рождения в октябре.", uz: "O‘n besh yoshdaman. Tug‘ilgan kunim oktyabrda." } },
+          { who: "Dilnoza", voice: "f", text: "Who is your favourite teacher here?", tr: { ru: "Кто твой любимый учитель здесь?", uz: "Bu yerda sevimli o‘qituvching kim?" } },
+          { who: "Tom", voice: "m", text: "Ms Nazarova. She's very kind.", tr: { ru: "Госпожа Назарова. Она очень добрая.", uz: "Nazarova xonim. U juda mehribon." } },
+          { who: "Dilnoza", voice: "f", text: "Why is she your favourite?", tr: { ru: "Почему она твоя любимая?", uz: "Nega aynan u sevimli o‘qituvching?" } },
+          { who: "Tom", voice: "m", text: "Because her lessons are fun!", tr: { ru: "Потому что у неё интересные уроки!", uz: "Chunki uning darslari qiziqarli!" } },
+          { who: "Dilnoza", voice: "f", text: "Which subject is your favourite?", tr: { ru: "Какой предмет у тебя любимый?", uz: "Qaysi fan sening sevimli faning?" } },
+          { who: "Tom", voice: "m", text: "History! And Uzbek, too. It's difficult, but it's interesting.", tr: { ru: "История! И узбекский тоже. Он трудный, но интересный.", uz: "Tarix! O‘zbek tili ham. U qiyin, lekin qiziq." } },
+        ],
+      },
+      {
+        t: "mistakes",
+        items: [
+          {
+            wrong: "Where you are from?", right: "Where are you from?",
+            why: {
+              en: "In a question, be comes before the subject: Where + are + you.",
+              ru: "В вопросе be стоит перед подлежащим: Where + are + you. В русском порядок слов свободный, в английском — нет.",
+              uz: "Savolda be egadan oldin turadi: Where + are + you. O‘zbek tilida fe’l oxirida keladi, ingliz tilidagi savolda esa egadan oldin.",
+            },
+          },
+          {
+            wrong: "How is your name?", right: "What is your name?",
+            why: {
+              en: "To ask for a name we use What, not How.",
+              ru: "«Как тебя зовут?» — это What's your name? Слово «как» здесь переводится не how, а what.",
+              uz: "Ism so‘ralganda How emas, What ishlatiladi: What's your name?",
+            },
+          },
+          {
+            wrong: "How many years are you?", right: "How old are you?",
+            why: {
+              en: "To ask about age, use How old.",
+              ru: "«Сколько тебе лет?» по-английски — How old are you? Дословный перевод «How many years» неверен.",
+              uz: "«Necha yoshdasan?» inglizchada — How old are you? So‘zma-so‘z «How many years» noto‘g‘ri.",
+            },
+          },
+          {
+            wrong: "Who's bag is this?", right: "Whose bag is this?",
+            why: {
+              en: "Who's = Who is. To ask about the owner, write Whose.",
+              ru: "Who's = Who is («кто есть»). Чтобы спросить о владельце («чей»), пишем Whose. Звучат они одинаково.",
+              uz: "Who's = Who is («kim»). Egasi haqida («kimning») so‘rash uchun Whose yoziladi. Ular bir xil eshitiladi.",
+            },
+          },
+          {
+            wrong: "How many student are in your group?", right: "How many students are in your group?",
+            why: {
+              en: "After how many, use a plural noun: students.",
+              ru: "После how many — существительное во множественном числе: students. В русском «сколько студентов» тоже форма меняется.",
+              uz: "how many dan keyin ot ko‘plikda bo‘ladi: students. O‘zbek tilida «nechta talaba» deymiz, inglizchada esa -s kerak.",
+            },
+          },
+          {
+            wrong: "Where is Aziz? — Yes, he is at school.", right: "Where is Aziz? — At school. / He's at school.",
+            why: {
+              en: "Don't answer a question word question with Yes or No. Give the information.",
+              ru: "На вопрос с вопросительным словом не отвечают Yes или No — просто дайте информацию.",
+              uz: "So‘roq so‘zli savolga Yes yoki No deb javob berilmaydi — shunchaki ma’lumot bering.",
+            },
+          },
+        ],
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-q-words-e1", kind: "match",
+          instr: { en: "Match the question word with what it asks about.", ru: "Соедините вопросительное слово с тем, о чём оно спрашивает.", uz: "So‘roq so‘zini u nima haqida so‘rashi bilan moslang." },
+          pairs: [
+            { en: "where", m: { en: "a place", ru: "место (где?)", uz: "joy (qayerda?)" } },
+            { en: "when", m: { en: "a time", ru: "время (когда?)", uz: "vaqt (qachon?)" } },
+            { en: "who", m: { en: "a person", ru: "человек (кто?)", uz: "odam (kim?)" } },
+            { en: "why", m: { en: "a reason", ru: "причина (почему?)", uz: "sabab (nega?)" } },
+            { en: "whose", m: { en: "the owner", ru: "владелец (чей?)", uz: "egasi (kimning?)" } },
+            { en: "how many", m: { en: "a number", ru: "количество (сколько?)", uz: "son (nechta?)" } },
+          ],
+          hint: { en: "Think of an answer to each word: Where? — At home.", ru: "Придумайте ответ на каждое слово: Where? — At home.", uz: "Har bir so‘zga javob o‘ylang: Where? — At home." },
+          why: { en: "where → place, when → time, who → person, why → reason, whose → owner, how many → number.", ru: "where → место, when → время, who → человек, why → причина, whose → владелец, how many → количество.", uz: "where → joy, when → vaqt, who → odam, why → sabab, whose → egasi, how many → son." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-q-words-e2", kind: "mc", instr: CHOOSE,
+          prompt: "___ is your birthday? — In June.",
+          options: ["When", "Where", "Who", "Why"], answer: 0,
+          wrong: {
+            1: { en: "Where asks about a place. June is a time.", ru: "Where спрашивает о месте, а June — это время.", uz: "Where joy haqida so‘raydi, June esa vaqt." },
+          },
+          hint: { en: "In June is a time.", ru: "In June — это время.", uz: "In June — bu vaqt." },
+          why: { en: "When asks about time: When is your birthday? — In June.", ru: "When спрашивает о времени: When is your birthday? — In June.", uz: "When vaqt haqida so‘raydi: When is your birthday? — In June." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-q-words-e3", kind: "mc", instr: CHOOSE,
+          prompt: "___ is your sister? — She's twelve.",
+          options: ["How old", "How many", "What", "Who"], answer: 0,
+          wrong: {
+            1: { en: "How many asks about a number of things: How many books…?", ru: "How many спрашивает о количестве предметов: How many books…?", uz: "How many narsalar soni haqida so‘raydi: How many books…?" },
+            3: { en: "Who is your sister? — She's Lola. Here the answer is an age.", ru: "Who is your sister? — She's Lola. А здесь в ответе возраст.", uz: "Who is your sister? — She's Lola. Bu yerda esa javobda yosh bor." },
+          },
+          hint: { en: "The answer is an age.", ru: "В ответе — возраст.", uz: "Javobda — yosh." },
+          why: { en: "How old asks about age: How old is your sister? — She's twelve.", ru: "How old спрашивает о возрасте: How old is your sister? — She's twelve.", uz: "How old yosh haqida so‘raydi: How old is your sister? — She's twelve." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-q-words-e4", kind: "fill",
+          instr: { en: "Write the question word.", ru: "Впишите вопросительное слово.", uz: "So‘roq so‘zini yozing." },
+          prompt: "___ is that man? — He's my uncle.", answer: ["Who"],
+          tr: { ru: "Кто этот мужчина? — Это мой дядя.", uz: "Anavi odam kim? — U mening amakim." },
+          hint: { en: "The answer is a person.", ru: "В ответе — человек.", uz: "Javobda — odam." },
+          why: { en: "Who asks about a person: Who is that man?", ru: "Who спрашивает о человеке: Who is that man?", uz: "Who odam haqida so‘raydi: Who is that man?" },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-q-words-e5", kind: "fill",
+          instr: { en: "Write the question word.", ru: "Впишите вопросительное слово.", uz: "So‘roq so‘zini yozing." },
+          prompt: "___ are you sad? — Because my friend isn't here.", answer: ["Why"],
+          tr: { ru: "Почему ты грустишь? — Потому что моего друга здесь нет.", uz: "Nega xafasan? — Chunki do‘stim bu yerda yo‘q." },
+          hint: { en: "The answer starts with Because.", ru: "Ответ начинается с Because.", uz: "Javob Because bilan boshlanadi." },
+          why: { en: "Because answers Why: Why are you sad?", ru: "Because отвечает на Why: Why are you sad?", uz: "Because — Why ga javob: Why are you sad?" },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-q-words-e6", kind: "fill",
+          instr: { en: "Write the question word.", ru: "Впишите вопросительное слово.", uz: "So‘roq so‘zini yozing." },
+          prompt: "___ bag is this? — It's Madina's.", answer: ["Whose"],
+          tr: { ru: "Чья это сумка? — Мадинина.", uz: "Bu kimning sumkasi? — Madinaniki." },
+          hint: { en: "The answer is the owner (Madina's).", ru: "В ответе — владелец (Madina's).", uz: "Javobda — egasi (Madina's)." },
+          why: { en: "Whose asks about the owner: Whose bag is this? — It's Madina's.", ru: "Whose спрашивает о владельце: Whose bag is this? — It's Madina's.", uz: "Whose egasi haqida so‘raydi: Whose bag is this? — It's Madina's." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-q-words-e7", kind: "fill",
+          instr: { en: "Write one word.", ru: "Впишите одно слово.", uz: "Bitta so‘z yozing." },
+          prompt: "How ___ students are in your class? — Twenty-eight.", answer: ["many"],
+          tr: { ru: "Сколько учеников в твоём классе? — Двадцать восемь.", uz: "Sinfingizda nechta o‘quvchi bor? — Yigirma sakkizta." },
+          hint: { en: "The answer is a number of people.", ru: "В ответе — количество людей.", uz: "Javobda — odamlar soni." },
+          why: { en: "How many + plural noun asks about a number: How many students…?", ru: "How many + существительное во множественном числе спрашивает о количестве: How many students…?", uz: "How many + ko‘plikdagi ot son haqida so‘raydi: How many students…?" },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-q-words-e8", kind: "mc", instr: CHOOSE,
+          prompt: "___ your best friend? — Aziz.",
+          options: ["Who's", "Whose", "Who"], answer: 0,
+          wrong: {
+            1: { en: "Whose asks about an owner. We need Who is = Who's.", ru: "Whose спрашивает о владельце. Здесь нужно Who is = Who's.", uz: "Whose egasi haqida so‘raydi. Bu yerda Who is = Who's kerak." },
+            2: { en: "Who + your best friend needs a verb: Who is…", ru: "После Who нужен глагол: Who is…", uz: "Who dan keyin fe’l kerak: Who is…" },
+          },
+          hint: { en: "There is no other verb in the sentence.", ru: "В предложении нет другого глагола.", uz: "Gapda boshqa fe’l yo‘q." },
+          why: { en: "Who's = Who is: Who's your best friend?", ru: "Who's = Who is: Who's your best friend? — «Кто твой лучший друг?»", uz: "Who's = Who is: Who's your best friend? — «Eng yaqin do‘sting kim?»" },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-q-words-e9", kind: "mc",
+          instr: { en: "Choose the correct answer.", ru: "Выберите правильный ответ.", uz: "To‘g‘ri javobni tanlang." },
+          prompt: "Where is Aziz?",
+          options: ["At the library.", "Yes, he is.", "Because he's busy.", "He's twenty."], answer: 0,
+          wrong: {
+            1: { en: "Don't answer Where with Yes/No.", ru: "На Where не отвечают Yes/No.", uz: "Where ga Yes/No deb javob berilmaydi." },
+            2: { en: "Because answers Why, not Where.", ru: "Because — ответ на Why, а не на Where.", uz: "Because — Why ga javob, Where ga emas." },
+            3: { en: "That is an age — an answer to How old.", ru: "Это возраст — ответ на How old.", uz: "Bu yosh — How old ga javob." },
+          },
+          hint: { en: "Where → a place.", ru: "Where → место.", uz: "Where → joy." },
+          why: { en: "Where asks about a place: At the library.", ru: "Where спрашивает о месте: At the library — «В библиотеке».", uz: "Where joy haqida so‘raydi: At the library — «Kutubxonada»." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-q-words-e10", kind: "order", instr: ORDER_Q,
+          words: ["Why", "are", "you", "late"], extra: ["do"],
+          tr: { ru: "Почему ты опоздал?", uz: "Nega kechikding?" },
+          hint: { en: "Question word + be + subject. One word is extra.", ru: "Вопросительное слово + be + подлежащее. Одно слово лишнее.", uz: "So‘roq so‘zi + be + ega. Bitta so‘z ortiqcha." },
+          why: { en: "Why are you late? — late is an adjective, so we use be, not do.", ru: "Why are you late? — late прилагательное, поэтому нужен be, а не do.", uz: "Why are you late? — late sifat, shuning uchun do emas, be kerak." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-q-words-e11", kind: "order", instr: ORDER_Q,
+          words: ["When", "is", "your", "English", "lesson"],
+          tr: { ru: "Когда у тебя урок английского?", uz: "Ingliz tili darsing qachon?" },
+          hint: { en: "Question word + is + your + …", ru: "Вопросительное слово + is + your + …", uz: "So‘roq so‘zi + is + your + …" },
+          why: { en: "When is your English lesson? — On Tuesday.", ru: "Вопрос о времени: When is your English lesson? — On Tuesday.", uz: "When is your English lesson? — On Tuesday." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-q-words-e12", kind: "fix", instr: FIX,
+          sentence: "How is your name?", at: 0, answer: ["What"],
+          hint: { en: "How do we ask for a name in English?", ru: "«Как тебя зовут?» — какое слово нужно в английском?", uz: "«Isming nima?» — inglizchada qaysi so‘z kerak?" },
+          why: { en: "We ask for a name with What: What is your name?", ru: "Имя спрашиваем с What: What is your name?", uz: "Ism What bilan so‘raladi: What is your name?" },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-q-words-e13", kind: "fix", instr: FIX,
+          sentence: "How many student are in your group?", at: 2, answer: ["students"],
+          hint: { en: "how many + plural.", ru: "how many + множественное число.", uz: "how many + ko‘plik." },
+          why: { en: "After how many the noun is plural: How many students are in your group?", ru: "После how many существительное во множественном числе: How many students are in your group?", uz: "how many dan keyin ot ko‘plikda: How many students are in your group?" },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-q-words-e14", kind: "multi",
+          instr: { en: "Choose all the correct questions.", ru: "Выберите все правильные вопросы.", uz: "Barcha to‘g‘ri savollarni tanlang." },
+          prompt: "Which questions are correct?",
+          options: ["How old are you?", "How many years are you?", "Who's your teacher?", "Whose your teacher?", "Where is the bus stop?"], answer: [0, 2, 4],
+          hint: { en: "Check the age question and who's / whose.", ru: "Проверьте вопрос о возрасте и who's / whose.", uz: "Yosh haqidagi savolni va who's / whose ni tekshiring." },
+          why: {
+            en: "How old are you? (age), Who's (= Who is) your teacher?, Where is the bus stop? are correct. “How many years are you?” and “Whose your teacher?” are wrong.",
+            ru: "Правильно: How old are you? (возраст), Who's (= Who is) your teacher?, Where is the bus stop? Неверно: «How many years are you?» и «Whose your teacher?».",
+            uz: "To‘g‘ri: How old are you? (yosh), Who's (= Who is) your teacher?, Where is the bus stop? Noto‘g‘ri: «How many years are you?» va «Whose your teacher?».",
+          },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-q-words-e15", kind: "listen", instr: LISTEN,
+          say: "Hi, I'm Lola. I'm seventeen, and my birthday is in March. My favourite subject is history.",
+          prompt: "When is Lola's birthday?",
+          options: ["In March", "In May", "In October"], answer: 0,
+          hint: { en: "Listen for the name of a month.", ru: "Слушайте название месяца.", uz: "Oy nomiga quloq soling." },
+          why: { en: "My birthday is in March.", ru: "My birthday is in March. — День рождения у Лолы в марте.", uz: "My birthday is in March. — Lolaning tug‘ilgan kuni martda." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-q-words-e16", kind: "listen", instr: LISTEN,
+          say: "Why is Timur at home today? — Because he's ill.",
+          prompt: "Why is Timur at home?",
+          options: ["He's ill.", "He's tired.", "He's busy."], answer: 0,
+          hint: { en: "Listen to the answer after Because.", ru: "Слушайте ответ после Because.", uz: "Because dan keyingi javobga quloq soling." },
+          why: { en: "Because he's ill.", ru: "Because he's ill. — Потому что он болен.", uz: "Because he's ill. — Chunki u kasal." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-q-words-e17", kind: "dict", instr: DICT,
+          say: "Who's your favourite singer?",
+          answer: ["Who's your favourite singer?", "Who is your favourite singer?", "Who's your favorite singer?", "Who is your favorite singer?"],
+          hint: { en: "Four words. The first one is Who + is.", ru: "Четыре слова. Первое — Who + is.", uz: "To‘rtta so‘z. Birinchisi — Who + is." },
+          why: { en: "Who's (= Who is) your favourite singer?", ru: "Who's (= Who is) your favourite singer? — «Кто твой любимый певец?»", uz: "Who's (= Who is) your favourite singer? — «Sevimli qo‘shiqching kim?»" },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-q-words-e18", kind: "mc",
+          instr: { en: "Read the dialogue again and choose the correct answer.", ru: "Перечитайте диалог и выберите правильный ответ.", uz: "Dialogni qayta o‘qing va to‘g‘ri javobni tanlang." },
+          prompt: "Why is Ms Nazarova Tom's favourite teacher?",
+          options: ["Because her lessons are fun.", "Because she's from the UK.", "Because she's his aunt."], answer: 0,
+          hint: { en: "Find the answer with Because.", ru: "Найдите ответ с Because.", uz: "Because bilan boshlangan javobni toping." },
+          why: { en: "Tom says: Because her lessons are fun!", ru: "Том говорит: Because her lessons are fun! — «Потому что у неё интересные уроки!»", uz: "Tom aytadi: Because her lessons are fun! — «Chunki uning darslari qiziqarli!»" },
+        },
+      },
+      {
+        t: "speak", mode: "shadow",
+        prompt: {
+          en: "Listen and repeat the questions. In questions with a question word, the voice goes DOWN at the end. Then answer each question about yourself.",
+          ru: "Послушайте и повторите вопросы. В вопросах с вопросительным словом голос в конце идёт ВНИЗ. Затем ответьте на каждый вопрос о себе.",
+          uz: "Savollarni tinglang va takrorlang. So‘roq so‘zli savollarda ovoz oxirida PASAYADI. Keyin har bir savolga o‘zingiz haqingizda javob bering.",
+        },
+        lines: [
+          { voice: "f", text: "What's your name?", tr: { ru: "Как тебя зовут?", uz: "Isming nima?" } },
+          { voice: "m", text: "Where are you from?", tr: { ru: "Откуда ты?", uz: "Qayerdansan?" } },
+          { voice: "f2", text: "How old are you?", tr: { ru: "Сколько тебе лет?", uz: "Necha yoshdasan?" } },
+          { voice: "m2", text: "When is your birthday?", tr: { ru: "Когда у тебя день рождения?", uz: "Tug‘ilgan kuning qachon?" } },
+          { voice: "f", text: "Who's your best friend?", tr: { ru: "Кто твой лучший друг?", uz: "Eng yaqin do‘sting kim?" } },
+          { voice: "m", text: "Which subject is your favourite?", tr: { ru: "Какой предмет у тебя любимый?", uz: "Qaysi fan sening sevimli faning?" } },
+        ],
+      },
+      {
+        t: "write", min: 35,
+        prompt: {
+          en: "Write a short interview for the school newspaper. Write 5 questions with 5 different question words to a new student, and write the answers about you.",
+          ru: "Напишите короткое интервью для школьной газеты. Напишите 5 вопросов новому ученику с 5 разными вопросительными словами и ответьте на них о себе.",
+          uz: "Maktab gazetasi uchun qisqa intervyu yozing. Yangi o‘quvchiga 5 xil so‘roq so‘zi bilan 5 ta savol yozing va ularga o‘zingiz haqingizda javob bering.",
+        },
+        tips: [
+          { en: "Question word + be + subject: Where are you from?", ru: "Вопросительное слово + be + подлежащее: Where are you from?", uz: "So‘roq so‘zi + be + ega: Where are you from?" },
+          { en: "Answer why with because.", ru: "На why отвечайте с because.", uz: "why ga because bilan javob bering." },
+          { en: "Age: How old are you? — not How many years.", ru: "Возраст: How old are you? — а не How many years.", uz: "Yosh: How old are you? — How many years emas." },
+        ],
+        model: "What's your name? — My name is Jasur. Where are you from? — I'm from Nukus. How old are you? — I'm fourteen. When is your birthday? — It's in August. Who is your favourite teacher? — Mr Azimov. Why is he your favourite? — Because he is funny and kind.",
+        modelTr: {
+          ru: "Как тебя зовут? — Меня зовут Жасур. Откуда ты? — Я из Нукуса. Сколько тебе лет? — Мне четырнадцать. Когда у тебя день рождения? — В августе. Кто твой любимый учитель? — Мистер Азимов. Почему он твой любимый? — Потому что он весёлый и добрый.",
+          uz: "Isming nima? — Ismim Jasur. Qayerdansan? — Nukusdanman. Necha yoshdasan? — O‘n to‘rt yoshdaman. Tug‘ilgan kuning qachon? — Avgustda. Sevimli o‘qituvching kim? — Azimov domla. Nega aynan u? — Chunki u quvnoq va mehribon.",
+        },
+      },
+    ],
+    quiz: [
+      {
+        id: "a1-q-words-q1", kind: "mc", instr: CHOOSE,
+        prompt: "___ is the bank? — It's near the park.",
+        options: ["Where", "When", "Who", "Why"], answer: 0,
+        hint: { en: "The answer is a place.", ru: "В ответе — место.", uz: "Javobda — joy." },
+        why: { en: "Where asks about a place.", ru: "Where спрашивает о месте: Where is the bank?", uz: "Where joy haqida so‘raydi: Where is the bank?" },
+      },
+      {
+        id: "a1-q-words-q2", kind: "fill",
+        instr: { en: "Write one word.", ru: "Впишите одно слово.", uz: "Bitta so‘z yozing." },
+        prompt: "How ___ are you? — I'm fourteen.", answer: ["old"],
+        tr: { ru: "Сколько тебе лет? — Четырнадцать.", uz: "Necha yoshdasan? — O‘n to‘rt yoshdaman." },
+        hint: { en: "The answer is an age.", ru: "В ответе — возраст.", uz: "Javobda — yosh." },
+        why: { en: "How old asks about age.", ru: "How old спрашивает о возрасте: How old are you?", uz: "How old yosh haqida so‘raydi: How old are you?" },
+      },
+      {
+        id: "a1-q-words-q3", kind: "mc", instr: CHOOSE,
+        prompt: "___ phone is this? — It's my dad's.",
+        options: ["Whose", "Who's", "Who", "Where"], answer: 0,
+        hint: { en: "The answer is the owner.", ru: "В ответе — владелец.", uz: "Javobda — egasi." },
+        why: { en: "Whose asks about the owner: Whose phone is this?", ru: "Whose («чей») спрашивает о владельце: Whose phone is this?", uz: "Whose («kimning») egasi haqida so‘raydi: Whose phone is this?" },
+      },
+      {
+        id: "a1-q-words-q4", kind: "order", instr: ORDER_Q,
+        words: ["Where", "are", "your", "parents", "from"],
+        tr: { ru: "Откуда твои родители?", uz: "Ota-onang qayerdan?" },
+        hint: { en: "Question word + are + subject + from?", ru: "Вопросительное слово + are + подлежащее + from?", uz: "So‘roq so‘zi + are + ega + from?" },
+        why: { en: "Where are your parents from? — from goes at the end.", ru: "Where are your parents from? — from стоит в конце.", uz: "Where are your parents from? — from oxirida turadi." },
+      },
+      {
+        id: "a1-q-words-q5", kind: "fix", instr: FIX,
+        sentence: "Who's bag is this?", at: 0, answer: ["Whose"],
+        hint: { en: "Who's = Who is. Is that right here?", ru: "Who's = Who is. Подходит ли это здесь?", uz: "Who's = Who is. Bu yerda to‘g‘ri keladimi?" },
+        why: { en: "We ask about the owner, so Whose: Whose bag is this?", ru: "Спрашиваем о владельце, поэтому Whose: Whose bag is this?", uz: "Egasi haqida so‘rayapmiz, shuning uchun Whose: Whose bag is this?" },
+      },
+    ],
+  },
 ];
