@@ -43,8 +43,33 @@ export default {
         card: "var(--shadow-card)",
         lift: "var(--shadow-lift)",
       },
-      keyframes: { "eq-in": { from: { opacity: "0", transform: "translateY(6px)" }, to: { opacity: "1", transform: "none" } } },
-      animation: { "eq-in": "eq-in .45s ease-out both" },
+      keyframes: {
+        "eq-in": { from: { opacity: "0", transform: "translateY(6px)" }, to: { opacity: "1", transform: "none" } },
+        /* Mascot feedback: a short entrance, then one gentle reaction. Nothing loops. */
+        "ms-in": { from: { opacity: "0", transform: "translateY(10px) scale(.97)" }, to: { opacity: "1", transform: "none" } },
+        "ms-pop": {
+          "0%": { transform: "scale(.82) translateY(6px)" },
+          "45%": { transform: "scale(1.06) translateY(-5px)" },
+          "70%": { transform: "scale(.98) translateY(1px)" },
+          "100%": { transform: "none" },
+        },
+        "ms-tilt": {
+          "0%,100%": { transform: "none" },
+          "25%": { transform: "rotate(-3deg)" },
+          "60%": { transform: "rotate(2.5deg)" },
+        },
+        "ms-conf": {
+          from: { opacity: "1", transform: "translate3d(0,0,0) rotate(0deg)" },
+          to: { opacity: "0", transform: "translate3d(var(--dx), var(--dy), 0) rotate(var(--rot))" },
+        },
+      },
+      animation: {
+        "eq-in": "eq-in .45s ease-out both",
+        "ms-in": "ms-in .32s cubic-bezier(.22,1,.36,1) both",
+        "ms-pop": "ms-pop .9s cubic-bezier(.22,1,.36,1) both",
+        "ms-tilt": "ms-tilt .6s ease-in-out both",
+        "ms-conf": "ms-conf 1.2s cubic-bezier(.17,.67,.5,1) both",
+      },
     },
   },
   plugins: [animate],

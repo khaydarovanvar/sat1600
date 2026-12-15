@@ -44,3 +44,14 @@ export interface BankSet { ids: string[]; label: string; back: string }
 const SET_KEY = "sat1600.bankset";
 export const saveSet = (s: BankSet) => { try { sessionStorage.setItem(SET_KEY, JSON.stringify(s)); } catch { /* ignore */ } };
 export const loadSet = (): BankSet | null => { try { return JSON.parse(sessionStorage.getItem(SET_KEY) || "null"); } catch { return null; } };
+
+/* How many questions in a row the student has just got right, for the mascot's streak celebration.
+ * It is only ever a display counter: XP and progress come from the attempts the server records. */
+const STREAK_KEY = "sat1600.bankstreak";
+export const bankStreak = (): number => { try { return Math.max(0, Number(sessionStorage.getItem(STREAK_KEY)) || 0); } catch { return 0; } };
+/** Counts a freshly checked answer and returns the new streak. */
+export function bumpStreak(correct: boolean): number {
+  const n = correct ? bankStreak() + 1 : 0;
+  try { sessionStorage.setItem(STREAK_KEY, String(n)); } catch { /* ignore */ }
+  return n;
+}
