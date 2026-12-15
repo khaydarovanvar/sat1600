@@ -1873,7 +1873,621 @@ export const LESSONS: ELesson[] = [
         words: ["When", "did", "you", "start", "school?"], extra: ["started"],
         tr: { ru: "Когда ты пошёл в школу?", uz: "Maktabga qachon borgansan?" },
         hint: { en: "When + did + you + base verb.", ru: "When + did + you + начальная форма.", uz: "When + did + you + boshlang‘ich shakl." },
-        why: { en: "When did you start school? — When I was six. / In 2015.", ru: "When did you start school? — When I was six. / In 2015.", uz: "When did you start school? — When I was six. / In 2015." },
+        why: { en: "When did you start school? — When I was six. / In 2015.", ru: "When did you start school? — после did начальная форма start. Ответ: When I was six. / In 2015.", uz: "When did you start school? — did dan keyin boshlang‘ich shakl start. Javob: When I was six. / In 2015." },
+      },
+    ],
+  },
+  {
+    id: "a2-irreg", level: "a2", unit: "a2-u1", title: "Irregular verbs in action",
+    mins: 20, skills: ["grammar", "vocabulary", "pronunciation", "reading"],
+    goal: {
+      en: "You will know about 40 of the most common irregular verbs, learn them in groups that sound alike, spell them correctly and pronounce the tricky ones: said, read, bought, knew.",
+      ru: "Вы будете знать около 40 самых частотных неправильных глаголов, учить их группами, которые звучат похоже, правильно писать их и произносить сложные формы: said, read, bought, knew.",
+      uz: "Siz eng ko‘p ishlatiladigan 40 ga yaqin noto‘g‘ri fe’lni bilib olasiz, ularni o‘xshash eshitiladigan guruhlar bo‘yicha o‘rganasiz, to‘g‘ri yozasiz va qiyin shakllarni to‘g‘ri talaffuz qilasiz: said, read, bought, knew.",
+    },
+    blocks: [
+      {
+        t: "explain",
+        head: { en: "Learn irregular verbs in groups", ru: "Учите неправильные глаголы группами", uz: "Noto‘g‘ri fe’llarni guruhlab o‘rganing" },
+        body: {
+          en: "Irregular verbs look random, but many of them follow small patterns. It is much easier to remember a group that sounds the same (bought, brought, thought, caught, taught) than forty separate words. Say each group aloud like a little song. Here are the main groups of the most common irregular verbs.",
+          ru: "Неправильные глаголы кажутся хаотичными, но многие из них подчиняются небольшим закономерностям. Группу, которая звучит одинаково (bought, brought, thought, caught, taught), запомнить намного легче, чем сорок отдельных слов. Проговаривайте каждую группу вслух, как маленькую песенку. Вот основные группы самых частотных неправильных глаголов.",
+          uz: "Noto‘g‘ri fe’llar tartibsiz ko‘rinadi, lekin ularning ko‘pi kichik qoliplarga bo‘ysunadi. Bir xil eshitiladigan guruhni (bought, brought, thought, caught, taught) eslab qolish qirqta alohida so‘zdan ancha oson. Har bir guruhni kichik qo‘shiqdek ovoz chiqarib ayting. Mana eng ko‘p ishlatiladigan noto‘g‘ri fe’llarning asosiy guruhlari.",
+        },
+        rules: [
+          {
+            en: "1. No change: put → put, cut → cut, let → let, cost → cost, read → read (but it sounds /red/).",
+            ru: "1. Без изменений: put → put, cut → cut, let → let, cost → cost, read → read (но звучит /red/).",
+            uz: "1. O‘zgarmaydi: put → put, cut → cut, let → let, cost → cost, read → read (lekin /red/ deb o‘qiladi).",
+          },
+          {
+            en: "2. -ought / -aught /ɔːt/: buy → bought, bring → brought, think → thought, catch → caught, teach → taught.",
+            ru: "2. -ought / -aught /ɔːt/: buy → bought, bring → brought, think → thought, catch → caught, teach → taught.",
+            uz: "2. -ought / -aught /ɔːt/: buy → bought, bring → brought, think → thought, catch → caught, teach → taught.",
+          },
+          {
+            en: "3. i → a: begin → began, drink → drank, swim → swam, sing → sang, sit → sat, give → gave.",
+            ru: "3. i → a: begin → began, drink → drank, swim → swam, sing → sang, sit → sat, give → gave.",
+            uz: "3. i → a: begin → began, drink → drank, swim → swam, sing → sang, sit → sat, give → gave.",
+          },
+          {
+            en: "4. -ew /uː/: know → knew, grow → grew, throw → threw, fly → flew, draw → drew.",
+            ru: "4. -ew /uː/: know → knew, grow → grew, throw → threw, fly → flew, draw → drew.",
+            uz: "4. -ew /uː/: know → knew, grow → grew, throw → threw, fly → flew, draw → drew.",
+          },
+          {
+            en: "5. Long ee → short e (+ t): sleep → slept, keep → kept, feel → felt, meet → met, leave → left.",
+            ru: "5. Долгий ee → краткий e (+ t): sleep → slept, keep → kept, feel → felt, meet → met, leave → left.",
+            uz: "5. Cho‘ziq ee → qisqa e (+ t): sleep → slept, keep → kept, feel → felt, meet → met, leave → left.",
+          },
+          {
+            en: "6. d → t: send → sent, spend → spent, build → built, lend → lent.",
+            ru: "6. d → t: send → sent, spend → spent, build → built, lend → lent.",
+            uz: "6. d → t: send → sent, spend → spent, build → built, lend → lent.",
+          },
+          {
+            en: "7. → o: write → wrote, drive → drove, speak → spoke, break → broke, wake → woke, choose → chose, sell → sold, tell → told.",
+            ru: "7. → o: write → wrote, drive → drove, speak → spoke, break → broke, wake → woke, choose → chose, sell → sold, tell → told.",
+            uz: "7. → o: write → wrote, drive → drove, speak → spoke, break → broke, wake → woke, choose → chose, sell → sold, tell → told.",
+          },
+          {
+            en: "8. Learn these alone: go → went, see → saw, eat → ate, come → came, take → took, find → found, lose → lost, win → won, run → ran, get → got, wear → wore, hear → heard, say → said, make → made, pay → paid.",
+            ru: "8. Эти учите отдельно: go → went, see → saw, eat → ate, come → came, take → took, find → found, lose → lost, win → won, run → ran, get → got, wear → wore, hear → heard, say → said, make → made, pay → paid.",
+            uz: "8. Bularni alohida yodlang: go → went, see → saw, eat → ate, come → came, take → took, find → found, lose → lost, win → won, run → ran, get → got, wear → wore, hear → heard, say → said, make → made, pay → paid.",
+          },
+        ],
+        pattern: "bought · brought · thought · caught · taught — all /ɔːt/",
+      },
+      {
+        t: "explain",
+        head: { en: "Spelling and pronunciation traps", ru: "Ловушки в написании и произношении", uz: "Yozilish va talaffuzdagi tuzoqlar" },
+        body: {
+          en: "Some past forms are not pronounced the way they are written. In -ought / -aught the letters gh are silent. In knew and wrote the first letter is silent. Some pairs look or sound similar but are different verbs: be careful with them.",
+          ru: "Некоторые формы произносятся не так, как пишутся. В -ought / -aught буквы gh не читаются. В knew и wrote не читается первая буква. Некоторые пары выглядят или звучат похоже, но это разные глаголы — будьте внимательны.",
+          uz: "Ba’zi shakllar yozilishidagidek o‘qilmaydi. -ought / -aught da gh harflari o‘qilmaydi. knew va wrote da birinchi harf o‘qilmaydi. Ba’zi juftliklar ko‘rinishi yoki talaffuzi bilan o‘xshash, lekin ular boshqa-boshqa fe’llar — ehtiyot bo‘ling.",
+        },
+        rules: [
+          {
+            en: "said /sed/ (not /seɪd/) · read /red/ · heard /hɜːd/ · ate /et/ or /eɪt/ · meant /ment/",
+            ru: "said /sed/ (не /seɪd/) · read /red/ · heard /hɜːd/ · ate /et/ или /eɪt/ · meant /ment/",
+            uz: "said /sed/ (/seɪd/ emas) · read /red/ · heard /hɜːd/ · ate /et/ yoki /eɪt/ · meant /ment/",
+          },
+          {
+            en: "Silent letters: bought /bɔːt/, knew /njuː/ (= new), wrote /rəʊt/. won /wʌn/ sounds like one.",
+            ru: "Немые буквы: bought /bɔːt/, knew /njuː/ (= new), wrote /rəʊt/. won /wʌn/ звучит как one.",
+            uz: "O‘qilmaydigan harflar: bought /bɔːt/, knew /njuː/ (= new), wrote /rəʊt/. won /wʌn/ xuddi one kabi o‘qiladi.",
+          },
+          {
+            en: "Don't mix: bought (buy = pay) / brought (bring = carry); thought (think) / taught (teach); felt (feel) / fell (fall); left (leave) / lived (live).",
+            ru: "Не путайте: bought (buy — купить) / brought (bring — принести); thought (think) / taught (teach); felt (feel) / fell (fall — упасть); left (leave — уйти) / lived (live — жить).",
+            uz: "Adashtirmang: bought (buy — sotib olmoq) / brought (bring — olib kelmoq); thought (think) / taught (teach); felt (feel) / fell (fall — yiqilmoq); left (leave — ketmoq) / lived (live — yashamoq).",
+          },
+        ],
+        pattern: "said /sed/ · read /red/ · bought /bɔːt/ · knew /njuː/",
+      },
+      {
+        t: "explain",
+        head: { en: "When NOT to use the past form", ru: "Когда форма прошедшего времени НЕ нужна", uz: "O‘tgan zamon shakli qachon KERAK EMAS" },
+        body: {
+          en: "The past form is only for positive Past Simple sentences. After did / didn't, to, and can / could we use the base form. Also, many verbs have a third form (gone, seen, eaten) — it is used in other tenses that you will learn later. In the Past Simple, use only the second form: I went, I saw (NOT I gone, I seen).",
+          ru: "Форма прошедшего времени нужна только в утвердительных предложениях Past Simple. После did / didn't, to и can / could ставится начальная форма. Кроме того, у многих глаголов есть третья форма (gone, seen, eaten) — она используется в других временах, которые вы изучите позже. В Past Simple — только вторая форма: I went, I saw (НЕ I gone, I seen).",
+          uz: "O‘tgan zamon shakli faqat bo‘lishli Past Simple gaplarida ishlatiladi. did / didn't, to va can / could dan keyin boshlang‘ich shakl keladi. Bundan tashqari, ko‘p fe’llarning uchinchi shakli bor (gone, seen, eaten) — u keyinroq o‘rganadigan boshqa zamonlarda ishlatiladi. Past Simple da faqat ikkinchi shakl: I went, I saw (I gone, I seen — XATO).",
+        },
+        rules: [
+          {
+            en: "didn't / did + base: I didn't buy it. Did you bring it?",
+            ru: "didn't / did + начальная форма: I didn't buy it. Did you bring it?",
+            uz: "didn't / did + boshlang‘ich shakl: I didn't buy it. Did you bring it?",
+          },
+          {
+            en: "to + base: I wanted to buy a present (NOT to bought).",
+            ru: "to + начальная форма: I wanted to buy a present (НЕ to bought).",
+            uz: "to + boshlang‘ich shakl: I wanted to buy a present (to bought emas).",
+          },
+          {
+            en: "Past Simple = 2nd form: go – went – gone → I went yesterday.",
+            ru: "Past Simple = вторая форма: go – went – gone → I went yesterday.",
+            uz: "Past Simple = ikkinchi shakl: go – went – gone → I went yesterday.",
+          },
+        ],
+        pattern: "I bought it. · I didn't buy it. · I wanted to buy it.",
+      },
+      {
+        t: "examples",
+        items: [
+          {
+            en: "I bought a present and brought it to the party.", tr: { ru: "Я купил подарок и принёс его на вечеринку.", uz: "Sovg‘a sotib oldim va uni bazmga olib keldim." }, hl: "brought",
+            note: { en: "buy → bought (paid for it), bring → brought (carried it with me).", ru: "buy → bought (купил), bring → brought (принёс с собой).", uz: "buy → bought (sotib oldi), bring → brought (o‘zi bilan olib keldi)." },
+          },
+          { en: "Our teacher taught us a new song.", tr: { ru: "Наша учительница научила нас новой песне.", uz: "O‘qituvchimiz bizga yangi qo‘shiq o‘rgatdi." }, hl: "taught" },
+          { en: "I thought about you yesterday.", tr: { ru: "Я думал о тебе вчера.", uz: "Kecha seni o‘yladim." }, hl: "thought" },
+          { en: "The children swam in the lake all afternoon.", tr: { ru: "Дети весь день плавали в озере.", uz: "Bolalar tushdan keyin bo‘yi ko‘lda suzishdi." }, hl: "swam" },
+          { en: "The lesson began at nine.", tr: { ru: "Урок начался в девять.", uz: "Dars soat to‘qqizda boshlandi." }, hl: "began" },
+          {
+            en: "I knew the answer, but I forgot it!", tr: { ru: "Я знал ответ, но забыл его!", uz: "Javobni bilardim, lekin esimdan chiqdi!" }, hl: "knew",
+            note: { en: "knew sounds exactly like new: the k is silent.", ru: "knew звучит точно как new: k не читается.", uz: "knew xuddi new kabi o‘qiladi: k o‘qilmaydi." },
+          },
+          { en: "We flew from Tashkent to Istanbul.", tr: { ru: "Мы летели из Ташкента в Стамбул.", uz: "Toshkentdan Istanbulga uchib bordik." }, hl: "flew" },
+          { en: "I slept badly and felt tired all day.", tr: { ru: "Я плохо спал и весь день чувствовал усталость.", uz: "Yomon uxladim va kun bo‘yi charchoq his qildim." }, hl: "slept badly and felt" },
+          { en: "Timur spent all his money on a new phone.", tr: { ru: "Тимур потратил все деньги на новый телефон.", uz: "Temur bor pulini yangi telefonga sarfladi." }, hl: "spent" },
+          { en: "She wrote a long letter to her grandmother.", tr: { ru: "Она написала длинное письмо бабушке.", uz: "U buvisiga uzun xat yozdi." }, hl: "wrote" },
+          {
+            en: "Aziz read the whole book in two days.", tr: { ru: "Азиз прочитал всю книгу за два дня.", uz: "Aziz butun kitobni ikki kunda o‘qib chiqdi." }, hl: "read",
+            note: { en: "Past read is spelled like the present, but sounds like red.", ru: "read в прошедшем пишется так же, как в настоящем, но звучит как red.", uz: "O‘tgan zamondagi read hozirgi zamondagidek yoziladi, lekin red kabi o‘qiladi." },
+          },
+          {
+            en: "He said goodbye and left.", tr: { ru: "Он попрощался и ушёл.", uz: "U xayrlashdi va chiqib ketdi." }, hl: "said",
+            note: { en: "said = /sed/, and left is the past of leave.", ru: "said = /sed/, а left — прошедшая форма leave.", uz: "said = /sed/, left esa leave ning o‘tgan zamon shakli." },
+          },
+        ],
+      },
+      {
+        t: "vocab",
+        words: [
+          {
+            w: "bring", ipa: "/brɪŋ/", pos: "verb",
+            def: { en: "to carry something or come with someone to a place (past: brought /brɔːt/)", ru: "принести что-то или привести кого-то (прош.: brought /brɔːt/)", uz: "biror narsani olib kelmoq yoki kimnidir boshlab kelmoq (o‘tgan zamon: brought /brɔːt/)" },
+            tr: { ru: "приносить", uz: "olib kelmoq" },
+            ex: "My aunt brought a big bag of apples.",
+            exTr: { ru: "Тётя принесла большой пакет яблок.", uz: "Xolam katta xalta olma olib keldi." },
+          },
+          {
+            w: "think", ipa: "/θɪŋk/", pos: "verb",
+            def: { en: "to use your mind; to have an opinion (past: thought /θɔːt/)", ru: "думать; иметь мнение (прош.: thought /θɔːt/)", uz: "o‘ylamoq; fikrga ega bo‘lmoq (o‘tgan zamon: thought /θɔːt/)" },
+            tr: { ru: "думать", uz: "o‘ylamoq" },
+            ex: "I thought the film was boring.",
+            exTr: { ru: "Мне показалось, что фильм скучный.", uz: "Film zerikarli deb o‘yladim." },
+          },
+          {
+            w: "teach", ipa: "/tiːtʃ/", pos: "verb",
+            def: { en: "to help someone learn something (past: taught /tɔːt/)", ru: "помогать кому-то чему-то научиться (прош.: taught /tɔːt/)", uz: "kimgadir biror narsani o‘rgatmoq (o‘tgan zamon: taught /tɔːt/)" },
+            tr: { ru: "учить, преподавать", uz: "o‘rgatmoq, dars bermoq" },
+            ex: "My father taught me to ride a bike.",
+            exTr: { ru: "Папа научил меня кататься на велосипеде.", uz: "Dadam menga velosiped haydashni o‘rgatgan." },
+          },
+          {
+            w: "catch", ipa: "/kætʃ/", pos: "verb",
+            def: { en: "to take something that is moving; to get on a bus or train (past: caught /kɔːt/)", ru: "поймать; успеть на автобус или поезд (прош.: caught /kɔːt/)", uz: "tutib olmoq; avtobus yoki poyezdga ulgurmoq (o‘tgan zamon: caught /kɔːt/)" },
+            tr: { ru: "ловить, успеть на", uz: "tutmoq, ulgurmoq" },
+            ex: "We caught the last train home.",
+            exTr: { ru: "Мы успели на последний поезд домой.", uz: "Uyga ketadigan oxirgi poyezdga ulgurdik." },
+          },
+          {
+            w: "begin", ipa: "/bɪˈɡɪn/", pos: "verb",
+            def: { en: "to start (past: began /bɪˈɡæn/)", ru: "начинать(ся) (прош.: began /bɪˈɡæn/)", uz: "boshlamoq, boshlanmoq (o‘tgan zamon: began /bɪˈɡæn/)" },
+            tr: { ru: "начинать", uz: "boshlamoq" },
+            ex: "It began to rain in the evening.",
+            exTr: { ru: "Вечером начался дождь.", uz: "Kechqurun yomg‘ir yog‘a boshladi." },
+          },
+          {
+            w: "swim", ipa: "/swɪm/", pos: "verb",
+            def: { en: "to move through water using your arms and legs (past: swam /swæm/)", ru: "двигаться в воде с помощью рук и ног (прош.: swam /swæm/)", uz: "qo‘l va oyoqlar yordamida suvda harakatlanmoq (o‘tgan zamon: swam /swæm/)" },
+            tr: { ru: "плавать", uz: "suzmoq" },
+            ex: "We swam in the Charvak lake last summer.",
+            exTr: { ru: "Прошлым летом мы плавали в Чарвакском водохранилище.", uz: "O‘tgan yozda Chorvoq ko‘lida suzdik." },
+          },
+          {
+            w: "know", ipa: "/nəʊ/", pos: "verb",
+            def: { en: "to have information in your head (past: knew /njuː/)", ru: "иметь информацию, знать (прош.: knew /njuː/)", uz: "biror ma’lumotga ega bo‘lmoq, bilmoq (o‘tgan zamon: knew /njuː/)" },
+            tr: { ru: "знать", uz: "bilmoq" },
+            ex: "Nobody knew the answer.",
+            exTr: { ru: "Никто не знал ответа.", uz: "Hech kim javobni bilmasdi." },
+          },
+          {
+            w: "fly", ipa: "/flaɪ/", pos: "verb",
+            def: { en: "to travel by plane; to move through the air (past: flew /fluː/)", ru: "лететь самолётом; летать (прош.: flew /fluː/)", uz: "samolyotda uchmoq; havoda uchmoq (o‘tgan zamon: flew /fluː/)" },
+            tr: { ru: "летать", uz: "uchmoq" },
+            ex: "My uncle flew to Moscow on Monday.",
+            exTr: { ru: "Мой дядя улетел в Москву в понедельник.", uz: "Amakim dushanba kuni Moskvaga uchib ketdi." },
+          },
+          {
+            w: "sleep", ipa: "/sliːp/", pos: "verb",
+            def: { en: "to rest with your eyes closed at night (past: slept /slept/)", ru: "спать (прош.: slept /slept/)", uz: "uxlamoq (o‘tgan zamon: slept /slept/)" },
+            tr: { ru: "спать", uz: "uxlamoq" },
+            ex: "The baby slept for ten hours.",
+            exTr: { ru: "Малыш спал десять часов.", uz: "Chaqaloq o‘n soat uxladi." },
+          },
+          {
+            w: "feel", ipa: "/fiːl/", pos: "verb",
+            def: { en: "to have an emotion or a feeling in your body (past: felt /felt/)", ru: "чувствовать, ощущать (прош.: felt /felt/)", uz: "his qilmoq, sezmoq (o‘tgan zamon: felt /felt/)" },
+            tr: { ru: "чувствовать", uz: "his qilmoq" },
+            ex: "I felt nervous before the exam.",
+            exTr: { ru: "Перед экзаменом я нервничал.", uz: "Imtihon oldidan hayajonlandim." },
+          },
+          {
+            w: "spend", ipa: "/spend/", pos: "verb",
+            def: { en: "to use money or time (past: spent /spent/)", ru: "тратить деньги или проводить время (прош.: spent /spent/)", uz: "pul sarflamoq yoki vaqt o‘tkazmoq (o‘tgan zamon: spent /spent/)" },
+            tr: { ru: "тратить, проводить", uz: "sarflamoq, o‘tkazmoq" },
+            ex: "We spent the weekend in Chimgan.",
+            exTr: { ru: "Мы провели выходные в Чимгане.", uz: "Dam olish kunlarini Chimyonda o‘tkazdik." },
+          },
+          {
+            w: "wear", ipa: "/weə/", pos: "verb",
+            def: { en: "to have clothes on your body (past: wore /wɔː/)", ru: "носить одежду, быть одетым (прош.: wore /wɔː/)", uz: "kiyim kiymoq, kiyib yurmoq (o‘tgan zamon: wore /wɔː/)" },
+            tr: { ru: "носить (одежду)", uz: "kiymoq" },
+            ex: "She wore a beautiful atlas dress at the wedding.",
+            exTr: { ru: "На свадьбе она была в красивом платье из атласа.", uz: "U to‘yda chiroyli atlas ko‘ylak kiydi." },
+          },
+          {
+            w: "break", ipa: "/breɪk/", pos: "verb",
+            def: { en: "to make something go into pieces or stop working (past: broke /brəʊk/)", ru: "разбить, сломать (прош.: broke /brəʊk/)", uz: "sindirmoq, buzmoq (o‘tgan zamon: broke /brəʊk/)" },
+            tr: { ru: "ломать, разбивать", uz: "sindirmoq" },
+            ex: "I broke my favourite cup this morning.",
+            exTr: { ru: "Сегодня утром я разбил свою любимую чашку.", uz: "Bugun ertalab sevimli piyolamni sindirib qo‘ydim." },
+          },
+        ],
+      },
+      {
+        t: "reading",
+        title: "Olga's diary: a strange day",
+        text: "Dear diary, today was a strange day. My alarm clock broke in the night, so I woke up late. I didn't have time for breakfast. I only drank a glass of water and ran to the bus stop, but the bus left without me. I took a taxi and spent half of my money! At work I forgot my password and lost an hour. At lunch I sat alone and thought about my terrible morning. But then everything changed. My friend Dilnoza rang and said, “Come to my place tonight!” I went to her flat at seven. She made lagman, and her brother brought a big cake. We sang songs and told funny stories. I came home at eleven and felt very happy. Then I slept like a baby.",
+        tr: {
+          ru: "Дорогой дневник, сегодня был странный день. Ночью сломался мой будильник, поэтому я проснулась поздно. У меня не было времени на завтрак. Я только выпила стакан воды и побежала на остановку, но автобус уехал без меня. Я взяла такси и потратила половину денег! На работе я забыла пароль и потеряла час. За обедом я сидела одна и думала о своём ужасном утре. Но потом всё изменилось. Позвонила моя подруга Дилноза и сказала: «Приходи ко мне сегодня вечером!» Я пришла к ней в семь. Она приготовила лагман, а её брат принёс большой торт. Мы пели песни и рассказывали смешные истории. Я вернулась домой в одиннадцать и была очень счастлива. А потом спала как младенец.",
+          uz: "Aziz kundalik, bugun g‘alati kun bo‘ldi. Kechasi budilnigim buzilib qoldi, shuning uchun kech uyg‘ondim. Nonushtaga vaqtim bo‘lmadi. Faqat bir stakan suv ichdim va bekatga yugurdim, lekin avtobus mensiz ketib qoldi. Taksiga o‘tirdim va pulimning yarmini sarfladim! Ishda parolimni unutib, bir soat vaqt yo‘qotdim. Tushlikda yolg‘iz o‘tirib, dahshatli tongim haqida o‘yladim. Lekin keyin hammasi o‘zgardi. Dugonam Dilnoza qo‘ng‘iroq qilib: «Bugun kechqurun menikiga kel!» dedi. Soat yettida uning uyiga bordim. U lag‘mon tayyorladi, akasi esa katta tort olib keldi. Qo‘shiq aytdik va kulgili voqealarni gapirib berdik. Uyga soat o‘n birda qaytdim va o‘zimni juda baxtli his qildim. Keyin chaqaloqdek uxladim.",
+        },
+        note: {
+          en: "Find 20 irregular past forms in the diary (broke, woke, drank, ran, left…). Which group from the lesson does each one belong to?",
+          ru: "Найдите в дневнике 20 форм неправильных глаголов (broke, woke, drank, ran, left…). К какой группе из урока относится каждая?",
+          uz: "Kundalikdan 20 ta noto‘g‘ri fe’l shaklini toping (broke, woke, drank, ran, left…). Har biri darsdagi qaysi guruhga kiradi?",
+        },
+      },
+      {
+        t: "mistakes",
+        items: [
+          {
+            wrong: "He brang a cake to the party.", right: "He brought a cake to the party.",
+            why: {
+              en: "Bring is not like sing → sang. It belongs to the -ought group: bring → brought.",
+              ru: "Bring спрягается не как sing → sang. Он из группы -ought: bring → brought.",
+              uz: "Bring sing → sang kabi o‘zgarmaydi. U -ought guruhiga kiradi: bring → brought.",
+            },
+          },
+          {
+            wrong: "I thinked about it all night.", right: "I thought about it all night.",
+            why: {
+              en: "Think is irregular: think → thought /θɔːt/.",
+              ru: "Think — неправильный глагол: think → thought /θɔːt/.",
+              uz: "Think — noto‘g‘ri fe’l: think → thought /θɔːt/.",
+            },
+          },
+          {
+            wrong: "Our teacher teached us a new rule.", right: "Our teacher taught us a new rule.",
+            why: {
+              en: "teach → taught. Don't mix it up with thought (think).",
+              ru: "teach → taught. Не путайте с thought (think).",
+              uz: "teach → taught. thought (think) bilan adashtirmang.",
+            },
+          },
+          {
+            wrong: "Yesterday I readed a good book.", right: "Yesterday I read a good book.",
+            why: {
+              en: "read → read: the spelling doesn't change, only the sound: /riːd/ → /red/.",
+              ru: "read → read: написание не меняется, меняется только звук: /riːd/ → /red/.",
+              uz: "read → read: yozilishi o‘zgarmaydi, faqat talaffuzi: /riːd/ → /red/.",
+            },
+          },
+          {
+            wrong: "I gone to the shop an hour ago.", right: "I went to the shop an hour ago.",
+            why: {
+              en: "Gone is the third form; it is not used alone in the Past Simple. Use the second form: went.",
+              ru: "Gone — третья форма, в Past Simple сама по себе не используется. Нужна вторая форма: went.",
+              uz: "Gone — uchinchi shakl, Past Simple da yolg‘iz ishlatilmaydi. Ikkinchi shakl kerak: went.",
+            },
+          },
+          {
+            wrong: "I lived home at eight and caught the bus.", right: "I left home at eight and caught the bus.",
+            why: {
+              en: "Lived is the past of live (жить / yashamoq). To go away = leave → left.",
+              ru: "Lived — прошедшая форма live (жить). «Уйти, выйти» = leave → left.",
+              uz: "Lived — live (yashamoq) ning o‘tgan zamon shakli. “Ketmoq, chiqmoq” = leave → left.",
+            },
+          },
+        ],
+      },
+      {
+        t: "ex",
+        ex: {
+          id: "a2-irreg-e1", kind: "match",
+          instr: { en: "Match the verbs from the -ought / -aught group.", ru: "Соедините глаголы из группы -ought / -aught.", uz: "-ought / -aught guruhidagi fe’llarni moslashtiring." },
+          pairs: [
+            { en: "bring", m: { en: "brought", ru: "brought", uz: "brought" } },
+            { en: "catch", m: { en: "caught", ru: "caught", uz: "caught" } },
+            { en: "think", m: { en: "thought", ru: "thought", uz: "thought" } },
+            { en: "teach", m: { en: "taught", ru: "taught", uz: "taught" } },
+            { en: "buy", m: { en: "bought", ru: "bought", uz: "bought" } },
+          ],
+          hint: { en: "Verbs with a, like catch and teach, get -aught. The others get -ought.", ru: "Глаголы с a, как catch и teach, получают -aught. Остальные — -ought.", uz: "catch va teach kabi a li fe’llar -aught oladi. Qolganlari -ought." },
+          why: { en: "All five past forms rhyme: /ɔːt/. Spelling: catch → caught, teach → taught; bring → brought, think → thought, buy → bought.", ru: "Все пять форм рифмуются: /ɔːt/. Написание: catch → caught, teach → taught; bring → brought, think → thought, buy → bought.", uz: "Beshala shakl qofiyadosh: /ɔːt/. Yozilishi: catch → caught, teach → taught; bring → brought, think → thought, buy → bought." },
+        },
+      },
+      {
+        t: "ex",
+        ex: {
+          id: "a2-irreg-e2", kind: "match",
+          instr: { en: "Match the verbs from the i → a group.", ru: "Соедините глаголы из группы i → a.", uz: "i → a guruhidagi fe’llarni moslashtiring." },
+          pairs: [
+            { en: "begin", m: { en: "began", ru: "began", uz: "began" } },
+            { en: "swim", m: { en: "swam", ru: "swam", uz: "swam" } },
+            { en: "drink", m: { en: "drank", ru: "drank", uz: "drank" } },
+            { en: "sing", m: { en: "sang", ru: "sang", uz: "sang" } },
+            { en: "sit", m: { en: "sat", ru: "sat", uz: "sat" } },
+          ],
+          hint: { en: "Change the i to a.", ru: "Замените i на a.", uz: "i ni a ga almashtiring." },
+          why: { en: "begin → began, swim → swam, drink → drank, sing → sang, sit → sat.", ru: "begin → began, swim → swam, drink → drank, sing → sang, sit → sat — гласная i меняется на a.", uz: "begin → began, swim → swam, drink → drank, sing → sang, sit → sat — i unlisi a ga almashadi." },
+        },
+      },
+      {
+        t: "ex",
+        ex: {
+          id: "a2-irreg-e3", kind: "mc", instr: CHOOSE,
+          prompt: "Which verb does NOT change in the past?",
+          options: ["put", "take", "make", "write"], answer: 0,
+          hint: { en: "Group 1 in the lesson.", ru: "Группа 1 в уроке.", uz: "Darsdagi 1-guruh." },
+          why: { en: "put → put. The others change: took, made, wrote.", ru: "put → put. Остальные меняются: took, made, wrote.", uz: "put → put. Qolganlari o‘zgaradi: took, made, wrote." },
+        },
+      },
+      {
+        t: "ex",
+        ex: {
+          id: "a2-irreg-e4", kind: "mc", instr: CHOOSE,
+          prompt: "Which past form does NOT rhyme with taught?",
+          options: ["bought", "caught", "thought", "wrote"], answer: 3,
+          hint: { en: "Three of them end in /ɔːt/.", ru: "Три из них оканчиваются на /ɔːt/.", uz: "Ulardan uchtasi /ɔːt/ bilan tugaydi." },
+          why: { en: "wrote is /rəʊt/. bought, caught, thought and taught all end in /ɔːt/.", ru: "wrote — /rəʊt/. bought, caught, thought и taught оканчиваются на /ɔːt/.", uz: "wrote — /rəʊt/. bought, caught, thought va taught /ɔːt/ bilan tugaydi." },
+        },
+      },
+      {
+        t: "ex",
+        ex: {
+          id: "a2-irreg-e5", kind: "fill", instr: FILL_VERB,
+          prompt: "We ___ (fly) to Moscow last winter.",
+          answer: ["flew"],
+          tr: { ru: "Прошлой зимой мы летали в Москву.", uz: "O‘tgan qishda Moskvaga uchib bordik." },
+          hint: { en: "The -ew group: know → knew, grow → grew…", ru: "Группа -ew: know → knew, grow → grew…", uz: "-ew guruhi: know → knew, grow → grew…" },
+          why: { en: "fly → flew /fluː/.", ru: "fly → flew /fluː/.", uz: "fly → flew /fluː/." },
+        },
+      },
+      {
+        t: "ex",
+        ex: {
+          id: "a2-irreg-e6", kind: "fill", instr: FILL_VERB,
+          prompt: "She ___ (sleep) for ten hours after the long trip.",
+          answer: ["slept"],
+          tr: { ru: "После долгой поездки она проспала десять часов.", uz: "Uzoq safardan keyin u o‘n soat uxladi." },
+          hint: { en: "Long ee becomes short e, and add t.", ru: "Долгий ee становится кратким e, плюс t.", uz: "Cho‘ziq ee qisqa e ga aylanadi va t qo‘shiladi." },
+          why: { en: "sleep → slept, like keep → kept.", ru: "sleep → slept, как keep → kept.", uz: "sleep → slept, keep → kept kabi." },
+        },
+      },
+      {
+        t: "ex",
+        ex: {
+          id: "a2-irreg-e7", kind: "fill", instr: FILL_VERB,
+          prompt: "I ___ (spend) the whole weekend at my grandparents' house.",
+          answer: ["spent"],
+          tr: { ru: "Я провёл все выходные у бабушки с дедушкой.", uz: "Butun dam olish kunlarini buvi-bobomnikida o‘tkazdim." },
+          hint: { en: "d → t.", ru: "d → t.", uz: "d → t." },
+          why: { en: "spend → spent, like send → sent and build → built.", ru: "spend → spent, как send → sent и build → built.", uz: "spend → spent, send → sent va build → built kabi." },
+        },
+      },
+      {
+        t: "ex",
+        ex: {
+          id: "a2-irreg-e8", kind: "mc", instr: CHOOSE,
+          prompt: "I ___ my umbrella at home, so I got wet.",
+          options: ["left", "lived", "leaved"], answer: 0,
+          wrong: {
+            1: { en: "lived = the past of live (to have your home somewhere).", ru: "lived — прошедшая форма live (жить).", uz: "lived — live (yashamoq) ning o‘tgan zamon shakli." },
+            2: { en: "Leave is irregular: no -ed.", ru: "Leave — неправильный глагол: без -ed.", uz: "Leave — noto‘g‘ri fe’l: -ed qo‘shilmaydi." },
+          },
+          hint: { en: "I didn't take it — it stayed at home.", ru: "Я его не взял — он остался дома.", uz: "Uni olmadim — u uyda qoldi." },
+          why: { en: "leave something at home → left: I left my umbrella at home.", ru: "Оставить что-то дома — leave → left: I left my umbrella at home.", uz: "Biror narsani uyda qoldirmoq — leave → left: I left my umbrella at home." },
+        },
+      },
+      {
+        t: "ex",
+        ex: {
+          id: "a2-irreg-e9", kind: "mc", instr: CHOOSE,
+          prompt: "Aziz came to dinner and ___ a cake with him.",
+          options: ["brought", "bought", "brang"], answer: 0,
+          wrong: {
+            1: { en: "bought = paid money for it (buy). Here he carried it with him: bring.", ru: "bought — заплатил за него (buy). Здесь он принёс его с собой: bring.", uz: "bought — pul to‘lab oldi (buy). Bu yerda u o‘zi bilan olib keldi: bring." },
+            2: { en: "Bring is in the -ought group, not like sing → sang.", ru: "Bring — из группы -ought, а не как sing → sang.", uz: "Bring -ought guruhiga kiradi, sing → sang kabi emas." },
+          },
+          hint: { en: "“with him” — he carried it to the dinner.", ru: "“with him” — он принёс его с собой на ужин.", uz: "“with him” — u uni kechki ovqatga o‘zi bilan olib keldi." },
+          why: { en: "bring → brought: he carried the cake with him.", ru: "bring → brought: он принёс торт с собой.", uz: "bring → brought: u tortni o‘zi bilan olib keldi." },
+        },
+      },
+      {
+        t: "ex",
+        ex: {
+          id: "a2-irreg-e10", kind: "mc",
+          instr: { en: "Choose the correct pronunciation.", ru: "Выберите правильное произношение.", uz: "To‘g‘ri talaffuzni tanlang." },
+          prompt: "Yesterday I read a story. The word read here sounds like…",
+          options: ["red", "reed", "road"], answer: 0,
+          wrong: {
+            1: { en: "/riːd/ is the present: I read every day.", ru: "/riːd/ — это настоящее время: I read every day.", uz: "/riːd/ — hozirgi zamon: I read every day." },
+          },
+          hint: { en: "It is the past form.", ru: "Это форма прошедшего времени.", uz: "Bu o‘tgan zamon shakli." },
+          why: { en: "Past read /red/ sounds like the colour red.", ru: "read в прошедшем — /red/, как цвет red.", uz: "O‘tgan zamondagi read — /red/, red (qizil) rangi kabi." },
+        },
+      },
+      {
+        t: "ex",
+        ex: {
+          id: "a2-irreg-e11", kind: "fix", instr: FIX,
+          sentence: "Our teacher teached us a new word today.", at: 2, answer: ["taught"],
+          hint: { en: "teach is irregular.", ru: "teach — неправильный глагол.", uz: "teach — noto‘g‘ri fe’l." },
+          why: { en: "teach → taught: Our teacher taught us a new word today.", ru: "teach → taught: Our teacher taught us a new word today.", uz: "teach → taught: Our teacher taught us a new word today." },
+        },
+      },
+      {
+        t: "ex",
+        ex: {
+          id: "a2-irreg-e12", kind: "fix", instr: FIX,
+          sentence: "I thinked about my holiday all day.", at: 1, answer: ["thought"],
+          hint: { en: "The -ought group.", ru: "Группа -ought.", uz: "-ought guruhi." },
+          why: { en: "think → thought: I thought about my holiday all day.", ru: "think → thought: I thought about my holiday all day.", uz: "think → thought: I thought about my holiday all day." },
+        },
+      },
+      {
+        t: "ex",
+        ex: {
+          id: "a2-irreg-e13", kind: "fix", instr: FIX,
+          sentence: "Yesterday I readed a funny story.", at: 2, answer: ["read"],
+          hint: { en: "This verb does not change its spelling.", ru: "Написание этого глагола не меняется.", uz: "Bu fe’lning yozilishi o‘zgarmaydi." },
+          why: { en: "read → read (/red/): Yesterday I read a funny story.", ru: "read → read (/red/): Yesterday I read a funny story.", uz: "read → read (/red/): Yesterday I read a funny story." },
+        },
+      },
+      {
+        t: "ex",
+        ex: {
+          id: "a2-irreg-e14", kind: "multi", instr: CHOOSE_ALL,
+          prompt: "Which sentences are correct?",
+          options: [
+            "She wore a beautiful dress.",
+            "We catched a big fish.",
+            "He won the chess match.",
+            "I knowed the answer.",
+            "They sold their old car.",
+            "The cup breaked on the floor.",
+          ],
+          answer: [0, 2, 4],
+          hint: { en: "Irregular verbs never take -ed.", ru: "Неправильные глаголы никогда не получают -ed.", uz: "Noto‘g‘ri fe’llarga hech qachon -ed qo‘shilmaydi." },
+          why: {
+            en: "catch → caught, know → knew, break → broke. wore, won and sold are correct.",
+            ru: "catch → caught, know → knew, break → broke. wore, won и sold — правильно.",
+            uz: "catch → caught, know → knew, break → broke. wore, won va sold — to‘g‘ri.",
+          },
+        },
+      },
+      {
+        t: "ex",
+        ex: {
+          id: "a2-irreg-e15", kind: "mc",
+          instr: { en: "Read the diary again and choose the correct answer.", ru: "Ещё раз прочитайте дневник и выберите правильный ответ.", uz: "Kundalikni yana o‘qing va to‘g‘ri javobni tanlang." },
+          prompt: "Why did Olga take a taxi?",
+          options: ["Because the bus left without her.", "Because her alarm clock broke.", "Because she was late for lunch.", "Because Dilnoza called her."], answer: 0,
+          wrong: {
+            1: { en: "That is why she woke up late, not why she took a taxi.", ru: "Из-за этого она проснулась поздно, но такси взяла по другой причине.", uz: "Shuning uchun u kech uyg‘ondi, lekin taksiga boshqa sabab bilan o‘tirdi." },
+          },
+          hint: { en: "Look at the sentence before “I took a taxi”.", ru: "Посмотрите на предложение перед “I took a taxi”.", uz: "“I took a taxi” dan oldingi gapga qarang." },
+          why: { en: "She ran to the bus stop, but the bus left without her, so she took a taxi.", ru: "Она побежала на остановку, но автобус уехал без неё, поэтому она взяла такси.", uz: "U bekatga yugurdi, lekin avtobus usiz ketib qoldi, shuning uchun taksiga o‘tirdi." },
+        },
+      },
+      {
+        t: "ex",
+        ex: {
+          id: "a2-irreg-e16", kind: "fill",
+          instr: { en: "Complete the sentence about the diary with a past verb.", ru: "Дополните предложение о дневнике глаголом в прошедшем времени.", uz: "Kundalik haqidagi gapni o‘tgan zamon fe’li bilan to‘ldiring." },
+          prompt: "Dilnoza's brother ___ a big cake.",
+          answer: ["brought"],
+          tr: { ru: "Брат Дилнозы принёс большой торт.", uz: "Dilnozaning akasi katta tort olib keldi." },
+          hint: { en: "He carried it to the flat: bring → ?", ru: "Он принёс его в квартиру: bring → ?", uz: "U uni uyga olib keldi: bring → ?" },
+          why: { en: "Her brother brought a big cake — bring → brought.", ru: "Her brother brought a big cake — bring → brought.", uz: "Her brother brought a big cake — bring → brought." },
+        },
+      },
+      {
+        t: "ex",
+        ex: {
+          id: "a2-irreg-e17", kind: "order",
+          instr: { en: "Put the words in order to make a question. One word is extra.", ru: "Составьте вопрос. Одно слово лишнее.", uz: "So‘zlardan savol tuzing. Bitta so‘z ortiqcha." },
+          words: ["Who", "taught", "you", "to", "swim?"], extra: ["teached"],
+          tr: { ru: "Кто научил тебя плавать?", uz: "Senga suzishni kim o‘rgatgan?" },
+          hint: { en: "Who is the subject: Who + past verb + you…", ru: "Who — подлежащее: Who + глагол в прошедшем + you…", uz: "Who — ega: Who + o‘tgan zamon fe’li + you…" },
+          why: { en: "Who taught you to swim? — a subject question with the past form taught (not teached); after to, swim stays in the base form.", ru: "Who taught you to swim? — вопрос к подлежащему с формой taught (не teached); после to — начальная форма swim.", uz: "Who taught you to swim? — taught shakli bilan egaga savol (teached emas); to dan keyin boshlang‘ich shakl swim." },
+        },
+      },
+      {
+        t: "ex",
+        ex: {
+          id: "a2-irreg-e18", kind: "listen", instr: LISTEN,
+          say: "Last night I wrote three emails, read a chapter of my book and went to bed at ten.",
+          prompt: "What did the speaker NOT do last night?",
+          options: ["Wrote emails", "Read a book", "Watched TV", "Went to bed at ten"], answer: 2,
+          hint: { en: "Listen for three actions. Which one is missing?", ru: "Слушайте три действия. Какого нет?", uz: "Uchta harakatni tinglang. Qaysi biri yo‘q?" },
+          why: { en: "The speaker wrote, read and went to bed. There is nothing about TV.", ru: "Говорящий писал письма, читал и лёг спать. О телевизоре ничего не сказано.", uz: "So‘zlovchi xat yozdi, kitob o‘qidi va uxlagani yotdi. Televizor haqida hech narsa aytilmadi." },
+        },
+      },
+      {
+        t: "ex",
+        ex: {
+          id: "a2-irreg-e19", kind: "dict", instr: DICT,
+          say: "We caught the last train home.",
+          answer: ["We caught the last train home."],
+          hint: { en: "catch → c-a-u-g-h-t.", ru: "catch → c-a-u-g-h-t.", uz: "catch → c-a-u-g-h-t." },
+          why: { en: "caught /kɔːt/ — the gh is silent.", ru: "caught /kɔːt/ — gh не читается.", uz: "caught /kɔːt/ — gh o‘qilmaydi." },
+        },
+      },
+      {
+        t: "speak", mode: "shadow",
+        prompt: {
+          en: "Listen and repeat. Pay attention to the vowel sounds — each line uses one group of irregular verbs.",
+          ru: "Послушайте и повторите. Следите за гласными звуками — в каждой строке одна группа неправильных глаголов.",
+          uz: "Tinglang va takrorlang. Unli tovushlarga e’tibor bering — har bir qatorda noto‘g‘ri fe’llarning bitta guruhi bor.",
+        },
+        lines: [
+          { voice: "f", text: "I bought it, I brought it, and I thought about it.", tr: { ru: "Я купила это, принесла и подумала об этом.", uz: "Uni sotib oldim, olib keldim va u haqida o‘yladim." } },
+          { voice: "m", text: "We swam, we sang, and then we sat in the sun.", tr: { ru: "Мы плавали, пели, а потом сидели на солнце.", uz: "Suzdik, qo‘shiq aytdik, keyin quyoshda o‘tirdik." } },
+          { voice: "f2", text: "I knew the way, so we flew to Bukhara.", tr: { ru: "Я знала дорогу, поэтому мы полетели в Бухару.", uz: "Yo‘lni bilardim, shuning uchun Buxoroga uchib bordik." } },
+          { voice: "m2", text: "I slept well and felt great when I left home.", tr: { ru: "Я хорошо выспался и отлично себя чувствовал, когда вышел из дома.", uz: "Yaxshi uxladim va uydan chiqqanimda o‘zimni a’lo his qildim." } },
+          { voice: "f", text: "She said she read the book in a day.", tr: { ru: "Она сказала, что прочитала книгу за день.", uz: "U kitobni bir kunda o‘qib chiqqanini aytdi." } },
+        ],
+      },
+      {
+        t: "write", min: 50,
+        prompt: {
+          en: "Write a diary entry about a busy or strange day (50–80 words), like Olga's. Use at least eight different irregular verbs.",
+          ru: "Напишите запись в дневнике о насыщенном или странном дне (50–80 слов), как у Ольги. Используйте минимум восемь разных неправильных глаголов.",
+          uz: "Olganikiga o‘xshab, serg‘alva yoki g‘alati kun haqida kundalikka yozuv yozing (50–80 so‘z). Kamida sakkizta turli noto‘g‘ri fe’l ishlating.",
+        },
+        tips: [
+          { en: "Start with: Dear diary, today was…", ru: "Начните с: Dear diary, today was…", uz: "Shunday boshlang: Dear diary, today was…" },
+          { en: "Check each verb against the groups in the lesson.", ru: "Сверяйте каждый глагол с группами из урока.", uz: "Har bir fe’lni darsdagi guruhlar bilan solishtiring." },
+          { en: "Negatives use didn't + base verb: I didn't eat.", ru: "Отрицание — didn't + начальная форма: I didn't eat.", uz: "Inkor — didn't + boshlang‘ich shakl: I didn't eat." },
+        ],
+        model: "Dear diary, today was very busy. I woke up at six and drank a cup of tea. Then I drove my little sister to school. At work I wrote ten emails and spoke to three clients. At lunch I met Timur, and he told me some great news: he won a prize! In the evening I bought some flowers for my mum and brought them home. She felt so happy. I slept very well.",
+        modelTr: {
+          ru: "Дорогой дневник, сегодня был очень насыщенный день. Я проснулся в шесть и выпил чашку чая. Потом отвёз младшую сестру в школу. На работе я написал десять писем и поговорил с тремя клиентами. В обед я встретил Тимура, и он рассказал мне отличную новость: он выиграл приз! Вечером я купил цветы для мамы и принёс их домой. Она была так рада. Я очень хорошо спал.",
+          uz: "Aziz kundalik, bugun juda band kun bo‘ldi. Oltida uyg‘ondim va bir piyola choy ichdim. Keyin singlimni mashinada maktabga olib bordim. Ishda o‘nta xat yozdim va uchta mijoz bilan gaplashdim. Tushlikda Temurni uchratdim, u menga ajoyib yangilik aytdi: u sovrin yutibdi! Kechqurun oyimga gul sotib oldim va uyga olib keldim. Oyim juda xursand bo‘ldi. Juda yaxshi uxladim.",
+        },
+      },
+    ],
+    quiz: [
+      {
+        id: "a2-irreg-q1", kind: "mc", instr: CHOOSE,
+        prompt: "Madina ___ a beautiful song at the concert.",
+        options: ["sang", "sung", "singed"], answer: 0,
+        hint: { en: "The i → a group.", ru: "Группа i → a.", uz: "i → a guruhi." },
+        why: { en: "sing → sang (Past Simple). Sung is the third form.", ru: "sing → sang (Past Simple). Sung — третья форма.", uz: "sing → sang (Past Simple). Sung — uchinchi shakl." },
+      },
+      {
+        id: "a2-irreg-q2", kind: "fill", instr: FILL_VERB,
+        prompt: "They ___ (build) a new school in our village last year.",
+        answer: ["built"],
+        tr: { ru: "В прошлом году в нашей деревне построили новую школу.", uz: "O‘tgan yili qishlog‘imizda yangi maktab qurishdi." },
+        hint: { en: "d → t, and the spelling has a u.", ru: "d → t, а в написании есть u.", uz: "d → t, yozilishida u bor." },
+        why: { en: "build → built /bɪlt/.", ru: "build → built /bɪlt/.", uz: "build → built /bɪlt/." },
+      },
+      {
+        id: "a2-irreg-q3", kind: "mc",
+        instr: { en: "Choose the word that is spelled wrong.", ru: "Выберите слово с ошибкой в написании.", uz: "Noto‘g‘ri yozilgan so‘zni tanlang." },
+        prompt: "Which past form is wrong?",
+        options: ["brought", "thought", "caught", "teached"], answer: 3,
+        hint: { en: "Irregular verbs never take -ed.", ru: "Неправильные глаголы не получают -ed.", uz: "Noto‘g‘ri fe’llar -ed olmaydi." },
+        why: { en: "teach → taught, not teached.", ru: "teach → taught, а не teached.", uz: "teach → taught, teached emas." },
+      },
+      {
+        id: "a2-irreg-q4", kind: "fix", instr: FIX,
+        sentence: "He losed his keys on the bus.", at: 1, answer: ["lost"],
+        hint: { en: "lose is irregular.", ru: "lose — неправильный глагол.", uz: "lose — noto‘g‘ri fe’l." },
+        why: { en: "lose → lost: He lost his keys on the bus.", ru: "lose → lost: He lost his keys on the bus.", uz: "lose → lost: He lost his keys on the bus." },
+      },
+      {
+        id: "a2-irreg-q5", kind: "mc", instr: CHOOSE,
+        prompt: "We ___ our friends at the airport and drove them home.",
+        options: ["met", "meeted", "meet"], answer: 0,
+        hint: { en: "Long ee → short e.", ru: "Долгий ee → краткий e.", uz: "Cho‘ziq ee → qisqa e." },
+        why: { en: "meet → met. The sentence is about the past (drove).", ru: "meet → met. Предложение о прошлом (drove).", uz: "meet → met. Gap o‘tmish haqida (drove)." },
       },
     ],
   },

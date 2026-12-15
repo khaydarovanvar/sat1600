@@ -1203,8 +1203,8 @@ export const LESSONS: ELesson[] = [
           instr: { en: "Match the beginnings and endings.", ru: "Соедините начала и окончания фраз.", uz: "Gaplarning boshi va oxirini moslang." },
           pairs: [
             { en: "Why don't you", m: { en: "…take a short break?", ru: "…take a short break?", uz: "…take a short break?" } },
-            { en: "If I were you, I'd", m: { en: "…go to bed earlier.", ru: "…go to bed earlier.", uz: "…go to bed earlier." } },
-            { en: "You'd better not", m: { en: "…be late for the exam.", ru: "…be late for the exam.", uz: "…be late for the exam." } },
+            { en: "If I were you,", m: { en: "…I'd go to bed earlier.", ru: "…I'd go to bed earlier.", uz: "…I'd go to bed earlier." } },
+            { en: "You'd better not", m: { en: "…be late, or the doors will close.", ru: "…be late, or the doors will close.", uz: "…be late, or the doors will close." } },
             { en: "Have you tried", m: { en: "…making a timetable?", ru: "…making a timetable?", uz: "…making a timetable?" } },
           ],
           hint: { en: "Have you tried needs -ing. Why don't you is a question.", ru: "Have you tried требует -ing. Why don't you — вопрос.", uz: "Have you tried dan keyin -ing kerak. Why don't you — savol." },
@@ -1421,5 +1421,439 @@ export const LESSONS: ELesson[] = [
       },
     ],
   },
-  // @@NEXT@@
+  {
+    id: "a2-rules-read", level: "a2", unit: "a2-u6", title: "Reading: rules and notices",
+    mins: 20, skills: ["reading", "vocabulary", "grammar"],
+    goal: {
+      en: "You will be able to read rules and notices (at school, in a gym, in a library, in a dormitory) and understand quickly what you must do, what is not allowed, what you can do and what is not necessary.",
+      ru: "Вы сможете читать правила и объявления (в школе, спортзале, библиотеке, общежитии) и быстро понимать, что нужно делать, что запрещено, что можно и что не обязательно.",
+      uz: "Siz qoidalar va e’lonlarni (maktabda, sport zalida, kutubxonada, yotoqxonada) o‘qib, nima qilish kerakligini, nima taqiqlanganini, nima mumkinligini va nima shart emasligini tez tushuna olasiz.",
+    },
+    blocks: [
+      {
+        t: "explain",
+        head: { en: "The language of rules and notices", ru: "Язык правил и объявлений", uz: "Qoida va e’lonlar tili" },
+        body: {
+          en: "Notices use short sentences and a few fixed patterns. When you read a rule, ask yourself: is it an obligation (you must do it), a prohibition (you mustn't do it), a permission (you can do it) or no obligation (you don't need to do it)? Look for the key words below. Notices often use phrases like must be switched off: you don't need the grammar now, just learn the meaning.",
+          ru: "В объявлениях короткие предложения и несколько устойчивых моделей. Читая правило, спросите себя: это обязанность (нужно сделать), запрет (нельзя), разрешение (можно) или отсутствие обязанности (не обязательно)? Ищите ключевые слова ниже. В объявлениях часто встречаются фразы вроде must be switched off (должны быть выключены): грамматику учить сейчас не нужно, просто запомните значение.",
+          uz: "E’lonlarda qisqa gaplar va bir nechta o‘zgarmas qoliplar ishlatiladi. Qoidani o‘qiyotganda o‘zingizdan so‘rang: bu majburiyatmi (qilish kerak), taqiqmi (mumkin emas), ruxsatmi (mumkin) yoki majburiyat yo‘qmi (shart emas)? Quyidagi kalit so‘zlarni qidiring. E’lonlarda must be switched off (o‘chirilgan bo‘lishi kerak) kabi iboralar ko‘p uchraydi: hozir grammatikasini o‘rganish shart emas, ma’nosini eslab qoling.",
+        },
+        rules: [
+          { en: "Obligation: must · have to · … is required · Please… · Always…", ru: "Обязанность: must · have to · … is required (требуется) · Please… · Always…", uz: "Majburiyat: must · have to · … is required (talab qilinadi) · Please… · Always…" },
+          { en: "Prohibition: mustn't · Do not / Don't… · No + -ing / No + noun (No smoking, No food) · … is not allowed / not permitted / forbidden", ru: "Запрет: mustn't · Do not / Don't… · No + -ing / No + существительное (No smoking, No food) · … is not allowed / not permitted / forbidden", uz: "Taqiq: mustn't · Do not / Don't… · No + -ing / No + ot (No smoking, No food) · … is not allowed / not permitted / forbidden" },
+          { en: "Permission: can · may · … is allowed · … are welcome", ru: "Разрешение: can · may · … is allowed · … are welcome (… могут, приглашаются)", uz: "Ruxsat: can · may · … is allowed · … are welcome (… kelishi mumkin)" },
+          { en: "No obligation: don't have to · … is free · … is optional", ru: "Нет обязанности: don't have to · … is free (бесплатно) · … is optional (по желанию)", uz: "Majburiyat yo‘q: don't have to · … is free (bepul) · … is optional (ixtiyoriy)" },
+        ],
+        pattern: "must / have to → DO IT · mustn't / No… / not allowed → DON'T · can / may → OK · don't have to → YOUR CHOICE",
+      },
+      {
+        t: "explain",
+        head: { en: "How to read a notice quickly", ru: "Как быстро прочитать объявление", uz: "E’lonni qanday tez o‘qish kerak" },
+        body: {
+          en: "1) Read the title: where is the notice and who is it for? 2) Read the question before you read the text in detail. 3) Scan for numbers, days and times. 4) Find the key word in the rule (must, not allowed, may, don't have to) and decide what type of rule it is. Be careful with traps: the same word can appear in the text and in a wrong answer.",
+          ru: "1) Прочитайте заголовок: где висит объявление и для кого оно? 2) Прочитайте вопрос до того, как читать текст подробно. 3) Быстро найдите числа, дни и время. 4) Найдите в правиле ключевое слово (must, not allowed, may, don't have to) и решите, какого типа это правило. Осторожно с ловушками: одно и то же слово может быть и в тексте, и в неправильном ответе.",
+          uz: "1) Sarlavhani o‘qing: e’lon qayerda va kim uchun? 2) Matnni batafsil o‘qishdan oldin savolni o‘qing. 3) Raqamlar, kunlar va vaqtlarni tez toping. 4) Qoidadagi kalit so‘zni toping (must, not allowed, may, don't have to) va bu qaysi turdagi qoida ekanini aniqlang. Tuzoqlardan ehtiyot bo‘ling: bitta so‘z matnda ham, noto‘g‘ri javobda ham bo‘lishi mumkin.",
+        },
+        rules: [
+          { en: "Title → question → numbers and times → key word.", ru: "Заголовок → вопрос → числа и время → ключевое слово.", uz: "Sarlavha → savol → raqam va vaqtlar → kalit so‘z." },
+          { en: "don't have to is NOT a prohibition. It means 'not necessary'.", ru: "don't have to — это НЕ запрет. Это значит «не обязательно».", uz: "don't have to — taqiq EMAS. U «shart emas» degani." },
+        ],
+      },
+      {
+        t: "examples",
+        items: [
+          { en: "Visitors must sign in at reception.", tr: { ru: "Посетители должны зарегистрироваться на ресепшене.", uz: "Tashrif buyuruvchilar qabulxonada ro‘yxatdan o‘tishi shart." }, hl: "must sign in" },
+          {
+            en: "No smoking.", tr: { ru: "Не курить.", uz: "Chekish mumkin emas." }, hl: "No smoking",
+            note: { en: "No + -ing = this activity is not allowed.", ru: "No + -ing = это действие запрещено.", uz: "No + -ing = bu harakat taqiqlangan." },
+          },
+          {
+            en: "Mobile phones must be switched off.", tr: { ru: "Мобильные телефоны должны быть выключены.", uz: "Mobil telefonlar o‘chirilgan bo‘lishi shart." }, hl: "must be switched off",
+            note: { en: "= You must switch off your phone.", ru: "= Вы должны выключить телефон.", uz: "= Telefoningizni o‘chirishingiz shart." },
+          },
+          { en: "Food and drinks are not allowed in the library.", tr: { ru: "В библиотеку нельзя проносить еду и напитки.", uz: "Kutubxonaga ovqat va ichimlik olib kirish mumkin emas." }, hl: "are not allowed" },
+          { en: "Glass bottles are not permitted.", tr: { ru: "Стеклянные бутылки запрещены.", uz: "Shisha idishlarga ruxsat berilmaydi." }, hl: "not permitted" },
+          { en: "Smoking is forbidden in the building.", tr: { ru: "Курение в здании запрещено.", uz: "Binoda chekish qat’iyan man etiladi." }, hl: "is forbidden" },
+          { en: "Do not leave bags in the corridor.", tr: { ru: "Не оставляйте сумки в коридоре.", uz: "Sumkalarni yo‘lakda qoldirmang." }, hl: "Do not leave" },
+          { en: "Students may use the computer room after lessons.", tr: { ru: "Ученики могут пользоваться компьютерным классом после уроков.", uz: "O‘quvchilar darsdan keyin kompyuter xonasidan foydalanishi mumkin." }, hl: "may use" },
+          { en: "Guests are welcome until 10 pm.", tr: { ru: "Гости могут находиться здесь до 22:00.", uz: "Mehmonlar soat 22:00 gacha kelishi mumkin." }, hl: "are welcome" },
+          {
+            en: "You don't have to book. Just come in!", tr: { ru: "Записываться не обязательно. Просто заходите!", uz: "Oldindan yozilish shart emas. Shunchaki kiravering!" }, hl: "don't have to book",
+            note: { en: "Not necessary, not forbidden.", ru: "Не обязательно — но и не запрещено.", uz: "Shart emas — lekin taqiqlanmagan ham." },
+          },
+          { en: "A student card is required.", tr: { ru: "Требуется студенческий билет.", uz: "Talabalik guvohnomasi talab qilinadi." }, hl: "is required" },
+        ],
+      },
+      {
+        t: "vocab",
+        words: [
+          { w: "notice", ipa: "/ˈnəʊtɪs/", pos: "noun", def: { en: "a short text on a wall or board that gives information", ru: "короткий текст на стене или доске с информацией", uz: "devor yoki taxtadagi ma’lumot beruvchi qisqa matn" }, tr: { ru: "объявление", uz: "e’lon" }, ex: "There's a new notice on the door.", exTr: { ru: "На двери новое объявление.", uz: "Eshikda yangi e’lon bor." } },
+          { w: "permitted", ipa: "/pəˈmɪtɪd/", pos: "adjective", def: { en: "allowed (a formal word)", ru: "разрешённый (официальное слово)", uz: "ruxsat etilgan (rasmiy so‘z)" }, tr: { ru: "разрешено", uz: "ruxsat etilgan" }, ex: "Dogs are not permitted in the park.", exTr: { ru: "С собаками в парк нельзя.", uz: "Bog‘ga it bilan kirishga ruxsat yo‘q." } },
+          { w: "forbidden", ipa: "/fəˈbɪdn/", pos: "adjective", def: { en: "not allowed at all, very strong", ru: "строго запрещённый", uz: "qat’iyan taqiqlangan" }, tr: { ru: "запрещено", uz: "man etilgan" }, ex: "Swimming in the lake is forbidden.", exTr: { ru: "Купаться в озере запрещено.", uz: "Ko‘lda cho‘milish man etilgan." } },
+          { w: "required", ipa: "/rɪˈkwaɪəd/", pos: "adjective", def: { en: "necessary because of a rule", ru: "необходимый по правилам", uz: "qoida bo‘yicha zarur" }, tr: { ru: "требуется, обязателен", uz: "talab qilinadi" }, ex: "A passport is required.", exTr: { ru: "Требуется паспорт.", uz: "Pasport talab qilinadi." } },
+          { w: "resident", ipa: "/ˈrezɪdənt/", pos: "noun", def: { en: "a person who lives in a place", ru: "человек, который живёт в каком-то месте", uz: "biror joyda yashovchi odam" }, tr: { ru: "житель, проживающий", uz: "yashovchi, istiqomat qiluvchi" }, ex: "All residents get a key.", exTr: { ru: "Все проживающие получают ключ.", uz: "Barcha yashovchilarga kalit beriladi." } },
+          { w: "guest", ipa: "/ɡest/", pos: "noun", def: { en: "a person who visits you", ru: "человек, который пришёл к вам в гости", uz: "sizni ko‘rgani kelgan odam" }, tr: { ru: "гость", uz: "mehmon" }, ex: "We have two guests for dinner.", exTr: { ru: "У нас на ужине двое гостей.", uz: "Kechki ovqatga ikkita mehmonimiz bor." } },
+          { w: "reception", ipa: "/rɪˈsepʃn/", pos: "noun", def: { en: "the desk near the door where people help visitors", ru: "стойка у входа, где помогают посетителям", uz: "kirish yonidagi tashrif buyuruvchilarga yordam beriladigan joy" }, tr: { ru: "ресепшен, регистратура", uz: "qabulxona, resepshn" }, ex: "Please ask at reception.", exTr: { ru: "Пожалуйста, спросите на ресепшене.", uz: "Iltimos, qabulxonadan so‘rang." } },
+          { w: "locker", ipa: "/ˈlɒkə/", pos: "noun", def: { en: "a small cupboard with a lock for your things", ru: "шкафчик с замком для личных вещей", uz: "buyumlar uchun qulfli kichik shkaf" }, tr: { ru: "шкафчик", uz: "shkafcha" }, ex: "Leave your bag in a locker.", exTr: { ru: "Оставьте сумку в шкафчике.", uz: "Sumkangizni shkafchada qoldiring." } },
+          { w: "towel", ipa: "/ˈtaʊəl/", pos: "noun", def: { en: "a piece of cloth to make your body dry", ru: "ткань, чтобы вытираться", uz: "badanni quritish uchun mato" }, tr: { ru: "полотенце", uz: "sochiq" }, ex: "Don't forget your towel.", exTr: { ru: "Не забудь полотенце.", uz: "Sochig‘ingni unutma." } },
+          { w: "equipment", ipa: "/ɪˈkwɪpmənt/", pos: "noun (uncountable)", def: { en: "the things you need for an activity, e.g. in a gym", ru: "всё, что нужно для занятия, например в спортзале", uz: "biror mashg‘ulot uchun kerakli narsalar, masalan sport zalida" }, tr: { ru: "оборудование, снаряжение", uz: "jihozlar" }, ex: "The gym has new equipment.", exTr: { ru: "В спортзале новое оборудование.", uz: "Sport zalida yangi jihozlar bor." } },
+          { w: "switch off", ipa: "/ˌswɪtʃ ˈɒf/", pos: "phrasal verb", def: { en: "to stop a machine or light with a button", ru: "выключить прибор или свет кнопкой", uz: "qurilma yoki chiroqni tugma bilan o‘chirmoq" }, tr: { ru: "выключать", uz: "o‘chirmoq" }, ex: "Please switch off the lights.", exTr: { ru: "Пожалуйста, выключите свет.", uz: "Iltimos, chiroqlarni o‘chiring." } },
+          { w: "laundry", ipa: "/ˈlɔːndri/", pos: "noun", def: { en: "a room with washing machines; also clothes to wash", ru: "прачечная; также вещи для стирки", uz: "kir yuvish mashinalari bor xona; yuviladigan kiyimlar" }, tr: { ru: "прачечная, стирка", uz: "kir yuvish xonasi, kir" }, ex: "The laundry is on the ground floor.", exTr: { ru: "Прачечная на первом этаже.", uz: "Kir yuvish xonasi birinchi qavatda." } },
+        ],
+      },
+      {
+        t: "mistakes",
+        items: [
+          {
+            wrong: "No smoke.", right: "No smoking.",
+            why: { en: "On signs: No + -ing (No smoking, No parking) or No + noun (No food, No dogs).", ru: "На табличках: No + -ing (No smoking, No parking) или No + существительное (No food, No dogs).", uz: "Belgilarda: No + -ing (No smoking, No parking) yoki No + ot (No food, No dogs)." },
+          },
+          {
+            wrong: "Food is not allow here.", right: "Food is not allowed here.",
+            why: { en: "The phrase is is / are (not) allowed, with -ed.", ru: "Правильно: is / are (not) allowed, с окончанием -ed.", uz: "To‘g‘risi: is / are (not) allowed, -ed qo‘shimchasi bilan." },
+          },
+          {
+            wrong: "Visitors must to sign in.", right: "Visitors must sign in.",
+            why: { en: "No to after must.", ru: "После must не ставится to.", uz: "must dan keyin to qo‘yilmaydi." },
+          },
+          {
+            wrong: "You don't have to run near the pool. It's dangerous!", right: "You mustn't run near the pool. It's dangerous!",
+            why: { en: "Running is dangerous, so it is forbidden: mustn't. don't have to only means 'not necessary'.", ru: "Бегать опасно, значит, это запрещено: mustn't. don't have to значит только «не обязательно».", uz: "Yugurish xavfli, demak taqiqlangan: mustn't. don't have to faqat «shart emas» degani." },
+          },
+          {
+            wrong: "Please to be quiet.", right: "Please be quiet.",
+            why: { en: "Please + base verb, no to: Please be quiet. Please switch off your phone.", ru: "Please + начальная форма без to: Please be quiet. Please switch off your phone.", uz: "Please + to siz boshlang‘ich shakl: Please be quiet. Please switch off your phone." },
+          },
+        ],
+      },
+      {
+        t: "ex", ex: {
+          id: "a2-rules-read-e1", kind: "match",
+          instr: { en: "Match each sign with its meaning.", ru: "Соедините каждую табличку с её значением.", uz: "Har bir belgini uning ma’nosi bilan moslang." },
+          pairs: [
+            { en: "NO PARKING", m: { en: "You mustn't leave your car here.", ru: "Здесь нельзя оставлять машину.", uz: "Bu yerda mashina qoldirish mumkin emas." } },
+            { en: "STAFF ONLY", m: { en: "Only workers can go in.", ru: "Входить могут только сотрудники.", uz: "Faqat xodimlar kira oladi." } },
+            { en: "KEEP OFF THE GRASS", m: { en: "Don't walk on the grass.", ru: "Не ходите по траве.", uz: "Maysa ustidan yurmang." } },
+            { en: "SILENCE, PLEASE", m: { en: "Be quiet.", ru: "Соблюдайте тишину.", uz: "Jim bo‘ling." } },
+            { en: "ENTRY FREE", m: { en: "You don't have to pay to go in.", ru: "За вход платить не нужно.", uz: "Kirish uchun pul to‘lash shart emas." } },
+          ],
+          hint: { en: "Find the key word on each sign: parking, staff, grass, silence, free.", ru: "Найдите ключевое слово на каждой табличке: parking, staff, grass, silence, free.", uz: "Har bir belgidagi kalit so‘zni toping: parking, staff, grass, silence, free." },
+          why: { en: "NO PARKING = no cars · STAFF ONLY = workers only · KEEP OFF THE GRASS = don't walk on it · SILENCE = be quiet · ENTRY FREE = no need to pay.", ru: "NO PARKING — парковка запрещена · STAFF ONLY — только для персонала · KEEP OFF THE GRASS — по газону не ходить · SILENCE — тишина · ENTRY FREE — вход бесплатный.", uz: "NO PARKING — mashina qo‘yish mumkin emas · STAFF ONLY — faqat xodimlar uchun · KEEP OFF THE GRASS — maysaga kirmang · SILENCE — jimlik · ENTRY FREE — kirish bepul." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a2-rules-read-e2", kind: "mc", instr: CHOOSE,
+          prompt: "A notice says: \"You don't have to bring your own paper.\" What does it mean?",
+          options: ["Bringing paper is not allowed.", "Bringing paper is not necessary.", "You must bring paper."], answer: 1,
+          wrong: { 0: { en: "That's mustn't. don't have to is not a prohibition.", ru: "Это было бы mustn't. don't have to — не запрет.", uz: "Bu mustn't bo‘lardi. don't have to — taqiq emas." } },
+          hint: { en: "don't have to = ?", ru: "don't have to = ?", uz: "don't have to = ?" },
+          why: { en: "don't have to = not necessary. You can bring paper if you want, but they will give it to you.", ru: "don't have to — не обязательно. Можно принести бумагу, если хотите, но вам её дадут.", uz: "don't have to — shart emas. Xohlasangiz qog‘oz olib kelishingiz mumkin, lekin sizga berishadi." },
+        },
+      },
+      {
+        t: "reading",
+        title: "Sunrise School: rules for students",
+        text: "Welcome to Sunrise School! Please read these rules carefully.\n\n1. Lessons start at 8.30. Students must arrive on time. If you are late, you have to sign the late book at reception.\n2. All students have to wear the school uniform from Monday to Thursday. On Fridays you don't have to wear it: you can wear your own clothes.\n3. You mustn't use mobile phones in lessons. Please switch them off and keep them in your bag.\n4. Eating is not allowed in the classrooms. You can eat in the canteen or in the garden.\n5. Students may use the computer room after lessons, but they must ask a teacher first.\n6. Be kind to everyone. Bullying is never allowed.",
+        tr: {
+          ru: "Добро пожаловать в школу «Санрайз»! Пожалуйста, внимательно прочитайте эти правила.\n\n1. Уроки начинаются в 8:30. Ученики должны приходить вовремя. Если вы опоздали, нужно расписаться в журнале опозданий на ресепшене.\n2. С понедельника по четверг все ученики должны носить школьную форму. По пятницам носить её не обязательно: можно приходить в своей одежде.\n3. На уроках нельзя пользоваться мобильными телефонами. Пожалуйста, выключайте их и держите в сумке.\n4. Есть в классах запрещено. Можно есть в столовой или в саду.\n5. Ученики могут пользоваться компьютерным классом после уроков, но сначала должны спросить учителя.\n6. Будьте добры ко всем. Травля никогда не допускается.",
+          uz: "Sunrise maktabiga xush kelibsiz! Iltimos, bu qoidalarni diqqat bilan o‘qing.\n\n1. Darslar 8:30 da boshlanadi. O‘quvchilar o‘z vaqtida kelishi shart. Kechiksangiz, qabulxonadagi kechikish daftariga imzo qo‘yishingiz kerak.\n2. Dushanbadan payshanbagacha barcha o‘quvchilar maktab formasini kiyishi kerak. Juma kunlari uni kiyish shart emas: o‘z kiyimingizda kelishingiz mumkin.\n3. Darsda mobil telefondan foydalanish mumkin emas. Iltimos, ularni o‘chirib, sumkangizda saqlang.\n4. Sinf xonalarida ovqatlanish taqiqlangan. Oshxonada yoki bog‘da ovqatlanishingiz mumkin.\n5. O‘quvchilar darsdan keyin kompyuter xonasidan foydalanishi mumkin, lekin avval o‘qituvchidan so‘rashi kerak.\n6. Hammaga mehribon bo‘ling. Birovni kamsitish va tazyiq qilishga hech qachon yo‘l qo‘yilmaydi.",
+        },
+        note: {
+          en: "Bullying = being unkind to a weaker person again and again. Read the questions first, then find the answers in the numbered rules.",
+          ru: "Bullying — травля: когда снова и снова обижают более слабого. Сначала прочитайте вопросы, потом ищите ответы в пронумерованных правилах.",
+          uz: "Bullying — kuchsizroq odamni qayta-qayta xafa qilish, tazyiq. Avval savollarni o‘qing, keyin javoblarni raqamlangan qoidalardan toping.",
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a2-rules-read-e3", kind: "mc",
+          instr: { en: "Read the school rules. Choose the correct answer.", ru: "Прочитайте школьные правила. Выберите правильный ответ.", uz: "Maktab qoidalarini o‘qing. To‘g‘ri javobni tanlang." },
+          prompt: "What do students have to do if they are late?",
+          options: ["Sign the late book at reception", "Go home", "Call their parents"], answer: 0,
+          hint: { en: "Look at rule 1.", ru: "Посмотрите правило 1.", uz: "1-qoidaga qarang." },
+          why: { en: "Rule 1: If you are late, you have to sign the late book at reception.", ru: "Правило 1: If you are late, you have to sign the late book at reception.", uz: "1-qoida: If you are late, you have to sign the late book at reception." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a2-rules-read-e4", kind: "mc",
+          instr: { en: "Read the school rules. Choose the correct answer.", ru: "Прочитайте школьные правила. Выберите правильный ответ.", uz: "Maktab qoidalarini o‘qing. To‘g‘ri javobni tanlang." },
+          prompt: "Is the uniform necessary on Friday?",
+          options: ["Yes, students must wear it.", "No, students don't have to wear it.", "No, students mustn't wear it."], answer: 1,
+          wrong: {
+            0: { en: "The uniform is for Monday to Thursday only.", ru: "Форма нужна только с понедельника по четверг.", uz: "Forma faqat dushanbadan payshanbagacha kerak." },
+            2: { en: "Trap! mustn't = forbidden. The text says you CAN wear your own clothes, not that the uniform is forbidden.", ru: "Ловушка! mustn't — запрещено. В тексте сказано, что МОЖНО прийти в своей одежде, а не что форму носить нельзя.", uz: "Tuzoq! mustn't — taqiqlangan. Matnda o‘z kiyimingizda kelish MUMKIN deyilgan, forma taqiqlangan deyilmagan." },
+          },
+          hint: { en: "Look at rule 2.", ru: "Посмотрите правило 2.", uz: "2-qoidaga qarang." },
+          why: { en: "On Fridays you don't have to wear it = it is not necessary.", ru: "On Fridays you don't have to wear it — по пятницам это не обязательно.", uz: "On Fridays you don't have to wear it — juma kunlari bu shart emas." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a2-rules-read-e5", kind: "multi",
+          instr: { en: "Read the school rules. Choose all the things that are allowed.", ru: "Прочитайте школьные правила. Выберите всё, что разрешено.", uz: "Maktab qoidalarini o‘qing. Ruxsat etilgan hamma narsani tanlang." },
+          prompt: "Which of these can students do?",
+          options: [
+            "Eat lunch in the garden.",
+            "Use their phones in lessons.",
+            "Use the computer room after lessons with a teacher's permission.",
+            "Eat in the classroom.",
+            "Wear their own clothes on Friday.",
+          ],
+          answer: [0, 2, 4],
+          hint: { en: "Look for can and may in rules 2, 4 and 5.", ru: "Ищите can и may в правилах 2, 4 и 5.", uz: "2, 4 va 5-qoidalardan can va may ni toping." },
+          why: { en: "Allowed: eating in the garden (rule 4), the computer room after asking (rule 5), own clothes on Friday (rule 2). Phones in lessons and eating in classrooms are not allowed.", ru: "Разрешено: есть в саду (правило 4), компьютерный класс после разрешения учителя (правило 5), своя одежда в пятницу (правило 2). Телефоны на уроках и еда в классе запрещены.", uz: "Ruxsat etilgan: bog‘da ovqatlanish (4-qoida), so‘ragandan keyin kompyuter xonasi (5-qoida), juma kuni o‘z kiyimi (2-qoida). Darsda telefon va sinfda ovqatlanish taqiqlangan." },
+        },
+      },
+      {
+        t: "reading",
+        title: "Fit Life Gym: rules for members",
+        text: "Opening hours: Monday to Saturday, 6 am to 10 pm. Sunday, 8 am to 8 pm.\n\n• Show your membership card at reception every time you come.\n• You must bring a clean towel and wear sports shoes. Outdoor shoes are not allowed in the training area.\n• Please put your bags in a locker. The lockers are free, but you have to bring your own lock.\n• Do not drop weights on the floor. Put all equipment back after you use it.\n• No food in the training area. You may bring water in a plastic bottle. Glass bottles are not permitted.\n• Children under 14 can use the gym only with an adult.\n• Personal trainers are available. You don't have to book one, but you can ask at reception.",
+        tr: {
+          ru: "Часы работы: с понедельника по субботу с 6:00 до 22:00. Воскресенье — с 8:00 до 20:00.\n\n• Каждый раз показывайте клубную карту на ресепшене.\n• Нужно приносить чистое полотенце и надевать спортивную обувь. В тренировочном зале уличная обувь запрещена.\n• Пожалуйста, оставляйте сумки в шкафчике. Шкафчики бесплатные, но замок нужно приносить свой.\n• Не бросайте гантели и блины на пол. Возвращайте всё оборудование на место после использования.\n• Никакой еды в тренировочном зале. Можно приносить воду в пластиковой бутылке. Стеклянные бутылки запрещены.\n• Дети до 14 лет могут заниматься только со взрослым.\n• Есть персональные тренеры. Записываться к тренеру не обязательно, но можно спросить на ресепшене.",
+          uz: "Ish vaqti: dushanbadan shanbagacha 6:00 dan 22:00 gacha. Yakshanba — 8:00 dan 20:00 gacha.\n\n• Har safar kelganingizda a’zolik kartangizni qabulxonada ko‘rsating.\n• Toza sochiq olib kelishingiz va sport poyabzali kiyishingiz shart. Mashg‘ulot zalida ko‘cha poyabzaliga ruxsat yo‘q.\n• Iltimos, sumkangizni shkafchaga qo‘ying. Shkafchalar bepul, lekin qulfni o‘zingiz olib kelishingiz kerak.\n• Og‘irliklarni polga tashlamang. Foydalangandan keyin barcha jihozlarni joyiga qo‘ying.\n• Mashg‘ulot zalida ovqat mumkin emas. Plastik idishda suv olib kelishingiz mumkin. Shisha idishlarga ruxsat berilmaydi.\n• 14 yoshgacha bo‘lgan bolalar sport zalidan faqat kattalar bilan foydalanishi mumkin.\n• Shaxsiy murabbiylar bor. Murabbiyga oldindan yozilish shart emas, lekin qabulxonadan so‘rashingiz mumkin.",
+        },
+        note: {
+          en: "Weights = heavy things you lift in a gym. Notice the different forms: must, have to, not allowed, may, can, don't have to.",
+          ru: "Weights — тяжести (гантели, блины), которые поднимают в спортзале. Обратите внимание на разные формы: must, have to, not allowed, may, can, don't have to.",
+          uz: "Weights — sport zalida ko‘tariladigan og‘irliklar (gantel va h.k.). Turli shakllarga e’tibor bering: must, have to, not allowed, may, can, don't have to.",
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a2-rules-read-e6", kind: "multi",
+          instr: { en: "Read the gym rules. Choose all the correct answers.", ru: "Прочитайте правила спортзала. Выберите все правильные ответы.", uz: "Sport zali qoidalarini o‘qing. Barcha to‘g‘ri javoblarni tanlang." },
+          prompt: "What do members have to bring or wear?",
+          options: ["a clean towel", "sports shoes", "a glass bottle", "their own lock", "a personal trainer"],
+          answer: [0, 1, 3],
+          hint: { en: "Look for must and have to.", ru: "Ищите must и have to.", uz: "must va have to ni qidiring." },
+          why: { en: "You must bring a clean towel and wear sports shoes; you have to bring your own lock. Glass bottles are not permitted, and you don't have to book a trainer.", ru: "Нужно принести чистое полотенце, надеть спортивную обувь и принести свой замок. Стеклянные бутылки запрещены, а тренера брать не обязательно.", uz: "Toza sochiq olib kelish, sport poyabzali kiyish va o‘z qulfini olib kelish shart. Shisha idishlar taqiqlangan, murabbiy esa shart emas." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a2-rules-read-e7", kind: "mc",
+          instr: { en: "Read the gym rules. Choose the correct answer.", ru: "Прочитайте правила спортзала. Выберите правильный ответ.", uz: "Sport zali qoidalarini o‘qing. To‘g‘ri javobni tanlang." },
+          prompt: "When does the gym close on Sunday?",
+          options: ["At 10 pm", "At 8 pm", "At 6 am"], answer: 1,
+          wrong: { 0: { en: "10 pm is for Monday to Saturday.", ru: "22:00 — это с понедельника по субботу.", uz: "22:00 — dushanbadan shanbagacha." } },
+          hint: { en: "Look at the opening hours at the top.", ru: "Посмотрите на часы работы вверху.", uz: "Yuqoridagi ish vaqtiga qarang." },
+          why: { en: "Sunday, 8 am to 8 pm: the gym closes at 8 pm.", ru: "Sunday, 8 am to 8 pm — в воскресенье зал закрывается в 20:00.", uz: "Sunday, 8 am to 8 pm — yakshanba kuni zal 20:00 da yopiladi." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a2-rules-read-e8", kind: "mc",
+          instr: { en: "Read the gym rules. Choose the correct answer.", ru: "Прочитайте правила спортзала. Выберите правильный ответ.", uz: "Sport zali qoidalarini o‘qing. To‘g‘ri javobni tanlang." },
+          prompt: "Timur is 12. Can he use the gym alone?",
+          options: ["Yes, any time.", "No, only with an adult.", "Yes, but only on Sunday."], answer: 1,
+          hint: { en: "Find the rule about children.", ru: "Найдите правило о детях.", uz: "Bolalar haqidagi qoidani toping." },
+          why: { en: "Children under 14 can use the gym only with an adult. 12 is under 14.", ru: "Дети до 14 лет — только со взрослым. 12 меньше 14.", uz: "14 yoshgacha bolalar faqat kattalar bilan. 12 — 14 dan kichik." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a2-rules-read-e9", kind: "fill",
+          instr: { en: "Complete with one word from the gym rules.", ru: "Дополните одним словом из правил спортзала.", uz: "Sport zali qoidalaridan bitta so‘z bilan to‘ldiring." },
+          prompt: "Glass bottles are not ___ in the gym.",
+          answer: ["permitted", "allowed"],
+          tr: { ru: "Стеклянные бутылки в спортзале запрещены.", uz: "Sport zalida shisha idishlarga ruxsat berilmaydi." },
+          hint: { en: "A formal word for allowed.", ru: "Официальное слово со значением allowed.", uz: "allowed ning rasmiy sinonimi." },
+          why: { en: "Glass bottles are not permitted (= not allowed).", ru: "Glass bottles are not permitted (= not allowed) — стеклянные бутылки запрещены.", uz: "Glass bottles are not permitted (= not allowed) — shisha idishlarga ruxsat yo‘q." },
+        },
+      },
+      {
+        t: "reading",
+        title: "City Library: notice",
+        text: "NOTICE: changes in March\n\nDear readers,\nOur library is going to be repaired in March. Please read this notice carefully.\n\n• From 1 to 15 March the reading room on the second floor will be closed. You can still borrow and return books on the first floor.\n• You can borrow up to five books for three weeks. A library card is required. If you return a book late, you have to pay a small fine for every day.\n• Please keep quiet in all rooms. Phone calls are not allowed: you can make them in the hall.\n• You don't have to pay to use the computers, but you must book them at the information desk.\n• Food and drinks are not permitted, except water.\n\nThank you for your understanding!\nCity Library",
+        tr: {
+          ru: "ОБЪЯВЛЕНИЕ: изменения в марте\n\nУважаемые читатели!\nВ марте в нашей библиотеке будет ремонт. Пожалуйста, внимательно прочитайте это объявление.\n\n• С 1 по 15 марта читальный зал на втором этаже будет закрыт. Брать и сдавать книги по-прежнему можно на первом этаже.\n• Можно взять до пяти книг на три недели. Нужен читательский билет. Если вы вернёте книгу с опозданием, придётся заплатить небольшой штраф за каждый день.\n• Пожалуйста, соблюдайте тишину во всех залах. Телефонные разговоры запрещены: звонить можно в холле.\n• Платить за компьютеры не нужно, но их нужно бронировать на информационной стойке.\n• Еда и напитки запрещены, кроме воды.\n\nСпасибо за понимание!\nГородская библиотека",
+          uz: "E’LON: martdagi o‘zgarishlar\n\nHurmatli kitobxonlar!\nKutubxonamiz mart oyida ta’mirlanadi. Iltimos, bu e’lonni diqqat bilan o‘qing.\n\n• 1–15 mart kunlari ikkinchi qavatdagi o‘quv zali yopiq bo‘ladi. Kitob olish va qaytarish birinchi qavatda avvalgidek davom etadi.\n• Uch haftaga beshtagacha kitob olishingiz mumkin. Kutubxona guvohnomasi talab qilinadi. Kitobni kech qaytarsangiz, har bir kun uchun kichik jarima to‘lashingiz kerak.\n• Iltimos, barcha xonalarda jimlikni saqlang. Telefonda gaplashish mumkin emas: qo‘ng‘iroqni zalda (holl) qilishingiz mumkin.\n• Kompyuterlardan foydalanish uchun pul to‘lash shart emas, lekin ularni ma’lumot stolida band qilishingiz kerak.\n• Suvdan tashqari ovqat va ichimliklarga ruxsat berilmaydi.\n\nTushunganingiz uchun rahmat!\nShahar kutubxonasi",
+        },
+        note: {
+          en: "is going to be repaired = workers will repair it. except water = but water is OK.",
+          ru: "is going to be repaired — будут ремонтировать. except water — кроме воды (воду можно).",
+          uz: "is going to be repaired — ta’mirlanadi. except water — suvdan tashqari (suv mumkin).",
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a2-rules-read-e10", kind: "mc",
+          instr: { en: "Read the library notice. Choose the correct answer.", ru: "Прочитайте объявление библиотеки. Выберите правильный ответ.", uz: "Kutubxona e’lonini o‘qing. To‘g‘ri javobni tanlang." },
+          prompt: "Why will the reading room be closed?",
+          options: ["Because the library is going to be repaired.", "Because there are no books.", "Because it is a holiday."], answer: 0,
+          hint: { en: "Read the first lines after Dear readers.", ru: "Прочитайте первые строки после Dear readers.", uz: "Dear readers dan keyingi birinchi qatorlarni o‘qing." },
+          why: { en: "Our library is going to be repaired in March.", ru: "Our library is going to be repaired in March — в марте ремонт.", uz: "Our library is going to be repaired in March — martda ta’mir." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a2-rules-read-e11", kind: "mc",
+          instr: { en: "Read the library notice. Choose the correct answer.", ru: "Прочитайте объявление библиотеки. Выберите правильный ответ.", uz: "Kutubxona e’lonini o‘qing. To‘g‘ri javobni tanlang." },
+          prompt: "How long can you keep a book?",
+          options: ["One week", "Three weeks", "Five weeks"], answer: 1,
+          wrong: { 2: { en: "Trap! Five is the number of books, not weeks.", ru: "Ловушка! Пять — это количество книг, а не недель.", uz: "Tuzoq! Besh — kitoblar soni, haftalar emas." } },
+          hint: { en: "Find borrow up to five books for…", ru: "Найдите borrow up to five books for…", uz: "borrow up to five books for… ni toping." },
+          why: { en: "You can borrow up to five books for three weeks.", ru: "Можно взять до пяти книг на три недели.", uz: "Beshtagacha kitobni uch haftaga olish mumkin." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a2-rules-read-e12", kind: "mc",
+          instr: { en: "Read the library notice. Choose the correct answer.", ru: "Прочитайте объявление библиотеки. Выберите правильный ответ.", uz: "Kutubxona e’lonini o‘qing. To‘g‘ri javobni tanlang." },
+          prompt: "What is true about the computers?",
+          options: ["They are free, but you must book them.", "They are not allowed in March.", "They are free, and you don't have to book them."], answer: 0,
+          wrong: { 2: { en: "They are free, but booking is necessary: you must book them.", ru: "Они бесплатные, но бронь обязательна: you must book them.", uz: "Ular bepul, lekin band qilish shart: you must book them." } },
+          hint: { en: "There are two parts: money and booking.", ru: "Здесь две части: деньги и бронирование.", uz: "Bu yerda ikki qism bor: pul va band qilish." },
+          why: { en: "You don't have to pay (free), but you must book them at the information desk.", ru: "Платить не нужно (бесплатно), но бронировать нужно на информационной стойке.", uz: "Pul to‘lash shart emas (bepul), lekin ma’lumot stolida band qilish kerak." },
+        },
+      },
+      {
+        t: "reading",
+        title: "Green Hall: notice for residents",
+        text: "Dear residents,\nPlease remember these rules of our student dormitory.\n\n• Guests are welcome, but they must leave the building by 10 pm. Guests are not allowed to stay overnight.\n• Quiet time is from 11 pm to 7 am. Please don't play loud music at this time.\n• You may use the kitchen from 7 am to 11 pm. You have to clean it after you cook.\n• The laundry room is open every day. You don't have to pay for the washing machines, but you have to bring your own washing powder.\n• Smoking is forbidden everywhere in the building.\n• If you lose your key, you must tell the manager immediately.\n\nThank you, and enjoy your stay!\nThe Manager",
+        tr: {
+          ru: "Уважаемые жильцы!\nПожалуйста, помните правила нашего студенческого общежития.\n\n• Гости могут приходить, но должны покинуть здание до 22:00. Гостям нельзя оставаться на ночь.\n• Время тишины — с 23:00 до 7:00. Пожалуйста, не включайте громкую музыку в это время.\n• Кухней можно пользоваться с 7:00 до 23:00. После готовки её нужно убрать.\n• Прачечная открыта каждый день. Платить за стиральные машины не нужно, но стиральный порошок нужно приносить свой.\n• Курение запрещено во всём здании.\n• Если вы потеряли ключ, нужно сразу сообщить управляющему.\n\nСпасибо, приятного проживания!\nУправляющий",
+          uz: "Hurmatli yashovchilar!\nIltimos, talabalar yotoqxonamizning qoidalarini yodda tuting.\n\n• Mehmonlar kelishi mumkin, lekin ular soat 22:00 gacha binoni tark etishi shart. Mehmonlarga tunab qolish mumkin emas.\n• Jimlik vaqti — 23:00 dan 7:00 gacha. Iltimos, bu vaqtda baland musiqa qo‘ymang.\n• Oshxonadan 7:00 dan 23:00 gacha foydalanishingiz mumkin. Ovqat pishirgandan keyin uni tozalashingiz kerak.\n• Kir yuvish xonasi har kuni ochiq. Kir yuvish mashinalari uchun pul to‘lash shart emas, lekin kir yuvish kukunini o‘zingiz olib kelishingiz kerak.\n• Binoning hamma joyida chekish man etiladi.\n• Kalitingizni yo‘qotsangiz, darhol boshqaruvchiga xabar berishingiz shart.\n\nRahmat, yaxshi yashang!\nBoshqaruvchi",
+        },
+        note: {
+          en: "stay overnight = sleep there until the morning. immediately = at once, very quickly.",
+          ru: "stay overnight — остаться на ночь. immediately — немедленно, сразу.",
+          uz: "stay overnight — tunab qolmoq. immediately — darhol, zudlik bilan.",
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a2-rules-read-e13", kind: "mc",
+          instr: { en: "Read the dormitory notice. Choose the correct answer.", ru: "Прочитайте объявление общежития. Выберите правильный ответ.", uz: "Yotoqxona e’lonini o‘qing. To‘g‘ri javobni tanlang." },
+          prompt: "Your cousin visits you. Can she stay in your room until midnight?",
+          options: ["Yes, guests can stay until midnight.", "No, guests must leave by 10 pm.", "Yes, if she is quiet."], answer: 1,
+          hint: { en: "Find the rule about guests.", ru: "Найдите правило о гостях.", uz: "Mehmonlar haqidagi qoidani toping." },
+          why: { en: "Guests must leave the building by 10 pm, and they are not allowed to stay overnight.", ru: "Гости должны уйти до 22:00 и не могут оставаться на ночь.", uz: "Mehmonlar 22:00 gacha chiqib ketishi shart va tunab qolishi mumkin emas." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a2-rules-read-e14", kind: "mc",
+          instr: { en: "Read the dormitory notice. Choose the correct answer.", ru: "Прочитайте объявление общежития. Выберите правильный ответ.", uz: "Yotoqxona e’lonini o‘qing. To‘g‘ri javobni tanlang." },
+          prompt: "What do residents have to do after cooking?",
+          options: ["Clean the kitchen", "Tell the manager", "Pay for the kitchen"], answer: 0,
+          hint: { en: "Find the rule about the kitchen.", ru: "Найдите правило о кухне.", uz: "Oshxona haqidagi qoidani toping." },
+          why: { en: "You have to clean it after you cook.", ru: "You have to clean it after you cook — после готовки нужно убрать кухню.", uz: "You have to clean it after you cook — ovqat pishirgandan keyin oshxonani tozalash kerak." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a2-rules-read-e15", kind: "fill",
+          instr: { en: "Write one word.", ru: "Впишите одно слово.", uz: "Bitta so‘z yozing." },
+          prompt: "The washing machines are free: residents don't ___ to pay for them.",
+          answer: ["have", "need"],
+          tr: { ru: "Стиральные машины бесплатные: жильцам не нужно за них платить.", uz: "Kir yuvish mashinalari bepul: yashovchilar ular uchun pul to‘lashi shart emas." },
+          hint: { en: "Not necessary = don't ___ to.", ru: "Не обязательно = don't ___ to.", uz: "Shart emas = don't ___ to." },
+          why: { en: "don't have to = not necessary: residents don't have to pay.", ru: "don't have to — не обязательно: residents don't have to pay.", uz: "don't have to — shart emas: residents don't have to pay." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a2-rules-read-e16", kind: "fix", instr: FIX,
+          sentence: "Residents must cleans the kitchen after they cook.", at: 2, answer: ["clean"],
+          hint: { en: "Check the verb after must.", ru: "Проверьте глагол после must.", uz: "must dan keyingi fe’lni tekshiring." },
+          why: { en: "must + base verb: Residents must clean the kitchen.", ru: "must + начальная форма: Residents must clean the kitchen.", uz: "must + boshlang‘ich shakl: Residents must clean the kitchen." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a2-rules-read-e17", kind: "fix", instr: FIX,
+          sentence: "Food are not allowed in the reading room.", at: 1, answer: ["is"],
+          hint: { en: "Is food countable?", ru: "Food — исчисляемое?", uz: "Food sanaladimi?" },
+          why: { en: "food is uncountable, so it takes is: Food is not allowed.", ru: "food — неисчисляемое, поэтому is: Food is not allowed.", uz: "food sanalmaydi, shuning uchun is: Food is not allowed." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a2-rules-read-e18", kind: "order", instr: ORDER_Q,
+          words: ["What", "time", "does", "the", "gym", "close?"], extra: ["do"],
+          tr: { ru: "Во сколько закрывается спортзал?", uz: "Sport zali soat nechada yopiladi?" },
+          hint: { en: "What time + does + the gym + verb? One word is extra.", ru: "What time + does + the gym + глагол? Одно слово лишнее.", uz: "What time + does + the gym + fe’l? Bitta so‘z ortiqcha." },
+          why: { en: "What time does the gym close? The gym = it, so does, not do.", ru: "What time does the gym close? The gym = it, поэтому does, а не do.", uz: "What time does the gym close? The gym = it, shuning uchun do emas, does." },
+        },
+      },
+      {
+        t: "speak", mode: "role",
+        prompt: {
+          en: "Role-play: you want to join a gym. You are Aziz. Read Aziz's lines aloud and ask about the rules. Listen to the receptionist's answers.",
+          ru: "Ролевая игра: вы хотите записаться в спортзал. Вы — Азиз. Прочитайте его реплики вслух и спросите о правилах. Послушайте ответы администратора.",
+          uz: "Rolli o‘yin: siz sport zaliga yozilmoqchisiz. Siz Azizsiz. Uning gaplarini ovoz chiqarib o‘qing va qoidalar haqida so‘rang. Administrator javoblarini tinglang.",
+        },
+        lines: [
+          { who: "Aziz", voice: "m", text: "Hello! I'd like to join the gym. What are the rules?", tr: { ru: "Здравствуйте! Я хочу записаться в спортзал. Какие у вас правила?", uz: "Assalomu alaykum! Sport zaliga yozilmoqchiman. Qoidalaringiz qanday?" } },
+          { who: "Receptionist", voice: "f", text: "You have to show your card every time, and you must bring a towel.", tr: { ru: "Каждый раз нужно показывать карту и обязательно приносить полотенце.", uz: "Har safar kartangizni ko‘rsatishingiz va albatta sochiq olib kelishingiz kerak." } },
+          { who: "Aziz", voice: "m", text: "Do I have to book a trainer?", tr: { ru: "Мне нужно записываться к тренеру?", uz: "Murabbiyga yozilishim shartmi?" } },
+          { who: "Receptionist", voice: "f", text: "No, you don't have to. But you can if you want.", tr: { ru: "Нет, не обязательно. Но можно, если хотите.", uz: "Yo‘q, shart emas. Lekin xohlasangiz, mumkin." } },
+          { who: "Aziz", voice: "m", text: "Can I bring my little brother? He's twelve.", tr: { ru: "Можно привести младшего брата? Ему двенадцать.", uz: "Ukamni olib kelsam bo‘ladimi? U o‘n ikki yoshda." } },
+          { who: "Receptionist", voice: "f", text: "Yes, but he mustn't use the gym alone. He has to stay with you.", tr: { ru: "Да, но ему нельзя заниматься одному. Он должен быть с вами.", uz: "Ha, lekin u zaldan yolg‘iz foydalanishi mumkin emas. U siz bilan birga bo‘lishi kerak." } },
+        ],
+      },
+      {
+        t: "write", min: 60,
+        prompt: {
+          en: "Write a notice with 6–8 rules for a place you know: your classroom, your home, a sports club or a computer room. Use different forms: must, have to, mustn't, Please…, No + -ing, … is not allowed, you can / may, you don't have to.",
+          ru: "Напишите объявление с 6–8 правилами для знакомого вам места: класса, дома, спортивного клуба или компьютерного класса. Используйте разные формы: must, have to, mustn't, Please…, No + -ing, … is not allowed, you can / may, you don't have to.",
+          uz: "O‘zingiz biladigan joy uchun 6–8 ta qoidali e’lon yozing: sinfingiz, uyingiz, sport klubi yoki kompyuter xonasi. Turli shakllardan foydalaning: must, have to, mustn't, Please…, No + -ing, … is not allowed, you can / may, you don't have to.",
+        },
+        tips: [
+          { en: "Start with a title: Computer room: rules for students.", ru: "Начните с заголовка: Computer room: rules for students.", uz: "Sarlavhadan boshlang: Computer room: rules for students." },
+          { en: "Mix obligation, prohibition, permission and 'not necessary'.", ru: "Смешайте обязанность, запрет, разрешение и «не обязательно».", uz: "Majburiyat, taqiq, ruxsat va «shart emas» ni aralashtiring." },
+          { en: "Keep sentences short and clear, like a real notice.", ru: "Пишите коротко и ясно, как в настоящем объявлении.", uz: "Haqiqiy e’londagi kabi qisqa va aniq yozing." },
+        ],
+        model: "Computer room: rules for students. The room is open from 2 pm to 6 pm. You must write your name in the book at the door. Please switch off the computer when you finish. No eating or drinking near the computers. Games are not allowed. You mustn't change the settings. You can print five pages a day, and you don't have to pay for them. You may use headphones, but please bring your own.",
+        modelTr: {
+          ru: "Компьютерный класс: правила для учеников. Класс открыт с 14:00 до 18:00. Нужно записать своё имя в журнал у двери. Пожалуйста, выключайте компьютер, когда закончите. Не есть и не пить рядом с компьютерами. Игры запрещены. Нельзя менять настройки. Можно распечатать пять страниц в день, и платить за них не нужно. Можно пользоваться наушниками, но, пожалуйста, приносите свои.",
+          uz: "Kompyuter xonasi: o‘quvchilar uchun qoidalar. Xona 14:00 dan 18:00 gacha ochiq. Eshik oldidagi daftarga ismingizni yozishingiz shart. Iltimos, ishni tugatgach kompyuterni o‘chiring. Kompyuterlar yonida ovqatlanish va ichish mumkin emas. O‘yinlar taqiqlangan. Sozlamalarni o‘zgartirish mumkin emas. Kuniga besh sahifa chop etishingiz mumkin va buning uchun pul to‘lash shart emas. Quloqchindan foydalanishingiz mumkin, lekin iltimos, o‘zingiznikini olib keling.",
+        },
+      },
+    ],
+    quiz: [
+      {
+        id: "a2-rules-read-q1", kind: "mc", instr: CHOOSE,
+        prompt: "A sign says: NO PARKING. What does it mean?",
+        options: ["You mustn't park here.", "You don't have to park here.", "You can park here for free."], answer: 0,
+        hint: { en: "No + -ing = not allowed.", ru: "No + -ing = запрещено.", uz: "No + -ing = taqiqlangan." },
+        why: { en: "NO PARKING = parking is not allowed = you mustn't park here.", ru: "NO PARKING — парковка запрещена: you mustn't park here.", uz: "NO PARKING — mashina qo‘yish taqiqlangan: you mustn't park here." },
+      },
+      {
+        id: "a2-rules-read-q2", kind: "mc", instr: CHOOSE,
+        prompt: "A café notice says: \"You don't have to book a table.\" What does it mean?",
+        options: ["Booking is not allowed.", "Booking is not necessary.", "You must book a table."], answer: 1,
+        hint: { en: "don't have to ≠ mustn't.", ru: "don't have to ≠ mustn't.", uz: "don't have to ≠ mustn't." },
+        why: { en: "don't have to = not necessary. You can just come in.", ru: "don't have to — не обязательно. Можно просто прийти.", uz: "don't have to — shart emas. Shunchaki kelaverish mumkin." },
+      },
+      {
+        id: "a2-rules-read-q3", kind: "mc", instr: CHOOSE,
+        prompt: "\"Students may use the library after lessons.\" This rule gives…",
+        options: ["permission", "a prohibition", "an obligation"], answer: 0,
+        hint: { en: "What does may mean in a rule?", ru: "Что значит may в правиле?", uz: "Qoidada may nimani bildiradi?" },
+        why: { en: "may in a rule = you are allowed to: it is a permission.", ru: "may в правиле — «разрешается»: это разрешение.", uz: "Qoidada may — «ruxsat etiladi»: bu ruxsat." },
+      },
+      {
+        id: "a2-rules-read-q4", kind: "fill",
+        instr: { en: "Write one word.", ru: "Впишите одно слово.", uz: "Bitta so‘z yozing." },
+        prompt: "Mobile phones must be switched ___ during the exam.",
+        answer: ["off"],
+        tr: { ru: "Во время экзамена мобильные телефоны должны быть выключены.", uz: "Imtihon paytida mobil telefonlar o‘chirilgan bo‘lishi shart." },
+        hint: { en: "The opposite of switch on.", ru: "Противоположность switch on.", uz: "switch on ning teskarisi." },
+        why: { en: "switch off = stop a machine: phones must be switched off.", ru: "switch off — выключить: phones must be switched off.", uz: "switch off — o‘chirmoq: phones must be switched off." },
+      },
+      {
+        id: "a2-rules-read-q5", kind: "multi",
+        instr: { en: "Choose all the notices that mean 'it is not allowed'.", ru: "Выберите все объявления со значением «запрещено».", uz: "«Taqiqlangan» ma’nosidagi barcha e’lonlarni tanlang." },
+        prompt: "Which notices are prohibitions?",
+        options: ["No eating.", "Dogs are not permitted.", "Entry is free.", "Smoking is forbidden.", "Please take a leaflet."],
+        answer: [0, 1, 3],
+        hint: { en: "Look for No + -ing, not permitted and forbidden.", ru: "Ищите No + -ing, not permitted и forbidden.", uz: "No + -ing, not permitted va forbidden ni qidiring." },
+        why: { en: "No eating, not permitted and forbidden are prohibitions. Entry is free and Please take a leaflet are not.", ru: "No eating, not permitted и forbidden — запреты. Entry is free и Please take a leaflet — нет.", uz: "No eating, not permitted va forbidden — taqiqlar. Entry is free va Please take a leaflet — taqiq emas." },
+      },
+    ],
+  },
 ];
