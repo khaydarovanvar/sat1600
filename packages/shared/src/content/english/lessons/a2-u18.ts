@@ -390,4 +390,365 @@ export const LESSONS: ELesson[] = [
       },
     ],
   },
+  {
+    id: "a2-invite-write", level: "a2", unit: "a2-u18", title: "Writing: an invitation",
+    mins: 25, skills: ["writing", "reading", "vocabulary"],
+    goal: {
+      en: "You will be able to write an informal invitation with all the important details, and reply to one: accept, refuse politely with a reason, or suggest another time.",
+      ru: "Вы научитесь писать неформальное приглашение со всеми важными деталями и отвечать на него: принимать, вежливо отказываться с объяснением причины или предлагать другое время.",
+      uz: "Siz barcha muhim tafsilotlari bor norasmiy taklifnoma yozishni va unga javob berishni o‘rganasiz: taklifni qabul qilish, sababini aytib muloyim rad etish yoki boshqa vaqtni taklif qilish.",
+    },
+    blocks: [
+      {
+        t: "explain",
+        head: { en: "How to write an invitation", ru: "Как написать приглашение", uz: "Taklifnoma qanday yoziladi" },
+        body: {
+          en: "A good invitation answers the reader's questions before they ask them: What is it? Why? When? Where? What do I bring? When must I reply? Write it in short paragraphs. Use the present continuous for your plan (I'm having a party…), would like / would love for the invitation, and Can you let me know by…? at the end. Don't write only “Come to my party on Saturday!”: without a time and address, your friends can't come.",
+          ru: "Хорошее приглашение отвечает на вопросы читателя ещё до того, как он их задаст: Что это? По какому поводу? Когда? Где? Что принести? До какого дня ответить? Пишите короткими абзацами. Для своего плана используйте Present Continuous (I'm having a party…), для самого приглашения — would like / would love, а в конце — Can you let me know by…? Не пишите только «Come to my party on Saturday!»: без времени и адреса друзья не смогут прийти.",
+          uz: "Yaxshi taklifnoma o‘quvchining savollariga u so‘ramasdan oldin javob beradi: Bu nima? Nima munosabat bilan? Qachon? Qayerda? Nima olib kelish kerak? Qachongacha javob berish kerak? Qisqa xatboshilar bilan yozing. Rejangiz uchun Present Continuous (I'm having a party…), taklifning o‘zi uchun would like / would love, oxirida esa Can you let me know by…? ishlating. Faqat «Come to my party on Saturday!» deb yozmang: vaqt va manzil bo‘lmasa, do‘stlaringiz kela olmaydi.",
+        },
+        rules: [
+          { en: "1. Greeting + news: Hi everyone! I've got some good news… 2. The event: I'm having a party to celebrate… I'd love you to come.", ru: "1. Приветствие + новость: Hi everyone! I've got some good news… 2. Событие: I'm having a party to celebrate… I'd love you to come.", uz: "1. Salom + yangilik: Hi everyone! I've got some good news… 2. Tadbir: I'm having a party to celebrate… I'd love you to come." },
+          { en: "3. Details: It starts at… · The address is… · Please bring… / You don't need to bring…", ru: "3. Детали: It starts at… · The address is… · Please bring… / You don't need to bring…", uz: "3. Tafsilotlar: It starts at… · The address is… · Please bring… / You don't need to bring…" },
+          { en: "4. Ask for a reply: Can you let me know by Wednesday? 5. End: Hope to see you there! / See you soon!", ru: "4. Попросите ответить: Can you let me know by Wednesday? 5. Конец: Hope to see you there! / See you soon!", uz: "4. Javob so‘rang: Can you let me know by Wednesday? 5. Yakun: Hope to see you there! / See you soon!" },
+          { en: "Would you like + to + verb: Would you like to come? (not Would you like come?) · I'd love you to come.", ru: "Would you like + to + глагол: Would you like to come? (не Would you like come?) · I'd love you to come — я буду очень рад, если ты придёшь.", uz: "Would you like + to + fe’l: Would you like to come? (Would you like come? emas) · I'd love you to come — kelsang juda xursand bo‘laman." },
+        ],
+        pattern: "news → event → when / where → bring? → Can you let me know by…? → Hope to see you!",
+      },
+      {
+        t: "explain",
+        head: { en: "Replying: yes, no, or another time", ru: "Ответ: да, нет или другое время", uz: "Javob: ha, yo‘q yoki boshqa vaqt" },
+        body: {
+          en: "Always start with thanks: Thanks for inviting me! / Thank you for the invitation. To accept, say I'd love to come and offer help: Can I bring anything? To refuse politely, never write only No or I don't want to. Say sorry, give a reason with because, and show that you are sad to miss it. Then you can suggest another time: How about Friday instead? / Are you free next week?",
+          ru: "Всегда начинайте с благодарности: Thanks for inviting me! / Thank you for the invitation. Чтобы согласиться, скажите I'd love to come и предложите помощь: Can I bring anything? Чтобы вежливо отказаться, никогда не пишите просто No или I don't want to. Извинитесь, назовите причину с because и покажите, что вам жаль пропускать. Потом можно предложить другое время: How about Friday instead? / Are you free next week?",
+          uz: "Har doim minnatdorchilik bilan boshlang: Thanks for inviting me! / Thank you for the invitation. Rozilik bildirish uchun I'd love to come deng va yordam taklif qiling: Can I bring anything? Muloyim rad etish uchun hech qachon faqat No yoki I don't want to deb yozmang. Uzr so‘rang, because bilan sababini ayting va o‘tkazib yuborayotganingizdan afsuslanayotganingizni ko‘rsating. Keyin boshqa vaqtni taklif qilishingiz mumkin: How about Friday instead? / Are you free next week?",
+        },
+        rules: [
+          { en: "Accept: Thanks for inviting me! I'd love to come. Can I bring anything? See you on Saturday!", ru: "Согласие: Thanks for inviting me! I'd love to come. Can I bring anything? See you on Saturday!", uz: "Rozilik: Thanks for inviting me! I'd love to come. Can I bring anything? See you on Saturday!" },
+          { en: "Refuse: I'm really sorry, but I can't come because… · Unfortunately, I'm busy that day. · What a shame!", ru: "Отказ: I'm really sorry, but I can't come because… · Unfortunately, I'm busy that day. · What a shame! (как жаль!)", uz: "Rad etish: I'm really sorry, but I can't come because… · Unfortunately, I'm busy that day. · What a shame! (qanday afsus!)" },
+          { en: "Another time: How about + -ing / day: How about meeting on Sunday? · Are you free on…? · Could we meet another day?", ru: "Другое время: How about + -ing / день: How about meeting on Sunday? · Are you free on…? · Could we meet another day?", uz: "Boshqa vaqt: How about + -ing / kun: How about meeting on Sunday? · Are you free on…? · Could we meet another day?" },
+          { en: "thanks for + -ing: Thanks for inviting me (not for invite) · look forward to + -ing: I'm looking forward to seeing you.", ru: "thanks for + -ing: Thanks for inviting me (не for invite) · look forward to + -ing: I'm looking forward to seeing you.", uz: "thanks for + -ing: Thanks for inviting me (for invite emas) · look forward to + -ing: I'm looking forward to seeing you." },
+        ],
+        pattern: "Thanks for inviting me! → I'd love to come / I'm sorry, but I can't… because… → How about…?",
+      },
+      {
+        t: "examples",
+        items: [
+          { en: "I'm having a small party on Saturday, and I'd love you to come.", tr: { ru: "Я устраиваю небольшую вечеринку в субботу и буду очень рада, если ты придёшь.", uz: "Shanba kuni kichik bazm qilyapman va kelsang juda xursand bo‘laman." }, hl: "I'd love you to come", note: { en: "I'm having… = a fixed plan (present continuous for the future).", ru: "I'm having… — решённый план (Present Continuous о будущем).", uz: "I'm having… — aniq reja (kelasi zamon ma’nosida Present Continuous)." } },
+          { en: "Would you like to come to my birthday dinner?", tr: { ru: "Хочешь прийти на мой праздничный ужин?", uz: "Tug‘ilgan kunimdagi kechki ovqatga kelishni xohlaysanmi?" }, hl: "Would you like to come" },
+          { en: "The party starts at six and finishes at about ten.", tr: { ru: "Вечеринка начинается в шесть и заканчивается около десяти.", uz: "Bazm oltida boshlanib, taxminan o‘nda tugaydi." }, hl: "starts at six" },
+          { en: "You don't need to bring any food, but you can bring some music.", tr: { ru: "Еду приносить не нужно, но можно принести музыку.", uz: "Ovqat olib kelish shart emas, lekin musiqa olib kelishing mumkin." }, hl: "don't need to bring" },
+          { en: "Can you let me know by Wednesday?", tr: { ru: "Можешь сообщить мне до среды?", uz: "Chorshanbagacha menga xabar bera olasanmi?" }, hl: "let me know", note: { en: "let me know = tell me; by Wednesday = not later than Wednesday.", ru: "let me know = сообщи мне; by Wednesday = не позже среды.", uz: "let me know = menga xabar ber; by Wednesday = chorshanbadan kechikmay." } },
+          { en: "Thanks for inviting me! I'd love to come.", tr: { ru: "Спасибо за приглашение! С удовольствием приду.", uz: "Taklif qilganing uchun rahmat! Albatta kelaman." }, hl: "I'd love to come" },
+          { en: "Can I bring anything? I can make a salad.", tr: { ru: "Принести что-нибудь? Я могу сделать салат.", uz: "Biror narsa olib kelaymi? Salat qilishim mumkin." }, hl: "Can I bring anything" },
+          { en: "Unfortunately, I can't come because my cousin is getting married that day.", tr: { ru: "К сожалению, я не смогу прийти, потому что в этот день женится мой двоюродный брат.", uz: "Afsuski, kela olmayman, chunki o‘sha kuni amakimning o‘g‘li uylanyapti." }, hl: "Unfortunately, I can't come because" },
+          { en: "I'm really sorry to miss it!", tr: { ru: "Мне очень жаль, что я это пропущу!", uz: "Buni o‘tkazib yuborayotganimdan juda afsusdaman!" }, hl: "sorry to miss it" },
+          { en: "How about having dinner together next Friday instead?", tr: { ru: "Может, лучше поужинаем вместе в следующую пятницу?", uz: "Uning o‘rniga keyingi juma birga kechki ovqat qilsak-chi?" }, hl: "How about having", note: { en: "How about + -ing, not How about to have.", ru: "How about + -ing, а не How about to have.", uz: "How about + -ing, How about to have emas." } },
+          { en: "I'm looking forward to seeing your new flat.", tr: { ru: "С нетерпением жду, когда увижу твою новую квартиру.", uz: "Yangi kvartirangni ko‘rishni intiqlik bilan kutyapman." }, hl: "looking forward to seeing" },
+        ],
+      },
+      {
+        t: "vocab",
+        words: [
+          { w: "invite", ipa: "/ɪnˈvaɪt/", pos: "verb", def: { en: "to ask someone to come to a party, a meal or an event", ru: "попросить кого-то прийти на праздник, ужин или мероприятие", uz: "kimnidir bazm, ovqat yoki tadbirga kelishga chaqirmoq" }, tr: { ru: "приглашать", uz: "taklif qilmoq" }, ex: "I invited all my classmates.", exTr: { ru: "Я пригласил всех одноклассников.", uz: "Barcha sinfdoshlarimni taklif qildim." } },
+          { w: "invitation", ipa: "/ˌɪn.vɪˈteɪ.ʃən/", pos: "noun", def: { en: "a message or card that invites someone", ru: "сообщение или открытка с приглашением", uz: "kimnidir taklif qiladigan xabar yoki karta" }, tr: { ru: "приглашение", uz: "taklif, taklifnoma" }, ex: "Thank you for the invitation.", exTr: { ru: "Спасибо за приглашение.", uz: "Taklif uchun rahmat." } },
+          { w: "accept", ipa: "/əkˈsept/", pos: "verb", def: { en: "to say yes to an invitation or offer", ru: "сказать «да» на приглашение или предложение", uz: "taklifga «ha» demoq" }, tr: { ru: "принимать", uz: "qabul qilmoq" }, ex: "She accepted the invitation at once.", exTr: { ru: "Она сразу приняла приглашение.", uz: "U taklifni darhol qabul qildi." } },
+          { w: "refuse", ipa: "/rɪˈfjuːz/", pos: "verb", def: { en: "to say no to an invitation or offer", ru: "сказать «нет» на приглашение или предложение", uz: "taklifga «yo‘q» demoq" }, tr: { ru: "отказываться", uz: "rad etmoq" }, ex: "It's hard to refuse an invitation from your boss.", exTr: { ru: "Трудно отказаться от приглашения начальника.", uz: "Boshliqning taklifini rad etish qiyin." } },
+          { w: "reply", ipa: "/rɪˈplaɪ/", pos: "verb / noun", def: { en: "to answer a message or letter; an answer", ru: "ответить на сообщение или письмо; ответ", uz: "xabar yoki xatga javob bermoq; javob" }, tr: { ru: "отвечать; ответ", uz: "javob bermoq; javob" }, ex: "Please reply by Friday.", exTr: { ru: "Пожалуйста, ответь до пятницы.", uz: "Iltimos, jumagacha javob ber." } },
+          { w: "celebrate", ipa: "/ˈsel.ə.breɪt/", pos: "verb", def: { en: "to do something special because of a happy event", ru: "отмечать радостное событие чем-то особенным", uz: "quvonchli voqea munosabati bilan maxsus biror narsa qilmoq" }, tr: { ru: "праздновать", uz: "nishonlamoq" }, ex: "We're celebrating my sister's new job.", exTr: { ru: "Мы празднуем новую работу сестры.", uz: "Opamning yangi ishini nishonlayapmiz." } },
+          { w: "housewarming", ipa: "/ˈhaʊsˌwɔː.mɪŋ/", pos: "noun", def: { en: "a party when you move into a new home", ru: "праздник по случаю переезда в новый дом", uz: "yangi uyga ko‘chib o‘tish munosabati bilan bazm" }, tr: { ru: "новоселье", uz: "yangi uy to‘yi" }, ex: "They're having a housewarming on Sunday.", exTr: { ru: "У них новоселье в воскресенье.", uz: "Ularda yakshanba kuni yangi uy to‘yi bor." } },
+          { w: "let someone know", ipa: "/ˌlet ˈsʌm.wʌn ˈnəʊ/", pos: "phrase", def: { en: "to tell someone information they need", ru: "сообщить кому-то нужную информацию", uz: "kimgadir kerakli ma’lumotni aytmoq" }, tr: { ru: "сообщить", uz: "xabar bermoq" }, ex: "Let me know if you're free.", exTr: { ru: "Дай мне знать, если будешь свободен.", uz: "Bo‘sh bo‘lsang, menga xabar ber." } },
+          { w: "unfortunately", ipa: "/ʌnˈfɔː.tʃən.ət.li/", pos: "adverb", def: { en: "used before bad news, when you are sorry about something", ru: "говорят перед плохой новостью, когда о чём-то жалеют", uz: "yomon xabardan oldin, biror narsadan afsuslanganda ishlatiladi" }, tr: { ru: "к сожалению", uz: "afsuski" }, ex: "Unfortunately, the concert was cancelled.", exTr: { ru: "К сожалению, концерт отменили.", uz: "Afsuski, konsert bekor qilindi." } },
+          { w: "look forward to", ipa: "/lʊk ˈfɔː.wəd tuː/", pos: "phrase", def: { en: "to feel happy about something that will happen; after it use a noun or -ing", ru: "радостно ждать чего-то; после него — существительное или -ing", uz: "bo‘ladigan narsani xursandchilik bilan kutmoq; undan keyin ot yoki -ing keladi" }, tr: { ru: "с нетерпением ждать", uz: "intiqlik bilan kutmoq" }, ex: "I'm looking forward to the holidays.", exTr: { ru: "Я с нетерпением жду каникул.", uz: "Ta’tilni intiqlik bilan kutyapman." } },
+          { w: "free", ipa: "/friː/", pos: "adjective", def: { en: "not busy; with no plans at that time", ru: "не занят, без планов на это время", uz: "band emas, o‘sha vaqtga rejasi yo‘q" }, tr: { ru: "свободен", uz: "bo‘sh" }, ex: "Are you free on Sunday afternoon?", exTr: { ru: "Ты свободен в воскресенье днём?", uz: "Yakshanba kuni tushdan keyin bo‘shmisan?" } },
+          { w: "What a shame!", ipa: "/ˌwɒt ə ˈʃeɪm/", pos: "phrase", def: { en: "you say it when you are sorry about something", ru: "так говорят, когда о чём-то жалеют", uz: "biror narsadan afsuslanganda aytiladi" }, tr: { ru: "Как жаль!", uz: "Qanday afsus!" }, ex: "You can't come? What a shame!", exTr: { ru: "Ты не сможешь прийти? Как жаль!", uz: "Kela olmaysanmi? Qanday afsus!" } },
+        ],
+      },
+      {
+        t: "reading",
+        title: "Sara's invitation",
+        text: "Hi everyone,\n\nI hope you're all well! I've got some good news: I passed my driving test last week, and I've finally moved into my new flat. So I'm having a small housewarming party on Saturday 14 June, and I'd love you all to come.\n\nThe party starts at six o'clock and finishes at about ten. My new address is 25 Mustaqillik Street, flat 7, on the third floor. There's a bus stop right outside the building. I'm going to cook plov, and Anna is bringing a cake, so you don't need to bring any food. But you can bring some music if you like!\n\nCan you let me know by Wednesday if you can come? Then I'll know how much rice to buy!\n\nHope to see you there,\nSara",
+        tr: {
+          ru: "Привет всем! Надеюсь, у вас всё хорошо! У меня хорошие новости: на прошлой неделе я сдала на права и наконец переехала в новую квартиру. Поэтому в субботу, 14 июня, я устраиваю небольшое новоселье и буду очень рада видеть вас всех. Вечеринка начинается в шесть и заканчивается около десяти. Мой новый адрес: улица Мустакиллик, 25, квартира 7, третий этаж. Прямо у дома есть автобусная остановка. Я приготовлю плов, а Анна принесёт торт, так что еду приносить не нужно. Но можете принести музыку, если хотите! Можете сообщить мне до среды, придёте ли вы? Тогда я буду знать, сколько риса покупать! Надеюсь увидеть вас, Сара.",
+          uz: "Hammaga salom! Umid qilamanki, hammangiz yaxshisiz! Yaxshi yangiligim bor: o‘tgan hafta haydovchilik imtihonidan o‘tdim va nihoyat yangi kvartiramga ko‘chib o‘tdim. Shuning uchun 14-iyun, shanba kuni kichik yangi uy to‘yi qilyapman va hammangiz kelsangiz juda xursand bo‘laman. Bazm soat oltida boshlanib, taxminan o‘nda tugaydi. Yangi manzilim: Mustaqillik ko‘chasi, 25-uy, 7-xonadon, uchinchi qavat. Binoning ro‘parasida avtobus bekati bor. Men palov pishiraman, Anna esa tort olib keladi, shuning uchun ovqat olib kelish shart emas. Lekin xohlasangiz, musiqa olib kelishingiz mumkin! Kela olasizmi yo‘qmi, chorshanbagacha menga xabar bera olasizmi? Shunda qancha guruch olishni bilaman! Sizlarni ko‘rishga umid qilaman, Sara.",
+        },
+        note: {
+          en: "Look at the order: news → event → time and place → what to bring → ask for a reply → friendly ending.",
+          ru: "Обратите внимание на порядок: новость → событие → время и место → что принести → просьба ответить → дружеское завершение.",
+          uz: "Tartibga e’tibor bering: yangilik → tadbir → vaqt va joy → nima olib kelish → javob so‘rash → do‘stona yakun.",
+        },
+      },
+      {
+        t: "reading",
+        title: "Two replies",
+        text: "Hi Sara,\nCongratulations on your new flat and on passing your driving test! Thanks for inviting me. I'd love to come. Can I bring anything? I can make a salad or bring some juice. See you on Saturday!\nMadina\n\nDear Sara,\nThank you so much for the invitation. Unfortunately, I can't come on Saturday because my cousin is getting married in Bukhara that weekend, and the whole family is going. I'm really sorry to miss your party! Are you free the following Friday? How about having dinner together? Then you can show me your new flat and tell me all about your driving test.\nBest wishes,\nTimur",
+        tr: {
+          ru: "Привет, Сара! Поздравляю с новой квартирой и со сдачей экзамена на права! Спасибо за приглашение. С удовольствием приду. Принести что-нибудь? Могу сделать салат или принести сок. Увидимся в субботу! Мадина. — Дорогая Сара! Большое спасибо за приглашение. К сожалению, я не смогу прийти в субботу, потому что в эти выходные в Бухаре женится мой двоюродный брат, и едет вся семья. Мне очень жаль пропускать твою вечеринку! Ты свободна в следующую пятницу? Может, поужинаем вместе? Тогда ты покажешь мне свою новую квартиру и расскажешь всё про экзамен. С наилучшими пожеланиями, Тимур.",
+          uz: "Salom, Sara! Yangi kvartirang va haydovchilik imtihonidan o‘tganing bilan tabriklayman! Taklif qilganing uchun rahmat. Albatta kelaman. Biror narsa olib kelaymi? Salat qilishim yoki sharbat olib kelishim mumkin. Shanba kuni ko‘rishamiz! Madina. — Hurmatli Sara! Taklifing uchun katta rahmat. Afsuski, shanba kuni kela olmayman, chunki o‘sha dam olish kunlari Buxoroda amakimning o‘g‘li uylanyapti va butun oila boryapti. Bazmingni o‘tkazib yuborayotganimdan juda afsusdaman! Keyingi juma bo‘shmisan? Birga kechki ovqat qilsak-chi? Shunda menga yangi kvartirangni ko‘rsatib, imtihoning haqida hammasini gapirib berasan. Eng yaxshi tilaklar bilan, Temur.",
+        },
+      },
+      {
+        t: "mistakes",
+        items: [
+          {
+            wrong: "Would you like come to my party?", right: "Would you like to come to my party?",
+            why: { en: "would like + to + verb.", ru: "would like + to + глагол.", uz: "would like + to + fe’l." },
+          },
+          {
+            wrong: "Thanks for invite me!", right: "Thanks for inviting me!",
+            why: { en: "After for use verb + -ing.", ru: "После for глагол идёт с -ing.", uz: "for dan keyin fe’l -ing bilan keladi." },
+          },
+          {
+            wrong: "I'm looking forward to see you.", right: "I'm looking forward to seeing you.",
+            why: { en: "In look forward to, to is a preposition, so use -ing.", ru: "В look forward to слово to — предлог, поэтому дальше -ing.", uz: "look forward to da to — predlog, shuning uchun -ing keladi." },
+          },
+          {
+            wrong: "No, I don't want. I am busy.", right: "I'm really sorry, but I can't come because I'm busy that day.",
+            why: { en: "A short No sounds rude in English. Say sorry and give a reason.", ru: "Короткое No по-английски звучит грубо. Извинитесь и назовите причину.", uz: "Qisqa No ingliz tilida qo‘pol eshitiladi. Uzr so‘rang va sababini ayting." },
+          },
+          {
+            wrong: "How about to meet on Sunday?", right: "How about meeting on Sunday?",
+            why: { en: "How about + -ing or a noun: How about Sunday?", ru: "How about + -ing или существительное: How about Sunday?", uz: "How about + -ing yoki ot: How about Sunday?" },
+          },
+          {
+            wrong: "The party is in Saturday at 6.", right: "The party is on Saturday at 6.",
+            why: { en: "on + day, at + time.", ru: "on + день недели, at + время.", uz: "on + hafta kuni, at + vaqt." },
+          },
+        ],
+      },
+      {
+        t: "ex", ex: {
+          id: "a2-invite-write-e1", kind: "mc", instr: READ_Q,
+          prompt: "Why is Sara having a party?",
+          options: ["She has moved into a new flat.", "It's her birthday.", "She is getting married."], answer: 0,
+          hint: { en: "Look at her good news in the first paragraph.", ru: "Найдите её хорошую новость в первом абзаце.", uz: "Birinchi xatboshidagi yaxshi yangilikni toping." },
+          why: { en: "I've finally moved into my new flat. So I'm having a housewarming party.", ru: "Она переехала в новую квартиру, поэтому устраивает новоселье.", uz: "U yangi kvartiraga ko‘chib o‘tgan, shuning uchun yangi uy to‘yi qilyapti." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a2-invite-write-e2", kind: "mc", instr: READ_Q,
+          prompt: "What can the guests bring?",
+          options: ["some music", "plov", "a cake"], answer: 0,
+          wrong: {
+            1: { en: "Sara is going to cook the plov herself.", ru: "Плов Сара приготовит сама.", uz: "Palovni Saraning o‘zi pishiradi." },
+            2: { en: "Anna is bringing the cake.", ru: "Торт приносит Анна.", uz: "Tortni Anna olib keladi." },
+          },
+          hint: { en: "Find you can bring.", ru: "Найдите you can bring.", uz: "you can bring ni toping." },
+          why: { en: "You don't need to bring any food. But you can bring some music.", ru: "Еду приносить не нужно, но можно принести музыку.", uz: "Ovqat olib kelish shart emas, lekin musiqa olib kelish mumkin." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a2-invite-write-e3", kind: "fill", instr: READ_FILL,
+          prompt: "Guests must reply by ___.",
+          answer: ["Wednesday"],
+          tr: { ru: "Гости должны ответить до …", uz: "Mehmonlar … gacha javob berishlari kerak." },
+          hint: { en: "Find let me know by…", ru: "Найдите let me know by…", uz: "let me know by… ni toping." },
+          why: { en: "Can you let me know by Wednesday?", ru: "Can you let me know by Wednesday? — до среды.", uz: "Can you let me know by Wednesday? — chorshanbagacha." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a2-invite-write-e4", kind: "multi", instr: { en: "Choose all the true sentences about Timur's reply.", ru: "Выберите все верные утверждения об ответе Тимура.", uz: "Temurning javobi haqidagi barcha to‘g‘ri gaplarni tanlang." },
+          prompt: "Timur…",
+          options: ["thanks Sara for the invitation.", "gives a reason why he can't come.", "suggests another day.", "says he doesn't like parties."], answer: [0, 1, 2],
+          hint: { en: "A polite refusal has three or four parts.", ru: "У вежливого отказа три-четыре части.", uz: "Muloyim rad etish uch-to‘rt qismdan iborat." },
+          why: { en: "Thank you so much… / because my cousin is getting married… / Are you free the following Friday? He never says he doesn't like parties.", ru: "Спасибо… / потому что женится двоюродный брат… / Ты свободна в следующую пятницу? Он не говорит, что не любит вечеринки.", uz: "Rahmat… / chunki amakisining o‘g‘li uylanyapti… / Keyingi juma bo‘shmisan? U bazmlarni yoqtirmasligini aytmaydi." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a2-invite-write-e5", kind: "match", instr: { en: "Match each phrase to its job.", ru: "Соедините фразу с её функцией.", uz: "Har bir iborani uning vazifasi bilan moslang." },
+          pairs: [
+            { en: "Would you like to come to…?", m: { en: "inviting", ru: "пригласить", uz: "taklif qilish" } },
+            { en: "I'd love to come.", m: { en: "accepting", ru: "согласиться", uz: "rozilik bildirish" } },
+            { en: "Unfortunately, I can't come.", m: { en: "refusing", ru: "отказаться", uz: "rad etish" } },
+            { en: "…because I'm working that day.", m: { en: "giving a reason", ru: "назвать причину", uz: "sababini aytish" } },
+            { en: "How about Sunday instead?", m: { en: "suggesting another time", ru: "предложить другое время", uz: "boshqa vaqtni taklif qilish" } },
+            { en: "Can you let me know by Friday?", m: { en: "asking for a reply", ru: "попросить ответить", uz: "javob so‘rash" } },
+          ],
+          hint: { en: "Think: who writes it, the host or the guest?", ru: "Подумайте: кто это пишет — хозяин или гость?", uz: "O‘ylang: buni kim yozadi — mezbonmi yoki mehmon?" },
+          why: { en: "Host: Would you like…? / Can you let me know…? Guest: I'd love to… / Unfortunately… / because… / How about…?", ru: "Хозяин: Would you like…? / Can you let me know…? Гость: I'd love to… / Unfortunately… / because… / How about…?", uz: "Mezbon: Would you like…? / Can you let me know…? Mehmon: I'd love to… / Unfortunately… / because… / How about…?" },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a2-invite-write-e6", kind: "mc", instr: { en: "Choose the most polite refusal.", ru: "Выберите самый вежливый отказ.", uz: "Eng muloyim rad javobini tanlang." },
+          prompt: "Your friend invites you to a picnic, but you have an exam the next day.",
+          options: ["No. I have an exam.", "I'm really sorry, but I can't come because I've got an exam the next day.", "I don't want to come to your picnic."], answer: 1,
+          wrong: {
+            0: { en: "A short No sounds rude. Add sorry and because.", ru: "Короткое No звучит грубо. Добавьте sorry и because.", uz: "Qisqa No qo‘pol eshitiladi. sorry va because qo‘shing." },
+            2: { en: "This sounds very rude.", ru: "Это звучит очень грубо.", uz: "Bu juda qo‘pol eshitiladi." },
+          },
+          hint: { en: "Sorry + but + reason.", ru: "Извинение + but + причина.", uz: "Uzr + but + sabab." },
+          why: { en: "I'm really sorry, but I can't come because… — sorry + reason = polite.", ru: "Извинение + причина = вежливо.", uz: "Uzr + sabab = muloyim." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a2-invite-write-e7", kind: "fill", instr: ONE_WORD,
+          prompt: "Would you like ___ come to my housewarming party?",
+          answer: ["to"],
+          tr: { ru: "Хочешь прийти на моё новоселье?", uz: "Yangi uy to‘yimga kelishni xohlaysanmi?" },
+          hint: { en: "would like + ? + verb", ru: "would like + ? + глагол", uz: "would like + ? + fe’l" },
+          why: { en: "Would you like to come…?", ru: "Would you like to come…? — после would like нужен to.", uz: "Would you like to come…? — would like dan keyin to kerak." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a2-invite-write-e8", kind: "fill", instr: FILL_VERB,
+          prompt: "Thanks for ___ me to your wedding! (invite)",
+          answer: ["inviting"],
+          tr: { ru: "Спасибо, что пригласил меня на свадьбу!", uz: "Meni to‘yingga taklif qilganing uchun rahmat!" },
+          hint: { en: "for + verb-ing", ru: "for + глагол с -ing", uz: "for + fe’l -ing" },
+          why: { en: "Thanks for inviting me — after for use -ing (invite → inviting, drop the e).", ru: "Thanks for inviting me — после for нужен -ing (invite → inviting, e выпадает).", uz: "Thanks for inviting me — for dan keyin -ing (invite → inviting, e tushib qoladi)." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a2-invite-write-e9", kind: "fill", instr: FILL_VERB,
+          prompt: "I'm looking forward to ___ you on Saturday! (see)",
+          answer: ["seeing"],
+          tr: { ru: "С нетерпением жду встречи с тобой в субботу!", uz: "Shanba kuni seni ko‘rishni intiqlik bilan kutyapman!" },
+          hint: { en: "look forward to + -ing", ru: "look forward to + -ing", uz: "look forward to + -ing" },
+          why: { en: "look forward to seeing — to here is a preposition, so -ing.", ru: "look forward to seeing — здесь to предлог, поэтому -ing.", uz: "look forward to seeing — bu yerda to predlog, shuning uchun -ing." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a2-invite-write-e10", kind: "fix", instr: FIX,
+          sentence: "Thank you for invite me to your party.", at: 3, answer: ["inviting"],
+          hint: { en: "Look at the verb after for.", ru: "Посмотрите на глагол после for.", uz: "for dan keyingi fe’lga qarang." },
+          why: { en: "Thank you for inviting me…", ru: "Thank you for inviting me… — после for форма -ing.", uz: "Thank you for inviting me… — for dan keyin -ing shakli." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a2-invite-write-e11", kind: "fix", instr: FIX,
+          sentence: "How about meet on Sunday instead?", at: 2, answer: ["meeting"],
+          hint: { en: "How about + ?", ru: "How about + ?", uz: "How about + ?" },
+          why: { en: "How about meeting on Sunday instead?", ru: "How about meeting…? — после How about глагол с -ing.", uz: "How about meeting…? — How about dan keyin fe’l -ing bilan." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a2-invite-write-e12", kind: "order", instr: ORDER_Q,
+          words: ["Would", "you", "like", "to", "come", "to", "my", "party?"],
+          tr: { ru: "Хочешь прийти на мою вечеринку?", uz: "Bazmimga kelishni xohlaysanmi?" },
+          hint: { en: "Would + you + like + to + verb…", ru: "Would + you + like + to + глагол…", uz: "Would + you + like + to + fe’l…" },
+          why: { en: "Would you like to come to my party?", ru: "Would you like to come to my party? — вежливое приглашение.", uz: "Would you like to come to my party? — muloyim taklif." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a2-invite-write-e13", kind: "order", instr: ORDER_Q,
+          words: ["Can", "you", "let", "me", "know", "by", "Friday?"],
+          tr: { ru: "Можешь сообщить мне до пятницы?", uz: "Jumagacha menga xabar bera olasanmi?" },
+          hint: { en: "let + me + know", ru: "let + me + know", uz: "let + me + know" },
+          why: { en: "Can you let me know by Friday?", ru: "Can you let me know by Friday? — сообщи до пятницы.", uz: "Can you let me know by Friday? — jumagacha xabar ber." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a2-invite-write-e14", kind: "mc", instr: REPLY,
+          prompt: "“Would you like to come to the cinema with us on Sunday?”",
+          options: ["Yes, I'd love to!", "Yes, I would like.", "Yes, I'd love."], answer: 0,
+          wrong: {
+            1: { en: "would like needs something after it: I'd like to.", ru: "После would like что-то должно быть: I'd like to.", uz: "would like dan keyin biror narsa bo‘lishi kerak: I'd like to." },
+            2: { en: "Add to: I'd love to.", ru: "Добавьте to: I'd love to.", uz: "to qo‘shing: I'd love to." },
+          },
+          hint: { en: "Short answer: I'd love + ?", ru: "Краткий ответ: I'd love + ?", uz: "Qisqa javob: I'd love + ?" },
+          why: { en: "Yes, I'd love to! — keep to at the end of the short answer.", ru: "Yes, I'd love to! — в кратком ответе to остаётся в конце.", uz: "Yes, I'd love to! — qisqa javobda to oxirida qoladi." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a2-invite-write-e15", kind: "multi", instr: CHOOSE_ALL,
+          prompt: "Which sentences are correct?",
+          options: ["I'd love to come.", "I'm afraid I can't make it.", "Unfortunately, I can't come because I have an exam.", "Thanks for invite me.", "How about to meet on Sunday?"], answer: [0, 1, 2],
+          hint: { en: "Check the verb forms after for and How about.", ru: "Проверьте формы глагола после for и How about.", uz: "for va How about dan keyingi fe’l shakllarini tekshiring." },
+          why: { en: "Wrong: Thanks for inviting me; How about meeting on Sunday? The first three are correct.", ru: "Неверно: нужно Thanks for inviting me; How about meeting on Sunday? Первые три верны.", uz: "Xato: Thanks for inviting me; How about meeting on Sunday? bo‘lishi kerak. Dastlabki uchtasi to‘g‘ri." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a2-invite-write-e16", kind: "order", instr: ORDER_Q,
+          words: ["How", "about", "having", "dinner", "together?"],
+          tr: { ru: "Может, поужинаем вместе?", uz: "Birga kechki ovqat qilsak-chi?" },
+          hint: { en: "How about + -ing…", ru: "How about + -ing…", uz: "How about + -ing…" },
+          why: { en: "How about having dinner together? — a friendly way to suggest another plan.", ru: "How about having dinner together? — дружеский способ предложить другой план.", uz: "How about having dinner together? — boshqa rejani do‘stona taklif qilish usuli." },
+        },
+      },
+      {
+        t: "write", min: 80,
+        prompt: {
+          en: "Write an invitation (80–110 words) to your friends for a party or event: a birthday, a housewarming, a picnic or a graduation. Give the reason, the day and time, the place, what to bring, and ask for a reply. Then add a short reply from one friend who can't come: thanks, a reason, and another time.",
+          ru: "Напишите приглашение (80–110 слов) друзьям на праздник или событие: день рождения, новоселье, пикник или выпускной. Укажите повод, день и время, место, что принести и попросите ответить. Затем добавьте короткий ответ от друга, который не сможет прийти: благодарность, причина и другое время.",
+          uz: "Do‘stlaringizga bazm yoki tadbirga taklifnoma yozing (80–110 so‘z): tug‘ilgan kun, yangi uy to‘yi, piknik yoki bitiruv kechasi. Sababini, kun va vaqtni, joyni, nima olib kelishni yozing va javob so‘rang. Keyin kela olmaydigan bir do‘stingizning qisqa javobini qo‘shing: minnatdorchilik, sabab va boshqa vaqt.",
+        },
+        tips: [
+          { en: "Use I'm having… for your plan and on + day, at + time, in + month.", ru: "Для плана — I'm having…; on + день, at + время, in + месяц.", uz: "Reja uchun I'm having…; on + kun, at + vaqt, in + oy." },
+          { en: "In the reply: Thanks for inviting me → sorry + because → How about…?", ru: "В ответе: Thanks for inviting me → извинение + because → How about…?", uz: "Javobda: Thanks for inviting me → uzr + because → How about…?" },
+          { en: "Check the -ing forms: thanks for inviting, how about meeting, looking forward to seeing.", ru: "Проверьте формы -ing: thanks for inviting, how about meeting, looking forward to seeing.", uz: "-ing shakllarini tekshiring: thanks for inviting, how about meeting, looking forward to seeing." },
+        ],
+        model: "Hi everyone,\nGreat news: I've finished all my exams! To celebrate, I'm having a picnic in Babur Park on Sunday 22 June, and I'd love you all to come. We're meeting at the main gate at four o'clock, and we'll stay until about eight. I'm bringing fruit and samsa, so you don't need to bring food, but please bring a drink and a ball. Can you let me know by Thursday?\nHope to see you there!\nDilnoza\n\nHi Dilnoza,\nThanks for inviting me! Unfortunately, I can't come because I'm visiting my grandparents in Samarkand that weekend. What a shame! How about having coffee next Tuesday instead?\nAziz",
+        modelTr: {
+          ru: "Привет всем! Отличная новость: я сдала все экзамены! Чтобы отпраздновать, я устраиваю пикник в парке Бабура в воскресенье, 22 июня, и очень хочу, чтобы вы все пришли. Встречаемся у главного входа в четыре часа и будем там примерно до восьми. Я принесу фрукты и самсу, так что еду брать не нужно, но, пожалуйста, возьмите напиток и мяч. Сообщите мне до четверга? Надеюсь вас увидеть! Дилноза. — Привет, Дилноза! Спасибо за приглашение! К сожалению, я не смогу прийти, потому что в эти выходные навещаю бабушку и дедушку в Самарканде. Как жаль! Может, лучше выпьем кофе в следующий вторник? Азиз.",
+          uz: "Hammaga salom! Zo‘r yangilik: barcha imtihonlarimni topshirib bo‘ldim! Shuni nishonlash uchun 22-iyun, yakshanba kuni Bobur bog‘ida piknik qilyapman va hammangiz kelsangiz juda xursand bo‘laman. Soat to‘rtda asosiy darvoza oldida uchrashamiz va taxminan sakkizgacha qolamiz. Men meva va somsa olib kelaman, shuning uchun ovqat olib kelish shart emas, lekin iltimos, ichimlik va to‘p olib keling. Payshanbagacha menga xabar bera olasizmi? Sizlarni ko‘rishga umid qilaman! Dilnoza. — Salom, Dilnoza! Taklif qilganing uchun rahmat! Afsuski, kela olmayman, chunki o‘sha dam olish kunlari Samarqandga buvim va bobomnikiga boraman. Qanday afsus! Uning o‘rniga keyingi seshanba kofe ichsak-chi? Aziz.",
+        },
+      },
+      {
+        t: "speak", mode: "shadow",
+        prompt: {
+          en: "Listen and repeat. Sound friendly: your voice goes up on love and down at the end of sorry.",
+          ru: "Послушайте и повторите. Говорите дружелюбно: голос поднимается на love и понижается в конце sorry.",
+          uz: "Tinglang va takrorlang. Do‘stona gapiring: ovoz love so‘zida ko‘tariladi, sorry oxirida pasayadi.",
+        },
+        lines: [
+          { voice: "f", text: "I'm having a party on Saturday. Would you like to come?", tr: { ru: "У меня вечеринка в субботу. Хочешь прийти?", uz: "Shanba kuni bazm qilyapman. Kelishni xohlaysanmi?" } },
+          { voice: "m", text: "Thanks for inviting me! I'd love to come.", tr: { ru: "Спасибо за приглашение! С удовольствием приду.", uz: "Taklif qilganing uchun rahmat! Albatta kelaman." } },
+          { voice: "f2", text: "I'm really sorry, but I can't come because I'm working that day.", tr: { ru: "Мне очень жаль, но я не смогу, потому что в этот день работаю.", uz: "Juda afsusdaman, lekin kela olmayman, chunki o‘sha kuni ishlayman." } },
+          { voice: "m2", text: "How about meeting next week instead?", tr: { ru: "Может, лучше встретимся на следующей неделе?", uz: "Uning o‘rniga keyingi hafta uchrashsak-chi?" } },
+        ],
+      },
+    ],
+    quiz: [
+      {
+        id: "a2-invite-write-q1", kind: "mc", instr: CHOOSE_SENT,
+        prompt: "You can't go to your friend's birthday party. Which reply is best?",
+        options: ["Thanks for inviting me! Unfortunately, I can't come because I'm ill. How about lunch next week?", "No, thanks. I'm ill.", "I don't come. Sorry."], answer: 0,
+        hint: { en: "Thanks + sorry + reason + another time.", ru: "Благодарность + извинение + причина + другое время.", uz: "Rahmat + uzr + sabab + boshqa vaqt." },
+        why: { en: "The first reply thanks, refuses politely, gives a reason and suggests another time.", ru: "Первый ответ благодарит, вежливо отказывает, называет причину и предлагает другое время.", uz: "Birinchi javob minnatdorchilik bildiradi, muloyim rad etadi, sabab aytadi va boshqa vaqt taklif qiladi." },
+      },
+      {
+        id: "a2-invite-write-q2", kind: "fill", instr: ONE_WORD,
+        prompt: "Thanks for the invitation! I'd love ___ come.",
+        answer: ["to"],
+        tr: { ru: "Спасибо за приглашение! С удовольствием приду.", uz: "Taklif uchun rahmat! Albatta kelaman." },
+        hint: { en: "I'd love + ? + verb", ru: "I'd love + ? + глагол", uz: "I'd love + ? + fe’l" },
+        why: { en: "I'd love to come.", ru: "I'd love to come. — после would love нужен to.", uz: "I'd love to come. — would love dan keyin to kerak." },
+      },
+      {
+        id: "a2-invite-write-q3", kind: "fix", instr: FIX,
+        sentence: "Can you let me knowing by Friday?", at: 4, answer: ["know"],
+        hint: { en: "let + me + base verb", ru: "let + me + начальная форма глагола", uz: "let + me + fe’lning asosiy shakli" },
+        why: { en: "let me know — after let + person use the base verb.", ru: "let me know — после let + человек глагол без окончаний.", uz: "let me know — let + odamdan keyin fe’l qo‘shimchasiz keladi." },
+      },
+      {
+        id: "a2-invite-write-q4", kind: "order", instr: ORDER_Q,
+        words: ["What", "time", "does", "the", "party", "start?"],
+        tr: { ru: "Во сколько начинается вечеринка?", uz: "Bazm soat nechada boshlanadi?" },
+        hint: { en: "What time + does + subject + verb?", ru: "What time + does + подлежащее + глагол?", uz: "What time + does + ega + fe’l?" },
+        why: { en: "What time does the party start?", ru: "What time does the party start? — Во сколько начинается вечеринка?", uz: "What time does the party start? — Bazm soat nechada boshlanadi?" },
+      },
+      {
+        id: "a2-invite-write-q5", kind: "multi", instr: { en: "Choose all the things a good invitation should include.", ru: "Выберите всё, что должно быть в хорошем приглашении.", uz: "Yaxshi taklifnomada bo‘lishi kerak bo‘lgan barcha narsalarni tanlang." },
+        prompt: "A good invitation includes…",
+        options: ["the day and time", "the place or address", "a request for a reply", "your exam results", "the reason for the party"], answer: [0, 1, 2, 4],
+        hint: { en: "What does a guest need to know?", ru: "Что нужно знать гостю?", uz: "Mehmon nimani bilishi kerak?" },
+        why: { en: "Guests need the reason, day, time, place and when to reply. Exam results are not needed.", ru: "Гостям нужны повод, день, время, место и срок ответа. Результаты экзаменов не нужны.", uz: "Mehmonlarga sabab, kun, vaqt, joy va javob muddati kerak. Imtihon natijalari kerak emas." },
+      },
+    ],
+  },
 ];
