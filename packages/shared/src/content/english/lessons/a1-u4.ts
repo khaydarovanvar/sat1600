@@ -737,4 +737,363 @@ export const LESSONS: ELesson[] = [
       },
     ],
   },
+  {
+    id: "a1-much", level: "a1", unit: "a1-u4", title: "How much / how many",
+    mins: 20, skills: ["grammar", "speaking", "listening"],
+    goal: {
+      en: "You will be able to ask about quantity with How many…? and How much…?, ask for prices, and answer with a lot of, a few and a little.",
+      ru: "Вы научитесь спрашивать о количестве с помощью How many…? и How much…?, узнавать цену и отвечать с a lot of, a few и a little.",
+      uz: "Siz How many…? va How much…? yordamida miqdor haqida so‘rashni, narx so‘rashni va a lot of, a few, a little bilan javob berishni o‘rganasiz.",
+    },
+    blocks: [
+      {
+        t: "explain",
+        head: { en: "How many or how much?", ru: "How many или how much?", uz: "How many mi yoki how much mi?" },
+        body: {
+          en: "Use How many with plural countable nouns: How many eggs…? How many brothers…? Use How much with uncountable nouns: How much milk…? How much money…? Russian has one word for both (сколько), so be careful. Uzbek helps you: nechta is like how many, qancha is like how much. After the noun comes a normal question: How many eggs are there? How much water do you drink?",
+          ru: "How many — с исчисляемыми существительными во множественном числе: How many eggs…? How many brothers…? How much — с неисчисляемыми: How much milk…? How much money…? В русском для обоих случаев одно слово — «сколько», поэтому будьте внимательны: сначала решите, можно ли это посчитать. После существительного идёт обычный вопрос: How many eggs are there? How much water do you drink?",
+          uz: "How many — ko‘plikdagi sanaladigan otlar bilan: How many eggs…? How many brothers…? How much — sanalmaydigan otlar bilan: How much milk…? How much money…? O‘zbek tili yordam beradi: nechta — how many ga, qancha — how much ga o‘xshaydi. Otdan keyin oddiy so‘roq gap keladi: How many eggs are there? How much water do you drink?",
+        },
+        rules: [
+          { en: "How many + plural noun: How many apples do you need?", ru: "How many + существительное во мн. ч.: How many apples do you need?", uz: "How many + ko‘plikdagi ot: How many apples do you need?" },
+          { en: "How much + uncountable noun: How much sugar is there?", ru: "How much + неисчисляемое: How much sugar is there?", uz: "How much + sanalmaydigan ot: How much sugar is there?" },
+          { en: "NOT How many money / How much apples.", ru: "НЕ How many money / How much apples.", uz: "How many money / How much apples — XATO." },
+        ],
+        pattern: "How many + nouns (-s) + question? · How much + uncountable noun + question?",
+      },
+      {
+        t: "explain",
+        head: { en: "Prices, a lot of, a few, a little", ru: "Цены, a lot of, a few, a little", uz: "Narxlar, a lot of, a few, a little" },
+        body: {
+          en: "To ask the price, use How much: How much is this cake? (one thing) How much are these apples? (plural). Answer: It's 15,000 so‘m. They're 12,000 so‘m a kilo. Do not say How much costs it? — say How much is it? or How much does it cost? To talk about quantity: a lot of = a big number or amount, with both kinds of nouns (a lot of eggs, a lot of milk). a few = a small number, with plurals (a few eggs). a little = a small amount, with uncountables (a little sugar).",
+          ru: "Чтобы узнать цену, тоже используем How much: How much is this cake? (один предмет) How much are these apples? (множественное число). Ответ: It's 15,000 so‘m. They're 12,000 so‘m a kilo (за килограмм). Не говорите How much costs it? (это калька с «Сколько стоит?») — правильно How much is it? или How much does it cost? О количестве: a lot of — много, с любыми существительными (a lot of eggs, a lot of milk); a few — несколько, с исчисляемыми (a few eggs); a little — немного, с неисчисляемыми (a little sugar).",
+          uz: "Narxni so‘rash uchun ham How much ishlatiladi: How much is this cake? (bitta narsa) How much are these apples? (ko‘plik). Javob: It's 15,000 so‘m. They're 12,000 so‘m a kilo (kilosi). How much costs it? demang — to‘g‘risi How much is it? yoki How much does it cost? Miqdor haqida: a lot of — ko‘p, ikkala turdagi ot bilan (a lot of eggs, a lot of milk); a few — bir nechta, sanaladigan otlar bilan (a few eggs); a little — ozgina, sanalmaydigan otlar bilan (a little sugar).",
+        },
+        rules: [
+          { en: "Price: How much is it? / How much are they? — NOT How much costs it?", ru: "Цена: How much is it? / How much are they? — НЕ How much costs it?", uz: "Narx: How much is it? / How much are they? — How much costs it? EMAS." },
+          { en: "a lot of + plural or uncountable: a lot of apples, a lot of water.", ru: "a lot of + мн. ч. или неисчисляемое: a lot of apples, a lot of water.", uz: "a lot of + ko‘plik yoki sanalmaydigan: a lot of apples, a lot of water." },
+          { en: "a few + plural (a few eggs) · a little + uncountable (a little milk).", ru: "a few + мн. ч. (a few eggs) · a little + неисчисляемое (a little milk).", uz: "a few + ko‘plik (a few eggs) · a little + sanalmaydigan (a little milk)." },
+        ],
+        pattern: "How much is + one thing? · How much are + plural? · a few + nouns · a little + uncountable",
+      },
+      {
+        t: "examples",
+        items: [
+          { en: "How many eggs are there in the fridge? — Six.", tr: { ru: "Сколько яиц в холодильнике? — Шесть.", uz: "Muzlatgichda nechta tuxum bor? — Oltita." }, hl: "How many eggs" },
+          { en: "How much milk do we need? — Two bottles.", tr: { ru: "Сколько молока нам нужно? — Две бутылки.", uz: "Bizga qancha sut kerak? — Ikki shisha." }, hl: "How much milk" },
+          { en: "How many sisters have you got?", tr: { ru: "Сколько у тебя сестёр?", uz: "Nechta opa-singling bor?" }, hl: "How many sisters" },
+          { en: "How much water do you drink every day?", tr: { ru: "Сколько воды ты пьёшь каждый день?", uz: "Har kuni qancha suv ichasan?" }, hl: "How much water" },
+          {
+            en: "How much is this cake? — It's 15,000 so‘m.", tr: { ru: "Сколько стоит этот торт? — 15 000 сумов.", uz: "Bu tort qancha turadi? — 15 000 so‘m." }, hl: "How much is",
+            note: { en: "How much is…? asks the price of ONE thing.", ru: "How much is…? — вопрос о цене ОДНОГО предмета.", uz: "How much is…? — BITTA narsaning narxi haqida savol." },
+          },
+          {
+            en: "How much are the apples? — They're 12,000 so‘m a kilo.", tr: { ru: "Сколько стоят яблоки? — 12 000 сумов за килограмм.", uz: "Olma qancha turadi? — Kilosi 12 000 so‘m." }, hl: "How much are",
+            note: { en: "Plural → How much are…? a kilo = for one kilo.", ru: "Множественное число → How much are…? a kilo = за килограмм.", uz: "Ko‘plik → How much are…? a kilo = kilosi." },
+          },
+          { en: "There are a lot of people in the café.", tr: { ru: "В кафе много людей.", uz: "Kafeda odam ko‘p." }, hl: "a lot of" },
+          { en: "We have a lot of rice at home.", tr: { ru: "У нас дома много риса.", uz: "Uyimizda guruch ko‘p." }, hl: "a lot of rice" },
+          { en: "There are a few apples in the bowl.", tr: { ru: "В миске несколько яблок.", uz: "Kosada bir nechta olma bor." }, hl: "a few" },
+          {
+            en: "I take a little sugar in my coffee.", tr: { ru: "Я кладу в кофе немного сахара.", uz: "Kofemga ozgina shakar solaman." }, hl: "a little",
+            note: { en: "a little + uncountable (sugar); a few + plural (apples).", ru: "a little + неисчисляемое (sugar); a few + мн. ч. (apples).", uz: "a little + sanalmaydigan (sugar); a few + ko‘plik (apples)." },
+          },
+          { en: "There aren't many eggs, but there is a lot of milk.", tr: { ru: "Яиц немного, но молока много.", uz: "Tuxum ko‘p emas, lekin sut ko‘p." }, hl: "aren't many" },
+        ],
+      },
+      {
+        t: "vocab",
+        words: [
+          { w: "price", ipa: "/praɪs/", pos: "noun", def: { en: "how much money you pay for something", ru: "сколько денег нужно заплатить за что-то", uz: "biror narsa uchun to‘lanadigan pul miqdori" }, tr: { ru: "цена", uz: "narx" }, ex: "The prices at this market are good.", exTr: { ru: "На этом рынке хорошие цены.", uz: "Bu bozorda narxlar yaxshi." } },
+          { w: "cost", ipa: "/kɒst/", pos: "verb", def: { en: "to have a price", ru: "иметь цену", uz: "narxga ega bo‘lmoq" }, tr: { ru: "стоить", uz: "turmoq (narxi)" }, ex: "How much does this melon cost?", exTr: { ru: "Сколько стоит эта дыня?", uz: "Bu qovun qancha turadi?" } },
+          { w: "cheap", ipa: "/tʃiːp/", pos: "adjective", def: { en: "with a low price; not expensive", ru: "с низкой ценой, недорогой", uz: "narxi past, qimmat emas" }, tr: { ru: "дешёвый", uz: "arzon" }, ex: "Fruit is cheap in summer.", exTr: { ru: "Летом фрукты дешёвые.", uz: "Yozda meva arzon." } },
+          { w: "expensive", ipa: "/ɪkˈspen.sɪv/", pos: "adjective", def: { en: "with a high price", ru: "с высокой ценой", uz: "narxi baland" }, tr: { ru: "дорогой", uz: "qimmat" }, ex: "This restaurant is very expensive.", exTr: { ru: "Этот ресторан очень дорогой.", uz: "Bu restoran juda qimmat." } },
+          { w: "a lot of", ipa: "/ə ˈlɒt əv/", pos: "phrase", def: { en: "many or much; with plural and uncountable nouns", ru: "много; с исчисляемыми и неисчисляемыми", uz: "ko‘p; sanaladigan va sanalmaydigan otlar bilan" }, tr: { ru: "много", uz: "ko‘p" }, ex: "There are a lot of melons at the market.", exTr: { ru: "На рынке много дынь.", uz: "Bozorda qovun ko‘p." } },
+          { w: "a few", ipa: "/ə fjuː/", pos: "phrase", def: { en: "a small number; with plural nouns", ru: "небольшое количество; с исчисляемыми во мн. ч.", uz: "oz son; ko‘plikdagi otlar bilan" }, tr: { ru: "несколько", uz: "bir nechta" }, ex: "I have a few friends in Moscow.", exTr: { ru: "У меня есть несколько друзей в Москве.", uz: "Moskvada bir nechta do‘stim bor." } },
+          { w: "a little", ipa: "/ə ˈlɪt.əl/", pos: "phrase", def: { en: "a small amount; with uncountable nouns", ru: "небольшое количество; с неисчисляемыми", uz: "oz miqdor; sanalmaydigan otlar bilan" }, tr: { ru: "немного", uz: "ozgina" }, ex: "Add a little salt to the soup.", exTr: { ru: "Добавь в суп немного соли.", uz: "Sho‘rvaga ozgina tuz qo‘sh." } },
+          { w: "egg", ipa: "/eɡ/", pos: "noun", def: { en: "a round white or brown food from a chicken", ru: "круглый белый или коричневый продукт от курицы", uz: "tovuqdan olinadigan oq yoki jigarrang dumaloq oziq" }, tr: { ru: "яйцо", uz: "tuxum" }, ex: "How many eggs do you eat in a week?", exTr: { ru: "Сколько яиц ты съедаешь в неделю?", uz: "Haftasiga nechta tuxum yeysan?" } },
+          { w: "carrot", ipa: "/ˈkær.ət/", pos: "noun", def: { en: "a long orange vegetable; it is in plov", ru: "длинный оранжевый овощ; он есть в плове", uz: "uzun to‘q sariq sabzavot; palovda bo‘ladi" }, tr: { ru: "морковь", uz: "sabzi" }, ex: "We need a lot of carrots for plov.", exTr: { ru: "Для плова нам нужно много моркови.", uz: "Palov uchun bizga ko‘p sabzi kerak." } },
+          { w: "onion", ipa: "/ˈʌn.jən/", pos: "noun", def: { en: "a round vegetable with a strong smell; it can make you cry", ru: "круглый овощ с сильным запахом, от него плачут", uz: "o‘tkir hidli dumaloq sabzavot, undan ko‘zdan yosh chiqadi" }, tr: { ru: "лук", uz: "piyoz" }, ex: "There are three onions in the bag.", exTr: { ru: "В пакете три луковицы.", uz: "Paketda uchta piyoz bor." } },
+          { w: "potato", ipa: "/pəˈteɪ.təʊ/", pos: "noun", def: { en: "a common vegetable that grows under the ground; plural: potatoes", ru: "распространённый овощ, растёт в земле; мн. ч. potatoes", uz: "yer ostida o‘sadigan keng tarqalgan sabzavot; ko‘pligi: potatoes" }, tr: { ru: "картофель", uz: "kartoshka" }, ex: "How much are the potatoes?", exTr: { ru: "Сколько стоит картошка?", uz: "Kartoshka qancha turadi?" } },
+          { w: "salt", ipa: "/sɔːlt/", pos: "noun (uncountable)", def: { en: "small white grains that make food taste better", ru: "мелкие белые крупинки, с ними еда вкуснее", uz: "ovqatni mazali qiladigan mayda oq donachalar" }, tr: { ru: "соль", uz: "tuz" }, ex: "How much salt is there in this soup?", exTr: { ru: "Сколько соли в этом супе?", uz: "Bu sho‘rvada qancha tuz bor?" } },
+        ],
+      },
+      {
+        t: "dialog",
+        lines: [
+          { who: "Olga", voice: "f", text: "Excuse me, how much are the tomatoes?", tr: { ru: "Извините, сколько стоят помидоры?", uz: "Kechirasiz, pomidor qancha turadi?" } },
+          { who: "Rustam", voice: "m", text: "Twelve thousand so‘m a kilo. They're very good today.", tr: { ru: "Двенадцать тысяч сумов за килограмм. Сегодня они очень хорошие.", uz: "Kilosi o‘n ikki ming so‘m. Bugun juda yaxshi." } },
+          { who: "Olga", voice: "f", text: "Two kilos, please. And how much is this melon?", tr: { ru: "Два килограмма, пожалуйста. А сколько стоит эта дыня?", uz: "Ikki kilo, iltimos. Bu qovun-chi, qancha turadi?" } },
+          { who: "Rustam", voice: "m", text: "Thirty thousand. It's big and very sweet.", tr: { ru: "Тридцать тысяч. Она большая и очень сладкая.", uz: "O‘ttiz ming. Katta va juda shirin." } },
+          { who: "Olga", voice: "f", text: "OK, the melon too. And a few onions, please.", tr: { ru: "Хорошо, и дыню тоже. И несколько луковиц, пожалуйста.", uz: "Mayli, qovunni ham. Va bir nechta piyoz, iltimos." } },
+          { who: "Rustam", voice: "m", text: "How many onions do you need?", tr: { ru: "Сколько луковиц вам нужно?", uz: "Sizga nechta piyoz kerak?" } },
+          { who: "Olga", voice: "f", text: "Three. How much is that?", tr: { ru: "Три. Сколько с меня?", uz: "Uchta. Hammasi qancha bo‘ldi?" } },
+          { who: "Rustam", voice: "m", text: "Fifty-seven thousand, please.", tr: { ru: "Пятьдесят семь тысяч, пожалуйста.", uz: "Ellik yetti ming, iltimos." } },
+        ],
+      },
+      {
+        t: "mistakes",
+        items: [
+          {
+            wrong: "How many money do you have?", right: "How much money do you have?",
+            why: { en: "money is uncountable → How much.", ru: "money — неисчисляемое → How much. Русское «сколько» не подсказывает, какое слово выбрать.", uz: "money — sanalmaydigan → How much (qancha pul)." },
+          },
+          {
+            wrong: "How much apples do you want?", right: "How many apples do you want?",
+            why: { en: "apples is plural and countable → How many.", ru: "apples — исчисляемое во мн. ч. → How many.", uz: "apples — sanaladigan, ko‘plikda → How many (nechta olma)." },
+          },
+          {
+            wrong: "How much costs this bread?", right: "How much is this bread?",
+            why: { en: "Say How much is…? or How much does … cost? Do not copy «Сколько стоит…?».", ru: "Говорим How much is…? или How much does … cost? Не копируйте порядок слов «Сколько стоит…?».", uz: "How much is…? yoki How much does … cost? deyiladi. “Qancha turadi” tartibini ko‘chirmang." },
+          },
+          {
+            wrong: "I have a lot of friend in Bukhara.", right: "I have a lot of friends in Bukhara.",
+            why: { en: "a lot of + countable noun → plural -s: a lot of friends.", ru: "a lot of + исчисляемое → множественное число с -s: a lot of friends.", uz: "a lot of + sanaladigan ot → ko‘plik -s: a lot of friends. O‘zbekchadagi “ko‘p do‘st” dan farqli." },
+          },
+          {
+            wrong: "There is a few milk.", right: "There is a little milk.",
+            why: { en: "milk is uncountable → a little. a few is only for plurals.", ru: "milk — неисчисляемое → a little. a few — только с мн. ч.", uz: "milk — sanalmaydigan → a little. a few faqat ko‘plik bilan." },
+          },
+        ],
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-much-e1", kind: "mc", instr: CHOOSE,
+          prompt: "How ___ eggs do you need?",
+          options: ["much", "many"], answer: 1,
+          wrong: { 0: { en: "eggs is plural and countable → many.", ru: "eggs — исчисляемое во мн. ч. → many.", uz: "eggs — sanaladigan, ko‘plikda → many." } },
+          hint: { en: "Can you count eggs?", ru: "Можно ли посчитать яйца?", uz: "Tuxumni sanab bo‘ladimi?" },
+          why: { en: "Countable plural → How many eggs do you need?", ru: "Исчисляемое во мн. ч. → How many eggs do you need?", uz: "Sanaladigan ko‘plik → How many eggs do you need?" },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-much-e2", kind: "mc", instr: CHOOSE,
+          prompt: "How ___ juice is there in the bottle?",
+          options: ["much", "many"], answer: 0,
+          wrong: { 1: { en: "juice is uncountable → much.", ru: "juice — неисчисляемое → much.", uz: "juice — sanalmaydigan → much." } },
+          hint: { en: "Can you count juice?", ru: "Можно ли посчитать сок?", uz: "Sharbatni sanab bo‘ladimi?" },
+          why: { en: "Uncountable → How much juice is there?", ru: "Неисчисляемое → How much juice is there?", uz: "Sanalmaydigan → How much juice is there?" },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-much-e3", kind: "match",
+          instr: { en: "Match the question with the answer.", ru: "Соедините вопрос с ответом.", uz: "Savolni javob bilan moslang." },
+          pairs: [
+            { en: "How many eggs are there?", m: { en: "Six, in the box.", ru: "Шесть, в коробке.", uz: "Oltita, qutida." } },
+            { en: "How much is the cake?", m: { en: "It's 20,000 so‘m.", ru: "20 000 сумов.", uz: "20 000 so‘m." } },
+            { en: "How much water do you drink?", m: { en: "Two litres a day.", ru: "Два литра в день.", uz: "Kuniga ikki litr." } },
+            { en: "How many sisters have you got?", m: { en: "Just one. Her name is Anna.", ru: "Только одна. Её зовут Анна.", uz: "Faqat bitta. Uning ismi Anna." } },
+          ],
+          hint: { en: "Price → money; water → litres; people and eggs → numbers.", ru: "Цена → деньги; вода → литры; люди и яйца → числа.", uz: "Narx → pul; suv → litr; odamlar va tuxum → son." },
+          why: { en: "How much is…? asks the price; How much water…? asks the amount; How many…? asks the number.", ru: "How much is…? — о цене; How much water…? — о количестве; How many…? — о числе.", uz: "How much is…? — narx haqida; How much water…? — miqdor haqida; How many…? — son haqida." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-much-e4", kind: "fill",
+          instr: { en: "Write much or many.", ru: "Впишите much или many.", uz: "much yoki many yozing." },
+          prompt: "How ___ money have you got?",
+          answer: ["much"],
+          tr: { ru: "Сколько у тебя денег?", uz: "Qancha puling bor?" },
+          hint: { en: "money — countable or uncountable?", ru: "money — исчисляемое или нет?", uz: "money — sanaladimi yoki yo‘qmi?" },
+          why: { en: "money is uncountable → How much money…?", ru: "money — неисчисляемое → How much money…?", uz: "money — sanalmaydigan → How much money…?" },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-much-e5", kind: "fill",
+          instr: { en: "Write much or many.", ru: "Впишите much или many.", uz: "much yoki many yozing." },
+          prompt: "How ___ people are there in your family?",
+          answer: ["many"],
+          tr: { ru: "Сколько человек в твоей семье?", uz: "Oilangizda necha kishi bor?" },
+          hint: { en: "people is the plural of person.", ru: "people — множественное число от person.", uz: "people — person ning ko‘pligi." },
+          why: { en: "people is plural and countable → How many people…?", ru: "people — исчисляемое во мн. ч. → How many people…?", uz: "people — sanaladigan ko‘plik → How many people…?" },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-much-e6", kind: "mc", instr: CHOOSE,
+          prompt: "___ are these bananas?",
+          options: ["How much", "How many", "How cost"], answer: 0,
+          wrong: {
+            1: { en: "For prices, always use How much.", ru: "О цене всегда спрашивают How much.", uz: "Narx haqida har doim How much deb so‘raladi." },
+            2: { en: "How cost is not English.", ru: "How cost — так не говорят.", uz: "How cost deb aytilmaydi." },
+          },
+          hint: { en: "You want to know the price.", ru: "Вы хотите узнать цену.", uz: "Siz narxni bilmoqchisiz." },
+          why: { en: "Price question: How much are these bananas?", ru: "Вопрос о цене: How much are these bananas?", uz: "Narx haqida savol: How much are these bananas?" },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-much-e7", kind: "multi",
+          instr: { en: "Choose all the correct questions.", ru: "Выберите все правильные вопросы.", uz: "Barcha to‘g‘ri savollarni tanlang." },
+          prompt: "Which questions about prices are correct?",
+          options: ["How much is this bag?", "How many is this bag?", "How much are the oranges?", "How much does it cost?", "How much costs it?"],
+          answer: [0, 2, 3],
+          hint: { en: "How much + is / are, or How much does … cost?", ru: "How much + is / are или How much does … cost?", uz: "How much + is / are yoki How much does … cost?" },
+          why: { en: "Prices: How much is…? How much are…? How much does it cost? “How many” is not for prices, and “How much costs it” has the wrong word order.", ru: "О цене: How much is…? How much are…? How much does it cost? How many для цены не подходит, а в How much costs it неправильный порядок слов.", uz: "Narx: How much is…? How much are…? How much does it cost? How many narx uchun emas, How much costs it da esa so‘z tartibi xato." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-much-e8", kind: "fix", instr: FIX,
+          sentence: "How many milk do we need?", at: 1, answer: ["much"],
+          hint: { en: "milk is uncountable.", ru: "milk — неисчисляемое.", uz: "milk — sanalmaydigan." },
+          why: { en: "How much milk do we need? — much with uncountable nouns.", ru: "How much milk do we need? — much с неисчисляемыми.", uz: "How much milk do we need? — much sanalmaydigan otlar bilan." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-much-e9", kind: "fix", instr: FIX,
+          sentence: "I have a lot of friend in Bukhara.", at: 5, answer: ["friends"],
+          hint: { en: "a lot of + countable → plural.", ru: "a lot of + исчисляемое → мн. ч.", uz: "a lot of + sanaladigan → ko‘plik." },
+          why: { en: "I have a lot of friends in Bukhara. — countable nouns after a lot of take -s.", ru: "I have a lot of friends in Bukhara. — исчисляемые после a lot of получают -s.", uz: "I have a lot of friends in Bukhara. — a lot of dan keyin sanaladigan ot -s oladi." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-much-e10", kind: "fill",
+          instr: { en: "Write few or little.", ru: "Впишите few или little.", uz: "few yoki little yozing." },
+          prompt: "Can I have a ___ sugar in my tea, please?",
+          answer: ["little"],
+          tr: { ru: "Можно мне немного сахара в чай?", uz: "Choyimga ozgina shakar solib bera olasizmi?" },
+          hint: { en: "sugar is uncountable.", ru: "sugar — неисчисляемое.", uz: "sugar — sanalmaydigan." },
+          why: { en: "a little + uncountable: a little sugar.", ru: "a little + неисчисляемое: a little sugar.", uz: "a little + sanalmaydigan: a little sugar." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-much-e11", kind: "fill",
+          instr: { en: "Write few or little.", ru: "Впишите few или little.", uz: "few yoki little yozing." },
+          prompt: "There are only a ___ apples in the bowl. Let's buy more.",
+          answer: ["few"],
+          tr: { ru: "В миске всего несколько яблок. Давай купим ещё.", uz: "Kosada atigi bir nechta olma bor. Yana olaylik." },
+          hint: { en: "apples is plural.", ru: "apples — множественное число.", uz: "apples — ko‘plik." },
+          why: { en: "a few + plural: a few apples.", ru: "a few + мн. ч.: a few apples.", uz: "a few + ko‘plik: a few apples." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-much-e12", kind: "order", instr: ORDER_Q,
+          words: ["How", "many", "eggs", "do", "we", "need?"], extra: ["much"],
+          tr: { ru: "Сколько яиц нам нужно?", uz: "Bizga nechta tuxum kerak?" },
+          hint: { en: "How many + noun + do + we + verb? One word is extra.", ru: "How many + существительное + do + we + глагол? Одно слово лишнее.", uz: "How many + ot + do + we + fe’l? Bitta so‘z ortiqcha." },
+          why: { en: "How many eggs do we need? — eggs is countable, so “much” is extra.", ru: "How many eggs do we need? — eggs исчисляемое, поэтому much лишнее.", uz: "How many eggs do we need? — eggs sanaladi, shuning uchun much ortiqcha." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-much-e13", kind: "order", instr: ORDER_Q,
+          words: ["How", "much", "water", "do", "you", "drink?"], extra: ["many"],
+          tr: { ru: "Сколько воды ты пьёшь?", uz: "Qancha suv ichasan?" },
+          hint: { en: "water is uncountable. One word is extra.", ru: "water — неисчисляемое. Одно слово лишнее.", uz: "water — sanalmaydi. Bitta so‘z ortiqcha." },
+          why: { en: "How much water do you drink? — “many” is extra.", ru: "How much water do you drink? — many лишнее.", uz: "How much water do you drink? — many ortiqcha." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-much-e14", kind: "listen", instr: LISTEN,
+          say: "The tomatoes are twelve thousand a kilo, and the potatoes are five thousand a kilo.",
+          prompt: "How much are the potatoes?",
+          options: ["5,000 a kilo", "12,000 a kilo", "15,000 a kilo"], answer: 0,
+          wrong: { 1: { en: "12,000 is the price of the tomatoes.", ru: "12 000 — это цена помидоров.", uz: "12 000 — pomidorning narxi." } },
+          hint: { en: "Listen for “potatoes”.", ru: "Слушайте слово potatoes.", uz: "potatoes so‘ziga quloq soling." },
+          why: { en: "The potatoes are five thousand a kilo.", ru: "Картошка стоит пять тысяч за килограмм.", uz: "Kartoshkaning kilosi besh ming." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-much-e15", kind: "listen", instr: LISTEN,
+          say: "For the cake we need six eggs, a lot of flour and a little sugar.",
+          prompt: "How many eggs do they need?",
+          options: ["Two", "Six", "Sixteen"], answer: 1,
+          hint: { en: "Listen for the number before “eggs”.", ru: "Слушайте число перед eggs.", uz: "eggs dan oldingi songa quloq soling." },
+          why: { en: "They need six eggs (and a lot of flour, a little sugar).", ru: "Нужно шесть яиц (а также много муки и немного сахара).", uz: "Oltita tuxum kerak (yana ko‘p un va ozgina shakar)." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-much-e16", kind: "dict", instr: DICT,
+          say: "How much is this salad?",
+          answer: ["How much is this salad?"],
+          hint: { en: "Five words. A price question about one thing.", ru: "Пять слов. Вопрос о цене одного предмета.", uz: "Besh so‘z. Bitta narsaning narxi haqida savol." },
+          why: { en: "How much is this salad? — one thing → is.", ru: "How much is this salad? — один предмет → is.", uz: "How much is this salad? — bitta narsa → is." },
+        },
+      },
+      {
+        t: "speak", mode: "role",
+        prompt: {
+          en: "You are B, a customer at the market. Play A's line, then say B's line aloud. Then try with your own food and numbers.",
+          ru: "Вы — B, покупатель на рынке. Включите реплику A, затем скажите вслух реплику B. Потом попробуйте со своими продуктами и числами.",
+          uz: "Siz — B, bozordagi xaridor. A ning gapini ijro eting, so‘ng B ning gapini ovoz chiqarib ayting. Keyin o‘zingiz tanlagan mahsulot va sonlar bilan urinib ko‘ring.",
+        },
+        lines: [
+          { who: "A", voice: "m", text: "Hello! Can I help you?", tr: { ru: "Здравствуйте! Чем могу помочь?", uz: "Assalomu alaykum! Nima kerak edi?" } },
+          { who: "B", voice: "f", text: "Yes, please. How much are the apples?", tr: { ru: "Да, пожалуйста. Сколько стоят яблоки?", uz: "Ha, iltimos. Olma qancha turadi?" } },
+          { who: "A", voice: "m", text: "Ten thousand so‘m a kilo.", tr: { ru: "Десять тысяч сумов за килограмм.", uz: "Kilosi o‘n ming so‘m." } },
+          { who: "B", voice: "f", text: "Two kilos, please. And how much is the bread?", tr: { ru: "Два килограмма, пожалуйста. А сколько стоит хлеб?", uz: "Ikki kilo, iltimos. Non-chi, qancha turadi?" } },
+          { who: "A", voice: "m", text: "Four thousand. How many loaves do you want?", tr: { ru: "Четыре тысячи. Сколько буханок вам нужно?", uz: "To‘rt ming. Nechta non kerak?" } },
+          { who: "B", voice: "f", text: "Just one, thank you.", tr: { ru: "Только одну, спасибо.", uz: "Faqat bitta, rahmat." } },
+        ],
+      },
+      {
+        t: "write", min: 25,
+        prompt: {
+          en: "Your family wants to cook plov for six people. Write 5 sentences: How much rice and meat do you need? How many carrots and onions? Use how much, how many, a lot of, a few and a little.",
+          ru: "Ваша семья хочет приготовить плов на шесть человек. Напишите 5 предложений: сколько нужно риса и мяса? Сколько моркови и лука? Используйте how much, how many, a lot of, a few и a little.",
+          uz: "Oilangiz olti kishiga palov pishirmoqchi. 5 ta gap yozing: qancha guruch va go‘sht kerak? Nechta sabzi va piyoz kerak? how much, how many, a lot of, a few va a little dan foydalaning.",
+        },
+        tips: [
+          { en: "Countable (carrots, onions) → how many, a few.", ru: "Исчисляемые (carrots, onions) → how many, a few.", uz: "Sanaladigan (carrots, onions) → how many, a few." },
+          { en: "Uncountable (rice, meat, salt, oil) → how much, a little.", ru: "Неисчисляемые (rice, meat, salt, oil) → how much, a little.", uz: "Sanalmaydigan (rice, meat, salt, oil) → how much, a little." },
+          { en: "a lot of works with both.", ru: "a lot of подходит для обоих.", uz: "a lot of ikkalasi bilan ham ishlatiladi." },
+        ],
+        model: "We need a lot of rice for six people, about two kilos. We also need a kilo of meat and a lot of carrots. How many onions do we need? Just a few, maybe three. We need a little salt, and there isn't much oil, so let's buy a bottle.",
+        modelTr: {
+          ru: "Для шести человек нам нужно много риса — около двух килограммов. Ещё нужен килограмм мяса и много моркови. Сколько нам нужно лука? Всего несколько луковиц, может быть, три. Нужно немного соли, а масла мало, так что давай купим бутылку.",
+          uz: "Olti kishiga ko‘p guruch kerak — taxminan ikki kilo. Yana bir kilo go‘sht va ko‘p sabzi kerak. Nechta piyoz kerak? Bir nechta, balki uchta. Ozgina tuz kerak, yog‘ esa kam, shuning uchun bir shisha sotib olaylik.",
+        },
+      },
+    ],
+    quiz: [
+      {
+        id: "a1-much-q1", kind: "mc", instr: CHOOSE,
+        prompt: "How ___ children are there in your class?",
+        options: ["much", "many"], answer: 1,
+        hint: { en: "children is the plural of child.", ru: "children — множественное число от child.", uz: "children — child ning ko‘pligi." },
+        why: { en: "children is countable and plural → How many children…?", ru: "children — исчисляемое во мн. ч. → How many children…?", uz: "children — sanaladigan ko‘plik → How many children…?" },
+      },
+      {
+        id: "a1-much-q2", kind: "mc", instr: CHOOSE,
+        prompt: "How much ___ the apples?",
+        options: ["is", "are"], answer: 1,
+        hint: { en: "the apples — one or many?", ru: "the apples — одно или много?", uz: "the apples — bitta yoki ko‘p?" },
+        why: { en: "Plural → How much are the apples?", ru: "Множественное число → How much are the apples?", uz: "Ko‘plik → How much are the apples?" },
+      },
+      {
+        id: "a1-much-q3", kind: "fill",
+        instr: { en: "Write few or little.", ru: "Впишите few или little.", uz: "few yoki little yozing." },
+        prompt: "There's only a ___ juice in the bottle. Let's buy more.",
+        answer: ["little"],
+        tr: { ru: "В бутылке осталось совсем немного сока. Давай купим ещё.", uz: "Shishada ozgina sharbat qoldi. Yana olaylik." },
+        hint: { en: "juice is uncountable.", ru: "juice — неисчисляемое.", uz: "juice — sanalmaydigan." },
+        why: { en: "a little + uncountable: a little juice.", ru: "a little + неисчисляемое: a little juice.", uz: "a little + sanalmaydigan: a little juice." },
+      },
+      {
+        id: "a1-much-q4", kind: "order", instr: ORDER_Q,
+        words: ["How", "many", "cups", "of", "tea", "do", "you", "drink?"],
+        tr: { ru: "Сколько чашек чая ты выпиваешь?", uz: "Necha chashka choy ichasan?" },
+        hint: { en: "We count cups, so How many cups of tea…", ru: "Считаем чашки: How many cups of tea…", uz: "Chashkalarni sanaymiz: How many cups of tea…" },
+        why: { en: "How many cups of tea do you drink? — cups is countable.", ru: "How many cups of tea do you drink? — cups исчисляемое.", uz: "How many cups of tea do you drink? — cups sanaladi." },
+      },
+      {
+        id: "a1-much-q5", kind: "fix", instr: FIX,
+        sentence: "How much eggs are there in the box?", at: 1, answer: ["many"],
+        hint: { en: "eggs is countable.", ru: "eggs — исчисляемое.", uz: "eggs — sanaladigan." },
+        why: { en: "How many eggs are there in the box? — many with plural countable nouns.", ru: "How many eggs are there in the box? — many с исчисляемыми во мн. ч.", uz: "How many eggs are there in the box? — many ko‘plikdagi sanaladigan otlar bilan." },
+      },
+    ],
+  },
 ];

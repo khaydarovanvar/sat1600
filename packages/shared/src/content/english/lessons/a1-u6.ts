@@ -1105,4 +1105,371 @@ export const LESSONS: ELesson[] = [
       },
     ],
   },
+  {
+    id: "a1-plural-irr", level: "a1", unit: "a1-u6", title: "Irregular plurals",
+    mins: 20, skills: ["grammar", "vocabulary", "listening"],
+    goal: {
+      en: "You will be able to use irregular plurals like men, women, children, people, teeth, feet, mice, sheep, fish, knives and shelves, with the right verb.",
+      ru: "Вы научитесь использовать неправильные формы множественного числа — men, women, children, people, teeth, feet, mice, sheep, fish, knives, shelves — с правильным глаголом.",
+      uz: "Siz men, women, children, people, teeth, feet, mice, sheep, fish, knives, shelves kabi noto‘g‘ri ko‘plik shakllarini to‘g‘ri fe’l bilan ishlatishni o‘rganasiz.",
+    },
+    blocks: [
+      {
+        t: "explain",
+        head: { en: "Regular plurals and -f → -ves", ru: "Обычное множественное число и -f → -ves", uz: "Oddiy ko‘plik va -f → -ves" },
+        body: {
+          en: "Most nouns just add -s: a lamp → two lamps. After s, sh, ch and x we add -es and say an extra syllable /ɪz/: box → boxes, glass → glasses. Consonant + y → -ies: family → families, but key → keys. Many nouns that end in -f or -fe change to -ves: shelf → shelves, knife → knives, wife → wives, leaf → leaves. Not all of them: roof → roofs.",
+          ru: "Большинство существительных просто получают -s: a lamp → two lamps. После s, sh, ch и x добавляется -es и появляется лишний слог /ɪz/: box → boxes, glass → glasses. Согласная + y → -ies: family → families, но key → keys. Многие слова на -f или -fe меняют окончание на -ves: shelf → shelves, knife → knives, wife → wives, leaf → leaves. Но не все: roof → roofs.",
+          uz: "Ko‘pchilik otlarga shunchaki -s qo‘shiladi: a lamp → two lamps. s, sh, ch va x dan keyin -es qo‘shiladi va qo‘shimcha /ɪz/ bo‘g‘ini eshitiladi: box → boxes, glass → glasses. Undosh + y → -ies: family → families, lekin key → keys. -f yoki -fe bilan tugaydigan ko‘p otlar -ves ga o‘zgaradi: shelf → shelves, knife → knives, wife → wives, leaf → leaves. Lekin hammasi emas: roof → roofs.",
+        },
+        rules: [
+          { en: "+ s: lamp → lamps, key → keys", ru: "+ s: lamp → lamps, key → keys", uz: "+ s: lamp → lamps, key → keys" },
+          { en: "+ es after s, sh, ch, x: box → boxes, dish → dishes", ru: "+ es после s, sh, ch, x: box → boxes, dish → dishes", uz: "s, sh, ch, x dan keyin + es: box → boxes, dish → dishes" },
+          { en: "-f / -fe → -ves: shelf → shelves, knife → knives (the k is silent: /naɪvz/)", ru: "-f / -fe → -ves: shelf → shelves, knife → knives (k не читается: /naɪvz/)", uz: "-f / -fe → -ves: shelf → shelves, knife → knives (k o‘qilmaydi: /naɪvz/)" },
+        ],
+        pattern: "shelf → shelves · knife → knives · leaf → leaves · wife → wives",
+      },
+      {
+        t: "explain",
+        head: { en: "Irregular plurals: learn them by heart", ru: "Неправильные формы: выучите наизусть", uz: "Noto‘g‘ri ko‘plik: yod oling" },
+        body: {
+          en: "Some very common nouns change their vowel or add a different ending: man → men, woman → women, child → children, person → people, tooth → teeth, foot → feet, mouse → mice. Some stay the same: one sheep, ten sheep; one fish, two fish. These words are already plural, so never add -s: NOT childrens, mans, peoples, sheeps. A plural noun takes a plural verb: People are friendly. The children are at school.",
+          ru: "Некоторые очень частые слова меняют гласную или получают другое окончание: man → men, woman → women, child → children, person → people, tooth → teeth, foot → feet, mouse → mice. Некоторые не меняются: one sheep, ten sheep; one fish, two fish. Эти формы уже во множественном числе, поэтому -s к ним не добавляется: НЕ childrens, mans, peoples, sheeps. С множественным числом нужен глагол во множественном числе: People are friendly. The children are at school.",
+          uz: "Ba’zi juda ko‘p ishlatiladigan otlar unlisini o‘zgartiradi yoki boshqa qo‘shimcha oladi: man → men, woman → women, child → children, person → people, tooth → teeth, foot → feet, mouse → mice. Ba’zilari o‘zgarmaydi: one sheep, ten sheep; one fish, two fish. Bu shakllar allaqachon ko‘plikda, shuning uchun ularga -s qo‘shilmaydi: childrens, mans, peoples, sheeps — XATO. Ko‘plikdagi ot bilan ko‘plikdagi fe’l keladi: People are friendly. The children are at school.",
+        },
+        rules: [
+          { en: "man → men · woman → women /ˈwɪm.ɪn/ · child → children", ru: "man → men · woman → women /ˈwɪm.ɪn/ · child → children", uz: "man → men · woman → women /ˈwɪm.ɪn/ · child → children" },
+          { en: "person → people · tooth → teeth · foot → feet · mouse → mice", ru: "person → people · tooth → teeth · foot → feet · mouse → mice", uz: "person → people · tooth → teeth · foot → feet · mouse → mice" },
+          { en: "Same form: one sheep → two sheep · one fish → two fish", ru: "Не меняются: one sheep → two sheep · one fish → two fish", uz: "O‘zgarmaydi: one sheep → two sheep · one fish → two fish" },
+          { en: "people is plural: People are… (NOT People is…)", ru: "people — множественное число: People are… (НЕ People is…)", uz: "people — ko‘plik: People are… (People is… — XATO)" },
+          { en: "Uncountable nouns have no plural at all: furniture, water, bread.", ru: "У неисчисляемых существительных нет множественного числа: furniture, water, bread.", uz: "Sanalmaydigan otlarning ko‘pligi yo‘q: furniture, water, bread." },
+        ],
+        pattern: "one man → two men · one person → two people · one sheep → two sheep",
+      },
+      {
+        t: "examples",
+        items: [
+          { en: "There are three men in the photo.", tr: { ru: "На фото трое мужчин.", uz: "Suratda uchta erkak bor." }, hl: "men" },
+          {
+            en: "Two women live in the flat upstairs.", tr: { ru: "В квартире наверху живут две женщины.", uz: "Yuqoridagi kvartirada ikki ayol yashaydi." }, hl: "women",
+            note: { en: "women sounds like /ˈwɪm.ɪn/ — the first o sounds like i.", ru: "women читается /ˈwɪm.ɪn/ — первая o звучит как «и».", uz: "women /ˈwɪm.ɪn/ deb o‘qiladi — birinchi o “i” kabi eshitiladi." },
+          },
+          { en: "The children are in the garden.", tr: { ru: "Дети в саду.", uz: "Bolalar bog‘da." }, hl: "children are" },
+          { en: "Many people live in Tashkent.", tr: { ru: "В Ташкенте живёт много людей.", uz: "Toshkentda ko‘p odam yashaydi." }, hl: "people" },
+          {
+            en: "People are very friendly here.", tr: { ru: "Люди здесь очень дружелюбные.", uz: "Bu yerda odamlar juda samimiy." }, hl: "People are",
+            note: { en: "people = plural, so are, not is.", ru: "people — множественное число, поэтому are, а не is.", uz: "people — ko‘plik, shuning uchun is emas, are." },
+          },
+          { en: "I brush my teeth twice a day.", tr: { ru: "Я чищу зубы два раза в день.", uz: "Men kuniga ikki marta tish yuvaman." }, hl: "teeth" },
+          { en: "My feet are cold!", tr: { ru: "У меня замёрзли ноги!", uz: "Oyoqlarim muzlab qoldi!" }, hl: "feet are" },
+          { en: "There are mice in the old house.", tr: { ru: "В старом доме есть мыши.", uz: "Eski uyda sichqonlar bor." }, hl: "mice" },
+          {
+            en: "My grandfather has fifty sheep.", tr: { ru: "У моего дедушки пятьдесят овец.", uz: "Bobomning ellikta qo‘yi bor." }, hl: "sheep",
+            note: { en: "sheep never changes: one sheep, fifty sheep.", ru: "sheep не меняется: one sheep, fifty sheep.", uz: "sheep o‘zgarmaydi: one sheep, fifty sheep." },
+          },
+          { en: "There are two fish in the aquarium.", tr: { ru: "В аквариуме две рыбки.", uz: "Akvariumda ikkita baliq bor." }, hl: "fish" },
+          { en: "Put the knives on the table, please.", tr: { ru: "Положи, пожалуйста, ножи на стол.", uz: "Iltimos, pichoqlarni stolga qo‘y." }, hl: "knives" },
+          { en: "There are four shelves in the kitchen.", tr: { ru: "На кухне четыре полки.", uz: "Oshxonada to‘rtta javon bor." }, hl: "shelves" },
+        ],
+      },
+      {
+        t: "vocab",
+        words: [
+          { w: "man", ipa: "/mæn/", pos: "noun", def: { en: "an adult boy. Plural: men /men/", ru: "взрослый мужчина. Мн. ч.: men /men/", uz: "voyaga yetgan erkak. Ko‘pligi: men /men/" }, tr: { ru: "мужчина", uz: "erkak" }, ex: "Two men work in the shop.", exTr: { ru: "В магазине работают двое мужчин.", uz: "Do‘konda ikki erkak ishlaydi." } },
+          { w: "woman", ipa: "/ˈwʊm.ən/", pos: "noun", def: { en: "an adult girl. Plural: women /ˈwɪm.ɪn/", ru: "взрослая женщина. Мн. ч.: women /ˈwɪm.ɪn/", uz: "voyaga yetgan ayol. Ko‘pligi: women /ˈwɪm.ɪn/" }, tr: { ru: "женщина", uz: "ayol" }, ex: "The women are in the living room.", exTr: { ru: "Женщины в гостиной.", uz: "Ayollar mehmonxonada." } },
+          { w: "child", ipa: "/tʃaɪld/", pos: "noun", def: { en: "a young boy or girl. Plural: children", ru: "мальчик или девочка. Мн. ч.: children", uz: "o‘g‘il yoki qiz bola. Ko‘pligi: children" }, tr: { ru: "ребёнок", uz: "bola" }, ex: "They have three children.", exTr: { ru: "У них трое детей.", uz: "Ularning uchta farzandi bor." } },
+          { w: "person", ipa: "/ˈpɜː.sən/", pos: "noun", def: { en: "a man, woman or child. Plural: people", ru: "человек. Мн. ч.: people", uz: "inson, odam. Ko‘pligi: people" }, tr: { ru: "человек", uz: "odam, kishi" }, ex: "There is one person in the room.", exTr: { ru: "В комнате один человек.", uz: "Xonada bitta odam bor." } },
+          { w: "tooth", ipa: "/tuːθ/", pos: "noun", def: { en: "one of the white things in your mouth. Plural: teeth", ru: "один из белых зубов во рту. Мн. ч.: teeth", uz: "og‘izdagi oq tishlardan biri. Ko‘pligi: teeth" }, tr: { ru: "зуб", uz: "tish" }, ex: "My baby sister has one tooth.", exTr: { ru: "У моей маленькой сестры один зуб.", uz: "Kichkina singlimning bitta tishi bor." } },
+          { w: "foot", ipa: "/fʊt/", pos: "noun", def: { en: "the part of your leg you stand on. Plural: feet", ru: "ступня, на которой стоят. Мн. ч.: feet", uz: "oyoqning ustida turadigan qismi. Ko‘pligi: feet" }, tr: { ru: "ступня, нога", uz: "oyoq (panja)" }, ex: "My left foot hurts.", exTr: { ru: "У меня болит левая нога.", uz: "Chap oyog‘im og‘riyapti." } },
+          { w: "mouse", ipa: "/maʊs/", pos: "noun", def: { en: "a small grey animal with a long tail. Plural: mice", ru: "маленький серый зверёк с длинным хвостом. Мн. ч.: mice", uz: "uzun dumli kichik kulrang hayvon. Ko‘pligi: mice" }, tr: { ru: "мышь", uz: "sichqon" }, ex: "Our cat likes to catch a mouse.", exTr: { ru: "Наша кошка любит ловить мышей.", uz: "Mushugimiz sichqon tutishni yaxshi ko‘radi." } },
+          { w: "sheep", ipa: "/ʃiːp/", pos: "noun", def: { en: "a farm animal with wool. Plural: sheep", ru: "домашнее животное с шерстью. Мн. ч.: sheep", uz: "junli uy hayvoni. Ko‘pligi: sheep" }, tr: { ru: "овца", uz: "qo‘y" }, ex: "The sheep are in the field.", exTr: { ru: "Овцы в поле.", uz: "Qo‘ylar dalada." } },
+          { w: "fish", ipa: "/fɪʃ/", pos: "noun", def: { en: "an animal that lives in water. Plural: fish", ru: "животное, которое живёт в воде. Мн. ч.: fish", uz: "suvda yashaydigan hayvon. Ko‘pligi: fish" }, tr: { ru: "рыба", uz: "baliq" }, ex: "I can see three fish in the river.", exTr: { ru: "Я вижу в реке трёх рыб.", uz: "Daryoda uchta baliqni ko‘ryapman." } },
+          { w: "knife", ipa: "/naɪf/", pos: "noun", def: { en: "a thing for cutting food (the k is silent). Plural: knives", ru: "предмет для резки еды (k не читается). Мн. ч.: knives", uz: "ovqat kesadigan narsa (k o‘qilmaydi). Ko‘pligi: knives" }, tr: { ru: "нож", uz: "pichoq" }, ex: "This knife is very sharp.", exTr: { ru: "Этот нож очень острый.", uz: "Bu pichoq juda o‘tkir." } },
+          { w: "shelf", ipa: "/ʃelf/", pos: "noun", def: { en: "a board on a wall for things. Plural: shelves", ru: "доска на стене для вещей. Мн. ч.: shelves", uz: "devordagi narsalar uchun taxta. Ko‘pligi: shelves" }, tr: { ru: "полка", uz: "javon" }, ex: "The shelves are full of books.", exTr: { ru: "Полки полны книг.", uz: "Javonlar kitobga to‘la." } },
+          { w: "wife", ipa: "/waɪf/", pos: "noun", def: { en: "the woman a man is married to. Plural: wives", ru: "женщина, на которой женат мужчина. Мн. ч.: wives", uz: "erkakning turmush o‘rtog‘i. Ko‘pligi: wives" }, tr: { ru: "жена", uz: "xotin, rafiqa" }, ex: "My uncle and his wife live in Moscow.", exTr: { ru: "Мой дядя и его жена живут в Москве.", uz: "Amakim va uning rafiqasi Moskvada yashaydi." } },
+          { w: "leaf", ipa: "/liːf/", pos: "noun", def: { en: "a flat green part of a tree. Plural: leaves", ru: "плоская зелёная часть дерева. Мн. ч.: leaves", uz: "daraxtning yassi yashil qismi. Ko‘pligi: leaves" }, tr: { ru: "лист (дерева)", uz: "barg" }, ex: "In autumn the leaves are yellow.", exTr: { ru: "Осенью листья жёлтые.", uz: "Kuzda barglar sariq bo‘ladi." } },
+        ],
+      },
+      {
+        t: "dialog",
+        lines: [
+          { who: "Anna", voice: "f", text: "Timur, is your grandparents' house big?", tr: { ru: "Тимур, у твоих бабушки и дедушки большой дом?", uz: "Temur, buvang va bobongning uyi kattami?" } },
+          { who: "Timur", voice: "m", text: "Yes, it is. Ten people live there: my grandparents, my uncle, his wife and their six children!", tr: { ru: "Да. Там живут десять человек: бабушка, дедушка, дядя, его жена и их шестеро детей!", uz: "Ha. U yerda o‘n kishi yashaydi: buvim, bobom, amakim, uning xotini va ularning oltita bolasi!" } },
+          { who: "Anna", voice: "f", text: "Wow! Do they have animals?", tr: { ru: "Ого! А животные у них есть?", uz: "Voy! Hayvonlari bormi?" } },
+          { who: "Timur", voice: "m", text: "Yes. They have twenty sheep and a lot of chickens. And there are fish in the river.", tr: { ru: "Да. У них двадцать овец и много кур. А в реке есть рыба.", uz: "Ha. Ularning yigirmata qo‘yi va ko‘p tovug‘i bor. Daryoda esa baliqlar bor." } },
+          { who: "Anna", voice: "f", text: "Are there mice in the house?", tr: { ru: "А в доме есть мыши?", uz: "Uyda sichqonlar bormi?" } },
+          { who: "Timur", voice: "m", text: "Yes, two mice live in the kitchen! But the cat doesn't see them.", tr: { ru: "Да, на кухне живут две мыши! Но кошка их не замечает.", uz: "Ha, oshxonada ikkita sichqon yashaydi! Lekin mushuk ularni ko‘rmaydi." } },
+        ],
+      },
+      {
+        t: "mistakes",
+        items: [
+          {
+            wrong: "There are three childrens in the garden.", right: "There are three children in the garden.",
+            why: { en: "children is already plural — no -s.", ru: "children — уже множественное число, -s не нужно.", uz: "children allaqachon ko‘plik — -s kerak emas." },
+          },
+          {
+            wrong: "People is very kind here.", right: "People are very kind here.",
+            why: { en: "people is plural, so the verb is are. Russian «народ» and Uzbek “xalq” are singular — don't let them confuse you.", ru: "people — множественное число, поэтому are. Не путайте с русским «народ» (ед. ч.).", uz: "people — ko‘plik, shuning uchun are. O‘zbekcha “xalq” (birlik) bilan adashtirmang." },
+          },
+          {
+            wrong: "I have two knifes.", right: "I have two knives.",
+            why: { en: "knife → knives: -fe changes to -ves.", ru: "knife → knives: -fe меняется на -ves.", uz: "knife → knives: -fe -ves ga o‘zgaradi." },
+          },
+          {
+            wrong: "My grandfather has ten sheeps.", right: "My grandfather has ten sheep.",
+            why: { en: "sheep has the same form in the plural.", ru: "sheep во множественном числе не меняется.", uz: "sheep ko‘plikda o‘zgarmaydi." },
+          },
+          {
+            wrong: "My foots are cold.", right: "My feet are cold.",
+            why: { en: "foot → feet: the vowel changes, no -s.", ru: "foot → feet: меняется гласная, -s не добавляется.", uz: "foot → feet: unli o‘zgaradi, -s qo‘shilmaydi." },
+          },
+          {
+            wrong: "I brush my tooths every day.", right: "I brush my teeth every day.",
+            why: { en: "tooth → teeth, like foot → feet.", ru: "tooth → teeth, как foot → feet.", uz: "tooth → teeth, xuddi foot → feet kabi." },
+          },
+        ],
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-plural-irr-e1", kind: "mc", instr: CHOOSE,
+          prompt: "one child, two ___",
+          options: ["children", "childs", "childrens"], answer: 0,
+          wrong: {
+            1: { en: "child is irregular — it doesn't take -s.", ru: "child — неправильное слово, -s не получает.", uz: "child — noto‘g‘ri ot, -s olmaydi." },
+            2: { en: "children is already plural — no extra -s.", ru: "children уже множественное число — лишнее -s.", uz: "children allaqachon ko‘plik — ortiqcha -s." },
+          },
+          hint: { en: "It ends in -ren.", ru: "Оканчивается на -ren.", uz: "-ren bilan tugaydi." },
+          why: { en: "child → children.", ru: "child → children.", uz: "child → children." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-plural-irr-e2", kind: "match", instr: { en: "Match the singular with its plural.", ru: "Соедините единственное число с множественным.", uz: "Birlikni ko‘plik bilan moslang." },
+          pairs: [
+            { en: "man", m: { en: "men", ru: "men", uz: "men" } },
+            { en: "woman", m: { en: "women", ru: "women", uz: "women" } },
+            { en: "tooth", m: { en: "teeth", ru: "teeth", uz: "teeth" } },
+            { en: "foot", m: { en: "feet", ru: "feet", uz: "feet" } },
+            { en: "mouse", m: { en: "mice", ru: "mice", uz: "mice" } },
+            { en: "person", m: { en: "people", ru: "people", uz: "people" } },
+          ],
+          hint: { en: "oo → ee in two of them.", ru: "В двух словах oo → ee.", uz: "Ikkitasida oo → ee." },
+          why: { en: "man–men, woman–women, tooth–teeth, foot–feet, mouse–mice, person–people.", ru: "man–men, woman–women, tooth–teeth, foot–feet, mouse–mice, person–people.", uz: "man–men, woman–women, tooth–teeth, foot–feet, mouse–mice, person–people." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-plural-irr-e3", kind: "fill", instr: { en: "Write the plural.", ru: "Напишите форму множественного числа.", uz: "Ko‘plik shaklini yozing." },
+          prompt: "one knife, two ___",
+          answer: ["knives"],
+          hint: { en: "-fe → -ves", ru: "-fe → -ves", uz: "-fe → -ves" },
+          why: { en: "knife → knives.", ru: "knife → knives: -fe меняется на -ves.", uz: "knife → knives: -fe -ves ga aylanadi." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-plural-irr-e4", kind: "fill", instr: { en: "Write the plural.", ru: "Напишите форму множественного числа.", uz: "Ko‘plik shaklini yozing." },
+          prompt: "There are three ___ on the wall. (shelf)",
+          answer: ["shelves"],
+          tr: { ru: "На стене три полки.", uz: "Devorda uchta javon bor." },
+          hint: { en: "-f → -ves", ru: "-f → -ves", uz: "-f → -ves" },
+          why: { en: "shelf → shelves.", ru: "shelf → shelves: -f меняется на -ves.", uz: "shelf → shelves: -f -ves ga aylanadi." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-plural-irr-e5", kind: "mc", instr: CHOOSE,
+          prompt: "one sheep, twenty ___",
+          options: ["sheep", "sheeps", "sheepes"], answer: 0,
+          hint: { en: "This word never changes.", ru: "Это слово не меняется.", uz: "Bu so‘z o‘zgarmaydi." },
+          why: { en: "sheep is the same in the singular and plural.", ru: "sheep одинаково в единственном и множественном числе.", uz: "sheep birlikda ham, ko‘plikda ham bir xil." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-plural-irr-e6", kind: "multi", instr: { en: "Choose all the correct plurals.", ru: "Выберите все правильные формы множественного числа.", uz: "Barcha to‘g‘ri ko‘plik shakllarini tanlang." },
+          prompt: "Which plurals are correct?",
+          options: ["men", "childs", "feet", "mouses", "women", "toothes"], answer: [0, 2, 4],
+          hint: { en: "Irregular nouns don't take -s or -es.", ru: "Неправильные слова не получают -s или -es.", uz: "Noto‘g‘ri otlar -s yoki -es olmaydi." },
+          why: { en: "men, feet, women ✓. The others are children, mice, teeth.", ru: "men, feet, women ✓. Остальные правильно: children, mice, teeth.", uz: "men, feet, women ✓. Qolganlari to‘g‘risi: children, mice, teeth." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-plural-irr-e7", kind: "mc", instr: CHOOSE,
+          prompt: "People ___ very friendly in Bukhara.",
+          options: ["is", "are", "am"], answer: 1,
+          wrong: {
+            0: { en: "people looks singular, but it is plural.", ru: "people похоже на единственное число, но это множественное.", uz: "people birlikka o‘xshaydi, lekin ko‘plikda." },
+          },
+          hint: { en: "people = many persons.", ru: "people = много людей.", uz: "people = ko‘p odam." },
+          why: { en: "people is plural: People are friendly.", ru: "people — множественное число: People are friendly.", uz: "people — ko‘plik: People are friendly." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-plural-irr-e8", kind: "fix", instr: FIX,
+          sentence: "The childrens are in the garden.", at: 1, answer: ["children"],
+          hint: { en: "Is the plural already there?", ru: "Множественное число уже есть?", uz: "Ko‘plik allaqachon bormi?" },
+          why: { en: "children is already plural: The children are in the garden.", ru: "children — уже множественное число: The children are in the garden.", uz: "children — allaqachon ko‘plik: The children are in the garden." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-plural-irr-e9", kind: "fix", instr: FIX,
+          sentence: "There are two mouses under the sofa.", at: 3, answer: ["mice"],
+          hint: { en: "mouse has an irregular plural.", ru: "У mouse неправильная форма множественного числа.", uz: "mouse ning ko‘pligi noto‘g‘ri shaklda." },
+          why: { en: "mouse → mice.", ru: "mouse → mice.", uz: "mouse → mice." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-plural-irr-e10", kind: "fix", instr: FIX,
+          sentence: "Many people lives in this building.", at: 2, answer: ["live"],
+          hint: { en: "people is plural. Which verb form?", ru: "people — множественное число. Какая форма глагола?", uz: "people — ko‘plik. Fe’lning qaysi shakli?" },
+          why: { en: "people = they, so no -s: Many people live in this building.", ru: "people = they, поэтому глагол без -s: Many people live…", uz: "people = they, shuning uchun fe’l -s siz: Many people live…" },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-plural-irr-e11", kind: "order", instr: ORDER,
+          words: ["The", "women", "are", "in", "the", "kitchen"], extra: ["is"],
+          tr: { ru: "Женщины на кухне.", uz: "Ayollar oshxonada." },
+          hint: { en: "women is plural. One word is extra.", ru: "women — множественное число. Одно слово лишнее.", uz: "women — ko‘plik. Bitta so‘z ortiqcha." },
+          why: { en: "The women are in the kitchen. — plural subject + are.", ru: "The women are in the kitchen. — подлежащее во мн. ч. + are.", uz: "The women are in the kitchen. — ko‘plikdagi ega + are." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-plural-irr-e12", kind: "order", instr: ORDER,
+          words: ["My", "feet", "are", "very", "cold"], extra: ["foots"],
+          tr: { ru: "У меня очень замёрзли ноги.", uz: "Oyoqlarim juda muzlab qoldi." },
+          hint: { en: "foot → ? One word is wrong and extra.", ru: "foot → ? Одно слово неправильное и лишнее.", uz: "foot → ? Bitta so‘z noto‘g‘ri va ortiqcha." },
+          why: { en: "My feet are very cold. — foots is not a word.", ru: "My feet are very cold. — слова foots не существует.", uz: "My feet are very cold. — foots degan so‘z yo‘q." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-plural-irr-e13", kind: "listen", instr: LISTEN,
+          say: "There are four people in my family, and we have two fish.",
+          prompt: "How many fish do they have?",
+          options: ["one", "two", "four"], answer: 1,
+          wrong: {
+            2: { en: "Four is the number of people in the family.", ru: "Четыре — это количество людей в семье.", uz: "To‘rt — oiladagi odamlar soni." },
+          },
+          hint: { en: "fish has no -s, so listen for the number.", ru: "У fish нет -s, поэтому слушайте число.", uz: "fish -s olmaydi, shuning uchun sonni tinglang." },
+          why: { en: "…we have two fish.", ru: "…we have two fish — две рыбки.", uz: "…we have two fish — ikkita baliq." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-plural-irr-e14", kind: "listen", instr: { en: "Listen. Is it one or more than one?", ru: "Послушайте. Один или больше?", uz: "Tinglang. Bittami yoki ko‘pmi?" },
+          say: "The men are in the garden.",
+          prompt: "How many men?",
+          options: ["one man", "more than one man"], answer: 1,
+          hint: { en: "man /æ/ or men /e/? Listen to the verb too.", ru: "man /æ/ или men /e/? Послушайте и глагол.", uz: "man /æ/ mi yoki men /e/ mi? Fe’lga ham quloq soling." },
+          why: { en: "men /men/ and are = more than one.", ru: "men /men/ и are — больше одного.", uz: "men /men/ va are — bittadan ko‘p." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-plural-irr-e15", kind: "fill", instr: ONE_WORD,
+          prompt: "Dilnoza has three ___, two girls and a boy.",
+          answer: ["children"],
+          tr: { ru: "У Дильнозы трое детей: две девочки и мальчик.", uz: "Dilnozaning uchta farzandi bor: ikki qiz va bir o‘g‘il." },
+          hint: { en: "The plural of child.", ru: "Множественное число от child.", uz: "child ning ko‘pligi." },
+          why: { en: "three children — child → children.", ru: "three children — child → children.", uz: "three children — child → children." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-plural-irr-e16", kind: "fill", instr: ONE_WORD,
+          prompt: "I go to the dentist because one of my ___ hurts.",
+          answer: ["teeth"],
+          tr: { ru: "Я иду к зубному врачу, потому что у меня болит один зуб.", uz: "Tish shifokoriga boraman, chunki tishlarimdan biri og‘riyapti." },
+          hint: { en: "one of my + plural. tooth → ?", ru: "one of my + мн. ч. tooth → ?", uz: "one of my + ko‘plik. tooth → ?" },
+          why: { en: "one of my teeth — after one of we use the plural.", ru: "one of my teeth — после one of нужно множественное число.", uz: "one of my teeth — one of dan keyin ko‘plik keladi." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-plural-irr-e17", kind: "dict", instr: DICT,
+          say: "Two women live next to us.",
+          answer: ["Two women live next to us."],
+          hint: { en: "women sounds like /ˈwɪm.ɪn/ but is spelled with o.", ru: "women звучит как /ˈwɪm.ɪn/, но пишется через o.", uz: "women /ˈwɪm.ɪn/ deb eshitiladi, lekin o bilan yoziladi." },
+          why: { en: "Two women live next to us. — w-o-m-e-n.", ru: "Two women live next to us. — пишется w-o-m-e-n.", uz: "Two women live next to us. — w-o-m-e-n deb yoziladi." },
+        },
+      },
+      {
+        t: "speak", mode: "shadow",
+        prompt: {
+          en: "Listen and repeat. Notice the sound change: man /æ/ → men /e/, foot /ʊ/ → feet /iː/, woman /ʊ/ → women /ɪ/.",
+          ru: "Послушайте и повторите. Обратите внимание на смену звука: man /æ/ → men /e/, foot /ʊ/ → feet /iː/, woman /ʊ/ → women /ɪ/.",
+          uz: "Tinglang va takrorlang. Tovush o‘zgarishiga e’tibor bering: man /æ/ → men /e/, foot /ʊ/ → feet /iː/, woman /ʊ/ → women /ɪ/.",
+        },
+        lines: [
+          { voice: "m", text: "One man, two men.", tr: { ru: "Один мужчина, двое мужчин.", uz: "Bir erkak, ikki erkak." } },
+          { voice: "f", text: "One woman, two women.", tr: { ru: "Одна женщина, две женщины.", uz: "Bir ayol, ikki ayol." } },
+          { voice: "m2", text: "One foot, two feet.", tr: { ru: "Одна нога, две ноги.", uz: "Bir oyoq, ikki oyoq." } },
+          { voice: "f2", text: "The children are at school.", tr: { ru: "Дети в школе.", uz: "Bolalar maktabda." } },
+          { voice: "f", text: "Many people live in our building.", tr: { ru: "В нашем доме живёт много людей.", uz: "Binomizda ko‘p odam yashaydi." } },
+        ],
+      },
+      {
+        t: "write", min: 30,
+        prompt: {
+          en: "Write about the people and animals in your home or your grandparents' home. Use at least four irregular plurals (people, children, men, women, sheep, fish, mice…).",
+          ru: "Напишите о людях и животных в вашем доме или в доме бабушки и дедушки. Используйте минимум четыре неправильные формы множественного числа (people, children, men, women, sheep, fish, mice…).",
+          uz: "Uyingiz yoki buvi-buvangizning uyidagi odamlar va hayvonlar haqida yozing. Kamida to‘rtta noto‘g‘ri ko‘plik shaklini ishlating (people, children, men, women, sheep, fish, mice…).",
+        },
+        tips: [
+          { en: "people / children + are, not is.", ru: "people / children + are, а не is.", uz: "people / children + are, is emas." },
+          { en: "No -s on sheep, fish, children, people.", ru: "Без -s: sheep, fish, children, people.", uz: "sheep, fish, children, people -s olmaydi." },
+        ],
+        model: "Seven people live in my grandparents' house near Samarkand. There are three men, two women and two children. The children are my cousins. My grandfather has fifteen sheep, and there are fish in a small pond in the garden. In winter, two mice live in the kitchen!",
+        modelTr: {
+          ru: "В доме моих бабушки и дедушки под Самаркандом живут семь человек. Там трое мужчин, две женщины и двое детей. Дети — мои двоюродные братья и сёстры. У дедушки пятнадцать овец, а в маленьком пруду в саду есть рыба. Зимой на кухне живут две мыши!",
+          uz: "Samarqand yaqinidagi buvim va bobomning uyida yetti kishi yashaydi. U yerda uchta erkak, ikkita ayol va ikkita bola bor. Bolalar — mening amakivachchalarim. Bobomning o‘n beshta qo‘yi bor, bog‘dagi kichik hovuzda esa baliqlar bor. Qishda oshxonada ikkita sichqon yashaydi!",
+        },
+      },
+    ],
+    quiz: [
+      {
+        id: "a1-plural-irr-q1", kind: "mc", instr: CHOOSE,
+        prompt: "one man, two ___",
+        options: ["mans", "men", "mens"], answer: 1,
+        hint: { en: "Change the vowel.", ru: "Поменяйте гласную.", uz: "Unlini o‘zgartiring." },
+        why: { en: "man → men.", ru: "man → men.", uz: "man → men." },
+      },
+      {
+        id: "a1-plural-irr-q2", kind: "fill", instr: { en: "Write the plural.", ru: "Напишите форму множественного числа.", uz: "Ko‘plik shaklini yozing." },
+        prompt: "In autumn the ___ on the trees are yellow and red. (leaf)",
+        answer: ["leaves"],
+        tr: { ru: "Осенью листья на деревьях жёлтые и красные.", uz: "Kuzda daraxtlardagi barglar sariq va qizil bo‘ladi." },
+        hint: { en: "-f → -ves", ru: "-f → -ves", uz: "-f → -ves" },
+        why: { en: "leaf → leaves.", ru: "leaf → leaves.", uz: "leaf → leaves." },
+      },
+      {
+        id: "a1-plural-irr-q3", kind: "mc", instr: CHOOSE,
+        prompt: "The people in my building ___ very nice.",
+        options: ["is", "are"], answer: 1,
+        hint: { en: "people = plural.", ru: "people — множественное число.", uz: "people — ko‘plik." },
+        why: { en: "The people … are very nice.", ru: "people — множественное число: The people … are very nice.", uz: "people — ko‘plik: The people … are very nice." },
+      },
+      {
+        id: "a1-plural-irr-q4", kind: "fix", instr: FIX,
+        sentence: "I clean my tooths every morning.", at: 3, answer: ["teeth"],
+        hint: { en: "tooth → ?", ru: "tooth → ?", uz: "tooth → ?" },
+        why: { en: "tooth → teeth: I clean my teeth every morning.", ru: "tooth → teeth: I clean my teeth every morning.", uz: "tooth → teeth: I clean my teeth every morning." },
+      },
+      {
+        id: "a1-plural-irr-q5", kind: "order", instr: ORDER,
+        words: ["My", "uncle", "has", "forty", "sheep"], extra: ["sheeps"],
+        tr: { ru: "У моего дяди сорок овец.", uz: "Amakimning qirqta qo‘yi bor." },
+        hint: { en: "sheep doesn't change. One word is extra.", ru: "sheep не меняется. Одно слово лишнее.", uz: "sheep o‘zgarmaydi. Bitta so‘z ortiqcha." },
+        why: { en: "My uncle has forty sheep. — sheeps is not a word.", ru: "My uncle has forty sheep. — sheeps не существует.", uz: "My uncle has forty sheep. — sheeps degan so‘z yo‘q." },
+      },
+    ],
+  },
 ];

@@ -656,10 +656,10 @@ export const LESSONS: ELesson[] = [
       {
         t: "ex", ex: {
           id: "a1-directions-e14", kind: "order", instr: ORDER,
-          words: ["It's", "opposite", "the", "post", "office"], extra: ["to"],
+          words: ["It's", "opposite", "the", "post", "office"], extra: ["of"],
           tr: { ru: "Это напротив почты.", uz: "U pochta ro‘parasida." },
           hint: { en: "opposite + the + place. One word is extra.", ru: "opposite + the + место. Одно слово лишнее.", uz: "opposite + the + joy. Bitta so‘z ortiqcha." },
-          why: { en: "It's opposite the post office. No to after opposite.", ru: "It's opposite the post office. После opposite не нужно to.", uz: "It's opposite the post office. opposite dan keyin to kerak emas." },
+          why: { en: "It's opposite the post office. No of after opposite.", ru: "It's opposite the post office. После opposite не нужно of.", uz: "It's opposite the post office. opposite dan keyin of kerak emas." },
         },
       },
       {
@@ -748,6 +748,373 @@ export const LESSONS: ELesson[] = [
         wrong: { 1: { en: "The museum is on the right, but the street is on the left.", ru: "Музей справа, но улица — налево.", uz: "Muzey o‘ngda, lekin ko‘cha chapda." } },
         hint: { en: "The street comes first, the museum second.", ru: "Сначала улица, потом музей.", uz: "Avval ko‘cha, keyin muzey." },
         why: { en: "“Take the third street on the left.” Then the museum is on your right.", ru: "«Take the third street on the left» — третья улица налево; музей будет справа.", uz: "“Take the third street on the left” — chapdagi uchinchi ko‘cha; muzey o‘ng tomonda bo‘ladi." },
+      },
+    ],
+  },
+  {
+    id: "a1-transport", level: "a1", unit: "a1-u7", title: "Transport",
+    mins: 15, skills: ["vocabulary", "reading", "speaking"],
+    goal: {
+      en: "You will be able to name kinds of transport, say how you travel (by bus, on foot), and use get on / get off, catch, miss, ticket and platform.",
+      ru: "Вы сможете называть виды транспорта, говорить, как вы добираетесь (by bus, on foot), и использовать get on / get off, catch, miss, ticket и platform.",
+      uz: "Siz transport turlarini nomlay olasiz, qanday borishingizni ayta olasiz (by bus, on foot) hamda get on / get off, catch, miss, ticket va platform so‘zlarini ishlata olasiz.",
+    },
+    blocks: [
+      {
+        t: "explain",
+        head: { en: "by bus, by metro — but on foot", ru: "by bus, by metro — но on foot", uz: "by bus, by metro — lekin on foot" },
+        body: {
+          en: "To say how you travel, use by + transport with no a or the: by bus, by metro, by taxi, by train, by plane, by bike, by car. There is one important exception: when you walk, say on foot (or just I walk). To ask, say How do you get to school / work? You can also use take: I take the bus. We take a taxi. Do NOT say with bus (Russian «на автобусе», Uzbek “avtobusda” make this mistake easy) and do NOT say by foot.",
+          ru: "Чтобы сказать, на чём вы едете, используйте by + транспорт без артикля: by bus, by metro, by taxi, by train, by plane, by bike, by car. Важное исключение: если вы идёте пешком — on foot (или просто I walk). Вопрос: How do you get to school / work? (Как ты добираешься до школы / работы?) Можно также использовать take: I take the bus (я езжу на автобусе), We take a taxi (мы берём такси). НЕ говорите with bus (русское «на автобусе» подталкивает к ошибке) и НЕ говорите by foot.",
+          uz: "Qanday transportda borishingizni aytish uchun artiklsiz by + transport ishlatiladi: by bus, by metro, by taxi, by train, by plane, by bike, by car. Muhim istisno: piyoda yursangiz — on foot (yoki shunchaki I walk). Savol: How do you get to school / work? (Maktabga / ishga qanday borasan?) take fe’lini ham ishlatish mumkin: I take the bus (avtobusda boraman), We take a taxi (taksi olamiz). with bus DEMANG (o‘zbekcha “avtobus bilan” xatoga undaydi) va by foot ham DEMANG.",
+        },
+        rules: [
+          { en: "by + bus / metro / taxi / train / plane / bike / car — no a, no the.", ru: "by + bus / metro / taxi / train / plane / bike / car — без a и the.", uz: "by + bus / metro / taxi / train / plane / bike / car — a ham, the ham yo‘q." },
+          { en: "Walking: on foot. I go to school on foot. = I walk to school.", ru: "Пешком: on foot. I go to school on foot. = I walk to school.", uz: "Piyoda: on foot. I go to school on foot. = I walk to school." },
+          { en: "How do you get to work? — I go by metro. / I take the metro.", ru: "How do you get to work? — I go by metro. / I take the metro.", uz: "How do you get to work? — I go by metro. / I take the metro." },
+          { en: "NOT with bus, NOT by the bus, NOT by foot.", ru: "НЕ with bus, НЕ by the bus, НЕ by foot.", uz: "with bus EMAS, by the bus EMAS, by foot EMAS." },
+        ],
+        pattern: "go / travel + by + transport · BUT on foot",
+      },
+      {
+        t: "explain",
+        head: { en: "get on, get off, catch, miss", ru: "get on, get off, catch, miss", uz: "get on, get off, catch, miss" },
+        body: {
+          en: "You get on a bus, train, metro train or plane, and you get off when you arrive. (For a taxi or car, say get in and get out of.) catch = be on time for it: I catch the 8:10 bus. miss = be too late for it: Run, or we'll miss the train! Before a train journey you buy a ticket, and the train leaves from a platform: Platform 2. In Tashkent many people go to work by metro. It is fast, cheap and famous for its beautiful stations.",
+          ru: "В автобус, поезд, метро или самолёт садятся — get on, а выходят, когда приехали, — get off. (В такси или машину — get in, из них — get out of.) catch — успеть на транспорт: I catch the 8:10 bus (я успеваю на автобус в 8:10). miss — опоздать на него: Run, or we'll miss the train! (Бегом, а то опоздаем на поезд!) Перед поездкой покупают билет — ticket, а поезд отправляется с платформы — platform: Platform 2. В Ташкенте многие ездят на работу на метро. Оно быстрое, недорогое и знаменито своими красивыми станциями.",
+          uz: "Avtobus, poyezd, metro yoki samolyotga chiqiladi — get on, yetib kelganda tushiladi — get off. (Taksi yoki mashinaga — get in, ulardan — get out of.) catch — transportga ulgurmoq: I catch the 8:10 bus (8:10 dagi avtobusga ulguraman). miss — kechikib qolmoq: Run, or we'll miss the train! (Yugur, bo‘lmasa poyezddan qolib ketamiz!) Safardan oldin chipta — ticket olinadi, poyezd esa platformadan — platform dan jo‘naydi: Platform 2. Toshkentda ko‘pchilik ishga metroda boradi. U tez, arzon va chiroyli bekatlari bilan mashhur.",
+        },
+        rules: [
+          { en: "get on ↔ get off (bus, train, metro, plane, bike)", ru: "get on ↔ get off — сесть ↔ выйти (автобус, поезд, метро, самолёт, велосипед)", uz: "get on ↔ get off — chiqmoq ↔ tushmoq (avtobus, poyezd, metro, samolyot, velosiped)" },
+          { en: "catch the bus = you are on time · miss the bus = you are late, the bus goes without you", ru: "catch the bus — успеть на автобус · miss the bus — опоздать, автобус уехал без вас", uz: "catch the bus — avtobusga ulgurmoq · miss the bus — kechikmoq, avtobus sizsiz ketdi" },
+          { en: "a ticket to Samarkand · The train leaves from platform 3.", ru: "a ticket to Samarkand — билет до Самарканда · The train leaves from platform 3. — Поезд отправляется с третьей платформы.", uz: "a ticket to Samarkand — Samarqandga chipta · The train leaves from platform 3. — Poyezd 3-platformadan jo‘naydi." },
+          { en: "Don't say lose the bus. Say miss the bus.", ru: "Не говорите lose the bus. Правильно: miss the bus.", uz: "lose the bus demang. To‘g‘risi: miss the bus." },
+        ],
+      },
+      {
+        t: "examples",
+        items: [
+          { en: "I go to school by bus.", tr: { ru: "Я езжу в школу на автобусе.", uz: "Men maktabga avtobusda boraman." }, hl: "by bus" },
+          {
+            en: "My grandfather goes to the market on foot.", tr: { ru: "Мой дедушка ходит на рынок пешком.", uz: "Bobom bozorga piyoda boradi." }, hl: "on foot",
+            note: { en: "on foot — not by foot!", ru: "on foot — не by foot!", uz: "on foot — by foot emas!" },
+          },
+          { en: "How do you get to work? — By metro.", tr: { ru: "Как ты добираешься до работы? — На метро.", uz: "Ishga qanday borasan? — Metroda." }, hl: "How do you get to work?" },
+          { en: "We take a taxi to the airport.", tr: { ru: "Мы едем в аэропорт на такси.", uz: "Biz aeroportga taksida boramiz." }, hl: "take a taxi" },
+          { en: "Olga flies to Moscow by plane.", tr: { ru: "Ольга летит в Москву на самолёте.", uz: "Olga Moskvaga samolyotda uchadi." }, hl: "by plane" },
+          { en: "Get on the metro at Chilanzar.", tr: { ru: "Садитесь в метро на станции Чиланзар.", uz: "Metroga Chilonzor bekatida chiqing." }, hl: "Get on" },
+          { en: "Get off the bus at the third stop.", tr: { ru: "Выходите из автобуса на третьей остановке.", uz: "Avtobusdan uchinchi bekatda tushing." }, hl: "Get off" },
+          { en: "I always catch the 7:30 train.", tr: { ru: "Я всегда успеваю на поезд в 7:30.", uz: "Men doim 7:30 dagi poyezdga ulguraman." }, hl: "catch" },
+          {
+            en: "Hurry up! Don't miss the bus!", tr: { ru: "Поторопись! Не опоздай на автобус!", uz: "Shoshil! Avtobusdan qolib ketma!" }, hl: "miss",
+            note: { en: "miss = be late and the bus goes without you.", ru: "miss — опоздать, и автобус уедет без вас.", uz: "miss — kechikish, avtobus sizsiz ketib qoladi." },
+          },
+          { en: "Two tickets to Bukhara, please.", tr: { ru: "Два билета до Бухары, пожалуйста.", uz: "Buxoroga ikkita chipta, iltimos." }, hl: "tickets" },
+          { en: "The train to Samarkand leaves from platform 2.", tr: { ru: "Поезд до Самарканда отправляется со второй платформы.", uz: "Samarqandga poyezd 2-platformadan jo‘naydi." }, hl: "platform 2" },
+        ],
+      },
+      {
+        t: "vocab",
+        words: [
+          { w: "bus", ipa: "/bʌs/", pos: "noun", def: { en: "a big vehicle that takes many people along the streets", ru: "большая машина, которая возит много людей по улицам", uz: "ko‘chalar bo‘ylab ko‘p odam tashiydigan katta mashina" }, tr: { ru: "автобус", uz: "avtobus" }, ex: "The number 11 bus goes to the centre.", exTr: { ru: "Автобус номер 11 идёт в центр.", uz: "11-avtobus markazga boradi." } },
+          { w: "metro", ipa: "/ˈmet.rəʊ/", pos: "noun", def: { en: "trains that go under the city", ru: "поезда, которые ходят под городом", uz: "shahar ostida yuradigan poyezdlar" }, tr: { ru: "метро", uz: "metro" }, ex: "The metro is fast and cheap.", exTr: { ru: "Метро быстрое и недорогое.", uz: "Metro tez va arzon." } },
+          { w: "taxi", ipa: "/ˈtæk.si/", pos: "noun", def: { en: "a car with a driver that you pay to take you somewhere", ru: "машина с водителем, которому вы платите за поездку", uz: "pul to‘lab biror joyga boriladigan haydovchili mashina" }, tr: { ru: "такси", uz: "taksi" }, ex: "Let's take a taxi. It's late.", exTr: { ru: "Давай возьмём такси. Уже поздно.", uz: "Taksi olaylik. Kech bo‘ldi." } },
+          { w: "train", ipa: "/treɪn/", pos: "noun", def: { en: "long carriages that travel on a railway between cities", ru: "длинные вагоны, которые ездят по железной дороге между городами", uz: "shaharlar orasida temir yo‘lda yuradigan uzun vagonlar" }, tr: { ru: "поезд", uz: "poyezd" }, ex: "The fast train to Samarkand takes two hours.", exTr: { ru: "Скоростной поезд до Самарканда идёт два часа.", uz: "Samarqandga tezyurar poyezd ikki soat yuradi." } },
+          { w: "plane", ipa: "/pleɪn/", pos: "noun", def: { en: "a vehicle that flies in the sky", ru: "транспорт, который летает по небу", uz: "osmonda uchadigan transport" }, tr: { ru: "самолёт", uz: "samolyot" }, ex: "We go to London by plane.", exTr: { ru: "Мы летим в Лондон на самолёте.", uz: "Biz Londonga samolyotda boramiz." } },
+          { w: "bike", ipa: "/baɪk/", pos: "noun", def: { en: "a bicycle: two wheels and you move it with your legs", ru: "велосипед: два колеса, едет, когда крутишь педали", uz: "velosiped: ikki g‘ildirakli, oyoq bilan haydaladi" }, tr: { ru: "велосипед", uz: "velosiped" }, ex: "My brother goes to school by bike.", exTr: { ru: "Мой брат ездит в школу на велосипеде.", uz: "Ukam maktabga velosipedda boradi." } },
+          { w: "on foot", ipa: "/ɒn ˈfʊt/", pos: "phrase", def: { en: "walking, not using transport", ru: "пешком, без транспорта", uz: "piyoda, transportsiz" }, tr: { ru: "пешком", uz: "piyoda" }, ex: "The park is near, so we go on foot.", exTr: { ru: "Парк рядом, поэтому мы идём пешком.", uz: "Park yaqin, shuning uchun piyoda boramiz." } },
+          { w: "ticket", ipa: "/ˈtɪk.ɪt/", pos: "noun", def: { en: "a small paper or code that shows you paid to travel", ru: "бумажка или код, который показывает, что вы оплатили проезд", uz: "yo‘l haqi to‘langanini ko‘rsatadigan qog‘oz yoki kod" }, tr: { ru: "билет", uz: "chipta" }, ex: "I buy my train ticket online.", exTr: { ru: "Я покупаю билет на поезд онлайн.", uz: "Poyezd chiptasini internet orqali olaman." } },
+          { w: "platform", ipa: "/ˈplæt.fɔːm/", pos: "noun", def: { en: "the place in a station where you get on a train", ru: "место на вокзале или станции, где садятся в поезд", uz: "vokzal yoki bekatda poyezdga chiqiladigan joy" }, tr: { ru: "платформа", uz: "platforma" }, ex: "Wait on platform 4, please.", exTr: { ru: "Ждите на четвёртой платформе, пожалуйста.", uz: "Iltimos, 4-platformada kuting." } },
+          { w: "get on", ipa: "/ˌɡet ˈɒn/", pos: "phrasal verb", def: { en: "to go into a bus, train or plane", ru: "сесть в автобус, поезд или самолёт", uz: "avtobus, poyezd yoki samolyotga chiqmoq" }, tr: { ru: "садиться (в транспорт)", uz: "chiqmoq (transportga)" }, ex: "Get on the bus at the front door.", exTr: { ru: "Садитесь в автобус через переднюю дверь.", uz: "Avtobusga oldingi eshikdan chiqing." } },
+          { w: "get off", ipa: "/ˌɡet ˈɒf/", pos: "phrasal verb", def: { en: "to leave a bus, train or plane", ru: "выйти из автобуса, поезда или самолёта", uz: "avtobus, poyezd yoki samolyotdan tushmoq" }, tr: { ru: "выходить (из транспорта)", uz: "tushmoq (transportdan)" }, ex: "We get off at the next station.", exTr: { ru: "Мы выходим на следующей станции.", uz: "Biz keyingi bekatda tushamiz." } },
+          { w: "catch", ipa: "/kætʃ/", pos: "verb", def: { en: "to be on time for a bus or train and get on it", ru: "успеть на автобус или поезд и сесть в него", uz: "avtobus yoki poyezdga ulgurib chiqmoq" }, tr: { ru: "успеть (на транспорт)", uz: "ulgurmoq" }, ex: "I catch the first bus at six.", exTr: { ru: "Я успеваю на первый автобус в шесть.", uz: "Men soat oltidagi birinchi avtobusga ulguraman." } },
+          { w: "miss", ipa: "/mɪs/", pos: "verb", def: { en: "to be too late for a bus or train", ru: "опоздать на автобус или поезд", uz: "avtobus yoki poyezdga kechikib qolmoq" }, tr: { ru: "опоздать (на транспорт)", uz: "qolib ketmoq" }, ex: "Leave now or you'll miss the train.", exTr: { ru: "Выходи сейчас, а то опоздаешь на поезд.", uz: "Hozir chiq, bo‘lmasa poyezddan qolib ketasan." } },
+          { w: "driver", ipa: "/ˈdraɪ.və/", pos: "noun", def: { en: "a person who drives a bus, taxi or car", ru: "человек, который ведёт автобус, такси или машину", uz: "avtobus, taksi yoki mashina haydaydigan odam" }, tr: { ru: "водитель", uz: "haydovchi" }, ex: "The taxi driver knows the city very well.", exTr: { ru: "Таксист очень хорошо знает город.", uz: "Taksi haydovchisi shaharni juda yaxshi biladi." } },
+          { w: "passenger", ipa: "/ˈpæs.ɪn.dʒə/", pos: "noun", def: { en: "a person who travels in a bus, train, plane or taxi, not the driver", ru: "человек, который едет в транспорте, но не водитель", uz: "transportda ketayotgan odam, haydovchi emas" }, tr: { ru: "пассажир", uz: "yo‘lovchi" }, ex: "There are fifty passengers on the bus.", exTr: { ru: "В автобусе пятьдесят пассажиров.", uz: "Avtobusda ellikta yo‘lovchi bor." } },
+        ],
+      },
+      {
+        t: "reading",
+        title: "The Tashkent metro",
+        text: "My name is Aziz and I live in Tashkent. I go to work by metro every day. The metro is fast and cheap, and it's also very beautiful. Every station is different. Some stations have big lamps and colourful walls, and some look like a palace. Tourists often take photos there. The Tashkent metro is the first metro in Central Asia. It opened in 1977, and today there are four lines. I buy my ticket with my phone, or I pay with a card. I get on the train at Chilanzar and I get off at Mustaqillik Maydoni. The journey is about twenty minutes. In the morning the trains are very busy, and sometimes there are no free seats. But the metro is never late, so I never miss the start of work!",
+        tr: {
+          ru: "Меня зовут Азиз, я живу в Ташкенте. Каждый день я езжу на работу на метро. Метро быстрое и недорогое, а ещё очень красивое. Все станции разные. На некоторых — большие люстры и разноцветные стены, а некоторые похожи на дворец. Туристы часто там фотографируют. Ташкентское метро — первое метро в Средней Азии. Оно открылось в 1977 году, и сегодня в нём четыре линии. Я покупаю билет в телефоне или плачу картой. Я сажусь в поезд на станции Чиланзар и выхожу на станции Мустакиллик Майдони. Поездка занимает около двадцати минут. Утром в поездах очень много людей, и иногда нет свободных мест. Но метро никогда не опаздывает, поэтому я никогда не опаздываю к началу работы!",
+          uz: "Mening ismim Aziz, Toshkentda yashayman. Har kuni ishga metroda boraman. Metro tez va arzon, buning ustiga juda chiroyli. Har bir bekat boshqacha. Ba’zi bekatlarda katta qandillar va rang-barang devorlar bor, ba’zilari esa saroyga o‘xshaydi. Sayyohlar u yerda tez-tez suratga tushishadi. Toshkent metrosi — Markaziy Osiyodagi birinchi metro. U 1977-yilda ochilgan, bugun esa unda to‘rtta liniya bor. Chiptani telefonim orqali olaman yoki karta bilan to‘layman. Poyezdga Chilonzor bekatida chiqaman va Mustaqillik maydoni bekatida tushaman. Yo‘l taxminan yigirma daqiqa davom etadi. Ertalab poyezdlarda odam juda ko‘p, ba’zan bo‘sh joy bo‘lmaydi. Lekin metro hech qachon kechikmaydi, shuning uchun men ish boshlanishiga hech qachon kechikmayman!",
+        },
+        note: {
+          en: "Find the transport words: by metro, ticket, get on, get off, miss.",
+          ru: "Найдите в тексте слова о транспорте: by metro, ticket, get on, get off, miss.",
+          uz: "Matndan transport so‘zlarini toping: by metro, ticket, get on, get off, miss.",
+        },
+      },
+      {
+        t: "mistakes",
+        items: [
+          {
+            wrong: "I go to school with bus.", right: "I go to school by bus.",
+            why: { en: "Transport takes by: by bus, by metro. Uzbek “avtobus bilan” makes with tempting — but it's wrong.", ru: "С транспортом используется by: by bus, by metro. Предлог with здесь неверен.", uz: "Transport bilan by ishlatiladi: by bus, by metro. O‘zbekcha “avtobus bilan” with ni ishlatishga undaydi — lekin bu xato." },
+          },
+          {
+            wrong: "I go to work by foot.", right: "I go to work on foot.",
+            why: { en: "Walking is the exception: on foot.", ru: "Пешком — исключение: on foot.", uz: "Piyoda — istisno: on foot." },
+          },
+          {
+            wrong: "We go to Samarkand by the train.", right: "We go to Samarkand by train.",
+            why: { en: "No the after by: by train, by plane.", ru: "После by артикль не нужен: by train, by plane.", uz: "by dan keyin artikl kerak emas: by train, by plane." },
+          },
+          {
+            wrong: "I always lose the bus.", right: "I always miss the bus.",
+            why: { en: "When you are too late for transport, the verb is miss, not lose. (lose = can't find something.)", ru: "Опоздать на транспорт — miss, а не lose (lose — потерять вещь).", uz: "Transportga kechikib qolish — miss, lose emas (lose — biror narsani yo‘qotish)." },
+          },
+          {
+            wrong: "Get down from the bus at the market.", right: "Get off the bus at the market.",
+            why: { en: "Leave a bus, train or metro = get off. Don't translate «слезать» or “tushmoq” word for word.", ru: "Выйти из автобуса, поезда, метро — get off. Не переводите «сойти» дословно.", uz: "Avtobus, poyezd, metrodan tushish — get off. “Tushmoq” ni so‘zma-so‘z tarjima qilmang." },
+          },
+        ],
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-transport-e1", kind: "match",
+          instr: { en: "Match the transport with its description.", ru: "Соедините вид транспорта с его описанием.", uz: "Transport turini uning tavsifi bilan moslang." },
+          pairs: [
+            { en: "plane", m: { en: "it flies in the sky", ru: "летает по небу", uz: "osmonda uchadi" } },
+            { en: "metro", m: { en: "trains under the city", ru: "поезда под городом", uz: "shahar ostidagi poyezdlar" } },
+            { en: "bike", m: { en: "two wheels, you use your legs", ru: "два колеса, крутишь педали", uz: "ikki g‘ildirak, oyoq bilan haydaladi" } },
+            { en: "taxi", m: { en: "a car with a driver you pay", ru: "машина с водителем, которому платишь", uz: "pul to‘lanadigan haydovchili mashina" } },
+            { en: "train", m: { en: "it goes on a railway between cities", ru: "ходит по железной дороге между городами", uz: "shaharlar orasida temir yo‘lda yuradi" } },
+          ],
+          hint: { en: "Think: sky, under the city, two wheels, pay the driver, railway.", ru: "Подумайте: небо, под городом, два колеса, платишь водителю, железная дорога.", uz: "O‘ylang: osmon, shahar osti, ikki g‘ildirak, haydovchiga to‘lov, temir yo‘l." },
+          why: { en: "plane — sky · metro — under the city · bike — two wheels · taxi — pay the driver · train — railway.", ru: "plane — небо · metro — под городом · bike — два колеса · taxi — платишь водителю · train — железная дорога.", uz: "plane — osmon · metro — shahar osti · bike — ikki g‘ildirak · taxi — haydovchiga to‘lov · train — temir yo‘l." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-transport-e2", kind: "mc", instr: CHOOSE,
+          prompt: "I go to school ___ bus.",
+          options: ["by", "with", "on the"], answer: 0,
+          wrong: {
+            1: { en: "Not with — transport takes by.", ru: "Не with — с транспортом используется by.", uz: "with emas — transport bilan by ishlatiladi." },
+            2: { en: "We say by bus — no article.", ru: "Говорим by bus — без артикля.", uz: "by bus deyiladi — artiklsiz." },
+          },
+          hint: { en: "by + transport.", ru: "by + транспорт.", uz: "by + transport." },
+          why: { en: "I go to school by bus. by + transport, no a or the.", ru: "I go to school by bus. by + транспорт, без артикля.", uz: "I go to school by bus. by + transport, artiklsiz." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-transport-e3", kind: "mc", instr: CHOOSE,
+          prompt: "I live very near my school, so I go ___.",
+          options: ["by foot", "on foot", "with foot"], answer: 1,
+          wrong: {
+            0: { en: "by is for transport. Walking is the exception: on foot.", ru: "by — для транспорта. Пешком — исключение: on foot.", uz: "by — transport uchun. Piyoda — istisno: on foot." },
+          },
+          hint: { en: "The exception!", ru: "Исключение!", uz: "Istisno!" },
+          why: { en: "Walking = on foot: I go on foot.", ru: "Пешком = on foot: I go on foot.", uz: "Piyoda = on foot: I go on foot." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-transport-e4", kind: "fill",
+          instr: { en: "Write the verb that means “be on time for”.", ru: "Напишите глагол со значением «успеть на».", uz: "“Ulgurmoq” ma’nosidagi fe’lni yozing." },
+          prompt: "Hurry up! We need to ___ the 8:15 train.",
+          answer: ["catch", "get", "take"],
+          tr: { ru: "Поторопись! Нам нужно успеть на поезд в 8:15.", uz: "Shoshil! 8:15 dagi poyezdga ulgurishimiz kerak." },
+          hint: { en: "The opposite of miss.", ru: "Противоположность miss.", uz: "miss ning teskarisi." },
+          why: { en: "catch the train = be on time and get on it.", ru: "catch the train — успеть на поезд.", uz: "catch the train — poyezdga ulgurmoq." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-transport-e5", kind: "fill",
+          instr: { en: "Write the verb that means “be too late for”.", ru: "Напишите глагол со значением «опоздать на».", uz: "“Kechikib qolmoq” ma’nosidagi fe’lni yozing." },
+          prompt: "Run! Don't ___ the bus! The next one is in forty minutes.",
+          answer: ["miss"],
+          tr: { ru: "Бегом! Не опоздай на автобус! Следующий через сорок минут.", uz: "Yugur! Avtobusdan qolib ketma! Keyingisi qirq daqiqadan keyin." },
+          hint: { en: "The opposite of catch.", ru: "Противоположность catch.", uz: "catch ning teskarisi." },
+          why: { en: "miss the bus = be late, and the bus goes without you.", ru: "miss the bus — опоздать на автобус, он уедет без вас.", uz: "miss the bus — avtobusdan qolib ketmoq, u sizsiz ketadi." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-transport-e6", kind: "fill",
+          instr: { en: "Write the missing word.", ru: "Впишите пропущенное слово.", uz: "Tushirib qoldirilgan so‘zni yozing." },
+          prompt: "The train to Samarkand leaves from ___ 2.",
+          answer: ["platform"],
+          tr: { ru: "Поезд до Самарканда отправляется со второй платформы.", uz: "Samarqandga poyezd 2-platformadan jo‘naydi." },
+          hint: { en: "The place in a station where you wait for a train.", ru: "Место на вокзале, где ждут поезд.", uz: "Vokzalda poyezd kutiladigan joy." },
+          why: { en: "Trains leave from a platform: platform 2.", ru: "Поезда отправляются с платформы: platform 2.", uz: "Poyezdlar platformadan jo‘naydi: platform 2." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-transport-e7", kind: "fix", instr: FIX,
+          sentence: "We get out the bus at the next stop.", at: 2, answer: ["off"],
+          hint: { en: "get on ↔ get ___", ru: "get on ↔ get ___", uz: "get on ↔ get ___" },
+          why: { en: "You get off a bus, train or metro: We get off the bus at the next stop.", ru: "Из автобуса, поезда, метро выходят — get off: We get off the bus at the next stop.", uz: "Avtobus, poyezd, metrodan tushiladi — get off: We get off the bus at the next stop." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-transport-e8", kind: "fix", instr: FIX,
+          sentence: "My father goes to work with car.", at: 5, answer: ["by"],
+          hint: { en: "Which preposition goes with transport?", ru: "Какой предлог используется с транспортом?", uz: "Transport bilan qaysi predlog ishlatiladi?" },
+          why: { en: "by + transport: My father goes to work by car.", ru: "by + транспорт: My father goes to work by car.", uz: "by + transport: My father goes to work by car." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-transport-e9", kind: "order", instr: ORDER_Q,
+          words: ["How", "do", "you", "get", "to", "school"], extra: ["by"],
+          tr: { ru: "Как ты добираешься до школы?", uz: "Maktabga qanday borasan?" },
+          hint: { en: "How + do + you + get to…? One word is extra.", ru: "How + do + you + get to…? Одно слово лишнее.", uz: "How + do + you + get to…? Bitta so‘z ortiqcha." },
+          why: { en: "How do you get to school? — the answer has by: By bus.", ru: "How do you get to school? — by будет в ответе: By bus.", uz: "How do you get to school? — by javobda keladi: By bus." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-transport-e10", kind: "multi", instr: CHOOSE_ALL,
+          prompt: "Which sentences are correct?",
+          options: ["I go to work by metro.", "She goes to school on foot.", "We go there by the taxi.", "He goes to university by foot."], answer: [0, 1],
+          hint: { en: "by + transport (no the) · walking = on foot.", ru: "by + транспорт (без the) · пешком = on foot.", uz: "by + transport (the siz) · piyoda = on foot." },
+          why: {
+            en: "by metro and on foot are correct. “by the taxi” has an extra the; “by foot” should be on foot.",
+            ru: "by metro и on foot — верно. В «by the taxi» лишний the; вместо «by foot» нужно on foot.",
+            uz: "by metro va on foot — to‘g‘ri. “by the taxi” da the ortiqcha; “by foot” o‘rniga on foot kerak.",
+          },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-transport-e11", kind: "mc",
+          instr: { en: "Read “The Tashkent metro” again and answer.", ru: "Перечитайте текст «The Tashkent metro» и ответьте.", uz: "“The Tashkent metro” matnini qayta o‘qing va javob bering." },
+          prompt: "Why do tourists take photos in the metro?",
+          options: ["The stations are beautiful.", "The trains are new.", "The tickets are cheap."], answer: 0,
+          hint: { en: "Look at the sentences about lamps and walls.", ru: "Посмотрите на предложения о люстрах и стенах.", uz: "Qandil va devorlar haqidagi gaplarga qarang." },
+          why: { en: "The stations have big lamps and colourful walls, and some look like a palace.", ru: "На станциях большие люстры и разноцветные стены, некоторые похожи на дворец.", uz: "Bekatlarda katta qandillar va rang-barang devorlar bor, ba’zilari saroyga o‘xshaydi." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-transport-e12", kind: "mc",
+          instr: { en: "Read “The Tashkent metro” again and answer.", ru: "Перечитайте текст «The Tashkent metro» и ответьте.", uz: "“The Tashkent metro” matnini qayta o‘qing va javob bering." },
+          prompt: "Where does Aziz get off the train?",
+          options: ["at Chilanzar", "at Mustaqillik Maydoni", "at the airport"], answer: 1,
+          wrong: { 0: { en: "He gets ON at Chilanzar.", ru: "На Чиланзаре он садится — gets ON.", uz: "Chilonzorda u chiqadi — gets ON." } },
+          hint: { en: "get on = start, get off = finish.", ru: "get on — начало поездки, get off — конец.", uz: "get on — safar boshi, get off — oxiri." },
+          why: { en: "“I get on the train at Chilanzar and I get off at Mustaqillik Maydoni.”", ru: "«I get on the train at Chilanzar and I get off at Mustaqillik Maydoni» — выходит на Мустакиллик Майдони.", uz: "“I get on the train at Chilanzar and I get off at Mustaqillik Maydoni” — Mustaqillik maydonida tushadi." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-transport-e13", kind: "listen", instr: LISTEN,
+          say: "The train to Bukhara leaves at ten fifteen from platform three.",
+          prompt: "Which platform does the train leave from?",
+          options: ["platform 3", "platform 2", "platform 13"], answer: 0,
+          wrong: { 2: { en: "You heard three, not thirteen.", ru: "Прозвучало three, а не thirteen.", uz: "three eshitildi, thirteen emas." } },
+          hint: { en: "Listen for the number after platform.", ru: "Слушайте число после platform.", uz: "platform dan keyingi songa quloq soling." },
+          why: { en: "“…from platform three.” Ten fifteen is the time.", ru: "«…from platform three» — третья платформа. Ten fifteen — это время.", uz: "“…from platform three” — uchinchi platforma. Ten fifteen — bu vaqt." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-transport-e14", kind: "listen", instr: LISTEN,
+          say: "Excuse me, which bus goes to the airport? — The number sixty-seven. The bus stop is opposite the hotel.",
+          prompt: "Which bus goes to the airport?",
+          options: ["number 67", "number 76", "number 17"], answer: 0,
+          hint: { en: "sixty-seven = 6 + 7.", ru: "sixty-seven = 6 и 7.", uz: "sixty-seven = 6 va 7." },
+          why: { en: "“The number sixty-seven” = 67.", ru: "«The number sixty-seven» — автобус 67.", uz: "“The number sixty-seven” — 67-avtobus." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-transport-e15", kind: "dict", instr: DICT,
+          say: "I usually go to work by metro.",
+          answer: ["I usually go to work by metro."],
+          hint: { en: "Seven words. by + transport.", ru: "Семь слов. by + транспорт.", uz: "Yettita so‘z. by + transport." },
+          why: { en: "I usually go to work by metro. — usually before the verb, by metro with no the.", ru: "I usually go to work by metro. — usually перед глаголом, by metro без the.", uz: "I usually go to work by metro. — usually fe’ldan oldin, by metro the siz." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-transport-e16", kind: "mc", instr: CHOOSE,
+          prompt: "You are at the station. Before you get on the train, you buy a ___.",
+          options: ["platform", "ticket", "driver"], answer: 1,
+          hint: { en: "It shows you paid.", ru: "Он показывает, что вы заплатили.", uz: "U to‘lov qilganingizni ko‘rsatadi." },
+          why: { en: "You buy a ticket. The platform is where you wait.", ru: "Покупают билет — ticket. На платформе — platform — ждут поезд.", uz: "Chipta — ticket olinadi. Platformada — platform da poyezd kutiladi." },
+        },
+      },
+      {
+        t: "speak", mode: "shadow",
+        prompt: {
+          en: "Listen and repeat. Then answer the question: How do you get to school or work?",
+          ru: "Послушайте и повторите. Затем ответьте на вопрос: How do you get to school or work?",
+          uz: "Tinglang va takrorlang. Keyin savolga javob bering: How do you get to school or work?",
+        },
+        lines: [
+          { voice: "m", text: "How do you get to work? — I go by metro.", tr: { ru: "Как ты добираешься до работы? — На метро.", uz: "Ishga qanday borasan? — Metroda." } },
+          { voice: "f", text: "I live near my school, so I go on foot.", tr: { ru: "Я живу рядом со школой, поэтому хожу пешком.", uz: "Maktabim yaqinida yashayman, shuning uchun piyoda boraman." } },
+          { voice: "m2", text: "Two tickets to Samarkand, please.", tr: { ru: "Два билета до Самарканда, пожалуйста.", uz: "Samarqandga ikkita chipta, iltimos." } },
+          { voice: "f2", text: "Get off the bus at the third stop.", tr: { ru: "Выходите из автобуса на третьей остановке.", uz: "Avtobusdan uchinchi bekatda tushing." } },
+          { voice: "m", text: "Hurry up, or we'll miss the train!", tr: { ru: "Поторопись, а то опоздаем на поезд!", uz: "Shoshil, bo‘lmasa poyezddan qolib ketamiz!" } },
+        ],
+      },
+      {
+        t: "write", min: 30,
+        prompt: {
+          en: "Write about how you and your family travel. How do you get to school or work? How does someone in your family travel? Do you like the metro, buses or taxis?",
+          ru: "Напишите, как вы и ваша семья передвигаетесь. Как вы добираетесь до школы или работы? Как ездит кто-то из вашей семьи? Вам нравится метро, автобусы или такси?",
+          uz: "Siz va oilangiz qanday yurishingiz haqida yozing. Maktab yoki ishga qanday borasiz? Oilangizdagi kimdir qanday yuradi? Sizga metro, avtobus yoki taksi yoqadimi?",
+        },
+        tips: [
+          { en: "by + transport, but on foot.", ru: "by + транспорт, но on foot.", uz: "by + transport, lekin on foot." },
+          { en: "Use get on / get off and catch / miss at least once.", ru: "Хотя бы раз используйте get on / get off и catch / miss.", uz: "Kamida bir marta get on / get off va catch / miss ishlating." },
+          { en: "he / she + verb-s: My sister goes…", ru: "he / she + глагол с -s: My sister goes…", uz: "he / she + fe’l -s bilan: My sister goes…" },
+        ],
+        model: "I usually go to school by bus. I catch the bus at half past seven and I get off near the park. My mother goes to work by metro because it's fast. My father has a car, but he goes to the market on foot. I like the metro, but I don't like taxis.",
+        modelTr: {
+          ru: "Я обычно езжу в школу на автобусе. Я успеваю на автобус в половине восьмого и выхожу возле парка. Мама ездит на работу на метро, потому что оно быстрое. У папы есть машина, но на рынок он ходит пешком. Мне нравится метро, но не нравятся такси.",
+          uz: "Men odatda maktabga avtobusda boraman. Yetti yarimda avtobusga ulguraman va park yonida tushaman. Onam ishga metroda boradi, chunki u tez. Dadamning mashinasi bor, lekin u bozorga piyoda boradi. Menga metro yoqadi, lekin taksi yoqmaydi.",
+        },
+      },
+    ],
+    quiz: [
+      {
+        id: "a1-transport-q1", kind: "mc", instr: CHOOSE,
+        prompt: "Which sentence is correct?",
+        options: ["I go to work by bike.", "I go to work with bike.", "I go to work by the bike."], answer: 0,
+        hint: { en: "by + transport, no article.", ru: "by + транспорт, без артикля.", uz: "by + transport, artiklsiz." },
+        why: { en: "by bike — by + transport, no a or the.", ru: "by bike — by + транспорт, без a и the.", uz: "by bike — by + transport, a ham, the ham yo‘q." },
+      },
+      {
+        id: "a1-transport-q2", kind: "fill",
+        instr: { en: "Write one verb.", ru: "Впишите один глагол.", uz: "Bitta fe’l yozing." },
+        prompt: "Hurry! The train leaves in two minutes. Don't ___ it!",
+        answer: ["miss"],
+        tr: { ru: "Быстрее! Поезд отправляется через две минуты. Не опоздай на него!", uz: "Tezroq! Poyezd ikki daqiqadan keyin jo‘naydi. Undan qolib ketma!" },
+        hint: { en: "be too late for", ru: "опоздать на", uz: "kechikib qolmoq" },
+        why: { en: "miss the train = be too late for it.", ru: "miss the train — опоздать на поезд.", uz: "miss the train — poyezddan qolib ketmoq." },
+      },
+      {
+        id: "a1-transport-q3", kind: "fix", instr: FIX,
+        sentence: "I go to the university by foot.", at: 5, answer: ["on"],
+        hint: { en: "Walking is the exception.", ru: "Пешком — исключение.", uz: "Piyoda — istisno." },
+        why: { en: "on foot, not by foot.", ru: "on foot, а не by foot.", uz: "on foot, by foot emas." },
+      },
+      {
+        id: "a1-transport-q4", kind: "order", instr: ORDER_Q,
+        words: ["Where", "do", "I", "get", "off"], extra: ["does"],
+        tr: { ru: "Где мне выходить?", uz: "Qayerda tushishim kerak?" },
+        hint: { en: "Where + do + I + get off? One word is extra.", ru: "Where + do + I + get off? Одно слово лишнее.", uz: "Where + do + I + get off? Bitta so‘z ortiqcha." },
+        why: { en: "Where do I get off? — get off = leave the bus or train.", ru: "Where do I get off? — get off = выйти из автобуса или поезда.", uz: "Where do I get off? — get off = avtobus yoki poyezddan tushish." },
+      },
+      {
+        id: "a1-transport-q5", kind: "listen", instr: LISTEN,
+        say: "The next train to Samarkand leaves at nine o'clock from platform four.",
+        prompt: "What time does the train leave?",
+        options: ["at nine o'clock", "at four o'clock", "at five o'clock"], answer: 0,
+        wrong: { 1: { en: "Four is the platform, not the time.", ru: "Четыре — это платформа, а не время.", uz: "To‘rt — bu platforma, vaqt emas." } },
+        hint: { en: "Listen for at + time.", ru: "Слушайте at + время.", uz: "at + vaqt ga quloq soling." },
+        why: { en: "“…leaves at nine o'clock from platform four.”", ru: "«…leaves at nine o'clock from platform four» — в девять, с четвёртой платформы.", uz: "“…leaves at nine o'clock from platform four” — soat to‘qqizda, 4-platformadan." },
       },
     ],
   },

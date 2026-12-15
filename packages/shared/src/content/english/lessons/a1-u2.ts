@@ -770,5 +770,387 @@ export const LESSONS: ELesson[] = [
       },
     ],
   },
+  {
+    id: "a1-family-words", level: "a1", unit: "a1-u2", title: "Family and relationships",
+    mins: 15, skills: ["vocabulary", "reading", "speaking"],
+    goal: {
+      en: "You will be able to name the people in your family, talk about older and younger brothers and sisters, cousins, uncles and aunts, and say if someone is married or single.",
+      ru: "Вы сможете называть членов своей семьи, говорить о старших и младших братьях и сёстрах, двоюродных братьях и сёстрах, дядях и тётях и сказать, женат человек или нет.",
+      uz: "Siz oila a’zolaringizni nomlay olasiz, aka-uka va opa-singillar, amakivachchalar, amaki va xolalar haqida gapira olasiz hamda kimdir uylangan yoki turmush qurmaganini ayta olasiz.",
+    },
+    blocks: [
+      {
+        t: "explain",
+        head: { en: "Family words come in pairs", ru: "Слова о семье идут парами", uz: "Oila so‘zlari juft-juft bo‘ladi" },
+        body: {
+          en: "Most family words come in pairs: one for a man, one for a woman — father and mother, son and daughter, uncle and aunt. Some words name both together: parents (mother + father), grandparents, children (sons + daughters). Relatives means all the people in your family. Remember: the plural of child is children, and cousin is the same word for a man and a woman.",
+          ru: "Большинство слов о семье идут парами: одно для мужчины, другое для женщины — father и mother, son и daughter, uncle и aunt. Некоторые слова называют обоих сразу: parents — родители (mother + father), grandparents — бабушка и дедушка, children — дети (сыновья + дочери). Relatives — все ваши родственники. Запомните: множественное число от child — children, а cousin — одно слово и для мужчины, и для женщины.",
+          uz: "Oila so‘zlarining ko‘pchiligi juft bo‘ladi: biri erkak uchun, biri ayol uchun — father va mother, son va daughter, uncle va aunt. Ba’zi so‘zlar ikkalasini birga bildiradi: parents — ota-ona, grandparents — buvi va bobo, children — farzandlar (o‘g‘il + qiz). Relatives — barcha qarindoshlaringiz. Esda tuting: child ning ko‘pligi — children, cousin esa erkak uchun ham, ayol uchun ham bitta so‘z.",
+        },
+        rules: [
+          { en: "father / mother → parents · grandfather / grandmother → grandparents", ru: "father / mother → parents (родители) · grandfather / grandmother → grandparents", uz: "father / mother → parents (ota-ona) · grandfather / grandmother → grandparents" },
+          { en: "son / daughter → children (one child) · husband / wife", ru: "son / daughter → children (один ребёнок — child) · husband / wife (муж / жена)", uz: "son / daughter → children (bitta farzand — child) · husband / wife (er / xotin)" },
+          { en: "uncle / aunt · nephew / niece · cousin = a man OR a woman", ru: "uncle / aunt (дядя / тётя) · nephew / niece (племянник / племянница) · cousin — и он, и она", uz: "uncle / aunt · nephew / niece (jiyan) · cousin — erkak ham, ayol ham" },
+          { en: "relatives = all the people in your family", ru: "relatives — все родственники", uz: "relatives — barcha qarindoshlar" },
+        ],
+        pattern: "man / woman: father / mother · son / daughter · husband / wife · uncle / aunt · nephew / niece",
+      },
+      {
+        t: "explain",
+        head: { en: "Older brother, cousin: how English says it", ru: "Старший брат, двоюродная сестра: как это по-английски", uz: "Aka, uka, amakivachcha: inglizcha qanday aytiladi" },
+        body: {
+          en: "Uzbek has different words for older and younger brothers and sisters (aka, uka, opa, singil). English has only brother and sister, so add older or younger (in speech also big or little): my older brother, my younger sister. Uzbek amaki and tog‘a are both uncle; amma and xola are both aunt. Russian двоюродный брат / двоюродная сестра is one short word: cousin. Your brother's or sister's son is your nephew; their daughter is your niece.",
+          ru: "В английском нет отдельных слов для «старшего» и «младшего» брата или сестры, поэтому добавляем older или younger (в разговоре также big или little): my older brother — мой старший брат, my younger sister — моя младшая сестра. Дядя — uncle, тётя — aunt, с какой бы стороны они ни были. Двоюродный брат и двоюродная сестра — одно короткое слово cousin. Сын вашего брата или сестры — nephew (племянник), дочь — niece (племянница).",
+          uz: "O‘zbek tilida aka, uka, opa, singil — har xil so‘zlar. Ingliz tilida faqat brother va sister bor, shuning uchun older (katta) yoki younger (kichik) qo‘shiladi (og‘zaki nutqda big yoki little ham): my older brother — akam, my younger brother — ukam, my older sister — opam, my younger sister — singlim. Amaki va tog‘a — ikkalasi ham uncle; amma va xola — ikkalasi ham aunt. Amakivachcha, xolavachcha, tog‘avachcha, ammavachcha — hammasi bitta so‘z: cousin. Aka-uka yoki opa-singlingizning o‘g‘li — nephew, qizi — niece (ikkalasi ham jiyan).",
+        },
+        rules: [
+          { en: "aka → older brother · uka → younger brother", ru: "старший брат → older brother · младший брат → younger brother", uz: "aka → older brother · uka → younger brother" },
+          { en: "opa → older sister · singil → younger sister", ru: "старшая сестра → older sister · младшая сестра → younger sister", uz: "opa → older sister · singil → younger sister" },
+          { en: "amaki, tog‘a → uncle · amma, xola → aunt", ru: "дядя (по любой линии) → uncle · тётя → aunt", uz: "amaki, tog‘a → uncle · amma, xola → aunt" },
+          { en: "двоюродный брат / сестра, amakivachcha, xolavachcha → cousin", ru: "двоюродный брат / двоюродная сестра → cousin", uz: "amakivachcha, xolavachcha, tog‘avachcha, ammavachcha → cousin" },
+        ],
+      },
+      {
+        t: "explain",
+        head: { en: "Married, single, twins, only child", ru: "Married, single, twins, only child", uz: "Married, single, twins, only child" },
+        body: {
+          en: "Married means a person has a husband or a wife; single means not married. We say married TO someone, not with: Lola is married to a doctor. Twins are two children born on the same day to the same mother. An only child has no brothers or sisters.",
+          ru: "Married — женат или замужем; single — не женат, не замужем. Говорим married TO кому-то, а не with: Lola is married to a doctor — Лола замужем за врачом. Twins — близнецы (двойняшки). An only child — единственный ребёнок в семье, без братьев и сестёр.",
+          uz: "Married — uylangan yoki turmushga chiqqan; single — turmush qurmagan. married TO deyiladi, with emas: Lola is married to a doctor — Lola shifokorga turmushga chiqqan. Twins — egizaklar. An only child — oiladagi yolg‘iz farzand, aka-ukasi yoki opa-singlisi yo‘q.",
+        },
+        rules: [
+          { en: "He is married. · She is single.", ru: "He is married — он женат. · She is single — она не замужем.", uz: "He is married — u uylangan. · She is single — u turmush qurmagan." },
+          { en: "married to (NOT married with): Aziz is married to Lola.", ru: "married to (НЕ married with): Aziz is married to Lola.", uz: "married to (married with — XATO): Aziz is married to Lola." },
+          { en: "I'm an only child. · Ali and Vali are twins.", ru: "I'm an only child — я единственный ребёнок. · Ali and Vali are twins — близнецы.", uz: "I'm an only child — men yolg‘iz farzandman. · Ali and Vali are twins — egizaklar." },
+        ],
+      },
+      {
+        t: "examples",
+        items: [
+          { en: "My parents live in Namangan.", tr: { ru: "Мои родители живут в Намангане.", uz: "Ota-onam Namanganda yashaydi." }, hl: "parents" },
+          { en: "I've got an older brother and a younger sister.", tr: { ru: "У меня есть старший брат и младшая сестра.", uz: "Mening akam va singlim bor." }, hl: "older brother" },
+          {
+            en: "My uncle has got three children.", tr: { ru: "У моего дяди трое детей.", uz: "Amakimning uchta farzandi bor." }, hl: "children",
+            note: { en: "one child, two children — not childs.", ru: "one child, two children — не childs.", uz: "one child, two children — childs emas." },
+          },
+          {
+            en: "Bobur is my cousin.", tr: { ru: "Бобур — мой двоюродный брат.", uz: "Bobur — mening xolavachcham." }, hl: "cousin",
+            note: { en: "cousin = двоюродный брат or сестра; amakivachcha, xolavachcha…", ru: "cousin — двоюродный брат или двоюродная сестра.", uz: "cousin — amakivachcha, xolavachcha, tog‘avachcha yoki ammavachcha." },
+          },
+          { en: "My aunt is a nurse in Moscow.", tr: { ru: "Моя тётя — медсестра в Москве.", uz: "Xolam Moskvada hamshira." }, hl: "aunt" },
+          { en: "Jasur is married to Nodira.", tr: { ru: "Жасур женат на Нодире.", uz: "Jasur Nodiraga uylangan." }, hl: "married to" },
+          { en: "Her husband is a taxi driver.", tr: { ru: "Её муж — таксист.", uz: "Uning eri taksi haydovchisi." }, hl: "husband" },
+          { en: "My sister's son is my nephew.", tr: { ru: "Сын моей сестры — мой племянник.", uz: "Opamning o‘g‘li — mening jiyanim." }, hl: "nephew" },
+          { en: "Anna and Maria are twins.", tr: { ru: "Анна и Мария — близнецы.", uz: "Anna va Mariya egizaklar." }, hl: "twins" },
+          { en: "Tom is an only child.", tr: { ru: "Том — единственный ребёнок в семье.", uz: "Tom oiladagi yolg‘iz farzand." }, hl: "an only child" },
+          { en: "All our relatives come for Navruz.", tr: { ru: "На Навруз приезжают все наши родственники.", uz: "Navro‘zga barcha qarindoshlarimiz keladi." }, hl: "relatives" },
+        ],
+      },
+      {
+        t: "vocab",
+        words: [
+          { w: "parents", ipa: "/ˈpeə.rənts/", pos: "noun", def: { en: "your mother and father", ru: "ваши мама и папа", uz: "onangiz va otangiz" }, tr: { ru: "родители", uz: "ota-ona" }, ex: "My parents are teachers.", exTr: { ru: "Мои родители — учителя.", uz: "Ota-onam o‘qituvchi." } },
+          { w: "grandparents", ipa: "/ˈɡræn.peə.rənts/", pos: "noun", def: { en: "the parents of your mother or father", ru: "родители вашей мамы или папы", uz: "onangiz yoki otangizning ota-onasi" }, tr: { ru: "бабушка и дедушка", uz: "buvi va bobo" }, ex: "My grandparents live in a village.", exTr: { ru: "Мои бабушка и дедушка живут в деревне.", uz: "Buvim va bobom qishloqda yashaydi." } },
+          { w: "husband", ipa: "/ˈhʌz.bənd/", pos: "noun", def: { en: "the man a woman is married to", ru: "мужчина, за которым замужем женщина", uz: "ayol turmushga chiqqan erkak" }, tr: { ru: "муж", uz: "er" }, ex: "Her husband is from Andijan.", exTr: { ru: "Её муж из Андижана.", uz: "Uning eri Andijondan." } },
+          { w: "wife", ipa: "/waɪf/", pos: "noun", def: { en: "the woman a man is married to", ru: "женщина, на которой женат мужчина", uz: "erkak uylangan ayol" }, tr: { ru: "жена", uz: "xotin, rafiqa" }, ex: "His wife is a doctor.", exTr: { ru: "Его жена — врач.", uz: "Uning rafiqasi shifokor." } },
+          { w: "son", ipa: "/sʌn/", pos: "noun", def: { en: "a boy or man who is your child", ru: "мальчик или мужчина — ваш ребёнок", uz: "farzandingiz bo‘lgan o‘g‘il bola yoki erkak" }, tr: { ru: "сын", uz: "o‘g‘il" }, ex: "They've got one son.", exTr: { ru: "У них один сын.", uz: "Ularning bitta o‘g‘li bor." } },
+          { w: "daughter", ipa: "/ˈdɔː.tə/", pos: "noun", def: { en: "a girl or woman who is your child", ru: "девочка или женщина — ваш ребёнок", uz: "farzandingiz bo‘lgan qiz bola yoki ayol" }, tr: { ru: "дочь", uz: "qiz" }, ex: "Their daughter is five.", exTr: { ru: "Их дочери пять лет.", uz: "Ularning qizi besh yoshda." } },
+          { w: "uncle", ipa: "/ˈʌŋ.kəl/", pos: "noun", def: { en: "the brother of your mother or father", ru: "брат вашей мамы или папы", uz: "onangiz yoki otangizning akasi yoki ukasi" }, tr: { ru: "дядя", uz: "amaki, tog‘a" }, ex: "My uncle has got a shop.", exTr: { ru: "У моего дяди есть магазин.", uz: "Tog‘amning do‘koni bor." } },
+          { w: "aunt", ipa: "/ɑːnt/", pos: "noun", def: { en: "the sister of your mother or father", ru: "сестра вашей мамы или папы", uz: "onangiz yoki otangizning opasi yoki singlisi" }, tr: { ru: "тётя", uz: "amma, xola" }, ex: "My aunt makes great plov.", exTr: { ru: "Моя тётя готовит отличный плов.", uz: "Xolam zo‘r palov pishiradi." } },
+          { w: "cousin", ipa: "/ˈkʌz.ən/", pos: "noun", def: { en: "the child of your uncle or aunt", ru: "ребёнок вашего дяди или тёти", uz: "amaki, tog‘a, amma yoki xolangizning farzandi" }, tr: { ru: "двоюродный брат / сестра", uz: "amakivachcha, xolavachcha" }, ex: "I've got ten cousins.", exTr: { ru: "У меня десять двоюродных братьев и сестёр.", uz: "Mening o‘nta amakivachcha-xolavachcham bor." } },
+          { w: "nephew", ipa: "/ˈnef.juː/", pos: "noun", def: { en: "the son of your brother or sister", ru: "сын вашего брата или сестры", uz: "aka-uka yoki opa-singlingizning o‘g‘li" }, tr: { ru: "племянник", uz: "jiyan (o‘g‘il)" }, ex: "My nephew is two years old.", exTr: { ru: "Моему племяннику два года.", uz: "Jiyanim ikki yoshda." } },
+          { w: "niece", ipa: "/niːs/", pos: "noun", def: { en: "the daughter of your brother or sister", ru: "дочь вашего брата или сестры", uz: "aka-uka yoki opa-singlingizning qizi" }, tr: { ru: "племянница", uz: "jiyan (qiz)" }, ex: "My niece loves cartoons.", exTr: { ru: "Моя племянница обожает мультфильмы.", uz: "Jiyanim multfilmlarni yaxshi ko‘radi." } },
+          { w: "relatives", ipa: "/ˈrel.ə.tɪvz/", pos: "noun", def: { en: "all the people in your family", ru: "все люди в вашей семье", uz: "oilangizdagi barcha odamlar" }, tr: { ru: "родственники", uz: "qarindoshlar" }, ex: "We've got a lot of relatives in Fergana.", exTr: { ru: "У нас много родственников в Фергане.", uz: "Farg‘onada qarindoshlarimiz ko‘p." } },
+          { w: "twins", ipa: "/twɪnz/", pos: "noun", def: { en: "two children born on the same day to the same mother", ru: "двое детей, рождённых в один день у одной мамы", uz: "bir onadan bir kunda tug‘ilgan ikki bola" }, tr: { ru: "близнецы", uz: "egizaklar" }, ex: "The twins have got the same jacket.", exTr: { ru: "У близнецов одинаковые куртки.", uz: "Egizaklarning kurtkasi bir xil." } },
+          { w: "married", ipa: "/ˈmær.id/", pos: "adjective", def: { en: "having a husband or wife (opposite: single)", ru: "имеющий мужа или жену (противоположное — single)", uz: "eri yoki xotini bor (teskarisi — single)" }, tr: { ru: "женат / замужем", uz: "uylangan / turmushga chiqqan" }, ex: "My brother is married.", exTr: { ru: "Мой брат женат.", uz: "Akam uylangan." } },
+          { w: "only child", ipa: "/ˌəʊn.li ˈtʃaɪld/", pos: "phrase", def: { en: "a child with no brothers or sisters", ru: "ребёнок без братьев и сестёр", uz: "aka-ukasi va opa-singlisi yo‘q bola" }, tr: { ru: "единственный ребёнок", uz: "yolg‘iz farzand" }, ex: "Is your friend an only child?", exTr: { ru: "Твой друг — единственный ребёнок в семье?", uz: "Do‘sting oiladagi yolg‘iz farzandmi?" } },
+        ],
+      },
+      {
+        t: "reading",
+        title: "My big family",
+        text: "My name is Dilnoza and I'm from Samarkand. I've got a big family. My parents are teachers. I've got an older brother, Jasur, and a younger sister, Malika.\nJasur is twenty-six and he is married. His wife's name is Nodira. They've got a son and a daughter, and they are twins! So I am an aunt: I've got a nephew and a niece.\nMy mother has got two sisters, my aunts Zarina and Gulnora. Aunt Zarina is single, but Aunt Gulnora is married to a doctor from Tashkent. Their son Bobur is my favourite cousin.\nMy grandparents live with us. On Fridays all our relatives come to our house for plov. It's very noisy, but I love it!",
+        tr: {
+          ru: "Меня зовут Дильноза, я из Самарканда. У меня большая семья. Мои родители — учителя. У меня есть старший брат Жасур и младшая сестра Малика.\nЖасуру двадцать шесть лет, он женат. Его жену зовут Нодира. У них сын и дочь, и они близнецы! Значит, я тётя: у меня есть племянник и племянница.\nУ мамы две сестры — мои тёти Зарина и Гульнора. Тётя Зарина не замужем, а тётя Гульнора замужем за врачом из Ташкента. Их сын Бобур — мой любимый двоюродный брат.\nБабушка и дедушка живут с нами. По пятницам все наши родственники приходят к нам на плов. Очень шумно, но мне это нравится!",
+          uz: "Mening ismim Dilnoza, men Samarqanddanman. Oilam katta. Ota-onam o‘qituvchi. Mening akam Jasur va singlim Malika bor.\nJasur yigirma olti yoshda, u uylangan. Uning rafiqasining ismi Nodira. Ularning o‘g‘li va qizi bor, ular egizak! Demak, men ammaman: mening ikkita jiyanim bor.\nOyimning ikkita singlisi bor — xolalarim Zarina va Gulnora. Zarina xola turmush qurmagan, Gulnora xola esa Toshkentlik shifokorga turmushga chiqqan. Ularning o‘g‘li Bobur — mening eng yaxshi ko‘rgan xolavachcham.\nBuvim va bobom biz bilan yashaydi. Juma kunlari barcha qarindoshlarimiz palovga bizning uyga keladi. Juda shovqinli bo‘ladi, lekin menga yoqadi!",
+        },
+        note: {
+          en: "Notice: English says aunt for both amma and xola, and cousin for Bobur.",
+          ru: "Обратите внимание: Бобур — cousin, хотя по-русски «двоюродный брат» — это два слова.",
+          uz: "E’tibor bering: inglizchada amma ham, xola ham — aunt, Bobur esa — cousin.",
+        },
+      },
+      {
+        t: "mistakes",
+        items: [
+          {
+            wrong: "I have got two childs.", right: "I have got two children.",
+            why: { en: "child → children. It is an irregular plural.", ru: "child → children. Это неправильное множественное число.", uz: "child → children. Bu noqonuniy ko‘plik shakli." },
+          },
+          {
+            wrong: "Lola is married with a doctor.", right: "Lola is married to a doctor.",
+            why: { en: "In English: married to someone.", ru: "По-английски: married to кому-то, не with.", uz: "Inglizchada: married to kimgadir, with emas." },
+          },
+          {
+            wrong: "Bobur is my brother. (He is my aunt's son.)", right: "Bobur is my cousin.",
+            why: { en: "In Russian and Uzbek people often call a cousin “brother” or “aka”. In English brother means the same parents; your aunt's or uncle's son is your cousin.", ru: "По-русски двоюродного брата часто называют просто «брат». По-английски brother — только родной брат; сын тёти или дяди — cousin.", uz: "O‘zbekchada amakivachchani ko‘pincha «akam» deyishadi. Inglizchada brother — faqat tug‘ishgan aka-uka; xola yoki amakining o‘g‘li — cousin." },
+          },
+          {
+            wrong: "Sardor is my small brother.", right: "Sardor is my younger brother. / my little brother",
+            why: { en: "For uka (младший брат) say younger or little brother, not small brother.", ru: "«Младший брат» — younger brother или little brother, но не small brother.", uz: "«Uka» — younger brother yoki little brother, small brother emas." },
+          },
+          {
+            wrong: "My aunt's daughter is my niece.", right: "My aunt's daughter is my cousin.",
+            why: { en: "niece = your brother's or sister's daughter. Your aunt's child is your cousin.", ru: "niece — дочь вашего брата или сестры. Ребёнок тёти — cousin.", uz: "niece — aka-uka yoki opa-singlingizning qizi. Xolangiz yoki ammangizning farzandi — cousin." },
+          },
+        ],
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-family-words-e1", kind: "match",
+          instr: { en: "Match the man with the woman.", ru: "Соедините мужское слово с женским.", uz: "Erkakni bildiruvchi so‘zni ayolni bildiruvchi so‘z bilan moslang." },
+          pairs: [
+            { en: "father", m: { en: "mother", ru: "mother (мать)", uz: "mother (ona)" } },
+            { en: "son", m: { en: "daughter", ru: "daughter (дочь)", uz: "daughter (qiz)" } },
+            { en: "husband", m: { en: "wife", ru: "wife (жена)", uz: "wife (xotin)" } },
+            { en: "uncle", m: { en: "aunt", ru: "aunt (тётя)", uz: "aunt (amma, xola)" } },
+            { en: "nephew", m: { en: "niece", ru: "niece (племянница)", uz: "niece (jiyan qiz)" } },
+            { en: "grandfather", m: { en: "grandmother", ru: "grandmother (бабушка)", uz: "grandmother (buvi)" } },
+          ],
+          hint: { en: "Each man has a woman pair.", ru: "У каждого мужского слова есть женская пара.", uz: "Har bir erkak so‘zining ayol jufti bor." },
+          why: { en: "father–mother, son–daughter, husband–wife, uncle–aunt, nephew–niece, grandfather–grandmother.", ru: "father–mother, son–daughter, husband–wife, uncle–aunt, nephew–niece, grandfather–grandmother.", uz: "father–mother, son–daughter, husband–wife, uncle–aunt, nephew–niece, grandfather–grandmother." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-family-words-e2", kind: "mc", instr: CHOOSE,
+          prompt: "My mother's brother is my ___.",
+          options: ["cousin", "uncle", "nephew"], answer: 1,
+          wrong: {
+            0: { en: "A cousin is your uncle's or aunt's child.", ru: "cousin — ребёнок дяди или тёти.", uz: "cousin — amaki yoki xolaning farzandi." },
+            2: { en: "A nephew is your brother's or sister's son.", ru: "nephew — сын брата или сестры.", uz: "nephew — aka-uka yoki opa-singilning o‘g‘li." },
+          },
+          hint: { en: "Tog‘a in Uzbek.", ru: "Брат мамы — это…", uz: "Onamning akasi — tog‘a." },
+          why: { en: "Your mother's or father's brother is your uncle.", ru: "Брат мамы или папы — uncle (дядя).", uz: "Ona yoki otaning aka-ukasi — uncle (tog‘a, amaki)." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-family-words-e3", kind: "mc", instr: CHOOSE,
+          prompt: "My aunt's daughter is my ___.",
+          options: ["sister", "niece", "cousin"], answer: 2,
+          wrong: {
+            0: { en: "Your sister has the same parents as you.", ru: "У сестры те же родители, что и у вас.", uz: "Singlingizning ota-onasi siznikiga o‘xshash." },
+            1: { en: "A niece is your brother's or sister's daughter.", ru: "niece — дочь брата или сестры.", uz: "niece — aka-uka yoki opa-singilning qizi." },
+          },
+          hint: { en: "двоюродная сестра / xolavachcha", ru: "двоюродная сестра", uz: "xolavachcha yoki ammavachcha" },
+          why: { en: "The child of your aunt or uncle is your cousin — for boys and girls.", ru: "Ребёнок тёти или дяди — cousin, и для мальчиков, и для девочек.", uz: "Xola, amma, amaki yoki tog‘aning farzandi — cousin, o‘g‘il bo‘lsa ham, qiz bo‘lsa ham." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-family-words-e4", kind: "fill",
+          instr: { en: "Write the family word.", ru: "Напишите слово, обозначающее родственника.", uz: "Qarindoshni bildiruvchi so‘zni yozing." },
+          prompt: "My father's father is my ___.",
+          answer: ["grandfather", "grandpa", "granddad", "grandad"],
+          tr: { ru: "Отец моего папы — мой дедушка.", uz: "Otamning otasi — mening bobom." },
+          hint: { en: "grand + …", ru: "grand + …", uz: "grand + …" },
+          why: { en: "Your father's or mother's father is your grandfather.", ru: "Отец папы или мамы — grandfather (дедушка).", uz: "Ota yoki onaning otasi — grandfather (bobo)." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-family-words-e5", kind: "mc", instr: CHOOSE,
+          prompt: "Jasur is 25. I am 18. Jasur is my ___ brother.",
+          options: ["younger", "older", "little"], answer: 1,
+          wrong: {
+            0: { en: "Jasur is 25 — he was born before you.", ru: "Жасуру 25 — он родился раньше вас.", uz: "Jasur 25 yoshda — u sizdan oldin tug‘ilgan." },
+            2: { en: "little brother = younger brother (uka).", ru: "little brother — младший брат.", uz: "little brother — uka." },
+          },
+          hint: { en: "He is aka, not uka.", ru: "Он старше вас.", uz: "U aka, uka emas." },
+          why: { en: "Jasur is older than you: my older brother.", ru: "Жасур старше вас: my older brother — мой старший брат.", uz: "Jasur sizdan katta: my older brother — akam." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-family-words-e6", kind: "fill",
+          instr: { en: "Write the family word.", ru: "Напишите слово, обозначающее родственника.", uz: "Qarindoshni bildiruvchi so‘zni yozing." },
+          prompt: "My sister's son is my ___.",
+          answer: ["nephew"],
+          tr: { ru: "Сын моей сестры — мой племянник.", uz: "Opamning o‘g‘li — mening jiyanim." },
+          hint: { en: "A boy: n…", ru: "Мальчик: n…", uz: "O‘g‘il bola: n…" },
+          why: { en: "Your brother's or sister's son is your nephew; a daughter is your niece.", ru: "Сын брата или сестры — nephew; дочь — niece.", uz: "Aka-uka yoki opa-singilning o‘g‘li — nephew; qizi — niece." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-family-words-e7", kind: "fix", instr: FIX,
+          sentence: "Lola is married with a doctor.", at: 3, answer: ["to"],
+          hint: { en: "Which preposition goes with married?", ru: "Какой предлог идёт с married?", uz: "married bilan qaysi predlog keladi?" },
+          why: { en: "We say married to someone: Lola is married to a doctor.", ru: "Говорим married to: Lola is married to a doctor.", uz: "married to deyiladi: Lola is married to a doctor." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-family-words-e8", kind: "fix", instr: FIX,
+          sentence: "My uncle has got two childs.", at: 4, answer: ["children"],
+          hint: { en: "Irregular plural.", ru: "Неправильное множественное число.", uz: "Noqonuniy ko‘plik." },
+          why: { en: "child → children: My uncle has got two children.", ru: "child → children: My uncle has got two children.", uz: "child → children: My uncle has got two children." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-family-words-e9", kind: "multi", instr: CHOOSE_ALL,
+          prompt: "Which words are only for women?",
+          options: ["aunt", "nephew", "niece", "cousin", "wife"], answer: [0, 2, 4],
+          hint: { en: "cousin is for both.", ru: "cousin — для обоих.", uz: "cousin — ikkalasi uchun." },
+          why: { en: "aunt, niece and wife are women. nephew is a man; cousin can be a man or a woman.", ru: "aunt, niece и wife — женщины. nephew — мужчина; cousin — и мужчина, и женщина.", uz: "aunt, niece va wife — ayollar. nephew — erkak; cousin — erkak ham, ayol ham." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-family-words-e10", kind: "order", instr: ORDER,
+          words: ["My", "uncle", "has", "got", "three", "children"], extra: ["have"],
+          tr: { ru: "У моего дяди трое детей.", uz: "Amakimning uchta farzandi bor." },
+          hint: { en: "My uncle = he. One word is extra.", ru: "My uncle = he. Одно слово лишнее.", uz: "My uncle = he. Bitta so‘z ortiqcha." },
+          why: { en: "My uncle has got three children. have is extra — uncle is he.", ru: "My uncle has got three children. have лишнее — uncle = he.", uz: "My uncle has got three children. have ortiqcha — uncle = he." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-family-words-e11", kind: "mc",
+          instr: { en: "Read “My big family” and choose the answer.", ru: "Прочитайте текст «My big family» и выберите ответ.", uz: "“My big family” matnini o‘qing va javobni tanlang." },
+          prompt: "Who is Nodira?",
+          options: ["Dilnoza's sister", "Jasur's wife", "Dilnoza's aunt"], answer: 1,
+          hint: { en: "Find the sentence with Nodira.", ru: "Найдите предложение с именем Нодира.", uz: "Nodira ismi bor gapni toping." },
+          why: { en: "His wife's name is Nodira — his = Jasur's.", ru: "His wife's name is Nodira — his = Жасура, то есть Нодира — жена Жасура.", uz: "His wife's name is Nodira — his = Jasurning, ya’ni Nodira — Jasurning rafiqasi." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-family-words-e12", kind: "mc",
+          instr: { en: "Read “My big family” and choose the answer.", ru: "Прочитайте текст «My big family» и выберите ответ.", uz: "“My big family” matnini o‘qing va javobni tanlang." },
+          prompt: "Bobur is Dilnoza's ___.",
+          options: ["brother", "nephew", "cousin"], answer: 2,
+          hint: { en: "Bobur's mother is Dilnoza's aunt.", ru: "Мама Бобура — тётя Дильнозы.", uz: "Boburning onasi — Dilnozaning xolasi." },
+          why: { en: "Bobur is Aunt Gulnora's son, so he is Dilnoza's cousin.", ru: "Бобур — сын тёти Гульноры, значит он cousin Дильнозы.", uz: "Bobur — Gulnora xolaning o‘g‘li, demak u Dilnozaning cousin i (xolavachchasi)." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-family-words-e13", kind: "multi",
+          instr: { en: "Read “My big family” and choose all the true sentences.", ru: "Прочитайте «My big family» и выберите все верные предложения.", uz: "“My big family” ni o‘qing va barcha to‘g‘ri gaplarni tanlang." },
+          prompt: "Which sentences are true?",
+          options: ["Dilnoza has got a younger sister.", "Jasur is single.", "Aunt Zarina is married.", "Dilnoza's grandparents live with her family.", "Jasur's children are twins."], answer: [0, 3, 4],
+          hint: { en: "Check Jasur and Aunt Zarina again.", ru: "Перечитайте, что сказано о Жасуре и тёте Зарине.", uz: "Jasur va Zarina xola haqidagi gaplarni qayta o‘qing." },
+          why: { en: "Jasur is married, and Aunt Zarina is single. The other three sentences are true.", ru: "Жасур женат, а тётя Зарина не замужем. Остальные три предложения верны.", uz: "Jasur uylangan, Zarina xola esa turmush qurmagan. Qolgan uchta gap to‘g‘ri." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-family-words-e14", kind: "fill",
+          instr: { en: "Complete the sentence about the text.", ru: "Дополните предложение по тексту.", uz: "Matn asosida gapni to‘ldiring." },
+          prompt: "Jasur's son is Dilnoza's nephew, and his daughter is her ___.",
+          answer: ["niece"],
+          tr: { ru: "Сын Жасура — племянник Дильнозы, а его дочь — её племянница.", uz: "Jasurning o‘g‘li — Dilnozaning jiyani, qizi ham uning jiyani." },
+          hint: { en: "nephew → ? (for a girl)", ru: "nephew → ? (для девочки)", uz: "nephew → ? (qiz uchun)" },
+          why: { en: "A brother's daughter is your niece.", ru: "Дочь брата — niece (племянница).", uz: "Akaning qizi — niece (jiyan qiz)." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-family-words-e15", kind: "listen", instr: LISTEN,
+          say: "This is my cousin Kamila. Her mother is my aunt. Kamila hasn't got any brothers or sisters.",
+          prompt: "What is true about Kamila?",
+          options: ["She's an only child.", "She's got a twin sister.", "She's the speaker's sister."], answer: 0,
+          wrong: {
+            1: { en: "She hasn't got any brothers or sisters.", ru: "У неё нет ни братьев, ни сестёр.", uz: "Uning aka-ukasi ham, opa-singlisi ham yo‘q." },
+            2: { en: "Kamila is the speaker's cousin.", ru: "Камила — двоюродная сестра говорящего.", uz: "Kamila — so‘zlovchining xolavachchasi (cousin)." },
+          },
+          hint: { en: "No brothers or sisters = ?", ru: "Нет братьев и сестёр = ?", uz: "Aka-uka va opa-singil yo‘q = ?" },
+          why: { en: "No brothers or sisters means she is an only child.", ru: "Нет братьев и сестёр — значит, она единственный ребёнок (an only child).", uz: "Aka-uka va opa-singlisi yo‘q — demak, u yolg‘iz farzand (an only child)." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-family-words-e16", kind: "dict", instr: DICT,
+          say: "My aunt is married to a doctor.",
+          answer: ["My aunt is married to a doctor."],
+          hint: { en: "Seven words. married + to.", ru: "Семь слов. married + to.", uz: "Yetti so‘z. married + to." },
+          why: { en: "My aunt is married to a doctor. — remember married to.", ru: "My aunt is married to a doctor — моя тётя замужем за врачом. Запомните: married to.", uz: "My aunt is married to a doctor — xolam shifokorga turmushga chiqqan. Esda tuting: married to." },
+        },
+      },
+      {
+        t: "speak", mode: "shadow",
+        prompt: {
+          en: "Listen and repeat. Then say the sentences again about your own family.",
+          ru: "Послушайте и повторите. Затем скажите эти предложения о своей семье.",
+          uz: "Tinglang va takrorlang. Keyin bu gaplarni o‘z oilangiz haqida ayting.",
+        },
+        lines: [
+          { voice: "f", text: "I've got an older brother and two younger sisters.", tr: { ru: "У меня есть старший брат и две младшие сестры.", uz: "Mening akam va ikkita singlim bor." } },
+          { voice: "m", text: "My uncle is married to a teacher.", tr: { ru: "Мой дядя женат на учительнице.", uz: "Amakim o‘qituvchiga uylangan." } },
+          { voice: "f2", text: "My cousins live in Moscow.", tr: { ru: "Мои двоюродные братья и сёстры живут в Москве.", uz: "Amakivachchalarim Moskvada yashaydi." } },
+          { voice: "m2", text: "My niece and nephew are twins.", tr: { ru: "Мои племянница и племянник — близнецы.", uz: "Jiyanlarim egizak." } },
+        ],
+      },
+      {
+        t: "write", min: 30,
+        prompt: {
+          en: "Write about your family: your parents, older or younger brothers and sisters, and one uncle, aunt or cousin. Who is married?",
+          ru: "Напишите о своей семье: родители, старшие или младшие братья и сёстры, а также один дядя, тётя или двоюродный брат/сестра. Кто из них женат или замужем?",
+          uz: "Oilangiz haqida yozing: ota-onangiz, aka-uka va opa-singillaringiz hamda bitta amaki, xola yoki amakivachchangiz. Kim uylangan yoki turmushga chiqqan?",
+        },
+        tips: [
+          { en: "aka = older brother, singil = younger sister.", ru: "старший брат = older brother, младшая сестра = younger sister.", uz: "aka = older brother, singil = younger sister." },
+          { en: "married to, not married with.", ru: "married to, а не married with.", uz: "married to, married with emas." },
+          { en: "cousin is one word for двоюродный брат and сестра.", ru: "cousin — одно слово для двоюродного брата и сестры.", uz: "cousin — amakivachcha, xolavachcha uchun bitta so‘z." },
+        ],
+        model: "There are five people in my family. My parents are doctors. I've got an older sister, Aziza, and a younger brother, Sardor. Aziza is married to a teacher, and they've got a little son, so I've got a nephew. My aunt Lola lives in Moscow. Her daughter Nigora is my favourite cousin.",
+        modelTr: {
+          ru: "В моей семье пять человек. Мои родители — врачи. У меня есть старшая сестра Азиза и младший брат Сардор. Азиза замужем за учителем, у них маленький сын, так что у меня есть племянник. Моя тётя Лола живёт в Москве. Её дочь Нигора — моя любимая двоюродная сестра.",
+          uz: "Oilamizda besh kishi bor. Ota-onam shifokor. Mening opam Aziza va ukam Sardor bor. Aziza o‘qituvchiga turmushga chiqqan, ularning kichkina o‘g‘li bor, demak mening jiyanim bor. Xolam Lola Moskvada yashaydi. Uning qizi Nigora — eng yaxshi ko‘rgan xolavachcham.",
+        },
+      },
+    ],
+    quiz: [
+      {
+        id: "a1-family-words-q1", kind: "mc", instr: CHOOSE,
+        prompt: "Your father's sister is your ___.",
+        options: ["aunt", "niece", "cousin"], answer: 0,
+        hint: { en: "amma in Uzbek.", ru: "Сестра папы — это…", uz: "Otaning opa-singlisi — amma." },
+        why: { en: "The sister of your mother or father is your aunt.", ru: "Сестра мамы или папы — aunt (тётя).", uz: "Ona yoki otaning opa-singlisi — aunt (amma, xola)." },
+      },
+      {
+        id: "a1-family-words-q2", kind: "mc", instr: CHOOSE,
+        prompt: "Ali and Vali have the same mother and the same birthday. They are ___.",
+        options: ["twins", "cousins", "uncles"], answer: 0,
+        hint: { en: "Born on the same day.", ru: "Родились в один день.", uz: "Bir kunda tug‘ilgan." },
+        why: { en: "Two children of one mother born on the same day are twins.", ru: "Двое детей одной мамы, рождённые в один день, — twins (близнецы).", uz: "Bir onadan bir kunda tug‘ilgan ikki bola — twins (egizaklar)." },
+      },
+      {
+        id: "a1-family-words-q3", kind: "fill",
+        instr: { en: "Write the family word.", ru: "Напишите слово, обозначающее родственника.", uz: "Qarindoshni bildiruvchi so‘zni yozing." },
+        prompt: "My uncle's children are my ___.",
+        answer: ["cousins"],
+        tr: { ru: "Дети моего дяди — мои двоюродные братья и сёстры.", uz: "Amakimning farzandlari — mening amakivachchalarim." },
+        hint: { en: "Plural: more than one.", ru: "Множественное число.", uz: "Ko‘plik shakli." },
+        why: { en: "The children of your uncle or aunt are your cousins.", ru: "Дети дяди или тёти — cousins.", uz: "Amaki yoki xolaning farzandlari — cousins." },
+      },
+      {
+        id: "a1-family-words-q4", kind: "fix", instr: FIX,
+        sentence: "My aunt's son is my nephew.", at: 5, answer: ["cousin"],
+        hint: { en: "nephew = your brother's or sister's son.", ru: "nephew — сын брата или сестры.", uz: "nephew — aka-uka yoki opa-singilning o‘g‘li." },
+        why: { en: "Your aunt's son is your cousin.", ru: "Сын тёти — cousin (двоюродный брат).", uz: "Xola yoki ammaning o‘g‘li — cousin." },
+      },
+      {
+        id: "a1-family-words-q5", kind: "mc", instr: CHOOSE,
+        prompt: "I haven't got any brothers or sisters. I'm ___.",
+        options: ["an only child", "single", "a twin"], answer: 0,
+        hint: { en: "single is about marriage.", ru: "single — это о браке.", uz: "single — turmush haqida." },
+        why: { en: "No brothers or sisters = an only child. single means not married.", ru: "Нет братьев и сестёр = an only child. single — «не женат / не замужем».", uz: "Aka-uka, opa-singil yo‘q = an only child. single — «turmush qurmagan»." },
+      },
+    ],
+  },
   /* @@NEXT@@ */
 ];

@@ -955,5 +955,482 @@ export const LESSONS: ELesson[] = [
       },
     ],
   },
+  {
+    id: "a1-countries", level: "a1", unit: "a1-u1", title: "Countries and nationalities",
+    mins: 15, skills: ["vocabulary", "reading", "pronunciation"],
+    goal: {
+      en: "You will be able to name 12 countries and their nationalities, say where people are from, and use capital letters, “the” and language names correctly.",
+      ru: "Вы сможете назвать 12 стран и национальностей, сказать, откуда люди, и правильно использовать заглавные буквы, артикль the и названия языков.",
+      uz: "Siz 12 ta davlat va millatni ayta olasiz, odamlar qayerdan ekanini gapira olasiz hamda bosh harflar, the artikli va til nomlarini to‘g‘ri ishlata olasiz.",
+    },
+    blocks: [
+      {
+        t: "explain",
+        head: { en: "Country → nationality", ru: "Страна → национальность", uz: "Davlat → millat" },
+        body: {
+          en: "Every country has a nationality word: Uzbekistan → Uzbek, Russia → Russian. Many nationality words end in -an/-ian, -ish or -ese, so learn them in groups. Some are short and special: French, Kazakh, Uzbek. In English, countries, nationalities and languages ALWAYS start with a capital letter, even in the middle of a sentence.",
+          ru: "У каждой страны есть слово для национальности: Uzbekistan → Uzbek, Russia → Russian. Многие такие слова оканчиваются на -an/-ian, -ish или -ese, поэтому их удобно учить группами. Некоторые короткие и особые: French, Kazakh, Uzbek. В английском названия стран, национальностей и языков ВСЕГДА пишутся с заглавной буквы — даже в середине предложения. Это отличие от русского: «русский», «узбек» мы пишем со строчной, а Russian, Uzbek — только с заглавной.",
+          uz: "Har bir davlatning millatni bildiruvchi so‘zi bor: Uzbekistan → Uzbek, Russia → Russian. Bunday so‘zlarning ko‘pi -an/-ian, -ish yoki -ese bilan tugaydi, shuning uchun ularni guruh bo‘lib yodlash qulay. Ba’zilari qisqa va o‘ziga xos: French, Kazakh, Uzbek. Ingliz tilida davlat, millat va til nomlari DOIM bosh harf bilan yoziladi — gap o‘rtasida ham. O‘zbek tilida «o‘zbek», «rus» kichik harf bilan yoziladi, inglizchada esa Uzbek, Russian faqat bosh harf bilan.",
+        },
+        rules: [
+          { en: "-an / -ian: Russia → Russian, Korea → Korean, India → Indian, the USA → American, Germany → German.", ru: "-an / -ian: Russia → Russian, Korea → Korean, India → Indian, the USA → American, Germany → German.", uz: "-an / -ian: Russia → Russian, Korea → Korean, India → Indian, the USA → American, Germany → German." },
+          { en: "-ish: Turkey → Turkish, the UK → British.", ru: "-ish: Turkey → Turkish, the UK → British (Великобритания → британец).", uz: "-ish: Turkey → Turkish, the UK → British (Buyuk Britaniya → britaniyalik)." },
+          { en: "-ese: China → Chinese, Japan → Japanese.", ru: "-ese: China → Chinese, Japan → Japanese. Ударение на -ese: Chi-NESE, Japa-NESE.", uz: "-ese: China → Chinese, Japan → Japanese. Urg‘u -ese ga tushadi: Chi-NESE, Japa-NESE." },
+          { en: "Special: Uzbekistan → Uzbek, Kazakhstan → Kazakh, France → French.", ru: "Особые: Uzbekistan → Uzbek, Kazakhstan → Kazakh (убираем -stan), France → French.", uz: "O‘ziga xos: Uzbekistan → Uzbek, Kazakhstan → Kazakh (-stan tushib qoladi), France → French." },
+          { en: "Capital letters: I'm Uzbek. She speaks Russian. (NOT uzbek, russian)", ru: "Заглавные буквы: I'm Uzbek. She speaks Russian. (НЕ uzbek, russian)", uz: "Bosh harflar: I'm Uzbek. She speaks Russian. (uzbek, russian — XATO)" },
+        ],
+        pattern: "Russia → Russian · Turkey → Turkish · China → Chinese · France → French",
+      },
+      {
+        t: "explain",
+        head: { en: "from + country, be + nationality, the UK / the USA", ru: "from + страна, be + национальность, the UK / the USA", uz: "from + davlat, be + millat, the UK / the USA" },
+        body: {
+          en: "There are two ways to say where you are from: I'm from + country (I'm from Uzbekistan) or I'm + nationality (I'm Uzbek). After be, the nationality is an adjective, so no a/an: She's Chinese. Most countries have no “the”, but the UK and the USA do, because they are “united” groups of states. A language is not always the same word as a nationality: Americans and British people speak English, and many Indians speak Hindi.",
+          ru: "Сказать, откуда вы, можно двумя способами: I'm from + страна (I'm from Uzbekistan) или I'm + национальность (I'm Uzbek). После be национальность — это прилагательное, поэтому артикль не нужен: She's Chinese. Перед большинством стран артикля нет, но у the UK и the USA он есть, потому что это «объединённые» государства (United Kingdom, United States). Язык не всегда совпадает с национальностью: американцы и британцы говорят по-английски (English), а многие индийцы — на хинди (Hindi). Слов «American language» или «Indian language» не бывает.",
+          uz: "Qayerdan ekaningizni ikki usulda aytish mumkin: I'm from + davlat (I'm from Uzbekistan) yoki I'm + millat (I'm Uzbek). be dan keyin millat so‘zi sifat bo‘ladi, shuning uchun artikl kerak emas: She's Chinese. Ko‘p davlat nomlari oldida artikl yo‘q, lekin the UK va the USA oldida the bor, chunki ular «birlashgan» davlatlar (United Kingdom, United States). Til har doim millat bilan bir xil emas: amerikaliklar va britaniyaliklar ingliz tilida (English), ko‘p hindistonliklar esa hindi tilida (Hindi) gapiradi. «American language» yoki «Indian language» degan til yo‘q.",
+        },
+        rules: [
+          { en: "I'm from + country: I'm from Kazakhstan.", ru: "I'm from + страна: I'm from Kazakhstan.", uz: "I'm from + davlat: I'm from Kazakhstan." },
+          { en: "I'm + nationality, no a/an: I'm Kazakh. (NOT I'm from Kazakh.)", ru: "I'm + национальность, без артикля: I'm Kazakh. (НЕ I'm from Kazakh.)", uz: "I'm + millat, artiklsiz: I'm Kazakh. (I'm from Kazakh — XATO.)" },
+          { en: "With “the”: the UK, the USA. Without: Russia, China, Turkey, Uzbekistan.", ru: "С the: the UK, the USA. Без the: Russia, China, Turkey, Uzbekistan.", uz: "the bilan: the UK, the USA. the siz: Russia, China, Turkey, Uzbekistan." },
+          { en: "Language: He speaks Russian / Chinese / Turkish. Americans speak English. In India: Hindi and English.", ru: "Язык: He speaks Russian / Chinese / Turkish. Американцы говорят на English. В Индии — Hindi и English.", uz: "Til: He speaks Russian / Chinese / Turkish. Amerikaliklar English da gapiradi. Hindistonda — Hindi va English." },
+          { en: "Ask: Where are you from? / What's your nationality?", ru: "Спросить: Where are you from? (Откуда ты?) / What's your nationality? (Какой ты национальности?)", uz: "So‘rash: Where are you from? (Qayerdansan?) / What's your nationality? (Millating nima?)" },
+        ],
+        pattern: "I'm from + country · I'm + nationality · the UK / the USA",
+      },
+      {
+        t: "examples",
+        items: [
+          { en: "I'm from Uzbekistan. I'm Uzbek.", hl: "I'm Uzbek", tr: { ru: "Я из Узбекистана. Я узбек.", uz: "Men O‘zbekistondanman. Men o‘zbekman." } },
+          { en: "Olga is from Russia. She's Russian.", hl: "She's Russian", tr: { ru: "Ольга из России. Она русская.", uz: "Olga Rossiyadan. U rus." } },
+          { en: "Aigerim is Kazakh. She's from Almaty.", hl: "Kazakh", tr: { ru: "Айгерим — казашка. Она из Алматы.", uz: "Aygerim qozoq. U Olmaotadan." } },
+          { en: "Emre is from Turkey. He speaks Turkish.", hl: "Turkish", tr: { ru: "Эмре из Турции. Он говорит по-турецки.", uz: "Emre Turkiyadan. U turk tilida gapiradi." } },
+          {
+            en: "Li Wei is from China. He's Chinese.", hl: "Chinese",
+            tr: { ru: "Ли Вэй из Китая. Он китаец.", uz: "Li Vey Xitoydan. U xitoylik." },
+            note: { en: "Stress: CHI-na, but Chi-NESE.", ru: "Ударение: CHI-na, но Chi-NESE.", uz: "Urg‘u: CHI-na, lekin Chi-NESE." },
+          },
+          { en: "Yuki is from Japan. She's Japanese.", hl: "Japanese", tr: { ru: "Юки из Японии. Она японка.", uz: "Yuki Yaponiyadan. U yapon." } },
+          {
+            en: "Tom is from the UK. He's British.", hl: "the UK",
+            tr: { ru: "Том из Великобритании. Он британец.", uz: "Tom Buyuk Britaniyadan. U britaniyalik." },
+            note: { en: "the UK and the USA always need the.", ru: "Перед the UK и the USA всегда нужен артикль the.", uz: "the UK va the USA oldida doim the kerak." },
+          },
+          { en: "Sara is from the USA. She's American.", hl: "the USA", tr: { ru: "Сара из США. Она американка.", uz: "Sara AQShdan. U amerikalik." } },
+          { en: "Hans is German, and Marie is French.", hl: "French", tr: { ru: "Ханс — немец, а Мари — француженка.", uz: "Hans nemis, Mari esa fransuz." } },
+          { en: "Min-jun is from Korea. He's Korean.", hl: "Korean", tr: { ru: "Мин Джун из Кореи. Он кореец.", uz: "Min Jun Koreyadan. U koreys." } },
+          {
+            en: "Priya is Indian. She speaks Hindi and English.", hl: "Indian",
+            tr: { ru: "Прия — индианка. Она говорит на хинди и английском.", uz: "Priya hindistonlik. U hindi va ingliz tillarida gapiradi." },
+            note: { en: "Indian is the nationality; Hindi is a language.", ru: "Indian — национальность, Hindi — язык.", uz: "Indian — millat, Hindi — til." },
+          },
+          { en: "What's your nationality?", hl: "nationality", tr: { ru: "Какой ты национальности?", uz: "Millating nima?" } },
+        ],
+      },
+      {
+        t: "vocab",
+        words: [
+          {
+            w: "country", ipa: "/ˈkʌn.tri/", pos: "noun",
+            def: { en: "a land with its own government, e.g. Uzbekistan, France", ru: "Страна — территория со своим правительством, например Uzbekistan, France. Множественное число: countries.", uz: "Davlat, mamlakat — o‘z hukumati bor hudud, masalan, Uzbekistan, France. Ko‘plikda: countries." },
+            tr: { ru: "страна", uz: "davlat, mamlakat" },
+            ex: "Uzbekistan is a beautiful country.", exTr: { ru: "Узбекистан — красивая страна.", uz: "O‘zbekiston — go‘zal mamlakat." },
+          },
+          {
+            w: "nationality", ipa: "/ˌnæʃ.ənˈæl.ə.ti/", pos: "noun",
+            def: { en: "the country you belong to, e.g. Uzbek, Russian", ru: "Национальность, гражданство — к какой стране вы относитесь: Uzbek, Russian.", uz: "Millat, fuqarolik — qaysi davlatga mansubligingiz: Uzbek, Russian." },
+            tr: { ru: "национальность", uz: "millat, fuqarolik" },
+            ex: "What's your nationality? — I'm Uzbek.", exTr: { ru: "Какой ты национальности? — Я узбек.", uz: "Millating nima? — O‘zbekman." },
+          },
+          {
+            w: "language", ipa: "/ˈlæŋ.ɡwɪdʒ/", pos: "noun",
+            def: { en: "the words people use to speak and write, e.g. English", ru: "Язык — слова, на которых люди говорят и пишут, например English, Uzbek.", uz: "Til — odamlar gapiradigan va yozadigan so‘zlar tizimi, masalan, English, Uzbek." },
+            tr: { ru: "язык", uz: "til" },
+            ex: "I speak two languages: Uzbek and Russian.", exTr: { ru: "Я говорю на двух языках: узбекском и русском.", uz: "Men ikki tilda gapiraman: o‘zbek va rus tillarida." },
+          },
+          {
+            w: "Uzbek", ipa: "/ˈʊz.bek/", pos: "adjective, noun",
+            def: { en: "from Uzbekistan; also the language", ru: "Узбекский, узбек — из Узбекистана. Также название языка. Страна: Uzbekistan.", uz: "O‘zbek — O‘zbekistondan. Til nomi ham. Davlat: Uzbekistan." },
+            tr: { ru: "узбекский; узбек", uz: "o‘zbek" },
+            ex: "My friends are Uzbek.", exTr: { ru: "Мои друзья — узбеки.", uz: "Do‘stlarim o‘zbeklar." },
+          },
+          {
+            w: "Russian", ipa: "/ˈrʌʃ.ən/", pos: "adjective, noun",
+            def: { en: "from Russia; also the language", ru: "Русский — из России. Также название языка. Страна: Russia.", uz: "Rus — Rossiyadan. Til nomi ham. Davlat: Russia." },
+            tr: { ru: "русский", uz: "rus" },
+            ex: "Anna is Russian. She's from Kazan.", exTr: { ru: "Анна русская. Она из Казани.", uz: "Anna rus. U Qozondan." },
+          },
+          {
+            w: "Kazakh", ipa: "/kəˈzæk/", pos: "adjective, noun",
+            def: { en: "from Kazakhstan; also the language", ru: "Казахский, казах — из Казахстана. Также название языка. Страна: Kazakhstan.", uz: "Qozoq — Qozog‘istondan. Til nomi ham. Davlat: Kazakhstan." },
+            tr: { ru: "казахский; казах", uz: "qozoq" },
+            ex: "Is Aigerim Kazakh? — Yes, she is.", exTr: { ru: "Айгерим казашка? — Да.", uz: "Aygerim qozoqmi? — Ha." },
+          },
+          {
+            w: "Turkish", ipa: "/ˈtɜː.kɪʃ/", pos: "adjective, noun",
+            def: { en: "from Turkey; also the language", ru: "Турецкий, турок — из Турции. Также название языка. Страна: Turkey.", uz: "Turk — Turkiyadan. Til nomi ham. Davlat: Turkey." },
+            tr: { ru: "турецкий; турок", uz: "turk" },
+            ex: "Turkish tea is very good.", exTr: { ru: "Турецкий чай очень хороший.", uz: "Turk choyi juda yaxshi." },
+          },
+          {
+            w: "Chinese", ipa: "/ˌtʃaɪˈniːz/", pos: "adjective, noun",
+            def: { en: "from China; also the language", ru: "Китайский, китаец — из Китая. Также название языка. Страна: China.", uz: "Xitoy, xitoylik — Xitoydan. Til nomi ham. Davlat: China." },
+            tr: { ru: "китайский; китаец", uz: "xitoy; xitoylik" },
+            ex: "Chinese is a difficult language.", exTr: { ru: "Китайский — трудный язык.", uz: "Xitoy tili — qiyin til." },
+          },
+          {
+            w: "Japanese", ipa: "/ˌdʒæp.ənˈiːz/", pos: "adjective, noun",
+            def: { en: "from Japan; also the language", ru: "Японский, японец — из Японии. Также название языка. Страна: Japan.", uz: "Yapon — Yaponiyadan. Til nomi ham. Davlat: Japan." },
+            tr: { ru: "японский; японец", uz: "yapon" },
+            ex: "My new phone is Japanese.", exTr: { ru: "Мой новый телефон японский.", uz: "Yangi telefonim yaponcha." },
+          },
+          {
+            w: "British", ipa: "/ˈbrɪt.ɪʃ/", pos: "adjective",
+            def: { en: "from the UK (England, Scotland, Wales, Northern Ireland)", ru: "Британский, британец — из Великобритании (the UK). Язык там — English.", uz: "Britaniyalik — Buyuk Britaniyadan (the UK). U yerdagi til — English." },
+            tr: { ru: "британский", uz: "britaniyalik" },
+            ex: "Our teacher is British. He's from Leeds.", exTr: { ru: "Наш учитель — британец. Он из Лидса.", uz: "Ustozimiz britaniyalik. U Lidsdan." },
+          },
+          {
+            w: "American", ipa: "/əˈmer.ɪ.kən/", pos: "adjective",
+            def: { en: "from the USA", ru: "Американский, американец — из США (the USA). Язык там — English.", uz: "Amerikalik — AQShdan (the USA). U yerdagi til — English." },
+            tr: { ru: "американский", uz: "amerikalik" },
+            ex: "Sara is American, from Chicago.", exTr: { ru: "Сара — американка, из Чикаго.", uz: "Sara amerikalik, Chikagodan." },
+          },
+          {
+            w: "German", ipa: "/ˈdʒɜː.mən/", pos: "adjective, noun",
+            def: { en: "from Germany; also the language", ru: "Немецкий, немец — из Германии. Также название языка. Страна: Germany.", uz: "Nemis — Germaniyadan. Til nomi ham. Davlat: Germany." },
+            tr: { ru: "немецкий; немец", uz: "nemis" },
+            ex: "Is your car German?", exTr: { ru: "Твоя машина немецкая?", uz: "Mashinang nemischami?" },
+          },
+          {
+            w: "French", ipa: "/frentʃ/", pos: "adjective, noun",
+            def: { en: "from France; also the language", ru: "Французский, француз — из Франции. Также название языка. Страна: France.", uz: "Fransuz — Fransiyadan. Til nomi ham. Davlat: France." },
+            tr: { ru: "французский", uz: "fransuz" },
+            ex: "Marie speaks French and English.", exTr: { ru: "Мари говорит по-французски и по-английски.", uz: "Mari fransuz va ingliz tillarida gapiradi." },
+          },
+          {
+            w: "Korean", ipa: "/kəˈriː.ən/", pos: "adjective, noun",
+            def: { en: "from Korea; also the language", ru: "Корейский, кореец — из Кореи. Также название языка. Страна: Korea.", uz: "Koreys — Koreyadan. Til nomi ham. Davlat: Korea." },
+            tr: { ru: "корейский; кореец", uz: "koreys" },
+            ex: "Korean films are very popular.", exTr: { ru: "Корейские фильмы очень популярны.", uz: "Koreys filmlari juda mashhur." },
+          },
+          {
+            w: "Indian", ipa: "/ˈɪn.di.ən/", pos: "adjective",
+            def: { en: "from India (the languages there are Hindi, English and others)", ru: "Индийский, индиец — из Индии. Это не язык: в Индии говорят на хинди, английском и других языках.", uz: "Hindistonlik — Hindistondan. Bu til emas: Hindistonda hindi, ingliz va boshqa tillarda gapirishadi." },
+            tr: { ru: "индийский; индиец", uz: "hindistonlik, hind" },
+            ex: "We love Indian food.", exTr: { ru: "Мы любим индийскую еду.", uz: "Biz hind taomlarini yaxshi ko‘ramiz." },
+          },
+        ],
+      },
+      {
+        t: "reading", title: "An international class",
+        text: "Hello from London! My name is Madina. I'm Uzbek and I'm from Samarkand. This summer I'm at a language school in the UK. My class is very international. Our teacher, Mr Smith, is British. Kenji and Yuki are from Japan. They're Japanese and they're very friendly. Emre is Turkish. He's from Istanbul. Hans is German and Claire is French. Li Na is from China, and her English is very good! Jake is American. He's from New York. Aigerim is from Kazakhstan. She's Kazakh, and her Russian is very good, too. In class we all speak English. In the café we speak English, Russian and Turkish!",
+        tr: {
+          ru: "Привет из Лондона! Меня зовут Мадина. Я узбечка, я из Самарканда. Этим летом я учусь в языковой школе в Великобритании. Мой класс очень интернациональный. Наш учитель, мистер Смит, — британец. Кэндзи и Юки из Японии. Они японцы, и они очень дружелюбные. Эмре — турок. Он из Стамбула. Ханс — немец, а Клэр — француженка. Ли На из Китая, и её английский очень хороший! Джейк — американец. Он из Нью-Йорка. Айгерим из Казахстана. Она казашка, и её русский тоже очень хороший. На уроках мы все говорим по-английски. А в кафе мы говорим по-английски, по-русски и по-турецки!",
+          uz: "Londondan salom! Mening ismim Madina. Men o‘zbekman, Samarqanddanman. Bu yoz men Buyuk Britaniyadagi til maktabidaman. Sinfim juda xalqaro. O‘qituvchimiz janob Smit britaniyalik. Kenji va Yuki Yaponiyadan. Ular yapon va juda samimiy. Emre turk. U Istanbuldan. Hans nemis, Kler esa fransuz. Li Na Xitoydan, uning ingliz tili juda yaxshi! Jeyk amerikalik. U Nyu-Yorkdan. Aygerim Qozog‘istondan. U qozoq, rus tili ham juda yaxshi. Darsda hammamiz ingliz tilida gapiramiz. Kafeda esa ingliz, rus va turk tillarida gaplashamiz!",
+        },
+        note: {
+          en: "Find each country and nationality in the text. Which two need “the”?",
+          ru: "Найдите в тексте все страны и национальности. Перед какими странами стоит the?",
+          uz: "Matndan barcha davlat va millatlarni toping. Qaysi davlatlar oldida the bor?",
+        },
+      },
+      {
+        t: "mistakes",
+        items: [
+          {
+            wrong: "I'm from Uzbek.", right: "I'm from Uzbekistan. / I'm Uzbek.",
+            why: {
+              en: "After from, use the country (Uzbekistan). Use the nationality (Uzbek) without from.",
+              ru: "После from ставим название страны (Uzbekistan). Национальность (Uzbek) используем без from: I'm Uzbek.",
+              uz: "from dan keyin davlat nomi keladi (Uzbekistan). Millat so‘zi (Uzbek) from siz ishlatiladi: I'm Uzbek.",
+            },
+          },
+          {
+            wrong: "He's from UK.", right: "He's from the UK.",
+            why: {
+              en: "The UK and the USA always need the.",
+              ru: "Перед the UK и the USA всегда нужен артикль the.",
+              uz: "the UK va the USA oldida doim the bo‘ladi.",
+            },
+          },
+          {
+            wrong: "I'm from the Russia.", right: "I'm from Russia.",
+            why: {
+              en: "Most countries have no the: Russia, China, Turkey, Uzbekistan.",
+              ru: "Перед большинством стран артикль не нужен: Russia, China, Turkey, Uzbekistan.",
+              uz: "Ko‘p davlat nomlari oldida artikl kerak emas: Russia, China, Turkey, Uzbekistan.",
+            },
+          },
+          {
+            wrong: "She speaks american.", right: "She speaks English.",
+            why: {
+              en: "American is a nationality, not a language. Americans speak English. And always use a capital letter.",
+              ru: "American — национальность, а не язык. Американцы говорят по-английски (English). И не забывайте заглавную букву.",
+              uz: "American — millat, til emas. Amerikaliklar ingliz tilida (English) gapiradi. Bosh harfni ham unutmang.",
+            },
+          },
+          {
+            wrong: "My friend is a Chinese.", right: "My friend is Chinese.",
+            why: {
+              en: "After be, a nationality is an adjective: no a/an. She's Chinese.",
+              ru: "После be национальность — прилагательное, поэтому артикль не нужен: She's Chinese.",
+              uz: "be dan keyin millat so‘zi sifat bo‘ladi, shuning uchun artikl kerak emas: She's Chinese.",
+            },
+          },
+          {
+            wrong: "I speak russian and uzbek.", right: "I speak Russian and Uzbek.",
+            why: {
+              en: "Languages and nationalities always start with a capital letter in English.",
+              ru: "В английском языки и национальности всегда пишутся с заглавной буквы, в отличие от русского.",
+              uz: "Ingliz tilida til va millat nomlari doim bosh harf bilan yoziladi, o‘zbek tilidan farqli ravishda.",
+            },
+          },
+        ],
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-countries-e1", kind: "match",
+          instr: { en: "Match the country with the nationality.", ru: "Соедините страну с национальностью.", uz: "Davlatni millat bilan moslang." },
+          pairs: [
+            { en: "Russia", m: { en: "Russian", ru: "Russian (русский)", uz: "Russian (rus)" } },
+            { en: "Turkey", m: { en: "Turkish", ru: "Turkish (турецкий)", uz: "Turkish (turk)" } },
+            { en: "China", m: { en: "Chinese", ru: "Chinese (китайский)", uz: "Chinese (xitoylik)" } },
+            { en: "Japan", m: { en: "Japanese", ru: "Japanese (японский)", uz: "Japanese (yapon)" } },
+            { en: "the USA", m: { en: "American", ru: "American (американский)", uz: "American (amerikalik)" } },
+          ],
+          hint: { en: "Think of the endings: -an, -ish, -ese.", ru: "Вспомните окончания: -an, -ish, -ese.", uz: "Qo‘shimchalarni eslang: -an, -ish, -ese." },
+          why: { en: "Russia → Russian, Turkey → Turkish, China → Chinese, Japan → Japanese, the USA → American.", ru: "Страна → национальность: Russia → Russian, Turkey → Turkish, China → Chinese, Japan → Japanese, the USA → American.", uz: "Davlat → millat: Russia → Russian, Turkey → Turkish, China → Chinese, Japan → Japanese, the USA → American." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-countries-e2", kind: "mc", instr: CHOOSE,
+          prompt: "Tom is from the UK. He's ___.",
+          options: ["Britain", "British", "UK"], answer: 1,
+          wrong: {
+            0: { en: "Britain is a place (a country), not a nationality.", ru: "Britain — это страна, а не национальность.", uz: "Britain — davlat nomi, millat emas." },
+            2: { en: "The UK is the country. We need the nationality.", ru: "UK — это страна. Нужна национальность.", uz: "UK — davlat. Bizga millat so‘zi kerak." },
+          },
+          hint: { en: "He's + nationality.", ru: "He's + национальность.", uz: "He's + millat." },
+          why: { en: "The UK → British: He's British.", ru: "The UK → British: He's British — «Он британец».", uz: "The UK → British: He's British — «U britaniyalik»." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-countries-e3", kind: "fill",
+          instr: { en: "Write the nationality.", ru: "Напишите национальность.", uz: "Millatni yozing." },
+          prompt: "Yuki is from Japan. She's ___.", answer: ["Japanese"],
+          tr: { ru: "Юки из Японии. Она японка.", uz: "Yuki Yaponiyadan. U yapon." },
+          hint: { en: "Japan + -ese.", ru: "Japan + -ese.", uz: "Japan + -ese." },
+          why: { en: "Japan → Japanese.", ru: "Japan → Japanese. Ударение на последний слог: Japa-NESE.", uz: "Japan → Japanese. Urg‘u oxirgi bo‘g‘inda: Japa-NESE." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-countries-e4", kind: "fill",
+          instr: { en: "Write the nationality.", ru: "Напишите национальность.", uz: "Millatni yozing." },
+          prompt: "Aziz is from Uzbekistan. He's ___.", answer: ["Uzbek"],
+          tr: { ru: "Азиз из Узбекистана. Он узбек.", uz: "Aziz O‘zbekistondan. U o‘zbek." },
+          hint: { en: "Take away -istan.", ru: "Уберите -istan.", uz: "-istan ni olib tashlang." },
+          why: { en: "Uzbekistan → Uzbek: He's Uzbek.", ru: "Uzbekistan → Uzbek: He's Uzbek.", uz: "Uzbekistan → Uzbek: He's Uzbek." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-countries-e5", kind: "fill",
+          instr: { en: "Write one word.", ru: "Впишите одно слово.", uz: "Bitta so‘z yozing." },
+          prompt: "Sara is from ___ USA.", answer: ["the"],
+          tr: { ru: "Сара из США.", uz: "Sara AQShdan." },
+          hint: { en: "The USA is special. What do we put before it?", ru: "the USA — особый случай. Что ставим перед ним?", uz: "the USA — alohida holat. Oldiga nima qo‘yamiz?" },
+          why: { en: "the UK and the USA always take the: from the USA.", ru: "Перед the UK и the USA всегда the: from the USA.", uz: "the UK va the USA oldida doim the: from the USA." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-countries-e6", kind: "multi",
+          instr: { en: "Choose all the countries that need “the”.", ru: "Выберите все страны, перед которыми нужен the.", uz: "Oldida the kerak bo‘lgan barcha davlatlarni tanlang." },
+          prompt: "Which countries need “the”?",
+          options: ["UK", "USA", "Turkey", "India", "Japan"], answer: [0, 1],
+          hint: { en: "Only the “united” ones.", ru: "Только «объединённые» (United).", uz: "Faqat «birlashgan» (United) davlatlar." },
+          why: { en: "the UK (United Kingdom) and the USA (United States). Turkey, India and Japan have no the.", ru: "the UK (United Kingdom) и the USA (United States). Turkey, India и Japan — без the.", uz: "the UK (United Kingdom) va the USA (United States). Turkey, India va Japan — the siz." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-countries-e7", kind: "mc", instr: CHOOSE,
+          prompt: "People in the USA speak ___.",
+          options: ["English", "American", "USA"], answer: 0,
+          wrong: {
+            1: { en: "American is a nationality, not a language.", ru: "American — национальность, а не язык.", uz: "American — millat, til emas." },
+          },
+          hint: { en: "A language, not a nationality.", ru: "Нужен язык, а не национальность.", uz: "Bizga millat emas, til kerak." },
+          why: { en: "Americans speak English.", ru: "Американцы говорят по-английски: English.", uz: "Amerikaliklar ingliz tilida gapiradi: English." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-countries-e8", kind: "mc", instr: CHOOSE,
+          prompt: "Priya is from India. She's ___.",
+          options: ["Indian", "Hindi", "India"], answer: 0,
+          wrong: {
+            1: { en: "Hindi is a language, not a nationality.", ru: "Hindi — это язык, а не национальность.", uz: "Hindi — til, millat emas." },
+            2: { en: "India is the country.", ru: "India — это страна.", uz: "India — davlat nomi." },
+          },
+          hint: { en: "India + -n.", ru: "India + -n.", uz: "India + -n." },
+          why: { en: "India → Indian. She's Indian, and she speaks Hindi.", ru: "India → Indian. She's Indian — она индианка, а говорит на Hindi.", uz: "India → Indian. She's Indian — u hindistonlik, Hindi tilida gapiradi." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-countries-e9", kind: "fix", instr: FIX,
+          sentence: "Emre is Turkey. He's from Istanbul.", at: 2, answer: ["Turkish"],
+          hint: { en: "After is (without from) we need a nationality.", ru: "После is (без from) нужна национальность.", uz: "is dan keyin (from siz) millat so‘zi kerak." },
+          why: { en: "Turkey is the country; the nationality is Turkish: Emre is Turkish.", ru: "Turkey — страна, национальность — Turkish: Emre is Turkish.", uz: "Turkey — davlat, millat — Turkish: Emre is Turkish." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-countries-e10", kind: "fix", instr: FIX,
+          sentence: "My friend is from France. She speaks France.", at: 7, answer: ["French"],
+          hint: { en: "After speaks we need a language.", ru: "После speaks нужен язык.", uz: "speaks dan keyin til nomi kerak." },
+          why: { en: "France is the country; the language is French: She speaks French.", ru: "France — страна, язык — French: She speaks French.", uz: "France — davlat, til — French: She speaks French." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-countries-e11", kind: "order", instr: ORDER,
+          words: ["She", "is", "from", "the", "USA"],
+          tr: { ru: "Она из США.", uz: "U AQShdan." },
+          hint: { en: "A positive sentence (it ends with a full stop). Don't forget the.", ru: "Утвердительное предложение (в конце точка). Не забудьте the.", uz: "Darak gap (oxirida nuqta). the ni unutmang." },
+          why: { en: "She is from the USA. — subject + is + from + the USA.", ru: "She is from the USA. — подлежащее + is + from + the USA.", uz: "She is from the USA. — ega + is + from + the USA." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-countries-e12", kind: "order", instr: ORDER_Q,
+          words: ["What", "is", "your", "nationality"],
+          tr: { ru: "Какой ты национальности?", uz: "Millating nima?" },
+          hint: { en: "Question word + is + your + noun?", ru: "Вопросительное слово + is + your + существительное?", uz: "So‘roq so‘zi + is + your + ot?" },
+          why: { en: "What is your nationality? — I'm Uzbek.", ru: "What is your nationality? — I'm Uzbek.", uz: "What is your nationality? — I'm Uzbek." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-countries-e13", kind: "mc",
+          instr: { en: "Read “An international class” again and choose the correct answer.", ru: "Перечитайте текст «An international class» и выберите правильный ответ.", uz: "«An international class» matnini qayta o‘qing va to‘g‘ri javobni tanlang." },
+          prompt: "Who is Kazakh?",
+          options: ["Yuki", "Aigerim", "Li Na", "Claire"], answer: 1,
+          hint: { en: "Find “Kazakhstan” in the text.", ru: "Найдите в тексте Kazakhstan.", uz: "Matndan Kazakhstan so‘zini toping." },
+          why: { en: "Aigerim is from Kazakhstan. She's Kazakh.", ru: "Aigerim is from Kazakhstan. She's Kazakh. — Айгерим казашка.", uz: "Aigerim is from Kazakhstan. She's Kazakh. — Aygerim qozoq." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-countries-e14", kind: "mc",
+          instr: { en: "Read the text again and choose the correct answer.", ru: "Перечитайте текст и выберите правильный ответ.", uz: "Matnni qayta o‘qing va to‘g‘ri javobni tanlang." },
+          prompt: "What language do the students speak in class?",
+          options: ["English", "Russian", "Turkish"], answer: 0,
+          wrong: {
+            1: { en: "They speak Russian in the café, not in class.", ru: "По-русски они говорят в кафе, а не на уроке.", uz: "Rus tilida ular kafeda gaplashadi, darsda emas." },
+            2: { en: "Turkish is for the café, too.", ru: "По-турецки — тоже в кафе.", uz: "Turk tili ham — kafeda." },
+          },
+          hint: { en: "Find the words “In class”.", ru: "Найдите слова In class.", uz: "In class so‘zlarini toping." },
+          why: { en: "In class we all speak English.", ru: "In class we all speak English. — На уроках все говорят по-английски.", uz: "In class we all speak English. — Darsda hamma ingliz tilida gapiradi." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-countries-e15", kind: "listen", instr: LISTEN,
+          say: "Hello, I'm Min-jun. I'm from Korea, but I'm a student in Germany.",
+          prompt: "What is Min-jun's nationality?",
+          options: ["Korean", "German", "Chinese"], answer: 0,
+          wrong: {
+            1: { en: "He's a student in Germany, but he's from Korea.", ru: "Он учится в Германии, но он из Кореи.", uz: "U Germaniyada o‘qiydi, lekin Koreyadan." },
+          },
+          hint: { en: "Listen for “I'm from…”.", ru: "Слушайте фразу I'm from…", uz: "I'm from… iborasiga quloq soling." },
+          why: { en: "He's from Korea, so he's Korean.", ru: "Он из Кореи (Korea), значит, он кореец — Korean.", uz: "U Koreyadan (Korea), demak, koreys — Korean." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-countries-e16", kind: "dict", instr: DICT,
+          say: "Are you Russian or Kazakh?", answer: ["Are you Russian or Kazakh?"],
+          hint: { en: "Five words. Two nationalities, both with capital letters.", ru: "Пять слов. Две национальности — обе с заглавной буквы.", uz: "Beshta so‘z. Ikki millat nomi — ikkalasi bosh harf bilan." },
+          why: { en: "Are you Russian or Kazakh? Nationalities start with a capital letter.", ru: "Are you Russian or Kazakh? — «Ты русский или казах?» Национальности пишутся с заглавной буквы.", uz: "Are you Russian or Kazakh? — «Sen rusmisan yoki qozoqmi?» Millatlar bosh harf bilan yoziladi." },
+        },
+      },
+      {
+        t: "speak", mode: "shadow",
+        prompt: {
+          en: "Listen and repeat. Pay attention to the stress: CHI-na → Chi-NESE, ja-PAN → Japa-NESE, GER-many → GER-man.",
+          ru: "Послушайте и повторите. Обратите внимание на ударение: CHI-na → Chi-NESE, ja-PAN → Japa-NESE, GER-many → GER-man.",
+          uz: "Tinglang va takrorlang. Urg‘uga e’tibor bering: CHI-na → Chi-NESE, ja-PAN → Japa-NESE, GER-many → GER-man.",
+        },
+        lines: [
+          { voice: "f", text: "I'm from Uzbekistan. I'm Uzbek.", tr: { ru: "Я из Узбекистана. Я узбечка.", uz: "Men O‘zbekistondanman. Men o‘zbekman." } },
+          { voice: "m", text: "He's from China. He's Chinese.", tr: { ru: "Он из Китая. Он китаец.", uz: "U Xitoydan. U xitoylik." } },
+          { voice: "f2", text: "She's from Japan. She's Japanese.", tr: { ru: "Она из Японии. Она японка.", uz: "U Yaponiyadan. U yapon." } },
+          { voice: "m2", text: "They're from the USA. They're American.", tr: { ru: "Они из США. Они американцы.", uz: "Ular AQShdan. Ular amerikalik." } },
+          { voice: "f", text: "We're from the UK. We're British.", tr: { ru: "Мы из Великобритании. Мы британцы.", uz: "Biz Buyuk Britaniyadanmiz. Biz britaniyalikmiz." } },
+        ],
+      },
+      {
+        t: "write", min: 30,
+        prompt: {
+          en: "Write about you and three other people (friends, family or famous people): where they are from, their nationality and the languages they speak.",
+          ru: "Напишите о себе и ещё о трёх людях (друзьях, родственниках или знаменитостях): откуда они, какой они национальности и на каких языках говорят.",
+          uz: "O‘zingiz va yana uch kishi (do‘stlar, qarindoshlar yoki mashhur odamlar) haqida yozing: ular qayerdan, millati nima va qaysi tillarda gapiradi.",
+        },
+        tips: [
+          { en: "Capital letters: Uzbek, Russian, English.", ru: "Заглавные буквы: Uzbek, Russian, English.", uz: "Bosh harflar: Uzbek, Russian, English." },
+          { en: "the UK, the USA — but Russia, Turkey (no the).", ru: "the UK, the USA — но Russia, Turkey (без the).", uz: "the UK, the USA — lekin Russia, Turkey (the siz)." },
+          { en: "I'm from + country, I'm + nationality.", ru: "I'm from + страна, I'm + национальность.", uz: "I'm from + davlat, I'm + millat." },
+        ],
+        model: "I'm Uzbek and I'm from Tashkent. I speak Uzbek, Russian and a little English. My friend Olga is Russian. She's from Moscow. My cousin Jasur is a student in Seoul, in Korea. He speaks Korean! My favourite singer is Adele. She's British, from the UK.",
+        modelTr: {
+          ru: "Я узбек, я из Ташкента. Я говорю по-узбекски, по-русски и немного по-английски. Моя подруга Ольга — русская. Она из Москвы. Мой двоюродный брат Жасур — студент в Сеуле, в Корее. Он говорит по-корейски! Моя любимая певица — Адель. Она британка, из Великобритании.",
+          uz: "Men o‘zbekman, Toshkentdanman. O‘zbek, rus va biroz ingliz tilida gapiraman. Dugonam Olga rus. U Moskvadan. Amakivachcham Jasur Koreyadagi Seulda talaba. U koreys tilida gapiradi! Eng yoqtirgan qo‘shiqchim — Adel. U britaniyalik, Buyuk Britaniyadan.",
+        },
+      },
+    ],
+    quiz: [
+      {
+        id: "a1-countries-q1", kind: "mc", instr: CHOOSE,
+        prompt: "Olga is from Russia. She's ___.",
+        options: ["Russian", "Russia", "Russish"], answer: 0,
+        hint: { en: "Russia + -n.", ru: "Russia + -n.", uz: "Russia + -n." },
+        why: { en: "Russia → Russian.", ru: "Russia → Russian: She's Russian.", uz: "Russia → Russian: She's Russian." },
+      },
+      {
+        id: "a1-countries-q2", kind: "fill",
+        instr: { en: "Write one word.", ru: "Впишите одно слово.", uz: "Bitta so‘z yozing." },
+        prompt: "Jake is American. He's from ___ USA.", answer: ["the"],
+        tr: { ru: "Джейк — американец. Он из США.", uz: "Jeyk amerikalik. U AQShdan." },
+        hint: { en: "The USA needs one small word before it.", ru: "Перед USA нужно одно маленькое слово.", uz: "USA oldida bitta kichik so‘z kerak." },
+        why: { en: "from the USA — the UK and the USA always take the.", ru: "from the USA — перед the UK и the USA всегда the.", uz: "from the USA — the UK va the USA oldida doim the." },
+      },
+      {
+        id: "a1-countries-q3", kind: "mc", instr: CHOOSE,
+        prompt: "Which word is a language?",
+        options: ["American", "Chinese", "British"], answer: 1,
+        hint: { en: "Two of them are only nationalities.", ru: "Два слова — только национальности.", uz: "Ikkita so‘z — faqat millat nomi." },
+        why: { en: "Chinese is a nationality and a language. American and British people speak English.", ru: "Chinese — и национальность, и язык. Американцы и британцы говорят по-английски.", uz: "Chinese — ham millat, ham til. Amerikaliklar va britaniyaliklar ingliz tilida gapiradi." },
+      },
+      {
+        id: "a1-countries-q4", kind: "fix", instr: FIX,
+        sentence: "I'm from Uzbek.", at: 2, answer: ["Uzbekistan"],
+        hint: { en: "After from: the country.", ru: "После from — страна.", uz: "from dan keyin — davlat nomi." },
+        why: { en: "I'm from Uzbekistan. (or: I'm Uzbek.)", ru: "I'm from Uzbekistan. (или: I'm Uzbek.)", uz: "I'm from Uzbekistan. (yoki: I'm Uzbek.)" },
+      },
+      {
+        id: "a1-countries-q5", kind: "order", instr: ORDER,
+        words: ["They", "are", "from", "the", "UK"],
+        tr: { ru: "Они из Великобритании.", uz: "Ular Buyuk Britaniyadan." },
+        hint: { en: "A positive sentence (it ends with a full stop).", ru: "Утвердительное предложение (в конце точка).", uz: "Darak gap (oxirida nuqta)." },
+        why: { en: "They are from the UK.", ru: "They are from the UK. — подлежащее + are + from + the UK.", uz: "They are from the UK. — ega + are + from + the UK." },
+      },
+    ],
+  },
   // @@MORE@@
 ];
