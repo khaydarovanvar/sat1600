@@ -993,7 +993,7 @@ export const LESSONS: ELesson[] = [
       {
         t: "ex", ex: {
           id: "a1-family-words-e8", kind: "fix", instr: FIX,
-          sentence: "My uncle has got two childs.", at: 4, answer: ["children"],
+          sentence: "My uncle has got two childs.", at: 5, answer: ["children"],
           hint: { en: "Irregular plural.", ru: "Неправильное множественное число.", uz: "Noqonuniy ko‘plik." },
           why: { en: "child → children: My uncle has got two children.", ru: "child → children: My uncle has got two children.", uz: "child → children: My uncle has got two children." },
         },
@@ -1547,5 +1547,383 @@ export const LESSONS: ELesson[] = [
       },
     ],
   },
-  /* @@NEXT@@ */
+  {
+    id: "a1-obj-pron", level: "a1", unit: "a1-u2", title: "Object pronouns: me, him, them",
+    mins: 20, skills: ["grammar", "listening", "speaking"],
+    goal: {
+      en: "You will be able to use me, you, him, her, it, us and them after verbs and prepositions (Help me! Come with us.), and stop saying Help I or with she.",
+      ru: "Вы научитесь использовать me, you, him, her, it, us и them после глаголов и предлогов (Help me! Come with us.) и перестанете говорить Help I или with she.",
+      uz: "Siz me, you, him, her, it, us va them ni fe’l va predloglardan keyin ishlatishni o‘rganasiz (Help me! Come with us.) va Help I yoki with she demaydigan bo‘lasiz.",
+    },
+    blocks: [
+      {
+        t: "explain",
+        head: { en: "Subject or object?", ru: "Подлежащее или дополнение?", uz: "Ega yoki to‘ldiruvchi?" },
+        body: {
+          en: "English has two sets of personal pronouns. Subject pronouns (I, you, he, she, it, we, they) come BEFORE the verb — they do the action: I like Anna. Object pronouns (me, you, him, her, it, us, them) come AFTER the verb — the action goes to them: Anna likes me. You and it are the same in both sets. Them is for people AND things: I've got two cats. I love them.",
+          ru: "В английском два набора личных местоимений. Местоимения-подлежащие (I, you, he, she, it, we, they) стоят ПЕРЕД глаголом — они выполняют действие: I like Anna. Объектные местоимения (me, you, him, her, it, us, them) стоят ПОСЛЕ глагола — действие направлено на них: Anna likes me — Анна любит меня. You и it в обоих наборах одинаковые. Them — и о людях, и о предметах: I've got two cats. I love them — я их люблю.",
+          uz: "Ingliz tilida kishilik olmoshlarining ikki to‘plami bor. Ega olmoshlari (I, you, he, she, it, we, they) fe’ldan OLDIN keladi — ular ish-harakatni bajaradi: I like Anna. To‘ldiruvchi olmoshlari (me, you, him, her, it, us, them) fe’ldan KEYIN keladi — harakat ularga qaratiladi: Anna likes me — Anna meni yaxshi ko‘radi. You va it ikkala to‘plamda bir xil. Them — odamlar uchun ham, narsalar uchun ham: I've got two cats. I love them — ularni yaxshi ko‘raman.",
+        },
+        rules: [
+          { en: "I → me · you → you · he → him · she → her · it → it · we → us · they → them", ru: "I → me · you → you · he → him · she → her · it → it · we → us · they → them", uz: "I → me · you → you · he → him · she → her · it → it · we → us · they → them" },
+          { en: "Before the verb: She helps us. · After the verb: We help her.", ru: "Перед глаголом: She helps us. · После глагола: We help her.", uz: "Fe’ldan oldin: She helps us. · Fe’ldan keyin: We help her." },
+          { en: "them = people and things: Where are my keys? I can't find them.", ru: "them — о людях и о вещах: Where are my keys? I can't find them.", uz: "them — odamlar va narsalar uchun: Where are my keys? I can't find them." },
+        ],
+        pattern: "subject + verb + object: I call him. → He calls me.",
+      },
+      {
+        t: "explain",
+        head: { en: "After prepositions: with me, for her", ru: "После предлогов: with me, for her", uz: "Predloglardan keyin: with me, for her" },
+        body: {
+          en: "After prepositions (with, for, to, about, at, from) always use object pronouns: Come with me. This is for her. Look at them. Russian and Uzbek change the pronoun with case endings: мне, меня, мной; menga, meni, men bilan. English has just ONE object form for all of these: me. So помоги мне / menga yordam ber is Help me — not Help I and not Help to me. Some verbs need a preposition before the object: listen to me, look at him, wait for us.",
+          ru: "После предлогов (with, for, to, about, at, from) всегда используются объектные местоимения: Come with me — пойдём со мной. This is for her — это для неё. Look at them — посмотри на них. В русском местоимение меняется по падежам: мне, меня, мной. В английском для всех этих форм ОДНО слово: me. Поэтому «помоги мне» — Help me, а не Help I и не Help to me. Некоторым глаголам нужен предлог: listen to me — слушай меня, look at him — посмотри на него, wait for us — подожди нас.",
+          uz: "Predloglardan keyin (with, for, to, about, at, from) doim to‘ldiruvchi olmoshlari ishlatiladi: Come with me — men bilan yur. This is for her — bu uning uchun. Look at them — ularga qara. O‘zbek tilida olmosh kelishik bilan o‘zgaradi: menga, meni, men bilan. Ingliz tilida bularning hammasi uchun BITTA so‘z bor: me. Shuning uchun «menga yordam ber» — Help me, Help I ham emas, Help to me ham emas. Ba’zi fe’llarga predlog kerak: listen to me — meni tingla, look at him — unga qara, wait for us — bizni kut.",
+        },
+        rules: [
+          { en: "with me · for you · to him · about her · at us · from them", ru: "with me · for you · to him · about her · at us · from them", uz: "with me · for you · to him · about her · at us · from them" },
+          { en: "помоги мне / menga yordam ber → Help me. (NOT Help I, NOT Help to me)", ru: "помоги мне → Help me. (НЕ Help I и НЕ Help to me)", uz: "menga yordam ber → Help me. (Help I ham, Help to me ham XATO)" },
+          { en: "позвони ему / unga qo‘ng‘iroq qil → Call him. (no to)", ru: "позвони ему → Call him. (без to)", uz: "unga qo‘ng‘iroq qil → Call him. (to siz)" },
+          { en: "But: listen to me · look at him · wait for us", ru: "Но: listen to me · look at him · wait for us", uz: "Lekin: listen to me · look at him · wait for us" },
+        ],
+        pattern: "verb / preposition + me · you · him · her · it · us · them",
+      },
+      {
+        t: "explain",
+        head: { en: "It's me! · her and his", ru: "It's me! · her и his", uz: "It's me! · her va his" },
+        body: {
+          en: "In short answers and after It's, use the object pronoun: Who's there? — It's me! Who wants tea? — Me! Be careful with her: it has two jobs — object (I know her) and possessive (her bag). Him is only an object (call him); the possessive is his (his phone).",
+          ru: "В кратких ответах и после It's используется объектное местоимение: Who's there? — It's me! — Кто там? — Это я! Who wants tea? — Me! — Кто хочет чаю? — Я! Осторожно с her: у него две роли — дополнение (I know her — я знаю её) и притяжательное (her bag — её сумка). Him — только дополнение (call him); «его» как принадлежность — his (his phone).",
+          uz: "Qisqa javoblarda va It's dan keyin to‘ldiruvchi olmoshi ishlatiladi: Who's there? — It's me! — Kim u? — Menman! Who wants tea? — Me! — Kim choy ichadi? — Men! her ga e’tibor bering: uning ikki vazifasi bor — to‘ldiruvchi (I know her — men uni taniyman) va egalik (her bag — uning sumkasi). Him — faqat to‘ldiruvchi (call him); egalik shakli — his (his phone).",
+        },
+        rules: [
+          { en: "Who's there? — It's me. · Who wants tea? — Me!", ru: "Who's there? — It's me. · Who wants tea? — Me!", uz: "Who's there? — It's me. · Who wants tea? — Me!" },
+          { en: "her = object (I see her) AND possessive (her book)", ru: "her — дополнение (I see her) И притяжательное (her book)", uz: "her — to‘ldiruvchi (I see her) VA egalik (her book)" },
+          { en: "him = object (call him) · his = possessive (his phone)", ru: "him — дополнение (call him) · his — притяжательное (his phone)", uz: "him — to‘ldiruvchi (call him) · his — egalik (his phone)" },
+        ],
+      },
+      {
+        t: "examples",
+        items: [
+          {
+            en: "Can you help me, please?", tr: { ru: "Помоги мне, пожалуйста.", uz: "Menga yordam bera olasanmi, iltimos?" }, hl: "help me",
+            note: { en: "мне / menga = me. No to.", ru: "мне = me. Без to.", uz: "menga = me. to kerak emas." },
+          },
+          { en: "I love my grandmother and I visit her every week.", tr: { ru: "Я люблю бабушку и навещаю её каждую неделю.", uz: "Men buvimni yaxshi ko‘raman va har hafta uni ko‘rgani boraman." }, hl: "her" },
+          { en: "Aziz is my friend. I play football with him.", tr: { ru: "Азиз — мой друг. Я играю с ним в футбол.", uz: "Aziz — mening do‘stim. Men u bilan futbol o‘ynayman." }, hl: "with him" },
+          { en: "Come to the park with us!", tr: { ru: "Пойдём с нами в парк!", uz: "Biz bilan parkka yur!" }, hl: "with us" },
+          { en: "These flowers are for you.", tr: { ru: "Эти цветы для тебя.", uz: "Bu gullar sen uchun." }, hl: "for you" },
+          {
+            en: "Where are my glasses? I can't find them.", tr: { ru: "Где мои очки? Я не могу их найти.", uz: "Ko‘zoynagim qayerda? Uni topa olmayapman." }, hl: "them",
+            note: { en: "them is for things too.", ru: "them — и для предметов.", uz: "them — narsalar uchun ham." },
+          },
+          { en: "Please call me after school.", tr: { ru: "Позвони мне, пожалуйста, после школы.", uz: "Iltimos, maktabdan keyin menga qo‘ng‘iroq qil." }, hl: "call me" },
+          { en: "Listen to me, please.", tr: { ru: "Послушай меня, пожалуйста.", uz: "Iltimos, meni tingla." }, hl: "Listen to me" },
+          { en: "Our teacher often talks to us about London.", tr: { ru: "Наш учитель часто рассказывает нам о Лондоне.", uz: "O‘qituvchimiz bizga Londondan tez-tez gapirib beradi." }, hl: "to us" },
+          {
+            en: "Who's there? — It's me, Dilnoza!", tr: { ru: "Кто там? — Это я, Дильноза!", uz: "Kim u? — Menman, Dilnoza!" }, hl: "It's me",
+            note: { en: "After It's, say me, not I.", ru: "После It's говорим me, а не I.", uz: "It's dan keyin I emas, me deyiladi." },
+          },
+        ],
+      },
+      {
+        t: "vocab",
+        words: [
+          { w: "help", ipa: "/help/", pos: "verb", def: { en: "to do something to make work easier for someone", ru: "делать что-то, чтобы кому-то было легче", uz: "kimgadir ishini osonlashtirish uchun biror narsa qilmoq" }, tr: { ru: "помогать", uz: "yordam bermoq" }, ex: "My brother helps me with maths.", exTr: { ru: "Брат помогает мне с математикой.", uz: "Akam menga matematikadan yordam beradi." } },
+          { w: "call", ipa: "/kɔːl/", pos: "verb", def: { en: "to phone someone", ru: "звонить кому-то по телефону", uz: "kimgadir telefon qilmoq" }, tr: { ru: "звонить", uz: "qo‘ng‘iroq qilmoq" }, ex: "I call my mother every evening.", exTr: { ru: "Я звоню маме каждый вечер.", uz: "Men har kuni kechqurun oyimga qo‘ng‘iroq qilaman." } },
+          { w: "visit", ipa: "/ˈvɪz.ɪt/", pos: "verb", def: { en: "to go and see a person or a place", ru: "приходить к кому-то в гости, посещать место", uz: "kimnidir yoki biror joyni borib ko‘rmoq" }, tr: { ru: "навещать, посещать", uz: "ko‘rgani bormoq" }, ex: "We visit them on Sundays.", exTr: { ru: "Мы навещаем их по воскресеньям.", uz: "Biz yakshanba kunlari ularnikiga boramiz." } },
+          { w: "know", ipa: "/nəʊ/", pos: "verb", def: { en: "to have met someone before; to have information", ru: "быть знакомым с кем-то; иметь информацию", uz: "kimnidir tanimoq; biror narsani bilmoq" }, tr: { ru: "знать", uz: "bilmoq, tanimoq" }, ex: "Do you know her?", exTr: { ru: "Ты её знаешь?", uz: "Sen uni taniysanmi?" } },
+          { w: "tell", ipa: "/tel/", pos: "verb", def: { en: "to give information to someone", ru: "сообщать что-то кому-то", uz: "kimgadir ma’lumot bermoq" }, tr: { ru: "рассказывать, сказать", uz: "aytmoq, aytib bermoq" }, ex: "Tell me your phone number.", exTr: { ru: "Скажи мне свой номер телефона.", uz: "Menga telefon raqamingni ayt." } },
+          { w: "ask", ipa: "/ɑːsk/", pos: "verb", def: { en: "to say a question to someone", ru: "задать кому-то вопрос", uz: "kimgadir savol bermoq" }, tr: { ru: "спрашивать", uz: "so‘ramoq" }, ex: "Ask him about the homework.", exTr: { ru: "Спроси его о домашнем задании.", uz: "Undan uy vazifasi haqida so‘ra." } },
+          { w: "wait for", ipa: "/ˈweɪt fɔː/", pos: "phrase", def: { en: "to stay until someone comes", ru: "оставаться на месте, пока кто-то не придёт", uz: "kimdir kelguncha turmoq" }, tr: { ru: "ждать", uz: "kutmoq" }, ex: "Wait for me!", exTr: { ru: "Подожди меня!", uz: "Meni kut!" } },
+          { w: "listen to", ipa: "/ˈlɪs.ən tuː/", pos: "phrase", def: { en: "to give attention to sounds or to a person speaking", ru: "внимательно слушать звуки или человека", uz: "tovushlar yoki gapirayotgan odamga quloq solmoq" }, tr: { ru: "слушать", uz: "tinglamoq" }, ex: "The children listen to her.", exTr: { ru: "Дети её слушают.", uz: "Bolalar uni tinglaydi." } },
+          { w: "look at", ipa: "/ˈlʊk æt/", pos: "phrase", def: { en: "to turn your eyes to someone or something", ru: "направить взгляд на кого-то или что-то", uz: "kimgadir yoki biror narsaga ko‘z tashlamoq" }, tr: { ru: "смотреть на", uz: "qaramoq" }, ex: "Look at them! They're twins.", exTr: { ru: "Посмотри на них! Они близнецы.", uz: "Ularga qara! Ular egizak." } },
+          { w: "miss", ipa: "/mɪs/", pos: "verb", def: { en: "to feel sad because someone is far away", ru: "грустить, потому что кто-то далеко", uz: "kimdir uzoqda bo‘lgani uchun xafa bo‘lmoq" }, tr: { ru: "скучать", uz: "sog‘inmoq" }, ex: "I miss my cousins in Moscow.", exTr: { ru: "Я скучаю по своим двоюродным братьям и сёстрам в Москве.", uz: "Moskvadagi xolavachchalarimni sog‘inaman." } },
+        ],
+      },
+      {
+        t: "dialog",
+        lines: [
+          { who: "Lola", voice: "f", text: "Hi, Aziz! We're going to the cinema on Saturday. Come with us!", tr: { ru: "Привет, Азиз! Мы в субботу идём в кино. Пойдём с нами!", uz: "Salom, Aziz! Shanba kuni kinoga boramiz. Biz bilan yur!" } },
+          { who: "Aziz", voice: "m", text: "With you and who?", tr: { ru: "С тобой и с кем?", uz: "Sen bilan yana kim bilan?" } },
+          { who: "Lola", voice: "f", text: "With me and my cousins, Sara and Tom. You know them.", tr: { ru: "Со мной и моими двоюродными — Сарой и Томом. Ты их знаешь.", uz: "Men va xolavachchalarim — Sara va Tom bilan. Sen ularni taniysan." } },
+          { who: "Aziz", voice: "m", text: "Oh yes, I like them! But my grandmother is at home. I always help her on Saturdays.", tr: { ru: "А, да, они мне нравятся! Но бабушка дома. По субботам я всегда ей помогаю.", uz: "Ha, ular menga yoqadi! Lekin buvim uyda. Shanba kunlari men doim unga yordam beraman." } },
+          { who: "Lola", voice: "f", text: "No problem. Call me on Sunday, then.", tr: { ru: "Ничего страшного. Тогда позвони мне в воскресенье.", uz: "Hechqisi yo‘q. Unda yakshanba kuni menga qo‘ng‘iroq qil." } },
+          { who: "Aziz", voice: "m", text: "OK. Say hello to them from me!", tr: { ru: "Хорошо. Передай им привет от меня!", uz: "Xo‘p. Ularga mendan salom ayt!" } },
+        ],
+      },
+      {
+        t: "mistakes",
+        items: [
+          {
+            wrong: "Help I, please!", right: "Help me, please!",
+            why: { en: "After a verb use the object form: me. I is only for the subject.", ru: "После глагола нужна объектная форма me. I — только подлежащее.", uz: "Fe’ldan keyin to‘ldiruvchi shakli kerak: me. I — faqat ega." },
+          },
+          {
+            wrong: "Come with we.", right: "Come with us.",
+            why: { en: "After prepositions (with, for, to…) use object pronouns: us.", ru: "После предлогов (with, for, to…) — объектные местоимения: us.", uz: "Predloglardan keyin (with, for, to…) to‘ldiruvchi olmoshi: us." },
+          },
+          {
+            wrong: "Call to him tomorrow.", right: "Call him tomorrow.",
+            why: { en: "Russian позвони ему / Uzbek unga qo‘ng‘iroq qil have a case ending, but English call needs no to.", ru: "«Позвони ему» — дательный падеж, но английскому call предлог to не нужен.", uz: "«Unga qo‘ng‘iroq qil» da -ga qo‘shimchasi bor, lekin inglizcha call ga to kerak emas." },
+          },
+          {
+            wrong: "I love she.", right: "I love her.",
+            why: { en: "she is the subject form. After the verb use her.", ru: "she — форма подлежащего. После глагола — her.", uz: "she — ega shakli. Fe’ldan keyin her ishlatiladi." },
+          },
+          {
+            wrong: "I know him sister.", right: "I know his sister.",
+            why: { en: "Before a noun we need the possessive his, not him.", ru: "Перед существительным нужно притяжательное his, а не him.", uz: "Ot oldidan egalik shakli his kerak, him emas." },
+          },
+        ],
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-obj-pron-e1", kind: "mc", instr: CHOOSE,
+          prompt: "Anna is my friend. I like ___ very much.",
+          options: ["she", "her", "him"], answer: 1,
+          wrong: {
+            0: { en: "she goes before the verb. After like, use her.", ru: "she стоит перед глаголом. После like — her.", uz: "she fe’ldan oldin keladi. like dan keyin — her." },
+            2: { en: "him is for a man or boy. Anna is a girl.", ru: "him — о мужчине или мальчике. Анна — девушка.", uz: "him — erkak yoki o‘g‘il bola uchun. Anna — qiz." },
+          },
+          hint: { en: "After the verb, for a woman.", ru: "После глагола, о женщине.", uz: "Fe’ldan keyin, ayol haqida." },
+          why: { en: "she → her after a verb: I like her.", ru: "she → her после глагола: I like her.", uz: "Fe’ldan keyin she → her: I like her." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-obj-pron-e2", kind: "match",
+          instr: { en: "Match the subject pronoun with the object pronoun.", ru: "Соедините местоимение-подлежащее с объектным местоимением.", uz: "Ega olmoshini to‘ldiruvchi olmoshi bilan moslang." },
+          pairs: [
+            { en: "I", m: { en: "me", ru: "me (меня, мне)", uz: "me (meni, menga)" } },
+            { en: "he", m: { en: "him", ru: "him (его, ему)", uz: "him (uni, unga — erkak)" } },
+            { en: "she", m: { en: "her", ru: "her (её, ей)", uz: "her (uni, unga — ayol)" } },
+            { en: "we", m: { en: "us", ru: "us (нас, нам)", uz: "us (bizni, bizga)" } },
+            { en: "they", m: { en: "them", ru: "them (их, им)", uz: "them (ularni, ularga)" } },
+          ],
+          hint: { en: "I → me, we → us…", ru: "I → me, we → us…", uz: "I → me, we → us…" },
+          why: { en: "I → me · he → him · she → her · we → us · they → them (you and it don't change).", ru: "I → me · he → him · she → her · we → us · they → them (you и it не меняются).", uz: "I → me · he → him · she → her · we → us · they → them (you va it o‘zgarmaydi)." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-obj-pron-e3", kind: "fill",
+          instr: { en: "Write an object pronoun.", ru: "Впишите объектное местоимение.", uz: "To‘ldiruvchi olmoshini yozing." },
+          prompt: "Where are my keys? I can't find ___.",
+          answer: ["them"],
+          tr: { ru: "Где мои ключи? Я не могу их найти.", uz: "Kalitlarim qayerda? Ularni topa olmayapman." },
+          hint: { en: "keys = more than one thing.", ru: "keys — несколько предметов.", uz: "keys — bir nechta narsa." },
+          why: { en: "keys = they → them. Them is for things too.", ru: "keys = they → them. Them — и для предметов.", uz: "keys = they → them. Them — narsalar uchun ham." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-obj-pron-e4", kind: "fill",
+          instr: { en: "Write an object pronoun.", ru: "Впишите объектное местоимение.", uz: "To‘ldiruvchi olmoshini yozing." },
+          prompt: "My grandfather is very old, so I often help ___.",
+          answer: ["him"],
+          tr: { ru: "Мой дедушка очень старенький, поэтому я часто ему помогаю.", uz: "Bobom juda keksa, shuning uchun men unga tez-tez yordam beraman." },
+          hint: { en: "grandfather = he.", ru: "grandfather = he.", uz: "grandfather = he." },
+          why: { en: "he → him after a verb: I help him.", ru: "he → him после глагола: I help him.", uz: "Fe’ldan keyin he → him: I help him." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-obj-pron-e5", kind: "mc", instr: CHOOSE,
+          prompt: "Olga and I are going to the park. Come with ___!",
+          options: ["we", "us", "our"], answer: 1,
+          wrong: {
+            0: { en: "we is a subject. After with, use the object form.", ru: "we — подлежащее. После with — объектная форма.", uz: "we — ega. with dan keyin to‘ldiruvchi shakli kerak." },
+            2: { en: "our needs a noun after it: our park.", ru: "После our нужно существительное: our park.", uz: "our dan keyin ot kerak: our park." },
+          },
+          hint: { en: "Olga and I = we → ?", ru: "Olga and I = we → ?", uz: "Olga and I = we → ?" },
+          why: { en: "with + object pronoun: Come with us!", ru: "with + объектное местоимение: Come with us! — Пойдём с нами!", uz: "with + to‘ldiruvchi olmoshi: Come with us! — Biz bilan yur!" },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-obj-pron-e6", kind: "fix", instr: FIX,
+          sentence: "Help I, please!", at: 1, answer: ["me"],
+          hint: { en: "помоги мне / menga yordam ber", ru: "помоги мне", uz: "menga yordam ber" },
+          why: { en: "After a verb use me: Help me, please!", ru: "После глагола — me: Help me, please!", uz: "Fe’ldan keyin me: Help me, please!" },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-obj-pron-e7", kind: "fix", instr: FIX,
+          sentence: "This present is for she.", at: 4, answer: ["her"],
+          hint: { en: "for is a preposition.", ru: "for — предлог.", uz: "for — predlog." },
+          why: { en: "After a preposition use the object form: for her.", ru: "После предлога — объектная форма: for her — для неё.", uz: "Predlogdan keyin to‘ldiruvchi shakli: for her — uning uchun." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-obj-pron-e8", kind: "fix", instr: FIX,
+          sentence: "I know him sister very well.", at: 2, answer: ["his"],
+          hint: { en: "A noun comes next: sister.", ru: "Дальше идёт существительное sister.", uz: "Keyin ot keladi: sister." },
+          why: { en: "Before a noun use the possessive: his sister. him is only an object.", ru: "Перед существительным — притяжательное his: his sister. him — только дополнение.", uz: "Ot oldidan egalik shakli: his sister. him — faqat to‘ldiruvchi." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-obj-pron-e9", kind: "order", instr: ORDER,
+          words: ["Our", "teacher", "gives", "us", "a", "lot", "of", "homework"], extra: ["we"],
+          tr: { ru: "Наш учитель задаёт нам много домашних заданий.", uz: "O‘qituvchimiz bizga ko‘p uy vazifasi beradi." },
+          hint: { en: "gives + who + what. One word is extra.", ru: "gives + кому + что. Одно слово лишнее.", uz: "gives + kimga + nima. Bitta so‘z ortiqcha." },
+          why: { en: "Our teacher gives us a lot of homework. After the verb: us, not we.", ru: "Our teacher gives us a lot of homework. После глагола — us, а не we.", uz: "Our teacher gives us a lot of homework. Fe’ldan keyin we emas, us." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-obj-pron-e10", kind: "order", instr: ORDER_Q,
+          words: ["Do", "you", "know", "them"], extra: ["they"],
+          tr: { ru: "Ты их знаешь?", uz: "Sen ularni taniysanmi?" },
+          hint: { en: "Do + you + verb + object? One word is extra.", ru: "Do + you + глагол + дополнение? Одно слово лишнее.", uz: "Do + you + fe’l + to‘ldiruvchi? Bitta so‘z ortiqcha." },
+          why: { en: "Do you know them? — after the verb know, use them.", ru: "Do you know them? — после глагола know нужно them.", uz: "Do you know them? — know fe’lidan keyin them kerak." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-obj-pron-e11", kind: "multi", instr: CHOOSE_ALL,
+          prompt: "Which sentences are correct?",
+          options: ["Come with me.", "I love she.", "Tell him the answer.", "Help I!", "This cake is for them."], answer: [0, 2, 4],
+          hint: { en: "After a verb or preposition → object pronoun.", ru: "После глагола или предлога → объектное местоимение.", uz: "Fe’l yoki predlogdan keyin → to‘ldiruvchi olmoshi." },
+          why: { en: "with me, tell him, for them are correct. I love she → her; Help I → me.", ru: "with me, tell him, for them — верно. I love she → her; Help I → me.", uz: "with me, tell him, for them — to‘g‘ri. I love she → her; Help I → me." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-obj-pron-e12", kind: "mc", instr: CHOOSE,
+          prompt: "Knock, knock! Who's there? — It's ___!",
+          options: ["I", "me", "my"], answer: 1,
+          wrong: {
+            0: { en: "In everyday English we say It's me, not It's I.", ru: "В обычной речи говорят It's me, а не It's I.", uz: "Kundalik nutqda It's I emas, It's me deyiladi." },
+            2: { en: "my needs a noun after it.", ru: "После my нужно существительное.", uz: "my dan keyin ot kerak." },
+          },
+          hint: { en: "Это я! / Menman!", ru: "Это я!", uz: "Menman!" },
+          why: { en: "After It's, use the object form: It's me!", ru: "После It's — объектная форма: It's me! — Это я!", uz: "It's dan keyin to‘ldiruvchi shakli: It's me! — Menman!" },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-obj-pron-e13", kind: "mc", instr: CHOOSE,
+          prompt: "Please listen ___ me. This is important.",
+          options: ["to", "at", "for"], answer: 0,
+          wrong: {
+            1: { en: "at goes with look: look at me.", ru: "at — с look: look at me.", uz: "at — look bilan: look at me." },
+            2: { en: "for goes with wait: wait for me.", ru: "for — с wait: wait for me.", uz: "for — wait bilan: wait for me." },
+          },
+          hint: { en: "listen + ? + me", ru: "listen + ? + me", uz: "listen + ? + me" },
+          why: { en: "listen to someone: Please listen to me.", ru: "listen to кого-то: Please listen to me — послушай меня.", uz: "listen to kimnidir: Please listen to me — iltimos, meni tingla." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-obj-pron-e14", kind: "listen", instr: LISTEN,
+          say: "My cousins live in Moscow. I miss them a lot, so I call them every weekend.",
+          prompt: "How often does the speaker call the cousins?",
+          options: ["Every day", "Every weekend", "Once a month"], answer: 1,
+          wrong: {
+            0: { en: "Listen for every… at the end.", ru: "Слушайте every… в конце.", uz: "Oxiridagi every… ga quloq soling." },
+            2: { en: "The speaker calls them more often than that.", ru: "Говорящий звонит им чаще.", uz: "So‘zlovchi ularga bundan ko‘proq qo‘ng‘iroq qiladi." },
+          },
+          hint: { en: "I call them every…", ru: "I call them every…", uz: "I call them every…" },
+          why: { en: "I call them every weekend. them = my cousins.", ru: "I call them every weekend — звоню им каждые выходные. them = мои двоюродные братья и сёстры.", uz: "I call them every weekend — ularga har dam olish kunida qo‘ng‘iroq qilaman. them = xolavachchalarim." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-obj-pron-e15", kind: "listen", instr: LISTEN,
+          say: "This is my friend Dilnoza. I sit next to her in class, and she helps me with English.",
+          prompt: "Who helps the speaker with English?",
+          options: ["The teacher", "Dilnoza", "The speaker's sister"], answer: 1,
+          wrong: {
+            0: { en: "There is no teacher in the text.", ru: "Учитель в тексте не упоминается.", uz: "Matnda o‘qituvchi haqida gap yo‘q." },
+            2: { en: "Dilnoza is a friend, not a sister.", ru: "Дильноза — подруга, а не сестра.", uz: "Dilnoza — dugona, opa-singil emas." },
+          },
+          hint: { en: "she helps me — who is she?", ru: "she helps me — кто это she?", uz: "she helps me — she kim?" },
+          why: { en: "she = Dilnoza; me = the speaker. Dilnoza helps the speaker.", ru: "she = Дильноза; me = говорящий. Дильноза помогает говорящему.", uz: "she = Dilnoza; me = so‘zlovchi. Dilnoza so‘zlovchiga yordam beradi." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-obj-pron-e16", kind: "dict", instr: DICT,
+          say: "Please call me after school.",
+          answer: ["Please call me after school.", "Please, call me after school."],
+          hint: { en: "Five words. call + me (no to).", ru: "Пять слов. call + me (без to).", uz: "Besh so‘z. call + me (to siz)." },
+          why: { en: "Please call me after school. — call needs no to: call me.", ru: "Please call me after school. — после call не нужно to: call me.", uz: "Please call me after school. — call dan keyin to kerak emas: call me." },
+        },
+      },
+      {
+        t: "speak", mode: "shadow",
+        prompt: {
+          en: "Listen and repeat. Notice the object pronouns after the verbs and prepositions.",
+          ru: "Послушайте и повторите. Обратите внимание на объектные местоимения после глаголов и предлогов.",
+          uz: "Tinglang va takrorlang. Fe’l va predloglardan keyingi to‘ldiruvchi olmoshlariga e’tibor bering.",
+        },
+        lines: [
+          { voice: "f", text: "Can you help me, please?", tr: { ru: "Можешь мне помочь, пожалуйста?", uz: "Menga yordam bera olasanmi, iltimos?" } },
+          { voice: "m", text: "I visit my grandparents and help them at the weekend.", tr: { ru: "По выходным я навещаю бабушку с дедушкой и помогаю им.", uz: "Dam olish kunlari buvim va bobomni ko‘rgani borib, ularga yordam beraman." } },
+          { voice: "f2", text: "Come to the cinema with us!", tr: { ru: "Пойдём с нами в кино!", uz: "Biz bilan kinoga yur!" } },
+          { voice: "m2", text: "This present is for her.", tr: { ru: "Этот подарок для неё.", uz: "Bu sovg‘a uning uchun." } },
+          { voice: "f", text: "Who's there? — It's me!", tr: { ru: "Кто там? — Это я!", uz: "Kim u? — Menman!" } },
+        ],
+      },
+      {
+        t: "write", min: 30,
+        prompt: {
+          en: "Write about two or three people you spend time with. What do you do with them? How do they help you? Use me, him, her, us or them.",
+          ru: "Напишите о двух-трёх людях, с которыми вы проводите время. Что вы делаете вместе? Как они вам помогают? Используйте me, him, her, us или them.",
+          uz: "Vaqtingizni birga o‘tkazadigan ikki-uch kishi haqida yozing. Ular bilan nima qilasiz? Ular sizga qanday yordam beradi? me, him, her, us yoki them ni ishlating.",
+        },
+        tips: [
+          { en: "After a verb: I help her. After a preposition: with him.", ru: "После глагола: I help her. После предлога: with him.", uz: "Fe’ldan keyin: I help her. Predlogdan keyin: with him." },
+          { en: "call / help / tell + person — no to: call him.", ru: "call / help / tell + человек — без to: call him.", uz: "call / help / tell + odam — to siz: call him." },
+        ],
+        model: "My best friend is Timur. I see him every day at school, and we walk home together. Our teacher often helps us with maths. I've also got two little cousins. I love them, and on Sundays I play football with them in the park.",
+        modelTr: {
+          ru: "Мой лучший друг — Тимур. Я вижу его каждый день в школе, и мы вместе идём домой. Наш учитель часто помогает нам с математикой. Ещё у меня есть два маленьких двоюродных брата. Я их люблю и по воскресеньям играю с ними в футбол в парке.",
+          uz: "Eng yaqin do‘stim — Temur. Men uni har kuni maktabda ko‘raman va biz uyga birga qaytamiz. O‘qituvchimiz bizga matematikadan tez-tez yordam beradi. Mening ikkita kichkina amakivachcham ham bor. Men ularni yaxshi ko‘raman va yakshanba kunlari ular bilan parkda futbol o‘ynayman.",
+        },
+      },
+    ],
+    quiz: [
+      {
+        id: "a1-obj-pron-q1", kind: "mc", instr: CHOOSE,
+        prompt: "We've got a new English teacher. I like ___ very much.",
+        options: ["he", "him", "his"], answer: 1,
+        hint: { en: "After the verb like.", ru: "После глагола like.", uz: "like fe’lidan keyin." },
+        why: { en: "he → him after a verb: I like him.", ru: "he → him после глагола: I like him.", uz: "Fe’ldan keyin he → him: I like him." },
+      },
+      {
+        id: "a1-obj-pron-q2", kind: "fill",
+        instr: { en: "Write an object pronoun.", ru: "Впишите объектное местоимение.", uz: "To‘ldiruvchi olmoshini yozing." },
+        prompt: "My brother and I are hungry. Can you cook dinner for ___?",
+        answer: ["us"],
+        tr: { ru: "Мы с братом голодные. Можешь приготовить нам ужин?", uz: "Akam ikkalamiz ochmiz. Bizga kechki ovqat pishirib bera olasanmi?" },
+        hint: { en: "My brother and I = we → ?", ru: "My brother and I = we → ?", uz: "My brother and I = we → ?" },
+        why: { en: "After for: we → us.", ru: "После for: we → us.", uz: "for dan keyin: we → us." },
+      },
+      {
+        id: "a1-obj-pron-q3", kind: "fix", instr: FIX,
+        sentence: "My parents love we very much.", at: 3, answer: ["us"],
+        hint: { en: "After the verb love.", ru: "После глагола love.", uz: "love fe’lidan keyin." },
+        why: { en: "After a verb: we → us. My parents love us very much.", ru: "После глагола: we → us. My parents love us very much.", uz: "Fe’ldan keyin: we → us. My parents love us very much." },
+      },
+      {
+        id: "a1-obj-pron-q4", kind: "mc",
+        instr: { en: "Choose the correct sentence.", ru: "Выберите правильное предложение.", uz: "To‘g‘ri gapni tanlang." },
+        prompt: "Which sentence is correct?",
+        options: ["Help me, please!", "Help I, please!", "Help to me, please!"], answer: 0,
+        hint: { en: "помоги мне / menga yordam ber", ru: "помоги мне", uz: "menga yordam ber" },
+        why: { en: "help + object pronoun, no to: Help me, please!", ru: "help + объектное местоимение, без to: Help me, please!", uz: "help + to‘ldiruvchi olmoshi, to siz: Help me, please!" },
+      },
+      {
+        id: "a1-obj-pron-q5", kind: "order", instr: ORDER,
+        words: ["Our", "grandmother", "tells", "us", "stories"], extra: ["we"],
+        tr: { ru: "Бабушка рассказывает нам истории.", uz: "Buvimiz bizga ertak aytib beradi." },
+        hint: { en: "tells + who + what. One word is extra.", ru: "tells + кому + что. Одно слово лишнее.", uz: "tells + kimga + nima. Bitta so‘z ortiqcha." },
+        why: { en: "Our grandmother tells us stories. After the verb: us.", ru: "Our grandmother tells us stories. После глагола — us.", uz: "Our grandmother tells us stories. Fe’ldan keyin — us." },
+      },
+    ],
+  },
 ];

@@ -1255,7 +1255,7 @@ export const LESSONS: ELesson[] = [
             { en: "person", m: { en: "people", ru: "people", uz: "people" } },
           ],
           hint: { en: "oo → ee in two of them.", ru: "В двух словах oo → ee.", uz: "Ikkitasida oo → ee." },
-          why: { en: "man–men, woman–women, tooth–teeth, foot–feet, mouse–mice, person–people.", ru: "man–men, woman–women, tooth–teeth, foot–feet, mouse–mice, person–people.", uz: "man–men, woman–women, tooth–teeth, foot–feet, mouse–mice, person–people." },
+          why: { en: "man–men, woman–women, tooth–teeth, foot–feet, mouse–mice, person–people.", ru: "Запомните пары: man–men, woman–women, tooth–teeth, foot–feet, mouse–mice, person–people.", uz: "man–men, woman–women, tooth–teeth, foot–feet, mouse–mice, person–people." },
         },
       },
       {
@@ -1379,7 +1379,7 @@ export const LESSONS: ELesson[] = [
           answer: ["children"],
           tr: { ru: "У Дильнозы трое детей: две девочки и мальчик.", uz: "Dilnozaning uchta farzandi bor: ikki qiz va bir o‘g‘il." },
           hint: { en: "The plural of child.", ru: "Множественное число от child.", uz: "child ning ko‘pligi." },
-          why: { en: "three children — child → children.", ru: "three children — child → children.", uz: "three children — child → children." },
+          why: { en: "three children — child → children.", ru: "three children — трое детей: child → children.", uz: "three children — child → children." },
         },
       },
       {
@@ -1461,7 +1461,7 @@ export const LESSONS: ELesson[] = [
         id: "a1-plural-irr-q4", kind: "fix", instr: FIX,
         sentence: "I clean my tooths every morning.", at: 3, answer: ["teeth"],
         hint: { en: "tooth → ?", ru: "tooth → ?", uz: "tooth → ?" },
-        why: { en: "tooth → teeth: I clean my teeth every morning.", ru: "tooth → teeth: I clean my teeth every morning.", uz: "tooth → teeth: I clean my teeth every morning." },
+        why: { en: "tooth → teeth: I clean my teeth every morning.", ru: "Множественное число от tooth — teeth: I clean my teeth every morning.", uz: "tooth → teeth: I clean my teeth every morning." },
       },
       {
         id: "a1-plural-irr-q5", kind: "order", instr: ORDER,
@@ -1469,6 +1469,376 @@ export const LESSONS: ELesson[] = [
         tr: { ru: "У моего дяди сорок овец.", uz: "Amakimning qirqta qo‘yi bor." },
         hint: { en: "sheep doesn't change. One word is extra.", ru: "sheep не меняется. Одно слово лишнее.", uz: "sheep o‘zgarmaydi. Bitta so‘z ortiqcha." },
         why: { en: "My uncle has forty sheep. — sheeps is not a word.", ru: "My uncle has forty sheep. — sheeps не существует.", uz: "My uncle has forty sheep. — sheeps degan so‘z yo‘q." },
+      },
+    ],
+  },
+  {
+    id: "a1-my-room", level: "a1", unit: "a1-u6", title: "Writing: my home",
+    mins: 25, skills: ["writing", "reading", "grammar"],
+    goal: {
+      en: "You will be able to write a short paragraph (50+ words) about your home or room, with a clear start, details and finish.",
+      ru: "Вы сможете написать короткий абзац (50+ слов) о своём доме или комнате с понятным началом, деталями и концовкой.",
+      uz: "Siz uyingiz yoki xonangiz haqida aniq boshlanish, tafsilotlar va yakunga ega qisqa matn (50+ so‘z) yoza olasiz.",
+    },
+    blocks: [
+      {
+        t: "explain",
+        head: { en: "A paragraph: start, details, finish", ru: "Абзац: начало, детали, концовка", uz: "Matn: boshlanish, tafsilotlar, yakun" },
+        body: {
+          en: "A good short text about your home has three parts. START: one sentence that says what and where — I live in a flat in Tashkent. DETAILS: 3–5 sentences about the rooms and things, with There is / There are, prepositions and adjectives. Move around the room in one direction (door → window → walls → floor), so the reader can 'see' it. FINISH: one sentence about your feelings — I love my room because it is quiet.",
+          ru: "Хороший короткий текст о доме состоит из трёх частей. НАЧАЛО: одно предложение — что и где: I live in a flat in Tashkent. ДЕТАЛИ: 3–5 предложений о комнатах и предметах с There is / There are, предлогами и прилагательными. Описывайте комнату по порядку, в одном направлении (дверь → окно → стены → пол), чтобы читатель мог её «увидеть». КОНЦОВКА: одно предложение о ваших чувствах: I love my room because it is quiet.",
+          uz: "Uy haqidagi yaxshi qisqa matn uch qismdan iborat. BOSHLANISH: nima va qayerda ekanini aytadigan bitta gap: I live in a flat in Tashkent. TAFSILOTLAR: There is / There are, predloglar va sifatlar bilan xonalar va narsalar haqida 3–5 ta gap. Xonani bir yo‘nalishda tasvirlang (eshik → deraza → devorlar → pol), shunda o‘quvchi uni “ko‘ra” oladi. YAKUN: his-tuyg‘ularingiz haqida bitta gap: I love my room because it is quiet.",
+        },
+        rules: [
+          { en: "Start: I live in a … in … / My room is …", ru: "Начало: I live in a … in … / My room is …", uz: "Boshlanish: I live in a … in … / My room is …" },
+          { en: "Details: There is a … next to … / There are two … on …", ru: "Детали: There is a … next to … / There are two … on …", uz: "Tafsilotlar: There is a … next to … / There are two … on …" },
+          { en: "Finish: I love / like my … because …", ru: "Концовка: I love / like my … because …", uz: "Yakun: I love / like my … because …" },
+        ],
+        pattern: "START (1 sentence) → DETAILS (3–5 sentences) → FINISH (1 sentence)",
+      },
+      {
+        t: "explain",
+        head: { en: "Linking words and adjectives", ru: "Слова-связки и прилагательные", uz: "Bog‘lovchilar va sifatlar" },
+        body: {
+          en: "Short sentences are fine, but join some of them. and adds information, but shows a contrast, because gives a reason, also means 'too' and goes before the main verb. Adjectives make your text alive: a small, bright room; a soft red carpet. In English the adjective goes BEFORE the noun and never takes -s. Don't start every sentence with There is — start some with the place: On the wall, there is a map.",
+          ru: "Короткие предложения — это нормально, но некоторые стоит соединять. and добавляет информацию, but показывает противопоставление, because объясняет причину, also значит «тоже, также» и стоит перед основным глаголом. Прилагательные оживляют текст: a small, bright room; a soft red carpet. В английском прилагательное стоит ПЕРЕД существительным и не получает -s. Не начинайте каждое предложение с There is — иногда начинайте с места: On the wall, there is a map.",
+          uz: "Qisqa gaplar yaxshi, lekin ba’zilarini bog‘lang. and ma’lumot qo‘shadi, but zidlikni bildiradi, because sababni aytadi, also “ham” degani va asosiy fe’ldan oldin keladi. Sifatlar matnni jonlantiradi: a small, bright room; a soft red carpet. Ingliz tilida sifat otdan OLDIN keladi va -s olmaydi. Har bir gapni There is bilan boshlamang — ba’zan joydan boshlang: On the wall, there is a map.",
+        },
+        rules: [
+          { en: "and · but · because · also: My room is small, but it is cosy.", ru: "and · but · because · also: My room is small, but it is cosy.", uz: "and · but · because · also: My room is small, but it is cosy." },
+          { en: "Adjective + noun: a big window (NOT a window big).", ru: "Прилагательное + существительное: a big window (НЕ a window big).", uz: "Sifat + ot: a big window (a window big — XATO)." },
+          { en: "No -s on adjectives: two big beds (NOT bigs).", ru: "Прилагательные без -s: two big beds (НЕ bigs).", uz: "Sifatlar -s olmaydi: two big beds (bigs — XATO)." },
+          { en: "because + subject + verb: because it is quiet (NOT because is quiet).", ru: "because + подлежащее + глагол: because it is quiet (НЕ because is quiet).", uz: "because + ega + fe’l: because it is quiet (because is quiet — XATO)." },
+        ],
+      },
+      {
+        t: "examples",
+        items: [
+          {
+            en: "I live in a flat on the fourth floor.", tr: { ru: "Я живу в квартире на четвёртом этаже.", uz: "Men to‘rtinchi qavatdagi kvartirada yashayman." }, hl: "I live in a flat",
+            note: { en: "A good START: what and where.", ru: "Хорошее НАЧАЛО: что и где.", uz: "Yaxshi BOSHLANISH: nima va qayerda." },
+          },
+          { en: "My room is small, but it is very cosy.", tr: { ru: "Моя комната маленькая, но очень уютная.", uz: "Xonam kichik, lekin juda shinam." }, hl: "but" },
+          { en: "There is a big wardrobe next to the door.", tr: { ru: "Рядом с дверью большой шкаф.", uz: "Eshik yonida katta shkaf bor." }, hl: "a big wardrobe" },
+          { en: "There are two shelves on the wall.", tr: { ru: "На стене две полки.", uz: "Devorda ikkita javon bor." }, hl: "There are" },
+          {
+            en: "On the floor, there is a soft red carpet.", tr: { ru: "На полу мягкий красный ковёр.", uz: "Polda yumshoq qizil gilam bor." }, hl: "a soft red carpet",
+            note: { en: "Two adjectives, both before the noun.", ru: "Два прилагательных, оба перед существительным.", uz: "Ikkita sifat, ikkalasi ham otdan oldin." },
+          },
+          {
+            en: "In front of the window, there is a desk.", tr: { ru: "Перед окном стоит письменный стол.", uz: "Derazaning oldida yozuv stoli bor." }, hl: "In front of the window",
+            note: { en: "Start with the place for variety.", ru: "Начните с места, чтобы текст не был однообразным.", uz: "Matn bir xil bo‘lmasligi uchun joydan boshlang." },
+          },
+          { en: "My bed is between the wardrobe and the window.", tr: { ru: "Моя кровать между шкафом и окном.", uz: "Karavotim shkaf bilan deraza orasida." }, hl: "between" },
+          { en: "I also have a small armchair.", tr: { ru: "Ещё у меня есть маленькое кресло.", uz: "Mening kichkina kreslom ham bor." }, hl: "also" },
+          {
+            en: "I love my room because it is quiet.", tr: { ru: "Я люблю свою комнату, потому что в ней тихо.", uz: "Men xonamni yaxshi ko‘raman, chunki u tinch." }, hl: "because",
+            note: { en: "A good FINISH: your feeling + a reason.", ru: "Хорошая КОНЦОВКА: ваше чувство + причина.", uz: "Yaxshi YAKUN: his-tuyg‘u + sabab." },
+          },
+          { en: "It is my favourite place in the house.", tr: { ru: "Это моё любимое место в доме.", uz: "Bu uydagi eng sevimli joyim." }, hl: "favourite" },
+        ],
+      },
+      {
+        t: "vocab",
+        words: [
+          { w: "cosy", ipa: "/ˈkəʊ.zi/", pos: "adjective", def: { en: "warm, comfortable and nice to be in", ru: "тёплый, удобный, в нём приятно находиться", uz: "iliq, qulay va ichida bo‘lish yoqimli" }, tr: { ru: "уютный", uz: "shinam" }, ex: "Our living room is small and cosy.", exTr: { ru: "Наша гостиная маленькая и уютная.", uz: "Mehmonxonamiz kichik va shinam." } },
+          { w: "quiet", ipa: "/ˈkwaɪ.ət/", pos: "adjective", def: { en: "with little or no noise", ru: "с малым количеством шума или без него", uz: "shovqinsiz yoki kam shovqinli" }, tr: { ru: "тихий", uz: "tinch, jimjit" }, ex: "My street is very quiet at night.", exTr: { ru: "Ночью на моей улице очень тихо.", uz: "Kechasi ko‘chamiz juda tinch." } },
+          { w: "bright", ipa: "/braɪt/", pos: "adjective", def: { en: "full of light", ru: "полный света", uz: "yorug‘likka to‘la" }, tr: { ru: "светлый", uz: "yorug‘" }, ex: "The kitchen is bright in the morning.", exTr: { ru: "Утром на кухне светло.", uz: "Ertalab oshxona yorug‘ bo‘ladi." } },
+          { w: "comfortable", ipa: "/ˈkʌmf.tə.bəl/", pos: "adjective", def: { en: "nice to sit or lie on", ru: "на нём удобно сидеть или лежать", uz: "o‘tirish yoki yotish qulay" }, tr: { ru: "удобный", uz: "qulay" }, ex: "This armchair is very comfortable.", exTr: { ru: "Это кресло очень удобное.", uz: "Bu kreslo juda qulay." } },
+          { w: "modern", ipa: "/ˈmɒd.ən/", pos: "adjective", def: { en: "new and in today's style", ru: "новый, в современном стиле", uz: "yangi, bugungi uslubda" }, tr: { ru: "современный", uz: "zamonaviy" }, ex: "They live in a modern building.", exTr: { ru: "Они живут в современном доме.", uz: "Ular zamonaviy binoda yashashadi." } },
+          { w: "desk", ipa: "/desk/", pos: "noun", def: { en: "a table where you study or work", ru: "стол для учёбы или работы", uz: "o‘qish yoki ishlash uchun stol" }, tr: { ru: "письменный стол", uz: "yozuv stoli" }, ex: "My laptop is on the desk.", exTr: { ru: "Мой ноутбук на столе.", uz: "Noutbukim stol ustida." } },
+          { w: "bed", ipa: "/bed/", pos: "noun", def: { en: "the furniture you sleep on", ru: "мебель, на которой спят", uz: "ustida uxlanadigan mebel" }, tr: { ru: "кровать", uz: "karavot" }, ex: "My bed is next to the wall.", exTr: { ru: "Моя кровать у стены.", uz: "Karavotim devor yonida." } },
+          { w: "curtains", ipa: "/ˈkɜː.tənz/", pos: "noun (plural)", def: { en: "pieces of cloth that cover a window", ru: "ткань, которая закрывает окно", uz: "derazani yopib turadigan mato" }, tr: { ru: "шторы", uz: "pardalar" }, ex: "The curtains in my room are blue.", exTr: { ru: "Шторы в моей комнате синие.", uz: "Xonamdagi pardalar ko‘k." } },
+          { w: "corner", ipa: "/ˈkɔː.nə/", pos: "noun", def: { en: "the place where two walls meet", ru: "место, где встречаются две стены", uz: "ikki devor tutashgan joy" }, tr: { ru: "угол", uz: "burchak" }, ex: "There is a lamp in the corner.", exTr: { ru: "В углу стоит лампа.", uz: "Burchakda chiroq bor." } },
+          { w: "favourite", ipa: "/ˈfeɪ.vər.ɪt/", pos: "adjective", def: { en: "the one you like best", ru: "тот, который нравится больше всего", uz: "eng ko‘p yoqadigan" }, tr: { ru: "любимый", uz: "sevimli" }, ex: "The balcony is my favourite place.", exTr: { ru: "Балкон — моё любимое место.", uz: "Balkon — mening sevimli joyim." } },
+          { w: "also", ipa: "/ˈɔːl.səʊ/", pos: "adverb", def: { en: "too, as well; goes before the main verb", ru: "тоже, также; стоит перед основным глаголом", uz: "ham, shuningdek; asosiy fe’ldan oldin keladi" }, tr: { ru: "также, тоже", uz: "ham" }, ex: "We also have a small garden.", exTr: { ru: "У нас также есть маленький сад.", uz: "Bizning kichkina bog‘imiz ham bor." } },
+          { w: "because", ipa: "/bɪˈkɒz/", pos: "conjunction", def: { en: "it gives the reason for something", ru: "вводит причину", uz: "sababni bildiradi" }, tr: { ru: "потому что", uz: "chunki" }, ex: "I like my flat because it is near the park.", exTr: { ru: "Мне нравится моя квартира, потому что она рядом с парком.", uz: "Kvartiram menga yoqadi, chunki u bog‘ yaqinida." } },
+        ],
+      },
+      {
+        t: "reading",
+        title: "My room — by Dilnoza",
+        text: "My name is Dilnoza, and I live in Samarkand. Our flat is on the second floor of a new building. It has three rooms, a kitchen and a small balcony.\nMy room is not big, but it is bright and cosy. There is a big window opposite the door, and there are green curtains on it. My bed is next to the window. There is a white wardrobe in the corner, and there are two shelves with books on the wall. In front of the window, there is a desk with a lamp. On the floor, there is an old red carpet from my grandmother.\nI love my room because it is quiet. I do my homework and read books there. It is my favourite place in the flat!",
+        tr: {
+          ru: "Меня зовут Дильноза, я живу в Самарканде. Наша квартира на втором этаже нового дома. В ней три комнаты, кухня и маленький балкон.\nМоя комната небольшая, но светлая и уютная. Напротив двери большое окно, на нём зелёные шторы. Моя кровать рядом с окном. В углу стоит белый шкаф, а на стене — две полки с книгами. Перед окном стоит письменный стол с лампой. На полу — старый красный ковёр от бабушки.\nЯ люблю свою комнату, потому что в ней тихо. Я делаю там уроки и читаю книги. Это моё любимое место в квартире!",
+          uz: "Mening ismim Dilnoza, men Samarqandda yashayman. Kvartiramiz yangi binoning ikkinchi qavatida. Unda uchta xona, oshxona va kichkina balkon bor.\nXonam katta emas, lekin yorug‘ va shinam. Eshikning qarshisida katta deraza bor, unda yashil pardalar osilgan. Karavotim deraza yonida. Burchakda oq shkaf, devorda esa kitobli ikkita javon bor. Derazaning oldida chiroqli yozuv stoli turibdi. Polda buvimdan qolgan eski qizil gilam bor.\nMen xonamni yaxshi ko‘raman, chunki u tinch. U yerda uy vazifamni bajaraman va kitob o‘qiyman. Bu kvartiradagi eng sevimli joyim!",
+        },
+        note: {
+          en: "Look at the three parts: START (paragraph 1), DETAILS (paragraph 2) and FINISH (paragraph 3). Underline every adjective and every preposition of place.",
+          ru: "Обратите внимание на три части: НАЧАЛО (1-й абзац), ДЕТАЛИ (2-й абзац) и КОНЦОВКА (3-й абзац). Подчеркните все прилагательные и все предлоги места.",
+          uz: "Uch qismga e’tibor bering: BOSHLANISH (1-xatboshi), TAFSILOTLAR (2-xatboshi) va YAKUN (3-xatboshi). Barcha sifatlar va joy predloglarining tagiga chizing.",
+        },
+      },
+      {
+        t: "mistakes",
+        items: [
+          {
+            wrong: "There is a window big in my room.", right: "There is a big window in my room.",
+            why: { en: "The adjective goes before the noun: a big window.", ru: "Прилагательное стоит перед существительным: a big window.", uz: "Sifat otdan oldin keladi: a big window." },
+          },
+          {
+            wrong: "I have two bigs beds.", right: "I have two big beds.",
+            why: { en: "Adjectives never take -s, even with plural nouns.", ru: "Прилагательные никогда не получают -s, даже с множественным числом. (В русском прилагательное меняется — в английском нет.)", uz: "Sifatlar ko‘plikdagi ot bilan ham hech qachon -s olmaydi." },
+          },
+          {
+            wrong: "I like my room because is quiet.", right: "I like my room because it is quiet.",
+            why: { en: "After because you need a full clause with a subject: because it is quiet. Russian and Uzbek can drop it — English can't.", ru: "После because нужно полное предложение с подлежащим: because it is quiet. В русском «потому что тихо» можно без подлежащего, в английском — нет.", uz: "because dan keyin egali to‘liq gap kerak: because it is quiet. O‘zbekchada ega tushib qolishi mumkin, inglizchada — yo‘q." },
+          },
+          {
+            wrong: "In my room is a sofa.", right: "In my room there is a sofa.",
+            why: { en: "To say something exists in a place, use there is / there are.", ru: "Чтобы сказать, что что-то есть в каком-то месте, нужен оборот there is / there are.", uz: "Biror joyda nimadir borligini aytish uchun there is / there are kerak." },
+          },
+          {
+            wrong: "My flat have a small balcony.", right: "My flat has a small balcony.",
+            why: { en: "My flat = it, so has.", ru: "My flat = it, поэтому has.", uz: "My flat = it, shuning uchun has." },
+          },
+        ],
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-my-room-e1", kind: "mc", instr: CHOOSE,
+          prompt: "Which sentence is a good START for a text about your home?",
+          options: ["There is a lamp on the desk.", "I live in a small house in Bukhara.", "That's why I love it."], answer: 1,
+          wrong: {
+            0: { en: "This is a detail — it belongs in the middle.", ru: "Это деталь — ей место в середине.", uz: "Bu tafsilot — u o‘rtada bo‘lishi kerak." },
+            2: { en: "This sounds like a finish.", ru: "Это похоже на концовку.", uz: "Bu yakunga o‘xshaydi." },
+          },
+          hint: { en: "A start says what and where.", ru: "Начало говорит, что и где.", uz: "Boshlanish nima va qayerda ekanini aytadi." },
+          why: { en: "I live in a small house in Bukhara. — it tells the reader what the text is about.", ru: "I live in a small house in Bukhara. — сразу ясно, о чём текст.", uz: "I live in a small house in Bukhara. — matn nima haqida ekani darhol tushunarli." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-my-room-e2", kind: "mc", instr: CHOOSE,
+          prompt: "Which sentence is a good FINISH?",
+          options: ["My bed is next to the door.", "I love my room because it is bright and quiet.", "There are two shelves."], answer: 1,
+          hint: { en: "A finish gives your feeling.", ru: "Концовка выражает ваше отношение.", uz: "Yakun his-tuyg‘ungizni bildiradi." },
+          why: { en: "A feeling + a reason with because is a strong finish.", ru: "Чувство + причина с because — хорошая концовка.", uz: "His-tuyg‘u + because bilan sabab — yaxshi yakun." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-my-room-e3", kind: "fill", instr: { en: "Write and, but or because.", ru: "Впишите and, but или because.", uz: "and, but yoki because ni yozing." },
+          prompt: "My room is small, ___ it is very cosy.",
+          answer: ["but"],
+          tr: { ru: "Моя комната маленькая, но очень уютная.", uz: "Xonam kichik, lekin juda shinam." },
+          hint: { en: "small (−) and cosy (+): a contrast.", ru: "small (−) и cosy (+): противопоставление.", uz: "small (−) va cosy (+): zidlik." },
+          why: { en: "Contrast → but.", ru: "Противопоставление → but.", uz: "Zidlik → but." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-my-room-e4", kind: "fill", instr: { en: "Write and, but or because.", ru: "Впишите and, but или because.", uz: "and, but yoki because ni yozing." },
+          prompt: "I like our balcony ___ I can see the mountains from there.",
+          answer: ["because"],
+          tr: { ru: "Мне нравится наш балкон, потому что оттуда видны горы.", uz: "Balkonimiz menga yoqadi, chunki u yerdan tog‘lar ko‘rinadi." },
+          hint: { en: "The second part gives a reason.", ru: "Вторая часть объясняет причину.", uz: "Ikkinchi qism sababni aytadi." },
+          why: { en: "Reason → because.", ru: "Причина → because.", uz: "Sabab → because." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-my-room-e5", kind: "mc", instr: CHOOSE,
+          prompt: "There is a bed ___ a wardrobe in my room.",
+          options: ["and", "but", "because"], answer: 0,
+          hint: { en: "We are adding one more thing.", ru: "Мы добавляем ещё один предмет.", uz: "Yana bitta narsa qo‘shyapmiz." },
+          why: { en: "Adding information → and.", ru: "Добавляем информацию → and.", uz: "Ma’lumot qo‘shish → and." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-my-room-e6", kind: "mc", instr: CHOOSE,
+          prompt: "I have a desk in my room. I ___ have a small armchair.",
+          options: ["also", "but", "because"], answer: 0,
+          hint: { en: "= too. It goes before the verb have.", ru: "= тоже. Стоит перед глаголом have.", uz: "= ham. have fe’lidan oldin keladi." },
+          why: { en: "also adds information and goes before the main verb: I also have…", ru: "also добавляет информацию и стоит перед основным глаголом: I also have…", uz: "also ma’lumot qo‘shadi va asosiy fe’ldan oldin keladi: I also have…" },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-my-room-e7", kind: "fill", instr: ONE_WORD,
+          prompt: "___ the wall, there is a picture of Bukhara.",
+          answer: ["On"],
+          tr: { ru: "На стене висит картина с видом Бухары.", uz: "Devorda Buxoro rasmi bor." },
+          hint: { en: "A wall is a surface.", ru: "Стена — поверхность.", uz: "Devor — yuza." },
+          why: { en: "On the wall, there is… — starting with the place makes the text varied.", ru: "On the wall, there is… — начало с места делает текст разнообразнее.", uz: "On the wall, there is… — joydan boshlash matnni rang-barang qiladi." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-my-room-e8", kind: "order", instr: ORDER,
+          words: ["I", "have", "a", "small", "blue", "armchair"], extra: ["blues"],
+          tr: { ru: "У меня маленькое синее кресло.", uz: "Mening kichkina ko‘k kreslom bor." },
+          hint: { en: "Size, then colour, then the noun.", ru: "Сначала размер, потом цвет, потом существительное.", uz: "Avval o‘lcham, keyin rang, keyin ot." },
+          why: { en: "I have a small blue armchair. — adjectives before the noun, no -s.", ru: "I have a small blue armchair. — прилагательные перед существительным, без -s.", uz: "I have a small blue armchair. — sifatlar otdan oldin, -s siz." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-my-room-e9", kind: "order", instr: ORDER,
+          words: ["Our", "kitchen", "has", "a", "new", "fridge"], extra: ["have"],
+          tr: { ru: "На нашей кухне новый холодильник.", uz: "Oshxonamizda yangi muzlatgich bor." },
+          hint: { en: "Our kitchen = it. One word is extra.", ru: "Our kitchen = it. Одно слово лишнее.", uz: "Our kitchen = it. Bitta so‘z ortiqcha." },
+          why: { en: "Our kitchen has a new fridge. — it → has.", ru: "Our kitchen has a new fridge. — kitchen = it, поэтому has.", uz: "Our kitchen has a new fridge. — it → has." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-my-room-e10", kind: "fix", instr: FIX,
+          sentence: "There are two bigs windows in the living room.", at: 3, answer: ["big"],
+          hint: { en: "Adjectives don't change in the plural.", ru: "Прилагательные не меняются во множественном числе.", uz: "Sifatlar ko‘plikda o‘zgarmaydi." },
+          why: { en: "two big windows — no -s on the adjective.", ru: "two big windows — у прилагательного нет -s.", uz: "two big windows — sifat -s olmaydi." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-my-room-e11", kind: "fix", instr: FIX,
+          sentence: "My flat have a small balcony.", at: 2, answer: ["has"],
+          hint: { en: "My flat = it.", ru: "My flat = it.", uz: "My flat = it." },
+          why: { en: "it → has: My flat has a small balcony.", ru: "flat = it, поэтому has: My flat has a small balcony.", uz: "it → has: My flat has a small balcony." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-my-room-e12", kind: "mc", instr: READ_Q,
+          prompt: "Where is Dilnoza's desk?",
+          options: ["next to the door", "in front of the window", "in the corner"], answer: 1,
+          wrong: {
+            2: { en: "The wardrobe is in the corner.", ru: "В углу стоит шкаф.", uz: "Burchakda shkaf turibdi." },
+          },
+          hint: { en: "Find the word desk in paragraph 2.", ru: "Найдите слово desk во 2-м абзаце.", uz: "2-xatboshidan desk so‘zini toping." },
+          why: { en: "In front of the window, there is a desk with a lamp.", ru: "In front of the window, there is a desk — стол перед окном.", uz: "In front of the window, there is a desk — stol derazaning oldida." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-my-room-e13", kind: "multi", instr: { en: "Choose all the things in Dilnoza's room.", ru: "Выберите всё, что есть в комнате Дильнозы.", uz: "Dilnozaning xonasidagi barcha narsalarni tanlang." },
+          prompt: "What is in Dilnoza's room?",
+          options: ["a white wardrobe", "a sofa", "green curtains", "a red carpet", "a TV"], answer: [0, 2, 3],
+          hint: { en: "Read paragraph 2 again.", ru: "Перечитайте 2-й абзац.", uz: "2-xatboshini qayta o‘qing." },
+          why: { en: "The text names a white wardrobe, green curtains and a red carpet. There is no sofa or TV.", ru: "В тексте есть белый шкаф, зелёные шторы и красный ковёр. Дивана и телевизора нет.", uz: "Matnda oq shkaf, yashil pardalar va qizil gilam bor. Divan va televizor yo‘q." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-my-room-e14", kind: "mc", instr: READ_Q,
+          prompt: "Why does Dilnoza love her room?",
+          options: ["because it is big", "because it is quiet", "because it has a balcony"], answer: 1,
+          wrong: {
+            0: { en: "Her room is not big.", ru: "Её комната небольшая.", uz: "Uning xonasi katta emas." },
+            2: { en: "The flat has a balcony, but that's not her reason.", ru: "Балкон есть в квартире, но причина не в нём.", uz: "Balkon kvartirada bor, lekin sabab bu emas." },
+          },
+          hint: { en: "Look for because in the last paragraph.", ru: "Найдите because в последнем абзаце.", uz: "Oxirgi xatboshidan because ni toping." },
+          why: { en: "I love my room because it is quiet.", ru: "I love my room because it is quiet — потому что в ней тихо.", uz: "I love my room because it is quiet — chunki u tinch." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-my-room-e15", kind: "order", instr: { en: "Put the sentences in order: start, detail, finish.", ru: "Расставьте предложения по порядку: начало, деталь, концовка.", uz: "Gaplarni tartibga soling: boshlanish, tafsilot, yakun." },
+          words: ["I live in a flat in Tashkent.", "There is a sofa and a TV in the living room.", "I love my home because it is warm."],
+          tr: { ru: "Я живу в квартире в Ташкенте. В гостиной есть диван и телевизор. Я люблю свой дом, потому что в нём тепло.", uz: "Men Toshkentda kvartirada yashayman. Mehmonxonada divan va televizor bor. Uyimni yaxshi ko‘raman, chunki u issiq." },
+          hint: { en: "What and where → a detail → a feeling.", ru: "Что и где → деталь → чувство.", uz: "Nima va qayerda → tafsilot → his-tuyg‘u." },
+          why: { en: "Start (I live in…), detail (There is…), finish (I love… because…).", ru: "Начало (I live in…), деталь (There is…), концовка (I love… because…).", uz: "Boshlanish (I live in…), tafsilot (There is…), yakun (I love… because…)." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-my-room-e16", kind: "listen", instr: LISTEN,
+          say: "My room is on the first floor. It isn't very big, but it has a balcony.",
+          prompt: "What does the room have?",
+          options: ["a balcony", "a garden", "a big window"], answer: 0,
+          hint: { en: "Listen after but.", ru: "Слушайте, что идёт после but.", uz: "but dan keyingi qismni tinglang." },
+          why: { en: "…but it has a balcony.", ru: "…but it has a balcony — но в ней есть балкон.", uz: "…but it has a balcony — lekin balkoni bor." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-my-room-e17", kind: "dict", instr: DICT,
+          say: "There is a soft carpet on the floor.",
+          answer: ["There is a soft carpet on the floor.", "There's a soft carpet on the floor."],
+          hint: { en: "Adjective before the noun: soft carpet.", ru: "Прилагательное перед существительным: soft carpet.", uz: "Sifat otdan oldin: soft carpet." },
+          why: { en: "There is a soft carpet on the floor.", ru: "There is a soft carpet on the floor — на полу мягкий ковёр.", uz: "There is a soft carpet on the floor — polda yumshoq gilam bor." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-my-room-e18", kind: "multi", instr: CHOOSE_ALL,
+          prompt: "Which sentences are correct?",
+          options: ["There is a lamp new on my desk.", "My room is small but bright.", "I have two comfortable armchairs.", "In my room is a big bed."], answer: [1, 2],
+          hint: { en: "Check the adjective position and there is.", ru: "Проверьте место прилагательного и there is.", uz: "Sifatning o‘rni va there is ni tekshiring." },
+          why: { en: "Correct: My room is small but bright; I have two comfortable armchairs. Fix the others: a new lamp; In my room there is a big bed.", ru: "Верно: My room is small but bright; I have two comfortable armchairs. Исправим остальные: a new lamp; In my room there is a big bed.", uz: "To‘g‘ri: My room is small but bright; I have two comfortable armchairs. Qolganlarini tuzatamiz: a new lamp; In my room there is a big bed." },
+        },
+      },
+      {
+        t: "speak", mode: "role",
+        prompt: {
+          en: "Role-play: Sara asks about your room. Read the answers aloud, then answer again with information about YOUR room.",
+          ru: "Ролевая игра: Сара спрашивает о вашей комнате. Прочитайте ответы вслух, а потом ответьте ещё раз, рассказывая о СВОЕЙ комнате.",
+          uz: "Rolli o‘yin: Sara xonangiz haqida so‘raydi. Javoblarni ovoz chiqarib o‘qing, keyin O‘Z xonangiz haqida qayta javob bering.",
+        },
+        lines: [
+          { who: "Sara", voice: "f", text: "Tell me about your room. Is it big?", tr: { ru: "Расскажи о своей комнате. Она большая?", uz: "Xonang haqida gapirib ber. U kattami?" } },
+          { who: "You", voice: "f2", text: "No, it isn't big, but it's bright and cosy.", tr: { ru: "Нет, не большая, но светлая и уютная.", uz: "Yo‘q, katta emas, lekin yorug‘ va shinam." } },
+          { who: "Sara", voice: "f", text: "What's in it?", tr: { ru: "А что в ней есть?", uz: "Unda nimalar bor?" } },
+          { who: "You", voice: "f2", text: "There's a bed next to the window and a white wardrobe in the corner.", tr: { ru: "Кровать у окна и белый шкаф в углу.", uz: "Deraza yonida karavot, burchakda oq shkaf bor." } },
+          { who: "Sara", voice: "f", text: "Do you like it?", tr: { ru: "Она тебе нравится?", uz: "U senga yoqadimi?" } },
+          { who: "You", voice: "f2", text: "Yes, I love it because it's quiet.", tr: { ru: "Да, я её люблю, потому что в ней тихо.", uz: "Ha, uni yaxshi ko‘raman, chunki u tinch." } },
+        ],
+      },
+      {
+        t: "write", min: 50,
+        prompt: {
+          en: "Write a paragraph (50–70 words) about your home or your room. START: say what and where. DETAILS: 3–5 sentences with there is / there are, prepositions and adjectives. FINISH: how you feel and why (because…).",
+          ru: "Напишите абзац (50–70 слов) о своём доме или комнате. НАЧАЛО: что и где. ДЕТАЛИ: 3–5 предложений с there is / there are, предлогами и прилагательными. КОНЦОВКА: что вы чувствуете и почему (because…).",
+          uz: "Uyingiz yoki xonangiz haqida bir xatboshi (50–70 so‘z) yozing. BOSHLANISH: nima va qayerda. TAFSILOTLAR: there is / there are, predloglar va sifatlar bilan 3–5 ta gap. YAKUN: nimani his qilasiz va nega (because…).",
+        },
+        tips: [
+          { en: "Describe the room in one direction: door → window → walls → floor.", ru: "Описывайте комнату в одном направлении: дверь → окно → стены → пол.", uz: "Xonani bir yo‘nalishda tasvirlang: eshik → deraza → devorlar → pol." },
+          { en: "Use and, but, also and because at least once each.", ru: "Используйте and, but, also и because хотя бы по одному разу.", uz: "and, but, also va because ni kamida bir martadan ishlating." },
+          { en: "Check: adjective before the noun, no -s on adjectives, a / an / the.", ru: "Проверьте: прилагательное перед существительным, без -s, a / an / the.", uz: "Tekshiring: sifat otdan oldin, sifatda -s yo‘q, a / an / the." },
+        ],
+        model: "I live in a house in Tashkent with my parents and my sister. My room is on the second floor. It is not very big, but it is bright and cosy. There is a bed next to the window and a big wardrobe in the corner. On the wall, there are three shelves with books. In front of the window, there is a desk with a green lamp. I also have a soft blue carpet. I love my room because it is quiet and I can read there.",
+        modelTr: {
+          ru: "Я живу в доме в Ташкенте с родителями и сестрой. Моя комната на втором этаже. Она не очень большая, но светлая и уютная. У окна стоит кровать, а в углу — большой шкаф. На стене три полки с книгами. Перед окном письменный стол с зелёной лампой. Ещё у меня есть мягкий синий ковёр. Я люблю свою комнату, потому что в ней тихо и там можно читать.",
+          uz: "Men Toshkentda ota-onam va opam bilan hovli uyda yashayman. Xonam ikkinchi qavatda. U unchalik katta emas, lekin yorug‘ va shinam. Deraza yonida karavot, burchakda katta shkaf bor. Devorda kitobli uchta javon bor. Derazaning oldida yashil chiroqli yozuv stoli turibdi. Yana yumshoq ko‘k gilamim ham bor. Men xonamni yaxshi ko‘raman, chunki u tinch va u yerda kitob o‘qiy olaman.",
+        },
+      },
+    ],
+    quiz: [
+      {
+        id: "a1-my-room-q1", kind: "mc", instr: CHOOSE,
+        prompt: "Which is correct?",
+        options: ["a window big", "a big window", "a bigs window"], answer: 1,
+        hint: { en: "Adjective + noun.", ru: "Прилагательное + существительное.", uz: "Sifat + ot." },
+        why: { en: "The adjective goes before the noun and has no -s: a big window.", ru: "Прилагательное стоит перед существительным и без -s: a big window.", uz: "Sifat otdan oldin va -s siz keladi: a big window." },
+      },
+      {
+        id: "a1-my-room-q2", kind: "fill", instr: { en: "Write and, but or because.", ru: "Впишите and, but или because.", uz: "and, but yoki because ni yozing." },
+        prompt: "Our flat is old, ___ I love it.",
+        answer: ["but"],
+        tr: { ru: "Наша квартира старая, но я её люблю.", uz: "Kvartiramiz eski, lekin men uni yaxshi ko‘raman." },
+        hint: { en: "old (−) / love (+).", ru: "old (−) / love (+).", uz: "old (−) / love (+)." },
+        why: { en: "Contrast → but.", ru: "Противопоставление → but.", uz: "Zidlik → but." },
+      },
+      {
+        id: "a1-my-room-q3", kind: "mc", instr: CHOOSE,
+        prompt: "What goes at the END of a paragraph about your home?",
+        options: ["a detail about a lamp", "your feeling about your home", "the name of your city"], answer: 1,
+        hint: { en: "Start → details → ?", ru: "Начало → детали → ?", uz: "Boshlanish → tafsilotlar → ?" },
+        why: { en: "The finish gives your feeling and a reason: I love it because…", ru: "Концовка — ваше отношение и причина: I love it because…", uz: "Yakun — his-tuyg‘u va sabab: I love it because…" },
+      },
+      {
+        id: "a1-my-room-q4", kind: "fix", instr: FIX,
+        sentence: "There is two lamps in my room.", at: 1, answer: ["are"],
+        hint: { en: "two lamps — one or many?", ru: "two lamps — один или несколько?", uz: "two lamps — bittami yoki ko‘pmi?" },
+        why: { en: "Many things → There are two lamps.", ru: "Несколько предметов → There are two lamps.", uz: "Bir nechta narsa → There are two lamps." },
+      },
+      {
+        id: "a1-my-room-q5", kind: "multi", instr: CHOOSE_ALL,
+        prompt: "Which sentences are correct?",
+        options: ["I have a big bed.", "I have a bed big.", "There are two old shelves.", "There are two olds shelves.", "My room has a balcony."], answer: [0, 2, 4],
+        hint: { en: "Adjective before the noun, no -s.", ru: "Прилагательное перед существительным, без -s.", uz: "Sifat otdan oldin, -s siz." },
+        why: { en: "a big bed ✓, two old shelves ✓, My room has ✓. Wrong: a bed big, olds.", ru: "a big bed ✓, two old shelves ✓, My room has ✓. Ошибки: a bed big, olds.", uz: "a big bed ✓, two old shelves ✓, My room has ✓. Xato: a bed big, olds." },
       },
     ],
   },
