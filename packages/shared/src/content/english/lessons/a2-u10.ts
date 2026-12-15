@@ -1032,11 +1032,11 @@ export const LESSONS: ELesson[] = [
       {
         t: "ex", ex: {
           id: "a2-reflexive-e15", kind: "order", instr: ORDER_Q,
-          words: ["Whose", "trainers", "are", "these?"],
-          extra: ["who's"],
-          tr: { ru: "Чьи это кроссовки?", uz: "Bu kimning krossovkalari?" },
-          hint: { en: "Whose + noun + are + these?", ru: "Whose + существительное + are + these?", uz: "Whose + ot + are + these?" },
-          why: { en: "Whose trainers are these? — whose asks about the owner. Who's = who is.", ru: "Whose trainers are these? — whose = чей. А who's = who is (кто есть).", uz: "Whose trainers are these? — whose = kimning. who's esa = who is." },
+          words: ["How", "did", "you", "hurt", "yourself?"],
+          extra: ["myself"],
+          tr: { ru: "Как ты ушибся?", uz: "Qanday qilib lat yeding?" },
+          hint: { en: "How + did + you + verb…? The pronoun must match you.", ru: "How + did + you + глагол…? Местоимение должно соответствовать you.", uz: "How + did + you + fe’l…? Olmosh you ga mos bo‘lishi kerak." },
+          why: { en: "How did you hurt yourself? — you → yourself (not myself).", ru: "How did you hurt yourself? — you → yourself (а не myself).", uz: "How did you hurt yourself? — you → yourself (myself emas)." },
         },
       },
       {
