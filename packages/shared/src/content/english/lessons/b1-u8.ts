@@ -1,0 +1,1153 @@
+/* English Academy · unit b1-u8 — lesson content, loaded on demand. */
+import type { ELesson } from "../../../english";
+import { CHOOSE, CHOOSE_ALL, FILL_VERB, ORDER, ORDER_Q, FIX, LISTEN, DICT } from "./shared";
+
+export const LESSONS: ELesson[] = [
+  {
+    id: "b1-deduce", level: "b1", unit: "b1-u8", title: "must, might, can't: deduction",
+    mins: 20, skills: ["grammar", "listening", "speaking"],
+    goal: {
+      en: "You will be able to make guesses based on evidence with must (I'm sure it's true), might / may / could (it's possible) and can't (I'm sure it isn't true), use must be + -ing, and tell deduction must from obligation must.",
+      ru: "Вы научитесь делать выводы на основе фактов с помощью must (я уверен, что это так), might / may / could (возможно) и can't (я уверен, что это не так), использовать must be + -ing и отличать must-вывод от must-обязанности.",
+      uz: "Siz dalillarga asoslanib xulosa chiqarishni o‘rganasiz: must (bunga ishonchim komil), might / may / could (bo‘lishi mumkin) va can't (bunday emasligiga ishonchim komil), must be + -ing ni ishlatishni hamda xulosa bildiruvchi must ni majburiyat bildiruvchi must dan ajratishni o‘rganasiz.",
+    },
+    blocks: [
+      {
+        t: "explain",
+        head: { en: "How sure are you? must, might, can't", ru: "Насколько вы уверены? must, might, can't", uz: "Qanchalik ishonchingiz komil? must, might, can't" },
+        body: {
+          en: "When we don't know something for certain, we can make a deduction: a logical guess based on evidence (what we see, hear or know). We use modal verbs to show how sure we are. After a modal verb, use the infinitive without to: must be, might know, can't live. These sentences are about the present, not the past.",
+          ru: "Когда мы не знаем что-то точно, мы можем сделать вывод (deduction) — логическое предположение на основе фактов: того, что мы видим, слышим или знаем. Модальный глагол показывает, насколько мы уверены. После модального глагола ставится инфинитив без to: must be, might know, can't live. Эти предложения относятся к настоящему, а не к прошлому. В русском похожие значения передают слова «должно быть», «наверное», «может быть», «не может быть».",
+          uz: "Biror narsani aniq bilmaganimizda xulosa (deduction) chiqarishimiz mumkin — dalillarga (ko‘rgan, eshitgan yoki bilgan narsalarimizga) asoslangan mantiqiy taxmin. Qanchalik ishonchimiz komil ekanini modal fe’llar ko‘rsatadi. Modal fe’ldan keyin to siz infinitiv keladi: must be, might know, can't live. Bu gaplar o‘tmish haqida emas, hozirgi zamon haqida. O‘zbek tilida bunday ma’noni «-sa kerak», «balki», «bo‘lishi mumkin emas» kabi so‘zlar beradi.",
+        },
+        rules: [
+          { en: "must = I'm sure it's true (about 95%): The lights are on. They must be at home.", ru: "must = я уверен, что это так (около 95 %): The lights are on. They must be at home. (Должно быть, они дома.)", uz: "must = bunga ishonchim komil (taxminan 95 %): The lights are on. They must be at home. (Ular uyda bo‘lsa kerak.)" },
+          { en: "might / may / could = it's possible (about 50%): She might be ill. It could be Aziz.", ru: "might / may / could = это возможно (около 50 %): She might be ill. It could be Aziz. (Может быть, это Азиз.)", uz: "might / may / could = bo‘lishi mumkin (taxminan 50 %): She might be ill. It could be Aziz. (Bu Aziz bo‘lishi mumkin.)" },
+          { en: "might not / may not = possibly it isn't true: He might not know the address.", ru: "might not / may not = возможно, это не так: He might not know the address. (Возможно, он не знает адреса.)", uz: "might not / may not = balki bunday emasdir: He might not know the address. (Balki u manzilni bilmas.)" },
+          { en: "can't (or couldn't) = I'm sure it isn't true (about 95%): That can't be Madina. She's in Moscow.", ru: "can't (или couldn't) = я уверен, что это не так (около 95 %): That can't be Madina. She's in Moscow. (Это не может быть Мадина.)", uz: "can't (yoki couldn't) = bunday emasligiga ishonchim komil (taxminan 95 %): That can't be Madina. She's in Moscow. (Bu Madina bo‘lishi mumkin emas.)" },
+          { en: "The opposite of must for deduction is can't, NOT mustn't. mustn't only means \"it is not allowed\".", ru: "Противоположность must в выводах — can't, а НЕ mustn't. mustn't значит только «нельзя, запрещено».", uz: "Xulosa ma’nosida must ning teskarisi — can't, mustn't EMAS. mustn't faqat «mumkin emas, taqiqlangan» degan ma’noni beradi." },
+        ],
+        pattern: "100% is · 95% must · 50% might / may / could · 95% can't · 100% isn't",
+      },
+      {
+        t: "explain",
+        head: { en: "must be + -ing, must + verb, and the other must", ru: "must be + -ing, must + глагол и другое must", uz: "must be + -ing, must + fe’l va boshqa must" },
+        body: {
+          en: "To guess about an action happening now, use modal + be + -ing: He must be working. They might be watching a film. To guess about a state or a habit, use modal + verb: She must live near here. They can't know each other. Remember that must has two meanings. Deduction: You must be tired (I'm sure you are). Obligation: You must wear a seatbelt (it's a rule). The context tells you which one it is.",
+          ru: "Чтобы сделать вывод о действии, которое происходит сейчас, используйте модальный глагол + be + -ing: He must be working. They might be watching a film. Чтобы сделать вывод о состоянии или привычке, используйте модальный глагол + глагол: She must live near here. They can't know each other. Помните, что у must два значения. Вывод: You must be tired (я уверен, что ты устал). Обязанность: You must wear a seatbelt (это правило). Какое значение — подскажет ситуация.",
+          uz: "Hozir bo‘layotgan harakat haqida taxmin qilish uchun modal fe’l + be + -ing ishlating: He must be working. They might be watching a film. Holat yoki odat haqida taxmin qilish uchun modal fe’l + fe’l ishlating: She must live near here. They can't know each other. Esda tuting: must ning ikki ma’nosi bor. Xulosa: You must be tired (charchagan bo‘lsang kerak). Majburiyat: You must wear a seatbelt (bu qoida). Qaysi ma’noda ekanini vaziyat ko‘rsatadi.",
+        },
+        rules: [
+          { en: "Action now: must / might / can't + be + -ing: Timur isn't answering. He might be driving.", ru: "Действие сейчас: must / might / can't + be + -ing: Timur isn't answering. He might be driving.", uz: "Hozirgi harakat: must / might / can't + be + -ing: Timur isn't answering. He might be driving." },
+          { en: "State or habit: must / might / can't + verb: He knows everything about cars. He must work in a garage.", ru: "Состояние или привычка: must / might / can't + глагол: He knows everything about cars. He must work in a garage.", uz: "Holat yoki odat: must / might / can't + fe’l: He knows everything about cars. He must work in a garage." },
+          { en: "Questions: use Could…? or Do you think…?: Could it be the postman? Do you think she's ill? (not Must it be…?)", ru: "Вопросы: используйте Could…? или Do you think…?: Could it be the postman? Do you think she's ill? (а не Must it be…?)", uz: "Savollar: Could…? yoki Do you think…? ishlating: Could it be the postman? Do you think she's ill? (Must it be…? emas)" },
+          { en: "Don't use can for a guess about one situation: It could be Aziz (not It can be Aziz).", ru: "Не используйте can для предположения о конкретной ситуации: It could be Aziz (а не It can be Aziz).", uz: "Bitta aniq vaziyat haqidagi taxmin uchun can ishlatmang: It could be Aziz (It can be Aziz emas)." },
+        ],
+        pattern: "modal + be + -ing (now) · modal + verb (state / habit)",
+      },
+      {
+        t: "explain",
+        head: { en: "When NOT to use these modals", ru: "Когда эти модальные глаголы НЕ нужны", uz: "Bu modal fe’llar qachon KERAK EMAS" },
+        body: {
+          en: "If you know something for certain, don't use a modal: just say is or isn't. Don't add to after the modal (must to be is wrong). Don't use maybe and might in the same short sentence: say She might be ill or Maybe she is ill, not Maybe she might be ill. And remember: deduction needs evidence. Always say why you think so.",
+          ru: "Если вы знаете что-то точно, модальный глагол не нужен: просто скажите is или isn't. Не ставьте to после модального глагола (must to be — ошибка). Не используйте maybe и might вместе в одном коротком предложении: скажите She might be ill или Maybe she is ill, но не Maybe she might be ill. И помните: для вывода нужны факты. Всегда объясняйте, почему вы так думаете.",
+          uz: "Agar biror narsani aniq bilsangiz, modal fe’l kerak emas: shunchaki is yoki isn't deng. Modal fe’ldan keyin to qo‘ymang (must to be — xato). maybe va might ni bitta qisqa gapda birga ishlatmang: She might be ill yoki Maybe she is ill deng, Maybe she might be ill emas. Yana esda tuting: xulosa uchun dalil kerak. Doim nima uchun shunday o‘ylayotganingizni ayting.",
+        },
+        rules: [
+          { en: "You know it: She is at home. (I can see her.)", ru: "Вы знаете точно: She is at home. (Я её вижу.)", uz: "Aniq bilasiz: She is at home. (Men uni ko‘ryapman.)" },
+          { en: "Give the evidence: He must be rich — he has three cars.", ru: "Называйте факт: He must be rich — he has three cars.", uz: "Dalilni ayting: He must be rich — he has three cars." },
+          { en: "No to: must be, might go, can't know (not must to be).", ru: "Без to: must be, might go, can't know (а не must to be).", uz: "to siz: must be, might go, can't know (must to be emas)." },
+        ],
+      },
+      {
+        t: "examples",
+        items: [
+          { en: "The lights are on. They must be at home.", tr: { ru: "Свет горит. Должно быть, они дома.", uz: "Chiroqlar yonib turibdi. Ular uyda bo‘lsa kerak." }, hl: "must be" },
+          { en: "You've been travelling all day. You must be exhausted.", tr: { ru: "Ты весь день в дороге. Ты, наверное, очень устал.", uz: "Kun bo‘yi yo‘ldasan. Juda charchagan bo‘lsang kerak." }, hl: "must be exhausted", note: { en: "A very common, friendly reaction: You must be tired / hungry / so happy!", ru: "Очень частая дружелюбная реакция: You must be tired / hungry / so happy!", uz: "Juda ko‘p ishlatiladigan samimiy munosabat: You must be tired / hungry / so happy!" } },
+          { en: "Timur isn't answering his phone. He might be driving.", tr: { ru: "Тимур не отвечает на звонки. Может быть, он за рулём.", uz: "Temur telefonini ko‘tarmayapti. Balki mashina haydayotgandir." }, hl: "might be driving" },
+          { en: "Take an umbrella. It may rain later.", tr: { ru: "Возьми зонт. Позже может пойти дождь.", uz: "Soyabon olib ol. Keyinroq yomg‘ir yog‘ishi mumkin." }, hl: "may rain" },
+          { en: "That can't be Madina. She's in Moscow this week.", tr: { ru: "Это не может быть Мадина. Она на этой неделе в Москве.", uz: "Bu Madina bo‘lishi mumkin emas. U bu hafta Moskvada." }, hl: "can't be" },
+          { en: "Someone's at the door. It could be the delivery man.", tr: { ru: "Кто-то у двери. Может быть, это курьер.", uz: "Eshik oldida kimdir bor. Kuryer bo‘lishi mumkin." }, hl: "could be" },
+          { en: "Olga and Anna look so alike. They must be sisters.", tr: { ru: "Ольга и Анна так похожи. Должно быть, они сёстры.", uz: "Olga va Anna bir-biriga juda o‘xshaydi. Ular opa-singil bo‘lsa kerak." }, hl: "must be sisters" },
+          { en: "This restaurant is always empty. The food can't be very good.", tr: { ru: "Этот ресторан всегда пустой. Еда там вряд ли хорошая.", uz: "Bu restoran doim bo‘sh. Ovqati unchalik yaxshi bo‘lmasa kerak." }, hl: "can't be very good" },
+          { en: "Aziz knows everything about engines. He must work in a garage.", tr: { ru: "Азиз знает всё о двигателях. Должно быть, он работает в автосервисе.", uz: "Aziz dvigatellar haqida hamma narsani biladi. U avtoservisda ishlasa kerak." }, hl: "must work", note: { en: "must + verb (not be + -ing) for a job, a habit or a state.", ru: "must + глагол (не be + -ing) для работы, привычки или состояния.", uz: "Ish, odat yoki holat uchun must + fe’l (be + -ing emas)." } },
+          { en: "She might not know about the meeting. Nobody told her.", tr: { ru: "Возможно, она не знает о встрече. Ей никто не сказал.", uz: "Balki u yig‘ilish haqida bilmas. Unga hech kim aytmadi." }, hl: "might not know" },
+          { en: "You must show your passport at the border.", tr: { ru: "На границе нужно показать паспорт.", uz: "Chegarada pasportingizni ko‘rsatishingiz shart." }, hl: "must show", note: { en: "This must is obligation (a rule), not a guess.", ru: "Здесь must — обязанность (правило), а не предположение.", uz: "Bu yerda must — majburiyat (qoida), taxmin emas." } },
+        ],
+      },
+      {
+        t: "vocab",
+        words: [
+          { w: "evidence", ipa: "/ˈev.ɪ.dəns/", pos: "noun", def: { en: "facts or things that show that something is true", ru: "факты или вещи, которые показывают, что что-то правда; доказательства", uz: "biror narsa rost ekanini ko‘rsatadigan faktlar yoki narsalar; dalil" }, tr: { ru: "доказательства, факты", uz: "dalil" }, ex: "What's your evidence? Why do you think he's lying?", exTr: { ru: "Какие у тебя доказательства? Почему ты думаешь, что он врёт?", uz: "Dalilingiz nima? Nega uni yolg‘on gapiryapti deb o‘ylaysiz?" } },
+          { w: "deduce", ipa: "/dɪˈdjuːs/", pos: "verb", def: { en: "to decide that something is true because of the facts you have", ru: "прийти к выводу, что что-то правда, на основе имеющихся фактов; делать вывод", uz: "mavjud faktlarga qarab biror narsa rost degan qarorga kelmoq; xulosa chiqarmoq" }, tr: { ru: "делать вывод", uz: "xulosa chiqarmoq" }, ex: "From her accent, I deduced that she was from Bukhara.", exTr: { ru: "По её акценту я понял, что она из Бухары.", uz: "Uning talaffuzidan Buxorodan ekanini xulosa qildim." } },
+          { w: "guess", ipa: "/ɡes/", pos: "verb / noun", def: { en: "to give an answer when you are not sure it is right", ru: "дать ответ, не будучи уверенным, что он правильный; догадываться", uz: "to‘g‘riligiga ishonchingiz komil bo‘lmagan holda javob bermoq; taxmin qilmoq" }, tr: { ru: "угадывать; догадка", uz: "taxmin qilmoq; taxmin" }, ex: "I don't know her age, but I'd guess she's about thirty.", exTr: { ru: "Я не знаю, сколько ей лет, но, думаю, около тридцати.", uz: "Uning yoshini bilmayman, lekin taxminimcha, o‘ttizlarda." } },
+          { w: "certain", ipa: "/ˈsɜː.tən/", pos: "adjective", def: { en: "completely sure", ru: "полностью уверенный", uz: "to‘liq ishongan" }, tr: { ru: "уверенный", uz: "ishonchi komil" }, ex: "Are you certain that you locked the door?", exTr: { ru: "Ты уверен, что запер дверь?", uz: "Eshikni qulflaganingizga ishonchingiz komilmi?" } },
+          { w: "possible", ipa: "/ˈpɒs.ə.bəl/", pos: "adjective", def: { en: "it can happen or it can be true", ru: "то, что может случиться или может быть правдой; возможный", uz: "sodir bo‘lishi yoki rost bo‘lishi mumkin bo‘lgan; mumkin" }, tr: { ru: "возможный", uz: "mumkin" }, ex: "It's possible that the train is late.", exTr: { ru: "Возможно, поезд опаздывает.", uz: "Poyezd kechikayotgan bo‘lishi mumkin." } },
+          { w: "impossible", ipa: "/ɪmˈpɒs.ə.bəl/", pos: "adjective", def: { en: "it cannot happen or it cannot be true", ru: "то, что не может случиться или не может быть правдой; невозможный", uz: "sodir bo‘lishi yoki rost bo‘lishi mumkin bo‘lmagan; imkonsiz" }, tr: { ru: "невозможный", uz: "imkonsiz" }, ex: "It's impossible to finish all this work by Friday.", exTr: { ru: "Закончить всю эту работу к пятнице невозможно.", uz: "Bu ishlarning hammasini jumagacha tugatish imkonsiz." } },
+          { w: "obviously", ipa: "/ˈɒb.vi.əs.li/", pos: "adverb", def: { en: "in a way that is easy to see or understand", ru: "так, что это легко увидеть или понять; очевидно", uz: "ko‘rish yoki tushunish oson bo‘lgan tarzda; shubhasiz, ko‘rinib turibdiki" }, tr: { ru: "очевидно", uz: "ochiq-oydin, shubhasiz" }, ex: "He was obviously nervous: his hands were shaking.", exTr: { ru: "Он явно нервничал: у него дрожали руки.", uz: "U shubhasiz hayajonlanayotgan edi: qo‘llari titrardi." } },
+          { w: "explanation", ipa: "/ˌek.spləˈneɪ.ʃən/", pos: "noun", def: { en: "a reason that makes something clear", ru: "причина, которая делает что-то понятным; объяснение", uz: "biror narsani tushunarli qiladigan sabab; izoh" }, tr: { ru: "объяснение", uz: "tushuntirish, izoh" }, ex: "There must be an explanation for the noise.", exTr: { ru: "У этого шума должно быть объяснение.", uz: "Bu shovqinning biror sababi bo‘lsa kerak." } },
+          { w: "exhausted", ipa: "/ɪɡˈzɔː.stɪd/", pos: "adjective", def: { en: "extremely tired", ru: "очень сильно уставший; измотанный", uz: "juda qattiq charchagan; holdan toygan" }, tr: { ru: "измотанный", uz: "holdan toygan" }, ex: "After the night shift, the nurses were exhausted.", exTr: { ru: "После ночной смены медсёстры были измотаны.", uz: "Tungi smenadan keyin hamshiralar holdan toygan edi." } },
+          { w: "alike", ipa: "/əˈlaɪk/", pos: "adjective", def: { en: "similar; looking almost the same", ru: "похожий; выглядящий почти одинаково", uz: "o‘xshash; deyarli bir xil ko‘rinadigan" }, tr: { ru: "похожий", uz: "o‘xshash" }, ex: "The twins are so alike that I can't tell them apart.", exTr: { ru: "Близнецы так похожи, что я не могу их различить.", uz: "Egizaklar shunchalik o‘xshashki, ularni ajrata olmayman." } },
+          { w: "be joking", ipa: "/bi ˈdʒəʊ.kɪŋ/", pos: "phrase", def: { en: "to say something that is not serious; You must be joking! = I can't believe it!", ru: "говорить что-то несерьёзное; You must be joking! = Не может быть! Ты шутишь!", uz: "jiddiy bo‘lmagan gap aytmoq; You must be joking! = Ishonmayman! Hazillashyapsan!" }, tr: { ru: "шутить", uz: "hazillashmoq" }, ex: "Two hundred dollars for a T-shirt? You must be joking!", exTr: { ru: "Двести долларов за футболку? Ты шутишь!", uz: "Futbolka uchun ikki yuz dollar? Hazillashyapsan!" } },
+        ],
+      },
+      {
+        t: "dialog",
+        lines: [
+          { who: "Madina", voice: "f", text: "Timur, come here. There's a big box outside our door. Did you order something?", tr: { ru: "Тимур, иди сюда. У нашей двери большая коробка. Ты что-то заказывал?", uz: "Temur, bu yoqqa kel. Eshigimiz oldida katta quti turibdi. Biror narsa buyurtma qildingmi?" } },
+          { who: "Timur", voice: "m", text: "No, I didn't. It must be for you. You order something online every week!", tr: { ru: "Нет. Должно быть, это тебе. Ты каждую неделю что-то заказываешь в интернете!", uz: "Yo‘q. Senga bo‘lsa kerak. Sen har hafta internetdan biror narsa buyurtma qilasan!" } },
+          { who: "Madina", voice: "f", text: "It can't be mine. My new shoes arrived yesterday, and I haven't ordered anything since then.", tr: { ru: "Это не может быть моё. Мои новые туфли пришли вчера, и с тех пор я ничего не заказывала.", uz: "Meniki bo‘lishi mumkin emas. Yangi tuflilarim kecha keldi, shundan beri hech narsa buyurtma qilmadim." } },
+          { who: "Timur", voice: "m", text: "Hmm. Is there a name on it?", tr: { ru: "Хм. На ней есть имя?", uz: "Hmm. Ustida ism bormi?" } },
+          { who: "Madina", voice: "f", text: "No name, just our address. And it's really heavy. It might be books.", tr: { ru: "Имени нет, только наш адрес. И она очень тяжёлая. Может быть, там книги.", uz: "Ism yo‘q, faqat manzilimiz. Juda og‘ir ham. Ichida kitoblar bo‘lishi mumkin." } },
+          { who: "Timur", voice: "m", text: "Or it could be a present. My parents said they were going to send us something for the new flat.", tr: { ru: "Или это может быть подарок. Мои родители говорили, что пришлют нам что-нибудь для новой квартиры.", uz: "Yoki sovg‘a bo‘lishi mumkin. Ota-onam yangi kvartira uchun bizga biror narsa yuborishlarini aytgandi." } },
+          { who: "Madina", voice: "f", text: "Wait, I can hear something inside. It's ticking!", tr: { ru: "Подожди, я что-то слышу внутри. Оно тикает!", uz: "To‘xta, ichida nimadir eshitilyapti. Chiqillayapti!" } },
+          { who: "Timur", voice: "m", text: "Ticking? Oh, I know! It must be the old clock from my grandmother's house. She promised it to me.", tr: { ru: "Тикает? А, я знаю! Должно быть, это старые часы из бабушкиного дома. Она мне их обещала.", uz: "Chiqillayaptimi? Ha, bildim! Bu buvimning uyidagi eski soat bo‘lsa kerak. U menga va’da qilgandi." } },
+          { who: "Madina", voice: "f", text: "Well, your grandmother must be very strong. This box weighs a ton!", tr: { ru: "Ну, твоя бабушка, должно быть, очень сильная. Эта коробка весит целую тонну!", uz: "Unda buving juda kuchli bo‘lsa kerak. Bu quti bir tonna keladi!" } },
+        ],
+      },
+      {
+        t: "mistakes",
+        items: [
+          {
+            wrong: "He mustn't be at home — his car isn't there.", right: "He can't be at home — his car isn't there.",
+            why: { en: "For a negative deduction use can't. mustn't means \"it is not allowed\": You mustn't park here.", ru: "Для отрицательного вывода используйте can't. mustn't значит «нельзя»: You mustn't park here.", uz: "Inkor xulosa uchun can't ishlating. mustn't «mumkin emas, taqiqlangan» degani: You mustn't park here." },
+          },
+          {
+            wrong: "She must to be tired.", right: "She must be tired.",
+            why: { en: "Modal verbs are followed by the infinitive without to.", ru: "После модальных глаголов инфинитив ставится без to.", uz: "Modal fe’llardan keyin to siz infinitiv keladi." },
+          },
+          {
+            wrong: "It can be Aziz at the door.", right: "It could / might be Aziz at the door.",
+            why: { en: "For a guess about one particular situation, use could, might or may, not can. (Russian «может быть» is not can here.)", ru: "Для предположения о конкретной ситуации используйте could, might или may, а не can. («Может быть» здесь — не can.)", uz: "Bitta aniq vaziyat haqidagi taxmin uchun can emas, could, might yoki may ishlating." },
+          },
+          {
+            wrong: "He must be work now.", right: "He must be working now.",
+            why: { en: "For an action happening now, use must be + -ing.", ru: "Для действия, которое происходит сейчас, используйте must be + -ing.", uz: "Hozir bo‘layotgan harakat uchun must be + -ing ishlating." },
+          },
+          {
+            wrong: "Maybe she might be ill.", right: "She might be ill. / Maybe she is ill.",
+            why: { en: "maybe and might mean the same thing here, so use only one of them.", ru: "maybe и might здесь значат одно и то же, поэтому используйте что-то одно.", uz: "Bu yerda maybe va might bir xil ma’noni beradi, shuning uchun faqat bittasini ishlating." },
+          },
+        ],
+      },
+      {
+        t: "ex", ex: {
+          id: "b1-deduce-e1", kind: "mc", instr: CHOOSE,
+          prompt: "Madina has just run ten kilometres in the heat. She ___ be exhausted.",
+          options: ["must", "can't", "mustn't"], answer: 0,
+          wrong: {
+            1: { en: "can't = I'm sure it isn't true. After ten kilometres in the heat, she is surely tired.", ru: "can't = я уверен, что это не так. После десяти километров в жару она точно устала.", uz: "can't = bunday emasligiga ishonchim komil. Issiqda o‘n kilometrdan keyin u albatta charchagan." },
+            2: { en: "mustn't means \"not allowed\". It is never used for guesses.", ru: "mustn't значит «нельзя». Для предположений его не используют.", uz: "mustn't «mumkin emas» degani. Taxmin uchun ishlatilmaydi." },
+          },
+          hint: { en: "The evidence makes you almost 100% sure.", ru: "Факты делают вас почти уверенным на 100 %.", uz: "Dalil sizni deyarli 100 % ishontiradi." },
+          why: { en: "Strong evidence + positive guess = must: She must be exhausted.", ru: "Сильный факт + утвердительный вывод = must: She must be exhausted.", uz: "Kuchli dalil + bo‘lishli xulosa = must: She must be exhausted." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "b1-deduce-e2", kind: "mc", instr: CHOOSE,
+          prompt: "The lights are off and nobody is answering the door. They ___ be at home.",
+          options: ["can't", "must", "mustn't"], answer: 0,
+          wrong: { 2: { en: "mustn't = it is not allowed. For \"I'm sure it isn't true\" use can't.", ru: "mustn't = запрещено. Для «я уверен, что это не так» используйте can't.", uz: "mustn't = taqiqlangan. «Bunday emasligiga ishonchim komil» uchun can't ishlating." } },
+          hint: { en: "You are almost sure they are NOT at home.", ru: "Вы почти уверены, что их НЕТ дома.", uz: "Ular uyda EMASligiga deyarli ishonchingiz komil." },
+          why: { en: "Negative deduction = can't: They can't be at home.", ru: "Отрицательный вывод = can't: They can't be at home.", uz: "Inkor xulosa = can't: They can't be at home." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "b1-deduce-e3", kind: "mc", instr: CHOOSE,
+          prompt: "I'm not sure where Tom is. He ___ be in the library, or he ___ be at the gym.",
+          options: ["might … could", "must … must", "can't … can't"], answer: 0,
+          hint: { en: "Two possibilities, and you are not sure.", ru: "Две возможности, и вы не уверены.", uz: "Ikki ehtimol bor va ishonchingiz komil emas." },
+          why: { en: "When there are several possibilities, use might / may / could. He can't be in two places, so must … must is illogical.", ru: "Когда возможностей несколько, используйте might / may / could. Он не может быть в двух местах сразу, поэтому must … must нелогично.", uz: "Bir nechta ehtimol bo‘lsa, might / may / could ishlating. U ikki joyda bir vaqtda bo‘la olmaydi, shuning uchun must … must mantiqsiz." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "b1-deduce-e4", kind: "match",
+          instr: { en: "Match each sentence with its meaning.", ru: "Соедините каждое предложение с его значением.", uz: "Har bir gapni ma’nosi bilan moslang." },
+          pairs: [
+            { en: "He must be at home.", m: { en: "I'm sure he is at home.", ru: "Я уверен, что он дома.", uz: "Uning uyda ekaniga ishonchim komil." } },
+            { en: "He might be at home.", m: { en: "Perhaps he is at home.", ru: "Возможно, он дома.", uz: "Balki u uydadir." } },
+            { en: "He can't be at home.", m: { en: "I'm sure he isn't at home.", ru: "Я уверен, что его нет дома.", uz: "Uning uyda emasligiga ishonchim komil." } },
+            { en: "He might not be at home.", m: { en: "Perhaps he isn't at home.", ru: "Возможно, его нет дома.", uz: "Balki u uyda emasdir." } },
+            { en: "He must stay at home.", m: { en: "It's necessary for him to stay at home.", ru: "Ему необходимо оставаться дома.", uz: "Uning uyda qolishi shart." } },
+          ],
+          hint: { en: "Look carefully: the last one has no be — it is obligation.", ru: "Посмотрите внимательно: в последнем нет be — это обязанность.", uz: "Diqqat bilan qarang: oxirgisida be yo‘q — bu majburiyat." },
+          why: { en: "must = sure yes, might = possible, can't = sure no, might not = possibly no. must stay is a rule, not a guess.", ru: "must = точно да, might = возможно, can't = точно нет, might not = возможно, нет. must stay — правило, а не предположение.", uz: "must = albatta ha, might = mumkin, can't = albatta yo‘q, might not = balki yo‘q. must stay — qoida, taxmin emas." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "b1-deduce-e5", kind: "fill",
+          instr: { en: "Complete with must, might or can't.", ru: "Дополните словом must, might или can't.", uz: "must, might yoki can't bilan to‘ldiring." },
+          prompt: "You've worked for twelve hours without a break. You ___ be hungry!",
+          answer: ["must"],
+          tr: { ru: "Ты работал двенадцать часов без перерыва. Ты, наверное, голодный!", uz: "O‘n ikki soat tanaffussiz ishlading. Qorning ochgan bo‘lsa kerak!" },
+          hint: { en: "Twelve hours without food — how sure are you?", ru: "Двенадцать часов без еды — насколько вы уверены?", uz: "O‘n ikki soat ovqatsiz — qanchalik ishonchingiz komil?" },
+          why: { en: "The evidence is very strong, so must: You must be hungry!", ru: "Факт очень весомый, поэтому must: You must be hungry!", uz: "Dalil juda kuchli, shuning uchun must: You must be hungry!" },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "b1-deduce-e6", kind: "fill",
+          instr: { en: "Complete with must, might or can't.", ru: "Дополните словом must, might или can't.", uz: "must, might yoki can't bilan to‘ldiring." },
+          prompt: "That ___ be Olga's car. She sold her car last year and now she takes the metro.",
+          answer: ["can't", "cannot", "couldn't", "could not"],
+          tr: { ru: "Это не может быть машина Ольги. Она продала машину в прошлом году и теперь ездит на метро.", uz: "Bu Olganing mashinasi bo‘lishi mumkin emas. U mashinasini o‘tgan yili sotgan, hozir metroda yuradi." },
+          hint: { en: "She doesn't have a car any more.", ru: "У неё больше нет машины.", uz: "Uning endi mashinasi yo‘q." },
+          why: { en: "You are sure it isn't true: That can't be Olga's car.", ru: "Вы уверены, что это не так: That can't be Olga's car.", uz: "Bunday emasligiga ishonchingiz komil: That can't be Olga's car." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "b1-deduce-e7", kind: "fill", instr: FILL_VERB,
+          prompt: "Aziz isn't answering his phone. He might ___ (drive).",
+          answer: ["be driving"],
+          tr: { ru: "Азиз не отвечает на звонки. Может быть, он за рулём.", uz: "Aziz telefonini ko‘tarmayapti. Balki mashina haydayotgandir." },
+          hint: { en: "An action happening now: be + -ing. Two words.", ru: "Действие происходит сейчас: be + -ing. Два слова.", uz: "Hozir bo‘layotgan harakat: be + -ing. Ikki so‘z." },
+          why: { en: "modal + be + -ing for an action in progress: He might be driving.", ru: "Модальный глагол + be + -ing для действия в процессе: He might be driving.", uz: "Davom etayotgan harakat uchun modal fe’l + be + -ing: He might be driving." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "b1-deduce-e8", kind: "fill", instr: FILL_VERB,
+          prompt: "My grandparents have been married for fifty years. They must ___ (know) each other very well.",
+          answer: ["know"],
+          tr: { ru: "Мои бабушка и дедушка женаты пятьдесят лет. Они, должно быть, очень хорошо знают друг друга.", uz: "Buvim va bobom ellik yildan beri turmush qurgan. Ular bir-birini juda yaxshi bilsa kerak." },
+          hint: { en: "know is a state verb: no -ing. One word.", ru: "know — глагол состояния: без -ing. Одно слово.", uz: "know — holat fe’li: -ing siz. Bitta so‘z." },
+          why: { en: "For a state (not an action in progress), use modal + verb: They must know each other very well.", ru: "Для состояния (а не действия в процессе) используйте модальный глагол + глагол: They must know each other very well.", uz: "Holat uchun (davom etayotgan harakat emas) modal fe’l + fe’l ishlating: They must know each other very well." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "b1-deduce-e9", kind: "multi", instr: CHOOSE_ALL,
+          prompt: "Someone is knocking at the door, and you aren't expecting anyone. Which sentences are correct?",
+          options: ["It might be the neighbour.", "It could be the neighbour.", "It may be the neighbour.", "It can be the neighbour.", "It must to be the neighbour."], answer: [0, 1, 2],
+          hint: { en: "Two of them have a grammar problem.", ru: "В двух есть грамматическая ошибка.", uz: "Ikkitasida grammatik xato bor." },
+          why: { en: "might, could and may all show possibility. can is not used for a guess about one situation, and must is never followed by to.", ru: "might, could и may выражают возможность. can не используется для предположения о конкретной ситуации, а после must никогда не ставится to.", uz: "might, could va may ehtimolni bildiradi. can bitta aniq vaziyat haqidagi taxmin uchun ishlatilmaydi, must dan keyin esa hech qachon to kelmaydi." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "b1-deduce-e10", kind: "mc", instr: CHOOSE,
+          prompt: "In which sentence is must a deduction (a guess), not a rule?",
+          options: ["You must wear a seatbelt in the car.", "You must be Anna's brother. You look just like her!", "Students must arrive before nine."], answer: 1,
+          hint: { en: "Which one means \"I'm sure that…\"?", ru: "Какое значит «я уверен, что…»?", uz: "Qaysi biri «ishonchim komilki…» degani?" },
+          why: { en: "You must be Anna's brother = I'm sure you are, because you look like her. The other two are rules (obligation).", ru: "You must be Anna's brother = я уверен, что ты её брат, потому что вы похожи. Два других — правила (обязанность).", uz: "You must be Anna's brother = akasi ekaningga ishonchim komil, chunki unga o‘xshaysan. Qolgan ikkitasi qoidalar (majburiyat)." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "b1-deduce-e11", kind: "order", instr: ORDER_Q,
+          words: ["Where", "do", "you", "think", "she", "might", "be?"],
+          tr: { ru: "Как ты думаешь, где она может быть?", uz: "Sizningcha, u qayerda bo‘lishi mumkin?" },
+          hint: { en: "Where + do you think + subject + modal + be.", ru: "Where + do you think + подлежащее + модальный глагол + be.", uz: "Where + do you think + ega + modal fe’l + be." },
+          why: { en: "After do you think, use statement word order: she might be. Where do you think she might be?", ru: "После do you think — прямой порядок слов: she might be. Where do you think she might be?", uz: "do you think dan keyin darak gap tartibi: she might be. Where do you think she might be?" },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "b1-deduce-e12", kind: "order", instr: ORDER,
+          words: ["It's", "so", "quiet", "that", "the", "children", "must", "be", "asleep."],
+          tr: { ru: "Так тихо, что дети, должно быть, спят.", uz: "Shunchalik jimjitki, bolalar uxlab qolgan bo‘lsa kerak." },
+          hint: { en: "Start with the evidence: It's so quiet that…", ru: "Начните с факта: It's so quiet that…", uz: "Daliddan boshlang: It's so quiet that…" },
+          why: { en: "Evidence (It's so quiet) + deduction (the children must be asleep).", ru: "Факт (It's so quiet) + вывод (the children must be asleep).", uz: "Dalil (It's so quiet) + xulosa (the children must be asleep)." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "b1-deduce-e13", kind: "fix", instr: FIX,
+          sentence: "He mustn't be at home because his car isn't outside.", at: 1, answer: ["can't", "cannot", "couldn't"],
+          hint: { en: "mustn't is for rules, not guesses.", ru: "mustn't — для правил, а не для предположений.", uz: "mustn't — qoidalar uchun, taxminlar uchun emas." },
+          why: { en: "Negative deduction = can't: He can't be at home because his car isn't outside.", ru: "Отрицательный вывод = can't: He can't be at home because his car isn't outside.", uz: "Inkor xulosa = can't: He can't be at home because his car isn't outside." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "b1-deduce-e14", kind: "fix", instr: FIX,
+          sentence: "Somebody is ringing the bell. It can be the postman.", at: 6, answer: ["could", "might", "may", "must"],
+          hint: { en: "This is a guess about one situation.", ru: "Это предположение о конкретной ситуации.", uz: "Bu bitta aniq vaziyat haqidagi taxmin." },
+          why: { en: "Use could / might / may (possible) or must (sure) for a guess, not can: It could be the postman.", ru: "Для предположения используйте could / might / may (возможно) или must (уверен), а не can: It could be the postman.", uz: "Taxmin uchun can emas, could / might / may (mumkin) yoki must (ishonchim komil) ishlating: It could be the postman." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "b1-deduce-e15", kind: "fix", instr: FIX,
+          sentence: "Timur isn't here yet. He must be work late again.", at: 7, answer: ["working"],
+          hint: { en: "An action happening now.", ru: "Действие, которое происходит сейчас.", uz: "Hozir bo‘layotgan harakat." },
+          why: { en: "must be + -ing: He must be working late again.", ru: "must be + -ing: He must be working late again.", uz: "must be + -ing: He must be working late again." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "b1-deduce-e16", kind: "listen", instr: LISTEN,
+          say: "Dilnoza has been studying since six o'clock this morning, so she must be really tired now.",
+          prompt: "How sure is the speaker that Dilnoza is tired?",
+          options: ["Very sure", "Not sure at all", "Sure that she isn't tired"], answer: 0,
+          wrong: { 2: { en: "That would be can't be tired. The speaker said must.", ru: "Это было бы can't be tired. Говорящий сказал must.", uz: "Bu can't be tired bo‘lardi. Gapiruvchi must dedi." } },
+          hint: { en: "Listen for the modal verb.", ru: "Слушайте модальный глагол.", uz: "Modal fe’lga quloq soling." },
+          why: { en: "must be tired = the speaker is almost 100% sure, because Dilnoza has been studying since six.", ru: "must be tired = говорящий почти уверен на 100 %, потому что Дильноза занимается с шести утра.", uz: "must be tired = gapiruvchi deyarli 100 % ishonadi, chunki Dilnoza ertalab oltidan beri o‘qiyapti." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "b1-deduce-e17", kind: "listen", instr: LISTEN,
+          say: "That can't be the bus to Samarkand. It only leaves at nine, and it's half past eight now.",
+          prompt: "What does the speaker think?",
+          options: ["It's definitely not the Samarkand bus.", "It's probably the Samarkand bus.", "The Samarkand bus is late."], answer: 0,
+          hint: { en: "can't = sure it isn't true.", ru: "can't = уверен, что это не так.", uz: "can't = bunday emasligiga ishonchi komil." },
+          why: { en: "The bus leaves at nine and it's only half past eight, so it can't be the Samarkand bus.", ru: "Автобус отправляется в девять, а сейчас только половина девятого, поэтому это не может быть автобус в Самарканд.", uz: "Avtobus soat to‘qqizda jo‘naydi, hozir esa endi sakkiz yarim, shuning uchun bu Samarqand avtobusi bo‘lishi mumkin emas." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "b1-deduce-e18", kind: "dict", instr: DICT,
+          say: "You must be joking!",
+          answer: ["You must be joking!", "You must be joking"],
+          hint: { en: "Four words. A reaction to surprising news.", ru: "Четыре слова. Реакция на удивительную новость.", uz: "To‘rt so‘z. Kutilmagan yangilikka munosabat." },
+          why: { en: "You must be joking! = I can't believe it! (must = deduction).", ru: "You must be joking! = Не может быть! (must = вывод).", uz: "You must be joking! = Ishonmayman! (must = xulosa)." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "b1-deduce-e19", kind: "dict", instr: DICT,
+          say: "She might not know the answer.",
+          answer: ["She might not know the answer.", "She mightn't know the answer."],
+          hint: { en: "Six words. might + not + verb.", ru: "Шесть слов. might + not + глагол.", uz: "Olti so‘z. might + not + fe’l." },
+          why: { en: "might not = perhaps she doesn't know.", ru: "might not = возможно, она не знает.", uz: "might not = balki u bilmas." },
+        },
+      },
+      {
+        t: "speak", mode: "shadow",
+        prompt: {
+          en: "Listen and repeat. Stress the modal verb a little, and say must be as /ˈmʌs bi/ (the t is almost silent).",
+          ru: "Послушайте и повторите. Немного выделяйте модальный глагол голосом и произносите must be как /ˈmʌs bi/ (t почти не слышно).",
+          uz: "Tinglang va takrorlang. Modal fe’lni biroz urg‘u bilan ayting, must be ni /ˈmʌs bi/ deb talaffuz qiling (t deyarli eshitilmaydi).",
+        },
+        lines: [
+          { voice: "f", text: "The lights are on. They must be at home.", tr: { ru: "Свет горит. Должно быть, они дома.", uz: "Chiroqlar yonib turibdi. Ular uyda bo‘lsa kerak." } },
+          { voice: "m", text: "He isn't answering. He might be driving.", tr: { ru: "Он не отвечает. Может быть, он за рулём.", uz: "U javob bermayapti. Balki mashina haydayotgandir." } },
+          { voice: "f2", text: "That can't be Madina. She's in Moscow.", tr: { ru: "Это не может быть Мадина. Она в Москве.", uz: "Bu Madina bo‘lishi mumkin emas. U Moskvada." } },
+          { voice: "m2", text: "It could be a present from my parents.", tr: { ru: "Это может быть подарок от моих родителей.", uz: "Bu ota-onamdan sovg‘a bo‘lishi mumkin." } },
+          { voice: "f", text: "You've been travelling all day. You must be exhausted!", tr: { ru: "Ты весь день в дороге. Ты, наверное, совсем без сил!", uz: "Kun bo‘yi yo‘ldasan. Holdan toygan bo‘lsang kerak!" } },
+        ],
+      },
+      {
+        t: "write", min: 100,
+        prompt: {
+          en: "You find a bag on a bus. Inside there is: a Russian–English dictionary, a ticket to London for next Monday, a photo of two small children, a box of medicine and a notebook full of maths problems. Write a paragraph (at least 100 words) about the owner. Use must, might / could and can't, and give your evidence each time.",
+          ru: "Вы нашли сумку в автобусе. Внутри: русско-английский словарь, билет в Лондон на следующий понедельник, фотография двух маленьких детей, упаковка лекарства и тетрадь с задачами по математике. Напишите абзац (не меньше 100 слов) о владельце. Используйте must, might / could и can't и каждый раз называйте факт, на котором основан вывод.",
+          uz: "Avtobusda sumka topib oldingiz. Ichida: ruscha-inglizcha lug‘at, kelasi dushanbaga Londonga chipta, ikki kichkina bolaning surati, bir quti dori va matematika masalalari bilan to‘la daftar bor. Egasi haqida kamida 100 so‘zli xatboshi yozing. must, might / could va can't ishlating va har safar dalilingizni ayting.",
+        },
+        tips: [
+          { en: "Give evidence + deduction: The owner must… because…", ru: "Факт + вывод: The owner must… because…", uz: "Dalil + xulosa: The owner must… because…" },
+          { en: "Use can't (not mustn't) for \"I'm sure it isn't true\".", ru: "Для «я уверен, что это не так» используйте can't (а не mustn't).", uz: "«Bunday emasligiga ishonchim komil» uchun can't ishlating (mustn't emas)." },
+          { en: "Use must be + -ing for an action now: He must be looking for it.", ru: "Для действия сейчас используйте must be + -ing: He must be looking for it.", uz: "Hozirgi harakat uchun must be + -ing ishlating: He must be looking for it." },
+        ],
+        model: "I think the owner must be Russian or must speak Russian, because there is a Russian–English dictionary in the bag. The ticket shows that he or she is going to London next Monday, so the owner might be a student or a businessperson. The photo of two small children is interesting. They could be the owner's children, or they might be younger brothers and sisters. The notebook is full of maths problems, so the owner must be a maths teacher or a student. He or she can't be very old, because the handwriting looks young. The medicine might be for a cold. Right now the owner must be looking for this bag everywhere!",
+        modelTr: {
+          ru: "Думаю, владелец, должно быть, русский или говорит по-русски, потому что в сумке русско-английский словарь. Билет показывает, что он или она едет в Лондон в следующий понедельник, поэтому владелец может быть студентом или бизнесменом. Фотография двух маленьких детей интересная. Это могут быть дети владельца, а может быть, младшие братья и сёстры. Тетрадь полна задач по математике, значит, владелец, скорее всего, учитель математики или студент. Он или она не может быть очень пожилым человеком, потому что почерк выглядит молодым. Лекарство, возможно, от простуды. Прямо сейчас владелец, должно быть, повсюду ищет эту сумку!",
+          uz: "Menimcha, egasi rus bo‘lsa yoki ruscha gapirsa kerak, chunki sumkada ruscha-inglizcha lug‘at bor. Chipta uning kelasi dushanba Londonga ketayotganini ko‘rsatadi, shuning uchun egasi talaba yoki tadbirkor bo‘lishi mumkin. Ikki kichkina bolaning surati qiziq. Ular egasining farzandlari bo‘lishi mumkin, yoki balki uka-singillaridir. Daftar matematika masalalariga to‘la, demak, egasi matematika o‘qituvchisi yoki talaba bo‘lsa kerak. U juda keksa bo‘lishi mumkin emas, chunki husnixati yoshlarnikiga o‘xshaydi. Dori shamollash uchun bo‘lishi mumkin. Hozir egasi bu sumkani hamma joydan qidirayotgan bo‘lsa kerak!",
+        },
+      },
+    ],
+    quiz: [
+      {
+        id: "b1-deduce-q1", kind: "mc", instr: CHOOSE,
+        prompt: "Aziz has three cars and a house by the sea. He ___ be rich.",
+        options: ["must", "can't", "mustn't", "must to"], answer: 0,
+        hint: { en: "Strong evidence, positive guess.", ru: "Сильный факт, утвердительный вывод.", uz: "Kuchli dalil, bo‘lishli xulosa." },
+        why: { en: "I'm sure it's true → must: He must be rich.", ru: "Я уверен, что это так → must: He must be rich.", uz: "Bunga ishonchim komil → must: He must be rich." },
+      },
+      {
+        id: "b1-deduce-q2", kind: "mc", instr: CHOOSE,
+        prompt: "Anna is a doctor? She ___ be! She's only fifteen.",
+        options: ["can't", "must", "might"], answer: 0,
+        hint: { en: "A fifteen-year-old doctor is impossible.", ru: "Пятнадцатилетний врач — это невозможно.", uz: "O‘n besh yoshli shifokor — imkonsiz." },
+        why: { en: "You are sure it isn't true → can't: She can't be a doctor.", ru: "Вы уверены, что это не так → can't: She can't be a doctor.", uz: "Bunday emasligiga ishonchingiz komil → can't: She can't be a doctor." },
+      },
+      {
+        id: "b1-deduce-q3", kind: "fill", instr: FILL_VERB,
+        prompt: "Listen! Someone is in the kitchen. It must be Mum. She must ___ (cook) dinner.",
+        answer: ["be cooking"],
+        tr: { ru: "Слушай! Кто-то на кухне. Должно быть, мама. Она, наверное, готовит ужин.", uz: "Eshit! Oshxonada kimdir bor. Oyim bo‘lsa kerak. Kechki ovqat tayyorlayotgan bo‘lsa kerak." },
+        hint: { en: "An action happening now. Two words.", ru: "Действие происходит сейчас. Два слова.", uz: "Hozir bo‘layotgan harakat. Ikki so‘z." },
+        why: { en: "must be + -ing: She must be cooking dinner.", ru: "must be + -ing: She must be cooking dinner.", uz: "must be + -ing: She must be cooking dinner." },
+      },
+      {
+        id: "b1-deduce-q4", kind: "fix", instr: FIX,
+        sentence: "Olga mustn't be ill. I saw her at the gym an hour ago.", at: 1, answer: ["can't", "cannot", "couldn't"],
+        hint: { en: "Which modal means \"I'm sure it isn't true\"?", ru: "Какой модальный глагол значит «я уверен, что это не так»?", uz: "Qaysi modal fe’l «bunday emasligiga ishonchim komil» degani?" },
+        why: { en: "Negative deduction is can't: Olga can't be ill.", ru: "Отрицательный вывод — can't: Olga can't be ill.", uz: "Inkor xulosa — can't: Olga can't be ill." },
+      },
+      {
+        id: "b1-deduce-q5", kind: "mc", instr: CHOOSE,
+        prompt: "\"Where's Timur?\" \"I'm not sure. He ___ be at the library.\"",
+        options: ["may", "must", "can"], answer: 0,
+        wrong: {
+          1: { en: "must means you are sure, but the speaker says I'm not sure.", ru: "must значит, что вы уверены, а говорящий говорит I'm not sure.", uz: "must ishonchingiz komilligini bildiradi, gapiruvchi esa I'm not sure deyapti." },
+          2: { en: "can isn't used for a guess about one situation.", ru: "can не используется для предположения о конкретной ситуации.", uz: "can bitta aniq vaziyat haqidagi taxmin uchun ishlatilmaydi." },
+        },
+        hint: { en: "I'm not sure = about 50%.", ru: "I'm not sure = около 50 %.", uz: "I'm not sure = taxminan 50 %." },
+        why: { en: "Possibility → may / might / could: He may be at the library.", ru: "Возможность → may / might / could: He may be at the library.", uz: "Ehtimol → may / might / could: He may be at the library." },
+      },
+    ],
+  },
+  {
+    id: "b1-past-oblig", level: "b1", unit: "b1-u8", title: "had to and could",
+    mins: 20, skills: ["grammar", "listening", "writing"],
+    goal: {
+      en: "You will be able to talk about obligation in the past with had to / didn't have to, about past ability and permission with could / couldn't / was allowed to, and use managed to or was able to for one difficult success.",
+      ru: "Вы научитесь говорить о прошлых обязанностях с помощью had to / didn't have to, о прошлых умениях и разрешениях с помощью could / couldn't / was allowed to, а также использовать managed to или was able to, когда что-то трудное удалось один раз.",
+      uz: "Siz o‘tmishdagi majburiyatlar haqida had to / didn't have to bilan, o‘tmishdagi qobiliyat va ruxsat haqida could / couldn't / was allowed to bilan gapirishni, bir martalik qiyin muvaffaqiyat uchun esa managed to yoki was able to ni ishlatishni o‘rganasiz.",
+    },
+    blocks: [
+      {
+        t: "explain",
+        head: { en: "Past obligation: had to, didn't have to", ru: "Обязанность в прошлом: had to, didn't have to", uz: "O‘tmishdagi majburiyat: had to, didn't have to" },
+        body: {
+          en: "must has no past form. To say that something was necessary in the past, use had to + verb for all persons (I / you / he / we / they had to). For \"it wasn't necessary\", use didn't have to. Questions use did: Did you have to…? There is no \"musted\" and no \"hadn't to\". Also remember: mustn't (it's not allowed) has no past form either. For the past, say wasn't allowed to or couldn't.",
+          ru: "У must нет формы прошедшего времени. Чтобы сказать, что что-то было необходимо в прошлом, используйте had to + глагол для всех лиц (I / you / he / we / they had to). Для «не нужно было» используйте didn't have to. Вопросы строятся с did: Did you have to…? Форм «musted» и «hadn't to» не существует. Помните: у mustn't (нельзя) тоже нет прошедшей формы. В прошлом говорят wasn't allowed to или couldn't.",
+          uz: "must ning o‘tgan zamon shakli yo‘q. O‘tmishda biror narsa zarur bo‘lganini aytish uchun barcha shaxslar uchun had to + fe’l ishlating (I / you / he / we / they had to). «Kerak emas edi» uchun didn't have to ishlating. Savollar did bilan tuziladi: Did you have to…? «musted» yoki «hadn't to» degan shakllar yo‘q. Esda tuting: mustn't (mumkin emas) ning ham o‘tgan zamon shakli yo‘q. O‘tmish uchun wasn't allowed to yoki couldn't deng.",
+        },
+        rules: [
+          { en: "+ I had to get up at five yesterday.", ru: "+ I had to get up at five yesterday. (Вчера мне пришлось встать в пять.)", uz: "+ I had to get up at five yesterday. (Kecha soat beshda turishimga to‘g‘ri keldi.)" },
+          { en: "− We didn't have to wear a uniform. (It wasn't necessary.)", ru: "− We didn't have to wear a uniform. (Не нужно было носить форму.)", uz: "− We didn't have to wear a uniform. (Forma kiyish shart emas edi.)" },
+          { en: "? Did you have to pay? — Yes, I did. / No, I didn't.", ru: "? Did you have to pay? — Yes, I did. / No, I didn't.", uz: "? Did you have to pay? — Yes, I did. / No, I didn't." },
+          { en: "Prohibition in the past: We weren't allowed to / couldn't use phones. (not mustn't, not didn't have to)", ru: "Запрет в прошлом: We weren't allowed to / couldn't use phones. (а не mustn't и не didn't have to)", uz: "O‘tmishdagi taqiq: We weren't allowed to / couldn't use phones. (mustn't ham, didn't have to ham emas)" },
+        ],
+        pattern: "had to + verb · didn't have to + verb · Did … have to + verb?",
+      },
+      {
+        t: "explain",
+        head: { en: "Past ability and permission: could, was able to, managed to", ru: "Умение и разрешение в прошлом: could, was able to, managed to", uz: "O‘tmishdagi qobiliyat va ruxsat: could, was able to, managed to" },
+        body: {
+          en: "Use could / couldn't for general ability in the past: When I was six, I could swim. But for one particular success in a difficult situation, don't use could. Use managed to or was / were able to: The exam was hard, but I managed to pass. In the negative, couldn't is fine for both: I couldn't open the door. could and was allowed to also talk about past permission: As children, we could / were allowed to stay up late on Saturdays.",
+          ru: "Используйте could / couldn't для общего умения в прошлом: When I was six, I could swim. Но если речь идёт о конкретном успехе в трудной ситуации (удалось один раз), could не используют. Говорят managed to или was / were able to: The exam was hard, but I managed to pass (мне удалось сдать). В отрицании couldn't подходит в обоих случаях: I couldn't open the door. Could и was allowed to также говорят о разрешении в прошлом: As children, we could / were allowed to stay up late on Saturdays.",
+          uz: "O‘tmishdagi umumiy qobiliyat uchun could / couldn't ishlating: When I was six, I could swim. Lekin qiyin vaziyatdagi bitta aniq muvaffaqiyat (bir marta uddalagan) uchun could ishlatilmaydi. managed to yoki was / were able to deyiladi: The exam was hard, but I managed to pass (topshirishga muvaffaq bo‘ldim). Inkorda couldn't ikkala holatda ham to‘g‘ri: I couldn't open the door. could va was allowed to o‘tmishdagi ruxsat haqida ham gapiradi: As children, we could / were allowed to stay up late on Saturdays.",
+        },
+        rules: [
+          { en: "General ability: My grandmother could speak four languages.", ru: "Общее умение: My grandmother could speak four languages.", uz: "Umumiy qobiliyat: My grandmother could speak four languages." },
+          { en: "One success: The road was closed, but we managed to get home. / we were able to get home. (not we could get home)", ru: "Один успешный случай: The road was closed, but we managed to get home. / we were able to get home. (а не we could get home)", uz: "Bir martalik muvaffaqiyat: The road was closed, but we managed to get home. / we were able to get home. (we could get home emas)" },
+          { en: "Negative (both): I couldn't find my keys this morning.", ru: "Отрицание (оба случая): I couldn't find my keys this morning.", uz: "Inkor (ikkala holat): I couldn't find my keys this morning." },
+          { en: "Permission: We could / were allowed to go out after dinner. We weren't allowed to watch TV.", ru: "Разрешение: We could / were allowed to go out after dinner. We weren't allowed to watch TV.", uz: "Ruxsat: We could / were allowed to go out after dinner. We weren't allowed to watch TV." },
+        ],
+        pattern: "could (in general) · managed to / was able to (one success) · couldn't (both)",
+      },
+      {
+        t: "explain",
+        head: { en: "didn't have to or wasn't allowed to?", ru: "didn't have to или wasn't allowed to?", uz: "didn't have to yoki wasn't allowed to?" },
+        body: {
+          en: "These two look similar but mean very different things. didn't have to = it wasn't necessary, but you could do it if you wanted. wasn't allowed to / couldn't = it was against the rules. Compare: We didn't have to wear a tie (we could choose). We weren't allowed to wear jeans (jeans were forbidden).",
+          ru: "Эти две формы похожи, но значат совсем разное. didn't have to = не было необходимости, но при желании можно было. wasn't allowed to / couldn't = это было запрещено правилами. Сравните: We didn't have to wear a tie (можно было выбирать). We weren't allowed to wear jeans (джинсы были запрещены).",
+          uz: "Bu ikki shakl o‘xshash ko‘rinadi, lekin ma’nosi butunlay boshqa. didn't have to = zarurat yo‘q edi, lekin xohlasang qilishing mumkin edi. wasn't allowed to / couldn't = bu qoidaga zid edi, taqiqlangan edi. Solishtiring: We didn't have to wear a tie (tanlash mumkin edi). We weren't allowed to wear jeans (jinsi taqiqlangan edi).",
+        },
+        rules: [
+          { en: "didn't have to = not necessary (free choice)", ru: "didn't have to = не обязательно (свободный выбор)", uz: "didn't have to = shart emas (erkin tanlov)" },
+          { en: "wasn't allowed to / couldn't = forbidden", ru: "wasn't allowed to / couldn't = запрещено", uz: "wasn't allowed to / couldn't = taqiqlangan" },
+          { en: "had to = necessary (no choice)", ru: "had to = необходимо (выбора нет)", uz: "had to = zarur (tanlov yo‘q)" },
+        ],
+      },
+      {
+        t: "examples",
+        items: [
+          { en: "I had to get up at five yesterday to catch the train.", tr: { ru: "Вчера мне пришлось встать в пять, чтобы успеть на поезд.", uz: "Kecha poyezdga ulgurish uchun soat beshda turishimga to‘g‘ri keldi." }, hl: "had to get up" },
+          { en: "We didn't have to wear a uniform at my old school.", tr: { ru: "В моей старой школе не нужно было носить форму.", uz: "Eski maktabimda forma kiyish shart emas edi." }, hl: "didn't have to wear" },
+          { en: "Did you have to pay for the tickets?", tr: { ru: "Тебе пришлось платить за билеты?", uz: "Chiptalar uchun pul to‘lashing kerak bo‘ldimi?" }, hl: "Did you have to pay" },
+          { en: "I'm sorry I'm late. I had to take my brother to the doctor.", tr: { ru: "Извините за опоздание. Мне пришлось отвезти брата к врачу.", uz: "Kechikkanim uchun uzr. Ukamni shifokorga olib borishimga to‘g‘ri keldi." }, hl: "had to take" },
+          { en: "When I was six, I could read and write in two languages.", tr: { ru: "Когда мне было шесть, я умел читать и писать на двух языках.", uz: "Olti yoshimda ikki tilda o‘qiy va yoza olardim." }, hl: "could read" },
+          { en: "My grandfather couldn't swim, but he loved the sea.", tr: { ru: "Мой дедушка не умел плавать, но любил море.", uz: "Bobom suzishni bilmasdi, lekin dengizni yaxshi ko‘rardi." }, hl: "couldn't swim" },
+          { en: "The road was closed, but we managed to get home before dark.", tr: { ru: "Дорогу закрыли, но нам удалось добраться домой до темноты.", uz: "Yo‘l yopilgan edi, lekin qorong‘i tushmasdan uyga yetib olishga muvaffaq bo‘ldik." }, hl: "managed to get home", note: { en: "One difficult success → managed to, not could.", ru: "Один трудный успех → managed to, а не could.", uz: "Bir martalik qiyin muvaffaqiyat → could emas, managed to." } },
+          { en: "After two hours, the firefighters were able to rescue the cat.", tr: { ru: "Через два часа пожарным удалось спасти кошку.", uz: "Ikki soatdan keyin o‘t o‘chiruvchilar mushukni qutqarishga muvaffaq bo‘lishdi." }, hl: "were able to rescue" },
+          { en: "At my school we weren't allowed to use phones in class.", tr: { ru: "В моей школе нам не разрешали пользоваться телефонами на уроках.", uz: "Maktabimda darsda telefondan foydalanishga ruxsat berilmasdi." }, hl: "weren't allowed to use" },
+          { en: "As children, we could stay up late on Saturdays.", tr: { ru: "В детстве нам разрешали по субботам ложиться поздно.", uz: "Bolaligimizda shanba kunlari kech yotishimiz mumkin edi." }, hl: "could stay up", note: { en: "Here could = permission (we were allowed to).", ru: "Здесь could = разрешение (нам разрешали).", uz: "Bu yerda could = ruxsat (bizga ruxsat berilardi)." } },
+          { en: "Olga had to work late, so she couldn't come to the party.", tr: { ru: "Ольге пришлось задержаться на работе, поэтому она не смогла прийти на вечеринку.", uz: "Olga ishda kech qolishiga to‘g‘ri keldi, shuning uchun ziyofatga kela olmadi." }, hl: "couldn't come" },
+        ],
+      },
+      {
+        t: "vocab",
+        words: [
+          { w: "obligation", ipa: "/ˌɒb.lɪˈɡeɪ.ʃən/", pos: "noun", def: { en: "something you must do because of a rule, a law or a promise", ru: "то, что нужно сделать из-за правила, закона или обещания; обязанность", uz: "qoida, qonun yoki va’da tufayli qilish shart bo‘lgan narsa; majburiyat" }, tr: { ru: "обязанность", uz: "majburiyat" }, ex: "Parents have an obligation to send their children to school.", exTr: { ru: "Родители обязаны отправлять детей в школу.", uz: "Ota-onalar farzandlarini maktabga yuborishga majbur." } },
+          { w: "strict", ipa: "/strɪkt/", pos: "adjective", def: { en: "making people follow rules and not allowing bad behaviour", ru: "заставляющий соблюдать правила и не допускающий плохого поведения; строгий", uz: "odamlarni qoidalarga amal qilishga majbur qiladigan va yomon xulqqa yo‘l qo‘ymaydigan; qattiqqo‘l" }, tr: { ru: "строгий", uz: "qattiqqo‘l" }, ex: "Our maths teacher was very strict about homework.", exTr: { ru: "Наш учитель математики был очень строг насчёт домашних заданий.", uz: "Matematika o‘qituvchimiz uy vazifasi masalasida juda qattiqqo‘l edi." } },
+          { w: "uniform", ipa: "/ˈjuː.nɪ.fɔːm/", pos: "noun", def: { en: "special clothes that all students or workers in a group wear", ru: "особая одежда, которую носят все ученики или работники в группе; форма", uz: "guruhdagi barcha o‘quvchi yoki xodimlar kiyadigan maxsus kiyim; forma" }, tr: { ru: "форма", uz: "forma" }, ex: "We had to wear a white shirt as part of our uniform.", exTr: { ru: "Нам приходилось носить белую рубашку как часть формы.", uz: "Formamizning bir qismi sifatida oq ko‘ylak kiyishimiz kerak edi." } },
+          { w: "allowed", ipa: "/əˈlaʊd/", pos: "adjective", def: { en: "permitted; you can do it and it is not against the rules", ru: "разрешённый; это можно делать, это не против правил", uz: "ruxsat etilgan; buni qilish mumkin, qoidaga zid emas" }, tr: { ru: "разрешено", uz: "ruxsat etilgan" }, ex: "Are we allowed to use a dictionary in the exam?", exTr: { ru: "На экзамене можно пользоваться словарём?", uz: "Imtihonda lug‘atdan foydalanishga ruxsat bormi?" } },
+          { w: "permission", ipa: "/pəˈmɪʃ.ən/", pos: "noun", def: { en: "when someone says that you can do something", ru: "когда кто-то говорит, что вам можно что-то сделать; разрешение", uz: "kimdir sizga biror narsa qilish mumkinligini aytishi; ruxsat" }, tr: { ru: "разрешение", uz: "ruxsat" }, ex: "You need your parents' permission to go on the school trip.", exTr: { ru: "Для школьной поездки нужно разрешение родителей.", uz: "Maktab sayohatiga borish uchun ota-onangizning ruxsati kerak." } },
+          { w: "manage to", ipa: "/ˈmæn.ɪdʒ tə/", pos: "verb", def: { en: "to succeed in doing something difficult", ru: "суметь сделать что-то трудное; удаться", uz: "qiyin narsani uddalamoq; muvaffaq bo‘lmoq" }, tr: { ru: "суметь, удаться", uz: "uddalamoq" }, ex: "Despite the snow, she managed to arrive on time.", exTr: { ru: "Несмотря на снег, ей удалось приехать вовремя.", uz: "Qorga qaramay, u o‘z vaqtida yetib kelishga muvaffaq bo‘ldi." } },
+          { w: "necessary", ipa: "/ˈnes.ə.sər.i/", pos: "adjective", def: { en: "needed; you must have it or do it", ru: "нужный; это обязательно иметь или делать; необходимый", uz: "kerakli; bo‘lishi yoki qilinishi shart bo‘lgan; zarur" }, tr: { ru: "необходимый", uz: "zarur" }, ex: "Is it necessary to book a table?", exTr: { ru: "Нужно ли бронировать столик?", uz: "Stol band qilish zarurmi?" } },
+          { w: "queue", ipa: "/kjuː/", pos: "noun / verb", def: { en: "a line of people waiting; to wait in a line", ru: "очередь из людей; стоять в очереди", uz: "kutib turgan odamlar qatori; navbatda turmoq" }, tr: { ru: "очередь; стоять в очереди", uz: "navbat; navbatda turmoq" }, ex: "We had to queue for an hour to get into the museum.", exTr: { ru: "Нам пришлось час стоять в очереди, чтобы попасть в музей.", uz: "Muzeyga kirish uchun bir soat navbatda turishimizga to‘g‘ri keldi." } },
+          { w: "deadline", ipa: "/ˈded.laɪn/", pos: "noun", def: { en: "the time or day by which you must finish something", ru: "время или день, к которому нужно что-то закончить; срок сдачи", uz: "biror narsani tugatish kerak bo‘lgan vaqt yoki kun; muddat" }, tr: { ru: "крайний срок", uz: "oxirgi muddat" }, ex: "The deadline for the essay was Friday, so I had to work all night.", exTr: { ru: "Срок сдачи эссе был в пятницу, поэтому мне пришлось работать всю ночь.", uz: "Inshoni topshirish muddati juma edi, shuning uchun tun bo‘yi ishlashimga to‘g‘ri keldi." } },
+          { w: "punish", ipa: "/ˈpʌn.ɪʃ/", pos: "verb", def: { en: "to make someone suffer because they did something wrong", ru: "заставить кого-то страдать за плохой поступок; наказывать", uz: "noto‘g‘ri ish qilgani uchun kimnidir jazolamoq" }, tr: { ru: "наказывать", uz: "jazolamoq" }, ex: "In the past, teachers punished students who were late.", exTr: { ru: "Раньше учителя наказывали опоздавших учеников.", uz: "Ilgari o‘qituvchilar kechikkan o‘quvchilarni jazolashardi." } },
+          { w: "be able to", ipa: "/bi ˈeɪ.bəl tə/", pos: "phrase", def: { en: "can; it has all tenses (was able to, will be able to)", ru: "мочь, быть в состоянии; есть во всех временах (was able to, will be able to)", uz: "qila olmoq; barcha zamonlarda bor (was able to, will be able to)" }, tr: { ru: "быть в состоянии", uz: "qila olmoq" }, ex: "Luckily, the doctor was able to see me the same day.", exTr: { ru: "К счастью, врач смог принять меня в тот же день.", uz: "Baxtimga, shifokor meni o‘sha kuni qabul qila oldi." } },
+        ],
+      },
+      {
+        t: "dialog",
+        lines: [
+          { who: "Aziz", voice: "m", text: "Grandma, what was school like when you were my age?", tr: { ru: "Бабушка, какой была школа, когда ты была в моём возрасте?", uz: "Buvijon, siz mening yoshimda bo‘lganingizda maktab qanday edi?" } },
+          { who: "Grandma", voice: "f2", text: "Oh, very strict! We had to stand up every time the teacher came into the room.", tr: { ru: "О, очень строгой! Нам приходилось вставать каждый раз, когда учитель входил в класс.", uz: "Voy, juda qattiq edi! O‘qituvchi xonaga har kirganida o‘rnimizdan turishimiz kerak edi." } },
+          { who: "Aziz", voice: "m", text: "Did you have to wear a uniform?", tr: { ru: "Вам приходилось носить форму?", uz: "Forma kiyishingiz shartmidi?" } },
+          { who: "Grandma", voice: "f2", text: "Yes, a brown dress and a black apron. On holidays we had to wear a white one. And we weren't allowed to wear jewellery.", tr: { ru: "Да, коричневое платье и чёрный фартук. По праздникам нужно было надевать белый. И украшения носить не разрешали.", uz: "Ha, jigarrang ko‘ylak va qora fartuk. Bayramlarda oq fartuk kiyishimiz kerak edi. Taqinchoq taqishga esa ruxsat berilmasdi." } },
+          { who: "Aziz", voice: "m", text: "Wow. At least you didn't have to do as much homework as we do!", tr: { ru: "Ого. Зато вам не нужно было делать столько домашних заданий, сколько нам!", uz: "Voy-bo‘. Hech bo‘lmasa, sizlar bizchalik ko‘p uy vazifasi qilmagansizlar!" } },
+          { who: "Grandma", voice: "f2", text: "Ha! We had homework every day. And we couldn't use the internet. We had to go to the library.", tr: { ru: "Ха! Домашнее задание у нас было каждый день. И интернетом пользоваться мы не могли. Приходилось ходить в библиотеку.", uz: "Ha! Har kuni uy vazifamiz bo‘lardi. Internetdan ham foydalana olmasdik. Kutubxonaga borishimiz kerak edi." } },
+          { who: "Aziz", voice: "m", text: "Were you a good student?", tr: { ru: "Ты была хорошей ученицей?", uz: "Siz yaxshi o‘quvchi bo‘lganmisiz?" } },
+          { who: "Grandma", voice: "f2", text: "Not bad. I could do difficult sums in my head, but I couldn't draw at all. Once I failed the final maths test because I was ill, but I managed to pass it a week later.", tr: { ru: "Неплохой. Я умела решать трудные примеры в уме, но совсем не умела рисовать. Однажды я провалила итоговую контрольную по математике, потому что болела, но через неделю мне удалось её сдать.", uz: "Yomon emasdim. Qiyin misollarni yoddan yecha olardim, lekin umuman chiza olmasdim. Bir marta kasal bo‘lganim uchun matematikadan yakuniy nazoratdan yiqildim, lekin bir haftadan keyin uni topshirishga muvaffaq bo‘ldim." } },
+          { who: "Aziz", voice: "m", text: "So you had to take the test twice? That's not fair!", tr: { ru: "То есть тебе пришлось писать контрольную дважды? Это несправедливо!", uz: "Demak, nazoratni ikki marta topshirishingizga to‘g‘ri kelgan ekan-da? Bu adolatdan emas!" } },
+          { who: "Grandma", voice: "f2", text: "That's how it was. Now go and do your homework. You don't have to go to the library!", tr: { ru: "Так было. А теперь иди делай уроки. Тебе-то в библиотеку идти не нужно!", uz: "Shunday edi. Endi bor, uy vazifangni qil. Senga kutubxonaga borish shart emas-ku!" } },
+        ],
+      },
+      {
+        t: "mistakes",
+        items: [
+          {
+            wrong: "Yesterday I must go to the bank.", right: "Yesterday I had to go to the bank.",
+            why: { en: "must has no past form. For the past, use had to.", ru: "У must нет прошедшей формы. Для прошлого используйте had to.", uz: "must ning o‘tgan zamon shakli yo‘q. O‘tmish uchun had to ishlating." },
+          },
+          {
+            wrong: "We didn't had to wait.", right: "We didn't have to wait.",
+            why: { en: "After didn't, use the base form: didn't have to (not didn't had to).", ru: "После didn't ставится начальная форма: didn't have to (а не didn't had to).", uz: "didn't dan keyin fe’lning asosiy shakli keladi: didn't have to (didn't had to emas)." },
+          },
+          {
+            wrong: "I hadn't to pay for the bus.", right: "I didn't have to pay for the bus.",
+            why: { en: "have to makes questions and negatives with do / did, like a normal verb.", ru: "have to образует вопросы и отрицания с помощью do / did, как обычный глагол.", uz: "have to so‘roq va inkor shakllarini oddiy fe’l kabi do / did bilan yasaydi." },
+          },
+          {
+            wrong: "The test was difficult, but I could finish it in time.", right: "The test was difficult, but I managed to finish it in time.",
+            why: { en: "For one success in a difficult situation, use managed to or was able to, not could.", ru: "Для одного успеха в трудной ситуации используйте managed to или was able to, а не could.", uz: "Qiyin vaziyatdagi bir martalik muvaffaqiyat uchun could emas, managed to yoki was able to ishlating." },
+          },
+          {
+            wrong: "At school we didn't have to use phones. It was forbidden.", right: "At school we weren't allowed to use phones. It was forbidden.",
+            why: { en: "didn't have to = it wasn't necessary. For something forbidden, use wasn't / weren't allowed to or couldn't.", ru: "didn't have to = не было необходимости. Для запрета используйте wasn't / weren't allowed to или couldn't.", uz: "didn't have to = zarurat yo‘q edi. Taqiq uchun wasn't / weren't allowed to yoki couldn't ishlating." },
+          },
+        ],
+      },
+      {
+        t: "ex", ex: {
+          id: "b1-past-oblig-e1", kind: "mc", instr: CHOOSE,
+          prompt: "Last week I ___ stay at work until eight every evening.",
+          options: ["had to", "must", "musted", "have to"], answer: 0,
+          wrong: {
+            1: { en: "must has no past form. Last week → had to.", ru: "У must нет прошедшей формы. Last week → had to.", uz: "must ning o‘tgan zamon shakli yo‘q. Last week → had to." },
+            2: { en: "There is no word \"musted\".", ru: "Слова «musted» не существует.", uz: "«musted» degan so‘z yo‘q." },
+          },
+          hint: { en: "Last week = the past.", ru: "Last week = прошлое.", uz: "Last week = o‘tmish." },
+          why: { en: "Past obligation = had to: I had to stay at work until eight.", ru: "Обязанность в прошлом = had to: I had to stay at work until eight.", uz: "O‘tmishdagi majburiyat = had to: I had to stay at work until eight." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "b1-past-oblig-e2", kind: "mc", instr: CHOOSE,
+          prompt: "It was Sunday, so I ___ get up early. I slept until ten.",
+          options: ["didn't have to", "mustn't", "hadn't to"], answer: 0,
+          wrong: { 1: { en: "mustn't = it is not allowed, and it is present. Here it wasn't necessary.", ru: "mustn't = нельзя, и это настоящее время. Здесь — не было необходимости.", uz: "mustn't = mumkin emas, va bu hozirgi zamon. Bu yerda zarurat yo‘q edi." } },
+          hint: { en: "It wasn't necessary.", ru: "Не было необходимости.", uz: "Zarurat yo‘q edi." },
+          why: { en: "Not necessary in the past = didn't have to.", ru: "Не нужно было в прошлом = didn't have to.", uz: "O‘tmishda shart emas edi = didn't have to." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "b1-past-oblig-e3", kind: "fill",
+          instr: { en: "Complete the question with one word.", ru: "Дополните вопрос одним словом.", uz: "Savolni bitta so‘z bilan to‘ldiring." },
+          prompt: "___ you have to show your passport at the hotel?",
+          answer: ["Did"],
+          tr: { ru: "Тебе пришлось показать паспорт в гостинице?", uz: "Mehmonxonada pasportingni ko‘rsatishing kerak bo‘ldimi?" },
+          hint: { en: "Questions with have to use do / does / did.", ru: "Вопросы с have to строятся с do / does / did.", uz: "have to bilan savollar do / does / did yordamida tuziladi." },
+          why: { en: "Past question: Did + subject + have to…?", ru: "Вопрос в прошедшем: Did + подлежащее + have to…?", uz: "O‘tgan zamon savoli: Did + ega + have to…?" },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "b1-past-oblig-e4", kind: "fill",
+          instr: { en: "Complete with had to or didn't have to.", ru: "Дополните: had to или didn't have to.", uz: "had to yoki didn't have to bilan to‘ldiring." },
+          prompt: "The lift was broken, so we ___ walk up to the tenth floor.",
+          answer: ["had to"],
+          tr: { ru: "Лифт сломался, поэтому нам пришлось идти пешком на десятый этаж.", uz: "Lift buzilgan edi, shuning uchun o‘ninchi qavatga piyoda chiqishimizga to‘g‘ri keldi." },
+          hint: { en: "There was no other way.", ru: "Другого выхода не было.", uz: "Boshqa yo‘l yo‘q edi." },
+          why: { en: "It was necessary → had to.", ru: "Это было необходимо → had to.", uz: "Bu zarur edi → had to." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "b1-past-oblig-e5", kind: "fill",
+          instr: { en: "Complete with had to or didn't have to.", ru: "Дополните: had to или didn't have to.", uz: "had to yoki didn't have to bilan to‘ldiring." },
+          prompt: "The concert was free, so we ___ buy tickets.",
+          answer: ["didn't have to", "did not have to"],
+          tr: { ru: "Концерт был бесплатным, поэтому нам не нужно было покупать билеты.", uz: "Konsert bepul edi, shuning uchun chipta sotib olishimiz shart emas edi." },
+          hint: { en: "free = no money needed.", ru: "free = деньги не нужны.", uz: "free = pul kerak emas." },
+          why: { en: "It wasn't necessary → didn't have to.", ru: "Не было необходимости → didn't have to.", uz: "Zarurat yo‘q edi → didn't have to." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "b1-past-oblig-e6", kind: "fill",
+          instr: { en: "Complete with one word.", ru: "Дополните одним словом.", uz: "Bitta so‘z bilan to‘ldiring." },
+          prompt: "When she was five, Madina ___ already read and write.",
+          answer: ["could"],
+          tr: { ru: "Когда ей было пять, Мадина уже умела читать и писать.", uz: "Besh yoshida Madina allaqachon o‘qish va yozishni bilardi." },
+          hint: { en: "General ability in the past.", ru: "Общее умение в прошлом.", uz: "O‘tmishdagi umumiy qobiliyat." },
+          why: { en: "General ability in the past = could: she could already read and write.", ru: "Общее умение в прошлом = could: she could already read and write.", uz: "O‘tmishdagi umumiy qobiliyat = could: she could already read and write." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "b1-past-oblig-e7", kind: "mc", instr: CHOOSE,
+          prompt: "The exam was very hard, but in the end I ___ pass it.",
+          options: ["managed to", "could", "must"], answer: 0,
+          wrong: { 1: { en: "could is for general ability. For one difficult success, use managed to or was able to.", ru: "could — для общего умения. Для одного трудного успеха используйте managed to или was able to.", uz: "could — umumiy qobiliyat uchun. Bir martalik qiyin muvaffaqiyat uchun managed to yoki was able to ishlating." } },
+          hint: { en: "One success in a difficult situation.", ru: "Один успех в трудной ситуации.", uz: "Qiyin vaziyatdagi bir martalik muvaffaqiyat." },
+          why: { en: "managed to = succeeded in doing something difficult: I managed to pass it.", ru: "managed to = удалось сделать что-то трудное: I managed to pass it.", uz: "managed to = qiyin narsani uddaladi: I managed to pass it." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "b1-past-oblig-e8", kind: "mc", instr: CHOOSE,
+          prompt: "At our school we ___ wear jeans. It was against the rules.",
+          options: ["weren't allowed to", "didn't have to", "couldn't to"], answer: 0,
+          wrong: {
+            1: { en: "didn't have to = not necessary. But jeans were forbidden.", ru: "didn't have to = не обязательно. А джинсы были запрещены.", uz: "didn't have to = shart emas. Jinsi esa taqiqlangan edi." },
+            2: { en: "couldn't is followed by a verb without to.", ru: "После couldn't глагол ставится без to.", uz: "couldn't dan keyin fe’l to siz keladi." },
+          },
+          hint: { en: "against the rules = forbidden.", ru: "against the rules = запрещено.", uz: "against the rules = taqiqlangan." },
+          why: { en: "Forbidden in the past = weren't allowed to (or couldn't).", ru: "Запрет в прошлом = weren't allowed to (или couldn't).", uz: "O‘tmishdagi taqiq = weren't allowed to (yoki couldn't)." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "b1-past-oblig-e9", kind: "match",
+          instr: { en: "Match the form with its meaning.", ru: "Соедините форму с её значением.", uz: "Shaklni ma’nosi bilan moslang." },
+          pairs: [
+            { en: "had to", m: { en: "It was necessary.", ru: "Это было необходимо.", uz: "Bu zarur edi." } },
+            { en: "didn't have to", m: { en: "It wasn't necessary.", ru: "В этом не было необходимости.", uz: "Bu shart emas edi." } },
+            { en: "wasn't allowed to", m: { en: "It was against the rules.", ru: "Это было запрещено правилами.", uz: "Bu qoidaga zid edi." } },
+            { en: "could (in general)", m: { en: "I had the ability.", ru: "Я умел это делать.", uz: "Buni qila olardim." } },
+            { en: "managed to", m: { en: "I succeeded once, but it was difficult.", ru: "Мне удалось один раз, хотя было трудно.", uz: "Qiyin bo‘lsa ham, bir marta uddaladim." } },
+          ],
+          hint: { en: "Think: necessary, not necessary, forbidden, ability, success.", ru: "Подумайте: необходимо, не обязательно, запрещено, умение, успех.", uz: "O‘ylang: zarur, shart emas, taqiqlangan, qobiliyat, muvaffaqiyat." },
+          why: { en: "had to = necessary, didn't have to = not necessary, wasn't allowed to = forbidden, could = ability, managed to = one difficult success.", ru: "had to = необходимо, didn't have to = не обязательно, wasn't allowed to = запрещено, could = умение, managed to = трудный успех.", uz: "had to = zarur, didn't have to = shart emas, wasn't allowed to = taqiqlangan, could = qobiliyat, managed to = bir martalik qiyin muvaffaqiyat." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "b1-past-oblig-e10", kind: "multi", instr: CHOOSE_ALL,
+          prompt: "Which sentences are correct?",
+          options: ["I couldn't find my keys this morning.", "We managed to catch the last train.", "Did you had to wait long?", "She musted leave early.", "He was able to fix the car himself."], answer: [0, 1, 4],
+          hint: { en: "Two sentences have grammar mistakes.", ru: "В двух предложениях есть ошибки.", uz: "Ikki gapda grammatik xato bor." },
+          why: { en: "Did you have to (not had) wait long? and She had to leave early (there is no musted). The others are correct.", ru: "Правильно: Did you have to (а не had) wait long? и She had to leave early (musted не существует). Остальные верны.", uz: "To‘g‘risi: Did you have to (had emas) wait long? va She had to leave early (musted degan so‘z yo‘q). Qolganlari to‘g‘ri." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "b1-past-oblig-e11", kind: "order", instr: ORDER_Q,
+          words: ["Why", "did", "you", "have", "to", "leave", "early?"],
+          tr: { ru: "Почему тебе пришлось уйти рано?", uz: "Nega erta ketishingga to‘g‘ri keldi?" },
+          hint: { en: "Why + did + subject + have to + verb.", ru: "Why + did + подлежащее + have to + глагол.", uz: "Why + did + ega + have to + fe’l." },
+          why: { en: "Past question with have to: Why did you have to leave early?", ru: "Вопрос в прошедшем с have to: Why did you have to leave early?", uz: "have to bilan o‘tgan zamon savoli: Why did you have to leave early?" },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "b1-past-oblig-e12", kind: "order", instr: ORDER,
+          words: ["We", "didn't", "have", "to", "pay", "for", "the", "museum."],
+          tr: { ru: "Нам не нужно было платить за музей.", uz: "Muzey uchun pul to‘lashimiz shart emas edi." },
+          hint: { en: "Subject + didn't have to + verb.", ru: "Подлежащее + didn't have to + глагол.", uz: "Ega + didn't have to + fe’l." },
+          why: { en: "We didn't have to pay for the museum. = It was free.", ru: "We didn't have to pay for the museum. = Это было бесплатно.", uz: "We didn't have to pay for the museum. = Bu bepul edi." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "b1-past-oblig-e13", kind: "fix", instr: FIX,
+          sentence: "Last week Timur have to work every evening.", at: 3, answer: ["had"],
+          hint: { en: "Last week = past.", ru: "Last week = прошлое.", uz: "Last week = o‘tmish." },
+          why: { en: "Past obligation: Timur had to work every evening.", ru: "Обязанность в прошлом: Timur had to work every evening.", uz: "O‘tmishdagi majburiyat: Timur had to work every evening." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "b1-past-oblig-e14", kind: "fix", instr: FIX,
+          sentence: "We didn't had to wait for the bus.", at: 2, answer: ["have"],
+          hint: { en: "What form comes after didn't?", ru: "Какая форма идёт после didn't?", uz: "didn't dan keyin qaysi shakl keladi?" },
+          why: { en: "didn't + base form: We didn't have to wait for the bus.", ru: "didn't + начальная форма: We didn't have to wait for the bus.", uz: "didn't + asosiy shakl: We didn't have to wait for the bus." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "b1-past-oblig-e15", kind: "fix", instr: FIX,
+          sentence: "When I was a child, I can climb trees very fast.", at: 6, answer: ["could"],
+          hint: { en: "When I was a child = past.", ru: "When I was a child = прошлое.", uz: "When I was a child = o‘tmish." },
+          why: { en: "General ability in the past = could: I could climb trees very fast.", ru: "Общее умение в прошлом = could: I could climb trees very fast.", uz: "O‘tmishdagi umumiy qobiliyat = could: I could climb trees very fast." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "b1-past-oblig-e16", kind: "listen", instr: LISTEN,
+          say: "When I was at university, we didn't have to go to lectures, but most of us went anyway.",
+          prompt: "Were the lectures compulsory?",
+          options: ["No, they weren't necessary.", "Yes, students had to go.", "No, students weren't allowed to go."], answer: 0,
+          wrong: { 2: { en: "didn't have to doesn't mean \"forbidden\". Most students went.", ru: "didn't have to не значит «запрещено». Большинство студентов ходили.", uz: "didn't have to «taqiqlangan» degani emas. Ko‘pchilik talabalar borgan." } },
+          hint: { en: "Listen for didn't have to.", ru: "Слушайте didn't have to.", uz: "didn't have to ga quloq soling." },
+          why: { en: "didn't have to = it wasn't necessary, so the lectures weren't compulsory.", ru: "didn't have to = не было необходимости, значит, лекции не были обязательными.", uz: "didn't have to = zarurat yo‘q edi, demak, ma’ruzalar majburiy emas edi." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "b1-past-oblig-e17", kind: "listen", instr: LISTEN,
+          say: "The shop was closed, so I couldn't buy any bread, but I managed to find some at the station.",
+          prompt: "Did the speaker get any bread?",
+          options: ["Yes, at the station.", "No, the shop was closed.", "Yes, at the shop."], answer: 0,
+          hint: { en: "Listen to the end: managed to…", ru: "Дослушайте до конца: managed to…", uz: "Oxirigacha tinglang: managed to…" },
+          why: { en: "couldn't buy (at the shop), but managed to find some at the station.", ru: "couldn't buy (в магазине), но managed to find some на вокзале.", uz: "couldn't buy (do‘konda), lekin vokzalda managed to find some." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "b1-past-oblig-e18", kind: "dict", instr: DICT,
+          say: "We weren't allowed to talk in the library.",
+          answer: ["We weren't allowed to talk in the library.", "We were not allowed to talk in the library."],
+          hint: { en: "Eight words. weren't allowed to.", ru: "Восемь слов. weren't allowed to.", uz: "Sakkiz so‘z. weren't allowed to." },
+          why: { en: "weren't allowed to = it was forbidden.", ru: "weren't allowed to = это было запрещено.", uz: "weren't allowed to = bu taqiqlangan edi." },
+        },
+      },
+      {
+        t: "speak", mode: "shadow",
+        prompt: {
+          en: "Listen and repeat. In had to, the d and t join: /ˈhæt tə/. In have to, the v sounds like f: /ˈhæf tə/.",
+          ru: "Послушайте и повторите. В had to звуки d и t сливаются: /ˈhæt tə/. В have to звук v звучит как f: /ˈhæf tə/.",
+          uz: "Tinglang va takrorlang. had to da d va t qo‘shilib ketadi: /ˈhæt tə/. have to da v tovushi f kabi eshitiladi: /ˈhæf tə/.",
+        },
+        lines: [
+          { voice: "f", text: "I had to get up at five to catch the train.", tr: { ru: "Мне пришлось встать в пять, чтобы успеть на поезд.", uz: "Poyezdga ulgurish uchun soat beshda turishimga to‘g‘ri keldi." } },
+          { voice: "m", text: "We didn't have to wear a uniform.", tr: { ru: "Нам не нужно было носить форму.", uz: "Forma kiyishimiz shart emas edi." } },
+          { voice: "f2", text: "Did you have to pay for the tickets?", tr: { ru: "Тебе пришлось платить за билеты?", uz: "Chiptalar uchun pul to‘lashing kerak bo‘ldimi?" } },
+          { voice: "m2", text: "We weren't allowed to use our phones in class.", tr: { ru: "Нам не разрешали пользоваться телефонами на уроках.", uz: "Darsda telefonlarimizdan foydalanishga ruxsat yo‘q edi." } },
+          { voice: "f", text: "It was hard, but I managed to finish on time.", tr: { ru: "Было трудно, но я успела закончить вовремя.", uz: "Qiyin edi, lekin o‘z vaqtida tugatishga ulgurdim." } },
+        ],
+      },
+      {
+        t: "write", min: 100,
+        prompt: {
+          en: "Write a paragraph (at least 100 words) about the rules at your school when you were about ten or twelve years old. What did you have to do? What didn't you have to do? What weren't you allowed to do? What could you do? End with one difficult thing you managed to do at school.",
+          ru: "Напишите абзац (не меньше 100 слов) о правилах в вашей школе, когда вам было около десяти–двенадцати лет. Что вы должны были делать? Что было не обязательно? Чего делать не разрешалось? Что было можно? Закончите рассказом об одном трудном деле, которое вам удалось сделать в школе.",
+          uz: "Taxminan o‘n-o‘n ikki yoshingizda maktabingizdagi qoidalar haqida kamida 100 so‘zli xatboshi yozing. Nima qilishingiz shart edi? Nima qilishingiz shart emas edi? Nima qilishga ruxsat yo‘q edi? Nima qila olardingiz? Maktabda uddalagan bitta qiyin ishingiz haqida yozib tugating.",
+        },
+        tips: [
+          { en: "Use had to / didn't have to for necessary / not necessary.", ru: "Используйте had to / didn't have to для «нужно было / не нужно было».", uz: "«Shart edi / shart emas edi» uchun had to / didn't have to ishlating." },
+          { en: "Use weren't allowed to or couldn't for things that were forbidden.", ru: "Для запретов используйте weren't allowed to или couldn't.", uz: "Taqiqlangan narsalar uchun weren't allowed to yoki couldn't ishlating." },
+          { en: "For one difficult success, use managed to or was able to, not could.", ru: "Для одного трудного успеха используйте managed to или was able to, а не could.", uz: "Bir martalik qiyin muvaffaqiyat uchun could emas, managed to yoki was able to ishlating." },
+        ],
+        model: "When I was eleven, I went to a school in Samarkand, and the rules were quite strict. We had to wear a uniform: a white shirt and dark trousers or a skirt. We also had to stand up when the teacher came into the classroom. We weren't allowed to use phones during lessons, and we couldn't leave the school at lunchtime. However, we didn't have to stay after classes, and on Fridays we could wear our own clothes. My hardest subject was physics. Once I had to give a presentation about electricity in front of the whole class. I was very nervous, but I managed to finish it, and the teacher gave me a good mark.",
+        modelTr: {
+          ru: "Когда мне было одиннадцать, я учился в школе в Самарканде, и правила там были довольно строгими. Мы должны были носить форму: белую рубашку и тёмные брюки или юбку. Ещё нам нужно было вставать, когда учитель входил в класс. Нам не разрешали пользоваться телефонами на уроках, и мы не могли уходить из школы в обеденный перерыв. Зато нам не нужно было оставаться после уроков, а по пятницам можно было приходить в своей одежде. Самым трудным предметом для меня была физика. Однажды мне пришлось делать доклад об электричестве перед всем классом. Я очень волновался, но мне удалось его закончить, и учитель поставил мне хорошую оценку.",
+          uz: "O‘n bir yoshimda Samarqanddagi maktabda o‘qirdim, qoidalar esa ancha qattiq edi. Forma kiyishimiz shart edi: oq ko‘ylak va to‘q rangli shim yoki yubka. Shuningdek, o‘qituvchi sinfga kirganda o‘rnimizdan turishimiz kerak edi. Darslar paytida telefondan foydalanishga ruxsat yo‘q edi, tushlik vaqtida maktabdan chiqib keta olmasdik. Biroq darsdan keyin qolishimiz shart emas edi, juma kunlari esa o‘z kiyimlarimizni kiyishimiz mumkin edi. Men uchun eng qiyin fan fizika edi. Bir marta butun sinf oldida elektr haqida taqdimot qilishimga to‘g‘ri keldi. Juda hayajonlandim, lekin uni oxiriga yetkazishga muvaffaq bo‘ldim va o‘qituvchi menga yaxshi baho qo‘ydi.",
+        },
+      },
+    ],
+    quiz: [
+      {
+        id: "b1-past-oblig-q1", kind: "mc", instr: CHOOSE,
+        prompt: "My flight was cancelled, so I ___ stay at a hotel near the airport.",
+        options: ["had to", "must", "didn't have to"], answer: 0,
+        hint: { en: "Necessary, in the past.", ru: "Необходимо, в прошлом.", uz: "Zarur, o‘tmishda." },
+        why: { en: "Past obligation = had to: I had to stay at a hotel.", ru: "Обязанность в прошлом = had to: I had to stay at a hotel.", uz: "O‘tmishdagi majburiyat = had to: I had to stay at a hotel." },
+      },
+      {
+        id: "b1-past-oblig-q2", kind: "mc", instr: CHOOSE,
+        prompt: "There was a lot of traffic, but we ___ get to the airport on time.",
+        options: ["were able to", "could", "had"], answer: 0,
+        wrong: { 1: { en: "could is for general ability. This is one success in a difficult situation.", ru: "could — для общего умения. Здесь один успех в трудной ситуации.", uz: "could — umumiy qobiliyat uchun. Bu yerda qiyin vaziyatdagi bir martalik muvaffaqiyat." } },
+        hint: { en: "One difficult success.", ru: "Один трудный успех.", uz: "Bir martalik qiyin muvaffaqiyat." },
+        why: { en: "One success → were able to / managed to: we were able to get to the airport on time.", ru: "Один успех → were able to / managed to: we were able to get to the airport on time.", uz: "Bir martalik muvaffaqiyat → were able to / managed to: we were able to get to the airport on time." },
+      },
+      {
+        id: "b1-past-oblig-q3", kind: "fill",
+        instr: { en: "Complete with one word.", ru: "Дополните одним словом.", uz: "Bitta so‘z bilan to‘ldiring." },
+        prompt: "We didn't ___ to cook yesterday because Grandma brought plov.",
+        answer: ["have"],
+        tr: { ru: "Вчера нам не нужно было готовить, потому что бабушка принесла плов.", uz: "Kecha ovqat pishirishimiz shart emas edi, chunki buvim palov olib keldi." },
+        hint: { en: "didn't + base form.", ru: "didn't + начальная форма.", uz: "didn't + asosiy shakl." },
+        why: { en: "didn't have to = it wasn't necessary.", ru: "didn't have to = не было необходимости.", uz: "didn't have to = zarurat yo‘q edi." },
+      },
+      {
+        id: "b1-past-oblig-q4", kind: "fix", instr: FIX,
+        sentence: "Yesterday I have to take my cat to the vet.", at: 2, answer: ["had"],
+        hint: { en: "Yesterday = past.", ru: "Yesterday = прошлое.", uz: "Yesterday = o‘tmish." },
+        why: { en: "Past obligation = had to: Yesterday I had to take my cat to the vet.", ru: "Обязанность в прошлом = had to: Yesterday I had to take my cat to the vet.", uz: "O‘tmishdagi majburiyat = had to: Yesterday I had to take my cat to the vet." },
+      },
+      {
+        id: "b1-past-oblig-q5", kind: "mc", instr: CHOOSE,
+        prompt: "\"We didn't have to wear a tie.\" What does it mean?",
+        options: ["A tie wasn't necessary, but we could wear one.", "Ties were forbidden.", "We always wore a tie."], answer: 0,
+        hint: { en: "didn't have to ≠ wasn't allowed to.", ru: "didn't have to ≠ wasn't allowed to.", uz: "didn't have to ≠ wasn't allowed to." },
+        why: { en: "didn't have to = not necessary; it was our choice.", ru: "didn't have to = не обязательно; это был наш выбор.", uz: "didn't have to = shart emas; bu bizning tanlovimiz edi." },
+      },
+    ],
+  },
+  {
+    id: "b1-mystery-read", level: "b1", unit: "b1-u8", title: "Reading: a mystery",
+    mins: 20, skills: ["reading", "vocabulary", "grammar"],
+    goal: {
+      en: "You will be able to read a short mystery story, follow the clues, work out things the writer doesn't say directly (inference), and explain who did it with must, might and can't.",
+      ru: "Вы научитесь читать короткий детективный рассказ, следить за уликами, понимать то, что автор не говорит прямо (делать выводы из текста), и объяснять, кто виноват, с помощью must, might и can't.",
+      uz: "Siz qisqa detektiv hikoyani o‘qishni, dalillarni kuzatib borishni, muallif to‘g‘ridan-to‘g‘ri aytmagan narsalarni anglashni (matndan xulosa chiqarish) hamda kim aybdor ekanini must, might va can't bilan tushuntirishni o‘rganasiz.",
+    },
+    blocks: [
+      {
+        t: "explain",
+        head: { en: "How to read a mystery", ru: "Как читать детектив", uz: "Detektiv hikoyani qanday o‘qish kerak" },
+        body: {
+          en: "In a mystery story, the writer gives you clues but doesn't tell you everything. A good reader is like a detective. First, read quickly for the main idea: what happened, where and when? Then read again slowly and notice the details: who had a reason (a motive), who has an alibi, and what small things look strange. Finally, use the clues to make deductions. Many exam questions ask about things the text doesn't say directly. This is called inference.",
+          ru: "В детективе автор даёт вам улики (clues), но рассказывает не всё. Хороший читатель — как детектив. Сначала прочитайте текст быстро, чтобы понять главное: что, где и когда случилось? Затем перечитайте медленно и обратите внимание на детали: у кого была причина (мотив), у кого есть алиби и какие мелочи выглядят странно. В конце используйте улики, чтобы сделать выводы. Многие экзаменационные вопросы касаются того, что в тексте не сказано прямо. Это называется умозаключением (inference).",
+          uz: "Detektiv hikoyada muallif sizga dalillar (clues) beradi, lekin hammasini aytmaydi. Yaxshi o‘quvchi xuddi detektivga o‘xshaydi. Avval asosiy g‘oyani tushunish uchun tez o‘qing: nima, qayerda va qachon sodir bo‘ldi? Keyin qayta sekin o‘qing va tafsilotlarga e’tibor bering: kimning sababi (motivi) bor edi, kimning alibisi bor va qaysi mayda narsalar g‘alati ko‘rinadi. Oxirida dalillardan foydalanib xulosa chiqaring. Ko‘p imtihon savollari matnda to‘g‘ridan-to‘g‘ri aytilmagan narsalar haqida bo‘ladi. Bu matndan xulosa chiqarish (inference) deyiladi.",
+        },
+        rules: [
+          { en: "1 Read for gist: What happened? Where? When?", ru: "1 Прочитайте для общего понимания: Что случилось? Где? Когда?", uz: "1 Umumiy ma’no uchun o‘qing: Nima bo‘ldi? Qayerda? Qachon?" },
+          { en: "2 Read for detail: Who are the suspects? Who has an alibi? Who has a motive?", ru: "2 Прочитайте для деталей: Кто подозреваемые? У кого есть алиби? У кого есть мотив?", uz: "2 Tafsilot uchun o‘qing: Gumondorlar kim? Kimning alibisi bor? Kimning motivi bor?" },
+          { en: "3 Notice clues: small details that look unimportant (a mark, a colour, a time).", ru: "3 Замечайте улики: мелкие детали, которые кажутся неважными (след, цвет, время).", uz: "3 Dalillarni payqang: muhim emasdek ko‘rinadigan mayda tafsilotlar (iz, rang, vaqt)." },
+          { en: "4 Infer: How does a person feel? Why did they do it? Look for evidence in the text.", ru: "4 Делайте выводы: Что чувствует человек? Почему он так поступил? Ищите подтверждение в тексте.", uz: "4 Xulosa chiqaring: Odam nimani his qilyapti? Nega bunday qildi? Matndan dalil qidiring." },
+        ],
+        pattern: "gist → detail → clues → inference",
+      },
+      {
+        t: "explain",
+        head: { en: "Talking about clues", ru: "Как говорить об уликах", uz: "Dalillar haqida qanday gapirish kerak" },
+        body: {
+          en: "When you explain your answer to a mystery, connect the evidence and the deduction. Use must / might / can't from this unit, and linking phrases like This shows that…, That means… and because. Remember: a motive (a reason) is not proof. If someone only had a reason, say might, not must.",
+          ru: "Объясняя свою разгадку, связывайте факт и вывод. Используйте must / might / can't из этого раздела и связующие фразы This shows that… (Это показывает, что…), That means… (Это значит…) и because. Помните: мотив (причина) — ещё не доказательство. Если у человека была только причина, говорите might, а не must.",
+          uz: "Jumboq javobingizni tushuntirganda dalil va xulosani bog‘lang. Shu bo‘limdagi must / might / can't hamda This shows that… (Bu shuni ko‘rsatadiki…), That means… (Demak…) va because kabi bog‘lovchi iboralarni ishlating. Esda tuting: motiv (sabab) hali isbot emas. Agar odamning faqat sababi bo‘lsa, must emas, might deng.",
+        },
+        rules: [
+          { en: "The lock wasn't broken. That means the thief must have a key.", ru: "The lock wasn't broken. That means the thief must have a key. (Значит, у вора, должно быть, есть ключ.)", uz: "The lock wasn't broken. That means the thief must have a key. (Demak, o‘g‘rida kalit bo‘lsa kerak.)" },
+          { en: "He was in Bukhara, so he can't be the thief.", ru: "He was in Bukhara, so he can't be the thief. (Он не может быть вором.)", uz: "He was in Bukhara, so he can't be the thief. (U o‘g‘ri bo‘lishi mumkin emas.)" },
+          { en: "He failed last year, so he might want to see the questions. (motive ≠ proof)", ru: "He failed last year, so he might want to see the questions. (мотив ≠ доказательство)", uz: "He failed last year, so he might want to see the questions. (motiv ≠ isbot)" },
+          { en: "The paint on his shoes shows that he was in the staffroom.", ru: "The paint on his shoes shows that he was in the staffroom. (Краска показывает, что он был в учительской.)", uz: "The paint on his shoes shows that he was in the staffroom. (Bo‘yoq uning o‘qituvchilar xonasida bo‘lganini ko‘rsatadi.)" },
+        ],
+        pattern: "evidence + That means / This shows that / so + deduction",
+      },
+      {
+        t: "examples",
+        items: [
+          { en: "The envelope with the exam papers was missing.", tr: { ru: "Конверта с экзаменационными работами не было.", uz: "Imtihon varaqalari solingan konvert yo‘q edi." }, hl: "was missing", note: { en: "be missing = not in its place, lost. Not \"the papers missed\".", ru: "be missing = отсутствовать, пропасть. Не «the papers missed».", uz: "be missing = joyida yo‘q, yo‘qolgan. «the papers missed» emas." } },
+          { en: "Mrs Karimova opened the cupboard and froze.", tr: { ru: "Госпожа Каримова открыла шкаф и застыла.", uz: "Karimova opa shkafni ochdi-yu, qotib qoldi." }, hl: "froze" },
+          { en: "The lock wasn't broken, so the thief must have a key.", tr: { ru: "Замок не был сломан, значит, у вора, должно быть, есть ключ.", uz: "Qulf buzilmagan edi, demak, o‘g‘rida kalit bo‘lsa kerak." }, hl: "must have a key" },
+          { en: "It can't be Mr Rakhimov. He was in Bukhara all weekend.", tr: { ru: "Это не может быть господин Рахимов. Он все выходные был в Бухаре.", uz: "Bu Rahimov domla bo‘lishi mumkin emas. U butun dam olish kunlari Buxoroda edi." }, hl: "can't be" },
+          { en: "Mr Rakhimov has an alibi: he posted photos from the wedding every hour.", tr: { ru: "У господина Рахимова есть алиби: он каждый час выкладывал фотографии со свадьбы.", uz: "Rahimov domlaning alibisi bor: u har soatda to‘ydan suratlar joylagan." }, hl: "has an alibi" },
+          { en: "Javlon failed English last year, so he might want to see the questions.", tr: { ru: "Джавлон в прошлом году провалил английский, так что, возможно, он хотел увидеть вопросы.", uz: "Javlon o‘tgan yili ingliz tilidan yiqilgan, shuning uchun savollarni ko‘rgisi kelgan bo‘lishi mumkin." }, hl: "might want", note: { en: "A motive is a reason, not proof, so we say might.", ru: "Мотив — это причина, а не доказательство, поэтому говорим might.", uz: "Motiv — bu sabab, isbot emas, shuning uchun might deymiz." } },
+          { en: "The white mark shows that someone from the gym was in the staffroom.", tr: { ru: "Белый след показывает, что в учительской был кто-то из спортзала.", uz: "Oq iz sport zalidan kimdir o‘qituvchilar xonasida bo‘lganini ko‘rsatadi." }, hl: "shows that" },
+          { en: "Then his face went red.", tr: { ru: "Тут он покраснел.", uz: "Shunda uning yuzi qizarib ketdi." }, hl: "went red" },
+          { en: "He said he needed a book, so Bobur gave him the keys.", tr: { ru: "Он сказал, что ему нужна книга, поэтому Бобур дал ему ключи.", uz: "U kitob kerakligini aytdi, shuning uchun Bobur unga kalitlarni berdi." }, hl: "gave him the keys" },
+          { en: "The envelope was still closed. That means he didn't see the questions.", tr: { ru: "Конверт был всё ещё запечатан. Значит, он не видел вопросов.", uz: "Konvert hali ham yopiq edi. Demak, u savollarni ko‘rmagan." }, hl: "That means" },
+        ],
+      },
+      {
+        t: "vocab",
+        words: [
+          { w: "mystery", ipa: "/ˈmɪs.tər.i/", pos: "noun", def: { en: "something strange that nobody can explain yet; also a story about a crime", ru: "что-то странное, что пока никто не может объяснить; также детективная история", uz: "hali hech kim tushuntira olmagan g‘alati narsa; shuningdek, jinoyat haqidagi hikoya" }, tr: { ru: "загадка, тайна; детектив", uz: "sir, jumboq; detektiv hikoya" }, ex: "How the papers disappeared was a mystery.", exTr: { ru: "Как исчезли работы, было загадкой.", uz: "Varaqalar qanday g‘oyib bo‘lgani sir edi." } },
+          { w: "clue", ipa: "/kluː/", pos: "noun", def: { en: "a small piece of information that helps you find the answer", ru: "небольшая деталь, которая помогает найти ответ; улика, подсказка", uz: "javob topishga yordam beradigan kichik ma’lumot; dalil, ishora" }, tr: { ru: "улика, подсказка", uz: "dalil, ishora" }, ex: "The white mark on the floor was an important clue.", exTr: { ru: "Белый след на полу был важной уликой.", uz: "Poldagi oq iz muhim dalil edi." } },
+          { w: "suspect", ipa: "/ˈsʌs.pekt/", pos: "noun", def: { en: "a person who might have done something wrong", ru: "человек, который, возможно, совершил что-то плохое; подозреваемый", uz: "noto‘g‘ri ish qilgan bo‘lishi mumkin bo‘lgan odam; gumondor" }, tr: { ru: "подозреваемый", uz: "gumondor" }, ex: "There were three suspects: the teacher, the secretary and the caretaker.", exTr: { ru: "Было трое подозреваемых: учитель, секретарь и завхоз.", uz: "Uchta gumondor bor edi: o‘qituvchi, kotiba va xo‘jalik mudiri." } },
+          { w: "motive", ipa: "/ˈməʊ.tɪv/", pos: "noun", def: { en: "the reason why someone does something, especially something bad", ru: "причина, по которой кто-то что-то делает (особенно плохое); мотив", uz: "kimdir biror narsani (ayniqsa yomon ishni) qilish sababi; motiv" }, tr: { ru: "мотив", uz: "motiv, sabab" }, ex: "Javlon had a motive: he was afraid of failing again.", exTr: { ru: "У Джавлона был мотив: он боялся снова провалиться.", uz: "Javlonning motivi bor edi: u yana yiqilishdan qo‘rqardi." } },
+          { w: "alibi", ipa: "/ˈæl.ɪ.baɪ/", pos: "noun", def: { en: "proof that you were in another place when something happened", ru: "доказательство того, что вы были в другом месте, когда что-то произошло; алиби", uz: "biror narsa sodir bo‘lganda boshqa joyda bo‘lganingizning isboti; alibi" }, tr: { ru: "алиби", uz: "alibi" }, ex: "His alibi was strong: fifty people saw him at the wedding.", exTr: { ru: "У него было надёжное алиби: пятьдесят человек видели его на свадьбе.", uz: "Uning alibisi kuchli edi: ellik kishi uni to‘yda ko‘rgan." } },
+          { w: "missing", ipa: "/ˈmɪs.ɪŋ/", pos: "adjective", def: { en: "not in the usual place; lost", ru: "отсутствующий на своём месте; пропавший", uz: "odatdagi joyida yo‘q; yo‘qolgan" }, tr: { ru: "пропавший", uz: "yo‘qolgan" }, ex: "Two pages are missing from this book.", exTr: { ru: "В этой книге не хватает двух страниц.", uz: "Bu kitobdan ikki bet yo‘q." } },
+          { w: "staffroom", ipa: "/ˈstɑːf.ruːm/", pos: "noun", def: { en: "a room in a school where teachers work and rest", ru: "комната в школе, где учителя работают и отдыхают; учительская", uz: "maktabda o‘qituvchilar ishlaydigan va dam oladigan xona; o‘qituvchilar xonasi" }, tr: { ru: "учительская", uz: "o‘qituvchilar xonasi" }, ex: "Students aren't allowed to go into the staffroom.", exTr: { ru: "Ученикам нельзя заходить в учительскую.", uz: "O‘quvchilarga o‘qituvchilar xonasiga kirish mumkin emas." } },
+          { w: "caretaker", ipa: "/ˈkeə.teɪ.kə/", pos: "noun", def: { en: "a person whose job is to look after a building and repair things", ru: "человек, который следит за зданием и ремонтирует вещи; завхоз, смотритель", uz: "binoga qarash va narsalarni tuzatish bilan shug‘ullanadigan odam; xo‘jalik mudiri" }, tr: { ru: "завхоз, смотритель", uz: "xo‘jalik mudiri" }, ex: "The caretaker opens the school at seven every morning.", exTr: { ru: "Завхоз открывает школу каждое утро в семь.", uz: "Xo‘jalik mudiri har kuni ertalab soat yettida maktabni ochadi." } },
+          { w: "envelope", ipa: "/ˈen.və.ləʊp/", pos: "noun", def: { en: "a paper cover for a letter or documents", ru: "бумажная обёртка для письма или документов; конверт", uz: "xat yoki hujjatlar uchun qog‘oz g‘ilof; konvert" }, tr: { ru: "конверт", uz: "konvert" }, ex: "The papers were in a brown envelope.", exTr: { ru: "Работы лежали в коричневом конверте.", uz: "Varaqalar jigarrang konvertda edi." } },
+          { w: "freeze", ipa: "/friːz/", pos: "verb", def: { en: "to suddenly stop moving because you are shocked or afraid (froze, frozen)", ru: "внезапно замереть от шока или страха (froze, frozen); застыть", uz: "hayrat yoki qo‘rquvdan to‘satdan qotib qolmoq (froze, frozen)" }, tr: { ru: "застыть", uz: "qotib qolmoq" }, ex: "When she saw the empty cupboard, she froze.", exTr: { ru: "Увидев пустой шкаф, она застыла.", uz: "Bo‘sh shkafni ko‘rib, u qotib qoldi." } },
+          { w: "solve", ipa: "/sɒlv/", pos: "verb", def: { en: "to find the answer to a problem or a mystery", ru: "найти ответ на задачу или загадку; раскрыть, решить", uz: "muammo yoki jumboqqa javob topmoq; yechmoq, ochmoq" }, tr: { ru: "раскрыть, решить", uz: "yechmoq, ochmoq" }, ex: "Mrs Karimova solved the mystery in twenty minutes.", exTr: { ru: "Госпожа Каримова раскрыла загадку за двадцать минут.", uz: "Karimova opa jumboqni yigirma daqiqada yechdi." } },
+          { w: "trainers", ipa: "/ˈtreɪ.nəz/", pos: "noun", def: { en: "sports shoes", ru: "спортивная обувь; кроссовки", uz: "sport poyabzali; krossovka" }, tr: { ru: "кроссовки", uz: "krossovka" }, ex: "He always wears white trainers.", exTr: { ru: "Он всегда носит белые кроссовки.", uz: "U doim oq krossovka kiyadi." } },
+        ],
+      },
+      {
+        t: "reading",
+        title: "The missing exam papers",
+        text: "At eight o'clock on Monday morning, Mrs Karimova, the head teacher of a school in Samarkand, opened the cupboard in the staffroom and froze. The envelope with the English exam papers was missing. The exam was at ten.\n\nOn Friday evening, Mr Rakhimov, the English teacher, had locked sixty papers in the cupboard. The lock wasn't broken, so the thief must have a key. Only three people had one: Mr Rakhimov, Zarina the secretary and Bobur the caretaker.\n\n\"It can't be Mr Rakhimov,\" said Zarina. \"He was at his sister's wedding in Bukhara all weekend. He posted photos every hour!\"\n\nZarina herself had flu and said she stayed at home all weekend. She was still coughing. Bobur said he came in on Saturday morning to paint a window frame in the gym, but he never went upstairs.\n\nMrs Karimova walked slowly round the staffroom. On the floor near the cupboard she noticed something: a small white mark in the shape of a shoe. She touched it. The paint was dry, but it looked new.\n\n\"Bobur,\" she said quietly, \"what colour did you paint the window frame?\"\n\n\"White,\" he answered. Then his face went red. \"But I wasn't alone. Javlon from Year 11 was helping me. He said he needed a book from the staffroom, so I gave him my keys for five minutes.\"\n\nThey found Javlon outside his classroom. There was white paint on his trainers. \"I only wanted to see the questions,\" he said, looking at the floor. \"I failed English last year, and my parents were so angry.\" He opened his bag. The envelope was inside. It was still closed.\n\nThe exam started an hour late, with new papers. Bobur had to give his keys back, and Javlon had to take the exam the next summer.",
+        tr: {
+          ru: "В восемь часов утра в понедельник госпожа Каримова, директор одной из школ Самарканда, открыла шкаф в учительской и застыла. Конверта с экзаменационными работами по английскому не было. Экзамен начинался в десять.\n\nВ пятницу вечером учитель английского господин Рахимов запер в шкафу шестьдесят экземпляров. Замок не был сломан, значит, у вора, должно быть, есть ключ. Ключ был только у троих: у господина Рахимова, у секретаря Зарины и у завхоза Бобура.\n\n«Это не может быть господин Рахимов, — сказала Зарина. — Он все выходные был на свадьбе сестры в Бухаре. Он каждый час выкладывал фотографии!»\n\nСама Зарина болела гриппом и сказала, что все выходные провела дома. Она всё ещё кашляла. Бобур сказал, что приходил в субботу утром покрасить оконную раму в спортзале, но наверх не поднимался.\n\nГоспожа Каримова медленно обошла учительскую. На полу у шкафа она кое-что заметила: маленький белый след в форме подошвы. Она дотронулась до него. Краска высохла, но выглядела свежей.\n\n«Бобур, — тихо сказала она, — в какой цвет вы покрасили оконную раму?»\n\n«В белый», — ответил он. Потом он покраснел. «Но я был не один. Мне помогал Джавлон из одиннадцатого класса. Он сказал, что ему нужна книга из учительской, и я дал ему ключи на пять минут».\n\nДжавлона нашли у его класса. На его кроссовках была белая краска. «Я только хотел посмотреть вопросы, — сказал он, глядя в пол. — В прошлом году я провалил английский, и родители так сердились». Он открыл сумку. Конверт был внутри. Он всё ещё был запечатан.\n\nЭкзамен начался на час позже, с новыми заданиями. Бобуру пришлось вернуть ключи, а Джавлону — сдавать экзамен следующим летом.",
+          uz: "Dushanba kuni ertalab soat sakkizda Samarqanddagi maktablardan birining direktori Karimova opa o‘qituvchilar xonasidagi shkafni ochdi-yu, qotib qoldi. Ingliz tili imtihon varaqalari solingan konvert yo‘q edi. Imtihon soat o‘nda edi.\n\nJuma kuni kechqurun ingliz tili o‘qituvchisi Rahimov domla oltmishta varaqani shkafga qulflab qo‘ygan edi. Qulf buzilmagan, demak, o‘g‘rida kalit bo‘lsa kerak. Kalit faqat uch kishida bor edi: Rahimov domlada, kotiba Zarinada va xo‘jalik mudiri Boburda.\n\n«Bu Rahimov domla bo‘lishi mumkin emas, — dedi Zarina. — U butun dam olish kunlari Buxoroda singlisining to‘yida edi. Har soatda surat joylab turdi!»\n\nZarinaning o‘zi gripp bo‘lgan va dam olish kunlari uyda bo‘lganini aytdi. U hali ham yo‘talayotgan edi. Bobur shanba kuni ertalab sport zalidagi deraza romini bo‘yash uchun kelganini, lekin yuqori qavatga umuman chiqmaganini aytdi.\n\nKarimova opa o‘qituvchilar xonasini sekin aylanib chiqdi. Shkaf yonidagi polda u bir narsani payqadi: poyabzal shaklidagi kichkina oq iz. U unga qo‘l tekkizdi. Bo‘yoq qurigan edi, lekin yangiga o‘xshardi.\n\n«Bobur, — dedi u sekin, — deraza romini qanday rangga bo‘yadingiz?»\n\n«Oq rangga», — deb javob berdi u. Keyin yuzi qizarib ketdi. «Lekin men yolg‘iz emasdim. 11-sinfdan Javlon menga yordam berayotgan edi. U o‘qituvchilar xonasidan kitob kerakligini aytdi, men unga besh daqiqaga kalitlarimni berdim».\n\nJavlonni sinfxonasi oldida topishdi. Uning krossovkasida oq bo‘yoq bor edi. «Men faqat savollarni ko‘rmoqchi edim, — dedi u polga qarab. — O‘tgan yili ingliz tilidan yiqildim, ota-onam juda jahli chiqqan edi». U sumkasini ochdi. Konvert ichida edi. U hali ham yopiq edi.\n\nImtihon yangi varaqalar bilan bir soat kech boshlandi. Bobur kalitlarini qaytarib berishiga, Javlon esa imtihonni keyingi yozda topshirishiga to‘g‘ri keldi.",
+        },
+        note: {
+          en: "Notice how the writer hides the most important clue (the white mark) in the middle of the story, and how Bobur's answer about the colour solves the mystery.",
+          ru: "Обратите внимание: автор прячет самую важную улику (белый след) в середине рассказа, а ответ Бобура о цвете краски раскрывает загадку.",
+          uz: "E’tibor bering: muallif eng muhim dalilni (oq izni) hikoya o‘rtasiga yashirgan, Boburning rang haqidagi javobi esa jumboqni yechadi.",
+        },
+      },
+      {
+        t: "mistakes",
+        items: [
+          {
+            wrong: "It mustn't be Mr Rakhimov. He was in Bukhara.", right: "It can't be Mr Rakhimov. He was in Bukhara.",
+            why: { en: "For \"I'm sure it isn't true\", use can't. mustn't means \"not allowed\".", ru: "Для «я уверен, что это не так» используйте can't. mustn't значит «нельзя».", uz: "«Bunday emasligiga ishonchim komil» uchun can't ishlating. mustn't «mumkin emas, taqiqlangan» degani." },
+          },
+          {
+            wrong: "The papers missed on Monday morning.", right: "The papers were missing on Monday morning.",
+            why: { en: "Lost things are missing (be + missing). The verb miss means \"not catch\" (miss a bus) or \"feel sad without someone\".", ru: "Пропавшие вещи — missing (be + missing). Глагол miss значит «не успеть» (miss a bus) или «скучать».", uz: "Yo‘qolgan narsalar haqida missing (be + missing) deyiladi. miss fe’li «ulgurmay qolmoq» (miss a bus) yoki «sog‘inmoq» degani." },
+          },
+          {
+            wrong: "Javlon must be the thief — he failed English last year.", right: "Javlon might be the thief — he failed English last year.",
+            why: { en: "A motive is not proof. With only a reason, say might. Say must only when the evidence is strong (the paint on his shoes).", ru: "Мотив — не доказательство. Если есть только причина, говорите might. must — только при сильных уликах (краска на обуви).", uz: "Motiv isbot emas. Faqat sabab bo‘lsa, might deng. must ni faqat dalil kuchli bo‘lganda ishlating (krossovkasidagi bo‘yoq)." },
+          },
+          {
+            wrong: "The exam started with one hour late.", right: "The exam started an hour late.",
+            why: { en: "Say an hour late / ten minutes late, with no preposition. Don't translate «с опозданием» / «kechikib» word for word.", ru: "Говорите an hour late / ten minutes late без предлога. Не переводите «с опозданием на час» дословно.", uz: "an hour late / ten minutes late deng, predlogsiz. «bir soat kechikib» ni so‘zma-so‘z tarjima qilmang." },
+          },
+          {
+            wrong: "His face became red because he was shy of the mistake.", right: "His face went red because he was embarrassed about the mistake.",
+            why: { en: "We usually say go red (went red) for a face. shy is a personality; for a feeling after a mistake, use embarrassed.", ru: "О лице обычно говорят go red (went red). shy — черта характера; для чувства после ошибки используйте embarrassed.", uz: "Yuz haqida odatda go red (went red) deyiladi. shy — xarakter xususiyati; xatodan keyingi his uchun embarrassed ishlating." },
+          },
+        ],
+      },
+      {
+        t: "ex", ex: {
+          id: "b1-mystery-read-e1", kind: "mc",
+          instr: { en: "Read the story. Choose the correct answer.", ru: "Прочитайте рассказ. Выберите правильный ответ.", uz: "Hikoyani o‘qing. To‘g‘ri javobni tanlang." },
+          prompt: "What was missing from the cupboard?",
+          options: ["An envelope with exam papers", "Mr Rakhimov's keys", "A book from the library", "White paint"], answer: 0,
+          hint: { en: "Look at the first paragraph.", ru: "Посмотрите на первый абзац.", uz: "Birinchi xatboshiga qarang." },
+          why: { en: "The envelope with the English exam papers was missing.", ru: "Пропал конверт с экзаменационными работами по английскому.", uz: "Ingliz tili imtihon varaqalari solingan konvert yo‘qolgan edi." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "b1-mystery-read-e2", kind: "mc",
+          instr: { en: "Read the story. Choose the correct answer.", ru: "Прочитайте рассказ. Выберите правильный ответ.", uz: "Hikoyani o‘qing. To‘g‘ri javobni tanlang." },
+          prompt: "Why did Mrs Karimova think the thief had a key?",
+          options: ["The lock wasn't broken.", "Zarina told her.", "The keys were on the table.", "Bobur said so."], answer: 0,
+          hint: { en: "What did the lock look like?", ru: "Как выглядел замок?", uz: "Qulf qanday holatda edi?" },
+          why: { en: "The lock wasn't broken, so the thief must have a key.", ru: "Замок не был сломан, значит, у вора, должно быть, есть ключ.", uz: "Qulf buzilmagan edi, demak, o‘g‘rida kalit bo‘lsa kerak." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "b1-mystery-read-e3", kind: "mc",
+          instr: { en: "Read the story. Choose the correct answer.", ru: "Прочитайте рассказ. Выберите правильный ответ.", uz: "Hikoyani o‘qing. To‘g‘ri javobni tanlang." },
+          prompt: "Why can't Mr Rakhimov be the thief?",
+          options: ["He has an alibi: he was at a wedding in Bukhara.", "He didn't have a key.", "He was ill with flu.", "He was painting the gym."], answer: 0,
+          wrong: { 1: { en: "He did have a key: he locked the papers in the cupboard.", ru: "Ключ у него был: он сам запер работы в шкафу.", uz: "Unda kalit bor edi: varaqalarni shkafga o‘zi qulflagan." } },
+          hint: { en: "Where was he at the weekend?", ru: "Где он был в выходные?", uz: "U dam olish kunlari qayerda edi?" },
+          why: { en: "He was at his sister's wedding in Bukhara and posted photos every hour. That is his alibi.", ru: "Он был на свадьбе сестры в Бухаре и каждый час выкладывал фото. Это его алиби.", uz: "U Buxoroda singlisining to‘yida edi va har soatda surat joylagan. Bu uning alibisi." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "b1-mystery-read-e4", kind: "multi",
+          instr: { en: "Choose all the sentences that are true according to the story.", ru: "Выберите все предложения, которые верны по рассказу.", uz: "Hikoyaga ko‘ra to‘g‘ri bo‘lgan barcha gaplarni tanlang." },
+          prompt: "Which are true?",
+          options: ["Zarina was ill at the weekend.", "Bobur went into the staffroom on Saturday.", "Javlon had white paint on his trainers.", "Javlon read the exam questions.", "The exam started at ten o'clock."], answer: [0, 2],
+          hint: { en: "Check each sentence in the text. Be careful with the envelope and the time.", ru: "Проверьте каждое предложение по тексту. Будьте внимательны с конвертом и временем.", uz: "Har bir gapni matndan tekshiring. Konvert va vaqtga ehtiyot bo‘ling." },
+          why: { en: "Zarina had flu, and Javlon had white paint on his trainers. Bobur never went upstairs, the envelope was still closed, and the exam started an hour late.", ru: "Зарина болела гриппом, а у Джавлона была белая краска на кроссовках. Бобур наверх не поднимался, конверт был запечатан, а экзамен начался на час позже.", uz: "Zarina gripp bo‘lgan, Javlonning krossovkasida esa oq bo‘yoq bor edi. Bobur yuqoriga chiqmagan, konvert yopiq edi, imtihon esa bir soat kech boshlangan." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "b1-mystery-read-e5", kind: "mc",
+          instr: { en: "Read between the lines. Choose the best answer.", ru: "Прочитайте между строк. Выберите лучший ответ.", uz: "Satrlar orasini o‘qing. Eng yaxshi javobni tanlang." },
+          prompt: "Why did Bobur's face go red?",
+          options: ["He understood that giving his keys to a student was a big mistake.", "He was angry with Mrs Karimova.", "He was hot after painting.", "He had stolen the papers himself."], answer: 0,
+          hint: { en: "What did he say right after his face went red?", ru: "Что он сказал сразу после того, как покраснел?", uz: "Yuzi qizargandan keyin darhol nima dedi?" },
+          why: { en: "Right after, he admits he gave his keys to Javlon. He must feel embarrassed because he broke the rules.", ru: "Сразу после этого он признаётся, что дал ключи Джавлону. Должно быть, ему стыдно, ведь он нарушил правила.", uz: "Shundan keyin darhol u kalitlarini Javlonga berganini tan oladi. U qoidani buzgani uchun uyalayotgan bo‘lsa kerak." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "b1-mystery-read-e6", kind: "mc",
+          instr: { en: "Read between the lines. Choose the best answer.", ru: "Прочитайте между строк. Выберите лучший ответ.", uz: "Satrlar orasini o‘qing. Eng yaxshi javobni tanlang." },
+          prompt: "How do we know that Javlon didn't see the questions?",
+          options: ["The envelope was still closed.", "He said he didn't.", "Bobur was with him all the time.", "The questions were in Bukhara."], answer: 0,
+          wrong: { 1: { en: "He said he wanted to see them, not that he didn't. The evidence is the envelope.", ru: "Он сказал, что хотел их увидеть, а не что не видел. Доказательство — конверт.", uz: "U ularni ko‘rmoqchi bo‘lganini aytdi, ko‘rmaganini emas. Dalil — konvert." } },
+          hint: { en: "Look at the envelope in his bag.", ru: "Посмотрите на конверт в его сумке.", uz: "Sumkasidagi konvertga qarang." },
+          why: { en: "The envelope was still closed. That means he didn't read the questions.", ru: "Конверт был всё ещё запечатан. Значит, он не читал вопросы.", uz: "Konvert hali ham yopiq edi. Demak, u savollarni o‘qiy olmagan." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "b1-mystery-read-e7", kind: "match",
+          instr: { en: "Match each person with the correct information.", ru: "Соедините каждого человека с правильной информацией.", uz: "Har bir odamni to‘g‘ri ma’lumot bilan moslang." },
+          pairs: [
+            { en: "Mrs Karimova", m: { en: "the head teacher who solved the mystery", ru: "директор, которая раскрыла загадку", uz: "jumboqni yechgan direktor" } },
+            { en: "Mr Rakhimov", m: { en: "was at a wedding all weekend", ru: "все выходные был на свадьбе", uz: "butun dam olish kunlari to‘yda bo‘lgan" } },
+            { en: "Zarina", m: { en: "had flu and stayed at home", ru: "болела гриппом и сидела дома", uz: "gripp bo‘lib, uyda qolgan" } },
+            { en: "Bobur", m: { en: "painted a window frame and lent his keys", ru: "красил оконную раму и одолжил ключи", uz: "deraza romini bo‘yagan va kalitlarini bergan" } },
+            { en: "Javlon", m: { en: "took the envelope from the cupboard", ru: "взял конверт из шкафа", uz: "konvertni shkafdan olgan" } },
+          ],
+          hint: { en: "Find each name in the story.", ru: "Найдите каждое имя в рассказе.", uz: "Har bir ismni hikoyadan toping." },
+          why: { en: "Each person has one role: the detective, the alibi, the sick secretary, the caretaker who lent his keys, and the student who took the papers.", ru: "У каждого своя роль: сыщик, человек с алиби, больная секретарь, завхоз, одолживший ключи, и ученик, взявший работы.", uz: "Har birining o‘z roli bor: tergovchi, alibisi bor odam, kasal kotiba, kalitlarini bergan xo‘jalik mudiri va varaqalarni olgan o‘quvchi." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "b1-mystery-read-e8", kind: "fill",
+          instr: { en: "Complete with must, might or can't.", ru: "Дополните словом must, might или can't.", uz: "must, might yoki can't bilan to‘ldiring." },
+          prompt: "Zarina was at home with flu all weekend, so she ___ be the thief.",
+          answer: ["can't", "cannot", "couldn't", "could not"],
+          tr: { ru: "Зарина все выходные болела дома, так что она не может быть вором.", uz: "Zarina butun dam olish kunlari gripp bilan uyda edi, shuning uchun u o‘g‘ri bo‘lishi mumkin emas." },
+          hint: { en: "You are sure it isn't true.", ru: "Вы уверены, что это не так.", uz: "Bunday emasligiga ishonchingiz komil." },
+          why: { en: "Negative deduction = can't: she can't be the thief.", ru: "Отрицательный вывод = can't: she can't be the thief.", uz: "Inkor xulosa = can't: she can't be the thief." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "b1-mystery-read-e9", kind: "fill",
+          instr: { en: "Complete with one word from the vocabulary.", ru: "Дополните одним словом из словаря урока.", uz: "Dars lug‘atidan bitta so‘z bilan to‘ldiring." },
+          prompt: "Mr Rakhimov has an ___: lots of people saw him at the wedding in Bukhara.",
+          answer: ["alibi"],
+          tr: { ru: "У господина Рахимова есть алиби: много людей видели его на свадьбе в Бухаре.", uz: "Rahimov domlaning alibisi bor: ko‘p odamlar uni Buxorodagi to‘yda ko‘rgan." },
+          hint: { en: "Proof that you were in another place.", ru: "Доказательство, что вы были в другом месте.", uz: "Boshqa joyda bo‘lganingizning isboti." },
+          why: { en: "an alibi = proof that you were somewhere else when the crime happened.", ru: "alibi = доказательство, что вы были в другом месте во время преступления.", uz: "alibi = jinoyat sodir bo‘lganda boshqa joyda bo‘lganingizning isboti." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "b1-mystery-read-e10", kind: "fill",
+          instr: { en: "Complete with one word from the vocabulary.", ru: "Дополните одним словом из словаря урока.", uz: "Dars lug‘atidan bitta so‘z bilan to‘ldiring." },
+          prompt: "The white mark on the floor was the most important ___.",
+          answer: ["clue"],
+          tr: { ru: "Белый след на полу был самой важной уликой.", uz: "Poldagi oq iz eng muhim dalil edi." },
+          hint: { en: "A small piece of information that helps you find the answer.", ru: "Небольшая деталь, которая помогает найти ответ.", uz: "Javob topishga yordam beradigan kichik ma’lumot." },
+          why: { en: "a clue = a detail that helps you solve a mystery.", ru: "clue = деталь, которая помогает раскрыть загадку.", uz: "clue = jumboqni yechishga yordam beradigan tafsilot." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "b1-mystery-read-e11", kind: "fill",
+          instr: { en: "Complete with one word from the vocabulary.", ru: "Дополните одним словом из словаря урока.", uz: "Dars lug‘atidan bitta so‘z bilan to‘ldiring." },
+          prompt: "Javlon had a ___: he failed English last year and was afraid of failing again.",
+          answer: ["motive"],
+          tr: { ru: "У Джавлона был мотив: в прошлом году он провалил английский и боялся провалиться снова.", uz: "Javlonning motivi bor edi: o‘tgan yili ingliz tilidan yiqilgan va yana yiqilishdan qo‘rqardi." },
+          hint: { en: "The reason why someone does something bad.", ru: "Причина, по которой кто-то делает что-то плохое.", uz: "Kimdir yomon ish qilishining sababi." },
+          why: { en: "a motive = a reason for doing something, especially a crime.", ru: "motive = причина поступка, особенно преступления.", uz: "motive = biror ishning, ayniqsa jinoyatning sababi." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "b1-mystery-read-e12", kind: "order", instr: ORDER_Q,
+          words: ["Who", "do", "you", "think", "took", "the", "papers?"],
+          tr: { ru: "Как ты думаешь, кто взял работы?", uz: "Sizningcha, varaqalarni kim olgan?" },
+          hint: { en: "Who + do you think + verb…?", ru: "Who + do you think + глагол…?", uz: "Who + do you think + fe’l…?" },
+          why: { en: "Who is the subject of took, so there is no extra did: Who do you think took the papers?", ru: "Who — подлежащее для took, поэтому лишнего did нет: Who do you think took the papers?", uz: "Who — took ning egasi, shuning uchun ortiqcha did yo‘q: Who do you think took the papers?" },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "b1-mystery-read-e13", kind: "order", instr: ORDER,
+          words: ["Bobur", "gave", "his", "keys", "to", "a", "student."],
+          tr: { ru: "Бобур отдал свои ключи ученику.", uz: "Bobur kalitlarini o‘quvchiga berdi." },
+          hint: { en: "Subject + gave + thing + to + person.", ru: "Подлежащее + gave + что + to + кому.", uz: "Ega + gave + narsa + to + shaxs." },
+          why: { en: "give something to someone: Bobur gave his keys to a student.", ru: "give something to someone: Bobur gave his keys to a student.", uz: "give something to someone: Bobur gave his keys to a student." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "b1-mystery-read-e14", kind: "fix", instr: FIX,
+          sentence: "It mustn't be Zarina, because she was ill at home.", at: 1, answer: ["can't", "cannot", "couldn't"],
+          hint: { en: "Deduction, not a rule.", ru: "Вывод, а не правило.", uz: "Xulosa, qoida emas." },
+          why: { en: "Negative deduction = can't: It can't be Zarina.", ru: "Отрицательный вывод = can't: It can't be Zarina.", uz: "Inkor xulosa = can't: It can't be Zarina." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "b1-mystery-read-e15", kind: "fix", instr: FIX,
+          sentence: "The exam papers were missed on Monday morning.", at: 4, answer: ["missing"],
+          hint: { en: "Lost things are…", ru: "Пропавшие вещи — это…", uz: "Yo‘qolgan narsalar…" },
+          why: { en: "be missing = lost, not in its place: The exam papers were missing.", ru: "be missing = пропасть, отсутствовать: The exam papers were missing.", uz: "be missing = yo‘qolgan, joyida yo‘q: The exam papers were missing." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "b1-mystery-read-e16", kind: "listen", instr: LISTEN,
+          say: "Zarina was in bed with flu all weekend, so she can't be the thief.",
+          prompt: "What does the speaker think about Zarina?",
+          options: ["She is certainly not the thief.", "She might be the thief.", "She is definitely the thief."], answer: 0,
+          hint: { en: "Listen for the modal verb.", ru: "Слушайте модальный глагол.", uz: "Modal fe’lga quloq soling." },
+          why: { en: "can't be = the speaker is sure it isn't true.", ru: "can't be = говорящий уверен, что это не так.", uz: "can't be = gapiruvchi bunday emasligiga ishonadi." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "b1-mystery-read-e17", kind: "listen", instr: LISTEN,
+          say: "The mark on the floor must be from someone's shoe. It's the same white paint as in the gym.",
+          prompt: "Where did the paint on the floor come from?",
+          options: ["The gym", "The staffroom cupboard", "Javlon's classroom"], answer: 0,
+          hint: { en: "the same white paint as in the…", ru: "the same white paint as in the…", uz: "the same white paint as in the…" },
+          why: { en: "It's the same white paint as in the gym, where Bobur and Javlon were painting.", ru: "Это та же белая краска, что и в спортзале, где красили Бобур и Джавлон.", uz: "Bu Bobur va Javlon bo‘yagan sport zalidagi oq bo‘yoqning aynan o‘zi." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "b1-mystery-read-e18", kind: "dict", instr: DICT,
+          say: "There was white paint on his trainers.",
+          answer: ["There was white paint on his trainers."],
+          hint: { en: "Seven words. trainers = sports shoes.", ru: "Семь слов. trainers = кроссовки.", uz: "Yetti so‘z. trainers = krossovka." },
+          why: { en: "This is the clue that proves Javlon was in the staffroom.", ru: "Это улика, которая доказывает, что Джавлон был в учительской.", uz: "Bu Javlonning o‘qituvchilar xonasida bo‘lganini isbotlaydigan dalil." },
+        },
+      },
+      {
+        t: "speak", mode: "shadow",
+        prompt: {
+          en: "Listen and repeat these sentences about the mystery. Then cover them and explain the solution to a friend in your own words.",
+          ru: "Послушайте и повторите эти предложения о загадке. Затем закройте их и объясните разгадку другу своими словами.",
+          uz: "Jumboq haqidagi bu gaplarni tinglang va takrorlang. Keyin ularni yopib, yechimni do‘stingizga o‘z so‘zlaringiz bilan tushuntiring.",
+        },
+        lines: [
+          { voice: "f", text: "The lock wasn't broken, so the thief must have a key.", tr: { ru: "Замок не был сломан, значит, у вора, должно быть, есть ключ.", uz: "Qulf buzilmagan, demak, o‘g‘rida kalit bo‘lsa kerak." } },
+          { voice: "m", text: "It can't be Mr Rakhimov. He was in Bukhara all weekend.", tr: { ru: "Это не может быть господин Рахимов. Он все выходные был в Бухаре.", uz: "Bu Rahimov domla bo‘lishi mumkin emas. U butun dam olish kunlari Buxoroda edi." } },
+          { voice: "f2", text: "Javlon failed English last year, so he might want to see the questions.", tr: { ru: "Джавлон в прошлом году провалил английский, так что он, возможно, хотел увидеть вопросы.", uz: "Javlon o‘tgan yili ingliz tilidan yiqilgan, shuning uchun savollarni ko‘rmoqchi bo‘lgan bo‘lishi mumkin." } },
+          { voice: "m2", text: "The white paint on his trainers shows that he was in the staffroom.", tr: { ru: "Белая краска на его кроссовках показывает, что он был в учительской.", uz: "Krossovkasidagi oq bo‘yoq uning o‘qituvchilar xonasida bo‘lganini ko‘rsatadi." } },
+          { voice: "f", text: "The envelope was still closed. That means he didn't see the questions.", tr: { ru: "Конверт был запечатан. Значит, он не видел вопросов.", uz: "Konvert hali ham yopiq edi. Demak, u savollarni ko‘rmagan." } },
+        ],
+      },
+      {
+        t: "write", min: 120,
+        prompt: {
+          en: "Write a short news report for the school website about the missing exam papers (at least 120 words). Say what happened, how Mrs Karimova solved the mystery and what happened next. In the last sentences, give your opinion: was the punishment for Bobur and Javlon fair?",
+          ru: "Напишите короткую новость для школьного сайта о пропавших экзаменационных работах (не меньше 120 слов). Расскажите, что случилось, как госпожа Каримова раскрыла загадку и что было потом. В последних предложениях выскажите своё мнение: было ли наказание для Бобура и Джавлона справедливым?",
+          uz: "Maktab sayti uchun yo‘qolgan imtihon varaqalari haqida qisqa yangilik yozing (kamida 120 so‘z). Nima bo‘lganini, Karimova opa jumboqni qanday yechganini va keyin nima bo‘lganini ayting. Oxirgi gaplarda fikringizni bildiring: Bobur va Javlonga berilgan jazo adolatli bo‘ldimi?",
+        },
+        tips: [
+          { en: "Use past tenses for the story: had locked, found, noticed, had to.", ru: "Для рассказа используйте прошедшие времена: had locked, found, noticed, had to.", uz: "Hikoya uchun o‘tgan zamonlarni ishlating: had locked, found, noticed, had to." },
+          { en: "Explain the clues: The lock wasn't broken, so… / The paint showed that…", ru: "Объясните улики: The lock wasn't broken, so… / The paint showed that…", uz: "Dalillarni tushuntiring: The lock wasn't broken, so… / The paint showed that…" },
+          { en: "Give your opinion at the end: In my opinion, … because …", ru: "В конце выскажите мнение: In my opinion, … because …", uz: "Oxirida fikringizni bildiring: In my opinion, … because …" },
+        ],
+        model: "Last Monday our English exam started an hour late because the exam papers were missing. On Friday Mr Rakhimov had locked them in the staffroom cupboard, but on Monday morning the envelope wasn't there. The lock wasn't broken, so the head teacher, Mrs Karimova, decided that the thief must have a key. Mr Rakhimov had an alibi, and Zarina was ill at home. Then Mrs Karimova noticed a white mark on the floor. It was the same paint as in the gym, where Bobur and a student, Javlon, had worked on Saturday. Javlon had borrowed Bobur's keys and taken the envelope, but he didn't open it. In my opinion, the punishment was fair. Javlon has to take the exam next year, but he can still pass it if he studies hard.",
+        modelTr: {
+          ru: "В прошлый понедельник наш экзамен по английскому начался на час позже, потому что пропали экзаменационные работы. В пятницу господин Рахимов запер их в шкафу в учительской, но в понедельник утром конверта там не было. Замок не был сломан, поэтому директор, госпожа Каримова, решила, что у вора, должно быть, есть ключ. У господина Рахимова было алиби, а Зарина болела дома. Потом госпожа Каримова заметила на полу белый след. Это была та же краска, что и в спортзале, где в субботу работали Бобур и ученик Джавлон. Джавлон взял у Бобура ключи и забрал конверт, но не открыл его. По-моему, наказание было справедливым. Джавлону придётся сдавать экзамен в следующем году, но он всё ещё может его сдать, если будет усердно заниматься.",
+          uz: "O‘tgan dushanba kuni ingliz tili imtihonimiz bir soat kech boshlandi, chunki imtihon varaqalari yo‘qolib qolgan edi. Juma kuni Rahimov domla ularni o‘qituvchilar xonasidagi shkafga qulflab qo‘ygan edi, lekin dushanba ertalab konvert u yerda yo‘q edi. Qulf buzilmagan edi, shuning uchun direktor Karimova opa o‘g‘rida kalit bo‘lsa kerak, degan qarorga keldi. Rahimov domlaning alibisi bor edi, Zarina esa uyda kasal edi. Keyin Karimova opa polda oq izni payqadi. Bu shanba kuni Bobur va o‘quvchi Javlon ishlagan sport zalidagi bo‘yoqning aynan o‘zi edi. Javlon Boburning kalitlarini olib, konvertni olgan, lekin uni ochmagan edi. Menimcha, jazo adolatli bo‘ldi. Javlon imtihonni keyingi yili topshirishi kerak, lekin agar astoydil o‘qisa, baribir uni topshira oladi.",
+        },
+      },
+    ],
+    quiz: [
+      {
+        id: "b1-mystery-read-q1", kind: "mc", instr: CHOOSE,
+        prompt: "Who took the envelope?",
+        options: ["Javlon", "Bobur", "Zarina", "Mr Rakhimov"], answer: 0,
+        hint: { en: "Whose bag was it in?", ru: "В чьей сумке он был?", uz: "U kimning sumkasida edi?" },
+        why: { en: "Javlon borrowed Bobur's keys and took the envelope. It was in his bag.", ru: "Джавлон взял ключи Бобура и забрал конверт. Он был в его сумке.", uz: "Javlon Boburning kalitlarini olib, konvertni olgan. U uning sumkasida edi." },
+      },
+      {
+        id: "b1-mystery-read-q2", kind: "mc", instr: CHOOSE,
+        prompt: "Which clue led Mrs Karimova to the solution?",
+        options: ["A white mark on the floor", "A cold cup of tea", "A broken lock", "A photo from the wedding"], answer: 0,
+        hint: { en: "What did she notice near the cupboard?", ru: "Что она заметила у шкафа?", uz: "U shkaf yonida nimani payqadi?" },
+        why: { en: "The white mark in the shape of a shoe connected the staffroom with the paint in the gym.", ru: "Белый след в форме подошвы связал учительскую с краской в спортзале.", uz: "Poyabzal shaklidagi oq iz o‘qituvchilar xonasini sport zalidagi bo‘yoq bilan bog‘ladi." },
+      },
+      {
+        id: "b1-mystery-read-q3", kind: "fill",
+        instr: { en: "Complete with one word from the lesson.", ru: "Дополните одним словом из урока.", uz: "Darsdagi bitta so‘z bilan to‘ldiring." },
+        prompt: "There were three ___: Mr Rakhimov, Zarina and Bobur.",
+        answer: ["suspects"],
+        tr: { ru: "Было трое подозреваемых: господин Рахимов, Зарина и Бобур.", uz: "Uchta gumondor bor edi: Rahimov domla, Zarina va Bobur." },
+        hint: { en: "People who might have done it. Plural.", ru: "Люди, которые могли это сделать. Множественное число.", uz: "Buni qilgan bo‘lishi mumkin bo‘lgan odamlar. Ko‘plik." },
+        why: { en: "suspects = people who might be guilty.", ru: "suspects = люди, которые, возможно, виновны.", uz: "suspects = aybdor bo‘lishi mumkin bo‘lgan odamlar." },
+      },
+      {
+        id: "b1-mystery-read-q4", kind: "fix", instr: FIX,
+        sentence: "Mr Rakhimov has an alibi, so he must be the thief.", at: 7, answer: ["can't", "cannot", "couldn't"],
+        hint: { en: "An alibi proves he was somewhere else.", ru: "Алиби доказывает, что он был в другом месте.", uz: "Alibi uning boshqa joyda bo‘lganini isbotlaydi." },
+        why: { en: "With an alibi, he is surely not the thief: he can't be the thief.", ru: "Раз у него есть алиби, он точно не вор: he can't be the thief.", uz: "Alibisi bor ekan, u aniq o‘g‘ri emas: he can't be the thief." },
+      },
+      {
+        id: "b1-mystery-read-q5", kind: "mc", instr: CHOOSE,
+        prompt: "What can we infer about Javlon?",
+        options: ["He was afraid of failing English again.", "He wanted to sell the questions.", "He was Bobur's son.", "He was a very good English student."], answer: 0,
+        hint: { en: "What did he say about last year and his parents?", ru: "Что он сказал о прошлом годе и родителях?", uz: "U o‘tgan yil va ota-onasi haqida nima dedi?" },
+        why: { en: "He failed English last year and his parents were angry, so he must be afraid of failing again.", ru: "Он провалил английский в прошлом году, и родители сердились, так что он, должно быть, боялся провалиться снова.", uz: "U o‘tgan yili ingliz tilidan yiqilgan va ota-onasining jahli chiqqan, demak, u yana yiqilishdan qo‘rqqan bo‘lsa kerak." },
+      },
+    ],
+  },
+];
