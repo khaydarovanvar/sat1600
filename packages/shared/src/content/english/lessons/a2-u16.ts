@@ -785,5 +785,405 @@ export const LESSONS: ELesson[] = [
       },
     ],
   },
+  {
+    id: "a2-adverbs", level: "a2", unit: "a2-u16", title: "Adverbs of manner",
+    mins: 20, skills: ["grammar", "vocabulary", "listening"],
+    goal: {
+      en: "You will be able to say HOW people do things (slowly, carefully, well, hard), spell adverbs correctly and put them in the right place: She speaks English well.",
+      ru: "Вы научитесь говорить, КАК люди что-то делают (slowly, carefully, well, hard), правильно писать наречия и ставить их на нужное место: She speaks English well.",
+      uz: "Siz odamlar biror ishni QANDAY qilishini ayta olasiz (slowly, carefully, well, hard), ravishlarni to‘g‘ri yoza olasiz va ularni to‘g‘ri joyga qo‘ya olasiz: She speaks English well.",
+    },
+    blocks: [
+      {
+        t: "explain",
+        head: { en: "Adjective or adverb? careful → carefully", ru: "Прилагательное или наречие? careful → carefully", uz: "Sifat yoki ravish? careful → carefully" },
+        body: {
+          en: "An adjective describes a noun: a careful driver, a slow train. An adverb of manner describes a verb, it answers the question How?: He drives carefully. The train moves slowly. Most adverbs are adjective + -ly. Watch the spelling: a consonant + y becomes -ily (easy → easily), -le becomes -ly (gentle → gently), -ic becomes -ically (automatic → automatically), and -ful just adds -ly, so you write two l's (careful → carefully).",
+          ru: "Прилагательное описывает существительное: a careful driver (аккуратный водитель), a slow train (медленный поезд). Наречие образа действия описывает глагол и отвечает на вопрос «как?»: He drives carefully (он водит аккуратно). The train moves slowly. Большинство наречий = прилагательное + -ly. Следите за написанием: согласная + y → -ily (easy → easily), -le → -ly (gentle → gently), -ic → -ically (automatic → automatically), а к -ful просто добавляется -ly, поэтому пишется две l (careful → carefully).",
+          uz: "Sifat otni tasvirlaydi: a careful driver (ehtiyotkor haydovchi), a slow train (sekin poyezd). Holat ravishi fe’lni tasvirlaydi va “qanday?” savoliga javob beradi: He drives carefully (u ehtiyotkorlik bilan haydaydi). The train moves slowly. Ko‘pchilik ravishlar = sifat + -ly. Imloga e’tibor bering: undosh + y → -ily (easy → easily), -le → -ly (gentle → gently), -ic → -ically (automatic → automatically), -ful ga esa shunchaki -ly qo‘shiladi, shuning uchun ikkita l yoziladi (careful → carefully).",
+        },
+        rules: [
+          { en: "adjective + noun: a quick answer · verb + adverb: answer quickly.", ru: "прилагательное + существительное: a quick answer · глагол + наречие: answer quickly.", uz: "sifat + ot: a quick answer · fe’l + ravish: answer quickly." },
+          { en: "+ly: slow → slowly, bad → badly, quiet → quietly, careful → carefully.", ru: "+ly: slow → slowly, bad → badly, quiet → quietly, careful → carefully.", uz: "+ly: slow → slowly, bad → badly, quiet → quietly, careful → carefully." },
+          { en: "consonant + y → -ily: easy → easily, happy → happily, angry → angrily.", ru: "согласная + y → -ily: easy → easily, happy → happily, angry → angrily.", uz: "undosh + y → -ily: easy → easily, happy → happily, angry → angrily." },
+          { en: "-le → -ly: gentle → gently, terrible → terribly · -ic → -ically: automatic → automatically.", ru: "-le → -ly: gentle → gently, terrible → terribly · -ic → -ically: automatic → automatically.", uz: "-le → -ly: gentle → gently, terrible → terribly · -ic → -ically: automatic → automatically." },
+        ],
+        pattern: "adjective + -ly = adverb · easy → easily · gentle → gently · automatic → automatically",
+      },
+      {
+        t: "explain",
+        head: { en: "Irregular adverbs: well, hard, fast, late", ru: "Неправильные наречия: well, hard, fast, late", uz: "Noto‘g‘ri ravishlar: well, hard, fast, late" },
+        body: {
+          en: "Some adverbs are irregular. The adverb of good is well: She is a good singer → She sings well. Fast, hard, late and early do not change: He is a fast runner → He runs fast. There is no “fastly” or “goodly”. Be careful: hardly is a different word! It means almost not: I hardly slept = I slept very little. Also, some words that end in -ly are adjectives, not adverbs: friendly, lovely, lonely. You can't say “He smiled friendly”; say He smiled in a friendly way.",
+          ru: "Некоторые наречия неправильные. Наречие от good — well: She is a good singer (она хорошая певица) → She sings well (она хорошо поёт). Fast, hard, late и early не меняются: He is a fast runner → He runs fast. Слов «fastly» и «goodly» не существует. Осторожно: hardly — это другое слово! Оно значит «едва, почти не»: I hardly slept = я почти не спал. Также некоторые слова на -ly — прилагательные, а не наречия: friendly (дружелюбный), lovely, lonely. Нельзя сказать «He smiled friendly», нужно He smiled in a friendly way.",
+          uz: "Ba’zi ravishlar noto‘g‘ri yasaladi. good ning ravishi — well: She is a good singer (u yaxshi qo‘shiqchi) → She sings well (u yaxshi kuylaydi). Fast, hard, late va early o‘zgarmaydi: He is a fast runner → He runs fast. “fastly” yoki “goodly” degan so‘z yo‘q. Ehtiyot bo‘ling: hardly — boshqa so‘z! U “deyarli … emas” degani: I hardly slept = men deyarli uxlamadim. Yana: -ly bilan tugaydigan ba’zi so‘zlar ravish emas, sifat: friendly (do‘stona), lovely, lonely. “He smiled friendly” deb bo‘lmaydi, He smiled in a friendly way deyiladi.",
+        },
+        rules: [
+          { en: "good → well: You speak English well. (NOT good)", ru: "good → well: You speak English well. (НЕ good)", uz: "good → well: You speak English well. (good — XATO)" },
+          { en: "fast → fast · hard → hard · late → late · early → early (no -ly).", ru: "fast → fast · hard → hard · late → late · early → early (без -ly).", uz: "fast → fast · hard → hard · late → late · early → early (-ly siz)." },
+          { en: "hard = with a lot of effort · hardly = almost not: I work hard. / I hardly know him.", ru: "hard = усердно · hardly = почти не: I work hard. / I hardly know him.", uz: "hard = astoydil · hardly = deyarli … emas: I work hard. / I hardly know him." },
+        ],
+        pattern: "good → well · fast → fast · hard → hard ≠ hardly (almost not)",
+      },
+      {
+        t: "explain",
+        head: { en: "Where does the adverb go? And when NOT to use it", ru: "Куда ставить наречие? И когда оно НЕ нужно", uz: "Ravish qayerga qo‘yiladi? Va qachon u kerak EMAS" },
+        body: {
+          en: "An adverb of manner usually goes AFTER the verb, or after the object if there is one: She sings beautifully. She speaks English well. Never put it between the verb and its object: NOT “She speaks well English”. In Russian and Uzbek the word order is free, so this is a common mistake. After be, look, feel, sound, taste and smell, use an ADJECTIVE, not an adverb, because they describe the person or thing: You look tired. The soup tastes delicious. I feel good.",
+          ru: "Наречие образа действия обычно стоит ПОСЛЕ глагола, а если есть дополнение — после дополнения: She sings beautifully. She speaks English well. Никогда не ставьте его между глаголом и дополнением: НЕ «She speaks well English». В русском порядок слов свободный («хорошо говорит по-английски»), поэтому эта ошибка очень частая. После be, look, feel, sound, taste и smell используется ПРИЛАГАТЕЛЬНОЕ, а не наречие, потому что оно описывает человека или предмет: You look tired (ты выглядишь усталым). The soup tastes delicious. I feel good.",
+          uz: "Holat ravishi odatda fe’ldan KEYIN, to‘ldiruvchi bo‘lsa — to‘ldiruvchidan keyin keladi: She sings beautifully. She speaks English well. Uni hech qachon fe’l va to‘ldiruvchi orasiga qo‘ymang: “She speaks well English” — XATO. O‘zbek tilida ravish fe’ldan oldin keladi (“inglizchani yaxshi gapiradi”), shuning uchun bu xato juda ko‘p uchraydi. be, look, feel, sound, taste va smell dan keyin ravish emas, SIFAT ishlatiladi, chunki u odam yoki narsani tasvirlaydi: You look tired (charchagan ko‘rinasan). The soup tastes delicious. I feel good.",
+        },
+        rules: [
+          { en: "verb + object + adverb: He plays the piano beautifully.", ru: "глагол + дополнение + наречие: He plays the piano beautifully.", uz: "fe’l + to‘ldiruvchi + ravish: He plays the piano beautifully." },
+          { en: "NOT verb + adverb + object: She speaks well English ✗", ru: "НЕ глагол + наречие + дополнение: She speaks well English ✗", uz: "fe’l + ravish + to‘ldiruvchi EMAS: She speaks well English ✗" },
+          { en: "be / look / feel / sound / taste / smell + adjective: You look happy.", ru: "be / look / feel / sound / taste / smell + прилагательное: You look happy.", uz: "be / look / feel / sound / taste / smell + sifat: You look happy." },
+        ],
+        pattern: "verb (+ object) + adverb · look / feel / taste + adjective",
+      },
+      {
+        t: "examples",
+        items: [
+          { en: "Please drive carefully, the road is wet.", tr: { ru: "Пожалуйста, веди машину аккуратно, дорога мокрая.", uz: "Iltimos, ehtiyot bo‘lib hayda, yo‘l ho‘l." }, hl: "carefully" },
+          { en: "My grandmother walks very slowly.", tr: { ru: "Моя бабушка ходит очень медленно.", uz: "Buvim juda sekin yuradi." }, hl: "slowly" },
+          {
+            en: "Madina speaks English very well.", tr: { ru: "Мадина очень хорошо говорит по-английски.", uz: "Madina inglizcha juda yaxshi gapiradi." }, hl: "English very well",
+            note: { en: "good → well, and it comes after the object (English).", ru: "good → well, и наречие стоит после дополнения (English).", uz: "good → well, va ravish to‘ldiruvchidan (English) keyin keladi." },
+          },
+          { en: "Timur works hard because he wants to study in London.", tr: { ru: "Тимур усердно работает, потому что хочет учиться в Лондоне.", uz: "Temur astoydil ishlaydi, chunki Londonda o‘qishni xohlaydi." }, hl: "works hard" },
+          {
+            en: "I can hardly hear you, the music is too loud.", tr: { ru: "Я тебя почти не слышу, музыка слишком громкая.", uz: "Seni deyarli eshitmayapman, musiqa juda baland." }, hl: "hardly",
+            note: { en: "hardly = almost not. It goes before the main verb.", ru: "hardly = почти не. Стоит перед основным глаголом.", uz: "hardly = deyarli … emas. Asosiy fe’ldan oldin keladi." },
+          },
+          { en: "The children played happily in the garden.", tr: { ru: "Дети радостно играли в саду.", uz: "Bolalar bog‘da xursand o‘ynashdi." }, hl: "happily" },
+          { en: "Aziz answered all the questions easily.", tr: { ru: "Азиз легко ответил на все вопросы.", uz: "Aziz barcha savollarga osongina javob berdi." }, hl: "easily" },
+          { en: "Our train arrived late again.", tr: { ru: "Наш поезд опять пришёл с опозданием.", uz: "Poyezdimiz yana kechikib keldi." }, hl: "late" },
+          { en: "She closed the door quietly and went to bed.", tr: { ru: "Она тихо закрыла дверь и пошла спать.", uz: "U eshikni sekin yopdi va uxlagani ketdi." }, hl: "quietly" },
+          { en: "The lights turn off automatically at midnight.", tr: { ru: "Свет автоматически выключается в полночь.", uz: "Chiroqlar yarim tunda avtomatik ravishda o‘chadi." }, hl: "automatically" },
+          {
+            en: "You look tired. Are you OK?", tr: { ru: "Ты выглядишь усталым. Ты в порядке?", uz: "Charchagan ko‘rinasan. Yaxshimisan?" }, hl: "look tired",
+            note: { en: "After look we use an adjective (tired), not an adverb.", ru: "После look — прилагательное (tired), а не наречие.", uz: "look dan keyin ravish emas, sifat (tired) keladi." },
+          },
+          { en: "Our team played badly and lost the match.", tr: { ru: "Наша команда сыграла плохо и проиграла матч.", uz: "Jamoamiz yomon o‘ynadi va o‘yinda yutqazdi." }, hl: "badly" },
+        ],
+      },
+      {
+        t: "vocab",
+        words: [
+          { w: "quickly", ipa: "/ˈkwɪk.li/", pos: "adverb", def: { en: "at a high speed, in a short time", ru: "быстро, за короткое время", uz: "tez, qisqa vaqtda" }, tr: { ru: "быстро", uz: "tez" }, ex: "She finished her lunch quickly.", exTr: { ru: "Она быстро доела обед.", uz: "U tushligini tez yeb bo‘ldi." } },
+          { w: "slowly", ipa: "/ˈsləʊ.li/", pos: "adverb", def: { en: "not quickly", ru: "не быстро", uz: "tez emas" }, tr: { ru: "медленно", uz: "sekin" }, ex: "Can you speak more slowly, please?", exTr: { ru: "Не могли бы вы говорить медленнее?", uz: "Iltimos, sekinroq gapira olasizmi?" } },
+          { w: "carefully", ipa: "/ˈkeə.fəl.i/", pos: "adverb", def: { en: "with attention, so you don't make mistakes", ru: "внимательно, чтобы не ошибиться", uz: "xato qilmaslik uchun diqqat bilan" }, tr: { ru: "осторожно, внимательно", uz: "ehtiyotkorlik bilan" }, ex: "Read the question carefully.", exTr: { ru: "Внимательно прочитай вопрос.", uz: "Savolni diqqat bilan o‘qi." } },
+          { w: "quietly", ipa: "/ˈkwaɪ.ət.li/", pos: "adverb", def: { en: "making very little noise", ru: "почти без шума", uz: "deyarli shovqinsiz" }, tr: { ru: "тихо", uz: "sekin, ovozsiz" }, ex: "Please talk quietly in the library.", exTr: { ru: "Пожалуйста, разговаривайте в библиотеке тихо.", uz: "Iltimos, kutubxonada sekin gapiring." } },
+          { w: "loudly", ipa: "/ˈlaʊd.li/", pos: "adverb", def: { en: "making a lot of noise", ru: "с большим шумом", uz: "baland ovozda" }, tr: { ru: "громко", uz: "baland ovozda" }, ex: "My neighbour sings loudly in the shower.", exTr: { ru: "Мой сосед громко поёт в душе.", uz: "Qo‘shnim dushda baland ovozda kuylaydi." } },
+          { w: "easily", ipa: "/ˈiː.zɪ.li/", pos: "adverb", def: { en: "without problems", ru: "без проблем", uz: "muammosiz" }, tr: { ru: "легко", uz: "osongina" }, ex: "You can easily walk there in ten minutes.", exTr: { ru: "Туда легко дойти пешком за десять минут.", uz: "U yerga o‘n daqiqada bemalol piyoda borish mumkin." } },
+          { w: "well", ipa: "/wel/", pos: "adverb", def: { en: "in a good way (the adverb of good)", ru: "хорошо (наречие от good)", uz: "yaxshi (good ning ravishi)" }, tr: { ru: "хорошо", uz: "yaxshi" }, ex: "Dilnoza cooks really well.", exTr: { ru: "Дильноза очень хорошо готовит.", uz: "Dilnoza juda yaxshi ovqat pishiradi." } },
+          { w: "badly", ipa: "/ˈbæd.li/", pos: "adverb", def: { en: "in a bad way, not well", ru: "плохо", uz: "yomon" }, tr: { ru: "плохо", uz: "yomon" }, ex: "I slept badly because of the noise.", exTr: { ru: "Я плохо спал из-за шума.", uz: "Shovqin tufayli yomon uxladim." } },
+          { w: "hard", ipa: "/hɑːd/", pos: "adverb", def: { en: "with a lot of effort", ru: "с большим усилием", uz: "katta kuch bilan" }, tr: { ru: "усердно, упорно", uz: "astoydil, qattiq" }, ex: "They trained hard for the match.", exTr: { ru: "Они усердно тренировались перед матчем.", uz: "Ular o‘yinga astoydil tayyorlanishdi." } },
+          { w: "hardly", ipa: "/ˈhɑːd.li/", pos: "adverb", def: { en: "almost not", ru: "почти не, едва", uz: "deyarli … emas" }, tr: { ru: "едва, почти не", uz: "deyarli … emas" }, ex: "I hardly know my new neighbours.", exTr: { ru: "Я почти не знаю своих новых соседей.", uz: "Yangi qo‘shnilarimni deyarli tanimayman." } },
+          { w: "fast", ipa: "/fɑːst/", pos: "adverb", def: { en: "quickly (no -ly!)", ru: "быстро (без -ly!)", uz: "tez (-ly siz!)" }, tr: { ru: "быстро", uz: "tez" }, ex: "Don't drive so fast!", exTr: { ru: "Не езди так быстро!", uz: "Bunchalik tez haydama!" } },
+          { w: "politely", ipa: "/pəˈlaɪt.li/", pos: "adverb", def: { en: "in a kind and correct way", ru: "вежливо и правильно", uz: "odob bilan" }, tr: { ru: "вежливо", uz: "xushmuomalalik bilan" }, ex: "He asked politely for the bill.", exTr: { ru: "Он вежливо попросил счёт.", uz: "U xushmuomalalik bilan hisobni so‘radi." } },
+          { w: "clearly", ipa: "/ˈklɪə.li/", pos: "adverb", def: { en: "in a way that is easy to see, hear or understand", ru: "так, чтобы было легко видеть, слышать или понимать", uz: "ko‘rish, eshitish yoki tushunish oson bo‘ladigan tarzda" }, tr: { ru: "ясно, чётко", uz: "aniq, tushunarli" }, ex: "Our teacher explains grammar very clearly.", exTr: { ru: "Наш учитель очень понятно объясняет грамматику.", uz: "O‘qituvchimiz grammatikani juda tushunarli tushuntiradi." } },
+        ],
+      },
+      {
+        t: "dialog",
+        lines: [
+          { who: "Olga", voice: "f", text: "Good morning, Aziz. Ready for your second driving lesson?", tr: { ru: "Доброе утро, Азиз. Готов ко второму уроку вождения?", uz: "Xayrli tong, Aziz. Ikkinchi haydash darsiga tayyormisiz?" } },
+          { who: "Aziz", voice: "m", text: "I think so, but I'm nervous. I drove really badly last time.", tr: { ru: "Думаю, да, но я волнуюсь. В прошлый раз я ехал очень плохо.", uz: "Shunday deb o‘ylayman, lekin hayajondaman. O‘tgan safar juda yomon haydadim." } },
+          { who: "Olga", voice: "f", text: "Don't worry, you did quite well. Start the car slowly and carefully.", tr: { ru: "Не волнуйся, у тебя неплохо получилось. Трогайся медленно и аккуратно.", uz: "Xavotir olmang, ancha yaxshi haydadingiz. Mashinani sekin va ehtiyotkorlik bilan yurgizing." } },
+          { who: "Aziz", voice: "m", text: "Like this?", tr: { ru: "Вот так?", uz: "Mana shundaymi?" } },
+          { who: "Olga", voice: "f", text: "Perfect. Now turn left. Gently! Not so fast!", tr: { ru: "Отлично. Теперь поверни налево. Плавно! Не так быстро!", uz: "Zo‘r. Endi chapga buriling. Muloyimroq! Bunchalik tez emas!" } },
+          { who: "Aziz", voice: "m", text: "Sorry! I can hardly see the corner from here.", tr: { ru: "Простите! Отсюда я почти не вижу поворот.", uz: "Kechirasiz! Bu yerdan burilishni deyarli ko‘rmayapman." } },
+          { who: "Olga", voice: "f", text: "That's why we drive slowly near corners. Good, you're learning fast.", tr: { ru: "Вот поэтому у поворотов едут медленно. Хорошо, ты быстро учишься.", uz: "Shuning uchun burilishlar yonida sekin haydaymiz. Yaxshi, tez o‘rganyapsiz." } },
+          { who: "Aziz", voice: "m", text: "Thanks! I'm practising hard because I want to take my test in June.", tr: { ru: "Спасибо! Я усердно тренируюсь, потому что хочу сдать экзамен в июне.", uz: "Rahmat! Astoydil mashq qilyapman, chunki iyunda imtihon topshirmoqchiman." } },
+        ],
+      },
+      {
+        t: "mistakes",
+        items: [
+          {
+            wrong: "She speaks well English.", right: "She speaks English well.",
+            why: { en: "The adverb goes after the object, not between the verb and the object.", ru: "Наречие стоит после дополнения, а не между глаголом и дополнением.", uz: "Ravish fe’l va to‘ldiruvchi orasida emas, to‘ldiruvchidan keyin keladi." },
+          },
+          {
+            wrong: "He drives very careful.", right: "He drives very carefully.",
+            why: { en: "drives is a verb, so we need the adverb carefully.", ru: "drives — глагол, поэтому нужно наречие carefully.", uz: "drives — fe’l, shuning uchun carefully ravishi kerak." },
+          },
+          {
+            wrong: "You play football very good.", right: "You play football very well.",
+            why: { en: "good is an adjective. The adverb is well.", ru: "good — прилагательное. Наречие — well.", uz: "good — sifat. Ravish — well." },
+          },
+          {
+            wrong: "I worked hardly all week.", right: "I worked hard all week.",
+            why: { en: "hardly means almost not. With a lot of effort = hard.", ru: "hardly значит «почти не». «Усердно» = hard.", uz: "hardly — “deyarli … emas”. “Astoydil” = hard." },
+          },
+          {
+            wrong: "He runs very fastly.", right: "He runs very fast.",
+            why: { en: "fast is already an adverb. There is no word “fastly”.", ru: "fast уже наречие. Слова «fastly» не существует.", uz: "fast o‘zi ravish. “fastly” degan so‘z yo‘q." },
+          },
+          {
+            wrong: "This soup tastes deliciously.", right: "This soup tastes delicious.",
+            why: { en: "After taste, look, feel, smell and sound, use an adjective.", ru: "После taste, look, feel, smell и sound нужно прилагательное.", uz: "taste, look, feel, smell va sound dan keyin sifat ishlatiladi." },
+          },
+        ],
+      },
+      {
+        t: "ex", ex: {
+          id: "a2-adverbs-e1", kind: "mc", instr: CHOOSE,
+          prompt: "Please speak ___. The baby is sleeping.",
+          options: ["quiet", "quietly"], answer: 1,
+          wrong: {
+            0: { en: "speak is a verb, so we need an adverb.", ru: "speak — глагол, нужно наречие.", uz: "speak — fe’l, ravish kerak." },
+          },
+          hint: { en: "How should you speak? → adverb.", ru: "Как нужно говорить? → наречие.", uz: "Qanday gapirish kerak? → ravish." },
+          why: { en: "Verb + adverb: speak quietly.", ru: "Глагол + наречие: speak quietly.", uz: "Fe’l + ravish: speak quietly." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a2-adverbs-e2", kind: "fill",
+          instr: { en: "Write the adverb of the word in brackets.", ru: "Напишите наречие от слова в скобках.", uz: "Qavs ichidagi so‘zdan ravish yasang." },
+          prompt: "This exercise is easy. I can do it ___ (easy).",
+          answer: ["easily"],
+          tr: { ru: "Это упражнение лёгкое. Я легко его сделаю.", uz: "Bu mashq oson. Uni osongina bajara olaman." },
+          hint: { en: "consonant + y → -ily.", ru: "согласная + y → -ily.", uz: "undosh + y → -ily." },
+          why: { en: "easy → easily (y changes to i).", ru: "easy → easily (y меняется на i).", uz: "easy → easily (y i ga o‘zgaradi)." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a2-adverbs-e3", kind: "fill",
+          instr: { en: "Write the adverb of the word in brackets.", ru: "Напишите наречие от слова в скобках.", uz: "Qavs ichidagi so‘zdan ravish yasang." },
+          prompt: "Our teacher explains everything very ___ (clear).",
+          answer: ["clearly"],
+          tr: { ru: "Наш учитель всё очень понятно объясняет.", uz: "O‘qituvchimiz hamma narsani juda tushunarli tushuntiradi." },
+          hint: { en: "Just add -ly.", ru: "Просто добавьте -ly.", uz: "Shunchaki -ly qo‘shing." },
+          why: { en: "clear → clearly.", ru: "clear → clearly (ясно, понятно).", uz: "clear → clearly (aniq, tushunarli)." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a2-adverbs-e4", kind: "fill",
+          instr: { en: "Write the adverb of the word in brackets.", ru: "Напишите наречие от слова в скобках.", uz: "Qavs ichidagi so‘zdan ravish yasang." },
+          prompt: "The doors open ___ (automatic) when you come near.",
+          answer: ["automatically"],
+          tr: { ru: "Двери открываются автоматически, когда вы подходите.", uz: "Yaqinlashsangiz, eshiklar avtomatik ravishda ochiladi." },
+          hint: { en: "-ic → -ically.", ru: "-ic → -ically.", uz: "-ic → -ically." },
+          why: { en: "automatic → automatically (add -ally, not just -ly).", ru: "automatic → automatically (добавляем -ally, а не просто -ly).", uz: "automatic → automatically (faqat -ly emas, -ally qo‘shiladi)." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a2-adverbs-e5", kind: "fill",
+          instr: { en: "Write the adverb of the word in brackets.", ru: "Напишите наречие от слова в скобках.", uz: "Qavs ichidagi so‘zdan ravish yasang." },
+          prompt: "Hold the baby ___ (gentle), please.",
+          answer: ["gently"],
+          tr: { ru: "Держи малыша бережно, пожалуйста.", uz: "Chaqaloqni ehtiyotlab ushla, iltimos." },
+          hint: { en: "-le → -ly.", ru: "-le → -ly.", uz: "-le → -ly." },
+          why: { en: "gentle → gently (the e goes, then add y).", ru: "gentle → gently (e убирается, добавляется y).", uz: "gentle → gently (e tushib qoladi, y qo‘shiladi)." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a2-adverbs-e6", kind: "match",
+          instr: { en: "Match the adjective with its adverb.", ru: "Соедините прилагательное с его наречием.", uz: "Sifatni uning ravishi bilan moslang." },
+          pairs: [
+            { en: "good", m: { en: "well", ru: "well (хорошо)", uz: "well (yaxshi)" } },
+            { en: "fast", m: { en: "fast", ru: "fast (быстро)", uz: "fast (tez)" } },
+            { en: "happy", m: { en: "happily", ru: "happily (радостно)", uz: "happily (xursand)" } },
+            { en: "careful", m: { en: "carefully", ru: "carefully (осторожно)", uz: "carefully (ehtiyotkorlik bilan)" } },
+            { en: "terrible", m: { en: "terribly", ru: "terribly (ужасно)", uz: "terribly (dahshatli)" } },
+          ],
+          hint: { en: "Two of them are irregular.", ru: "Два из них — неправильные.", uz: "Ulardan ikkitasi noto‘g‘ri yasaladi." },
+          why: { en: "good → well, fast → fast (irregular); happy → happily, careful → carefully, terrible → terribly.", ru: "good → well, fast → fast (неправильные); happy → happily, careful → carefully, terrible → terribly.", uz: "good → well, fast → fast (noto‘g‘ri); happy → happily, careful → carefully, terrible → terribly." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a2-adverbs-e7", kind: "mc", instr: CHOOSE,
+          prompt: "Dilnoza is a ___ singer. She sings very ___.",
+          options: ["good · well", "well · good", "good · good"], answer: 0,
+          wrong: {
+            1: { en: "Before a noun (singer) we need an adjective; after a verb (sings) an adverb.", ru: "Перед существительным (singer) нужно прилагательное, после глагола (sings) — наречие.", uz: "Ot (singer) oldidan sifat, fe’l (sings) dan keyin ravish kerak." },
+            2: { en: "sings is a verb, so the second word must be the adverb well.", ru: "sings — глагол, поэтому второе слово — наречие well.", uz: "sings — fe’l, shuning uchun ikkinchi so‘z well ravishi bo‘lishi kerak." },
+          },
+          hint: { en: "a ___ singer (noun) · sings ___ (verb).", ru: "a ___ singer (существительное) · sings ___ (глагол).", uz: "a ___ singer (ot) · sings ___ (fe’l)." },
+          why: { en: "a good singer (adjective + noun) · sings well (verb + adverb).", ru: "a good singer (прилагательное + существительное) · sings well (глагол + наречие).", uz: "a good singer (sifat + ot) · sings well (fe’l + ravish)." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a2-adverbs-e8", kind: "mc", instr: CHOOSE,
+          prompt: "I was so tired that I could ___ open my eyes.",
+          options: ["hard", "hardly"], answer: 1,
+          wrong: {
+            0: { en: "hard = with a lot of effort. Here the meaning is almost not.", ru: "hard = усердно. Здесь смысл «едва, почти не».", uz: "hard = astoydil. Bu yerda ma’no “zo‘rg‘a, deyarli … emas”." },
+          },
+          hint: { en: "The meaning is “almost could not”.", ru: "Смысл: «едва мог».", uz: "Ma’nosi: “zo‘rg‘a”." },
+          why: { en: "hardly = almost not: I could hardly open my eyes.", ru: "hardly = едва, почти не: I could hardly open my eyes.", uz: "hardly = zo‘rg‘a, deyarli … emas: I could hardly open my eyes." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a2-adverbs-e9", kind: "fix", instr: FIX,
+          sentence: "He drives very careful in the city.", at: 3, answer: ["carefully"],
+          hint: { en: "drives is a verb.", ru: "drives — глагол.", uz: "drives — fe’l." },
+          why: { en: "Verb + adverb: He drives very carefully.", ru: "Глагол + наречие: He drives very carefully.", uz: "Fe’l + ravish: He drives very carefully." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a2-adverbs-e10", kind: "fix", instr: FIX,
+          sentence: "You speak English very good for a beginner.", at: 4, answer: ["well"],
+          hint: { en: "What is the adverb of good?", ru: "Какое наречие у good?", uz: "good ning ravishi qanday?" },
+          why: { en: "good → well: You speak English very well.", ru: "good → well: You speak English very well.", uz: "good → well: You speak English very well." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a2-adverbs-e11", kind: "fix", instr: FIX,
+          sentence: "My brother runs fastly every morning.", at: 3, answer: ["fast"],
+          hint: { en: "This adverb doesn't take -ly.", ru: "Это наречие не получает -ly.", uz: "Bu ravish -ly olmaydi." },
+          why: { en: "fast is irregular: He runs fast. “fastly” doesn't exist.", ru: "fast — неправильное наречие: He runs fast. «fastly» не существует.", uz: "fast — noto‘g‘ri ravish: He runs fast. “fastly” degan so‘z yo‘q." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a2-adverbs-e12", kind: "order", instr: ORDER,
+          words: ["She", "speaks", "English", "very", "well."],
+          tr: { ru: "Она очень хорошо говорит по-английски.", uz: "U inglizcha juda yaxshi gapiradi." },
+          hint: { en: "verb + object + adverb.", ru: "глагол + дополнение + наречие.", uz: "fe’l + to‘ldiruvchi + ravish." },
+          why: { en: "She speaks English very well. — the adverb comes after the object.", ru: "She speaks English very well. — наречие стоит после дополнения.", uz: "She speaks English very well. — ravish to‘ldiruvchidan keyin keladi." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a2-adverbs-e13", kind: "order", instr: ORDER_Q,
+          words: ["Why", "are", "you", "driving", "so", "slowly?"], extra: ["slow"],
+          tr: { ru: "Почему ты едешь так медленно?", uz: "Nega bunchalik sekin haydayapsan?" },
+          hint: { en: "driving is a verb, so choose the adverb.", ru: "driving — глагол, выберите наречие.", uz: "driving — fe’l, ravishni tanlang." },
+          why: { en: "Why are you driving so slowly? — slow is an adjective, so it is extra.", ru: "Why are you driving so slowly? — slow — прилагательное, оно лишнее.", uz: "Why are you driving so slowly? — slow sifat, u ortiqcha." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a2-adverbs-e14", kind: "multi", instr: CHOOSE_ALL,
+          prompt: "Which sentences are correct?",
+          options: ["You look tired today.", "Please close the door quietly.", "He plays the piano beautiful.", "She speaks well Russian."], answer: [0, 1],
+          hint: { en: "Check the word type and the word order.", ru: "Проверьте часть речи и порядок слов.", uz: "So‘z turkumi va so‘z tartibini tekshiring." },
+          why: {
+            en: "look + adjective ✓ (tired); close the door quietly ✓. It should be plays the piano beautifully and speaks Russian well.",
+            ru: "look + прилагательное ✓ (tired); close the door quietly ✓. Нужно plays the piano beautifully и speaks Russian well.",
+            uz: "look + sifat ✓ (tired); close the door quietly ✓. To‘g‘risi: plays the piano beautifully va speaks Russian well.",
+          },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a2-adverbs-e15", kind: "listen", instr: LISTEN,
+          say: "My brother Timur is a very fast runner, but he swims really badly. My sister Lola swims beautifully, but she runs slowly.",
+          prompt: "Who swims well?",
+          options: ["Timur", "Lola", "Both of them"], answer: 1,
+          wrong: {
+            0: { en: "Timur runs fast, but he swims badly.", ru: "Тимур быстро бегает, но плавает плохо.", uz: "Temur tez yuguradi, lekin yomon suzadi." },
+            2: { en: "Only one of them swims well.", ru: "Хорошо плавает только один из них.", uz: "Ulardan faqat bittasi yaxshi suzadi." },
+          },
+          hint: { en: "Listen for “swims beautifully”.", ru: "Слушайте “swims beautifully”.", uz: "“swims beautifully” ga quloq soling." },
+          why: { en: "“My sister Lola swims beautifully.” Timur swims badly.", ru: "«My sister Lola swims beautifully» — Лола плавает прекрасно, а Тимур — плохо.", uz: "“My sister Lola swims beautifully” — Lola chiroyli suzadi, Temur esa yomon." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a2-adverbs-e16", kind: "dict", instr: DICT,
+          say: "Please read the instructions carefully.",
+          answer: ["Please read the instructions carefully."],
+          hint: { en: "Five words. The adverb is at the end.", ru: "Пять слов. Наречие в конце.", uz: "Besh so‘z. Ravish oxirida." },
+          why: { en: "Please read the instructions carefully. — careful + ly, double l.", ru: "Please read the instructions carefully. — careful + ly, две буквы l.", uz: "Please read the instructions carefully. — careful + ly, ikkita l." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a2-adverbs-e17", kind: "mc", instr: CHOOSE,
+          prompt: "Mmm! This plov smells ___.",
+          options: ["wonderful", "wonderfully"], answer: 0,
+          wrong: {
+            1: { en: "After smell (and look, taste, feel) we use an adjective.", ru: "После smell (а также look, taste, feel) нужно прилагательное.", uz: "smell (shuningdek look, taste, feel) dan keyin sifat ishlatiladi." },
+          },
+          hint: { en: "smell describes the plov itself.", ru: "smell описывает сам плов.", uz: "smell palovning o‘zini tasvirlaydi." },
+          why: { en: "smell + adjective: This plov smells wonderful.", ru: "smell + прилагательное: This plov smells wonderful.", uz: "smell + sifat: This plov smells wonderful." },
+        },
+      },
+      {
+        t: "speak", mode: "shadow",
+        prompt: {
+          en: "Listen and repeat. Then say how YOU do these things: I drive / cook / sing / speak English…",
+          ru: "Послушайте и повторите. Затем скажите, как ВЫ это делаете: I drive / cook / sing / speak English…",
+          uz: "Tinglang va takrorlang. Keyin bu ishlarni O‘ZINGIZ qanday qilishingizni ayting: I drive / cook / sing / speak English…",
+        },
+        lines: [
+          { voice: "f", text: "I speak English quite well, but I write slowly.", tr: { ru: "Я неплохо говорю по-английски, но пишу медленно.", uz: "Men inglizcha ancha yaxshi gapiraman, lekin sekin yozaman." } },
+          { voice: "m", text: "My father drives carefully, but my brother drives too fast.", tr: { ru: "Папа водит аккуратно, а брат ездит слишком быстро.", uz: "Dadam ehtiyotkorlik bilan haydaydi, akam esa juda tez haydaydi." } },
+          { voice: "f2", text: "My grandmother cooks beautifully.", tr: { ru: "Бабушка прекрасно готовит.", uz: "Buvim ajoyib ovqat pishiradi." } },
+          { voice: "m2", text: "I work hard during the week and relax at the weekend.", tr: { ru: "Я усердно работаю в будни и отдыхаю на выходных.", uz: "Hafta davomida astoydil ishlayman, dam olish kunlari esa hordiq chiqaraman." } },
+          { voice: "f", text: "Sorry, I can hardly hear you. Can you speak more loudly?", tr: { ru: "Извините, я вас почти не слышу. Можете говорить громче?", uz: "Kechirasiz, sizni deyarli eshitmayapman. Balandroq gapira olasizmi?" } },
+        ],
+      },
+      {
+        t: "write", min: 50,
+        prompt: {
+          en: "Write about three people in your family or three friends. How do they do things? Use at least six adverbs (for example: well, hard, fast, carefully, slowly, quietly, beautifully).",
+          ru: "Напишите о трёх членах вашей семьи или трёх друзьях. Как они что-то делают? Используйте минимум шесть наречий (например: well, hard, fast, carefully, slowly, quietly, beautifully).",
+          uz: "Oilangizdagi uch kishi yoki uchta do‘stingiz haqida yozing. Ular ishlarni qanday qilishadi? Kamida oltita ravish ishlating (masalan: well, hard, fast, carefully, slowly, quietly, beautifully).",
+        },
+        tips: [
+          { en: "verb + object + adverb: She plays the piano well.", ru: "глагол + дополнение + наречие: She plays the piano well.", uz: "fe’l + to‘ldiruvchi + ravish: She plays the piano well." },
+          { en: "Remember: good → well, fast → fast, hard → hard.", ru: "Помните: good → well, fast → fast, hard → hard.", uz: "Esda tuting: good → well, fast → fast, hard → hard." },
+          { en: "Use but to compare: He runs fast, but he swims slowly.", ru: "Сравнивайте с помощью but: He runs fast, but he swims slowly.", uz: "but bilan solishtiring: He runs fast, but he swims slowly." },
+        ],
+        model: "My mother is a doctor and she works very hard. She speaks to her patients kindly and explains everything clearly. My father drives carefully, but he sings very loudly in the car! My little brother Timur does everything fast: he eats quickly, he runs fast and he does his homework badly because he is always in a hurry. I am different: I usually work slowly and quietly.",
+        modelTr: {
+          ru: "Моя мама — врач, и она очень много работает. Она разговаривает с пациентами доброжелательно и всё понятно объясняет. Папа водит машину аккуратно, но в машине очень громко поёт! Мой младший брат Тимур всё делает быстро: быстро ест, быстро бегает и плохо делает уроки, потому что всегда торопится. Я другой: обычно я работаю медленно и тихо.",
+          uz: "Onam shifokor va juda astoydil ishlaydi. U bemorlari bilan mehribonlik bilan gaplashadi va hamma narsani tushunarli tushuntiradi. Dadam ehtiyotkorlik bilan haydaydi, lekin mashinada juda baland ovozda kuylaydi! Ukam Temur hamma narsani tez qiladi: tez ovqatlanadi, tez yuguradi va uy vazifasini yomon bajaradi, chunki doim shoshiladi. Men boshqacha: odatda sekin va jimgina ishlayman.",
+        },
+      },
+    ],
+    quiz: [
+      {
+        id: "a2-adverbs-q1", kind: "mc", instr: CHOOSE,
+        prompt: "Aziz did the test ___.",
+        options: ["easy", "easily", "easyly"], answer: 1,
+        hint: { en: "consonant + y → -ily.", ru: "согласная + y → -ily.", uz: "undosh + y → -ily." },
+        why: { en: "did is a verb → adverb: easy → easily.", ru: "did — глагол → наречие: easy → easily.", uz: "did — fe’l → ravish: easy → easily." },
+      },
+      {
+        id: "a2-adverbs-q2", kind: "fill",
+        instr: { en: "Write one word.", ru: "Впишите одно слово.", uz: "Bitta so‘z yozing." },
+        prompt: "My dad is a good cook. He cooks very ___.",
+        answer: ["well"],
+        tr: { ru: "Мой папа хороший повар. Он очень хорошо готовит.", uz: "Dadam yaxshi oshpaz. U juda yaxshi ovqat pishiradi." },
+        hint: { en: "The adverb of good.", ru: "Наречие от good.", uz: "good ning ravishi." },
+        why: { en: "good → well: He cooks very well.", ru: "good → well: He cooks very well.", uz: "good → well: He cooks very well." },
+      },
+      {
+        id: "a2-adverbs-q3", kind: "fix", instr: FIX,
+        sentence: "We worked hardly all day and now we are tired.", at: 2, answer: ["hard"],
+        hint: { en: "hardly means almost not.", ru: "hardly значит «почти не».", uz: "hardly — “deyarli … emas”." },
+        why: { en: "With a lot of effort = hard: We worked hard all day.", ru: "«Усердно» = hard: We worked hard all day.", uz: "“Astoydil” = hard: We worked hard all day." },
+      },
+      {
+        id: "a2-adverbs-q4", kind: "order", instr: ORDER_Q,
+        words: ["Can", "you", "speak", "more", "slowly,", "please?"],
+        tr: { ru: "Не могли бы вы говорить медленнее, пожалуйста?", uz: "Iltimos, sekinroq gapira olasizmi?" },
+        hint: { en: "Can + you + verb + more + adverb.", ru: "Can + you + глагол + more + наречие.", uz: "Can + you + fe’l + more + ravish." },
+        why: { en: "Can you speak more slowly, please? — a very useful question!", ru: "Can you speak more slowly, please? — очень полезный вопрос!", uz: "Can you speak more slowly, please? — juda foydali savol!" },
+      },
+      {
+        id: "a2-adverbs-q5", kind: "mc", instr: CHOOSE,
+        prompt: "Which sentence is correct?",
+        options: ["She plays well the guitar.", "She plays the guitar well.", "She well plays the guitar."], answer: 1,
+        hint: { en: "verb + object + adverb.", ru: "глагол + дополнение + наречие.", uz: "fe’l + to‘ldiruvchi + ravish." },
+        why: { en: "The adverb goes after the object: She plays the guitar well.", ru: "Наречие стоит после дополнения: She plays the guitar well.", uz: "Ravish to‘ldiruvchidan keyin keladi: She plays the guitar well." },
+      },
+    ],
+  },
   /* @@NEXT@@ */
 ];
