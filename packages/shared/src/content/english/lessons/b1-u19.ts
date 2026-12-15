@@ -1201,4 +1201,398 @@ export const LESSONS: ELesson[] = [
       },
     ],
   },
+  {
+    id: "b1-rhythm", level: "b1", unit: "b1-u19", title: "Rhythm and sentence stress",
+    mins: 15, skills: ["pronunciation", "listening", "speaking"],
+    goal: {
+      en: "You will be able to hear and produce English rhythm: stress the content words, squeeze the function words between them, keep the beat steady, and move the main stress when you want to contrast or correct something.",
+      ru: "Вы научитесь слышать и воспроизводить английский ритм: выделять знаменательные слова, «сжимать» служебные между ними, держать ровный ритм и смещать главное ударение, когда нужно противопоставить или поправить.",
+      uz: "Siz ingliz nutqining ritmini eshitish va takrorlashni o‘rganasiz: mazmunli so‘zlarga urg‘u berish, yordamchi so‘zlarni ular orasiga siqish, bir tekis zarbni saqlash va biror narsani qarama-qarshi qo‘yish yoki tuzatish kerak bo‘lganda asosiy urg‘uni ko‘chirish.",
+    },
+    blocks: [
+      {
+        t: "explain",
+        head: { en: "Content words carry the beat", ru: "Знаменательные слова несут ритм", uz: "Mazmunli so‘zlar zarbni olib yuradi" },
+        body: {
+          en: "In an English sentence the words are not equal. Content words — nouns, main verbs, adjectives, adverbs, question words and negatives — carry the meaning, so they are louder, longer and clearer. Function words — articles, prepositions, auxiliary verbs, pronouns and conjunctions — are grammar glue, so they are short, quiet and often reduced to the vowel /ə/. The TEACHer GAVE us a LIST of NEW WORDS has five strong syllables and seven weak ones. Russian and Uzbek give almost every syllable the same length (syllable-timed rhythm), which is why careful word-by-word English sounds slow and mechanical to a British ear. English is stress-timed: the strong beats arrive at regular intervals and everything else is squeezed in between.",
+          ru: "В английском предложении слова не равны. Знаменательные слова — существительные, смысловые глаголы, прилагательные, наречия, вопросительные слова и отрицания — несут смысл, поэтому они громче, длиннее и чётче. Служебные слова — артикли, предлоги, вспомогательные глаголы, местоимения и союзы — это грамматический «клей»: они короткие, тихие и часто сводятся к звуку /ə/. В The TEACHer GAVE us a LIST of NEW WORDS пять сильных слогов и семь слабых. В русском и узбекском почти все слоги примерно одинаковой длины (слоговой ритм), поэтому аккуратная речь «по словам» звучит для британца медленно и механически. Английский — язык с тактовым ритмом: сильные удары идут через равные промежутки, а всё остальное сжимается между ними.",
+          uz: "Ingliz gapida so‘zlar teng emas. Mazmunli so‘zlar — otlar, asosiy fe’llar, sifatlar, ravishlar, so‘roq so‘zlari va inkorlar — ma’noni tashiydi, shuning uchun ular balandroq, cho‘ziqroq va aniqroq aytiladi. Yordamchi so‘zlar — artikllar, predloglar, yordamchi fe’llar, olmoshlar va bog‘lovchilar — grammatik “yelim”: ular qisqa, past va ko‘pincha /ə/ tovushiga qisqaradi. The TEACHer GAVE us a LIST of NEW WORDS da beshta kuchli va yettita kuchsiz bo‘g‘in bor. O‘zbek tilida deyarli har bir bo‘g‘in bir xil uzunlikda aytiladi (bo‘g‘in ritmi), shuning uchun so‘zma-so‘z aytilgan ingliz tili ingliz qulog‘iga sekin va mexanik eshitiladi. Ingliz tili urg‘u ritmiga ega: kuchli zarblar bir xil oraliqda keladi, qolgan hamma narsa esa ular orasiga siqiladi.",
+        },
+        rules: [
+          { en: "Stressed: nouns, main verbs, adjectives, adverbs, question words, not and never.", ru: "Под ударением: существительные, смысловые глаголы, прилагательные, наречия, вопросительные слова, not и never.", uz: "Urg‘uli: otlar, asosiy fe’llar, sifatlar, ravishlar, so‘roq so‘zlari, not va never." },
+          { en: "Unstressed: a, the, to, of, for, is, are, was, do, can, I, you, he, and, but.", ru: "Без ударения: a, the, to, of, for, is, are, was, do, can, I, you, he, and, but.", uz: "Urg‘usiz: a, the, to, of, for, is, are, was, do, can, I, you, he, and, but." },
+          { en: "Weak vowels become /ə/: to /tə/, of /əv/, can /kən/, them /ðəm/, was /wəz/.", ru: "Слабые гласные становятся /ə/: to /tə/, of /əv/, can /kən/, them /ðəm/, was /wəz/.", uz: "Kuchsiz unlilar /ə/ ga aylanadi: to /tə/, of /əv/, can /kən/, them /ðəm/, was /wəz/." },
+          { en: "Rule of thumb: if the word still makes sense in a telegram, stress it.", ru: "Простое правило: если слово сохранилось бы в телеграмме, ставьте на него ударение.", uz: "Oddiy qoida: agar so‘z telegrammada ham qolsa, unga urg‘u bering." },
+        ],
+        pattern: "da-DUM-da-da-DUM-da-DUM",
+      },
+      {
+        t: "explain",
+        head: { en: "The beat stays steady", ru: "Ритм остаётся ровным", uz: "Zarb bir tekis qoladi" },
+        body: {
+          en: "Because the strong beats come at regular intervals, extra small words do not make the sentence longer — they only make the weak parts faster. Say these three sentences and tap the table on each capital letter: DOGS EAT BONES. The DOGS EAT the BONES. The DOGS have EAten the BONES. All three take about the same time, although the third has nearly twice as many words. This is the single most useful fact about English pronunciation: you do not need to speak fast, you need to make the weak parts short. Keep your taps even, and do not stop between words — pause only where there is a comma or a full stop.",
+          ru: "Поскольку сильные удары идут через равные промежутки, лишние маленькие слова не удлиняют предложение — они лишь ускоряют слабые участки. Произнесите три предложения, отбивая рукой каждую заглавную букву: DOGS EAT BONES. The DOGS EAT the BONES. The DOGS have EAten the BONES. Все три занимают примерно одинаковое время, хотя в третьем почти вдвое больше слов. Это самый полезный факт об английском произношении: вам не нужно говорить быстро — нужно делать слабые участки короткими. Держите удары ровными и не останавливайтесь между словами: пауза только там, где стоит запятая или точка.",
+          uz: "Kuchli zarblar bir xil oraliqda kelgani uchun qo‘shimcha kichik so‘zlar gapni uzaytirmaydi — ular faqat kuchsiz qismlarni tezlashtiradi. Bu uch gapni ayting va har bir bosh harfda stolni chertib turing: DOGS EAT BONES. The DOGS EAT the BONES. The DOGS have EAten the BONES. Uchalasi ham taxminan bir xil vaqt oladi, garchi uchinchisida so‘zlar deyarli ikki barobar ko‘p bo‘lsa ham. Bu ingliz talaffuzi haqidagi eng foydali fakt: tez gapirish shart emas, kuchsiz qismlarni qisqa qilish kerak. Chertishlaringizni bir tekis saqlang va so‘zlar orasida to‘xtamang — pauza faqat vergul yoki nuqta turgan joyda bo‘ladi.",
+        },
+        rules: [
+          { en: "Three stressed words = three beats, whatever stands between them.", ru: "Три ударных слова = три удара, что бы между ними ни стояло.", uz: "Uchta urg‘uli so‘z = uchta zarb, ular orasida nima turishidan qat’i nazar." },
+          { en: "Tap your finger on every stressed syllable and keep the taps even.", ru: "Отбивайте пальцем каждый ударный слог и держите ритм ровным.", uz: "Har bir urg‘uli bo‘g‘inda barmog‘ingiz bilan chertib turing va zarbni bir tekis saqlang." },
+          { en: "The small words between two beats get SHORTER, never louder.", ru: "Маленькие слова между двумя ударами становятся КОРОЧЕ, а не громче.", uz: "Ikki zarb orasidagi kichik so‘zlar balandroq emas, QISQAROQ bo‘ladi." },
+          { en: "Pause at commas and full stops only, not after every word.", ru: "Паузы — только на запятых и точках, а не после каждого слова.", uz: "Pauza faqat vergul va nuqtada bo‘ladi, har bir so‘zdan keyin emas." },
+        ],
+        pattern: "DOGS EAT BONES = The DOGS have EAten the BONES (3 beats)",
+      },
+      {
+        t: "explain",
+        head: { en: "Stress changes the meaning", ru: "Ударение меняет смысл", uz: "Urg‘u ma’noni o‘zgartiradi" },
+        body: {
+          en: "By default the main stress of a sentence falls on the LAST content word: I'm going to the MARKET. But you can move it to correct somebody or to show a contrast, and the meaning changes completely. I didn't say SHE took your money = somebody else took it. I didn't SAY she took your money = I only hinted at it. I didn't say she took your MONEY = she took something else. English also stresses new information and leaves known information weak: Where are you going? — To the MARKET. (going is already known, so it is weak.) When you stress a function word on purpose, it takes its strong vowel again: I said FROM /frɒm/ Anna, not FOR /fɔː/ Anna.",
+          ru: "По умолчанию главное ударение в предложении падает на ПОСЛЕДНЕЕ знаменательное слово: I'm going to the MARKET. Но его можно сместить, чтобы кого-то поправить или показать противопоставление, и смысл полностью изменится. I didn't say SHE took your money = взял кто-то другой. I didn't SAY she took your money = я только намекнул. I didn't say she took your MONEY = она взяла что-то другое. Английский также выделяет новую информацию и оставляет известную слабой: Where are you going? — To the MARKET. (going уже известно, поэтому звучит слабо.) Когда вы специально выделяете служебное слово, к нему возвращается сильный гласный: I said FROM /frɒm/ Anna, not FOR /fɔː/ Anna.",
+          uz: "Odatiy holda gapning asosiy urg‘usi OXIRGI mazmunli so‘zga tushadi: I'm going to the MARKET. Lekin kimnidir tuzatish yoki qarama-qarshilikni ko‘rsatish uchun uni ko‘chirish mumkin va ma’no butunlay o‘zgaradi. I didn't say SHE took your money = pulni boshqa kishi olgan. I didn't SAY she took your money = men faqat ishora qildim. I didn't say she took your MONEY = u boshqa narsa olgan. Ingliz tili yangi ma’lumotga urg‘u beradi, ma’lum ma’lumotni esa kuchsiz qoldiradi: Where are you going? — To the MARKET. (going allaqachon ma’lum, shuning uchun kuchsiz.) Yordamchi so‘zga ataylab urg‘u bersangiz, unga kuchli unli qaytadi: I said FROM /frɒm/ Anna, not FOR /fɔː/ Anna.",
+        },
+        rules: [
+          { en: "Default main stress: the last content word. I bought a new PHONE.", ru: "Главное ударение по умолчанию — последнее знаменательное слово. I bought a new PHONE.", uz: "Odatiy asosiy urg‘u — oxirgi mazmunli so‘z. I bought a new PHONE." },
+          { en: "Contrast or correction moves the stress: I said SIXTY, not SIXTEEN.", ru: "Противопоставление или поправка смещает ударение: I said SIXTY, not SIXTEEN.", uz: "Qarama-qarshilik yoki tuzatish urg‘uni ko‘chiradi: I said SIXTY, not SIXTEEN." },
+          { en: "New information is stressed; repeated information stays weak.", ru: "Новая информация под ударением; повторная остаётся слабой.", uz: "Yangi ma’lumot urg‘uli; takrorlangan ma’lumot kuchsiz qoladi." },
+          { en: "A stressed function word gets its strong vowel back: can /kæn/, from /frɒm/.", ru: "Ударное служебное слово возвращает сильный гласный: can /kæn/, from /frɒm/.", uz: "Urg‘u olgan yordamchi so‘zga kuchli unli qaytadi: can /kæn/, from /frɒm/." },
+        ],
+        pattern: "I didn't say SHE took it ↔ I didn't say she TOOK it",
+      },
+      {
+        t: "examples",
+        items: [
+          {
+            en: "The teacher gave us a list of new words.", tr: { ru: "Учительница дала нам список новых слов.", uz: "O‘qituvchi bizga yangi so‘zlar ro‘yxatini berdi." }, hl: "teacher",
+            note: { en: "Five beats: TEACHer, GAVE, LIST, NEW, WORDS. Everything else is squeezed between them.", ru: "Пять ударов: TEACHer, GAVE, LIST, NEW, WORDS. Всё остальное сжимается между ними.", uz: "Beshta zarb: TEACHer, GAVE, LIST, NEW, WORDS. Qolgan hamma narsa ular orasiga siqiladi." },
+          },
+          { en: "Dogs eat bones.", tr: { ru: "Собаки едят кости.", uz: "Itlar suyak yeydi." }, hl: "Dogs" },
+          {
+            en: "The dogs have eaten all the bones.", tr: { ru: "Собаки съели все кости.", uz: "Itlar hamma suyaklarni yeb qo‘yishdi." }, hl: "eaten",
+            note: { en: "Still three beats — DOGS, EAten, BONES — in about the same time as the short sentence.", ru: "По-прежнему три удара — DOGS, EAten, BONES — примерно за то же время, что и короткое предложение.", uz: "Baribir uchta zarb — DOGS, EAten, BONES — qisqa gap bilan deyarli bir xil vaqtda." },
+          },
+          { en: "I can swim, but I can't dive.", tr: { ru: "Я умею плавать, но не умею нырять.", uz: "Men suza olaman, lekin sho‘ng‘iy olmayman." }, hl: "can't" },
+          { en: "She's waiting for a bus to the station.", tr: { ru: "Она ждёт автобус до вокзала.", uz: "U vokzalga boradigan avtobusni kutyapti." }, hl: "waiting" },
+          { en: "What time does the film start?", tr: { ru: "Во сколько начинается фильм?", uz: "Film soat nechada boshlanadi?" }, hl: "time" },
+          {
+            en: "I didn't say she took your money.", tr: { ru: "Я не говорил, что она взяла твои деньги.", uz: "Men u sening pulingni olgan demadim." }, hl: "say",
+            note: { en: "Move the stress and the meaning moves with it: SHE, SAY or MONEY.", ru: "Сместите ударение — и смысл сместится вместе с ним: SHE, SAY или MONEY.", uz: "Urg‘uni ko‘chiring — ma’no ham u bilan ko‘chadi: SHE, SAY yoki MONEY." },
+          },
+          { en: "Tom bought a cup of coffee and a piece of cake.", tr: { ru: "Том купил чашку кофе и кусок торта.", uz: "Tom bir piyola qahva va bir bo‘lak tort sotib oldi." }, hl: "coffee" },
+          { en: "We're going to Samarkand on Friday.", tr: { ru: "В пятницу мы едем в Самарканд.", uz: "Juma kuni Samarqandga boramiz." }, hl: "Samarkand" },
+          { en: "It was the best concert of the year.", tr: { ru: "Это был лучший концерт года.", uz: "Bu yilning eng zo‘r konserti edi." }, hl: "best" },
+          { en: "Could you repeat that more slowly, please?", tr: { ru: "Повторите, пожалуйста, помедленнее.", uz: "Iltimos, buni sekinroq takrorlaysizmi?" }, hl: "slowly" },
+          { en: "He said sixty, not sixteen.", tr: { ru: "Он сказал шестьдесят, а не шестнадцать.", uz: "U oltmish dedi, o‘n olti emas." }, hl: "sixty" },
+        ],
+      },
+      {
+        t: "vocab",
+        words: [
+          { w: "rhythm", ipa: "/ˈrɪðəm/", pos: "noun", def: { en: "the regular pattern of strong and weak beats in speech or music", ru: "ритм: регулярное чередование сильных и слабых долей в речи или музыке", uz: "ritm: nutq yoki musiqadagi kuchli va kuchsiz zarblarning muntazam almashinuvi" }, tr: { ru: "ритм", uz: "ritm" }, ex: "English rhythm is based on stressed syllables.", exTr: { ru: "Английский ритм строится на ударных слогах.", uz: "Ingliz ritmi urg‘uli bo‘g‘inlarga asoslanadi." } },
+          { w: "stress", ipa: "/stres/", pos: "noun", def: { en: "saying a syllable or a word louder, longer and higher", ru: "ударение: произнесение слога или слова громче, дольше и выше", uz: "urg‘u: bo‘g‘in yoki so‘zni balandroq, cho‘ziqroq va yuqoriroq aytish" }, tr: { ru: "ударение", uz: "urg‘u" }, ex: "Put the stress on the important words.", exTr: { ru: "Ставьте ударение на важные слова.", uz: "Muhim so‘zlarga urg‘u bering." } },
+          { w: "beat", ipa: "/biːt/", pos: "noun", def: { en: "one regular tap of the rhythm, like a drum", ru: "доля, удар ритма — как удар барабана", uz: "ritmning bir zarbi, xuddi nog‘ora zarbidek" }, tr: { ru: "удар, доля", uz: "zarb" }, ex: "Tap the table on every beat.", exTr: { ru: "Отбивайте по столу на каждую долю.", uz: "Har bir zarbda stolni cherting." } },
+          { w: "content word", ipa: "/ˈkɒntent wɜːd/", pos: "phrase", def: { en: "a word with its own meaning: a noun, verb, adjective or adverb", ru: "знаменательное слово: существительное, глагол, прилагательное или наречие", uz: "mazmunli so‘z: ot, fe’l, sifat yoki ravish" }, tr: { ru: "знаменательное слово", uz: "mazmunli so‘z" }, ex: "Content words are always stressed.", exTr: { ru: "Знаменательные слова всегда ударные.", uz: "Mazmunli so‘zlar doim urg‘uli bo‘ladi." } },
+          { w: "function word", ipa: "/ˈfʌŋkʃn wɜːd/", pos: "phrase", def: { en: "a grammar word such as a, the, to, of, is, can", ru: "служебное слово: a, the, to, of, is, can и подобные", uz: "yordamchi so‘z: a, the, to, of, is, can kabi" }, tr: { ru: "служебное слово", uz: "yordamchi so‘z" }, ex: "Function words are short and quiet.", exTr: { ru: "Служебные слова короткие и тихие.", uz: "Yordamchi so‘zlar qisqa va past aytiladi." } },
+          { w: "syllable", ipa: "/ˈsɪləbl/", pos: "noun", def: { en: "a part of a word with one vowel sound: teach-er has two", ru: "слог: часть слова с одним гласным звуком; в teach-er их два", uz: "bo‘g‘in: bitta unli tovushli so‘z qismi; teach-er da ikkita" }, tr: { ru: "слог", uz: "bo‘g‘in" }, ex: "Which syllable is stressed in computer?", exTr: { ru: "Какой слог ударный в слове computer?", uz: "computer so‘zida qaysi bo‘g‘in urg‘uli?" } },
+          { w: "schwa", ipa: "/ʃwɑː/", pos: "noun", def: { en: "the weak vowel /ə/, the most common sound in English", ru: "шва: слабый гласный /ə/, самый частый звук английского языка", uz: "shva: kuchsiz /ə/ unlisi, ingliz tilidagi eng ko‘p uchraydigan tovush" }, tr: { ru: "шва", uz: "shva" }, ex: "The a in about is a schwa.", exTr: { ru: "Буква a в about читается как шва.", uz: "about dagi a — shva." } },
+          { w: "weak form", ipa: "/ˈwiːk fɔːm/", pos: "phrase", def: { en: "the short, quiet pronunciation of a function word", ru: "слабая форма: короткое, тихое произношение служебного слова", uz: "kuchsiz shakl: yordamchi so‘zning qisqa, past talaffuzi" }, tr: { ru: "слабая форма", uz: "kuchsiz shakl" }, ex: "The weak form of can is /kən/.", exTr: { ru: "Слабая форма can — /kən/.", uz: "can ning kuchsiz shakli — /kən/." } },
+          { w: "emphasise", ipa: "/ˈemfəsaɪz/", pos: "verb", def: { en: "to make a word stand out because it is important", ru: "выделять слово, потому что оно важно", uz: "so‘zni muhimligi uchun ajratib ko‘rsatmoq" }, tr: { ru: "подчёркивать", uz: "ta’kidlamoq" }, ex: "She emphasised the word never.", exTr: { ru: "Она подчеркнула слово never.", uz: "U never so‘zini ta’kidladi." } },
+          { w: "steady", ipa: "/ˈstedi/", pos: "adjective", def: { en: "not changing speed; regular and even", ru: "ровный, равномерный, без изменения темпа", uz: "bir tekis, tezligini o‘zgartirmaydigan" }, tr: { ru: "ровный", uz: "bir tekis" }, ex: "Keep a steady rhythm when you read aloud.", exTr: { ru: "Держите ровный ритм, когда читаете вслух.", uz: "Ovoz chiqarib o‘qiganda bir tekis ritmni saqlang." } },
+        ],
+      },
+      {
+        t: "listen", title: "Dilnoza's working week",
+        intro: {
+          en: "Dilnoza talks about her week. Do not try to catch every word — listen for the strong beats and you will understand the meaning.",
+          ru: "Дилноза рассказывает о своей неделе. Не пытайтесь услышать каждое слово — слушайте сильные доли, и смысл станет понятен.",
+          uz: "Dilnoza o‘z haftasi haqida gapiradi. Har bir so‘zni ilg‘ashga urinmang — kuchli zarblarga quloq soling, ma’no tushunarli bo‘ladi.",
+        },
+        lines: [
+          { who: "Dilnoza", voice: "f", text: "I get up at seven and have breakfast with my sister.", tr: { ru: "Я встаю в семь и завтракаю с сестрой.", uz: "Soat yettida turaman va singlim bilan nonushta qilaman." } },
+          { who: "Dilnoza", voice: "f", text: "From Monday to Friday I work in an office in the centre of the city.", tr: { ru: "С понедельника по пятницу я работаю в офисе в центре города.", uz: "Dushanbadan jumagacha shahar markazidagi ofisda ishlayman." } },
+          { who: "Dilnoza", voice: "f", text: "I don't have a car, so I go to work by bus.", tr: { ru: "У меня нет машины, поэтому я езжу на работу на автобусе.", uz: "Mashinam yo‘q, shuning uchun ishga avtobusda boraman." } },
+          { who: "Dilnoza", voice: "f", text: "The journey takes about forty minutes.", tr: { ru: "Дорога занимает около сорока минут.", uz: "Yo‘l taxminan qirq daqiqa oladi." } },
+          { who: "Dilnoza", voice: "f", text: "In the evening I meet my friends in a small café near the park.", tr: { ru: "Вечером я встречаюсь с друзьями в маленьком кафе рядом с парком.", uz: "Kechqurun do‘stlarim bilan park yonidagi kichik kafeda uchrashaman." } },
+          { who: "Dilnoza", voice: "f", text: "I didn't say I don't like my job. I said it is tiring.", tr: { ru: "Я не говорила, что мне не нравится работа. Я сказала, что она утомительная.", uz: "Men ishim yoqmaydi demadim. Charchatadi dedim." } },
+        ],
+      },
+      {
+        t: "mistakes",
+        items: [
+          {
+            wrong: "I WANT TO GO TO THE SHOP. (every word equally strong)", right: "I WANT to GO to the SHOP.",
+            why: { en: "Giving every word a full vowel is the number-one rhythm mistake for Russian and Uzbek speakers. Only want, go and shop are beats here.", ru: "Полный гласный в каждом слове — главная ритмическая ошибка русскоязычных. Удары здесь только на want, go и shop.", uz: "Har bir so‘zga to‘liq unli berish — o‘zbek tilida so‘zlashuvchilarning asosiy ritm xatosi. Bu yerda zarb faqat want, go va shop da." },
+          },
+          {
+            wrong: "HE GAVE IT to ME. (pronouns stressed in neutral speech)", right: "He GAVE it to me.",
+            why: { en: "Pronouns are function words. Stress them only for contrast: HE gave it to me, not SHE.", ru: "Местоимения — служебные слова. Выделяйте их только для противопоставления: HE gave it to me, not SHE.", uz: "Olmoshlar — yordamchi so‘zlar. Ularga faqat qarama-qarshilik uchun urg‘u bering: HE gave it to me, not SHE." },
+          },
+          {
+            wrong: "I can /kæn/ help you tomorrow.", right: "I can /kən/ help you tomorrow.",
+            why: { en: "In a positive sentence can is weak. A strong /kæn/ in the middle makes the listener expect a contrast or hear can't.", ru: "В утвердительном предложении can слабое. Сильное /kæn/ в середине заставляет слушателя ждать противопоставления или слышать can't.", uz: "Bo‘lishli gapda can kuchsiz. O‘rtadagi kuchli /kæn/ tinglovchini qarama-qarshilik kutishga majbur qiladi yoki can't deb eshitiladi." },
+          },
+          {
+            wrong: "The … teacher … gave … us … a … list. (a pause after every word)", right: "The TEACHer gave us a LIST.",
+            why: { en: "Pauses belong to punctuation, not to word boundaries. Inside a phrase the words run together.", ru: "Паузы относятся к знакам препинания, а не к границам слов. Внутри фразы слова сливаются.", uz: "Pauzalar tinish belgilariga tegishli, so‘z chegaralariga emas. Ibora ichida so‘zlar qo‘shilib ketadi." },
+          },
+          {
+            wrong: "the /ðiː/ book, to /tuː/ school, for /fɔː/ you (full vowels everywhere)", right: "the /ðə/ book, to /tə/ school, for /fə/ you",
+            why: { en: "Function words have two pronunciations. The weak one is the normal one; the strong one is only for the end of a sentence or for contrast.", ru: "У служебных слов два произношения. Слабое — обычное; сильное — только в конце предложения или при противопоставлении.", uz: "Yordamchi so‘zlarning ikki xil talaffuzi bor. Kuchsizi — odatiysi; kuchlisi faqat gap oxirida yoki qarama-qarshilikda." },
+          },
+        ],
+      },
+      {
+        t: "ex", ex: {
+          id: "b1-rhythm-e1", kind: "mc", instr: CHOOSE,
+          prompt: "Which group of words is normally stressed in an English sentence?",
+          options: ["nouns, main verbs and adjectives", "articles, prepositions and pronouns", "every word, equally"],
+          answer: 0,
+          wrong: {
+            1: { en: "These are function words: short, quiet and usually reduced to /ə/.", ru: "Это служебные слова: короткие, тихие, обычно сводятся к /ə/.", uz: "Bular yordamchi so‘zlar: qisqa, past va odatda /ə/ ga qisqaradi." },
+            2: { en: "That is the syllable-timed rhythm of Russian and Uzbek, not of English.", ru: "Это слоговой ритм русского и узбекского, а не английского.", uz: "Bu rus va o‘zbek tilining bo‘g‘in ritmi, ingliz tiliniki emas." },
+          },
+          hint: { en: "Which words would survive in a telegram?", ru: "Какие слова остались бы в телеграмме?", uz: "Telegrammada qaysi so‘zlar qolardi?" },
+          why: { en: "Content words (nouns, main verbs, adjectives, adverbs) carry the meaning and therefore the beats.", ru: "Знаменательные слова (существительные, смысловые глаголы, прилагательные, наречия) несут смысл, а значит и удары.", uz: "Mazmunli so‘zlar (otlar, asosiy fe’llar, sifatlar, ravishlar) ma’noni, demak zarbni ham olib yuradi." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "b1-rhythm-e2", kind: "multi",
+          instr: { en: "Choose all the content words in the sentence “She bought a ticket at the station.”", ru: "Выберите все знаменательные слова в предложении «She bought a ticket at the station.»", uz: "“She bought a ticket at the station.” gapidagi barcha mazmunli so‘zlarni tanlang." },
+          prompt: "Which words are stressed?",
+          options: ["bought", "a", "ticket", "at", "station", "the"],
+          answer: [0, 2, 4],
+          hint: { en: "Three words tell you what happened; the rest are glue.", ru: "Три слова сообщают, что произошло; остальные — «клей».", uz: "Uch so‘z nima bo‘lganini aytadi; qolganlari — “yelim”." },
+          why: { en: "BOUGHT a TICKet at the STAtion — a verb and two nouns are the beats; a, at and the are weak.", ru: "BOUGHT a TICKet at the STAtion — глагол и два существительных дают удары; a, at и the слабые.", uz: "BOUGHT a TICKet at the STAtion — fe’l va ikki ot zarb beradi; a, at va the kuchsiz." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "b1-rhythm-e3", kind: "mc", instr: CHOOSE,
+          prompt: "How many beats does “The dogs have eaten the bones.” have?",
+          options: ["three beats: DOGS, EAten, BONES", "six beats: one for every word", "two beats: DOGS and BONES"],
+          answer: 0,
+          wrong: { 1: { en: "Function words do not get beats, however many of them there are.", ru: "Служебные слова не получают ударов, сколько бы их ни было.", uz: "Yordamchi so‘zlar qancha bo‘lsa ham zarb olmaydi." } },
+          hint: { en: "Count only the content words.", ru: "Считайте только знаменательные слова.", uz: "Faqat mazmunli so‘zlarni sanang." },
+          why: { en: "dogs, eaten and bones are content words, so the sentence takes about the same time as Dogs eat bones.", ru: "dogs, eaten и bones — знаменательные слова, поэтому предложение занимает примерно столько же времени, сколько Dogs eat bones.", uz: "dogs, eaten va bones — mazmunli so‘zlar, shuning uchun gap Dogs eat bones bilan deyarli bir xil vaqt oladi." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "b1-rhythm-e4", kind: "mc", instr: CHOOSE,
+          prompt: "“I didn't say SHE took your money.” What does the stress on SHE mean?",
+          options: ["Somebody else took the money.", "She took something else.", "I wrote it instead of saying it."],
+          answer: 0,
+          wrong: {
+            1: { en: "That is the meaning when you stress MONEY.", ru: "Это смысл, когда ударение падает на MONEY.", uz: "Bu MONEY ga urg‘u berilgandagi ma’no." },
+            2: { en: "That is the meaning when you stress SAY.", ru: "Это смысл, когда ударение падает на SAY.", uz: "Bu SAY ga urg‘u berilgandagi ma’no." },
+          },
+          hint: { en: "The stressed word is the one you are correcting.", ru: "Ударное слово — то, которое вы поправляете.", uz: "Urg‘uli so‘z — siz tuzatayotgan so‘z." },
+          why: { en: "Stressing a word denies that word: not SHE — it was somebody else.", ru: "Ударение на слове отрицает именно это слово: not SHE — это был кто-то другой.", uz: "So‘zga urg‘u berish o‘sha so‘zni inkor qiladi: not SHE — bu boshqa odam edi." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "b1-rhythm-e5", kind: "match",
+          instr: { en: "Match each group of words with its behaviour in the rhythm.", ru: "Соедините каждую группу слов с её поведением в ритме.", uz: "Har bir so‘z guruhini ritmdagi xatti-harakati bilan moslang." },
+          pairs: [
+            { en: "nouns and main verbs", m: { en: "stressed: loud, long and clear", ru: "ударные: громкие, долгие и чёткие", uz: "urg‘uli: baland, cho‘ziq va aniq" } },
+            { en: "articles a and the", m: { en: "unstressed: usually /ə/ and /ðə/", ru: "безударные: обычно /ə/ и /ðə/", uz: "urg‘usiz: odatda /ə/ va /ðə/" } },
+            { en: "prepositions to, of, for", m: { en: "unstressed, with a weak vowel in the middle of a phrase", ru: "безударные, со слабым гласным в середине фразы", uz: "urg‘usiz, ibora o‘rtasida kuchsiz unli bilan" } },
+            { en: "not and never", m: { en: "always stressed, because they change the meaning", ru: "всегда ударные, потому что меняют смысл", uz: "doim urg‘uli, chunki ma’noni o‘zgartiradi" } },
+            { en: "question words what and where", m: { en: "stressed at the beginning of a question", ru: "ударные в начале вопроса", uz: "savol boshida urg‘uli" } },
+          ],
+          hint: { en: "Grammar words are weak; meaning words are strong.", ru: "Служебные слова слабые; слова со смыслом сильные.", uz: "Grammatik so‘zlar kuchsiz; ma’noli so‘zlar kuchli." },
+          why: { en: "The beat falls on words that carry information, and negatives and question words always carry information.", ru: "Удар падает на слова, несущие информацию, а отрицания и вопросительные слова всегда её несут.", uz: "Zarb ma’lumot tashiydigan so‘zlarga tushadi, inkor va so‘roq so‘zlari esa doim ma’lumot tashiydi." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "b1-rhythm-e6", kind: "fill",
+          instr: { en: "Complete the sentence with one word from the lesson.", ru: "Дополните предложение одним словом из урока.", uz: "Gapni darsdagi bitta so‘z bilan to‘ldiring." },
+          prompt: "The weak vowel /ə/ that we hear in to, of and about is called the ___.",
+          answer: ["schwa", "/ə/"],
+          tr: { ru: "Слабый гласный /ə/, который слышен в to, of и about, называется шва.", uz: "to, of va about da eshitiladigan kuchsiz /ə/ unlisi shva deb ataladi." },
+          hint: { en: "It is the most common vowel sound in English.", ru: "Это самый частый гласный звук английского языка.", uz: "Bu ingliz tilidagi eng ko‘p uchraydigan unli tovush." },
+          why: { en: "The schwa /ə/ is the sound of almost every unstressed syllable in English.", ru: "Шва /ə/ — звук почти каждого безударного слога в английском.", uz: "Shva /ə/ — ingliz tilidagi deyarli har bir urg‘usiz bo‘g‘inning tovushi." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "b1-rhythm-e7", kind: "fill",
+          instr: { en: "Write the one content word that is missing.", ru: "Напишите недостающее знаменательное слово.", uz: "Tushib qolgan mazmunli so‘zni yozing." },
+          prompt: "In “I went to the market”, the two stressed words are went and ___.",
+          answer: ["market"],
+          tr: { ru: "В предложении «I went to the market» два ударных слова — went и market.", uz: "“I went to the market” gapida ikkita urg‘uli so‘z bor — went va market." },
+          hint: { en: "Which word carries the new information?", ru: "Какое слово несёт новую информацию?", uz: "Qaysi so‘z yangi ma’lumotni tashiydi?" },
+          why: { en: "I WENT to the MARket — the verb and the final noun are the beats; I, to and the are weak.", ru: "I WENT to the MARket — глагол и конечное существительное дают удары; I, to и the слабые.", uz: "I WENT to the MARket — fe’l va oxirgi ot zarb beradi; I, to va the kuchsiz." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "b1-rhythm-e8", kind: "multi",
+          instr: { en: "Choose all the words that keep a strong vowel even in fast speech.", ru: "Выберите все слова, которые сохраняют сильный гласный даже в быстрой речи.", uz: "Tez nutqda ham kuchli unlisini saqlaydigan barcha so‘zlarni tanlang." },
+          prompt: "Which words are never reduced?",
+          options: ["can't", "never", "of", "to", "what"],
+          answer: [0, 1, 4],
+          hint: { en: "Negatives and question words always carry information.", ru: "Отрицания и вопросительные слова всегда несут информацию.", uz: "Inkor va so‘roq so‘zlari doim ma’lumot tashiydi." },
+          why: { en: "can't /kɑːnt/, never and what are content-like words with full vowels. of /əv/ and to /tə/ are classic weak forms.", ru: "can't /kɑːnt/, never и what ведут себя как знаменательные слова с полным гласным. of /əv/ и to /tə/ — классические слабые формы.", uz: "can't /kɑːnt/, never va what to‘liq unlili mazmunli so‘zlar kabi. of /əv/ va to /tə/ — klassik kuchsiz shakllar." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "b1-rhythm-e9", kind: "listen", instr: LISTEN,
+          say: "I don't have a car, so I go to work by bus.",
+          prompt: "How does Dilnoza travel to work?",
+          options: ["By bus.", "By car.", "On foot."],
+          answer: 0,
+          hint: { en: "The beats are don't, car, go, work and bus.", ru: "Удары — don't, car, go, work и bus.", uz: "Zarblar — don't, car, go, work va bus." },
+          why: { en: "She says she does not have a car, and the last beat of the sentence is BUS.", ru: "Она говорит, что машины у неё нет, а последний удар в предложении — BUS.", uz: "U mashinasi yo‘qligini aytadi, gapning oxirgi zarbi esa — BUS." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "b1-rhythm-e10", kind: "listen", instr: LISTEN,
+          say: "The journey takes about forty minutes.",
+          prompt: "How long is the journey?",
+          options: ["About forty minutes.", "About fourteen minutes.", "About four hours."],
+          answer: 0,
+          wrong: { 1: { en: "Listen to the stress: FORty has the beat on the first syllable, fourTEEN on the second.", ru: "Слушайте ударение: в FORty оно на первом слоге, в fourTEEN — на втором.", uz: "Urg‘uga quloq soling: FORty da u birinchi bo‘g‘inda, fourTEEN da ikkinchisida." } },
+          hint: { en: "Which syllable is louder — the first or the second?", ru: "Какой слог громче — первый или второй?", uz: "Qaysi bo‘g‘in balandroq — birinchisimi yoki ikkinchisi?" },
+          why: { en: "FORty = 40 (stress on the first syllable); fourTEEN = 14 (stress on the second). Here the first syllable is stressed.", ru: "FORty = 40 (ударение на первом слоге); fourTEEN = 14 (на втором). Здесь ударный первый слог.", uz: "FORty = 40 (urg‘u birinchi bo‘g‘inda); fourTEEN = 14 (ikkinchisida). Bu yerda birinchi bo‘g‘in urg‘uli." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "b1-rhythm-e11", kind: "listen", instr: LISTEN,
+          say: "I didn't say I don't like my job. I said it is tiring.",
+          prompt: "What is Dilnoza correcting?",
+          options: ["What somebody thinks she said.", "The time of her bus.", "The name of her office."],
+          answer: 0,
+          hint: { en: "She repeats the same verb twice: didn't say … said.", ru: "Она дважды повторяет один и тот же глагол: didn't say … said.", uz: "U bir xil fe’lni ikki marta takrorlaydi: didn't say … said." },
+          why: { en: "When you correct somebody, English stresses the word that is wrong: I didn't SAY that — I said it is TIring.", ru: "Когда вы кого-то поправляете, английский выделяет ошибочное слово: I didn't SAY that — I said it is TIring.", uz: "Kimnidir tuzatganda ingliz tili xato so‘zni ajratib ko‘rsatadi: I didn't SAY that — I said it is TIring." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "b1-rhythm-e12", kind: "fix", instr: FIX,
+          sentence: "Content words are usually unstressed in English.", at: 4, answer: ["stressed"],
+          hint: { en: "Which words carry the beats — content or function words?", ru: "Какие слова несут удары — знаменательные или служебные?", uz: "Zarbni qaysi so‘zlar olib yuradi — mazmunlimi yoki yordamchimi?" },
+          why: { en: "Content words are usually stressed in English; function words are the unstressed ones.", ru: "Знаменательные слова в английском обычно ударные; безударные — служебные.", uz: "Ingliz tilida mazmunli so‘zlar odatda urg‘uli; urg‘usizlari — yordamchi so‘zlar." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "b1-rhythm-e13", kind: "fix", instr: FIX,
+          sentence: "Prepositions like to and of are usually stressed.", at: 7, answer: ["unstressed", "weak", "reduced"],
+          hint: { en: "How do you pronounce to in to school?", ru: "Как вы произносите to в to school?", uz: "to school dagi to ni qanday aytasiz?" },
+          why: { en: "Prepositions are function words: unstressed, short and usually with the schwa — to /tə/, of /əv/.", ru: "Предлоги — служебные слова: безударные, короткие, обычно со швой — to /tə/, of /əv/.", uz: "Predloglar — yordamchi so‘zlar: urg‘usiz, qisqa va odatda shva bilan — to /tə/, of /əv/." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "b1-rhythm-e14", kind: "order", instr: ORDER_Q,
+          words: ["What", "time", "does", "the", "film", "start?"],
+          tr: { ru: "Во сколько начинается фильм?", uz: "Film soat nechada boshlanadi?" },
+          hint: { en: "The beats are WHAT TIME … FILM START. Put the weak words between them.", ru: "Удары — WHAT TIME … FILM START. Слабые слова поставьте между ними.", uz: "Zarblar — WHAT TIME … FILM START. Kuchsiz so‘zlarni ular orasiga qo‘ying." },
+          why: { en: "What time does the film start? — does and the are weak, so the question has four beats.", ru: "What time does the film start? — does и the слабые, поэтому в вопросе четыре удара.", uz: "What time does the film start? — does va the kuchsiz, shuning uchun savolda to‘rtta zarb bor." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "b1-rhythm-e15", kind: "dict", instr: DICT,
+          say: "I get up at seven and have breakfast with my sister.",
+          answer: ["I get up at seven and have breakfast with my sister.", "I get up at seven and have breakfast with my sister"],
+          hint: { en: "Eleven words, but only five beats: GET UP, SEVen, BREAKfast, SISter.", ru: "Одиннадцать слов, но всего пять ударов: GET UP, SEVen, BREAKfast, SISter.", uz: "O‘n bitta so‘z, lekin bor-yo‘g‘i beshta zarb: GET UP, SEVen, BREAKfast, SISter." },
+          why: { en: "The weak words at, and, with and my almost disappear: /ət/, /ən/, /wɪð/, /mə/.", ru: "Слабые слова at, and, with и my почти исчезают: /ət/, /ən/, /wɪð/, /mə/.", uz: "Kuchsiz so‘zlar at, and, with va my deyarli yo‘qoladi: /ət/, /ən/, /wɪð/, /mə/." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "b1-rhythm-e16", kind: "dict", instr: DICT,
+          say: "She bought a ticket at the station.",
+          answer: ["She bought a ticket at the station.", "She bought a ticket at the station"],
+          hint: { en: "Three beats and four small words.", ru: "Три удара и четыре маленьких слова.", uz: "Uchta zarb va to‘rtta kichik so‘z." },
+          why: { en: "/ʃi ˈbɔːt ə ˈtɪkɪt ət ðə ˈsteɪʃn/ — a, at and the are all /ə/.", ru: "/ʃi ˈbɔːt ə ˈtɪkɪt ət ðə ˈsteɪʃn/ — a, at и the звучат как /ə/.", uz: "/ʃi ˈbɔːt ə ˈtɪkɪt ət ðə ˈsteɪʃn/ — a, at va the hammasi /ə/." },
+        },
+      },
+      {
+        t: "speak", mode: "shadow",
+        prompt: {
+          en: "Listen and repeat. Tap the table on each capital letter and keep your taps even — the small words in between must get shorter, not louder.",
+          ru: "Послушайте и повторите. Отбивайте рукой каждую заглавную букву и держите ритм ровным — маленькие слова между ударами должны становиться короче, а не громче.",
+          uz: "Tinglang va takrorlang. Har bir bosh harfda stolni cherting va zarbni bir tekis saqlang — oradagi kichik so‘zlar balandroq emas, qisqaroq bo‘lishi kerak.",
+        },
+        lines: [
+          { voice: "f", text: "Dogs eat bones.", tr: { ru: "Собаки едят кости.", uz: "Itlar suyak yeydi." } },
+          { voice: "f", text: "The dogs have eaten the bones.", tr: { ru: "Собаки съели кости.", uz: "Itlar suyaklarni yeb bo‘lishdi." } },
+          { voice: "m", text: "I want to go to the shop.", tr: { ru: "Я хочу сходить в магазин.", uz: "Men do‘konga bormoqchiman." } },
+          { voice: "m2", text: "The teacher gave us a list of new words.", tr: { ru: "Учительница дала нам список новых слов.", uz: "O‘qituvchi bizga yangi so‘zlar ro‘yxatini berdi." } },
+          { voice: "f2", text: "He said sixty, not sixteen.", tr: { ru: "Он сказал шестьдесят, а не шестнадцать.", uz: "U oltmish dedi, o‘n olti emas." } },
+        ],
+      },
+      {
+        t: "write", min: 100,
+        prompt: {
+          en: "Write a short description of your typical working or study day (100–140 words). Then read it aloud twice: the first time word by word, the second time to a steady beat. Mark the stressed words in CAPITALS and count how many beats each sentence has.",
+          ru: "Напишите короткое описание своего обычного рабочего или учебного дня (100–140 слов). Затем прочитайте текст вслух дважды: сначала по словам, потом — в ровном ритме. Выделите ударные слова ЗАГЛАВНЫМИ буквами и посчитайте, сколько ударов в каждом предложении.",
+          uz: "O‘zingizning odatiy ish yoki o‘qish kuningiz haqida qisqa matn yozing (100–140 so‘z). So‘ng uni ikki marta ovoz chiqarib o‘qing: birinchi marta so‘zma-so‘z, ikkinchi marta bir tekis zarb bilan. Urg‘uli so‘zlarni KATTA harflar bilan belgilang va har bir gapda nechta zarb borligini sanang.",
+        },
+        tips: [
+          { en: "Mark only content words: nouns, main verbs, adjectives, adverbs and negatives.", ru: "Отмечайте только знаменательные слова: существительные, смысловые глаголы, прилагательные, наречия и отрицания.", uz: "Faqat mazmunli so‘zlarni belgilang: otlar, asosiy fe’llar, sifatlar, ravishlar va inkorlar." },
+          { en: "Try to put three or four beats in each sentence — more than five is hard to say in one breath.", ru: "Старайтесь, чтобы в предложении было три-четыре удара: больше пяти трудно произнести на одном дыхании.", uz: "Har bir gapda uch-to‘rtta zarb bo‘lishiga harakat qiling: beshtadan ko‘pini bir nafasda aytish qiyin." },
+          { en: "Record yourself on your phone and listen: can you hear a steady beat, or a pause after every word?", ru: "Запишите себя на телефон и послушайте: слышен ли ровный ритм или пауза после каждого слова?", uz: "O‘zingizni telefonga yozib oling va tinglang: bir tekis zarb eshitiladimi yoki har bir so‘zdan keyin pauzami?" },
+        ],
+        model: "On a normal weekday I get up at half past six and drink a cup of tea in the kitchen. My brother leaves earlier, so the flat is quiet. I check my messages, put my books in my bag and walk to the bus stop at the end of our street. The journey to the college takes about half an hour, and I usually listen to a podcast on the way. Classes start at nine and finish at two. After that I work in a small shop near the market until seven. In the evening I am tired, but I still read for twenty minutes before I sleep, because I want to improve my English a little every day.",
+        modelTr: {
+          ru: "В обычный будний день я встаю в половине седьмого и пью чашку чая на кухне. Брат уходит раньше, поэтому в квартире тихо. Я проверяю сообщения, кладу книги в сумку и иду к автобусной остановке в конце нашей улицы. Дорога до колледжа занимает примерно полчаса, и по пути я обычно слушаю подкаст. Занятия начинаются в девять и заканчиваются в два. После этого я работаю в маленьком магазине рядом с рынком до семи. Вечером я устаю, но всё равно читаю двадцать минут перед сном, потому что хочу каждый день немного улучшать свой английский.",
+          uz: "Oddiy ish kunida soat olti yarimda turaman va oshxonada bir piyola choy ichaman. Akam ertaroq chiqib ketadi, shuning uchun uyda jimlik. Xabarlarimni ko‘raman, kitoblarimni sumkaga solaman va ko‘chamiz oxiridagi avtobus bekatiga piyoda boraman. Kollejgacha yo‘l taxminan yarim soat oladi, yo‘lda odatda podkast tinglayman. Darslar to‘qqizda boshlanib, soat ikkida tugaydi. Undan keyin bozor yonidagi kichik do‘konda yettigacha ishlayman. Kechqurun charchayman, lekin baribir uxlashdan oldin yigirma daqiqa o‘qiyman, chunki ingliz tilimni har kuni ozgina bo‘lsa ham yaxshilamoqchiman.",
+        },
+      },
+    ],
+    quiz: [
+      {
+        id: "b1-rhythm-q1", kind: "mc", instr: CHOOSE,
+        prompt: "Which list contains only function words?",
+        options: ["the, of, can", "book, run, fast", "never, what, red"],
+        answer: 0,
+        hint: { en: "Function words have no meaning of their own.", ru: "У служебных слов нет собственного значения.", uz: "Yordamchi so‘zlarning o‘z ma’nosi yo‘q." },
+        why: { en: "the, of and can are grammar words with weak forms. The other lists contain nouns, verbs, adjectives and negatives — all stressed.", ru: "the, of и can — служебные слова со слабыми формами. В остальных списках существительные, глаголы, прилагательные и отрицания — все ударные.", uz: "the, of va can — kuchsiz shaklli grammatik so‘zlar. Boshqa ro‘yxatlarda otlar, fe’llar, sifatlar va inkorlar bor — hammasi urg‘uli." },
+      },
+      {
+        id: "b1-rhythm-q2", kind: "mc", instr: CHOOSE,
+        prompt: "In “I'm going to the market”, which word normally carries the main stress?",
+        options: ["going", "to", "market"],
+        answer: 2,
+        hint: { en: "Where does the default main stress fall?", ru: "Куда падает главное ударение по умолчанию?", uz: "Odatiy asosiy urg‘u qayerga tushadi?" },
+        why: { en: "The main stress falls on the last content word: I'm going to the MARket.", ru: "Главное ударение падает на последнее знаменательное слово: I'm going to the MARket.", uz: "Asosiy urg‘u oxirgi mazmunli so‘zga tushadi: I'm going to the MARket." },
+      },
+      {
+        id: "b1-rhythm-q3", kind: "fill",
+        instr: { en: "Complete the sentence with one word.", ru: "Дополните предложение одним словом.", uz: "Gapni bitta so‘z bilan to‘ldiring." },
+        prompt: "In the phrase a cup of tea, the vowel of of is the weak sound called the ___.",
+        answer: ["schwa", "/ə/"],
+        tr: { ru: "В словосочетании a cup of tea гласный в of — это слабый звук, который называется шва.", uz: "a cup of tea iborasida of ning unlisi — shva deb ataladigan kuchsiz tovush." },
+        hint: { en: "/ə/ has a special name.", ru: "У звука /ə/ есть особое название.", uz: "/ə/ tovushining maxsus nomi bor." },
+        why: { en: "of is pronounced /əv/ in the middle of a phrase — the schwa is the sound of English weak forms.", ru: "В середине фразы of звучит как /əv/ — шва и есть звук английских слабых форм.", uz: "Ibora o‘rtasida of /əv/ deb aytiladi — shva ingliz tilidagi kuchsiz shakllarning tovushi." },
+      },
+      {
+        id: "b1-rhythm-q4", kind: "listen", instr: LISTEN,
+        say: "He said sixty, not sixteen.",
+        prompt: "Which number is correct?",
+        options: ["sixty", "sixteen", "six"],
+        answer: 0,
+        hint: { en: "Listen for the word before not.", ru: "Слушайте слово перед not.", uz: "not dan oldingi so‘zga quloq soling." },
+        why: { en: "The speaker corrects a mistake: sixty (SIXty, first syllable) is right, sixteen (sixTEEN, second syllable) is wrong.", ru: "Говорящий исправляет ошибку: верно sixty (SIXty, первый слог), неверно sixteen (sixTEEN, второй слог).", uz: "So‘zlovchi xatoni tuzatadi: sixty (SIXty, birinchi bo‘g‘in) to‘g‘ri, sixteen (sixTEEN, ikkinchi bo‘g‘in) noto‘g‘ri." },
+      },
+      {
+        id: "b1-rhythm-q5", kind: "multi",
+        instr: { en: "Choose all the words that are normally unstressed in a sentence.", ru: "Выберите все слова, которые в предложении обычно безударны.", uz: "Gapda odatda urg‘usiz bo‘ladigan barcha so‘zlarni tanlang." },
+        prompt: "Which words are normally weak?",
+        options: ["and", "house", "for", "beautiful", "was"],
+        answer: [0, 2, 4],
+        hint: { en: "Conjunctions, prepositions and auxiliary verbs.", ru: "Союзы, предлоги и вспомогательные глаголы.", uz: "Bog‘lovchilar, predloglar va yordamchi fe’llar." },
+        why: { en: "and /ən/, for /fə/ and was /wəz/ are weak forms. house and beautiful are content words and always carry a beat.", ru: "and /ən/, for /fə/ и was /wəz/ — слабые формы. house и beautiful — знаменательные слова и всегда несут удар.", uz: "and /ən/, for /fə/ va was /wəz/ — kuchsiz shakllar. house va beautiful — mazmunli so‘zlar va doim zarb oladi." },
+      },
+    ],
+  },
 ];

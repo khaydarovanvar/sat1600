@@ -2540,7 +2540,7 @@ export const LESSONS: ELesson[] = [
       },
       {
         id: "b1-shopping-read-q5", kind: "order", instr: ORDER,
-        words: ["Hungry", "shoppers", "often", "buy", "more", "food", "than", "they", "need."],
+        words: ["Hungry", "shoppers", "buy", "more", "food", "than", "they", "need."],
         tr: { ru: "Голодные покупатели часто берут больше еды, чем им нужно.", uz: "Och xaridorlar ko‘pincha kerakligidan ko‘proq oziq-ovqat oladi." },
         hint: { en: "more + noun + than + clause.", ru: "more + существительное + than + придаточное.", uz: "more + ot + than + ergash gap." },
         why: { en: "more food than they need compares the amount bought with the amount needed.", ru: "more food than they need сравнивает купленное количество с нужным.", uz: "more food than they need sotib olingan miqdorni kerakli miqdor bilan solishtiradi." },
