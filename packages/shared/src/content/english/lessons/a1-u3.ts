@@ -1394,7 +1394,7 @@ export const LESSONS: ELesson[] = [
     ],
   },
   {
-    id: "a1-freq", level: "a1", unit: "a1-u3", title: "How often? Adverbs of frequency",
+    id: "a1-freq", level: "a1", unit: "a1-u3", title: "Adverbs of frequency",
     mins: 20, skills: ["grammar", "vocabulary", "listening"],
     goal: {
       en: "You will be able to say how often you do things with always, usually, often, sometimes and never, and ask questions with How often…?",
@@ -1715,7 +1715,7 @@ export const LESSONS: ELesson[] = [
     ],
   },
   {
-    id: "a1-time", level: "a1", unit: "a1-u3", title: "What time is it? Telling the time",
+    id: "a1-time", level: "a1", unit: "a1-u3", title: "Telling the time",
     mins: 20, skills: ["speaking", "vocabulary", "listening"],
     goal: {
       en: "You will be able to ask and tell the time, and say when things happen with at, in and on.",
@@ -2027,7 +2027,7 @@ export const LESSONS: ELesson[] = [
     ],
   },
   {
-    id: "a1-day-rev", level: "a1", unit: "a1-u3", title: "My day: review",
+    id: "a1-day-rev", level: "a1", unit: "a1-u3", title: "Review: a day in my life",
     mins: 15, skills: ["grammar", "reading", "writing"],
     goal: {
       en: "You will review everything from this unit: Present Simple, do/does, adverbs of frequency and telling the time.",
