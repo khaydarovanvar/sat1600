@@ -24,15 +24,28 @@ export interface BankFilter {
   /** Several domains or skills at once, from the builder (0014). */
   domains?: string[]; skills?: string[];
   difficulty?: Diff | ""; qtype?: QType | ""; status?: QStatus | ""; q?: string; hide?: boolean; limit?: number; offset?: number;
+  /** Test source as stored ("College Board", "Practice"), and the student's review flag (0015). */
+  source?: string; marked?: "" | "yes" | "no";
+  /** Draw only from questions from..to of the matching list, numbered 1..N in a fixed order (0015). */
+  from?: number; to?: number;
 }
+export interface SourceCount { source: string; section: Sec; n: number }
+export interface TopicsResult { topics: Topic[]; inTests: number; sources?: SourceCount[]; marked?: number }
+export type SetState = Record<string, { correct: boolean | null; saved: boolean; marked: boolean }>;
 export interface BankItem { id: string; section: Sec; domain: string; skill: string; difficulty: Diff | null; qtype: "mc" | "spr"; preview: string; figure: boolean; saved: boolean; status: "new" | "right" | "wrong" }
 export interface PracticeQ extends BankQ {
   domain: string; skill: string; difficulty: Diff | null;
-  saved?: boolean;
+  saved?: boolean; marked?: boolean; source?: string;
   mine: { answer: Ans; correct: boolean; tries: number } | null;
 }
 
-export const bankTopics = (hide: boolean) => rpc<{ topics: Topic[]; inTests: number }>("bank_topics", { p_hide: hide });
+export const bankTopics = (hide: boolean) => rpc<TopicsResult>("bank_topics", { p_hide: hide });
+/** How many questions match a filter; nothing else is sent. */
+export const bankCount = (f: BankFilter) => rpc<number>("bank_count", { p: f });
+/** Mark or unmark a question for review (the student's own flag, kept with saved questions). */
+export const bankFlag = (id: string, on: boolean) => rpc<{ marked: boolean }>("bank_flag", { p_id: id, p_on: on });
+/** The student's state on each question of a practice set, for the progress panel. */
+export const bankSetStatus = (ids: string[]) => rpc<SetState>("bank_set_status", { p_ids: ids });
 export const bankBrowse = (f: BankFilter) => rpc<{ total: number; rows: BankItem[] }>("bank_browse", { p: f });
 export const bankPick = (f: BankFilter, n: number) => rpc<string[]>("bank_pick", { p: f, p_n: n });
 export const bankQuestion = (id: string) => rpc<PracticeQ>("bank_question", { p_id: id });
@@ -51,7 +64,15 @@ export const domainLabel = (t: (k: string) => string, d: string) => (DOMAIN_KEY[
 /** The list a student is working through, so Previous / Next follow it. Kept for this browser tab only. */
 /** A practice set handed to the question page. `timed` adds a countdown that started at `at`;
  * it is practice, not an exam, so running out of time never blocks answering. */
-export interface BankSet { ids: string[]; label: string; back: string; timed?: boolean; mins?: number; at?: number }
+export interface BankSet {
+  ids: string[]; label: string; back: string; timed?: boolean; mins?: number; at?: number;
+  /** Section and topic named in the practice page's top bar. */
+  section?: Sec; topic?: string;
+  /** Milliseconds left when the timer was paused; the clock is stopped while this is set. */
+  pausedLeft?: number;
+  /** Questions answered in this session: id -> answered correctly. */
+  res?: Record<string, boolean>;
+}
 const SET_KEY = "sat1600.bankset";
 export const saveSet = (s: BankSet) => { try { sessionStorage.setItem(SET_KEY, JSON.stringify(s)); } catch { /* ignore */ } };
 export const loadSet = (): BankSet | null => { try { return JSON.parse(sessionStorage.getItem(SET_KEY) || "null"); } catch { return null; } };

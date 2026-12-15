@@ -2,7 +2,7 @@
  * of the app. Before the student checks the question the app has no answer to send, so the tutor
  * coaches the approach only; after Check it gets the official explanation and can walk through it. */
 import { useEffect, useRef, useState } from "react";
-import { Lightbulb, ListChecks, MessageSquare, Send, Shuffle, Target } from "lucide-react";
+import { BookOpen, ChevronRight, Crosshair, Lightbulb, ListChecks, MessageCircle, MessageSquare, Send, Shuffle, Target } from "lucide-react";
 import type { Question } from "@sat1600/shared";
 import { useT } from "@/lib/hooks";
 import { aiOn, askTutor, type Turn } from "@/lib/ai";
@@ -12,6 +12,7 @@ import { Thinking } from "@/components/tutor";
 import { RMascot } from "@/components/reaction";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { cn } from "@/lib/utils";
 
 export type ChatMsg = { r: "me" | "ai"; text: string; off?: boolean };
 
@@ -38,8 +39,10 @@ function asQuestion(q: BankQ, c?: Checked): { q: Question; answerText?: string }
   };
 }
 
-export function MockTutor({ q, checked, picked, msgs, setMsgs }: {
+export function MockTutor({ q, checked, picked, msgs, setMsgs, list }: {
   q: BankQ; checked?: Checked; picked?: number; msgs: ChatMsg[]; setMsgs: (qid: string, m: ChatMsg[]) => void;
+  /** Practice-workspace look: a card with five actions in a column; the chat opens under them. */
+  list?: boolean;
 }) {
   const { t, lang } = useT();
   const [ask, setAsk] = useState(""), [waiting, setWaiting] = useState<string | null>(null);
@@ -61,6 +64,62 @@ export function MockTutor({ q, checked, picked, msgs, setMsgs }: {
     setWaiting(null);
     setMsgs(qid, [...withMe, "text" in r ? { r: "ai", text: r.text } : { r: "ai", text: t("tu_" + r.fail), off: true }]);
   };
+
+  const [asking, setAsking] = useState(false);
+  const inputRef = useRef<HTMLInputElement>(null);
+  useEffect(() => { setAsking(false); }, [q.id]);
+  if (list) {
+    const acts: { l: string; i: JSX.Element; c: string; send?: string }[] = [
+      { l: t("ps_ai_hint"), i: <Lightbulb />, c: "text-[#F2B233]", send: t("ps_ai_hint_q") },
+      { l: t("ps_ai_explain"), i: <BookOpen />, c: "text-[#2F6FE4]", send: t(done ? "ps_ai_explain_q" : "ps_ai_explain_q0") },
+      { l: t("ps_ai_concept"), i: <Target />, c: "text-ink-2", send: t("ps_ai_concept_q") },
+      { l: t("ps_ai_similar"), i: <Crosshair />, c: "text-[#E5484D]", send: t("ps_ai_similar_q") },
+      { l: t("ps_ai_ask"), i: <MessageCircle />, c: "text-[#2F6FE4]" },
+    ];
+    const chatOpen = asking || msgs.length > 0 || !!waiting;
+    return (
+      <div className="flex min-h-0 flex-col">
+        <div className="flex items-center gap-3">
+          <RMascot name="ai" w={220} h={230} className="h-[84px] w-auto shrink-0" />
+          <span className="min-w-0 flex-1">
+            <b className="flex items-center gap-2 font-display text-[19px] font-extrabold"><span className="size-2.5 rounded-full bg-green" aria-label={t("tu_online")} />{t("mk_tab_ai")}</b>
+            <small className="mt-0.5 block text-[13.5px] leading-snug text-ink-2">{t("ps_ai_sub")}</small>
+          </span>
+        </div>
+        <ul className="mt-3 grid gap-2">
+          {acts.map((a) => (
+            <li key={a.l}>
+              <button type="button" disabled={!!waiting && !!a.send}
+                onClick={() => { if (a.send) void send(a.send); else { setAsking(true); window.setTimeout(() => inputRef.current?.focus(), 0); } }}
+                className="flex h-[46px] w-full items-center gap-3 rounded-xl border border-line bg-surface px-3.5 text-left text-[15px] font-semibold shadow-[0_2px_6px_rgba(6,69,47,.05)] transition hover:border-green/50 disabled:opacity-50">
+                <span className={cn("[&_svg]:size-5", a.c)}>{a.i}</span><span className="min-w-0 flex-1 truncate">{a.l}</span><ChevronRight className="size-4 text-ink-2" />
+              </button>
+            </li>
+          ))}
+        </ul>
+        {chatOpen && (
+          <>
+            <div className="mt-3 max-h-[340px] min-h-[120px] overflow-y-auto rounded-xl border border-line bg-canvas/60 px-3 py-2.5 text-sm" aria-live="polite">
+              <div className="grid gap-2">
+                {msgs.map((m, k) => m.r === "me"
+                  ? <div key={k} className="max-w-[85%] justify-self-end rounded-2xl rounded-br-sm bg-green px-3 py-1.5 text-white">{m.text}</div>
+                  : <div key={k} className={m.off ? "rounded-2xl rounded-bl-sm border border-warn-line bg-warn-bg px-3 py-2" : "rounded-2xl rounded-bl-sm bg-surface px-3 py-2"}><SafeMathText as="div" text={m.text} /></div>)}
+                {waiting === q.id && <Thinking />}
+                {!msgs.length && !waiting && <p className="text-ink-2">{t("mk_ai_empty")}</p>}
+              </div>
+              <div ref={endRef} />
+            </div>
+            <form className="mt-2 flex gap-2" onSubmit={(e) => { e.preventDefault(); const v = ask; setAsk(""); void send(v); }}>
+              <label htmlFor="ps-chat" className="sr-only">{t("ask_ph")}</label>
+              <Input id="ps-chat" ref={inputRef} placeholder={t("ask_ph")} value={ask} maxLength={1000} onChange={(e) => setAsk(e.target.value)} autoComplete="off" />
+              <Button type="submit" size="icon" aria-label={t("send_btn")} disabled={!!waiting}><Send /></Button>
+            </form>
+            <p className="mt-1.5 text-xs text-ink-2">{t(done ? "mk_ai_after" : "mk_ai_before")}</p>
+          </>
+        )}
+      </div>
+    );
+  }
 
   const btns: [string, JSX.Element, boolean][] = [
     [t("mk_ai_hint"), <Lightbulb key="h" />, !done],

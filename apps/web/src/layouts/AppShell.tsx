@@ -305,6 +305,8 @@ export function AppShell() {
   const exam = examFor(loc.pathname, stored);
   useEffect(() => { if (exam !== stored) kv.set("exam", exam); }, [exam, stored]);
   const inConnect = loc.pathname.startsWith("/connect");
+  /** Full-width workspace pages keep the header but not the sidebar (it stays in the menu). */
+  const focus = loc.pathname.startsWith("/question-bank/q/");
   const side = inConnect ? CONNECT_SIDE : exam === "ielts" ? IELTS_SIDE : exam === "english" ? ENGLISH_SIDE : SAT_SIDE,
     top = inConnect ? CONNECT_TOP : exam === "ielts" ? IELTS_TOP : exam === "english" ? ENGLISH_TOP : TOP;
   const home = exam === "ielts" ? "/ielts" : exam === "english" ? "/english" : "/dashboard", eng = exam === "english";
@@ -321,8 +323,8 @@ export function AppShell() {
     <div className="min-h-dvh">
       <a href="#main" className="sr-only-focusable fixed left-3 top-3 z-[60] rounded-lg bg-surface px-3 py-2 shadow-lift">Skip to content</a>
       <header className="sticky top-0 z-40 flex h-[68px] items-center gap-3.5 border-b border-line bg-surface px-5 max-md:gap-2 max-md:px-3">
-        <Button variant="outline" size="icon" className="lg:hidden" aria-label={t("menu")} aria-expanded={drawer} onClick={() => setDrawer(true)}><Menu /></Button>
-        <Button variant="outline" size="icon" className="max-lg:hidden" aria-label={t("collapse")} aria-pressed={mini} onClick={() => { setMini(!mini); kv.set("sidemin", !mini); }}>
+        <Button variant="outline" size="icon" className={cn(!focus && "lg:hidden")} aria-label={t("menu")} aria-expanded={drawer} onClick={() => setDrawer(true)}><Menu /></Button>
+        <Button variant="outline" size="icon" className={cn("max-lg:hidden", focus && "hidden")} aria-label={t("collapse")} aria-pressed={mini} onClick={() => { setMini(!mini); kv.set("sidemin", !mini); }}>
           {mini ? <PanelLeftOpen /> : <PanelLeftClose />}
         </Button>
         <Logo to={home} compact className="max-[380px]:hidden" />
@@ -375,10 +377,10 @@ export function AppShell() {
         </SheetContent>
       </Dialog>
 
-      <div className={cn("grid min-h-[calc(100dvh-68px)] lg:grid-cols-[248px_minmax(0,1fr)]", mini && "lg:grid-cols-[76px_minmax(0,1fr)]")}>
-        <aside className={cn("sticky top-[68px] h-[calc(100dvh-68px)] overflow-y-auto border-r max-lg:hidden", eng ? "border-deep bg-gradient-to-b from-deep to-[#053a27]" : "border-line bg-surface")}><SideNav items={side} mini={mini} dark={eng} /></aside>
-        <main id="main" ref={mainRef} className="min-w-0 px-7 pb-16 pt-6 max-md:px-4">
-          <div className="mx-auto flex max-w-[1280px] flex-col gap-5"><MaintenanceBanner /><Outlet /></div>
+      <div className={cn("grid min-h-[calc(100dvh-68px)]", !focus && "lg:grid-cols-[248px_minmax(0,1fr)]", !focus && mini && "lg:grid-cols-[76px_minmax(0,1fr)]")}>
+        <aside className={cn("sticky top-[68px] h-[calc(100dvh-68px)] overflow-y-auto border-r max-lg:hidden", focus && "hidden", eng ? "border-deep bg-gradient-to-b from-deep to-[#053a27]" : "border-line bg-surface")}><SideNav items={side} mini={mini} dark={eng} /></aside>
+        <main id="main" ref={mainRef} className={cn("min-w-0 px-7 pb-16 pt-6 max-md:px-4", focus && "px-5 pb-6 pt-4 max-md:px-3")}>
+          <div className={cn("mx-auto flex flex-col gap-5", focus ? "max-w-[1680px]" : "max-w-[1280px]")}><MaintenanceBanner /><Outlet /></div>
         </main>
       </div>
     </div>

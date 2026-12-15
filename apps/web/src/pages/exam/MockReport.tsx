@@ -7,7 +7,7 @@ import { ArrowLeft, ArrowRight, BookOpen, Calculator, CheckCircle2, ChevronDown,
 import { SKILL } from "@sat1600/shared";
 import { useT, useTitle } from "@/lib/hooks";
 import { cloudOn, useCloud } from "@/lib/cloud";
-import { mockErr, mockReview, type Review, type ReviewQ } from "@/lib/mocks";
+import { mockErr, mockMax, mockReview, mockTitle, type Review, type ReviewQ } from "@/lib/mocks";
 import { BankQuestion, BankText } from "@/components/BankText";
 import { EmptyState, Mascot, Note } from "@/components/common";
 import { Bar } from "@/components/kit";
@@ -26,7 +26,7 @@ export default function MockReport() {
   const nav = useNavigate();
   const { session, ready } = useCloud();
   const [r, setR] = useState<Review | null>(null), [err, setErr] = useState("");
-  useTitle(r?.title ? `${r.title} — ${t("mk_report")}` : t("mk_report"));
+  useTitle(r?.title ? `${mockTitle(t, r.title, r.part)} — ${t("mk_report")}` : t("mk_report"));
   useEffect(() => { if (ready && session) mockReview(id).then(setR, (e) => setErr(mockErr(e))); }, [id, ready, session]);
   const all = useMemo(() => r?.stages.flatMap((s, k) => s.questions.map((q, n) => ({ q, k, n, sec: s.sec, module: s.module }))) ?? [], [r]);
   const skills = useMemo(() => {
@@ -64,7 +64,7 @@ export default function MockReport() {
         <div className="flex flex-wrap items-center gap-6">
           <div className="min-w-0 flex-1 basis-[280px]">
             <div className="flex flex-wrap items-center gap-2">
-              <h1 className="font-display text-[clamp(22px,2.4vw,30px)] font-extrabold">{r.title ?? r.test}</h1>
+              <h1 className="font-display text-[clamp(22px,2.4vw,30px)] font-extrabold">{r.title ? mockTitle(t, r.title, r.part) : r.test}</h1>
               {ai ? <Badge variant="purple"><Sparkles className="size-3.5" />{t("mk_ai")}</Badge> : <Badge><CheckCircle2 className="size-3.5" />{t("mk_exam")}</Badge>}
             </div>
             <p className="text-sm text-ink-2">{t("mk_done_on", { d: date(r.completed) })}</p>
@@ -76,7 +76,7 @@ export default function MockReport() {
               </>
             ) : (
               <>
-                <p className="mt-4 font-display text-6xl font-extrabold tabular-nums text-green-ink">{r.result.total}<span className="text-2xl text-ink-2"> / 1600</span></p>
+                <p className="mt-4 font-display text-6xl font-extrabold tabular-nums text-green-ink">{r.result.total}<span className="text-2xl text-ink-2"> / {mockMax(r.part)}</span></p>
                 <p className="mt-1 text-sm font-semibold">{t("mk_estimate_lbl")}</p>
                 <p className="mt-1 text-xs text-ink-2">{t("mk_estimate_note")}</p>
               </>

@@ -7,7 +7,7 @@ const Tabs = TabsPrimitive.Root;
 /** Pill-style tab list (segmented control), as in the SAT1600 mockups. */
 const TabsList = React.forwardRef<React.ElementRef<typeof TabsPrimitive.List>, React.ComponentPropsWithoutRef<typeof TabsPrimitive.List>>(
   ({ className, ...props }, ref) => (
-    <TabsPrimitive.List ref={ref} className={cn("inline-flex max-w-full items-center gap-1 overflow-x-auto rounded-xl border border-line bg-surface p-1", className)} {...props} />
+    <TabsPrimitive.List ref={ref} className={cn("inline-flex max-w-full shrink-0 items-center gap-1 overflow-x-auto rounded-xl border border-line bg-surface p-1", className)} {...props} />
   ),
 );
 TabsList.displayName = TabsPrimitive.List.displayName;
@@ -24,7 +24,7 @@ TabsTrigger.displayName = TabsPrimitive.Trigger.displayName;
 /** Underlined tabs used inside cards. */
 const UTabsList = React.forwardRef<React.ElementRef<typeof TabsPrimitive.List>, React.ComponentPropsWithoutRef<typeof TabsPrimitive.List>>(
   ({ className, ...props }, ref) => (
-    <TabsPrimitive.List ref={ref} className={cn("flex max-w-full gap-1 overflow-x-auto border-b border-line", className)} {...props} />
+    <TabsPrimitive.List ref={ref} className={cn("flex max-w-full shrink-0 gap-1 overflow-x-auto border-b border-line", className)} {...props} />
   ),
 );
 UTabsList.displayName = "UTabsList";
@@ -38,7 +38,7 @@ const UTabsTrigger = React.forwardRef<React.ElementRef<typeof TabsPrimitive.Trig
 UTabsTrigger.displayName = "UTabsTrigger";
 
 const TabsContent = React.forwardRef<React.ElementRef<typeof TabsPrimitive.Content>, React.ComponentPropsWithoutRef<typeof TabsPrimitive.Content>>(
-  ({ className, ...props }, ref) => <TabsPrimitive.Content ref={ref} className={cn("focus-visible:outline-none", className)} {...props} />,
+  ({ className, ...props }, ref) => <TabsPrimitive.Content ref={ref} className={cn("focus-visible:outline-none data-[state=inactive]:hidden", className)} {...props} />,
 );
 TabsContent.displayName = TabsPrimitive.Content.displayName;
 

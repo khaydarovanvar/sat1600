@@ -285,7 +285,7 @@ function Runner({ init }: { init: Stage }) {
               className="group hidden w-4 shrink-0 cursor-col-resize touch-none items-center justify-center self-stretch lg:flex focus-visible:outline-none">
               <span className="h-16 w-1.5 rounded-full bg-line group-hover:bg-green group-focus-visible:bg-green" />
             </div>
-            <Card className="flex min-w-0 flex-col lg:sticky lg:top-[84px] lg:max-h-[calc(100dvh-180px)] lg:flex-1">
+            <Card className="flex min-w-0 flex-col overflow-hidden lg:sticky lg:top-[84px] lg:h-[calc(100dvh-180px)] lg:flex-1">
               <div className="flex items-center justify-between gap-2 border-b border-line px-5 py-3 font-bold">
                 <span>{t("tools")}</span>
                 <Button variant="ghost" size="sm" onClick={() => setPref({ panel: false })}><PanelRightClose />{t("ex_collapse")}</Button>
@@ -300,8 +300,8 @@ function Runner({ init }: { init: Stage }) {
                   <MockTutor q={q} checked={c} picked={typeof ans[q.id] === "number" ? (ans[q.id] as number) : undefined}
                     msgs={chat[q.id] ?? []} setMsgs={(qid, m) => setChat((x) => ({ ...x, [qid]: m }))} />
                 </TabsContent>}
-                {isMath && <TabsContent value="calc" className="p-4"><DesmosCalc id={"mock-" + S.id} compact className="h-[min(480px,62vh)]" fallback={<Grapher compact exprs={exprs} onChange={setExprs} />} /><p className="mt-2 text-xs text-ink-2">{t("ex_graph_note")}</p></TabsContent>}
-                {isMath && <TabsContent value="ref" className="p-4"><h3 className="mb-2 font-bold">{t("ref_t")}</h3>
+                {isMath && <TabsContent value="calc" className="mt-0 flex min-h-0 flex-1 flex-col p-4"><DesmosCalc id={"mock-" + S.id} compact className="h-[460px] lg:h-auto lg:min-h-[320px] lg:flex-1" fallback={<Grapher compact exprs={exprs} onChange={setExprs} />} /><p className="mt-2 shrink-0 text-xs text-ink-2">{t("ex_graph_note")}</p></TabsContent>}
+                {isMath && <TabsContent value="ref" className="mt-0 min-h-0 flex-1 overflow-y-auto p-4"><h3 className="mb-2 font-bold">{t("ref_t")}</h3>
                   <ul className="grid gap-1.5 text-sm">{REF.map(([k, v], n) => <li key={n}>{k && <b>{k} </b>}{v}</li>)}</ul></TabsContent>}
               </Tabs>
             </Card>
