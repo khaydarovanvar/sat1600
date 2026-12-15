@@ -1,14 +1,8 @@
-/* English Academy lessons for level A2. Loaded lazily - see content/english/index.ts.
-   Target content is always English and original; explanations, hints and feedback are in EN, RU and UZ (drafts for native review). */
+/* English Academy · unit a2-u1 — lesson content, loaded on demand. */
 import type { ELesson } from "../../../english";
 import { CHOOSE, CHOOSE_ALL, FILL_VERB, ORDER_Q, FIX, LISTEN, DICT } from "./shared";
 
 export const LESSONS: ELesson[] = [
-
-
-  /* ====================================================================================
-     A2 · Past Simple: regular and irregular verbs
-     ==================================================================================== */
   {
     id: "a2-past", level: "a2", unit: "a2-u1", title: "Past Simple: regular and irregular verbs",
     mins: 16, skills: ["grammar", "vocabulary", "listening"],

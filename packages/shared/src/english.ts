@@ -44,6 +44,8 @@ export type EBlock =
   | { t: "vocab"; words: EWord[] }
   | { t: "dialog"; lines: { who: string; voice: Voice; text: string; tr: Tr }[] }
   | { t: "reading"; title?: string; text: string; tr?: Tr; note?: L3 }
+  /** Listening text: audio first, transcript hidden until the student opens it (after the questions). */
+  | { t: "listen"; title?: string; intro?: L3; lines: { who?: string; voice: Voice; text: string; tr?: Tr }[] }
   | { t: "mistakes"; items: { wrong: string; right: string; why: L3 }[] }
   /** Speaking task: shadow = listen and repeat each line; role = the student reads one part of a short dialogue aloud. */
   | { t: "speak"; mode: "shadow" | "role"; prompt: L3; lines: { who?: string; voice: Voice; text: string; tr?: Tr }[] }

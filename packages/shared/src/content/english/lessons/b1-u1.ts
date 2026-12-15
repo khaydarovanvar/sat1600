@@ -1,14 +1,8 @@
-/* English Academy lessons for level B1. Loaded lazily - see content/english/index.ts.
-   Target content is always English and original; explanations, hints and feedback are in EN, RU and UZ (drafts for native review). */
+/* English Academy · unit b1-u1 — lesson content, loaded on demand. */
 import type { ELesson } from "../../../english";
 import { CHOOSE, CHOOSE_ALL, ORDER_Q, FIX, LISTEN, DICT } from "./shared";
 
 export const LESSONS: ELesson[] = [
-
-
-  /* ====================================================================================
-     B1 · Present Perfect: life experiences
-     ==================================================================================== */
   {
     id: "b1-pp", level: "b1", unit: "b1-u1", title: "Present Perfect: life experiences",
     mins: 18, skills: ["grammar", "vocabulary", "listening"],
