@@ -1150,4 +1150,385 @@ export const LESSONS: ELesson[] = [
       },
     ],
   },
+  {
+    id: "b1-deduce-speak", level: "b1", unit: "b1-u8", title: "Speaking: what's happening here?",
+    mins: 15, skills: ["speaking", "listening", "grammar"],
+    goal: {
+      en: "You will be able to describe a photo or a situation, say where things are, speculate about who the people are, what they are doing and how they feel (She must be…, They might be…, It can't be…), and give your evidence, as in a speaking exam.",
+      ru: "Вы научитесь описывать фотографию или ситуацию, говорить, где что находится, высказывать предположения о том, кто эти люди, что они делают и что чувствуют (She must be…, They might be…, It can't be…), и объяснять, на чём основаны ваши выводы, как на устном экзамене.",
+      uz: "Siz rasm yoki vaziyatni tasvirlashni, narsalar qayerda ekanini aytishni, odamlar kim ekani, nima qilayotgani va nimani his qilayotgani haqida taxmin qilishni (She must be…, They might be…, It can't be…) hamda og‘zaki imtihondagidek dalillaringizni keltirishni o‘rganasiz.",
+    },
+    blocks: [
+      {
+        t: "explain",
+        head: { en: "Describing a photo: where and what", ru: "Описание фотографии: где и что", uz: "Rasmni tasvirlash: qayerda va nima" },
+        body: {
+          en: "In many speaking exams you get a photo and have to talk about it for about a minute. Start with the general situation (where the people are), then describe details. Use the present continuous for what people are doing at the moment of the photo: A man is holding flowers. Use place phrases to help the listener \"see\" the photo. Note: in the background (not on the background).",
+          ru: "На многих устных экзаменах вам дают фотографию, и нужно говорить о ней около минуты. Начните с общей ситуации (где находятся люди), затем опишите детали. Для того, что люди делают в момент съёмки, используйте Present Continuous: A man is holding flowers. Фразы о местоположении помогают слушателю «увидеть» фото. Обратите внимание: in the background (а не on the background — «на заднем плане»).",
+          uz: "Ko‘p og‘zaki imtihonlarda sizga rasm beriladi va u haqida taxminan bir daqiqa gapirishingiz kerak. Umumiy vaziyatdan boshlang (odamlar qayerda), keyin tafsilotlarni tasvirlang. Rasmga olingan paytda odamlar nima qilayotgani uchun Present Continuous ishlating: A man is holding flowers. Joy iboralari tinglovchiga rasmni «ko‘rish»ga yordam beradi. E’tibor bering: in the background (on the background emas — «orqa fonda»).",
+        },
+        rules: [
+          { en: "Start: In this photo I can see… · The photo shows… · It looks like a / an + place.", ru: "Начало: In this photo I can see… · The photo shows… · It looks like a / an + место.", uz: "Boshlash: In this photo I can see… · The photo shows… · It looks like a / an + joy." },
+          { en: "Place: in the foreground · in the background · in the middle · on the left / right · next to…", ru: "Место: in the foreground (на переднем плане) · in the background (на заднем плане) · in the middle · on the left / right · next to…", uz: "Joy: in the foreground (old fonda) · in the background (orqa fonda) · in the middle · on the left / right · next to…" },
+          { en: "Action now: She's holding… · They're waiting for… · He's wearing…", ru: "Действие: She's holding… · They're waiting for… · He's wearing…", uz: "Harakat: She's holding… · They're waiting for… · He's wearing…" },
+          { en: "look + adjective (She looks tired) · look like + noun (It looks like a wedding) · look as if + sentence (It looks as if they're celebrating)", ru: "look + прилагательное (She looks tired) · look like + существительное (It looks like a wedding) · look as if + предложение (It looks as if they're celebrating)", uz: "look + sifat (She looks tired) · look like + ot (It looks like a wedding) · look as if + gap (It looks as if they're celebrating)" },
+        ],
+        pattern: "where → who → what they're doing → how they look",
+      },
+      {
+        t: "explain",
+        head: { en: "Speculating: who, why, how they feel", ru: "Предположения: кто, почему, что чувствуют", uz: "Taxmin qilish: kim, nega, nimani his qilyapti" },
+        body: {
+          en: "A photo never tells you everything, so the examiner wants you to speculate. Use the modals from this unit and always add evidence: Judging by…, because…, so… To guess about something that happened before the photo, use modal + have + past participle: The road is wet, so it must have rained. He looks sad. He might have lost his job. You will study this form in detail at B2; for now, use it in these simple phrases.",
+          ru: "Фотография никогда не рассказывает всего, поэтому экзаменатор ждёт от вас предположений. Используйте модальные глаголы из этого раздела и всегда добавляйте доказательство: Judging by… (судя по…), because…, so… Чтобы предположить, что случилось ДО снимка, используйте модальный глагол + have + 3-я форма: The road is wet, so it must have rained (должно быть, шёл дождь). He looks sad. He might have lost his job (возможно, он потерял работу). Подробно эту форму вы изучите на уровне B2, а пока используйте её в таких простых фразах.",
+          uz: "Rasm hech qachon hamma narsani aytmaydi, shuning uchun imtihon oluvchi sizdan taxmin kutadi. Shu bo‘limdagi modal fe’llarni ishlating va doim dalil qo‘shing: Judging by… (…ga qaraganda), because…, so… Rasmdan OLDIN nima bo‘lganini taxmin qilish uchun modal fe’l + have + 3-shakl ishlating: The road is wet, so it must have rained (yomg‘ir yog‘gan bo‘lsa kerak). He looks sad. He might have lost his job (balki ishidan ayrilgandir). Bu shaklni B2 darajasida batafsil o‘rganasiz, hozircha uni shunday oddiy iboralarda ishlating.",
+        },
+        rules: [
+          { en: "Sure: She must be a teacher — she's standing in front of a class.", ru: "Уверенно: She must be a teacher — she's standing in front of a class.", uz: "Ishonch bilan: She must be a teacher — she's standing in front of a class." },
+          { en: "Possible: They might / could be sisters. Perhaps they're on holiday. I'd say he's about thirty.", ru: "Возможно: They might / could be sisters. Perhaps they're on holiday. I'd say he's about thirty. (Я бы сказал, ему около тридцати.)", uz: "Ehtimol: They might / could be sisters. Perhaps they're on holiday. I'd say he's about thirty. (Menimcha, u o‘ttizlarda.)" },
+          { en: "Sure not: It can't be summer — everyone is wearing a coat.", ru: "Точно нет: It can't be summer — everyone is wearing a coat.", uz: "Aniq emas: It can't be summer — everyone is wearing a coat." },
+          { en: "Before the photo: They must have won. · She might have missed the bus. · It's hard to say, but…", ru: "До снимка: They must have won. · She might have missed the bus. · It's hard to say, but… (Трудно сказать, но…)", uz: "Rasmdan oldin: They must have won. · She might have missed the bus. · It's hard to say, but… (Aytish qiyin, lekin…)" },
+        ],
+        pattern: "Judging by + evidence, + must / might / can't + be…",
+      },
+      {
+        t: "explain",
+        head: { en: "Strategy: Describe → Guess → Reason", ru: "Стратегия: описать → предположить → обосновать", uz: "Strategiya: tasvirlash → taxmin qilish → asoslash" },
+        body: {
+          en: "Don't just list what you see (a man, a table, a cup). For each part of the photo, follow three steps: describe it, make a guess, and give a reason. If you don't know a word, describe it: a thing for carrying babies. Keep talking: use fillers like Let me see… or What else?… instead of being silent.",
+          ru: "Не перечисляйте просто то, что видите (a man, a table, a cup). Для каждой части фото сделайте три шага: опишите, предположите и объясните. Если не знаете слова, опишите предмет: a thing for carrying babies. Не замолкайте: используйте фразы-паузы вроде Let me see… (Так, посмотрим…) или What else?… (Что ещё?…).",
+          uz: "Ko‘rganlaringizni shunchaki sanab o‘tmang (a man, a table, a cup). Rasmning har bir qismi uchun uch qadamni bajaring: tasvirlang, taxmin qiling va sabab keltiring. So‘zni bilmasangiz, narsani tasvirlang: a thing for carrying babies. Jim qolmang: Let me see… (Qani, ko‘raylik…) yoki What else?… (Yana nima?…) kabi to‘ldiruvchi iboralarni ishlating.",
+        },
+        rules: [
+          { en: "Describe: A young man is holding a big bunch of flowers.", ru: "Опишите: A young man is holding a big bunch of flowers.", uz: "Tasvirlang: A young man is holding a big bunch of flowers." },
+          { en: "Guess: He must be waiting for someone special.", ru: "Предположите: He must be waiting for someone special.", uz: "Taxmin qiling: He must be waiting for someone special." },
+          { en: "Reason: …because he looks nervous and he keeps checking the board.", ru: "Обоснуйте: …because he looks nervous and he keeps checking the board.", uz: "Asoslang: …because he looks nervous and he keeps checking the board." },
+        ],
+        pattern: "Describe → Guess → Reason",
+      },
+      {
+        t: "examples",
+        items: [
+          { en: "In this photo I can see a young man at an airport.", tr: { ru: "На этой фотографии я вижу молодого человека в аэропорту.", uz: "Bu rasmda men aeroportdagi yigitni ko‘ryapman." }, hl: "In this photo I can see" },
+          { en: "In the background there are lots of people with suitcases.", tr: { ru: "На заднем плане много людей с чемоданами.", uz: "Orqa fonda chamadonli ko‘p odamlar bor." }, hl: "In the background" },
+          { en: "Judging by the flowers, he must be waiting for someone special.", tr: { ru: "Судя по цветам, он, должно быть, ждёт кого-то особенного.", uz: "Gullarga qaraganda, u kimnidir alohida odamni kutayotgan bo‘lsa kerak." }, hl: "Judging by the flowers" },
+          { en: "She looks tired, but happy.", tr: { ru: "Она выглядит уставшей, но счастливой.", uz: "U charchagan, lekin baxtli ko‘rinadi." }, hl: "looks tired", note: { en: "look + adjective, without like.", ru: "look + прилагательное, без like.", uz: "look + sifat, like siz." } },
+          { en: "It looks like a wedding party.", tr: { ru: "Похоже на свадьбу.", uz: "To‘y bazmiga o‘xshaydi." }, hl: "looks like a wedding", note: { en: "look like + noun.", ru: "look like + существительное.", uz: "look like + ot." } },
+          { en: "It looks as if they're celebrating something.", tr: { ru: "Похоже, они что-то празднуют.", uz: "Ular nimanidir nishonlayotganga o‘xshaydi." }, hl: "looks as if" },
+          { en: "They might be colleagues, or they could be old friends.", tr: { ru: "Они могут быть коллегами, а может, это старые друзья.", uz: "Ular hamkasblar bo‘lishi mumkin, yoki eski do‘stlar bo‘lishi mumkin." }, hl: "might be colleagues" },
+          { en: "Everyone is wearing a coat, so it can't be summer.", tr: { ru: "Все в пальто, так что это не может быть лето.", uz: "Hamma palto kiygan, demak, bu yoz bo‘lishi mumkin emas." }, hl: "can't be summer" },
+          { en: "The road is wet, so it must have rained.", tr: { ru: "Дорога мокрая, значит, прошёл дождь.", uz: "Yo‘l ho‘l, demak, yomg‘ir yog‘gan bo‘lsa kerak." }, hl: "must have rained", note: { en: "must have + past participle = a guess about the past.", ru: "must have + 3-я форма = предположение о прошлом.", uz: "must have + 3-shakl = o‘tmish haqidagi taxmin." } },
+          { en: "It's hard to say, but I'd say she's about forty.", tr: { ru: "Трудно сказать, но я бы сказал, что ей около сорока.", uz: "Aytish qiyin, lekin menimcha, u qirqlarda." }, hl: "I'd say" },
+        ],
+      },
+      {
+        t: "vocab",
+        words: [
+          { w: "background", ipa: "/ˈbæk.ɡraʊnd/", pos: "noun", def: { en: "the part of a picture that is behind the main things or people", ru: "часть картинки позади главных предметов или людей; задний план, фон", uz: "rasmning asosiy narsalar yoki odamlar orqasidagi qismi; orqa fon" }, tr: { ru: "задний план, фон", uz: "orqa fon" }, ex: "In the background you can see some mountains.", exTr: { ru: "На заднем плане видны горы.", uz: "Orqa fonda tog‘lar ko‘rinib turibdi." } },
+          { w: "foreground", ipa: "/ˈfɔː.ɡraʊnd/", pos: "noun", def: { en: "the part of a picture that is nearest to you", ru: "часть картинки, ближайшая к вам; передний план", uz: "rasmning sizga eng yaqin qismi; old fon" }, tr: { ru: "передний план", uz: "old fon" }, ex: "In the foreground there's a little girl with a balloon.", exTr: { ru: "На переднем плане маленькая девочка с воздушным шариком.", uz: "Old fonda pufak ushlagan kichkina qizcha bor." } },
+          { w: "judging by", ipa: "/ˈdʒʌdʒ.ɪŋ baɪ/", pos: "phrase", def: { en: "used before the evidence for your opinion", ru: "используется перед фактом, на котором основано ваше мнение; судя по", uz: "fikringiz asoslangan dalildan oldin ishlatiladi; …ga qaraganda" }, tr: { ru: "судя по", uz: "…ga qaraganda" }, ex: "Judging by his uniform, he must be a pilot.", exTr: { ru: "Судя по форме, он, должно быть, пилот.", uz: "Formasiga qaraganda, u uchuvchi bo‘lsa kerak." } },
+          { w: "look like", ipa: "/ˈlʊk laɪk/", pos: "verb", def: { en: "to seem to be something (+ noun); to be similar to someone", ru: "казаться чем-то (+ существительное); быть похожим на кого-то", uz: "biror narsaga o‘xshab ko‘rinmoq (+ ot); kimgadir o‘xshamoq" }, tr: { ru: "быть похожим на", uz: "o‘xshamoq" }, ex: "It looks like a birthday party.", exTr: { ru: "Это похоже на день рождения.", uz: "Bu tug‘ilgan kun bazmiga o‘xshaydi." } },
+          { w: "perhaps", ipa: "/pəˈhæps/", pos: "adverb", def: { en: "possibly; maybe", ru: "возможно; может быть", uz: "ehtimol; balki" }, tr: { ru: "возможно", uz: "ehtimol, balki" }, ex: "Perhaps they're waiting for a taxi.", exTr: { ru: "Возможно, они ждут такси.", uz: "Balki ular taksi kutayotgandir." } },
+          { w: "celebrate", ipa: "/ˈsel.ə.breɪt/", pos: "verb", def: { en: "to do something enjoyable for a special day or a success", ru: "делать что-то приятное по случаю особого дня или успеха; праздновать", uz: "maxsus kun yoki muvaffaqiyat munosabati bilan yoqimli narsa qilmoq; nishonlamoq" }, tr: { ru: "праздновать", uz: "nishonlamoq" }, ex: "The team is celebrating their win.", exTr: { ru: "Команда празднует победу.", uz: "Jamoa g‘alabasini nishonlayapti." } },
+          { w: "upset", ipa: "/ʌpˈset/", pos: "adjective", def: { en: "unhappy and worried because something bad happened", ru: "расстроенный из-за того, что случилось что-то плохое", uz: "yomon narsa yuz bergani uchun xafa va xavotirda" }, tr: { ru: "расстроенный", uz: "xafa" }, ex: "The boy looks upset. He might have lost his toy.", exTr: { ru: "Мальчик выглядит расстроенным. Возможно, он потерял игрушку.", uz: "Bola xafa ko‘rinadi. Balki o‘yinchog‘ini yo‘qotgandir." } },
+          { w: "relaxed", ipa: "/rɪˈlækst/", pos: "adjective", def: { en: "calm and not worried", ru: "спокойный, без беспокойства; расслабленный", uz: "xotirjam va tashvishsiz" }, tr: { ru: "расслабленный", uz: "xotirjam" }, ex: "The people on the beach look very relaxed.", exTr: { ru: "Люди на пляже выглядят очень расслабленными.", uz: "Plyajdagi odamlar juda xotirjam ko‘rinadi." } },
+          { w: "crowd", ipa: "/kraʊd/", pos: "noun", def: { en: "a large group of people in one place", ru: "большая группа людей в одном месте; толпа", uz: "bir joydagi katta odamlar guruhi; olomon" }, tr: { ru: "толпа", uz: "olomon" }, ex: "There's a huge crowd outside the stadium.", exTr: { ru: "У стадиона огромная толпа.", uz: "Stadion tashqarisida katta olomon bor." } },
+          { w: "suitcase", ipa: "/ˈsuːt.keɪs/", pos: "noun", def: { en: "a large bag with a handle for carrying clothes when you travel", ru: "большая сумка с ручкой для одежды в поездке; чемодан", uz: "sayohatda kiyim olib yurish uchun dastali katta sumka; chamadon" }, tr: { ru: "чемодан", uz: "chamadon" }, ex: "She's pulling a heavy suitcase.", exTr: { ru: "Она тащит тяжёлый чемодан.", uz: "U og‘ir chamadonni sudrab ketyapti." } },
+          { w: "it's hard to say", ipa: "/ɪts ˌhɑːd tə ˈseɪ/", pos: "phrase", def: { en: "used when you are not sure about something", ru: "используется, когда вы в чём-то не уверены; трудно сказать", uz: "biror narsaga ishonchingiz komil bo‘lmaganda ishlatiladi; aytish qiyin" }, tr: { ru: "трудно сказать", uz: "aytish qiyin" }, ex: "It's hard to say where they are. It could be Spain.", exTr: { ru: "Трудно сказать, где они. Может быть, это Испания.", uz: "Ular qayerdaligini aytish qiyin. Ispaniya bo‘lishi mumkin." } },
+        ],
+      },
+      {
+        t: "listen",
+        title: "A speaking exam: describe the photo",
+        intro: {
+          en: "Dilnoza is taking a speaking exam. The examiner gives her a photo of a man at an airport. Listen to how she describes it, speculates and gives reasons.",
+          ru: "Дильноза сдаёт устный экзамен. Экзаменатор даёт ей фотографию мужчины в аэропорту. Послушайте, как она описывает фото, делает предположения и объясняет их.",
+          uz: "Dilnoza og‘zaki imtihon topshiryapti. Imtihon oluvchi unga aeroportdagi erkakning rasmini beradi. U rasmni qanday tasvirlashi, taxmin qilishi va sabab keltirishini tinglang.",
+        },
+        lines: [
+          { who: "Examiner", voice: "m2", text: "Dilnoza, here is your photo. Please tell me what you can see and what you think is happening.", tr: { ru: "Дильноза, вот ваша фотография. Расскажите, пожалуйста, что вы видите и что, по-вашему, происходит.", uz: "Dilnoza, mana sizning rasmingiz. Iltimos, nimani ko‘rayotganingizni va nima bo‘layapti deb o‘ylashingizni ayting." } },
+          { who: "Dilnoza", voice: "f", text: "OK. In this photo I can see a young man at an airport. He's standing in the arrivals hall, and he's holding a big bunch of flowers and a sign that says \"Welcome home, Sara\".", tr: { ru: "Хорошо. На этой фотографии я вижу молодого человека в аэропорту. Он стоит в зале прилёта и держит большой букет цветов и табличку с надписью «С возвращением домой, Сара».", uz: "Xo‘p. Bu rasmda aeroportdagi yigitni ko‘ryapman. U kelish zalida turibdi, qo‘lida katta guldasta va «Uyga xush kelibsan, Sara» degan yozuv bor." } },
+          { who: "Dilnoza", voice: "f", text: "Judging by the flowers, he must be waiting for someone special. It might be his girlfriend, or it could be his sister. He looks a bit nervous, so I'd say it's probably his girlfriend.", tr: { ru: "Судя по цветам, он, должно быть, ждёт кого-то особенного. Это может быть его девушка, а может, сестра. Он выглядит немного взволнованным, так что я бы сказала, что это, скорее всего, его девушка.", uz: "Gullarga qaraganda, u kimnidir alohida odamni kutayotgan bo‘lsa kerak. Bu uning sevgilisi yoki opasi bo‘lishi mumkin. U biroz hayajonlangan ko‘rinadi, shuning uchun menimcha, bu ehtimol sevgilisi." } },
+          { who: "Dilnoza", voice: "f", text: "In the background there are lots of people with suitcases. They look tired, so they must have just arrived from a long flight.", tr: { ru: "На заднем плане много людей с чемоданами. Они выглядят уставшими, так что, должно быть, только что прилетели после долгого перелёта.", uz: "Orqa fonda chamadonli ko‘p odamlar bor. Ular charchagan ko‘rinadi, demak, uzoq parvozdan endigina kelgan bo‘lsa kerak." } },
+          { who: "Dilnoza", voice: "f", text: "The man is wearing a suit and a tie, so he can't be on holiday. Perhaps he came straight from work.", tr: { ru: "Мужчина в костюме и галстуке, так что он не может быть в отпуске. Возможно, он приехал прямо с работы.", uz: "Erkak kostyum va galstuk taqqan, demak, u ta’tilda bo‘lishi mumkin emas. Balki u to‘g‘ri ishdan kelgandir." } },
+          { who: "Examiner", voice: "m2", text: "Thank you. Why do you think Sara has been away?", tr: { ru: "Спасибо. Как вы думаете, почему Сара была в отъезде?", uz: "Rahmat. Sizningcha, Sara nega uzoqda bo‘lgan?" } },
+          { who: "Dilnoza", voice: "f", text: "It's hard to say. She might be a student who studies abroad, or she might work in another country. The sign says \"Welcome home\", so it can't be a short business trip. She must be coming back after a long time.", tr: { ru: "Трудно сказать. Она может быть студенткой, которая учится за границей, или, может быть, работает в другой стране. На табличке написано «С возвращением домой», так что это не может быть короткая командировка. Должно быть, она возвращается после долгого отсутствия.", uz: "Aytish qiyin. U chet elda o‘qiydigan talaba bo‘lishi mumkin, yoki boshqa davlatda ishlashi mumkin. Yozuvda «Uyga xush kelibsan» deyilgan, demak, bu qisqa xizmat safari bo‘lishi mumkin emas. U uzoq vaqtdan keyin qaytayotgan bo‘lsa kerak." } },
+          { who: "Examiner", voice: "m2", text: "And how do you think the man feels?", tr: { ru: "А что, по-вашему, чувствует мужчина?", uz: "Sizningcha, erkak o‘zini qanday his qilyapti?" } },
+          { who: "Dilnoza", voice: "f", text: "He looks happy, but also a little nervous. It looks as if he's planning something. Maybe he's going to ask her to marry him! That would explain the flowers.", tr: { ru: "Он выглядит счастливым, но и немного взволнованным. Похоже, он что-то задумал. Может быть, он собирается сделать ей предложение! Это объяснило бы цветы.", uz: "U baxtli, lekin biroz hayajonlangan ham ko‘rinadi. Nimanidir rejalashtirayotganga o‘xshaydi. Balki unga turmush qurishni taklif qilmoqchidir! Gullar shuning uchun bo‘lsa kerak." } },
+          { who: "Examiner", voice: "m2", text: "Thank you, Dilnoza. That's the end of the test.", tr: { ru: "Спасибо, Дильноза. На этом экзамен окончен.", uz: "Rahmat, Dilnoza. Imtihon tugadi." } },
+        ],
+      },
+      {
+        t: "mistakes",
+        items: [
+          {
+            wrong: "On the background there are some mountains.", right: "In the background there are some mountains.",
+            why: { en: "Use in with background, foreground and the middle. Russian «на заднем плане» and Uzbek «orqa fonda» make on feel natural, but it's wrong.", ru: "С background, foreground и the middle используется in. Из-за «на заднем плане» хочется сказать on, но это ошибка.", uz: "background, foreground va the middle bilan in ishlatiladi. «orqa fonda» tufayli on deyish tabiiy tuyuladi, lekin bu xato." },
+          },
+          {
+            wrong: "She looks like tired.", right: "She looks tired.",
+            why: { en: "look + adjective (looks tired). Use look like only before a noun: She looks like a teacher.", ru: "look + прилагательное (looks tired). look like — только перед существительным: She looks like a teacher.", uz: "look + sifat (looks tired). look like faqat otdan oldin: She looks like a teacher." },
+          },
+          {
+            wrong: "It can be a birthday party.", right: "It could / might be a birthday party.",
+            why: { en: "For a guess about this situation, use could, might or may, not can.", ru: "Для предположения о данной ситуации используйте could, might или may, а не can.", uz: "Shu vaziyat haqidagi taxmin uchun can emas, could, might yoki may ishlating." },
+          },
+          {
+            wrong: "There is a man, a table, a cup and a window.", right: "There's a man sitting at a table with a cup. He might be waiting for someone.",
+            why: { en: "Don't just list things. Describe, guess and give a reason.", ru: "Не перечисляйте предметы. Опишите, предположите и объясните.", uz: "Narsalarni shunchaki sanab o‘tmang. Tasvirlang, taxmin qiling va sabab keltiring." },
+          },
+          {
+            wrong: "They're wearing uniforms, so they mustn't be tourists.", right: "They're wearing uniforms, so they can't be tourists.",
+            why: { en: "The negative of must (deduction) is can't. mustn't means \"not allowed\".", ru: "Отрицание must в значении вывода — can't. mustn't значит «нельзя».", uz: "Xulosa ma’nosidagi must ning inkori — can't. mustn't «mumkin emas, taqiqlangan» degani." },
+          },
+        ],
+      },
+      {
+        t: "ex", ex: {
+          id: "b1-deduce-speak-e1", kind: "listen", instr: LISTEN,
+          say: "Judging by the flowers, he must be waiting for someone special.",
+          prompt: "How sure is Dilnoza that he is waiting for someone special?",
+          options: ["Very sure", "Not sure at all", "Sure that he isn't"], answer: 0,
+          hint: { en: "Listen for the modal verb.", ru: "Слушайте модальный глагол.", uz: "Modal fe’lga quloq soling." },
+          why: { en: "must be waiting = she is almost sure, and the flowers are her evidence.", ru: "must be waiting = она почти уверена, а цветы — её доказательство.", uz: "must be waiting = u deyarli ishonadi, gullar esa uning dalili." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "b1-deduce-speak-e2", kind: "listen", instr: LISTEN,
+          say: "The man is wearing a suit and a tie, so he can't be on holiday.",
+          prompt: "What does Dilnoza think?",
+          options: ["He is definitely not on holiday.", "He might be on holiday.", "He is going on holiday."], answer: 0,
+          hint: { en: "can't be = sure it isn't true.", ru: "can't be = уверена, что это не так.", uz: "can't be = bunday emasligiga ishonchi komil." },
+          why: { en: "The suit and tie are her evidence: he can't be on holiday.", ru: "Костюм и галстук — её доказательство: he can't be on holiday.", uz: "Kostyum va galstuk — uning dalili: he can't be on holiday." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "b1-deduce-speak-e3", kind: "mc",
+          instr: { en: "Think about Dilnoza's answer. Choose the correct answer.", ru: "Вспомните ответ Дильнозы. Выберите правильный ответ.", uz: "Dilnozaning javobini eslang. To‘g‘ri javobni tanlang." },
+          prompt: "Why does Dilnoza think Sara has been away for a long time?",
+          options: ["The sign says \"Welcome home\".", "Sara has a lot of suitcases.", "The man is wearing a suit."], answer: 0,
+          hint: { en: "What is written on the sign?", ru: "Что написано на табличке?", uz: "Yozuvda nima yozilgan?" },
+          why: { en: "\"Welcome home\" suggests a long time away, so it can't be a short business trip.", ru: "«Welcome home» говорит о долгом отсутствии, поэтому это не может быть короткая командировка.", uz: "«Welcome home» uzoq vaqt yo‘q bo‘lganini bildiradi, shuning uchun bu qisqa xizmat safari bo‘lishi mumkin emas." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "b1-deduce-speak-e4", kind: "mc",
+          instr: { en: "Think about Dilnoza's answer. Choose the correct answer.", ru: "Вспомните ответ Дильнозы. Выберите правильный ответ.", uz: "Dilnozaning javobini eslang. To‘g‘ri javobni tanlang." },
+          prompt: "Why does she say the people in the background must have just arrived from a long flight?",
+          options: ["They look tired and have suitcases.", "They are holding flowers.", "They are wearing suits."], answer: 0,
+          hint: { en: "Describe → Guess → Reason. What is the reason?", ru: "Описание → предположение → причина. Какая причина?", uz: "Tasvir → taxmin → sabab. Sabab nima?" },
+          why: { en: "They look tired and they have suitcases: that is her evidence.", ru: "Они выглядят уставшими и у них чемоданы — это её доказательство.", uz: "Ular charchagan ko‘rinadi va chamadonlari bor — bu uning dalili." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "b1-deduce-speak-e5", kind: "match",
+          instr: { en: "Match each phrase with its use.", ru: "Соедините каждую фразу с её назначением.", uz: "Har bir iborani vazifasi bilan moslang." },
+          pairs: [
+            { en: "In the foreground…", m: { en: "talks about the front of the photo", ru: "говорит о переднем плане фото", uz: "rasmning old qismi haqida gapiradi" } },
+            { en: "In the background…", m: { en: "talks about the back of the photo", ru: "говорит о заднем плане фото", uz: "rasmning orqa qismi haqida gapiradi" } },
+            { en: "Judging by…", m: { en: "introduces your evidence", ru: "вводит ваше доказательство", uz: "dalilingizni kiritadi" } },
+            { en: "It's hard to say.", m: { en: "shows you aren't sure", ru: "показывает, что вы не уверены", uz: "ishonchingiz komil emasligini ko‘rsatadi" } },
+            { en: "Let me see…", m: { en: "gives you time to think", ru: "даёт время подумать", uz: "o‘ylash uchun vaqt beradi" } },
+          ],
+          hint: { en: "Think about where each phrase appears in a photo description.", ru: "Подумайте, где каждая фраза встречается в описании фото.", uz: "Har bir ibora rasm tavsifining qayerida kelishini o‘ylang." },
+          why: { en: "Place phrases (foreground, background), evidence (Judging by), uncertainty (It's hard to say) and a filler (Let me see).", ru: "Фразы места (foreground, background), доказательство (Judging by), неуверенность (It's hard to say) и пауза (Let me see).", uz: "Joy iboralari (foreground, background), dalil (Judging by), ishonchsizlik (It's hard to say) va to‘ldiruvchi (Let me see)." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "b1-deduce-speak-e6", kind: "mc", instr: CHOOSE,
+          prompt: "The woman on the left looks ___.",
+          options: ["worried", "like worried", "as worried"], answer: 0,
+          wrong: { 1: { en: "look like + noun. Before an adjective, use look without like.", ru: "look like + существительное. Перед прилагательным — look без like.", uz: "look like + ot. Sifatdan oldin like siz look ishlatiladi." } },
+          hint: { en: "worried is an adjective.", ru: "worried — прилагательное.", uz: "worried — sifat." },
+          why: { en: "look + adjective: She looks worried.", ru: "look + прилагательное: She looks worried.", uz: "look + sifat: She looks worried." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "b1-deduce-speak-e7", kind: "mc", instr: CHOOSE,
+          prompt: "Everyone is dancing and there's a big cake. It looks ___ a birthday party.",
+          options: ["like", "as", "such"], answer: 0,
+          hint: { en: "a birthday party is a noun phrase.", ru: "a birthday party — существительное.", uz: "a birthday party — ot." },
+          why: { en: "look like + noun: It looks like a birthday party.", ru: "look like + существительное: It looks like a birthday party.", uz: "look like + ot: It looks like a birthday party." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "b1-deduce-speak-e8", kind: "fill",
+          instr: { en: "Complete with one word.", ru: "Дополните одним словом.", uz: "Bitta so‘z bilan to‘ldiring." },
+          prompt: "___ by their clothes, they must be going to a wedding.",
+          answer: ["Judging"],
+          tr: { ru: "Судя по их одежде, они, должно быть, идут на свадьбу.", uz: "Kiyimlariga qaraganda, ular to‘yga ketayotgan bo‘lsa kerak." },
+          hint: { en: "___ by = судя по / …ga qaraganda.", ru: "___ by = судя по.", uz: "___ by = …ga qaraganda." },
+          why: { en: "Judging by + evidence: Judging by their clothes, they must be going to a wedding.", ru: "Judging by + доказательство: Judging by their clothes, they must be going to a wedding.", uz: "Judging by + dalil: Judging by their clothes, they must be going to a wedding." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "b1-deduce-speak-e9", kind: "fill",
+          instr: { en: "Complete with must, might or can't.", ru: "Дополните словом must, might или can't.", uz: "must, might yoki can't bilan to‘ldiring." },
+          prompt: "There's snow on the trees and everyone is wearing a hat, so it ___ be summer.",
+          answer: ["can't", "cannot", "couldn't", "could not"],
+          tr: { ru: "На деревьях снег, и все в шапках, так что это не может быть лето.", uz: "Daraxtlarda qor bor va hamma shapka kiygan, demak, bu yoz bo‘lishi mumkin emas." },
+          hint: { en: "You're sure it isn't summer.", ru: "Вы уверены, что это не лето.", uz: "Bu yoz emasligiga ishonchingiz komil." },
+          why: { en: "Negative deduction = can't: it can't be summer.", ru: "Отрицательный вывод = can't: it can't be summer.", uz: "Inkor xulosa = can't: it can't be summer." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "b1-deduce-speak-e10", kind: "mc", instr: CHOOSE,
+          prompt: "The ground is white and the children are building a snowman. It ___ snowed last night.",
+          options: ["must have", "can't have", "must"], answer: 0,
+          wrong: { 2: { en: "For a guess about the past, add have + past participle: must have snowed.", ru: "Для предположения о прошлом добавьте have + 3-ю форму: must have snowed.", uz: "O‘tmish haqidagi taxmin uchun have + 3-shakl qo‘shing: must have snowed." } },
+          hint: { en: "A guess about the past (last night).", ru: "Предположение о прошлом (last night).", uz: "O‘tmish haqidagi taxmin (last night)." },
+          why: { en: "must have + past participle = I'm sure it happened: It must have snowed last night.", ru: "must have + 3-я форма = я уверен, что это произошло: It must have snowed last night.", uz: "must have + 3-shakl = bu sodir bo‘lganiga ishonchim komil: It must have snowed last night." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "b1-deduce-speak-e11", kind: "multi", instr: CHOOSE_ALL,
+          prompt: "Which sentences are good ways to speculate about a photo?",
+          options: ["She might be waiting for a bus.", "She must be very cold. She's shaking.", "It can be a hospital.", "They look like happy.", "It looks as if they're celebrating something."], answer: [0, 1, 4],
+          hint: { en: "Check can and look like.", ru: "Проверьте can и look like.", uz: "can va look like ni tekshiring." },
+          why: { en: "It could / might be a hospital (not can). They look happy (no like before an adjective).", ru: "It could / might be a hospital (а не can). They look happy (без like перед прилагательным).", uz: "It could / might be a hospital (can emas). They look happy (sifatdan oldin like siz)." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "b1-deduce-speak-e12", kind: "order", instr: ORDER_Q,
+          words: ["What", "do", "you", "think", "is", "happening", "here?"],
+          tr: { ru: "Как вы думаете, что здесь происходит?", uz: "Sizningcha, bu yerda nima bo‘lyapti?" },
+          hint: { en: "What + do you think + is happening…?", ru: "What + do you think + is happening…?", uz: "What + do you think + is happening…?" },
+          why: { en: "What is the subject of is happening, so after do you think the order is What … is happening here?", ru: "What — подлежащее для is happening, поэтому после do you think порядок: What … is happening here?", uz: "What — is happening ning egasi, shuning uchun do you think dan keyin tartib: What … is happening here?" },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "b1-deduce-speak-e13", kind: "order", instr: ORDER,
+          words: ["It", "looks", "as", "if", "they've", "just", "won", "a", "match."],
+          tr: { ru: "Похоже, они только что выиграли матч.", uz: "Ular hozirgina o‘yinda g‘alaba qozonganga o‘xshaydi." },
+          hint: { en: "It looks as if + subject + verb.", ru: "It looks as if + подлежащее + глагол.", uz: "It looks as if + ega + fe’l." },
+          why: { en: "look as if + a full sentence: It looks as if they've just won a match.", ru: "look as if + полное предложение: It looks as if they've just won a match.", uz: "look as if + to‘liq gap: It looks as if they've just won a match." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "b1-deduce-speak-e14", kind: "fix", instr: FIX,
+          sentence: "On the background there are some old houses.", at: 0, answer: ["In"],
+          hint: { en: "Which preposition goes with background?", ru: "Какой предлог употребляется с background?", uz: "background bilan qaysi predlog ishlatiladi?" },
+          why: { en: "in the background / in the foreground / in the middle.", ru: "in the background / in the foreground / in the middle.", uz: "in the background / in the foreground / in the middle." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "b1-deduce-speak-e15", kind: "fix", instr: FIX,
+          sentence: "They're all wearing uniforms, so they mustn't be tourists.", at: 6, answer: ["can't", "cannot", "couldn't"],
+          hint: { en: "A deduction, not a rule.", ru: "Вывод, а не правило.", uz: "Xulosa, qoida emas." },
+          why: { en: "Negative deduction = can't: they can't be tourists.", ru: "Отрицательный вывод = can't: they can't be tourists.", uz: "Inkor xulosa = can't: they can't be tourists." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "b1-deduce-speak-e16", kind: "dict", instr: DICT,
+          say: "Judging by the snow, it must be winter.",
+          answer: ["Judging by the snow, it must be winter.", "Judging by the snow it must be winter."],
+          hint: { en: "Eight words. Judging by + evidence.", ru: "Восемь слов. Judging by + доказательство.", uz: "Sakkiz so‘z. Judging by + dalil." },
+          why: { en: "Evidence (the snow) + deduction (it must be winter).", ru: "Доказательство (снег) + вывод (должно быть, зима).", uz: "Dalil (qor) + xulosa (qish bo‘lsa kerak)." },
+        },
+      },
+      {
+        t: "speak", mode: "shadow",
+        prompt: {
+          en: "Listen and repeat these useful exam phrases. Sound sure with must and can't, and a little less sure with might and perhaps.",
+          ru: "Послушайте и повторите полезные экзаменационные фразы. С must и can't говорите уверенно, с might и perhaps — чуть менее уверенно.",
+          uz: "Foydali imtihon iboralarini tinglang va takrorlang. must va can't bilan ishonch bilan, might va perhaps bilan esa biroz kamroq ishonch bilan gapiring.",
+        },
+        lines: [
+          { voice: "f", text: "In this photo I can see a family in a park.", tr: { ru: "На этой фотографии я вижу семью в парке.", uz: "Bu rasmda bog‘dagi oilani ko‘ryapman." } },
+          { voice: "m", text: "In the background there's a big crowd.", tr: { ru: "На заднем плане большая толпа.", uz: "Orqa fonda katta olomon bor." } },
+          { voice: "f2", text: "Judging by their clothes, it must be quite cold.", tr: { ru: "Судя по одежде, должно быть, довольно холодно.", uz: "Kiyimlariga qaraganda, havo ancha sovuq bo‘lsa kerak." } },
+          { voice: "m2", text: "They might be celebrating a birthday.", tr: { ru: "Может быть, они празднуют день рождения.", uz: "Balki ular tug‘ilgan kunni nishonlayotgandir." } },
+          { voice: "f", text: "It's hard to say, but she looks a bit upset.", tr: { ru: "Трудно сказать, но она выглядит немного расстроенной.", uz: "Aytish qiyin, lekin u biroz xafa ko‘rinadi." } },
+          { voice: "m", text: "He's wearing a uniform, so he can't be a tourist.", tr: { ru: "Он в форме, так что он не может быть туристом.", uz: "U forma kiygan, demak, u sayyoh bo‘lishi mumkin emas." } },
+        ],
+      },
+      {
+        t: "speak", mode: "role",
+        prompt: {
+          en: "Role-play: you are the student (Timur) in a speaking exam. The photo shows a girl sitting alone on a bench in the rain with a broken umbrella. Read Timur's lines aloud. Then try again and describe a photo from your own phone.",
+          ru: "Ролевая игра: вы — студент (Тимур) на устном экзамене. На фото девушка одна сидит на скамейке под дождём со сломанным зонтом. Прочитайте вслух реплики Тимура. Затем попробуйте ещё раз и опишите фотографию из своего телефона.",
+          uz: "Rolli o‘yin: siz og‘zaki imtihondagi talabasiz (Temur). Rasmda yomg‘irda singan soyabon bilan skameykada yolg‘iz o‘tirgan qiz bor. Temurning gaplarini ovoz chiqarib o‘qing. Keyin yana urinib ko‘ring va o‘z telefoningizdagi rasmni tasvirlang.",
+        },
+        lines: [
+          { who: "Examiner", voice: "f2", text: "Timur, what can you see in this photo?", tr: { ru: "Тимур, что вы видите на этой фотографии?", uz: "Temur, bu rasmda nimani ko‘ryapsiz?" } },
+          { who: "Timur", voice: "m", text: "I can see a young woman sitting alone on a bench in a park. It's raining, and her umbrella is broken.", tr: { ru: "Я вижу молодую женщину, которая одна сидит на скамейке в парке. Идёт дождь, и её зонт сломан.", uz: "Bog‘dagi skameykada yolg‘iz o‘tirgan yosh ayolni ko‘ryapman. Yomg‘ir yog‘yapti, soyaboni esa singan." } },
+          { who: "Examiner", voice: "f2", text: "How do you think she feels?", tr: { ru: "Как вы думаете, что она чувствует?", uz: "Sizningcha, u o‘zini qanday his qilyapti?" } },
+          { who: "Timur", voice: "m", text: "She looks upset. Judging by her face, she might be waiting for someone who is late.", tr: { ru: "Она выглядит расстроенной. Судя по её лицу, она, может быть, ждёт кого-то, кто опаздывает.", uz: "U xafa ko‘rinadi. Yuziga qaraganda, kechikayotgan birovni kutayotgan bo‘lishi mumkin." } },
+          { who: "Examiner", voice: "f2", text: "Why do you think she is sitting in the rain?", tr: { ru: "Почему, по-вашему, она сидит под дождём?", uz: "Sizningcha, u nega yomg‘irda o‘tiribdi?" } },
+          { who: "Timur", voice: "m", text: "It's hard to say. She can't be enjoying it, because she's completely wet. Perhaps she's had some bad news and doesn't want to go home.", tr: { ru: "Трудно сказать. Ей вряд ли это нравится, ведь она совсем промокла. Возможно, она получила плохие новости и не хочет идти домой.", uz: "Aytish qiyin. Bundan zavqlanayotgan bo‘lishi mumkin emas, chunki u butunlay ho‘l bo‘lgan. Balki yomon xabar olgandir va uyga borgisi kelmayotgandir." } },
+        ],
+      },
+      {
+        t: "write", min: 100,
+        prompt: {
+          en: "Imagine a photo: an old man and a young boy are sitting at a table in a garden. There's a chessboard between them, and the boy is laughing. Describe the photo (at least 100 words). Say where things are, then speculate: who are they, where are they, what is happening, and how do they feel? Give a reason for each guess.",
+          ru: "Представьте фотографию: пожилой мужчина и мальчик сидят за столом в саду. Между ними шахматная доска, мальчик смеётся. Опишите фото (не меньше 100 слов). Скажите, где что находится, затем сделайте предположения: кто они, где они, что происходит и что они чувствуют? Обоснуйте каждое предположение.",
+          uz: "Rasmni tasavvur qiling: bog‘da stol atrofida keksa kishi va kichkina bola o‘tiribdi. Ular orasida shaxmat taxtasi bor, bola kulyapti. Rasmni tasvirlang (kamida 100 so‘z). Narsalar qayerda ekanini ayting, keyin taxmin qiling: ular kim, qayerda, nima bo‘lyapti va o‘zlarini qanday his qilyapti? Har bir taxmin uchun sabab keltiring.",
+        },
+        tips: [
+          { en: "Start with In this photo I can see… and use in the foreground / in the background.", ru: "Начните с In this photo I can see… и используйте in the foreground / in the background.", uz: "In this photo I can see… bilan boshlang va in the foreground / in the background ishlating." },
+          { en: "Use must, might / could and can't, and Judging by… for evidence.", ru: "Используйте must, might / could и can't, а для доказательств — Judging by…", uz: "must, might / could va can't ishlating, dalil uchun esa Judging by…" },
+          { en: "Remember: looks + adjective, looks like + noun.", ru: "Помните: looks + прилагательное, looks like + существительное.", uz: "Esda tuting: looks + sifat, looks like + ot." },
+        ],
+        model: "In this photo I can see an old man and a young boy sitting at a wooden table in a garden. In the foreground there's a chessboard, and in the background there are some fruit trees. Judging by the sunshine and their T-shirts, it must be summer. The man looks about seventy, so he might be the boy's grandfather. They could be at the family's house in the countryside. The boy is laughing, so he must be winning the game, or perhaps his grandfather has just made a funny mistake. The old man doesn't look upset at all. In fact, he looks very relaxed and proud. It looks as if they spend a lot of time together.",
+        modelTr: {
+          ru: "На этой фотографии я вижу пожилого мужчину и мальчика, которые сидят за деревянным столом в саду. На переднем плане шахматная доска, а на заднем — фруктовые деревья. Судя по солнцу и футболкам, должно быть, лето. Мужчине на вид около семидесяти, так что он, возможно, дедушка мальчика. Они могут быть на семейной даче за городом. Мальчик смеётся, значит, он, должно быть, выигрывает партию, а может, дедушка только что сделал смешную ошибку. Пожилой мужчина совсем не выглядит расстроенным. Наоборот, он кажется очень спокойным и гордым. Похоже, они проводят много времени вместе.",
+          uz: "Bu rasmda bog‘da yog‘och stol atrofida o‘tirgan keksa kishi va kichkina bolani ko‘ryapman. Old fonda shaxmat taxtasi, orqa fonda esa mevali daraxtlar bor. Quyoshga va futbolkalariga qaraganda, yoz bo‘lsa kerak. Kishi yetmish yoshlarda ko‘rinadi, demak, u bolaning bobosi bo‘lishi mumkin. Ular oilaning qishloqdagi hovlisida bo‘lishi mumkin. Bola kulyapti, demak, u o‘yinda yutayotgan bo‘lsa kerak, yoki balki bobosi hozirgina kulgili xato qilgandir. Keksa kishi umuman xafa ko‘rinmaydi. Aksincha, u juda xotirjam va mamnun ko‘rinadi. Ular ko‘p vaqtni birga o‘tkazishadiganga o‘xshaydi.",
+        },
+      },
+    ],
+    quiz: [
+      {
+        id: "b1-deduce-speak-q1", kind: "mc", instr: CHOOSE,
+        prompt: "Which is the best start for describing a photo?",
+        options: ["In this photo I can see two women in a market.", "There is woman, woman, market.", "On this photo I am seeing two women."], answer: 0,
+        hint: { en: "Check the preposition and the verb.", ru: "Проверьте предлог и глагол.", uz: "Predlog va fe’lni tekshiring." },
+        why: { en: "In this photo (not on), I can see (not I am seeing).", ru: "In this photo (а не on), I can see (а не I am seeing).", uz: "In this photo (on emas), I can see (I am seeing emas)." },
+      },
+      {
+        id: "b1-deduce-speak-q2", kind: "mc", instr: CHOOSE,
+        prompt: "He's holding a camera and a map. He ___ be a tourist.",
+        options: ["must", "mustn't", "can"], answer: 0,
+        hint: { en: "Strong evidence, positive guess.", ru: "Сильный факт, утвердительный вывод.", uz: "Kuchli dalil, bo‘lishli xulosa." },
+        why: { en: "The camera and the map are strong evidence: He must be a tourist.", ru: "Фотоаппарат и карта — сильные доказательства: He must be a tourist.", uz: "Fotoapparat va xarita — kuchli dalil: He must be a tourist." },
+      },
+      {
+        id: "b1-deduce-speak-q3", kind: "fill",
+        instr: { en: "Complete with one word.", ru: "Дополните одним словом.", uz: "Bitta so‘z bilan to‘ldiring." },
+        prompt: "It looks ___ if they're having a picnic.",
+        answer: ["as"],
+        tr: { ru: "Похоже, что у них пикник.", uz: "Ular piknik qilayotganga o‘xshaydi." },
+        hint: { en: "look ___ if + sentence.", ru: "look ___ if + предложение.", uz: "look ___ if + gap." },
+        why: { en: "look as if + a full sentence: It looks as if they're having a picnic.", ru: "look as if + полное предложение: It looks as if they're having a picnic.", uz: "look as if + to‘liq gap: It looks as if they're having a picnic." },
+      },
+      {
+        id: "b1-deduce-speak-q4", kind: "fix", instr: FIX,
+        sentence: "The little girl looks like sad because she's crying.", at: 4, answer: ["very", "so", "really", "quite"],
+        hint: { en: "sad is an adjective. Replace like with a word that makes sad stronger.", ru: "sad — прилагательное. Замените like словом, которое усиливает sad.", uz: "sad — sifat. like ni sad ni kuchaytiradigan so‘z bilan almashtiring." },
+        why: { en: "look + adjective, no like: The little girl looks very sad.", ru: "look + прилагательное, без like: The little girl looks very sad.", uz: "look + sifat, like siz: The little girl looks very sad." },
+      },
+      {
+        id: "b1-deduce-speak-q5", kind: "mc", instr: CHOOSE,
+        prompt: "What is the best strategy for describing a photo in an exam?",
+        options: ["Describe, guess and give a reason.", "List everything you can see.", "Stay silent until you are sure."], answer: 0,
+        hint: { en: "Three steps.", ru: "Три шага.", uz: "Uch qadam." },
+        why: { en: "Describe → Guess → Reason shows both your vocabulary and your grammar.", ru: "Описание → предположение → обоснование показывает и словарный запас, и грамматику.", uz: "Tasvir → taxmin → sabab ham lug‘at boyligingizni, ham grammatikangizni ko‘rsatadi." },
+      },
+    ],
+  },
 ];
