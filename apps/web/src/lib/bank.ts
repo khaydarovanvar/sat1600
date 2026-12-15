@@ -16,12 +16,19 @@ async function rpc<T>(fn: string, args?: Record<string, unknown>): Promise<T> {
 }
 
 export type Sec = "math" | "rw";
-export type QStatus = "new" | "right" | "wrong";
-export interface Topic { section: Sec; domain: string; skill: string; n: number; easy: number; medium: number; hard: number; done: number; right: number }
-export interface BankFilter { section?: Sec; domain?: string; skill?: string; difficulty?: Diff | ""; status?: QStatus | ""; q?: string; hide?: boolean; limit?: number; offset?: number }
-export interface BankItem { id: string; section: Sec; domain: string; skill: string; difficulty: Diff | null; qtype: "mc" | "spr"; preview: string; figure: boolean; status: QStatus }
+export type QStatus = "new" | "right" | "wrong" | "done" | "saved";
+export type QType = "mc" | "spr";
+export interface Topic { section: Sec; domain: string; skill: string; n: number; easy: number; medium: number; hard: number; done: number; right: number; saved: number; mc: number; spr: number }
+export interface BankFilter {
+  section?: Sec; domain?: string; skill?: string;
+  /** Several domains or skills at once, from the builder (0014). */
+  domains?: string[]; skills?: string[];
+  difficulty?: Diff | ""; qtype?: QType | ""; status?: QStatus | ""; q?: string; hide?: boolean; limit?: number; offset?: number;
+}
+export interface BankItem { id: string; section: Sec; domain: string; skill: string; difficulty: Diff | null; qtype: "mc" | "spr"; preview: string; figure: boolean; saved: boolean; status: "new" | "right" | "wrong" }
 export interface PracticeQ extends BankQ {
   domain: string; skill: string; difficulty: Diff | null;
+  saved?: boolean;
   mine: { answer: Ans; correct: boolean; tries: number } | null;
 }
 
@@ -31,6 +38,8 @@ export const bankPick = (f: BankFilter, n: number) => rpc<string[]>("bank_pick",
 export const bankQuestion = (id: string) => rpc<PracticeQ>("bank_question", { p_id: id });
 export const bankAnswer = (id: string, a: Ans) => rpc<Checked>("bank_answer", { p_id: id, p_answer: a });
 export const bankReveal = (id: string) => rpc<Omit<Checked, "correct">>("bank_reveal", { p_id: id });
+/** Save or unsave one bank question. Reuses the bookmarks table, not a second list. */
+export const bankSave = (id: string, on: boolean) => rpc<{ saved: boolean }>("bank_save", { p_id: id, p_on: on });
 
 /** Domain names as stored in the bank, mapped to the app's translated domain labels. */
 const DOMAIN_KEY: Record<string, string> = {
@@ -40,7 +49,9 @@ const DOMAIN_KEY: Record<string, string> = {
 export const domainLabel = (t: (k: string) => string, d: string) => (DOMAIN_KEY[d] ? t(DOMAIN_KEY[d]) : d || t("mk_other"));
 
 /** The list a student is working through, so Previous / Next follow it. Kept for this browser tab only. */
-export interface BankSet { ids: string[]; label: string; back: string }
+/** A practice set handed to the question page. `timed` adds a countdown that started at `at`;
+ * it is practice, not an exam, so running out of time never blocks answering. */
+export interface BankSet { ids: string[]; label: string; back: string; timed?: boolean; mins?: number; at?: number }
 const SET_KEY = "sat1600.bankset";
 export const saveSet = (s: BankSet) => { try { sessionStorage.setItem(SET_KEY, JSON.stringify(s)); } catch { /* ignore */ } };
 export const loadSet = (): BankSet | null => { try { return JSON.parse(sessionStorage.getItem(SET_KEY) || "null"); } catch { return null; } };

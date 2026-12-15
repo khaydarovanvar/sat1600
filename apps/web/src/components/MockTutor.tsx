@@ -9,6 +9,7 @@ import { aiOn, askTutor, type Turn } from "@/lib/ai";
 import type { BankQ, Checked } from "@/lib/mocks";
 import { SafeMathText } from "@/components/MathText";
 import { Thinking } from "@/components/tutor";
+import { RMascot } from "@/components/reaction";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 
@@ -70,6 +71,13 @@ export function MockTutor({ q, checked, picked, msgs, setMsgs }: {
   ];
   return (
     <div className="flex min-h-0 flex-1 flex-col">
+      <div className="flex items-center gap-3 px-4 pt-4">
+        <RMascot name="ai" w={220} h={230} className="h-11 w-auto shrink-0" />
+        <span className="min-w-0">
+          <b className="block text-sm">{t("mk_tab_ai")}</b>
+          <small className="flex items-center gap-1.5 text-ink-2"><span className="size-2 rounded-full bg-green" aria-hidden="true" />{t("tu_online")}</small>
+        </span>
+      </div>
       <div className="flex flex-wrap gap-2 p-4">
         {btns.filter((b) => b[2]).map(([l, ic]) => (
           <button key={l} type="button" onClick={() => void send(l)} disabled={!!waiting}
@@ -78,7 +86,12 @@ export function MockTutor({ q, checked, picked, msgs, setMsgs }: {
         <p className="w-full text-xs text-ink-2">{t(done ? "mk_ai_after" : "mk_ai_before")}</p>
       </div>
       <div className="min-h-[200px] flex-1 overflow-y-auto border-t border-line px-4 py-3 text-sm" aria-live="polite">
-        {!msgs.length && <p className="text-ink-2">{t("mk_ai_empty")}</p>}
+        {!msgs.length && (
+          <p className="flex items-start gap-2.5 text-ink-2">
+            <RMascot name="idea" w={200} h={210} className="h-10 w-auto shrink-0" />
+            <span>{t("mk_ai_empty")}</span>
+          </p>
+        )}
         <div className="grid gap-2">
           {msgs.map((m, k) => m.r === "me"
             ? <div key={k} className="max-w-[85%] justify-self-end rounded-2xl rounded-br-sm bg-green px-3.5 py-2 text-white">{m.text}</div>
