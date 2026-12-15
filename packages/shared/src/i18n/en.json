@@ -6382,5 +6382,9 @@
  "ena_recorded": "Recorded {n} clips.",
  "ena_res": "Made {made} · already had {had} · {ch} characters · ≈{cr} credits",
  "ena_errs": "{n} errors:",
- "ena_note": "Lesson audio plays automatically for students once clips exist; where a clip is missing, the browser voice reads the line."
+ "ena_note": "Lesson audio plays automatically for students once clips exist; where a clip is missing, the browser voice reads the line.",
+ "ena_mode_listen": "Listening only",
+ "ena_mode_all": "Everything",
+ "ena_mode_listen_d": "Recommended. Records only what students must hear to do the task: dialogues, reading and listening texts, listen-and-choose and dictation lines. Words, examples and repeat-after-me lines use the browser voice.",
+ "ena_mode_all_d": "Records every line, including single words and examples. Costs about three times more — use only for key lessons."
 }

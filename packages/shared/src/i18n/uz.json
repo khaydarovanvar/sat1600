@@ -6382,5 +6382,9 @@
  "ena_recorded": "{n} ta klip yozildi.",
  "ena_res": "Yaratildi {made} · avvaldan bor {had} · {ch} belgi · ≈{cr} kredit",
  "ena_errs": "Xatolar: {n} ta:",
- "ena_note": "Kliplar mavjud bo‘lgach, o‘quvchilarda ovoz avtomatik ishlaydi; klip bo‘lmagan joyda gapni brauzer ovozi o‘qiydi."
+ "ena_note": "Kliplar mavjud bo‘lgach, o‘quvchilarda ovoz avtomatik ishlaydi; klip bo‘lmagan joyda gapni brauzer ovozi o‘qiydi.",
+ "ena_mode_listen": "Faqat tinglash",
+ "ena_mode_all": "Hammasi",
+ "ena_mode_listen_d": "Tavsiya etiladi. Faqat o‘quvchi topshiriqni bajarish uchun eshitishi kerak bo‘lgan narsalar yoziladi: dialoglar, o‘qish va tinglash matnlari, «tinglab tanlang» va diktant gaplari. So‘zlar, misollar va takrorlash gaplarini brauzer ovozi o‘qiydi.",
+ "ena_mode_all_d": "Barcha gaplar, jumladan alohida so‘zlar va misollar yoziladi. Taxminan uch baravar qimmat — faqat muhim darslar uchun."
 }

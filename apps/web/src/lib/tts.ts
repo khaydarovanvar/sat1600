@@ -8,8 +8,14 @@ export type TtsItem = { text: string; voice: "f" | "m" | "n"; slow?: boolean; mo
 
 const vk = (v: Voice) => voiceKey(v);
 
+/** Which lines get a real recorded voice.
+    "listen": only what students must hear to do the task - dialogues, reading/listening texts
+    and listen/dictation exercises. Words, examples and shadowing lines use the browser voice.
+    "all": every line of the lesson. */
+export type TtsMode = "listen" | "all";
+
 /** Every line of a lesson that should have a recorded voice, de-duplicated. */
-export function clipPlan(L: ELesson): TtsItem[] {
+export function clipPlan(L: ELesson, mode: TtsMode = "listen"): TtsItem[] {
   const out: TtsItem[] = [];
   const seen = new Set<string>();
   const add = (text: string, voice: "f" | "m" | "n", model: "flash" | "v3", slow = false) => {
@@ -20,14 +26,17 @@ export function clipPlan(L: ELesson): TtsItem[] {
     seen.add(k);
     out.push({ text: t, voice, model, slow: slow || undefined });
   };
+  // Slow versions only where beginners need them (Pre-A1 to A2), or when recording everything.
+  const slowToo = mode === "all" || ["prea1", "a1", "a2"].includes(L.level);
   const exAudio = (ex: { kind: string } & Record<string, unknown>) => {
-    if (typeof ex.say === "string") { add(ex.say as string, "n", "flash"); add(ex.say as string, "n", "flash", true); }
+    if (typeof ex.say === "string") { add(ex.say as string, "n", "flash"); if (slowToo) add(ex.say as string, "n", "flash", true); }
   };
+  const all = mode === "all";
   for (const b of L.blocks) {
-    if (b.t === "vocab") for (const w of b.words) { add(w.w, "n", "flash"); add(w.w, "n", "flash", true); add(w.ex, "n", "flash"); }
-    else if (b.t === "examples") for (const e of b.items) add(e.en, "n", "flash");
+    if (b.t === "vocab" && all) for (const w of b.words) { add(w.w, "n", "flash"); add(w.w, "n", "flash", true); add(w.ex, "n", "flash"); }
+    else if (b.t === "examples" && all) for (const e of b.items) add(e.en, "n", "flash");
     else if (b.t === "dialog") for (const l of b.lines) add(l.text, vk(l.voice), "v3");
-    else if (b.t === "speak") for (const l of b.lines) add(l.text, vk(l.voice), "v3");
+    else if (b.t === "speak" && all) for (const l of b.lines) add(l.text, vk(l.voice), "v3");
     else if (b.t === "reading") add(b.text.replace(/\n+/g, " "), "n", "v3");
     else if (b.t === "ex") exAudio(b.ex as never);
   }
