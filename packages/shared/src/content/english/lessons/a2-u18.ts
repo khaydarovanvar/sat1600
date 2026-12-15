@@ -751,4 +751,1171 @@ export const LESSONS: ELesson[] = [
       },
     ],
   },
+  {
+    id: "a2-photo-speak", level: "a2", unit: "a2-u18", title: "Speaking: describing a photo",
+    mins: 15, skills: ["speaking", "listening", "grammar"],
+    goal: {
+      en: "You will be able to describe a photo for about a minute: say what it shows, where things are, what people are doing, guess who they are and how they feel, and give your opinion.",
+      ru: "Вы научитесь описывать фотографию примерно минуту: говорить, что на ней, где что находится, что делают люди, предполагать, кто они и что чувствуют, и высказывать своё мнение.",
+      uz: "Siz suratni taxminan bir daqiqa tasvirlab berishni o‘rganasiz: unda nima borligini, narsalar qayerdaligini, odamlar nima qilayotganini aytish, ular kimligi va o‘zlarini qanday his qilayotganini taxmin qilish va o‘z fikringizni bildirish.",
+    },
+    blocks: [
+      {
+        t: "explain",
+        head: { en: "A plan for describing a photo", ru: "План описания фотографии", uz: "Suratni tasvirlash rejasi" },
+        body: {
+          en: "In an exam or in a conversation, don't just list things (a tree, a man, a dog…). Follow a plan: start with the big picture, then go round the photo from place to place, then say what people are doing and guess more. When you are not sure, don't stop: use I think…, maybe… or They might be…. Finish with your opinion.",
+          ru: "На экзамене или в разговоре не перечисляйте просто предметы (a tree, a man, a dog…). Следуйте плану: сначала общая картина, потом обойдите фото от места к месту, затем скажите, что делают люди, и сделайте предположения. Если не уверены, не останавливайтесь: говорите I think…, maybe… или They might be…. Закончите своим мнением.",
+          uz: "Imtihonda yoki suhbatda narsalarni shunchaki sanab o‘tmang (a tree, a man, a dog…). Rejaga amal qiling: avval umumiy manzara, keyin suratni joydan joyga aylanib chiqing, so‘ng odamlar nima qilayotganini ayting va taxmin qiling. Ishonchingiz komil bo‘lmasa, to‘xtamang: I think…, maybe… yoki They might be… deng. O‘z fikringiz bilan yakunlang.",
+        },
+        rules: [
+          { en: "1. Topic: This photo shows… / In the picture I can see…", ru: "1. Тема: This photo shows… / In the picture I can see…", uz: "1. Mavzu: This photo shows… / In the picture I can see…" },
+          { en: "2. Places: on the left · on the right · in the middle · in the background · in the foreground · in the top left corner.", ru: "2. Места: on the left (слева) · on the right (справа) · in the middle (в центре) · in the background (на заднем плане) · in the foreground (на переднем плане) · in the top left corner (в верхнем левом углу).", uz: "2. Joylar: on the left (chapda) · on the right (o‘ngda) · in the middle (o‘rtada) · in the background (orqa fonda) · in the foreground (old planda) · in the top left corner (yuqori chap burchakda)." },
+          { en: "3. Actions: present continuous: A man is sitting… Two girls are playing…", ru: "3. Действия — Present Continuous: A man is sitting… Two girls are playing…", uz: "3. Harakatlar — Present Continuous: A man is sitting… Two girls are playing…" },
+          { en: "4. Guesses: They look happy. · He looks like a teacher. · They might be a family. · Maybe it's spring.  5. Opinion: I like this photo because…", ru: "4. Догадки: They look happy. · He looks like a teacher. · They might be a family. · Maybe it's spring.  5. Мнение: I like this photo because…", uz: "4. Taxminlar: They look happy. · He looks like a teacher. · They might be a family. · Maybe it's spring.  5. Fikr: I like this photo because…" },
+        ],
+        pattern: "topic → places → actions (is / are + -ing) → guesses (look, might) → opinion",
+      },
+      {
+        t: "explain",
+        head: { en: "Grammar for photos: is -ing, look, look like, might", ru: "Грамматика для фото: is -ing, look, look like, might", uz: "Surat uchun grammatika: is -ing, look, look like, might" },
+        body: {
+          en: "A photo shows one moment, so use the present continuous for actions: A woman is holding a baby, not A woman holds a baby. Use there is / there are for things: There's a big table in the middle. To say how people seem, use look + adjective (They look tired) but look like + noun (He looks like a doctor). For guesses, use might + base verb, with no to and no -s: She might be his sister.",
+          ru: "Фото показывает один момент, поэтому для действий используйте Present Continuous: A woman is holding a baby, а не A woman holds a baby. Для предметов — there is / there are: There's a big table in the middle. Чтобы сказать, как люди выглядят, используйте look + прилагательное (They look tired), но look like + существительное (He looks like a doctor). Для предположений — might + глагол без to и без -s: She might be his sister.",
+          uz: "Surat bir lahzani ko‘rsatadi, shuning uchun harakatlar uchun Present Continuous ishlating: A woman is holding a baby, A woman holds a baby emas. Narsalar uchun there is / there are: There's a big table in the middle. Odamlar qanday ko‘rinishini aytish uchun look + sifat (They look tired), lekin look like + ot (He looks like a doctor). Taxmin uchun might + to siz va -s siz fe’l: She might be his sister.",
+        },
+        rules: [
+          { en: "+ He is smiling. · They are playing.  − She isn't looking at the camera.  ? What is the man doing?", ru: "+ He is smiling. · They are playing.  − She isn't looking at the camera.  ? What is the man doing?", uz: "+ He is smiling. · They are playing.  − She isn't looking at the camera.  ? What is the man doing?" },
+          { en: "look + adjective: She looks happy / tired / worried.  look like + noun: It looks like a wedding.", ru: "look + прилагательное: She looks happy / tired / worried.  look like + существительное: It looks like a wedding (похоже на свадьбу).", uz: "look + sifat: She looks happy / tired / worried.  look like + ot: It looks like a wedding (to‘yga o‘xshaydi)." },
+          { en: "might + base verb: They might be tourists. He might work here. (not might to be, not might is)", ru: "might + начальная форма: They might be tourists. He might work here. (не might to be, не might is)", uz: "might + asosiy fe’l: They might be tourists. He might work here. (might to be emas, might is emas)" },
+          { en: "Don't use the present simple for what is happening in the photo: A boy runs → A boy is running.", ru: "Не используйте Present Simple для того, что происходит на фото: A boy runs → A boy is running.", uz: "Suratda bo‘layotgan narsa uchun Present Simple ishlatmang: A boy runs → A boy is running." },
+        ],
+        pattern: "is / are + -ing · look + adj · look like + noun · might + verb",
+      },
+      {
+        t: "examples",
+        items: [
+          { en: "This photo shows a family having a picnic in a park.", tr: { ru: "На этой фотографии семья на пикнике в парке.", uz: "Bu suratda bog‘da piknik qilayotgan oila tasvirlangan." }, hl: "This photo shows" },
+          { en: "In the picture I can see a big blanket with lots of food on it.", tr: { ru: "На снимке я вижу большое покрывало с кучей еды.", uz: "Suratda ustida ko‘p ovqat bo‘lgan katta dasturxonni ko‘ryapman." }, hl: "In the picture I can see" },
+          { en: "On the left, an old man is sitting under a tree.", tr: { ru: "Слева под деревом сидит пожилой мужчина.", uz: "Chapda bir keksa odam daraxt tagida o‘tiribdi." }, hl: "is sitting", note: { en: "is sitting, not sits: the photo shows now.", ru: "is sitting, а не sits: фото показывает «сейчас».", uz: "sits emas, is sitting: surat «hozir»ni ko‘rsatadi." } },
+          { en: "On the right, two children are playing football.", tr: { ru: "Справа двое детей играют в футбол.", uz: "O‘ngda ikki bola futbol o‘ynayapti." }, hl: "On the right" },
+          { en: "In the background there are some mountains.", tr: { ru: "На заднем плане видны горы.", uz: "Orqa fonda tog‘lar bor." }, hl: "In the background" },
+          { en: "In the foreground there's a small dog.", tr: { ru: "На переднем плане маленькая собака.", uz: "Old planda kichkina it bor." }, hl: "In the foreground" },
+          { en: "The woman in the middle is holding a baby.", tr: { ru: "Женщина в центре держит на руках малыша.", uz: "O‘rtadagi ayol chaqaloqni ko‘tarib turibdi." }, hl: "in the middle" },
+          { en: "They all look happy and relaxed.", tr: { ru: "Все выглядят счастливыми и спокойными.", uz: "Hammasi xursand va xotirjam ko‘rinadi." }, hl: "look happy" },
+          { en: "The man with the hat looks like a grandfather.", tr: { ru: "Мужчина в шляпе похож на дедушку.", uz: "Shlyapali odam bobolarga o‘xshaydi." }, hl: "looks like", note: { en: "look like + noun; look + adjective.", ru: "look like + существительное; look + прилагательное.", uz: "look like + ot; look + sifat." } },
+          { en: "They might be celebrating Navruz.", tr: { ru: "Возможно, они празднуют Навруз.", uz: "Ular Navro‘zni nishonlayotgan bo‘lishi mumkin." }, hl: "might be" },
+          { en: "Maybe it's spring, because the trees are green.", tr: { ru: "Может быть, это весна, потому что деревья зелёные.", uz: "Balki bahordir, chunki daraxtlar yashil." }, hl: "Maybe" },
+          { en: "I like this photo because it reminds me of my family.", tr: { ru: "Мне нравится это фото, потому что оно напоминает мне о моей семье.", uz: "Bu surat menga yoqadi, chunki u oilamni eslatadi." }, hl: "reminds me of" },
+        ],
+      },
+      {
+        t: "vocab",
+        words: [
+          { w: "background", ipa: "/ˈbæk.ɡraʊnd/", pos: "noun", def: { en: "the part of a picture that is far away, behind the main things", ru: "дальняя часть картинки, позади главного", uz: "rasmning uzoqdagi, asosiy narsalar ortidagi qismi" }, tr: { ru: "задний план", uz: "orqa fon" }, ex: "There's a castle in the background.", exTr: { ru: "На заднем плане замок.", uz: "Orqa fonda qal’a bor." } },
+          { w: "foreground", ipa: "/ˈfɔː.ɡraʊnd/", pos: "noun", def: { en: "the part of a picture that is nearest to you", ru: "ближняя к вам часть картинки", uz: "rasmning sizga eng yaqin qismi" }, tr: { ru: "передний план", uz: "old plan" }, ex: "In the foreground there are some flowers.", exTr: { ru: "На переднем плане цветы.", uz: "Old planda gullar bor." } },
+          { w: "in the middle", ipa: "/ɪn ðə ˈmɪd.əl/", pos: "phrase", def: { en: "in the centre", ru: "в центре, посередине", uz: "markazda, o‘rtada" }, tr: { ru: "посередине", uz: "o‘rtada" }, ex: "The bride is standing in the middle.", exTr: { ru: "Невеста стоит в центре.", uz: "Kelin o‘rtada turibdi." } },
+          { w: "corner", ipa: "/ˈkɔː.nə/", pos: "noun", def: { en: "the place where two sides or edges meet", ru: "место, где встречаются две стороны", uz: "ikki tomon uchrashadigan joy" }, tr: { ru: "угол", uz: "burchak" }, ex: "There's a clock in the top right corner.", exTr: { ru: "В правом верхнем углу часы.", uz: "Yuqori o‘ng burchakda soat bor." } },
+          { w: "look", ipa: "/lʊk/", pos: "verb", def: { en: "to seem; it goes with an adjective: look happy, look tired", ru: "выглядеть; употребляется с прилагательным: look happy, look tired", uz: "ko‘rinmoq; sifat bilan keladi: look happy, look tired" }, tr: { ru: "выглядеть", uz: "ko‘rinmoq" }, ex: "You look tired today.", exTr: { ru: "Ты сегодня выглядишь уставшим.", uz: "Bugun charchagan ko‘rinasan." } },
+          { w: "look like", ipa: "/ˈlʊk laɪk/", pos: "phrase", def: { en: "to be similar to; it goes with a noun: look like a teacher", ru: "быть похожим на; употребляется с существительным: look like a teacher", uz: "o‘xshamoq; ot bilan keladi: look like a teacher" }, tr: { ru: "быть похожим на", uz: "o‘xshamoq" }, ex: "It looks like a birthday party.", exTr: { ru: "Похоже на день рождения.", uz: "Bu tug‘ilgan kun bazmiga o‘xshaydi." } },
+          { w: "might", ipa: "/maɪt/", pos: "modal verb", def: { en: "used when something is possible but you are not sure", ru: "используется, когда что-то возможно, но вы не уверены", uz: "biror narsa mumkin, lekin ishonchingiz komil emasligini bildiradi" }, tr: { ru: "может быть, возможно", uz: "…bo‘lishi mumkin" }, ex: "She might be his sister.", exTr: { ru: "Возможно, она его сестра.", uz: "U uning singlisi bo‘lishi mumkin." } },
+          { w: "blanket", ipa: "/ˈblæŋ.kɪt/", pos: "noun", def: { en: "a large piece of soft cloth; you sit on it at a picnic or use it on a bed", ru: "большой кусок мягкой ткани; на нём сидят на пикнике или им укрываются", uz: "katta yumshoq mato; piknikda ustida o‘tiriladi yoki ko‘rpa sifatida ishlatiladi" }, tr: { ru: "покрывало, плед", uz: "adyol, yoyma" }, ex: "We put a blanket on the grass.", exTr: { ru: "Мы постелили плед на траву.", uz: "Maysaga yoyma yozdik." } },
+          { w: "smile", ipa: "/smaɪl/", pos: "verb", def: { en: "to make a happy face with your mouth", ru: "улыбаться", uz: "jilmaymoq" }, tr: { ru: "улыбаться", uz: "jilmaymoq" }, ex: "Everyone in the photo is smiling.", exTr: { ru: "Все на фото улыбаются.", uz: "Suratdagi hamma jilmayib turibdi." } },
+          { w: "relaxed", ipa: "/rɪˈlækst/", pos: "adjective", def: { en: "calm and not worried", ru: "спокойный, расслабленный", uz: "xotirjam, bezovta emas" }, tr: { ru: "расслабленный", uz: "xotirjam" }, ex: "They look very relaxed on the beach.", exTr: { ru: "На пляже они выглядят очень расслабленными.", uz: "Ular plyajda juda xotirjam ko‘rinadi." } },
+          { w: "crowded", ipa: "/ˈkraʊ.dɪd/", pos: "adjective", def: { en: "full of people", ru: "полный людей, многолюдный", uz: "odam bilan to‘la" }, tr: { ru: "многолюдный", uz: "gavjum" }, ex: "The bazaar looks very crowded.", exTr: { ru: "Базар выглядит очень многолюдным.", uz: "Bozor juda gavjum ko‘rinadi." } },
+          { w: "remind (someone) of", ipa: "/rɪˈmaɪnd əv/", pos: "verb", def: { en: "to make you think of another person, place or time", ru: "напоминать о другом человеке, месте или времени", uz: "boshqa odam, joy yoki vaqtni eslatmoq" }, tr: { ru: "напоминать о", uz: "eslatmoq" }, ex: "This song reminds me of school.", exTr: { ru: "Эта песня напоминает мне о школе.", uz: "Bu qo‘shiq menga maktabni eslatadi." } },
+        ],
+      },
+      {
+        t: "listen",
+        title: "Madina describes a photo",
+        intro: {
+          en: "Madina is in a speaking exam. She is describing a photo of a family picnic. Listen and notice her plan: topic, places, actions, guesses and opinion.",
+          ru: "Мадина сдаёт устный экзамен. Она описывает фотографию семейного пикника. Послушайте и обратите внимание на её план: тема, места, действия, догадки и мнение.",
+          uz: "Madina og‘zaki imtihon topshiryapti. U oilaviy piknik suratini tasvirlayapti. Tinglang va uning rejasiga e’tibor bering: mavzu, joylar, harakatlar, taxminlar va fikr.",
+        },
+        lines: [
+          { who: "Madina", voice: "f", text: "In this photo I can see a family having a picnic in a park.", tr: { ru: "На этой фотографии я вижу семью на пикнике в парке.", uz: "Bu suratda bog‘da piknik qilayotgan oilani ko‘ryapman." } },
+          { who: "Madina", voice: "f", text: "I think it's spring, maybe Navruz, because the trees are green and there are flowers everywhere.", tr: { ru: "Думаю, это весна, может быть Навруз, потому что деревья зелёные и повсюду цветы.", uz: "Menimcha, bahor, balki Navro‘zdir, chunki daraxtlar yashil va hamma joyda gullar bor." } },
+          { who: "Madina", voice: "f", text: "In the middle of the picture there's a big blanket with lots of food on it: bread, fruit and a big plate of plov.", tr: { ru: "В центре снимка большое покрывало с кучей еды: хлеб, фрукты и большое блюдо плова.", uz: "Suratning o‘rtasida ustida ko‘p ovqat bo‘lgan katta dasturxon bor: non, meva va katta laganda palov." } },
+          { who: "Madina", voice: "f", text: "On the left, an old man is sitting under a tree. He's wearing a hat and he's smiling. He might be the grandfather.", tr: { ru: "Слева под деревом сидит пожилой мужчина. Он в шляпе и улыбается. Возможно, это дедушка.", uz: "Chapda bir keksa odam daraxt tagida o‘tiribdi. U shlyapa kiygan va jilmayib turibdi. U bobo bo‘lishi mumkin." } },
+          { who: "Madina", voice: "f", text: "On the right, two children are playing football, and a woman is watching them.", tr: { ru: "Справа двое детей играют в футбол, а женщина смотрит на них.", uz: "O‘ngda ikki bola futbol o‘ynayapti, bir ayol esa ularni kuzatyapti." } },
+          { who: "Madina", voice: "f", text: "In the background I can see some mountains and a few clouds.", tr: { ru: "На заднем плане я вижу горы и несколько облаков.", uz: "Orqa fonda tog‘lar va bir nechta bulutni ko‘ryapman." } },
+          { who: "Madina", voice: "f", text: "Everyone looks happy and relaxed. They might be celebrating something.", tr: { ru: "Все выглядят счастливыми и спокойными. Возможно, они что-то празднуют.", uz: "Hamma xursand va xotirjam ko‘rinadi. Ular nimanidir nishonlayotgan bo‘lishi mumkin." } },
+          { who: "Madina", voice: "f", text: "I really like this photo because it reminds me of my family's picnics in the mountains.", tr: { ru: "Мне очень нравится это фото, потому что оно напоминает мне пикники моей семьи в горах.", uz: "Bu surat menga juda yoqadi, chunki u oilamning tog‘dagi pikniklarini eslatadi." } },
+        ],
+      },
+      {
+        t: "mistakes",
+        items: [
+          {
+            wrong: "In the picture a man sits under a tree.", right: "In the picture a man is sitting under a tree.",
+            why: { en: "A photo shows one moment: use the present continuous.", ru: "Фото показывает один момент: нужен Present Continuous.", uz: "Surat bir lahzani ko‘rsatadi: Present Continuous kerak." },
+          },
+          {
+            wrong: "They look like happy.", right: "They look happy.",
+            why: { en: "look + adjective (happy, tired); look like + noun (a family).", ru: "look + прилагательное (happy, tired); look like + существительное (a family).", uz: "look + sifat (happy, tired); look like + ot (a family)." },
+          },
+          {
+            wrong: "He looks a doctor.", right: "He looks like a doctor.",
+            why: { en: "Before a noun you need look like.", ru: "Перед существительным нужно look like.", uz: "Otdan oldin look like kerak." },
+          },
+          {
+            wrong: "They might to be a family.", right: "They might be a family.",
+            why: { en: "might + base verb, no to (like can and must).", ru: "might + глагол без to (как can и must).", uz: "might + to siz fe’l (can va must kabi)." },
+          },
+          {
+            wrong: "In the back plan I can see mountains.", right: "In the background I can see mountains.",
+            why: { en: "Russian «на заднем плане» = in the background. There is no back plan in English.", ru: "«На заднем плане» = in the background. Выражения back plan в английском нет.", uz: "«Orqa fonda» = in the background. Ingliz tilida back plan degan ibora yo‘q." },
+          },
+          {
+            wrong: "On the left there are a tree.", right: "On the left there is a tree.",
+            why: { en: "One thing → there is; two or more → there are.", ru: "Один предмет → there is; два и больше → there are.", uz: "Bitta narsa → there is; ikki va undan ko‘p → there are." },
+          },
+        ],
+      },
+      {
+        t: "ex", ex: {
+          id: "a2-photo-speak-e1", kind: "listen", instr: LISTEN,
+          say: "In this photo I can see a family having a picnic in a park.",
+          prompt: "What does the photo show?",
+          options: ["a family picnic in a park", "a wedding in a restaurant", "a football match at a stadium"], answer: 0,
+          hint: { en: "Listen to the first sentence: the topic.", ru: "Слушайте первое предложение — тему.", uz: "Birinchi gapni tinglang — mavzu." },
+          why: { en: "a family having a picnic in a park.", ru: "a family having a picnic in a park — семья на пикнике в парке.", uz: "a family having a picnic in a park — bog‘da piknik qilayotgan oila." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a2-photo-speak-e2", kind: "listen", instr: LISTEN,
+          say: "I think it's spring, maybe Navruz, because the trees are green and there are flowers everywhere.",
+          prompt: "Why does Madina think it's spring?",
+          options: ["The trees are green and there are flowers.", "People are wearing coats.", "It's raining."], answer: 0,
+          hint: { en: "Listen after because.", ru: "Слушайте после because.", uz: "because dan keyin tinglang." },
+          why: { en: "because the trees are green and there are flowers everywhere.", ru: "because the trees are green and there are flowers — деревья зелёные и повсюду цветы.", uz: "because the trees are green and there are flowers — daraxtlar yashil va hamma joyda gullar." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a2-photo-speak-e3", kind: "listen", instr: LISTEN,
+          say: "On the left, an old man is sitting under a tree. He's wearing a hat and he's smiling.",
+          prompt: "Where is the old man?",
+          options: ["on the left, under a tree", "on the right, near the children", "in the middle, on the blanket"], answer: 0,
+          hint: { en: "Left or right?", ru: "Слева или справа?", uz: "Chapdami yoki o‘ngdami?" },
+          why: { en: "On the left, an old man is sitting under a tree.", ru: "On the left… under a tree — слева, под деревом.", uz: "On the left… under a tree — chapda, daraxt tagida." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a2-photo-speak-e4", kind: "listen", instr: LISTEN,
+          say: "On the right, two children are playing football, and a woman is watching them.",
+          prompt: "What is the woman on the right doing?",
+          options: ["watching the children", "playing football", "cooking plov"], answer: 0,
+          wrong: { 1: { en: "The children are playing football, not the woman.", ru: "В футбол играют дети, а не женщина.", uz: "Futbolni ayol emas, bolalar o‘ynayapti." } },
+          hint: { en: "Listen for a woman is…", ru: "Слушайте a woman is…", uz: "a woman is… ni tinglang." },
+          why: { en: "a woman is watching them = she is watching the children.", ru: "a woman is watching them — она смотрит на детей.", uz: "a woman is watching them — u bolalarni kuzatyapti." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a2-photo-speak-e5", kind: "listen", instr: LISTEN,
+          say: "In the background I can see some mountains and a few clouds.",
+          prompt: "What is in the background?",
+          options: ["mountains and clouds", "a river and a bridge", "tall buildings"], answer: 0,
+          hint: { en: "background = far away, at the back.", ru: "background = вдали, позади.", uz: "background = uzoqda, orqada." },
+          why: { en: "some mountains and a few clouds.", ru: "some mountains and a few clouds — горы и облака.", uz: "some mountains and a few clouds — tog‘lar va bulutlar." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a2-photo-speak-e6", kind: "listen", instr: LISTEN,
+          say: "Everyone looks happy and relaxed. They might be celebrating something.",
+          prompt: "Which sentence is a guess, not a fact?",
+          options: ["They might be celebrating something.", "Everyone looks happy.", "There's a big blanket."], answer: 0,
+          hint: { en: "Which word shows that Madina is not sure?", ru: "Какое слово показывает, что Мадина не уверена?", uz: "Qaysi so‘z Madinaning ishonchi komil emasligini ko‘rsatadi?" },
+          why: { en: "might = maybe, it's a guess.", ru: "might = возможно, это предположение.", uz: "might = balki, bu taxmin." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a2-photo-speak-e7", kind: "match", instr: MATCH,
+          pairs: [
+            { en: "in the background", m: { en: "far away, at the back", ru: "на заднем плане", uz: "orqa fonda" } },
+            { en: "in the foreground", m: { en: "near you, at the front", ru: "на переднем плане", uz: "old planda" } },
+            { en: "on the left", m: { en: "on the side of your left hand", ru: "слева", uz: "chapda" } },
+            { en: "in the middle", m: { en: "in the centre", ru: "в центре", uz: "o‘rtada" } },
+            { en: "in the top right corner", m: { en: "at the top, on the right side", ru: "в правом верхнем углу", uz: "yuqori o‘ng burchakda" } },
+          ],
+          hint: { en: "back = задний / orqa, front = передний / old.", ru: "back — задний, front — передний.", uz: "back — orqa, front — old." },
+          why: { en: "background — at the back; foreground — at the front; left; middle = centre; top right corner.", ru: "background — задний план; foreground — передний; left — слева; middle — центр; top right corner — правый верхний угол.", uz: "background — orqa fon; foreground — old plan; left — chap; middle — o‘rta; top right corner — yuqori o‘ng burchak." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a2-photo-speak-e8", kind: "mc", instr: CHOOSE,
+          prompt: "The man in the white coat ___ a doctor.",
+          options: ["looks like", "looks", "look like"], answer: 0,
+          wrong: {
+            1: { en: "Before a noun (a doctor) you need look like.", ru: "Перед существительным (a doctor) нужно look like.", uz: "Otdan (a doctor) oldin look like kerak." },
+            2: { en: "The man = he → looks.", ru: "The man = he → looks с -s.", uz: "The man = he → looks, -s bilan." },
+          },
+          hint: { en: "a doctor is a noun.", ru: "a doctor — существительное.", uz: "a doctor — ot." },
+          why: { en: "He looks like a doctor: look like + noun, -s for he.", ru: "He looks like a doctor: look like + существительное, -s для he.", uz: "He looks like a doctor: look like + ot, he uchun -s." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a2-photo-speak-e9", kind: "mc", instr: CHOOSE,
+          prompt: "The girl on the left ___ tired.",
+          options: ["looks", "looks like", "is look"], answer: 0,
+          wrong: { 1: { en: "tired is an adjective: no like.", ru: "tired — прилагательное: like не нужно.", uz: "tired — sifat: like kerak emas." } },
+          hint: { en: "tired is an adjective.", ru: "tired — прилагательное.", uz: "tired — sifat." },
+          why: { en: "look + adjective: She looks tired.", ru: "look + прилагательное: She looks tired.", uz: "look + sifat: She looks tired." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a2-photo-speak-e10", kind: "fill", instr: FILL_VERB,
+          prompt: "In the middle, a young woman ___ a baby. (hold)",
+          answer: ["is holding", "'s holding"],
+          tr: { ru: "В центре молодая женщина держит малыша.", uz: "O‘rtada yosh ayol chaqaloqni ko‘tarib turibdi." },
+          hint: { en: "What is happening in the photo: is + -ing.", ru: "Что происходит на фото: is + -ing.", uz: "Suratda nima bo‘lyapti: is + -ing." },
+          why: { en: "a young woman is holding a baby — present continuous for a photo.", ru: "is holding — Present Continuous для описания фото.", uz: "is holding — surat tasviri uchun Present Continuous." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a2-photo-speak-e11", kind: "fill", instr: ONE_WORD,
+          prompt: "I'm not sure, but they ___ be tourists.",
+          answer: ["might", "may", "could"],
+          tr: { ru: "Я не уверен, но, возможно, это туристы.", uz: "Aniq bilmayman, lekin ular sayyohlar bo‘lishi mumkin." },
+          hint: { en: "A modal verb for a guess.", ru: "Модальный глагол для догадки.", uz: "Taxmin uchun modal fe’l." },
+          why: { en: "They might be tourists — might = maybe.", ru: "They might be tourists — might = возможно.", uz: "They might be tourists — might = balki." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a2-photo-speak-e12", kind: "fix", instr: FIX,
+          sentence: "In the backside I can see some mountains.", at: 2, answer: ["background"],
+          hint: { en: "«на заднем плане» / «orqa fonda»", ru: "«на заднем плане»", uz: "«orqa fonda»" },
+          why: { en: "In the background I can see some mountains.", ru: "In the background — на заднем плане.", uz: "In the background — orqa fonda." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a2-photo-speak-e13", kind: "fix", instr: FIX,
+          sentence: "They might are brothers, because they look the same.", at: 2, answer: ["be"],
+          hint: { en: "might + base verb", ru: "might + начальная форма глагола", uz: "might + fe’lning asosiy shakli" },
+          why: { en: "They might be brothers — after might use be, not are.", ru: "They might be brothers — после might нужно be, а не are.", uz: "They might be brothers — might dan keyin are emas, be keladi." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a2-photo-speak-e14", kind: "order", instr: ORDER_Q,
+          words: ["Why", "do", "you", "think", "they", "look", "happy?"],
+          tr: { ru: "Почему ты думаешь, что они выглядят счастливыми?", uz: "Nega ularni xursand ko‘rinadi deb o‘ylaysan?" },
+          hint: { en: "Why + do + you + think…", ru: "Why + do + you + think…", uz: "Why + do + you + think…" },
+          why: { en: "Why do you think they look happy? — an examiner's question.", ru: "Why do you think they look happy? — типичный вопрос экзаменатора.", uz: "Why do you think they look happy? — imtihon oluvchining odatiy savoli." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a2-photo-speak-e15", kind: "order", instr: ORDER,
+          words: ["This", "photo", "reminds", "me", "of", "my", "grandparents."],
+          tr: { ru: "Это фото напоминает мне о бабушке и дедушке.", uz: "Bu surat menga buvim va bobomni eslatadi." },
+          hint: { en: "remind + person + of + …", ru: "remind + человек + of + …", uz: "remind + odam + of + …" },
+          why: { en: "This photo reminds me of my grandparents.", ru: "remind me of — напоминать мне о.", uz: "remind me of — menga …ni eslatmoq." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a2-photo-speak-e16", kind: "dict", instr: DICT,
+          say: "In the background I can see some mountains.",
+          answer: ["In the background I can see some mountains.", "In the background, I can see some mountains."],
+          hint: { en: "background: back + ground.", ru: "background: back + ground.", uz: "background: back + ground." },
+          why: { en: "In the background I can see some mountains.", ru: "In the background I can see some mountains. — На заднем плане я вижу горы.", uz: "In the background I can see some mountains. — Orqa fonda tog‘larni ko‘ryapman." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a2-photo-speak-e17", kind: "dict", instr: DICT,
+          say: "They might be on holiday.",
+          answer: ["They might be on holiday."],
+          hint: { en: "Five words. might + be.", ru: "Пять слов. might + be.", uz: "Besh so‘z. might + be." },
+          why: { en: "They might be on holiday.", ru: "They might be on holiday. — Возможно, они в отпуске.", uz: "They might be on holiday. — Ular ta’tilda bo‘lishi mumkin." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a2-photo-speak-e18", kind: "multi", instr: CHOOSE_ALL,
+          prompt: "Which sentences describe a photo correctly?",
+          options: ["On the left, a man is reading a newspaper.", "In the middle there is a big table.", "They look like happy.", "A girl sits on the right.", "They might be students."], answer: [0, 1, 4],
+          hint: { en: "Check: is + -ing, look + adjective.", ru: "Проверьте: is + -ing, look + прилагательное.", uz: "Tekshiring: is + -ing, look + sifat." },
+          why: { en: "Wrong: They look happy (no like); A girl is sitting on the right.", ru: "Неверно: They look happy (без like); A girl is sitting on the right.", uz: "Xato: They look happy (like siz); A girl is sitting on the right." },
+        },
+      },
+      {
+        t: "speak", mode: "shadow",
+        prompt: {
+          en: "Listen and repeat Madina's key sentences. Then find a photo on your phone and describe it in the same way for one minute.",
+          ru: "Послушайте и повторите главные фразы Мадины. Затем найдите фото в телефоне и опишите его так же в течение минуты.",
+          uz: "Madinaning asosiy gaplarini tinglang va takrorlang. Keyin telefoningizdan bir surat topib, uni xuddi shunday bir daqiqa tasvirlang.",
+        },
+        lines: [
+          { voice: "f", text: "In this photo I can see a family having a picnic.", tr: { ru: "На этой фотографии я вижу семью на пикнике.", uz: "Bu suratda piknik qilayotgan oilani ko‘ryapman." } },
+          { voice: "f", text: "On the left, an old man is sitting under a tree.", tr: { ru: "Слева под деревом сидит пожилой мужчина.", uz: "Chapda keksa odam daraxt tagida o‘tiribdi." } },
+          { voice: "f", text: "In the background there are some mountains.", tr: { ru: "На заднем плане горы.", uz: "Orqa fonda tog‘lar bor." } },
+          { voice: "f", text: "They look happy. They might be celebrating Navruz.", tr: { ru: "Они выглядят счастливыми. Возможно, они празднуют Навруз.", uz: "Ular xursand ko‘rinadi. Navro‘zni nishonlayotgan bo‘lishi mumkin." } },
+          { voice: "f", text: "I like this photo because it reminds me of my family.", tr: { ru: "Мне нравится это фото, потому что оно напоминает мне о семье.", uz: "Bu surat menga yoqadi, chunki u oilamni eslatadi." } },
+        ],
+      },
+      {
+        t: "speak", mode: "role",
+        prompt: {
+          en: "A speaking exam. You are the Student: read the Student's answers aloud. Imagine a photo of a busy bazaar.",
+          ru: "Устный экзамен. Вы — Student: читайте вслух ответы студента. Представьте фото оживлённого базара.",
+          uz: "Og‘zaki imtihon. Siz — Student: talabaning javoblarini ovoz chiqarib o‘qing. Gavjum bozor suratini tasavvur qiling.",
+        },
+        lines: [
+          { who: "Examiner", voice: "m", text: "Please describe the photo. What can you see?", tr: { ru: "Пожалуйста, опишите фото. Что вы видите?", uz: "Iltimos, suratni tasvirlang. Nimani ko‘ryapsiz?" } },
+          { who: "Student", voice: "f", text: "This photo shows a busy bazaar. It looks very crowded.", tr: { ru: "На этом фото оживлённый базар. Он выглядит очень многолюдным.", uz: "Bu suratda gavjum bozor tasvirlangan. Juda odam ko‘p ko‘rinadi." } },
+          { who: "Examiner", voice: "m", text: "What are the people doing?", tr: { ru: "Что делают люди?", uz: "Odamlar nima qilyapti?" } },
+          { who: "Student", voice: "f", text: "On the right, a man is selling melons. In the foreground, a woman is buying bread.", tr: { ru: "Справа мужчина продаёт дыни. На переднем плане женщина покупает хлеб.", uz: "O‘ngda bir kishi qovun sotyapti. Old planda bir ayol non sotib olyapti." } },
+          { who: "Examiner", voice: "m", text: "Where do you think it is?", tr: { ru: "Как вы думаете, где это?", uz: "Sizningcha, bu qayerda?" } },
+          { who: "Student", voice: "f", text: "It might be Chorsu Bazaar in Tashkent, because I can see a big blue dome in the background.", tr: { ru: "Возможно, это базар Чорсу в Ташкенте, потому что на заднем плане я вижу большой синий купол.", uz: "Bu Toshkentdagi Chorsu bozori bo‘lishi mumkin, chunki orqa fonda katta ko‘k gumbazni ko‘ryapman." } },
+        ],
+      },
+      {
+        t: "write", min: 50,
+        prompt: {
+          en: "Choose your favourite photo (from a holiday, a celebration or your family) and describe it in 50–80 words. Follow the plan: topic, places, actions, guesses or feelings, opinion.",
+          ru: "Выберите любимое фото (с отдыха, праздника или семейное) и опишите его в 50–80 словах. Следуйте плану: тема, места, действия, догадки или чувства, мнение.",
+          uz: "Sevimli suratingizni tanlang (ta’tildan, bayramdan yoki oilaviy) va uni 50–80 so‘zda tasvirlang. Rejaga amal qiling: mavzu, joylar, harakatlar, taxminlar yoki his-tuyg‘ular, fikr.",
+        },
+        tips: [
+          { en: "Use at least three place phrases: on the left, in the middle, in the background.", ru: "Используйте минимум три выражения места: on the left, in the middle, in the background.", uz: "Kamida uchta joy iborasini ishlating: on the left, in the middle, in the background." },
+          { en: "Actions in the photo: is / are + -ing.", ru: "Действия на фото: is / are + -ing.", uz: "Suratdagi harakatlar: is / are + -ing." },
+          { en: "Finish with I like this photo because…", ru: "Закончите фразой I like this photo because…", uz: "I like this photo because… bilan tugating." },
+        ],
+        model: "This photo shows my cousin's wedding in Samarkand last summer. In the middle, the bride and groom are standing under a beautiful arch of flowers. On the left, my grandmother is smiling and holding my little brother. On the right, some young men are dancing. In the background you can see a lot of lights and tables with food. Everyone looks really happy. I love this photo because the whole family is together.",
+        modelTr: {
+          ru: "На этой фотографии свадьба моей двоюродной сестры в Самарканде прошлым летом. В центре жених и невеста стоят под красивой аркой из цветов. Слева моя бабушка улыбается и держит на руках моего младшего брата. Справа несколько молодых людей танцуют. На заднем плане видно много огней и столы с едой. Все выглядят очень счастливыми. Я обожаю это фото, потому что вся семья вместе.",
+          uz: "Bu suratda o‘tgan yozda Samarqandda bo‘lgan amakimning qizining to‘yi tasvirlangan. O‘rtada kelin va kuyov gullardan yasalgan chiroyli ravoq ostida turibdi. Chapda buvim jilmayib, ukamni ko‘tarib turibdi. O‘ngda bir necha yigit raqsga tushyapti. Orqa fonda ko‘plab chiroqlar va ovqatli stollarni ko‘rish mumkin. Hamma juda xursand ko‘rinadi. Bu surat menga juda yoqadi, chunki butun oila birga.",
+        },
+      },
+    ],
+    quiz: [
+      {
+        id: "a2-photo-speak-q1", kind: "mc", instr: CHOOSE_SENT,
+        prompt: "Which sentence is correct for describing a photo?",
+        options: ["Two boys are playing chess.", "Two boys play chess now.", "Two boys playing chess."], answer: 0,
+        hint: { en: "are + -ing", ru: "are + -ing", uz: "are + -ing" },
+        why: { en: "Present continuous: Two boys are playing chess.", ru: "Present Continuous: Two boys are playing chess.", uz: "Present Continuous: Two boys are playing chess." },
+      },
+      {
+        id: "a2-photo-speak-q2", kind: "fill", instr: ONE_WORD,
+        prompt: "She looks ___ her mother: they have the same eyes.",
+        answer: ["like"],
+        tr: { ru: "Она похожа на маму: у них одинаковые глаза.", uz: "U onasiga o‘xshaydi: ko‘zlari bir xil." },
+        hint: { en: "look + ? + noun", ru: "look + ? + существительное", uz: "look + ? + ot" },
+        why: { en: "look like + noun: She looks like her mother.", ru: "look like + существительное: She looks like her mother.", uz: "look like + ot: She looks like her mother." },
+      },
+      {
+        id: "a2-photo-speak-q3", kind: "fix", instr: FIX,
+        sentence: "The man on the right might is a tourist.", at: 6, answer: ["be"],
+        hint: { en: "might + base verb", ru: "might + начальная форма", uz: "might + asosiy shakl" },
+        why: { en: "might be — never might is.", ru: "might be — никогда не might is.", uz: "might be — hech qachon might is emas." },
+      },
+      {
+        id: "a2-photo-speak-q4", kind: "mc", instr: CHOOSE,
+        prompt: "The mountains are far away, behind the people. They are…",
+        options: ["in the background", "in the foreground", "in the middle"], answer: 0,
+        hint: { en: "far away, at the back", ru: "далеко, позади", uz: "uzoqda, orqada" },
+        why: { en: "in the background = far away, at the back of the picture.", ru: "in the background — на заднем плане.", uz: "in the background — orqa fonda." },
+      },
+      {
+        id: "a2-photo-speak-q5", kind: "listen", instr: LISTEN,
+        say: "On the left, a girl is feeding some ducks. She looks about six years old.",
+        prompt: "What is the girl doing?",
+        options: ["feeding ducks", "riding a bike", "reading a book"], answer: 0,
+        hint: { en: "Listen for is + -ing.", ru: "Слушайте is + -ing.", uz: "is + -ing ni tinglang." },
+        why: { en: "a girl is feeding some ducks.", ru: "a girl is feeding some ducks — девочка кормит уток.", uz: "a girl is feeding some ducks — qizcha o‘rdaklarga yem beryapti." },
+      },
+    ],
+  },
+  {
+    id: "a2-story-speak", level: "a2", unit: "a2-u18", title: "Speaking: telling a past story",
+    mins: 15, skills: ["speaking", "listening", "grammar"],
+    goal: {
+      en: "You will be able to tell a short story about something that happened to you: set the scene with the past continuous, tell the events with the past simple, use when and while, and put the story in order with first, then, suddenly and in the end.",
+      ru: "Вы научитесь рассказывать короткую историю о том, что с вами случилось: описывать обстановку в Past Continuous, излагать события в Past Simple, использовать when и while и выстраивать рассказ словами first, then, suddenly и in the end.",
+      uz: "Siz o‘zingiz bilan bo‘lgan voqea haqida qisqa hikoya qilishni o‘rganasiz: vaziyatni Past Continuous bilan tasvirlash, voqealarni Past Simple bilan aytish, when va while ni ishlatish hamda hikoyani first, then, suddenly va in the end so‘zlari bilan tartibga solish.",
+    },
+    blocks: [
+      {
+        t: "explain",
+        head: { en: "Narrative tenses: past simple and past continuous", ru: "Времена для рассказа: Past Simple и Past Continuous", uz: "Hikoya zamonlari: Past Simple va Past Continuous" },
+        body: {
+          en: "Stories use two past tenses. The past continuous (was/were + -ing) paints the background: what was happening around you. The past simple tells the main events, one after another. When a short event interrupts a longer one, use when + past simple or while + past continuous. Don't use the past continuous for a list of events, and don't use it with state verbs like know, like or want.",
+          ru: "В рассказах используются два прошедших времени. Past Continuous (was/were + -ing) рисует фон: что происходило вокруг. Past Simple передаёт главные события одно за другим. Когда короткое событие прерывает длительное, используйте when + Past Simple или while + Past Continuous. Не используйте Past Continuous для цепочки событий и с глаголами состояния: know, like, want.",
+          uz: "Hikoyalarda ikki o‘tgan zamon ishlatiladi. Past Continuous (was/were + -ing) fonni chizadi: atrofda nima bo‘layotgan edi. Past Simple asosiy voqealarni birin-ketin aytadi. Qisqa voqea uzoq davom etayotgan harakatni bo‘lsa, when + Past Simple yoki while + Past Continuous ishlating. Voqealar ketma-ketligi uchun Past Continuous ishlatmang, uni know, like, want kabi holat fe’llari bilan ham ishlatmang.",
+        },
+        rules: [
+          { en: "Past continuous: + I/he/she was walking · we/you/they were walking  − wasn't / weren't walking  ? Were you walking?", ru: "Past Continuous: + I/he/she was walking · we/you/they were walking  − wasn't / weren't walking  ? Were you walking?", uz: "Past Continuous: + I/he/she was walking · we/you/they were walking  − wasn't / weren't walking  ? Were you walking?" },
+          { en: "Past simple: regular + -ed (stopped, waited); irregular: go → went, see → saw, give → gave, tell → told.", ru: "Past Simple: правильные + -ed (stopped, waited); неправильные: go → went, see → saw, give → gave, tell → told.", uz: "Past Simple: to‘g‘ri fe’llar + -ed (stopped, waited); noto‘g‘ri: go → went, see → saw, give → gave, tell → told." },
+          { en: "Long action + short action: I was reading WHEN the phone rang. · WHILE I was reading, the phone rang.", ru: "Длительное + короткое действие: I was reading WHEN the phone rang. · WHILE I was reading, the phone rang.", uz: "Uzoq + qisqa harakat: I was reading WHEN the phone rang. · WHILE I was reading, the phone rang." },
+          { en: "Events in order → past simple: I got up, had breakfast and left. (not I was getting up, I was having…)", ru: "События по порядку → Past Simple: I got up, had breakfast and left. (а не I was getting up, I was having…)", uz: "Ketma-ket voqealar → Past Simple: I got up, had breakfast and left. (I was getting up, I was having… emas)" },
+        ],
+        pattern: "background: was / were + -ing · events: past simple · while + was -ing · when + past simple",
+      },
+      {
+        t: "explain",
+        head: { en: "How to tell a good story", ru: "Как хорошо рассказать историю", uz: "Hikoyani qanday yaxshi aytish kerak" },
+        body: {
+          en: "A good spoken story has four parts. 1) Set the scene: when, where, who, and what was happening. 2) The problem or surprise: Suddenly… 3) What happened next: Then…, After that…. 4) The ending and your feelings: In the end…, I felt…. Use sequencing words so the listener can follow you. When you listen to a story, show interest: Really? Oh no! What happened next?",
+          ru: "У хорошей устной истории четыре части. 1) Обстановка: когда, где, кто и что происходило. 2) Проблема или неожиданность: Suddenly… 3) Что было дальше: Then…, After that…. 4) Конец и ваши чувства: In the end…, I felt…. Используйте слова-связки, чтобы слушателю было легко следить за рассказом. Когда слушаете историю, проявляйте интерес: Really? Oh no! What happened next?",
+          uz: "Yaxshi og‘zaki hikoya to‘rt qismdan iborat. 1) Vaziyat: qachon, qayerda, kim va nima bo‘layotgan edi. 2) Muammo yoki kutilmagan voqea: Suddenly… 3) Keyin nima bo‘ldi: Then…, After that…. 4) Yakun va his-tuyg‘ularingiz: In the end…, I felt…. Tinglovchi hikoyani kuzatib borishi uchun bog‘lovchi so‘zlardan foydalaning. Hikoya tinglaganingizda qiziqish bildiring: Really? Oh no! What happened next?",
+        },
+        rules: [
+          { en: "Start: Last summer… · A few years ago… · One day… · It was a hot / rainy day.", ru: "Начало: Last summer… · A few years ago… · One day… · It was a hot / rainy day.", uz: "Boshlanish: Last summer… · A few years ago… · One day… · It was a hot / rainy day." },
+          { en: "Order: First / At first → Then / After that → Suddenly → Finally / In the end.", ru: "Порядок: First / At first (сначала) → Then / After that (потом) → Suddenly (вдруг) → Finally / In the end (в конце концов).", uz: "Tartib: First / At first (avvaliga) → Then / After that (keyin) → Suddenly (birdan) → Finally / In the end (oxir-oqibat)." },
+          { en: "in the end = finally, after problems. at the end OF something = at the last part: at the end of the film.", ru: "in the end = в конце концов, после трудностей. at the end OF something = в конце чего-то: at the end of the film.", uz: "in the end = oxir-oqibat, qiyinchiliklardan keyin. at the end OF something = biror narsaning oxirida: at the end of the film." },
+          { en: "Feelings: I was so scared / surprised / happy. · It was the best day of my life.", ru: "Чувства: I was so scared / surprised / happy. · It was the best day of my life.", uz: "His-tuyg‘ular: I was so scared / surprised / happy. · It was the best day of my life." },
+        ],
+        pattern: "scene (was -ing) → Suddenly… → Then… → In the end… → feelings",
+      },
+      {
+        t: "examples",
+        items: [
+          { en: "Last summer I was travelling to Samarkand by train.", tr: { ru: "Прошлым летом я ехал на поезде в Самарканд.", uz: "O‘tgan yozda poyezdda Samarqandga ketayotgan edim." }, hl: "was travelling", note: { en: "The past continuous sets the scene.", ru: "Past Continuous создаёт обстановку.", uz: "Past Continuous vaziyatni tasvirlaydi." } },
+          { en: "We were sitting by the window and eating sandwiches.", tr: { ru: "Мы сидели у окна и ели бутерброды.", uz: "Biz deraza yonida o‘tirib, buterbrod yeyayotgan edik." }, hl: "were sitting" },
+          { en: "While we were talking, the train suddenly stopped.", tr: { ru: "Пока мы разговаривали, поезд вдруг остановился.", uz: "Biz gaplashayotganimizda poyezd birdan to‘xtadi." }, hl: "While we were talking" },
+          { en: "At first nobody knew what was happening.", tr: { ru: "Сначала никто не знал, что происходит.", uz: "Avvaliga hech kim nima bo‘layotganini bilmadi." }, hl: "At first" },
+          { en: "Then the driver told us that a cow was standing on the track.", tr: { ru: "Потом машинист сказал нам, что на путях стоит корова.", uz: "Keyin mashinist bizga relsda sigir turganini aytdi." }, hl: "told" },
+          { en: "I was reading a book when the lights went out.", tr: { ru: "Я читал книгу, когда погас свет.", uz: "Kitob o‘qiyotgan edim, shu payt chiroq o‘chib qoldi." }, hl: "when the lights went out", note: { en: "when + past simple for the short action.", ru: "when + Past Simple — для короткого действия.", uz: "when + Past Simple — qisqa harakat uchun." } },
+          { en: "Suddenly, a big dog ran into the road.", tr: { ru: "Вдруг на дорогу выбежала большая собака.", uz: "Birdan yo‘lga katta it yugurib chiqdi." }, hl: "Suddenly" },
+          { en: "After that, we started talking to the other passengers.", tr: { ru: "После этого мы начали разговаривать с другими пассажирами.", uz: "Shundan keyin boshqa yo‘lovchilar bilan gaplasha boshladik." }, hl: "After that" },
+          { en: "In the end, we arrived two hours late.", tr: { ru: "В итоге мы приехали на два часа позже.", uz: "Oxir-oqibat ikki soat kechikib yetib keldik." }, hl: "In the end" },
+          { en: "I was so surprised that I couldn't say anything.", tr: { ru: "Я был так удивлён, что не мог ничего сказать.", uz: "Shunchalik hayron bo‘ldimki, hech narsa deya olmadim." }, hl: "so surprised" },
+          { en: "Really? What happened next?", tr: { ru: "Правда? А что было дальше?", uz: "Rostdanmi? Keyin nima bo‘ldi?" }, hl: "What happened next", note: { en: "A good listener asks questions like this.", ru: "Хороший слушатель задаёт такие вопросы.", uz: "Yaxshi tinglovchi shunday savollar beradi." } },
+        ],
+      },
+      {
+        t: "vocab",
+        words: [
+          { w: "suddenly", ipa: "/ˈsʌd.ən.li/", pos: "adverb", def: { en: "very quickly, when you don't expect it", ru: "очень быстро и неожиданно", uz: "juda tez va kutilmaganda" }, tr: { ru: "вдруг, внезапно", uz: "birdan, to‘satdan" }, ex: "Suddenly it started to rain.", exTr: { ru: "Вдруг пошёл дождь.", uz: "Birdan yomg‘ir yog‘a boshladi." } },
+          { w: "at first", ipa: "/ət ˈfɜːst/", pos: "phrase", def: { en: "at the beginning (but later it was different)", ru: "сначала (а потом стало иначе)", uz: "avvaliga (keyin boshqacha bo‘ldi)" }, tr: { ru: "сначала", uz: "avvaliga" }, ex: "At first I was scared, but then I relaxed.", exTr: { ru: "Сначала мне было страшно, но потом я успокоился.", uz: "Avvaliga qo‘rqdim, lekin keyin xotirjam bo‘ldim." } },
+          { w: "after that", ipa: "/ˌɑːf.tə ˈðæt/", pos: "phrase", def: { en: "next, later than the thing you just said", ru: "после этого, затем", uz: "shundan keyin" }, tr: { ru: "после этого", uz: "shundan keyin" }, ex: "We had lunch. After that, we went to the museum.", exTr: { ru: "Мы пообедали. После этого пошли в музей.", uz: "Tushlik qildik. Shundan keyin muzeyga bordik." } },
+          { w: "in the end", ipa: "/ɪn ði ˈend/", pos: "phrase", def: { en: "finally, after a lot of time or problems", ru: "в конце концов, после долгого времени или трудностей", uz: "oxir-oqibat, uzoq vaqt yoki qiyinchiliklardan keyin" }, tr: { ru: "в конце концов", uz: "oxir-oqibat" }, ex: "In the end, we found our hotel.", exTr: { ru: "В конце концов мы нашли свою гостиницу.", uz: "Oxir-oqibat mehmonxonamizni topdik." } },
+          { w: "while", ipa: "/waɪl/", pos: "conjunction", def: { en: "during the time that something was happening", ru: "в то время как, пока", uz: "…ayotgan paytda" }, tr: { ru: "пока, в то время как", uz: "…ayotganda" }, ex: "While I was cooking, my brother called.", exTr: { ru: "Пока я готовил, позвонил брат.", uz: "Ovqat pishirayotganimda akam qo‘ng‘iroq qildi." } },
+          { w: "happen", ipa: "/ˈhæp.ən/", pos: "verb", def: { en: "to take place; an event comes", ru: "случаться, происходить", uz: "sodir bo‘lmoq" }, tr: { ru: "случаться", uz: "sodir bo‘lmoq" }, ex: "What happened at the station?", exTr: { ru: "Что случилось на вокзале?", uz: "Vokzalda nima bo‘ldi?" } },
+          { w: "journey", ipa: "/ˈdʒɜː.ni/", pos: "noun", def: { en: "travelling from one place to another", ru: "поездка, путь из одного места в другое", uz: "bir joydan boshqa joyga borish, safar" }, tr: { ru: "поездка", uz: "safar, yo‘l" }, ex: "The journey to Bukhara took six hours.", exTr: { ru: "Поездка в Бухару заняла шесть часов.", uz: "Buxoroga yo‘l olti soat davom etdi." } },
+          { w: "passenger", ipa: "/ˈpæs.ɪn.dʒə/", pos: "noun", def: { en: "a person who travels on a train, bus or plane but is not the driver", ru: "человек, который едет в транспорте, но не водитель", uz: "transportda ketayotgan, lekin haydovchi bo‘lmagan odam" }, tr: { ru: "пассажир", uz: "yo‘lovchi" }, ex: "The other passengers were very friendly.", exTr: { ru: "Другие пассажиры были очень дружелюбными.", uz: "Boshqa yo‘lovchilar juda samimiy edi." } },
+          { w: "track", ipa: "/træk/", pos: "noun", def: { en: "the metal lines that a train runs on", ru: "рельсы, по которым идёт поезд", uz: "poyezd yuradigan temir yo‘l" }, tr: { ru: "пути, рельсы", uz: "rels yo‘li" }, ex: "Never walk on the track.", exTr: { ru: "Никогда не ходите по путям.", uz: "Hech qachon rels ustida yurmang." } },
+          { w: "in the middle of nowhere", ipa: "/ɪn ðə ˌmɪd.əl əv ˈnəʊ.weə/", pos: "phrase", def: { en: "in a place far from towns and people", ru: "в глуши, далеко от городов и людей", uz: "shahar va odamlardan uzoq joyda" }, tr: { ru: "в глуши, посреди поля", uz: "cho‘l o‘rtasida" }, ex: "Our car broke down in the middle of nowhere.", exTr: { ru: "Наша машина сломалась посреди глуши.", uz: "Mashinamiz cho‘l o‘rtasida buzilib qoldi." } },
+          { w: "share", ipa: "/ʃeə/", pos: "verb", def: { en: "to give part of what you have to other people", ru: "делиться тем, что у вас есть", uz: "bor narsangizni boshqalarga bo‘lib bermoq" }, tr: { ru: "делиться", uz: "baham ko‘rmoq" }, ex: "We shared our bread with the other passengers.", exTr: { ru: "Мы поделились хлебом с другими пассажирами.", uz: "Nonimizni boshqa yo‘lovchilar bilan baham ko‘rdik." } },
+          { w: "scared", ipa: "/skeəd/", pos: "adjective", def: { en: "afraid, feeling fear", ru: "испуганный", uz: "qo‘rqqan" }, tr: { ru: "испуганный", uz: "qo‘rqqan" }, ex: "I was really scared when the lights went out.", exTr: { ru: "Мне было очень страшно, когда погас свет.", uz: "Chiroq o‘chganda juda qo‘rqib ketdim." } },
+        ],
+      },
+      {
+        t: "listen",
+        title: "Timur's train story",
+        intro: {
+          en: "Timur tells his friend Olga about an unusual train journey. Listen for the background (was / were + -ing), the main events, and the words that put the story in order.",
+          ru: "Тимур рассказывает подруге Ольге о необычной поездке на поезде. Слушайте фон (was / were + -ing), главные события и слова, которые выстраивают рассказ по порядку.",
+          uz: "Temur dugonasi Olgaga g‘ayrioddiy poyezd safari haqida gapirib beryapti. Fonni (was / were + -ing), asosiy voqealarni va hikoyani tartibga soluvchi so‘zlarni tinglang.",
+        },
+        lines: [
+          { who: "Olga", voice: "f", text: "How was your trip to Samarkand?", tr: { ru: "Как прошла поездка в Самарканд?", uz: "Samarqandga safaring qanday o‘tdi?" } },
+          { who: "Timur", voice: "m", text: "Oh, you won't believe it! Last summer I was travelling to Samarkand by train with my friend Aziz. It was a hot day, and we were sitting by the window and eating sandwiches.", tr: { ru: "О, ты не поверишь! Прошлым летом я ехал в Самарканд на поезде с другом Азизом. Был жаркий день, мы сидели у окна и ели бутерброды.", uz: "Oh, ishonmaysan! O‘tgan yozda do‘stim Aziz bilan poyezdda Samarqandga ketayotgan edim. Issiq kun edi, biz deraza yonida o‘tirib, buterbrod yeyayotgan edik." } },
+          { who: "Timur", voice: "m", text: "While we were talking, the train suddenly stopped in the middle of nowhere. At first nobody knew what was happening.", tr: { ru: "Пока мы разговаривали, поезд вдруг остановился посреди глуши. Сначала никто не знал, что происходит.", uz: "Gaplashayotganimizda poyezd birdan cho‘l o‘rtasida to‘xtab qoldi. Avvaliga hech kim nima bo‘layotganini bilmadi." } },
+          { who: "Olga", voice: "f", text: "Oh no! What happened?", tr: { ru: "Ой! А что случилось?", uz: "Voy! Nima bo‘ldi?" } },
+          { who: "Timur", voice: "m", text: "Then the driver told us that a cow was standing on the track! We waited for about forty minutes.", tr: { ru: "Потом машинист сказал нам, что на путях стоит корова! Мы ждали минут сорок.", uz: "Keyin mashinist bizga relsda sigir turganini aytdi! Taxminan qirq daqiqa kutdik." } },
+          { who: "Timur", voice: "m", text: "While we were waiting, an old woman opened a big bag and gave everyone apricots from her garden. After that, we started talking to the other passengers, and soon everyone was laughing and sharing food.", tr: { ru: "Пока мы ждали, пожилая женщина открыла большую сумку и угостила всех абрикосами из своего сада. После этого мы начали разговаривать с другими пассажирами, и скоро все смеялись и делились едой.", uz: "Kutayotganimizda bir keksa ayol katta sumkasini ochib, hammaga bog‘idan uzilgan o‘rik ulashdi. Shundan keyin boshqa yo‘lovchilar bilan gaplasha boshladik va tez orada hamma kulib, ovqatini baham ko‘rayotgan edi." } },
+          { who: "Olga", voice: "f", text: "That's lovely! How did it end?", tr: { ru: "Как мило! А чем всё закончилось?", uz: "Qanday yoqimli! Qanday tugadi?" } },
+          { who: "Timur", voice: "m", text: "In the end, the cow walked away and the train started again. We arrived in Samarkand two hours late, but it was the best train journey of my life.", tr: { ru: "В конце концов корова ушла, и поезд снова поехал. Мы приехали в Самарканд на два часа позже, но это была лучшая поездка на поезде в моей жизни.", uz: "Oxir-oqibat sigir ketib qoldi va poyezd yana yurdi. Samarqandga ikki soat kechikib yetib keldik, lekin bu hayotimdagi eng yaxshi poyezd safari bo‘ldi." } },
+        ],
+      },
+      {
+        t: "mistakes",
+        items: [
+          {
+            wrong: "I was walk to school when it started to rain.", right: "I was walking to school when it started to rain.",
+            why: { en: "Past continuous = was / were + verb-ing.", ru: "Past Continuous = was / were + глагол с -ing.", uz: "Past Continuous = was / were + fe’l -ing." },
+          },
+          {
+            wrong: "We was waiting for the bus.", right: "We were waiting for the bus.",
+            why: { en: "we / you / they → were; I / he / she / it → was.", ru: "we / you / they → were; I / he / she / it → was.", uz: "we / you / they → were; I / he / she / it → was." },
+          },
+          {
+            wrong: "While I was sleeping, my phone was ringing.", right: "While I was sleeping, my phone rang.",
+            why: { en: "The short action that interrupts is past simple.", ru: "Короткое действие, которое прерывает, — в Past Simple.", uz: "Bo‘luvchi qisqa harakat Past Simple da bo‘ladi." },
+          },
+          {
+            wrong: "I was knowing the answer.", right: "I knew the answer.",
+            why: { en: "know, like, want, understand are state verbs: no -ing.", ru: "know, like, want, understand — глаголы состояния: без -ing.", uz: "know, like, want, understand — holat fe’llari: -ing olmaydi." },
+          },
+          {
+            wrong: "At the end we found the hotel.", right: "In the end we found the hotel.",
+            why: { en: "«в конце концов» / «oxir-oqibat» = in the end. Use at the end + of: at the end of the street.", ru: "«В конце концов» = in the end. At the end употребляется с of: at the end of the street.", uz: "«Oxir-oqibat» = in the end. At the end of bilan ishlatiladi: at the end of the street." },
+          },
+          {
+            wrong: "Yesterday I go to the cinema and see a great film.", right: "Yesterday I went to the cinema and saw a great film.",
+            why: { en: "Uzbek and Russian speakers sometimes tell stories in the present. In English, keep the past: went, saw.", ru: "Иногда рассказывают в настоящем времени. В английском держите прошедшее: went, saw.", uz: "Ba’zan hikoya hozirgi zamonda aytiladi. Ingliz tilida o‘tgan zamonni saqlang: went, saw." },
+          },
+        ],
+      },
+      {
+        t: "ex", ex: {
+          id: "a2-story-speak-e1", kind: "listen", instr: LISTEN,
+          say: "Last summer I was travelling to Samarkand by train with my friend Aziz.",
+          prompt: "How was Timur travelling?",
+          options: ["to Samarkand by train", "to Bukhara by bus", "to Samarkand by plane"], answer: 0,
+          hint: { en: "Where to, and how?", ru: "Куда и на чём?", uz: "Qayerga va nimada?" },
+          why: { en: "travelling to Samarkand by train.", ru: "travelling to Samarkand by train — на поезде в Самарканд.", uz: "travelling to Samarkand by train — poyezdda Samarqandga." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a2-story-speak-e2", kind: "listen", instr: LISTEN,
+          say: "While we were talking, the train suddenly stopped in the middle of nowhere.",
+          prompt: "What were Timur and Aziz doing when the train stopped?",
+          options: ["talking", "sleeping", "reading"], answer: 0,
+          hint: { en: "Listen after while.", ru: "Слушайте после while.", uz: "while dan keyin tinglang." },
+          why: { en: "While we were talking, the train stopped.", ru: "While we were talking — пока мы разговаривали.", uz: "While we were talking — biz gaplashayotganimizda." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a2-story-speak-e3", kind: "listen", instr: LISTEN,
+          say: "Then the driver told us that a cow was standing on the track!",
+          prompt: "Why did the train stop?",
+          options: ["A cow was on the track.", "The train was broken.", "The driver was ill."], answer: 0,
+          hint: { en: "An animal…", ru: "Животное…", uz: "Hayvon…" },
+          why: { en: "a cow was standing on the track.", ru: "На путях стояла корова.", uz: "Relsda sigir turgan edi." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a2-story-speak-e4", kind: "listen", instr: LISTEN,
+          say: "We waited for about forty minutes.",
+          prompt: "How long did they wait?",
+          options: ["about 40 minutes", "about 14 minutes", "about 4 hours"], answer: 0,
+          wrong: { 1: { en: "fourTEEN has the stress at the end. You heard FORty.", ru: "В fourTEEN ударение в конце. Вы слышали FORty.", uz: "fourTEEN da urg‘u oxirida. Siz FORty ni eshitdingiz." } },
+          hint: { en: "FORty or fourTEEN?", ru: "FORty или fourTEEN?", uz: "FORty yoki fourTEEN?" },
+          why: { en: "about forty minutes = 40.", ru: "about forty minutes — около 40 минут.", uz: "about forty minutes — taxminan 40 daqiqa." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a2-story-speak-e5", kind: "listen", instr: LISTEN,
+          say: "While we were waiting, an old woman opened a big bag and gave everyone apricots from her garden.",
+          prompt: "What did the old woman do?",
+          options: ["She gave everyone apricots.", "She called the driver.", "She sold sandwiches."], answer: 0,
+          wrong: { 2: { en: "Timur and Aziz were eating sandwiches. The woman gave apricots.", ru: "Бутерброды ели Тимур и Азиз. Женщина дала абрикосы.", uz: "Buterbrodni Temur va Aziz yeyayotgan edi. Ayol o‘rik berdi." } },
+          hint: { en: "Listen for gave.", ru: "Слушайте gave.", uz: "gave ni tinglang." },
+          why: { en: "gave everyone apricots from her garden.", ru: "Угостила всех абрикосами из своего сада.", uz: "Hammaga bog‘idan uzilgan o‘rik ulashdi." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a2-story-speak-e6", kind: "listen", instr: LISTEN,
+          say: "We arrived in Samarkand two hours late, but it was the best train journey of my life.",
+          prompt: "How does Timur feel about the journey?",
+          options: ["It was the best journey of his life.", "It was boring.", "He was angry because they were late."], answer: 0,
+          hint: { en: "Listen after but.", ru: "Слушайте после but.", uz: "but dan keyin tinglang." },
+          why: { en: "…but it was the best train journey of my life.", ru: "Это была лучшая поездка в его жизни.", uz: "Bu hayotidagi eng yaxshi safar bo‘ldi." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a2-story-speak-e7", kind: "match", instr: MATCH,
+          pairs: [
+            { en: "At first", m: { en: "at the beginning", ru: "сначала", uz: "avvaliga" } },
+            { en: "After that", m: { en: "next", ru: "после этого", uz: "shundan keyin" } },
+            { en: "Suddenly", m: { en: "quickly and when you don't expect it", ru: "вдруг", uz: "birdan" } },
+            { en: "While", m: { en: "during the time that", ru: "пока, в то время как", uz: "…ayotganda" } },
+            { en: "In the end", m: { en: "finally, after problems", ru: "в конце концов", uz: "oxir-oqibat" } },
+          ],
+          hint: { en: "These words put a story in order.", ru: "Эти слова выстраивают историю по порядку.", uz: "Bu so‘zlar hikoyani tartibga soladi." },
+          why: { en: "At first → After that → Suddenly → In the end; while = during the time that.", ru: "At first — сначала; After that — потом; Suddenly — вдруг; In the end — в конце концов; while — пока.", uz: "At first — avvaliga; After that — keyin; Suddenly — birdan; In the end — oxir-oqibat; while — …ayotganda." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a2-story-speak-e8", kind: "mc", instr: CHOOSE,
+          prompt: "___ I was walking home, it started to rain.",
+          options: ["While", "During", "Suddenly"], answer: 0,
+          wrong: { 1: { en: "during + noun: during the night. Before a subject and verb use while.", ru: "during + существительное: during the night. Перед подлежащим и глаголом — while.", uz: "during + ot: during the night. Ega va fe’ldan oldin while keladi." } },
+          hint: { en: "A word before subject + was + -ing.", ru: "Слово перед подлежащим + was + -ing.", uz: "Ega + was + -ing dan oldingi so‘z." },
+          why: { en: "While + past continuous: While I was walking home…", ru: "While + Past Continuous: While I was walking home…", uz: "While + Past Continuous: While I was walking home…" },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a2-story-speak-e9", kind: "mc", instr: CHOOSE,
+          prompt: "I was having a shower when the doorbell ___.",
+          options: ["rang", "was ringing", "rings"], answer: 0,
+          wrong: { 1: { en: "The doorbell is the short action that interrupts: past simple.", ru: "Звонок — короткое действие, которое прерывает: Past Simple.", uz: "Qo‘ng‘iroq — bo‘luvchi qisqa harakat: Past Simple." } },
+          hint: { en: "when + short action", ru: "when + короткое действие", uz: "when + qisqa harakat" },
+          why: { en: "long action (was having) + when + short action (rang).", ru: "Длительное (was having) + when + короткое (rang).", uz: "Uzoq harakat (was having) + when + qisqa harakat (rang)." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a2-story-speak-e10", kind: "fill", instr: FILL_VERB,
+          prompt: "We ___ in the park when we saw a famous singer. (walk)",
+          answer: ["were walking"],
+          tr: { ru: "Мы гуляли в парке, когда увидели известную певицу.", uz: "Bog‘da sayr qilayotgan edik, shu payt mashhur xonandani ko‘rdik." },
+          hint: { en: "The background action: we + were + -ing.", ru: "Фоновое действие: we + were + -ing.", uz: "Fon harakati: we + were + -ing." },
+          why: { en: "We were walking (background) when we saw (event).", ru: "We were walking (фон), when we saw (событие).", uz: "We were walking (fon), when we saw (voqea)." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a2-story-speak-e11", kind: "fill", instr: FILL_VERB,
+          prompt: "While Olga was cooking dinner, the lights suddenly ___ out. (go)",
+          answer: ["went"],
+          tr: { ru: "Пока Ольга готовила ужин, вдруг погас свет.", uz: "Olga kechki ovqat pishirayotganda chiroqlar birdan o‘chib qoldi." },
+          hint: { en: "The short action. go is irregular.", ru: "Короткое действие. go — неправильный глагол.", uz: "Qisqa harakat. go — noto‘g‘ri fe’l." },
+          why: { en: "go → went (past simple for the event).", ru: "go → went (Past Simple для события).", uz: "go → went (voqea uchun Past Simple)." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a2-story-speak-e12", kind: "fix", instr: FIX,
+          sentence: "While we was waiting, the old woman opened her bag.", at: 2, answer: ["were"],
+          hint: { en: "we + was or were?", ru: "we + was или were?", uz: "we + was yoki were?" },
+          why: { en: "we were waiting.", ru: "we were waiting — с we нужно were.", uz: "we were waiting — we bilan were keladi." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a2-story-speak-e13", kind: "fix", instr: FIX,
+          sentence: "Last week we arrive in Bukhara very late at night.", at: 3, answer: ["arrived"],
+          hint: { en: "Last week = past.", ru: "Last week — прошлое.", uz: "Last week — o‘tgan zamon." },
+          why: { en: "Last week we arrived…", ru: "Last week we arrived… — Past Simple.", uz: "Last week we arrived… — Past Simple." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a2-story-speak-e14", kind: "order", instr: ORDER_Q,
+          words: ["What", "were", "you", "doing", "when", "it", "happened?"],
+          tr: { ru: "Что ты делал, когда это случилось?", uz: "Bu sodir bo‘lganda nima qilayotgan eding?" },
+          hint: { en: "What + were + you + -ing + when…", ru: "What + were + you + -ing + when…", uz: "What + were + you + -ing + when…" },
+          why: { en: "What were you doing when it happened?", ru: "What were you doing when it happened? — вопрос о фоне истории.", uz: "What were you doing when it happened? — hikoya foni haqida savol." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a2-story-speak-e15", kind: "order", instr: ORDER,
+          words: ["In", "the", "end,", "the", "cow", "walked", "away."],
+          tr: { ru: "В конце концов корова ушла.", uz: "Oxir-oqibat sigir ketib qoldi." },
+          hint: { en: "Start with the sequencing phrase.", ru: "Начните со слов-связки.", uz: "Bog‘lovchi ibora bilan boshlang." },
+          why: { en: "In the end, the cow walked away.", ru: "In the end, the cow walked away. — финал истории.", uz: "In the end, the cow walked away. — hikoya yakuni." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a2-story-speak-e16", kind: "dict", instr: DICT,
+          say: "While we were waiting, the phone rang.",
+          answer: ["While we were waiting, the phone rang.", "While we were waiting the phone rang."],
+          hint: { en: "were + -ing, then rang.", ru: "were + -ing, потом rang.", uz: "were + -ing, keyin rang." },
+          why: { en: "While we were waiting, the phone rang.", ru: "While we were waiting, the phone rang. — Пока мы ждали, зазвонил телефон.", uz: "While we were waiting, the phone rang. — Kutayotganimizda telefon jiringladi." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a2-story-speak-e17", kind: "dict", instr: DICT,
+          say: "Suddenly the train stopped.",
+          answer: ["Suddenly the train stopped.", "Suddenly, the train stopped."],
+          hint: { en: "Four words. stopped: double p.", ru: "Четыре слова. stopped — с двумя p.", uz: "To‘rt so‘z. stopped — ikkita p bilan." },
+          why: { en: "Suddenly the train stopped. — stop → stopped.", ru: "Suddenly the train stopped. — Вдруг поезд остановился.", uz: "Suddenly the train stopped. — Birdan poyezd to‘xtadi." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a2-story-speak-e18", kind: "multi", instr: CHOOSE_ALL,
+          prompt: "Which sentences are correct?",
+          options: ["I was reading when the lights went out.", "While I was cooking, my friend called.", "We was sitting by the window.", "I was knowing his name.", "It was raining, so we stayed at home."], answer: [0, 1, 4],
+          hint: { en: "Check was / were and state verbs.", ru: "Проверьте was / were и глаголы состояния.", uz: "was / were va holat fe’llarini tekshiring." },
+          why: { en: "Wrong: We were sitting…; I knew his name (know has no -ing).", ru: "Неверно: We were sitting…; I knew his name (know не бывает с -ing).", uz: "Xato: We were sitting…; I knew his name (know -ing olmaydi)." },
+        },
+      },
+      {
+        t: "speak", mode: "shadow",
+        prompt: {
+          en: "Listen and repeat. Make your voice interesting: slow down before Suddenly and stress the surprise.",
+          ru: "Послушайте и повторите. Говорите выразительно: замедлитесь перед Suddenly и выделите неожиданность голосом.",
+          uz: "Tinglang va takrorlang. Ifodali gapiring: Suddenly dan oldin sekinlashing va kutilmagan voqeani ovoz bilan ajrating.",
+        },
+        lines: [
+          { voice: "m", text: "Last summer I was travelling to Samarkand by train.", tr: { ru: "Прошлым летом я ехал в Самарканд на поезде.", uz: "O‘tgan yozda poyezdda Samarqandga ketayotgan edim." } },
+          { voice: "m", text: "We were sitting by the window and eating sandwiches.", tr: { ru: "Мы сидели у окна и ели бутерброды.", uz: "Deraza yonida o‘tirib, buterbrod yeyayotgan edik." } },
+          { voice: "m", text: "Suddenly, the train stopped in the middle of nowhere.", tr: { ru: "Вдруг поезд остановился посреди глуши.", uz: "Birdan poyezd cho‘l o‘rtasida to‘xtab qoldi." } },
+          { voice: "m", text: "While we were waiting, an old woman gave everyone apricots.", tr: { ru: "Пока мы ждали, пожилая женщина угостила всех абрикосами.", uz: "Kutayotganimizda bir keksa ayol hammaga o‘rik ulashdi." } },
+          { voice: "m", text: "In the end, we arrived two hours late, but it was the best journey of my life.", tr: { ru: "В итоге мы приехали на два часа позже, но это была лучшая поездка в моей жизни.", uz: "Oxir-oqibat ikki soat kechikib keldik, lekin bu hayotimdagi eng yaxshi safar bo‘ldi." } },
+        ],
+      },
+      {
+        t: "speak", mode: "role",
+        prompt: {
+          en: "Tell your story to a friend. You are Madina: read her lines aloud. Then tell a true story of your own and let your partner ask the questions.",
+          ru: "Расскажите историю другу. Вы — Мадина: читайте её реплики вслух. Затем расскажите свою настоящую историю, а партнёр пусть задаёт вопросы.",
+          uz: "Do‘stingizga hikoya qilib bering. Siz — Madinasiz: uning gaplarini ovoz chiqarib o‘qing. Keyin o‘zingizning haqiqiy hikoyangizni aytib bering, sherigingiz esa savollar bersin.",
+        },
+        lines: [
+          { who: "Tom", voice: "m", text: "You look tired. What happened?", tr: { ru: "Ты выглядишь уставшей. Что случилось?", uz: "Charchagan ko‘rinasan. Nima bo‘ldi?" } },
+          { who: "Madina", voice: "f", text: "Last night I was studying for my exam when the lights went out.", tr: { ru: "Вчера вечером я готовилась к экзамену, когда погас свет.", uz: "Kecha kechqurun imtihonga tayyorlanayotgan edim, shu payt chiroq o‘chib qoldi." } },
+          { who: "Tom", voice: "m", text: "Oh no! What did you do?", tr: { ru: "Ой! И что ты сделала?", uz: "Voy! Nima qilding?" } },
+          { who: "Madina", voice: "f", text: "At first I was scared. Then I found a candle and continued reading.", tr: { ru: "Сначала мне было страшно. Потом я нашла свечу и продолжила читать.", uz: "Avvaliga qo‘rqdim. Keyin sham topib, o‘qishni davom ettirdim." } },
+          { who: "Tom", voice: "m", text: "Really? How did it end?", tr: { ru: "Правда? И чем всё закончилось?", uz: "Rostdanmi? Qanday tugadi?" } },
+          { who: "Madina", voice: "f", text: "In the end, the lights came back at two in the morning, so I didn't sleep much!", tr: { ru: "В итоге свет дали в два часа ночи, так что я почти не спала!", uz: "Oxir-oqibat chiroq tungi soat ikkida qaytib keldi, shuning uchun deyarli uxlamadim!" } },
+        ],
+      },
+      {
+        t: "write", min: 60,
+        prompt: {
+          en: "Write the story you would tell a friend (60–90 words): a day when something unexpected happened. Set the scene, say what happened, and finish with the ending and your feelings.",
+          ru: "Напишите историю, которую вы рассказали бы другу (60–90 слов): о дне, когда случилось что-то неожиданное. Опишите обстановку, расскажите, что случилось, и закончите финалом и своими чувствами.",
+          uz: "Do‘stingizga aytib beradigan hikoyangizni yozing (60–90 so‘z): kutilmagan voqea sodir bo‘lgan kun haqida. Vaziyatni tasvirlang, nima bo‘lganini ayting va yakun hamda his-tuyg‘ularingiz bilan tugating.",
+        },
+        tips: [
+          { en: "Use at least two past continuous verbs for the background.", ru: "Используйте минимум два глагола в Past Continuous для фона.", uz: "Fon uchun kamida ikkita Past Continuous fe’lini ishlating." },
+          { en: "Use when or while at least once.", ru: "Хотя бы раз используйте when или while.", uz: "Kamida bir marta when yoki while ishlating." },
+          { en: "Put the story in order: At first, Then, Suddenly, In the end.", ru: "Выстройте историю: At first, Then, Suddenly, In the end.", uz: "Hikoyani tartibga soling: At first, Then, Suddenly, In the end." },
+        ],
+        model: "Two years ago I was visiting my aunt in Bukhara. One evening we were walking in the old city and taking photos. Suddenly, I realised that my phone wasn't in my pocket! At first I was really scared, because all my photos were on it. Then we went back to the café where we had dinner. While we were asking the waiter, a little boy ran to us with my phone. In the end, I gave him some sweets and felt so happy.",
+        modelTr: {
+          ru: "Два года назад я гостил у тёти в Бухаре. Однажды вечером мы гуляли по старому городу и фотографировали. Вдруг я понял, что телефона в кармане нет! Сначала мне было очень страшно, потому что на нём были все мои фото. Потом мы вернулись в кафе, где ужинали. Пока мы спрашивали официанта, к нам подбежал маленький мальчик с моим телефоном. В итоге я дал ему конфет и был очень счастлив.",
+          uz: "Ikki yil oldin Buxoroda xolamnikida mehmon bo‘lgan edim. Bir kuni kechqurun eski shaharda sayr qilib, suratga olayotgan edik. Birdan telefonim cho‘ntagimda yo‘qligini sezib qoldim! Avvaliga juda qo‘rqdim, chunki barcha suratlarim unda edi. Keyin kechki ovqat qilgan kafemizga qaytdik. Ofitsiantdan so‘rayotganimizda kichkina bir bola telefonimni olib yugurib keldi. Oxir-oqibat unga shirinlik berdim va juda xursand bo‘ldim.",
+        },
+      },
+    ],
+    quiz: [
+      {
+        id: "a2-story-speak-q1", kind: "mc", instr: CHOOSE,
+        prompt: "It ___ when we left the house, so we took an umbrella.",
+        options: ["was raining", "rained", "is raining"], answer: 0,
+        wrong: { 1: { en: "This is the background, so use the past continuous.", ru: "Это фон, поэтому нужен Past Continuous.", uz: "Bu fon, shuning uchun Past Continuous kerak." } },
+        hint: { en: "Background → was + -ing.", ru: "Фон → was + -ing.", uz: "Fon → was + -ing." },
+        why: { en: "It was raining (background) when we left (event).", ru: "It was raining (фон), when we left (событие).", uz: "It was raining (fon), when we left (voqea)." },
+      },
+      {
+        id: "a2-story-speak-q2", kind: "fill", instr: FILL_VERB,
+        prompt: "While I was waiting for the bus, I ___ my old teacher. (see)",
+        answer: ["saw"],
+        tr: { ru: "Пока я ждал автобус, я увидел своего старого учителя.", uz: "Avtobus kutayotganimda eski o‘qituvchimni ko‘rdim." },
+        hint: { en: "Short event; see is irregular.", ru: "Короткое событие; see — неправильный глагол.", uz: "Qisqa voqea; see — noto‘g‘ri fe’l." },
+        why: { en: "see → saw.", ru: "see → saw (Past Simple).", uz: "see → saw (Past Simple)." },
+      },
+      {
+        id: "a2-story-speak-q3", kind: "mc", instr: CHOOSE,
+        prompt: "We got lost three times, but ___ we found the hotel.",
+        options: ["in the end", "at first", "suddenly"], answer: 0,
+        hint: { en: "finally, after problems", ru: "в конце концов, после трудностей", uz: "oxir-oqibat, qiyinchiliklardan keyin" },
+        why: { en: "in the end = finally, after problems.", ru: "in the end — в конце концов.", uz: "in the end — oxir-oqibat." },
+      },
+      {
+        id: "a2-story-speak-q4", kind: "fix", instr: FIX,
+        sentence: "When I was a child, I know all the songs from that film.", at: 6, answer: ["knew"],
+        hint: { en: "When I was a child = the past. know is irregular and a state verb.", ru: "When I was a child — это прошлое. know — неправильный глагол и глагол состояния.", uz: "When I was a child — o‘tgan zamon. know — noto‘g‘ri fe’l va holat fe’li." },
+        why: { en: "I knew all the songs — past simple (not was knowing: know has no -ing).", ru: "I knew all the songs — Past Simple (не was knowing: know не бывает с -ing).", uz: "I knew all the songs — Past Simple (was knowing emas: know -ing olmaydi)." },
+      },
+      {
+        id: "a2-story-speak-q5", kind: "listen", instr: LISTEN,
+        say: "I was riding my bike to school when a big dog ran into the road. I fell off, but I wasn't hurt.",
+        prompt: "What happened?",
+        options: ["A dog ran into the road and the speaker fell off the bike.", "The speaker hit a dog with the bike.", "The speaker was late for school because of rain."], answer: 0,
+        hint: { en: "Listen for the short event after when.", ru: "Слушайте короткое событие после when.", uz: "when dan keyingi qisqa voqeani tinglang." },
+        why: { en: "…when a big dog ran into the road. I fell off, but I wasn't hurt.", ru: "На дорогу выбежала собака, говорящий упал с велосипеда, но не ушибся.", uz: "Yo‘lga it yugurib chiqdi, gapiruvchi velosipeddan yiqildi, lekin jarohat olmadi." },
+      },
+    ],
+  },
+  {
+    id: "a2-review", level: "a2", unit: "a2-u18", title: "A2 review",
+    mins: 15, skills: ["grammar", "listening", "writing"],
+    goal: {
+      en: "You will review the key grammar of the whole A2 level (past and perfect tenses, the future, comparisons, modals, conditionals, -ing and to, quantifiers, relative clauses and question tags) and check that you are ready for B1.",
+      ru: "Вы повторите ключевую грамматику всего уровня A2 (прошедшие времена и Present Perfect, будущее, сравнения, модальные глаголы, условные предложения, -ing и to, слова количества, относительные придаточные и разделительные вопросы) и проверите, готовы ли вы к B1.",
+      uz: "Siz butun A2 darajasining asosiy grammatikasini takrorlaysiz (o‘tgan zamonlar va Present Perfect, kelasi zamon, qiyoslash, modal fe’llar, shart gaplar, -ing va to, miqdor so‘zlari, nisbiy ergash gaplar va so‘roq qo‘shimchalari) va B1 ga tayyorligingizni tekshirasiz.",
+    },
+    blocks: [
+      {
+        t: "explain",
+        head: { en: "Talking about the past", ru: "Говорим о прошлом", uz: "O‘tmish haqida gapirish" },
+        body: {
+          en: "At A2 you learned four ways to talk about the past. The past simple is for finished actions at a known time (yesterday, last year, in 2020). The past continuous is for the background of a story. Used to is for old habits and states that are not true now. The present perfect connects the past with now: experiences (ever, never), news (just, already, yet), and actions with no time given. If you say when, use the past simple.",
+          ru: "На уровне A2 вы изучили четыре способа говорить о прошлом. Past Simple — законченные действия в известное время (yesterday, last year, in 2020). Past Continuous — фон истории. Used to — старые привычки и состояния, которых сейчас нет. Present Perfect связывает прошлое с настоящим: опыт (ever, never), новости (just, already, yet) и действия без указания времени. Если вы называете, когда это было, — Past Simple.",
+          uz: "A2 darajasida o‘tmish haqida gapirishning to‘rt usulini o‘rgandingiz. Past Simple — ma’lum vaqtda tugagan harakatlar (yesterday, last year, in 2020). Past Continuous — hikoya foni. Used to — hozir mavjud bo‘lmagan eski odatlar va holatlar. Present Perfect o‘tmishni hozirgi bilan bog‘laydi: tajriba (ever, never), yangiliklar (just, already, yet) va vaqti aytilmagan harakatlar. Qachonligini aytsangiz — Past Simple.",
+        },
+        rules: [
+          { en: "Past simple: I visited / went · I didn't go · Did you go? — with yesterday, ago, last…, in 2019.", ru: "Past Simple: I visited / went · I didn't go · Did you go? — с yesterday, ago, last…, in 2019.", uz: "Past Simple: I visited / went · I didn't go · Did you go? — yesterday, ago, last…, in 2019 bilan." },
+          { en: "Past continuous: I was reading when the phone rang. · While we were waiting, it started to rain.", ru: "Past Continuous: I was reading when the phone rang. · While we were waiting, it started to rain.", uz: "Past Continuous: I was reading when the phone rang. · While we were waiting, it started to rain." },
+          { en: "used to + base verb: I used to live in Bukhara (but not now). · Did you use to…? · I didn't use to…", ru: "used to + начальная форма: I used to live in Bukhara (а сейчас нет). · Did you use to…? · I didn't use to…", uz: "used to + asosiy fe’l: I used to live in Bukhara (hozir emas). · Did you use to…? · I didn't use to…" },
+          { en: "Present perfect: have/has + past participle: I've been to Moscow. She has just left. Have you ever tried plov? — but I went to Moscow in 2022 (time given → past simple).", ru: "Present Perfect: have/has + третья форма: I've been to Moscow. She has just left. Have you ever tried plov? — но I went to Moscow in 2022 (время указано → Past Simple).", uz: "Present Perfect: have/has + uchinchi shakl: I've been to Moscow. She has just left. Have you ever tried plov? — lekin I went to Moscow in 2022 (vaqt aytilgan → Past Simple)." },
+        ],
+        pattern: "when? → past simple · background → was -ing · not now → used to · experience / news → have + V3",
+      },
+      {
+        t: "explain",
+        head: { en: "The future, modals and conditionals", ru: "Будущее, модальные глаголы и условные предложения", uz: "Kelasi zamon, modal fe’llar va shart gaplar" },
+        body: {
+          en: "For the future, use will for decisions you make now, promises and predictions; be going to for plans and for things you can see coming; the present continuous for fixed arrangements. Modals are followed by the base verb, with no to and no -s. In conditionals, the if-part uses the present simple, even about the future.",
+          ru: "О будущем: will — решения, принятые сейчас, обещания и прогнозы; be going to — планы и то, что явно вот-вот случится; Present Continuous — твёрдые договорённости. После модальных глаголов идёт начальная форма без to и без -s. В условных предложениях в части с if — Present Simple, даже когда речь о будущем.",
+          uz: "Kelasi zamon uchun: will — hozir qabul qilingan qarorlar, va’dalar va bashoratlar; be going to — rejalar va aniq yuz beradigan narsalar; Present Continuous — qat’iy kelishuvlar. Modal fe’llardan keyin to siz va -s siz asosiy fe’l keladi. Shart gaplarda if qismida, hatto kelajak haqida bo‘lsa ham, Present Simple ishlatiladi.",
+        },
+        rules: [
+          { en: "I'll help you! (decision now) · I'm going to study medicine. (plan) · Look at the clouds — it's going to rain. · I'm meeting Anna at six. (arrangement)", ru: "I'll help you! (решение сейчас) · I'm going to study medicine. (план) · Look at the clouds — it's going to rain. · I'm meeting Anna at six. (договорённость)", uz: "I'll help you! (hozirgi qaror) · I'm going to study medicine. (reja) · Look at the clouds — it's going to rain. · I'm meeting Anna at six. (kelishuv)" },
+          { en: "must = it's necessary · mustn't = it's not allowed · have to = a rule · don't have to = it's not necessary · should = good advice · might = maybe.", ru: "must — необходимо · mustn't — нельзя · have to — правило, приходится · don't have to — не обязательно · should — совет · might — возможно.", uz: "must — zarur · mustn't — mumkin emas · have to — qoida, majbur · don't have to — shart emas · should — maslahat · might — balki." },
+          { en: "Zero conditional (always true): If you heat ice, it melts. · First conditional (real future): If it rains, we'll stay at home. (not If it will rain)", ru: "Нулевой тип (всегда верно): If you heat ice, it melts. · Первый тип (реальное будущее): If it rains, we'll stay at home. (не If it will rain)", uz: "Nolinchi tur (doim to‘g‘ri): If you heat ice, it melts. · Birinchi tur (real kelajak): If it rains, we'll stay at home. (If it will rain emas)" },
+        ],
+        pattern: "will / going to / am -ing · modal + base verb · If + present, will + verb",
+      },
+      {
+        t: "explain",
+        head: { en: "Building sentences: comparisons, -ing / to, quantity, who / which, tags", ru: "Строим предложения: сравнения, -ing / to, количество, who / which, разделительные вопросы", uz: "Gap tuzish: qiyoslash, -ing / to, miqdor, who / which, so‘roq qo‘shimchalari" },
+        body: {
+          en: "Short adjectives take -er / -est; long ones take more / most. Some verbs are followed by -ing (enjoy, finish, mind), others by to (want, decide, hope). Use much with uncountable nouns and many with plurals; a few / a little mean «some, not many». Who is for people, which for things, that for both. A question tag repeats the auxiliary: a positive sentence gets a negative tag and a negative sentence gets a positive tag.",
+          ru: "Короткие прилагательные получают -er / -est, длинные — more / most. После одних глаголов идёт -ing (enjoy, finish, mind), после других — to (want, decide, hope). Much — с неисчисляемыми, many — с множественным числом; a few / a little — «несколько, немного». Who — для людей, which — для предметов, that — для обоих. Разделительный вопрос повторяет вспомогательный глагол: после утверждения — отрицательный хвостик, после отрицания — положительный.",
+          uz: "Qisqa sifatlar -er / -est oladi, uzunlari — more / most. Ba’zi fe’llardan keyin -ing (enjoy, finish, mind), boshqalaridan keyin to (want, decide, hope) keladi. Much — sanalmaydigan otlar bilan, many — ko‘plikdagi otlar bilan; a few / a little — «bir nechta, ozgina». Who — odamlar uchun, which — narsalar uchun, that — ikkalasi uchun. So‘roq qo‘shimchasi yordamchi fe’lni takrorlaydi: tasdiq gapdan keyin inkor qo‘shimcha, inkor gapdan keyin tasdiq qo‘shimcha keladi.",
+        },
+        rules: [
+          { en: "old → older → the oldest · big → bigger · easy → easier · beautiful → more beautiful → the most beautiful · good → better → the best · bad → worse → the worst.", ru: "old → older → the oldest · big → bigger · easy → easier · beautiful → more beautiful → the most beautiful · good → better → the best · bad → worse → the worst.", uz: "old → older → the oldest · big → bigger · easy → easier · beautiful → more beautiful → the most beautiful · good → better → the best · bad → worse → the worst." },
+          { en: "enjoy / finish / don't mind + -ing: I enjoy reading. · want / decide / hope / promise + to: She decided to stay. · good at + -ing: I'm good at swimming.", ru: "enjoy / finish / don't mind + -ing: I enjoy reading. · want / decide / hope / promise + to: She decided to stay. · good at + -ing: I'm good at swimming.", uz: "enjoy / finish / don't mind + -ing: I enjoy reading. · want / decide / hope / promise + to: She decided to stay. · good at + -ing: I'm good at swimming." },
+          { en: "How much water / money? · How many people / books? · a little sugar · a few friends · too much / not enough.", ru: "How much water / money? · How many people / books? · a little sugar · a few friends · too much / not enough.", uz: "How much water / money? · How many people / books? · a little sugar · a few friends · too much / not enough." },
+          { en: "The man who lives next door… · The book which / that I bought… · You're a student, aren't you? · She can't drive, can she? · They live here, don't they?", ru: "The man who lives next door… · The book which / that I bought… · You're a student, aren't you? · She can't drive, can she? · They live here, don't they?", uz: "The man who lives next door… · The book which / that I bought… · You're a student, aren't you? · She can't drive, can she? · They live here, don't they?" },
+        ],
+        pattern: "-er / more · enjoy + -ing / want + to · much / many · who / which · …, aren't you?",
+      },
+      {
+        t: "examples",
+        items: [
+          { en: "I was watching TV when you called me.", tr: { ru: "Я смотрел телевизор, когда ты мне позвонил.", uz: "Sen qo‘ng‘iroq qilganingda televizor ko‘rayotgan edim." }, hl: "was watching" },
+          { en: "We used to live in Bukhara, but now we live in Tashkent.", tr: { ru: "Раньше мы жили в Бухаре, а теперь живём в Ташкенте.", uz: "Ilgari Buxoroda yashardik, hozir esa Toshkentda yashaymiz." }, hl: "used to live" },
+          { en: "Have you ever been to London? — Yes, I went there in 2023.", tr: { ru: "Ты когда-нибудь был в Лондоне? — Да, я ездил туда в 2023 году.", uz: "Hech Londonda bo‘lganmisan? — Ha, 2023-yilda borganman." }, hl: "Have you ever been", note: { en: "The question asks about experience (present perfect); the answer gives a time (past simple).", ru: "Вопрос — об опыте (Present Perfect), ответ называет время (Past Simple).", uz: "Savol tajriba haqida (Present Perfect), javobda vaqt aytilgan (Past Simple)." } },
+          { en: "I'm going to study medicine after school.", tr: { ru: "После школы я собираюсь изучать медицину.", uz: "Maktabdan keyin tibbiyotni o‘qimoqchiman." }, hl: "going to study" },
+          { en: "Samarkand is older than Tashkent, and it's the most beautiful city I know.", tr: { ru: "Самарканд старше Ташкента, и это самый красивый город, который я знаю.", uz: "Samarqand Toshkentdan qadimiyroq va u men bilgan eng go‘zal shahar." }, hl: "the most beautiful" },
+          { en: "You mustn't use your phone in the exam, but you don't have to bring a pen.", tr: { ru: "На экзамене нельзя пользоваться телефоном, но ручку приносить не обязательно.", uz: "Imtihonda telefondan foydalanish mumkin emas, lekin ruchka olib kelish shart emas." }, hl: "mustn't", note: { en: "mustn't = not allowed; don't have to = not necessary.", ru: "mustn't — нельзя; don't have to — не обязательно.", uz: "mustn't — mumkin emas; don't have to — shart emas." } },
+          { en: "If it rains tomorrow, we'll stay at home.", tr: { ru: "Если завтра будет дождь, мы останемся дома.", uz: "Ertaga yomg‘ir yog‘sa, uyda qolamiz." }, hl: "If it rains" },
+          { en: "I enjoy cooking, and I want to learn some new recipes.", tr: { ru: "Я люблю готовить и хочу выучить несколько новых рецептов.", uz: "Ovqat pishirishni yaxshi ko‘raman va yangi retseptlarni o‘rganmoqchiman." }, hl: "enjoy cooking" },
+          { en: "There isn't much milk, but there are a few eggs.", tr: { ru: "Молока немного, но есть несколько яиц.", uz: "Sut ko‘p emas, lekin bir nechta tuxum bor." }, hl: "a few eggs" },
+          { en: "The woman who teaches us English is from Moscow.", tr: { ru: "Женщина, которая преподаёт нам английский, из Москвы.", uz: "Bizga ingliz tilidan dars beradigan ayol Moskvadan." }, hl: "who teaches" },
+          { en: "You're coming to the party, aren't you?", tr: { ru: "Ты ведь придёшь на вечеринку?", uz: "Bazmga kelasan, to‘g‘rimi?" }, hl: "aren't you" },
+        ],
+      },
+      {
+        t: "dialog",
+        lines: [
+          { who: "Tom", voice: "m", text: "Madina! I haven't seen you for ages. What have you been doing?", tr: { ru: "Мадина! Сто лет тебя не видел. Чем ты занималась?", uz: "Madina! Seni ko‘rmaganimga ancha bo‘ldi. Nimalar qilding?" } },
+          { who: "Madina", voice: "f", text: "Hi, Tom! I've just finished my exams. I passed them all!", tr: { ru: "Привет, Том! Я только что сдала экзамены. Все сдала!", uz: "Salom, Tom! Hozirgina imtihonlarimni tugatdim. Hammasidan o‘tdim!" } },
+          { who: "Tom", voice: "m", text: "Congratulations! You used to hate exams, didn't you?", tr: { ru: "Поздравляю! Ты ведь раньше ненавидела экзамены?", uz: "Tabriklayman! Ilgari imtihonlarni yomon ko‘rarding, to‘g‘rimi?" } },
+          { who: "Madina", voice: "f", text: "Yes, but this year I studied harder than before. What are you going to do this summer?", tr: { ru: "Да, но в этом году я занималась больше, чем раньше. А что ты собираешься делать летом?", uz: "Ha, lekin bu yil avvalgidan ko‘proq o‘qidim. Bu yoz nima qilmoqchisan?" } },
+          { who: "Tom", voice: "m", text: "I'm flying to Moscow on Monday to visit my cousin. If I have time, I'll go to the Bolshoi Theatre.", tr: { ru: "В понедельник лечу в Москву к двоюродному брату. Если будет время, схожу в Большой театр.", uz: "Dushanba kuni amakivachchamni ko‘rgani Moskvaga uchaman. Vaqtim bo‘lsa, Katta teatrga boraman." } },
+          { who: "Madina", voice: "f", text: "Lucky you! It's one of the most famous theatres in the world. You should buy tickets early.", tr: { ru: "Везёт тебе! Это один из самых известных театров в мире. Тебе стоит купить билеты заранее.", uz: "Omading bor ekan! Bu dunyodagi eng mashhur teatrlardan biri. Chiptalarni oldindan olishing kerak." } },
+          { who: "Tom", voice: "m", text: "Good idea. I don't have much money, but a few tickets are cheap. Do you know anyone who has been there?", tr: { ru: "Хорошая идея. Денег у меня немного, но несколько билетов недорогие. Ты знаешь кого-нибудь, кто там был?", uz: "Yaxshi fikr. Pulim ko‘p emas, lekin bir nechta chipta arzon. U yerda bo‘lgan birorta odamni bilasanmi?" } },
+          { who: "Madina", voice: "f", text: "Yes, my aunt, who lives in Moscow! I'll send you her number.", tr: { ru: "Да, моя тётя, которая живёт в Москве! Я пришлю тебе её номер.", uz: "Ha, Moskvada yashaydigan xolam! Senga uning raqamini yuboraman." } },
+        ],
+      },
+      {
+        t: "mistakes",
+        items: [
+          {
+            wrong: "I have seen him yesterday.", right: "I saw him yesterday.",
+            why: { en: "yesterday is a finished time → past simple, not present perfect.", ru: "yesterday — законченное время → Past Simple, а не Present Perfect.", uz: "yesterday — tugagan vaqt → Present Perfect emas, Past Simple." },
+          },
+          {
+            wrong: "She is more tall than her brother.", right: "She is taller than her brother.",
+            why: { en: "Short adjectives take -er: taller, older, bigger.", ru: "Короткие прилагательные получают -er: taller, older, bigger.", uz: "Qisqa sifatlar -er oladi: taller, older, bigger." },
+          },
+          {
+            wrong: "If it will rain, we will stay at home.", right: "If it rains, we will stay at home.",
+            why: { en: "After if use the present simple, even for the future. Russian «если будет дождь» makes people add will.", ru: "После if — Present Simple, даже о будущем. Русское «если будет дождь» подталкивает добавить will.", uz: "if dan keyin, kelajak haqida bo‘lsa ham, Present Simple keladi. O‘zbekcha «yomg‘ir yog‘sa» ham hozirgi shaklga o‘xshaydi — will qo‘shmang." },
+          },
+          {
+            wrong: "I enjoy to read books.", right: "I enjoy reading books.",
+            why: { en: "enjoy + -ing (also finish, don't mind).", ru: "enjoy + -ing (так же finish, don't mind).", uz: "enjoy + -ing (finish, don't mind ham shunday)." },
+          },
+          {
+            wrong: "How many money do you have?", right: "How much money do you have?",
+            why: { en: "money is uncountable → much.", ru: "money — неисчисляемое → much.", uz: "money — sanalmaydigan ot → much." },
+          },
+          {
+            wrong: "The man which lives next door is a doctor.", right: "The man who lives next door is a doctor.",
+            why: { en: "People → who (or that); things → which.", ru: "Люди → who (или that); предметы → which.", uz: "Odamlar → who (yoki that); narsalar → which." },
+          },
+        ],
+      },
+      {
+        t: "ex", ex: {
+          id: "a2-review-e1", kind: "mc", instr: CHOOSE,
+          prompt: "I ___ TV when you called me last night.",
+          options: ["was watching", "watched", "am watching"], answer: 0,
+          wrong: { 1: { en: "Watching TV is the longer background action → was watching.", ru: "Смотреть телевизор — длительное фоновое действие → was watching.", uz: "Televizor ko‘rish — uzoq davom etgan fon harakati → was watching." } },
+          hint: { en: "A long action interrupted by a short one.", ru: "Длительное действие, прерванное коротким.", uz: "Qisqa harakat bo‘lgan uzoq harakat." },
+          why: { en: "was watching (background) + when you called (short action).", ru: "was watching (фон) + when you called (короткое действие).", uz: "was watching (fon) + when you called (qisqa harakat)." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a2-review-e2", kind: "fill", instr: WORDS,
+          prompt: "I ___ live in Bukhara, but now I live in Tashkent.",
+          answer: ["used to"],
+          tr: { ru: "Раньше я жил в Бухаре, а теперь живу в Ташкенте.", uz: "Ilgari Buxoroda yashardim, hozir esa Toshkentda yashayman." },
+          hint: { en: "A past state that is not true now. Two words.", ru: "Состояние в прошлом, которого сейчас нет. Два слова.", uz: "Hozir mavjud bo‘lmagan o‘tmishdagi holat. Ikki so‘z." },
+          why: { en: "used to + base verb = it was true before, not now.", ru: "used to + глагол — так было раньше, а сейчас нет.", uz: "used to + fe’l — ilgari shunday edi, hozir emas." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a2-review-e3", kind: "mc", instr: CHOOSE,
+          prompt: "We ___ to London last year.",
+          options: ["went", "have been", "have gone"], answer: 0,
+          wrong: { 1: { en: "last year = a finished time → past simple.", ru: "last year — законченное время → Past Simple.", uz: "last year — tugagan vaqt → Past Simple." } },
+          hint: { en: "Look at the time phrase.", ru: "Посмотрите на указание времени.", uz: "Vaqt iborasiga qarang." },
+          why: { en: "We went to London last year.", ru: "We went to London last year — время указано, значит Past Simple.", uz: "We went to London last year — vaqt aytilgan, demak Past Simple." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a2-review-e4", kind: "fill", instr: FILL_VERB,
+          prompt: "Have you ever ___ plov for your family? (cook)",
+          answer: ["cooked"],
+          tr: { ru: "Ты когда-нибудь готовил плов для своей семьи?", uz: "Hech oilang uchun palov pishirganmisan?" },
+          hint: { en: "have + past participle", ru: "have + третья форма глагола", uz: "have + fe’lning uchinchi shakli" },
+          why: { en: "Have you ever cooked…? — present perfect for experience.", ru: "Have you ever cooked…? — Present Perfect для опыта.", uz: "Have you ever cooked…? — tajriba uchun Present Perfect." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a2-review-e5", kind: "mc", instr: CHOOSE,
+          prompt: "“The phone is ringing!” — “Don't worry, ___ answer it.”",
+          options: ["I'll", "I'm going", "I"], answer: 0,
+          wrong: { 1: { en: "going needs to: I'm going to. And for a quick decision now, will is better.", ru: "После going нужен to. А для решения, принятого сейчас, лучше will.", uz: "going dan keyin to kerak. Hozir qabul qilingan qaror uchun esa will yaxshiroq." } },
+          hint: { en: "A decision you make at this moment.", ru: "Решение, принятое в эту секунду.", uz: "Shu lahzada qabul qilingan qaror." },
+          why: { en: "I'll answer it — will for a decision made now.", ru: "I'll answer it — will для решения в момент речи.", uz: "I'll answer it — gapirayotgan paytdagi qaror uchun will." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a2-review-e6", kind: "mc", instr: CHOOSE,
+          prompt: "Look at those black clouds! It ___ rain.",
+          options: ["is going to", "will be", "rains"], answer: 0,
+          hint: { en: "You can see it coming.", ru: "Вы видите, что это вот-вот случится.", uz: "Bu yuz berishini ko‘rib turibsiz." },
+          why: { en: "going to for something we can see is coming: It's going to rain.", ru: "going to — когда видно, что это сейчас случится: It's going to rain.", uz: "going to — yuz berishi ko‘rinib turganda: It's going to rain." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a2-review-e7", kind: "fill", instr: { en: "Write the correct form of the adjective.", ru: "Напишите правильную форму прилагательного.", uz: "Sifatning to‘g‘ri shaklini yozing." },
+          prompt: "Samarkand is ___ than Tashkent. (old)",
+          answer: ["older"],
+          tr: { ru: "Самарканд старше Ташкента.", uz: "Samarqand Toshkentdan qadimiyroq." },
+          hint: { en: "Short adjective + than.", ru: "Короткое прилагательное + than.", uz: "Qisqa sifat + than." },
+          why: { en: "old → older than.", ru: "old → older than.", uz: "old → older than." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a2-review-e8", kind: "mc", instr: CHOOSE,
+          prompt: "The Registan is the ___ place I have ever seen.",
+          options: ["most beautiful", "beautifullest", "more beautiful"], answer: 0,
+          wrong: { 1: { en: "Long adjectives don't take -est: the most beautiful.", ru: "Длинные прилагательные не получают -est: the most beautiful.", uz: "Uzun sifatlar -est olmaydi: the most beautiful." } },
+          hint: { en: "the + superlative of a long adjective.", ru: "the + превосходная степень длинного прилагательного.", uz: "the + uzun sifatning orttirma darajasi." },
+          why: { en: "the most beautiful — long adjective → most.", ru: "the most beautiful — длинное прилагательное → most.", uz: "the most beautiful — uzun sifat → most." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a2-review-e9", kind: "match", instr: MATCH,
+          pairs: [
+            { en: "You must…", m: { en: "it's necessary", ru: "необходимо", uz: "zarur" } },
+            { en: "You mustn't…", m: { en: "it's not allowed", ru: "нельзя, запрещено", uz: "mumkin emas" } },
+            { en: "You don't have to…", m: { en: "it's not necessary", ru: "не обязательно", uz: "shart emas" } },
+            { en: "You should…", m: { en: "it's a good idea", ru: "советую, стоит", uz: "maslahat beraman" } },
+            { en: "You might…", m: { en: "it's possible", ru: "возможно", uz: "balki" } },
+          ],
+          hint: { en: "mustn't and don't have to are very different.", ru: "mustn't и don't have to — совсем разные.", uz: "mustn't va don't have to — butunlay boshqa-boshqa." },
+          why: { en: "must — necessary; mustn't — not allowed; don't have to — not necessary; should — advice; might — possible.", ru: "must — надо; mustn't — нельзя; don't have to — не обязательно; should — совет; might — возможно.", uz: "must — kerak; mustn't — mumkin emas; don't have to — shart emas; should — maslahat; might — balki." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a2-review-e10", kind: "mc", instr: CHOOSE,
+          prompt: "If it ___ tomorrow, we'll stay at home.",
+          options: ["rains", "will rain", "rained"], answer: 0,
+          wrong: { 1: { en: "No will after if: If it rains…", ru: "После if не бывает will: If it rains…", uz: "if dan keyin will kelmaydi: If it rains…" } },
+          hint: { en: "If + present, will + verb.", ru: "If + настоящее, will + глагол.", uz: "If + hozirgi zamon, will + fe’l." },
+          why: { en: "First conditional: If it rains, we'll stay at home.", ru: "Первый тип: If it rains, we'll stay at home.", uz: "Birinchi tur: If it rains, we'll stay at home." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a2-review-e11", kind: "fill", instr: FILL_VERB,
+          prompt: "If you heat ice, it ___. (melt)",
+          answer: ["melts"],
+          tr: { ru: "Если нагреть лёд, он тает.", uz: "Muzni isitsangiz, u eriydi." },
+          hint: { en: "A fact that is always true: present simple in both parts.", ru: "Факт, который верен всегда: Present Simple в обеих частях.", uz: "Doim to‘g‘ri fakt: ikkala qismda ham Present Simple." },
+          why: { en: "Zero conditional: it melts (it → -s).", ru: "Нулевой тип: it melts (it → -s).", uz: "Nolinchi tur: it melts (it → -s)." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a2-review-e12", kind: "multi", instr: CHOOSE_ALL,
+          prompt: "Which sentences are correct?",
+          options: ["I enjoy reading in bed.", "She decided to stay at home.", "We want to learn Spanish.", "He promised calling me.", "I'm good at swim."], answer: [0, 1, 2],
+          hint: { en: "enjoy + -ing; decide, want, promise + to; at + -ing.", ru: "enjoy + -ing; decide, want, promise + to; at + -ing.", uz: "enjoy + -ing; decide, want, promise + to; at + -ing." },
+          why: { en: "Correct forms: He promised to call me. I'm good at swimming.", ru: "Правильно: He promised to call me. I'm good at swimming.", uz: "To‘g‘risi: He promised to call me. I'm good at swimming." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a2-review-e13", kind: "fill", instr: ONE_WORD,
+          prompt: "The woman ___ lives next door is a doctor.",
+          answer: ["who", "that"],
+          tr: { ru: "Женщина, которая живёт по соседству, — врач.", uz: "Qo‘shnimizda yashaydigan ayol shifokor." },
+          hint: { en: "A relative pronoun for a person.", ru: "Относительное местоимение для человека.", uz: "Odam uchun nisbiy olmosh." },
+          why: { en: "People → who (or that).", ru: "Для людей → who (или that).", uz: "Odamlar uchun → who (yoki that)." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a2-review-e14", kind: "fill", instr: ONE_WORD,
+          prompt: "You're from Tashkent, ___ you?",
+          answer: ["aren't"],
+          tr: { ru: "Ты ведь из Ташкента?", uz: "Sen Toshkentdansan, shundaymi?" },
+          hint: { en: "Positive sentence → negative tag with the same verb.", ru: "Утверждение → отрицательный хвостик с тем же глаголом.", uz: "Tasdiq gap → o‘sha fe’l bilan inkor qo‘shimcha." },
+          why: { en: "You are… → aren't you?", ru: "You are… → aren't you?", uz: "You are… → aren't you?" },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a2-review-e15", kind: "fix", instr: FIX,
+          sentence: "She used to living in Moscow, but now she lives in Samarkand.", at: 3, answer: ["live"],
+          hint: { en: "used to + ?", ru: "used to + ?", uz: "used to + ?" },
+          why: { en: "used to + base verb: She used to live in Moscow.", ru: "used to + начальная форма: She used to live in Moscow.", uz: "used to + asosiy fe’l: She used to live in Moscow." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a2-review-e16", kind: "fix", instr: FIX,
+          sentence: "This is the best film I have ever see.", at: 8, answer: ["seen"],
+          hint: { en: "have + past participle", ru: "have + третья форма", uz: "have + uchinchi shakl" },
+          why: { en: "I have ever seen — see, saw, seen.", ru: "I have ever seen — see, saw, seen.", uz: "I have ever seen — see, saw, seen." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a2-review-e17", kind: "order", instr: ORDER_Q,
+          words: ["Where", "did", "you", "use", "to", "live?"],
+          tr: { ru: "Где ты раньше жил?", uz: "Ilgari qayerda yashagansan?" },
+          hint: { en: "In questions: did + use to (no d).", ru: "В вопросе: did + use to (без d).", uz: "So‘roq gapda: did + use to (d siz)." },
+          why: { en: "Where did you use to live? — after did, use, not used.", ru: "Where did you use to live? — после did пишется use, а не used.", uz: "Where did you use to live? — did dan keyin used emas, use yoziladi." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a2-review-e18", kind: "order", instr: ORDER_Q,
+          words: ["How", "many", "brothers", "have", "you", "got?"],
+          extra: ["much"],
+          tr: { ru: "Сколько у тебя братьев?", uz: "Nechta aka-ukang bor?" },
+          hint: { en: "brothers is plural.", ru: "brothers — множественное число.", uz: "brothers — ko‘plik." },
+          why: { en: "How many + plural noun: How many brothers have you got?", ru: "How many + существительное во множественном числе.", uz: "How many + ko‘plikdagi ot." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a2-review-e19", kind: "listen", instr: LISTEN,
+          say: "I used to play football every day, but now I prefer tennis. I've played tennis for three years.",
+          prompt: "What does the speaker play now?",
+          options: ["tennis", "football", "football and tennis"], answer: 0,
+          wrong: { 1: { en: "used to play football = in the past, not now.", ru: "used to play football — так было раньше, а не сейчас.", uz: "used to play football — ilgari shunday edi, hozir emas." } },
+          hint: { en: "used to = not now.", ru: "used to = не сейчас.", uz: "used to = hozir emas." },
+          why: { en: "…but now I prefer tennis.", ru: "…but now I prefer tennis — сейчас теннис.", uz: "…but now I prefer tennis — hozir tennis." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a2-review-e20", kind: "dict", instr: DICT,
+          say: "If I have time, I'll call you tonight.",
+          answer: ["If I have time, I'll call you tonight.", "If I have time, I will call you tonight.", "If I have time I'll call you tonight."],
+          hint: { en: "If + present, will + verb.", ru: "If + настоящее, will + глагол.", uz: "If + hozirgi zamon, will + fe’l." },
+          why: { en: "If I have time, I'll call you tonight.", ru: "If I have time, I'll call you tonight. — Если будет время, позвоню тебе вечером.", uz: "If I have time, I'll call you tonight. — Vaqtim bo‘lsa, kechqurun senga qo‘ng‘iroq qilaman." },
+        },
+      },
+      {
+        t: "speak", mode: "shadow",
+        prompt: {
+          en: "Listen and repeat. Each sentence uses a different part of A2 grammar. Then change each sentence so it is true for you.",
+          ru: "Послушайте и повторите. В каждом предложении — своя тема грамматики A2. Затем измените каждое предложение так, чтобы оно было правдой о вас.",
+          uz: "Tinglang va takrorlang. Har bir gapda A2 grammatikasining boshqa mavzusi bor. Keyin har bir gapni o‘zingiz haqingizda to‘g‘ri bo‘ladigan qilib o‘zgartiring.",
+        },
+        lines: [
+          { voice: "f", text: "When I was a child, I used to play in the street every evening.", tr: { ru: "В детстве я каждый вечер играла на улице.", uz: "Bolaligimda har kuni kechqurun ko‘chada o‘ynardim." } },
+          { voice: "m", text: "I've never been to London, but I'd love to go.", tr: { ru: "Я никогда не был в Лондоне, но очень хотел бы поехать.", uz: "Men hech qachon Londonda bo‘lmaganman, lekin borishni juda xohlardim." } },
+          { voice: "f2", text: "Next year I'm going to study harder than this year.", tr: { ru: "В следующем году я собираюсь заниматься усерднее, чем в этом.", uz: "Kelasi yil bu yilgidan ko‘proq o‘qimoqchiman." } },
+          { voice: "m2", text: "If I pass my exams, my parents will be very happy.", tr: { ru: "Если я сдам экзамены, родители будут очень рады.", uz: "Imtihonlardan o‘tsam, ota-onam juda xursand bo‘ladi." } },
+          { voice: "f", text: "You're the friend who always makes me laugh, aren't you?", tr: { ru: "Ты ведь тот самый друг, который всегда меня смешит?", uz: "Sen meni doim kuldiradigan do‘stsan, shunday emasmi?" } },
+        ],
+      },
+      {
+        t: "write", min: 60,
+        prompt: {
+          en: "Write about your English journey (60–90 words). Say what you used to find difficult, what you have learned this year, what you are going to do next, and one condition (If I…, I'll…). Try to use at least five A2 grammar points.",
+          ru: "Напишите о своём пути в английском (60–90 слов). Расскажите, что раньше было трудным, чему вы научились в этом году, что собираетесь делать дальше, и добавьте одно условие (If I…, I'll…). Постарайтесь использовать минимум пять тем грамматики A2.",
+          uz: "Ingliz tilidagi yo‘lingiz haqida yozing (60–90 so‘z). Ilgari nima qiyin bo‘lganini, bu yil nimalarni o‘rganganingizni, keyin nima qilmoqchi ekaningizni yozing va bitta shart qo‘shing (If I…, I'll…). Kamida beshta A2 grammatika mavzusini ishlatishga harakat qiling.",
+        },
+        tips: [
+          { en: "used to for the past, have learned for this year, going to for plans.", ru: "used to — о прошлом, have learned — об этом годе, going to — о планах.", uz: "O‘tmish uchun used to, bu yil uchun have learned, rejalar uchun going to." },
+          { en: "Add a comparison: English is easier for me now than…", ru: "Добавьте сравнение: English is easier for me now than…", uz: "Qiyoslash qo‘shing: English is easier for me now than…" },
+          { en: "Check: no will after if; enjoy + -ing.", ru: "Проверьте: после if нет will; enjoy + -ing.", uz: "Tekshiring: if dan keyin will yo‘q; enjoy + -ing." },
+        ],
+        model: "When I started learning English, I used to be very shy, and I didn't understand people who spoke fast. This year I have learned a lot. I can tell stories about the past, and I have read my first English book. Now listening is easier for me than before, and I really enjoy watching films in English. Next year I'm going to start B1. If I practise every day, I'll be ready for my exam in June.",
+        modelTr: {
+          ru: "Когда я начал учить английский, я очень стеснялся и не понимал людей, которые говорили быстро. В этом году я многому научился. Я умею рассказывать истории о прошлом и прочитал свою первую книгу на английском. Теперь слушать мне легче, чем раньше, и я очень люблю смотреть фильмы на английском. В следующем году я собираюсь начать B1. Если я буду заниматься каждый день, то буду готов к экзамену в июне.",
+          uz: "Ingliz tilini o‘rganishni boshlaganimda juda uyatchan edim va tez gapiradigan odamlarni tushunmasdim. Bu yil ko‘p narsa o‘rgandim. O‘tmish haqida hikoya qila olaman va birinchi inglizcha kitobimni o‘qidim. Endi tinglash men uchun avvalgidan osonroq va inglizcha film ko‘rishni juda yaxshi ko‘raman. Kelasi yil B1 ni boshlamoqchiman. Har kuni mashq qilsam, iyundagi imtihonga tayyor bo‘laman.",
+        },
+      },
+    ],
+    quiz: [
+      {
+        id: "a2-review-q1", kind: "mc", instr: CHOOSE,
+        prompt: "While I ___ dinner, I burnt my finger.",
+        options: ["was cooking", "cooked", "am cooking"], answer: 0,
+        hint: { en: "while + background action.", ru: "while + фоновое действие.", uz: "while + fon harakati." },
+        why: { en: "While I was cooking dinner, I burnt my finger.", ru: "While + Past Continuous: While I was cooking…", uz: "While + Past Continuous: While I was cooking…" },
+      },
+      {
+        id: "a2-review-q2", kind: "mc", instr: CHOOSE,
+        prompt: "There are only ___ apples in the bowl: three, I think.",
+        options: ["a few", "a little", "much"], answer: 0,
+        wrong: {
+          1: { en: "a little is for uncountable nouns (a little milk).", ru: "a little — для неисчисляемых (a little milk).", uz: "a little — sanalmaydigan otlar uchun (a little milk)." },
+          2: { en: "much is for uncountable nouns.", ru: "much — для неисчисляемых.", uz: "much — sanalmaydigan otlar uchun." },
+        },
+        hint: { en: "apples is a plural countable noun.", ru: "apples — исчисляемое во множественном числе.", uz: "apples — ko‘plikdagi sanaladigan ot." },
+        why: { en: "a few + plural noun: a few apples.", ru: "a few + множественное число: a few apples.", uz: "a few + ko‘plik: a few apples." },
+      },
+      {
+        id: "a2-review-q3", kind: "mc", instr: CHOOSE,
+        prompt: "My brother is ___ than me.",
+        options: ["taller", "more tall", "tallest"], answer: 0,
+        hint: { en: "Short adjective + than.", ru: "Короткое прилагательное + than.", uz: "Qisqa sifat + than." },
+        why: { en: "tall → taller than.", ru: "tall → taller than.", uz: "tall → taller than." },
+      },
+      {
+        id: "a2-review-q4", kind: "fill", instr: ONE_WORD,
+        prompt: "He can swim, ___ he?",
+        answer: ["can't", "cannot"],
+        tr: { ru: "Он ведь умеет плавать?", uz: "U suza oladi, to‘g‘rimi?" },
+        hint: { en: "Positive sentence with can → negative tag.", ru: "Утверждение с can → отрицательный хвостик.", uz: "can bilan tasdiq gap → inkor qo‘shimcha." },
+        why: { en: "He can… → can't he?", ru: "He can… → can't he?", uz: "He can… → can't he?" },
+      },
+      {
+        id: "a2-review-q5", kind: "fix", instr: FIX,
+        sentence: "My sister have to work on Saturdays.", at: 2, answer: ["has"],
+        hint: { en: "My sister = she.", ru: "My sister = she.", uz: "My sister = she." },
+        why: { en: "she → has to: My sister has to work on Saturdays.", ru: "she → has to: My sister has to work on Saturdays.", uz: "she → has to: My sister has to work on Saturdays." },
+      },
+    ],
+  },
 ];
