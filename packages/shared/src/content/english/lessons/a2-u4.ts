@@ -575,7 +575,7 @@ export const LESSONS: ELesson[] = [
         t: "ex", ex: {
           id: "a2-pp-just-e6", kind: "fill", instr: FILL_VERB,
           prompt: "I ___ (just / send) you the photos.",
-          answer: ["have just sent", "'ve just sent", "ve just sent"],
+          answer: ["have just sent", "'ve just sent"],
           tr: { ru: "Я только что отправил тебе фотографии.", uz: "Senga suratlarni hozirgina yubordim." },
           hint: { en: "have + just + V3. send → sent → sent.", ru: "have + just + V3. send → sent → sent.", uz: "have + just + V3. send → sent → sent." },
           why: { en: "I have just sent you the photos. — just between have and sent.", ru: "I have just sent you the photos. — just между have и sent.", uz: "I have just sent you the photos. — just have va sent orasida." },
