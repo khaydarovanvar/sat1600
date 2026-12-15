@@ -1185,5 +1185,372 @@ export const LESSONS: ELesson[] = [
       },
     ],
   },
+  {
+    id: "a2-blog-read", level: "a2", unit: "a2-u16", title: "Reading: a blog",
+    mins: 20, skills: ["reading", "vocabulary", "writing"],
+    goal: {
+      en: "You will be able to read a travel blog post of about 250 words, find the main idea and the details, guess new words from context and see how linkers (and, but, so, because, also) connect the ideas.",
+      ru: "Вы научитесь читать пост из блога о путешествии (около 250 слов), находить главную мысль и детали, угадывать новые слова по контексту и видеть, как связки (and, but, so, because, also) соединяют мысли.",
+      uz: "Siz sayohat haqidagi taxminan 250 so‘zli blog postini o‘qiy olasiz, asosiy fikr va tafsilotlarni topa olasiz, yangi so‘zlar ma’nosini kontekstdan taxmin qila olasiz va bog‘lovchilar (and, but, so, because, also) fikrlarni qanday bog‘lashini ko‘ra olasiz.",
+    },
+    blocks: [
+      {
+        t: "explain",
+        head: { en: "How to read a blog post", ru: "Как читать пост в блоге", uz: "Blog postini qanday o‘qish kerak" },
+        body: {
+          en: "A blog is a website where a person writes about their life, travels or hobbies. Each text is called a post. Blog posts are informal: the writer uses I, talks to the reader (Hi everyone!) and often asks readers to leave a comment. Read in two steps. First, skim: read the title and the first and last lines quickly to get the main idea. Then read the questions and scan: look quickly through the text for the details you need: names, numbers, days, places. When you meet a new word, don't stop: look at the words around it and guess.",
+          ru: "Блог — это сайт, где человек пишет о своей жизни, путешествиях или хобби. Каждый текст называется post (пост, запись). Посты пишутся неформально: автор говорит «я», обращается к читателю (Hi everyone! — Всем привет!) и часто просит оставить комментарий. Читайте в два шага. Сначала просмотрите текст (skim): быстро прочитайте заголовок, первые и последние строки, чтобы понять главную мысль. Затем прочитайте вопросы и ищите (scan): быстро пробегайте текст глазами в поисках нужных деталей — имён, чисел, дней, мест. Встретив новое слово, не останавливайтесь: посмотрите на соседние слова и догадайтесь о значении.",
+          uz: "Blog — inson o‘z hayoti, sayohatlari yoki qiziqishlari haqida yozadigan veb-sayt. Har bir matn post deb ataladi. Blog postlari norasmiy bo‘ladi: muallif “men” deb yozadi, o‘quvchiga murojaat qiladi (Hi everyone! — Hammaga salom!) va ko‘pincha izoh qoldirishni so‘raydi. Ikki bosqichda o‘qing. Avval ko‘z yugurtiring (skim): asosiy fikrni tushunish uchun sarlavhani, birinchi va oxirgi qatorlarni tez o‘qing. Keyin savollarni o‘qing va qidiring (scan): kerakli tafsilotlarni — ismlar, raqamlar, kunlar, joylarni — matndan tez toping. Yangi so‘z uchrasa, to‘xtamang: atrofidagi so‘zlarga qarab ma’nosini taxmin qiling.",
+        },
+        rules: [
+          { en: "Step 1 — skim: title + first and last lines → the main idea.", ru: "Шаг 1 — skim: заголовок + первые и последние строки → главная мысль.", uz: "1-qadam — skim: sarlavha + birinchi va oxirgi qatorlar → asosiy fikr." },
+          { en: "Step 2 — scan: read the question, then find names, numbers and places.", ru: "Шаг 2 — scan: прочитайте вопрос, затем найдите имена, числа и места.", uz: "2-qadam — scan: savolni o‘qing, keyin ismlar, raqamlar va joylarni toping." },
+          { en: "New word? Look at the words around it and guess. Don't stop reading.", ru: "Новое слово? Посмотрите на соседние слова и догадайтесь. Не прерывайте чтение.", uz: "Yangi so‘zmi? Atrofidagi so‘zlarga qarang va taxmin qiling. O‘qishni to‘xtatmang." },
+        ],
+      },
+      {
+        t: "explain",
+        head: { en: "Linkers: how the ideas connect", ru: "Связки: как соединяются мысли", uz: "Bog‘lovchilar: fikrlar qanday bog‘lanadi" },
+        body: {
+          en: "Small words called linkers show how ideas connect, and they help you understand the text. And adds information. But shows a contrast (something different or surprising). So shows a result. Because gives a reason. Also adds one more thing and goes before the main verb. Time phrases like On the first day, In the evening and After that show the order of events. Relative clauses (a guesthouse that is close to the Registan, the bazaar where you can buy bread) add extra information about a noun.",
+          ru: "Небольшие слова-связки показывают, как соединяются мысли, и помогают понять текст. And добавляет информацию. But показывает противопоставление (что-то другое или неожиданное). So показывает результат («поэтому»). Because называет причину («потому что»). Also добавляет ещё что-то («также») и стоит перед основным глаголом. Выражения времени — On the first day, In the evening, After that — показывают порядок событий. Определительные придаточные (a guesthouse that is close to the Registan, the bazaar where you can buy bread) добавляют информацию о существительном.",
+          uz: "Bog‘lovchi deb ataladigan kichik so‘zlar fikrlar qanday bog‘lanishini ko‘rsatadi va matnni tushunishga yordam beradi. And ma’lumot qo‘shadi. But qarama-qarshilikni (boshqacha yoki kutilmagan narsani) bildiradi. So natijani bildiradi (“shuning uchun”). Because sababni bildiradi (“chunki”). Also yana bir narsani qo‘shadi (“ham”) va asosiy fe’ldan oldin keladi. On the first day, In the evening, After that kabi vaqt iboralari voqealar tartibini ko‘rsatadi. Nisbiy ergash gaplar (a guesthouse that is close to the Registan, the bazaar where you can buy bread) ot haqida qo‘shimcha ma’lumot beradi.",
+        },
+        rules: [
+          { en: "and = plus · but = contrast · so = result · because = reason · also = one more thing.", ru: "and = плюс · but = противопоставление · so = результат · because = причина · also = ещё одно.", uz: "and = qo‘shimcha · but = qarama-qarshilik · so = natija · because = sabab · also = yana bir narsa." },
+          { en: "It was hot, so we stayed inside. ↔ We stayed inside because it was hot.", ru: "It was hot, so we stayed inside. (Было жарко, поэтому…) ↔ We stayed inside because it was hot. (…потому что было жарко.)", uz: "It was hot, so we stayed inside. (Issiq edi, shuning uchun…) ↔ We stayed inside because it was hot. (…chunki issiq edi.)" },
+          { en: "also goes before the main verb: I also bought a scarf. (NOT I bought also)", ru: "also стоит перед основным глаголом: I also bought a scarf. (НЕ I bought also)", uz: "also asosiy fe’ldan oldin keladi: I also bought a scarf. (I bought also — XATO)" },
+        ],
+        pattern: "reason → because · result → so · contrast → but · add → and / also",
+      },
+      {
+        t: "examples",
+        items: [
+          { en: "The journey was only two hours, so I arrived early.", tr: { ru: "Дорога заняла всего два часа, поэтому я приехала рано.", uz: "Yo‘l atigi ikki soat davom etdi, shuning uchun erta yetib keldim." }, hl: "so" },
+          { en: "It was very crowded, but people were friendly.", tr: { ru: "Там было очень многолюдно, но люди были дружелюбными.", uz: "U yer juda gavjum edi, lekin odamlar do‘stona edi." }, hl: "but" },
+          { en: "I got up early because I wanted to see the sunrise.", tr: { ru: "Я встала рано, потому что хотела увидеть рассвет.", uz: "Men erta turdim, chunki quyosh chiqishini ko‘rmoqchi edim." }, hl: "because" },
+          {
+            en: "I also bought a beautiful scarf for my mum.", tr: { ru: "Ещё я купила красивый шарф для мамы.", uz: "Oyim uchun chiroyli sharf ham sotib oldim." }, hl: "also",
+            note: { en: "also goes before the main verb (bought).", ru: "also стоит перед основным глаголом (bought).", uz: "also asosiy fe’ldan (bought) oldin keladi." },
+          },
+          { en: "I stayed in a small guesthouse that is very close to the Registan.", tr: { ru: "Я остановилась в маленьком гостевом доме, который находится совсем рядом с Регистаном.", uz: "Registonga juda yaqin bo‘lgan kichik mehmon uyida to‘xtadim." }, hl: "that is very close to the Registan" },
+          { en: "It's a huge square with three old buildings which are covered in blue tiles.", tr: { ru: "Это огромная площадь с тремя старинными зданиями, покрытыми голубой плиткой.", uz: "Bu ko‘k koshinlar bilan qoplangan uchta qadimiy binosi bor ulkan maydon." }, hl: "which are covered in blue tiles" },
+          { en: "I went to the bazaar, where you can buy dried fruit and nuts.", tr: { ru: "Я пошла на базар, где можно купить сухофрукты и орехи.", uz: "Quritilgan meva va yong‘oq sotib olish mumkin bo‘lgan bozorga bordim." }, hl: "where you can buy" },
+          { en: "On the first day I visited the Registan.", tr: { ru: "В первый день я посетила Регистан.", uz: "Birinchi kuni Registonni ziyorat qildim." }, hl: "On the first day" },
+          {
+            en: "I walked so much that my feet hurt!", tr: { ru: "Я столько ходила, что у меня болели ноги!", uz: "Shunchalik ko‘p yurdimki, oyoqlarim og‘rib qoldi!" }, hl: "so much that",
+            note: { en: "so much that… = a very big amount, with this result.", ru: "so much that… = так много, что… (с таким результатом).", uz: "so much that… = shunchalik ko‘p…ki (natija bilan)." },
+          },
+          { en: "Leave a comment and tell me about your favourite city!", tr: { ru: "Оставьте комментарий и расскажите мне о своём любимом городе!", uz: "Izoh qoldiring va menga sevimli shahringiz haqida aytib bering!" }, hl: "Leave a comment" },
+        ],
+      },
+      {
+        t: "vocab",
+        words: [
+          { w: "blog", ipa: "/blɒɡ/", pos: "noun", def: { en: "a website where someone writes about their life or interests", ru: "сайт, где человек пишет о своей жизни или интересах", uz: "kimdir o‘z hayoti yoki qiziqishlari haqida yozadigan sayt" }, tr: { ru: "блог", uz: "blog" }, ex: "My sister writes a blog about cooking.", exTr: { ru: "Моя сестра ведёт блог о кулинарии.", uz: "Opam pazandachilik haqida blog yuritadi." } },
+          { w: "post", ipa: "/pəʊst/", pos: "noun", def: { en: "one text or message on a blog or social media", ru: "одна запись в блоге или соцсети", uz: "blog yoki ijtimoiy tarmoqdagi bitta yozuv" }, tr: { ru: "пост, запись", uz: "post, yozuv" }, ex: "Her last post was about Bukhara.", exTr: { ru: "Её последний пост был о Бухаре.", uz: "Uning oxirgi posti Buxoro haqida edi." } },
+          { w: "comment", ipa: "/ˈkɒm.ent/", pos: "noun", def: { en: "something you write to give your opinion", ru: "то, что вы пишете, чтобы высказать мнение", uz: "fikr bildirish uchun yozadigan narsangiz" }, tr: { ru: "комментарий", uz: "izoh" }, ex: "Thank you for your nice comment!", exTr: { ru: "Спасибо за приятный комментарий!", uz: "Yoqimli izohingiz uchun rahmat!" } },
+          { w: "journey", ipa: "/ˈdʒɜː.ni/", pos: "noun", def: { en: "travelling from one place to another", ru: "поездка из одного места в другое", uz: "bir joydan boshqasiga borish" }, tr: { ru: "поездка, путь", uz: "yo‘l, safar" }, ex: "The journey to Moscow takes four hours by plane.", exTr: { ru: "Перелёт до Москвы занимает четыре часа.", uz: "Moskvaga samolyotda borish to‘rt soat davom etadi." } },
+          { w: "guesthouse", ipa: "/ˈɡest.haʊs/", pos: "noun", def: { en: "a small hotel, often in a family home", ru: "маленькая гостиница, часто в семейном доме", uz: "kichik mehmonxona, ko‘pincha oilaviy uyda" }, tr: { ru: "гостевой дом", uz: "mehmon uyi" }, ex: "We stayed in a guesthouse in the old town.", exTr: { ru: "Мы жили в гостевом доме в старом городе.", uz: "Biz eski shahardagi mehmon uyida turdik." } },
+          { w: "owner", ipa: "/ˈəʊ.nə/", pos: "noun", def: { en: "the person who something belongs to", ru: "человек, которому что-то принадлежит", uz: "biror narsa tegishli bo‘lgan odam" }, tr: { ru: "владелец, хозяин", uz: "egasi" }, ex: "The owner of the café is my uncle.", exTr: { ru: "Хозяин кафе — мой дядя.", uz: "Kafe egasi — amakim." } },
+          { w: "square", ipa: "/skweə/", pos: "noun", def: { en: "an open space in a town with buildings around it", ru: "открытое место в городе, окружённое зданиями", uz: "shahardagi atrofi binolar bilan o‘ralgan ochiq joy" }, tr: { ru: "площадь", uz: "maydon" }, ex: "There is a big fountain in the main square.", exTr: { ru: "На главной площади большой фонтан.", uz: "Bosh maydonda katta favvora bor." } },
+          { w: "tile", ipa: "/taɪl/", pos: "noun", def: { en: "a thin flat square used to cover walls or floors", ru: "тонкая плоская пластинка для стен или пола", uz: "devor yoki polni qoplash uchun yupqa tekis plitka" }, tr: { ru: "плитка, изразец", uz: "koshin, plitka" }, ex: "The walls of the mosque have beautiful blue tiles.", exTr: { ru: "На стенах мечети красивая голубая плитка.", uz: "Masjid devorlarida chiroyli ko‘k koshinlar bor." } },
+          { w: "magical", ipa: "/ˈmædʒ.ɪ.kəl/", pos: "adjective", def: { en: "very beautiful and special, like magic", ru: "очень красивый и особенный, как волшебство", uz: "juda go‘zal va o‘ziga xos, xuddi sehrdek" }, tr: { ru: "волшебный", uz: "sehrli" }, ex: "The city looks magical at night.", exTr: { ru: "Ночью город выглядит волшебно.", uz: "Kechasi shahar sehrli ko‘rinadi." } },
+          { w: "crowded", ipa: "/ˈkraʊ.dɪd/", pos: "adjective", def: { en: "full of people", ru: "полный людей", uz: "odamlar bilan to‘la" }, tr: { ru: "многолюдный", uz: "gavjum" }, ex: "The metro is very crowded at eight in the morning.", exTr: { ru: "В восемь утра в метро очень много людей.", uz: "Ertalab soat sakkizda metro juda gavjum bo‘ladi." } },
+          { w: "sunrise", ipa: "/ˈsʌn.raɪz/", pos: "noun", def: { en: "the time in the morning when the sun comes up", ru: "время утром, когда встаёт солнце", uz: "ertalab quyosh chiqadigan vaqt" }, tr: { ru: "рассвет", uz: "quyosh chiqishi, tong" }, ex: "We climbed the hill to watch the sunrise.", exTr: { ru: "Мы поднялись на холм, чтобы посмотреть рассвет.", uz: "Quyosh chiqishini tomosha qilish uchun tepalikka chiqdik." } },
+          { w: "scarf", ipa: "/skɑːf/", pos: "noun", def: { en: "a long piece of cloth you wear around your neck or head", ru: "длинный кусок ткани, который носят на шее или голове", uz: "bo‘yin yoki boshga o‘raladigan uzun mato" }, tr: { ru: "шарф, платок", uz: "sharf, ro‘mol" }, ex: "This silk scarf is from Margilan.", exTr: { ru: "Этот шёлковый платок из Маргилана.", uz: "Bu ipak ro‘mol Marg‘ilondan." } },
+          { w: "comfortable", ipa: "/ˈkʌmf.tə.bəl/", pos: "adjective", def: { en: "nice to wear or use; it doesn't hurt", ru: "удобный, приятный в носке или использовании", uz: "kiyish yoki ishlatish yoqimli; og‘ritmaydi" }, tr: { ru: "удобный", uz: "qulay" }, ex: "Wear comfortable shoes for the walking tour.", exTr: { ru: "Наденьте удобную обувь для пешей экскурсии.", uz: "Piyoda sayohat uchun qulay poyabzal kiying." } },
+        ],
+      },
+      {
+        t: "reading",
+        title: "Olga's travel notes: Three days in Samarkand",
+        text: "Hi everyone! This is Olga, and today I want to tell you about my trip to Samarkand, a city which I always wanted to visit.\n\nI took the fast train from Tashkent. The journey was only about two hours, so I arrived early in the morning. I stayed in a small guesthouse that is very close to the Registan. The owner, a kind woman who speaks Russian and a little English, made me breakfast every day: fresh bread, eggs, fruit and green tea.\n\nOn the first day I visited the Registan. It is a huge square with three old buildings which are covered in blue tiles. I took about two hundred photos! In the evening there was a light show, and the square looked magical.\n\nOn the second day I went to the Siyob Bazaar, where you can buy dried fruit, nuts and the famous Samarkand bread. It was very crowded, but people were friendly and helped me patiently. I also bought a beautiful scarf for my mum.\n\nOn my last day I got up early because I wanted to see the sunrise at Shah-i-Zinda. There were almost no tourists, so it was very quiet.\n\nWas the trip perfect? Not completely. It was very hot in the afternoons, and I walked so much that my feet hurt! But I loved every minute. If you go to Samarkand, wear comfortable shoes and try the bread.\n\nLeave a comment and tell me about your favourite city!",
+        tr: {
+          ru: "Всем привет! Это Ольга, и сегодня я хочу рассказать вам о своей поездке в Самарканд — город, в котором я всегда мечтала побывать.\n\nЯ поехала на скоростном поезде из Ташкента. Дорога заняла всего около двух часов, поэтому я приехала рано утром. Я остановилась в маленьком гостевом доме, который находится совсем рядом с Регистаном. Хозяйка — добрая женщина, которая говорит по-русски и немного по-английски, — каждый день готовила мне завтрак: свежий хлеб, яйца, фрукты и зелёный чай.\n\nВ первый день я посетила Регистан. Это огромная площадь с тремя старинными зданиями, покрытыми голубой плиткой. Я сделала около двухсот фотографий! Вечером было световое шоу, и площадь выглядела волшебно.\n\nВо второй день я пошла на Сиабский базар, где можно купить сухофрукты, орехи и знаменитый самаркандский хлеб. Там было очень многолюдно, но люди были дружелюбными и терпеливо мне помогали. Ещё я купила красивый платок для мамы.\n\nВ последний день я встала рано, потому что хотела увидеть рассвет у Шахи-Зинды. Туристов почти не было, поэтому было очень тихо.\n\nБыла ли поездка идеальной? Не совсем. После обеда было очень жарко, и я столько ходила, что у меня болели ноги! Но я наслаждалась каждой минутой. Если поедете в Самарканд, надевайте удобную обувь и обязательно попробуйте хлеб.\n\nОставьте комментарий и расскажите мне о своём любимом городе!",
+          uz: "Hammaga salom! Bu Olga, bugun sizlarga doim borishni orzu qilgan shahrim — Samarqandga qilgan sayohatim haqida aytib bermoqchiman.\n\nToshkentdan tezyurar poyezdda jo‘nadim. Yo‘l atigi ikki soatcha davom etdi, shuning uchun erta tongda yetib keldim. Registonga juda yaqin joylashgan kichik mehmon uyida to‘xtadim. Uy egasi — ruscha va biroz inglizcha gapiradigan mehribon ayol — har kuni menga nonushta tayyorladi: yangi non, tuxum, meva va ko‘k choy.\n\nBirinchi kuni Registonga bordim. Bu ko‘k koshinlar bilan qoplangan uchta qadimiy binosi bor ulkan maydon. Ikki yuzga yaqin surat oldim! Kechqurun yorug‘lik shousi bo‘ldi va maydon sehrli ko‘rinardi.\n\nIkkinchi kuni Siyob bozoriga bordim. U yerda quritilgan meva, yong‘oq va mashhur Samarqand nonini sotib olish mumkin. Bozor juda gavjum edi, lekin odamlar do‘stona edi va menga sabr bilan yordam berishdi. Oyim uchun chiroyli ro‘mol ham sotib oldim.\n\nOxirgi kuni erta turdim, chunki Shohi Zindada quyosh chiqishini ko‘rmoqchi edim. Sayyohlar deyarli yo‘q edi, shuning uchun juda sokin edi.\n\nSayohat mukammal bo‘ldimi? Unchalik emas. Tushdan keyin havo juda issiq edi va shunchalik ko‘p yurdimki, oyoqlarim og‘rib qoldi! Lekin har bir daqiqasidan zavq oldim. Agar Samarqandga borsangiz, qulay poyabzal kiying va nonni albatta tatib ko‘ring.\n\nIzoh qoldiring va menga sevimli shahringiz haqida aytib bering!",
+        },
+        note: {
+          en: "Skim first: read the title, the first line and the last two paragraphs. What is the post about? Was the trip good? Then do the questions.",
+          ru: "Сначала просмотрите текст: заголовок, первую строку и два последних абзаца. О чём пост? Поездка была удачной? Затем выполните задания.",
+          uz: "Avval ko‘z yugurtiring: sarlavha, birinchi qator va oxirgi ikki xatboshini o‘qing. Post nima haqida? Sayohat yaxshi o‘tdimi? Keyin topshiriqlarni bajaring.",
+        },
+      },
+      {
+        t: "mistakes",
+        items: [
+          {
+            wrong: "I stayed at home. Because it was raining.", right: "I stayed at home because it was raining.",
+            why: { en: "A because-part is not a full sentence. Join it to the main sentence.", ru: "Часть с because — не самостоятельное предложение. Соедините её с главным.", uz: "because li qism to‘liq gap emas. Uni asosiy gapga qo‘shing." },
+          },
+          {
+            wrong: "Although it was crowded, but people were friendly.", right: "It was crowded, but people were friendly.",
+            why: { en: "Use only one linker for a contrast. In Russian хотя… но is normal, in English it is a mistake.", ru: "Для противопоставления нужна одна связка. По-русски «хотя…, но» нормально, а по-английски although + but — ошибка.", uz: "Qarama-qarshilik uchun bitta bog‘lovchi yetarli. Ingliz tilida although va but birga ishlatilmaydi." },
+          },
+          {
+            wrong: "I bought also a scarf.", right: "I also bought a scarf.",
+            why: { en: "also goes before the main verb, not after it.", ru: "also стоит перед основным глаголом, а не после.", uz: "also asosiy fe’ldan keyin emas, oldin keladi." },
+          },
+          {
+            wrong: "It was very hot, because we stayed inside.", right: "It was very hot, so we stayed inside.",
+            why: { en: "Staying inside is the RESULT of the heat, so use so. because introduces a reason.", ru: "«Остались дома» — это РЕЗУЛЬТАТ жары, поэтому нужно so. because вводит причину.", uz: "Uyda qolish — issiqning NATIJASI, shuning uchun so kerak. because sababni bildiradi." },
+          },
+          {
+            wrong: "I visited the Registan, what is a big square.", right: "I visited the Registan, which is a big square.",
+            why: { en: "To add information about a thing, use which, never what.", ru: "Чтобы добавить информацию о предмете, используйте which, а не what.", uz: "Narsa haqida ma’lumot qo‘shish uchun what emas, which ishlatiladi." },
+          },
+        ],
+      },
+      {
+        t: "ex", ex: {
+          id: "a2-blog-read-e1", kind: "mc",
+          instr: { en: "Skim the post. Choose the main idea.", ru: "Просмотрите пост. Выберите главную мысль.", uz: "Postga ko‘z yugurting. Asosiy fikrni tanlang." },
+          prompt: "What is the blog post mainly about?",
+          options: ["A short trip to Samarkand", "Olga's life in Tashkent", "How to make Samarkand bread"], answer: 0,
+          wrong: {
+            1: { en: "She only took the train from Tashkent.", ru: "Из Ташкента она только уехала на поезде.", uz: "U Toshkentdan faqat poyezdda jo‘nab ketgan." },
+            2: { en: "She only says “try the bread” at the end.", ru: "Про хлеб она говорит только в конце: «try the bread».", uz: "Non haqida faqat oxirida aytadi: “try the bread”." },
+          },
+          hint: { en: "Read the first line again.", ru: "Перечитайте первую строку.", uz: "Birinchi qatorni qayta o‘qing." },
+          why: { en: "“Today I want to tell you about my trip to Samarkand.”", ru: "«Today I want to tell you about my trip to Samarkand» — пост о поездке в Самарканд.", uz: "“Today I want to tell you about my trip to Samarkand” — post Samarqandga sayohat haqida." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a2-blog-read-e2", kind: "mc",
+          instr: { en: "Read the post and choose the correct answer.", ru: "Прочитайте пост и выберите правильный ответ.", uz: "Postni o‘qing va to‘g‘ri javobni tanlang." },
+          prompt: "How did Olga travel from Tashkent to Samarkand?",
+          options: ["By fast train", "By plane", "By bus"], answer: 0,
+          hint: { en: "Look at paragraph 2.", ru: "Смотрите второй абзац.", uz: "Ikkinchi xatboshiga qarang." },
+          why: { en: "“I took the fast train from Tashkent.”", ru: "«I took the fast train from Tashkent» — на скоростном поезде.", uz: "“I took the fast train from Tashkent” — tezyurar poyezdda." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a2-blog-read-e3", kind: "mc",
+          instr: { en: "Read the post and choose the correct answer.", ru: "Прочитайте пост и выберите правильный ответ.", uz: "Postni o‘qing va to‘g‘ri javobni tanlang." },
+          prompt: "Who made breakfast for Olga?",
+          options: ["The owner of the guesthouse", "Olga's mum", "A cook at the bazaar"], answer: 0,
+          hint: { en: "Find the word owner.", ru: "Найдите слово owner.", uz: "owner so‘zini toping." },
+          why: { en: "“The owner, a kind woman who speaks Russian…, made me breakfast every day.”", ru: "«The owner… made me breakfast every day» — хозяйка гостевого дома.", uz: "“The owner… made me breakfast every day” — mehmon uyi egasi." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a2-blog-read-e4", kind: "multi",
+          instr: { en: "Choose ALL the things Olga did.", ru: "Выберите ВСЁ, что сделала Ольга.", uz: "Olga qilgan BARCHA ishlarni tanlang." },
+          prompt: "What did Olga do in Samarkand?",
+          options: ["She took a lot of photos.", "She bought a present for her mum.", "She watched a football match.", "She saw the sunrise.", "She went to Bukhara by train."], answer: [0, 1, 3],
+          hint: { en: "Scan each paragraph for what she did.", ru: "Просмотрите каждый абзац: что она делала?", uz: "Har bir xatboshidan u nima qilganini qidiring." },
+          why: {
+            en: "She took about 200 photos, bought a scarf for her mum and saw the sunrise at Shah-i-Zinda. Football and Bukhara are not in the text.",
+            ru: "Она сделала около 200 фото, купила маме платок и увидела рассвет у Шахи-Зинды. Про футбол и Бухару в тексте ничего нет.",
+            uz: "U 200 ga yaqin surat oldi, oyisiga ro‘mol sotib oldi va Shohi Zindada quyosh chiqishini ko‘rdi. Futbol va Buxoro matnda yo‘q.",
+          },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a2-blog-read-e5", kind: "mc",
+          instr: { en: "Read the post and choose the correct answer.", ru: "Прочитайте пост и выберите правильный ответ.", uz: "Postni o‘qing va to‘g‘ri javobni tanlang." },
+          prompt: "Why did Olga get up early on her last day?",
+          options: ["Because she wanted to see the sunrise", "Because her train left early", "Because the guesthouse was noisy"], answer: 0,
+          hint: { en: "Find the word because in paragraph 5.", ru: "Найдите because в пятом абзаце.", uz: "Beshinchi xatboshida because ni toping." },
+          why: { en: "“I got up early because I wanted to see the sunrise.” because gives the reason.", ru: "«I got up early because I wanted to see the sunrise» — because называет причину.", uz: "“I got up early because I wanted to see the sunrise” — because sababni bildiradi." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a2-blog-read-e6", kind: "mc",
+          instr: { en: "Read the post and choose the correct answer.", ru: "Прочитайте пост и выберите правильный ответ.", uz: "Postni o‘qing va to‘g‘ri javobni tanlang." },
+          prompt: "What were the two problems on the trip?",
+          options: ["The heat and her tired feet", "The rain and the food", "The noise and the slow train"], answer: 0,
+          hint: { en: "Look at “Not completely.”", ru: "Смотрите после «Not completely».", uz: "“Not completely” dan keyingi qismga qarang." },
+          why: { en: "“It was very hot in the afternoons, and I walked so much that my feet hurt!”", ru: "«It was very hot… and… my feet hurt» — жара и уставшие ноги.", uz: "“It was very hot… and… my feet hurt” — issiq va charchagan oyoqlar." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a2-blog-read-e7", kind: "match",
+          instr: { en: "Match the words from the post with their meanings.", ru: "Соедините слова из поста с их значениями.", uz: "Postdagi so‘zlarni ma’nolari bilan moslang." },
+          pairs: [
+            { en: "crowded", m: { en: "full of people", ru: "полный людей", uz: "odamlar bilan to‘la" } },
+            { en: "sunrise", m: { en: "when the sun comes up", ru: "когда встаёт солнце", uz: "quyosh chiqadigan payt" } },
+            { en: "owner", m: { en: "the person who a thing belongs to", ru: "человек, которому что-то принадлежит", uz: "biror narsa tegishli bo‘lgan odam" } },
+            { en: "journey", m: { en: "travelling from one place to another", ru: "поездка из одного места в другое", uz: "bir joydan boshqasiga borish" } },
+            { en: "tiles", m: { en: "thin flat squares on walls", ru: "тонкие плоские пластинки на стенах", uz: "devordagi yupqa tekis plitkalar" } },
+          ],
+          hint: { en: "Find each word in the text and look at the words around it.", ru: "Найдите каждое слово в тексте и посмотрите на соседние слова.", uz: "Har bir so‘zni matndan toping va atrofidagi so‘zlarga qarang." },
+          why: { en: "The context helps: “very crowded, but people were friendly” — so crowded is about people.", ru: "Помогает контекст: «very crowded, but people were friendly» — значит, crowded связано с людьми.", uz: "Kontekst yordam beradi: “very crowded, but people were friendly” — demak, crowded odamlar bilan bog‘liq." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a2-blog-read-e8", kind: "mc",
+          instr: { en: "Guess the meaning from the context.", ru: "Угадайте значение по контексту.", uz: "Ma’nosini kontekstdan taxmin qiling." },
+          prompt: "“In the evening there was a light show, and the square looked magical.” Magical means…",
+          options: ["very beautiful and special", "very dark and scary", "very small and quiet"], answer: 0,
+          hint: { en: "A light show is usually beautiful. Is this positive or negative?", ru: "Световое шоу обычно красивое. Это положительное или отрицательное слово?", uz: "Yorug‘lik shousi odatda chiroyli bo‘ladi. Bu ijobiy so‘zmi yoki salbiy?" },
+          why: { en: "magical = very beautiful and special, like magic.", ru: "magical = очень красивый и особенный, волшебный.", uz: "magical = juda go‘zal va o‘ziga xos, sehrli." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a2-blog-read-e9", kind: "fill",
+          instr: { en: "Write the linker: and, but, so or because.", ru: "Впишите связку: and, but, so или because.", uz: "Bog‘lovchini yozing: and, but, so yoki because." },
+          prompt: "The journey was only about two hours, ___ I arrived early in the morning.",
+          answer: ["so"],
+          tr: { ru: "Дорога заняла всего около двух часов, поэтому я приехала рано утром.", uz: "Yo‘l atigi ikki soatcha davom etdi, shuning uchun erta tongda yetib keldim." },
+          hint: { en: "Arriving early is the result.", ru: "Ранний приезд — это результат.", uz: "Erta yetib kelish — natija." },
+          why: { en: "so introduces a result: short journey → so → early arrival.", ru: "so вводит результат: короткая дорога → so → ранний приезд.", uz: "so natijani bildiradi: qisqa yo‘l → so → erta kelish." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a2-blog-read-e10", kind: "fill",
+          instr: { en: "Write the linker: and, but, so or because.", ru: "Впишите связку: and, but, so или because.", uz: "Bog‘lovchini yozing: and, but, so yoki because." },
+          prompt: "It was very crowded, ___ people were friendly and helped me.",
+          answer: ["but"],
+          tr: { ru: "Там было очень многолюдно, но люди были дружелюбными и помогали мне.", uz: "U yer juda gavjum edi, lekin odamlar do‘stona edi va menga yordam berishdi." },
+          hint: { en: "Crowded is negative, friendly is positive: a contrast.", ru: "Многолюдно — минус, дружелюбно — плюс: противопоставление.", uz: "Gavjum — salbiy, do‘stona — ijobiy: qarama-qarshilik." },
+          why: { en: "but shows a contrast between two different ideas.", ru: "but показывает противопоставление двух разных мыслей.", uz: "but ikki xil fikr orasidagi qarama-qarshilikni ko‘rsatadi." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a2-blog-read-e11", kind: "fill",
+          instr: { en: "Write one word: who, which, that or where.", ru: "Впишите одно слово: who, which, that или where.", uz: "Bitta so‘z yozing: who, which, that yoki where." },
+          prompt: "I went to the Siyob Bazaar, ___ you can buy dried fruit and nuts.",
+          answer: ["where"],
+          tr: { ru: "Я пошла на Сиабский базар, где можно купить сухофрукты и орехи.", uz: "Quritilgan meva va yong‘oq sotib olish mumkin bo‘lgan Siyob bozoriga bordim." },
+          hint: { en: "A bazaar is a place.", ru: "Базар — это место.", uz: "Bozor — joy." },
+          why: { en: "Place + where: the bazaar, where you can buy….", ru: "Место + where: the bazaar, where you can buy….", uz: "Joy + where: the bazaar, where you can buy…." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a2-blog-read-e12", kind: "fix", instr: FIX,
+          sentence: "It was very hot, because we stayed inside after lunch.", at: 4, answer: ["so"],
+          hint: { en: "Staying inside is a result, not a reason.", ru: "Остаться дома — результат, а не причина.", uz: "Ichkarida qolish — sabab emas, natija." },
+          why: { en: "Reason → because, result → so: It was very hot, so we stayed inside.", ru: "Причина → because, результат → so: It was very hot, so we stayed inside.", uz: "Sabab → because, natija → so: It was very hot, so we stayed inside." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a2-blog-read-e13", kind: "order", instr: ORDER_Q,
+          words: ["Where", "can", "you", "buy", "Samarkand", "bread?"],
+          tr: { ru: "Где можно купить самаркандский хлеб?", uz: "Samarqand nonini qayerdan sotib olish mumkin?" },
+          hint: { en: "Where + can + you + verb…?", ru: "Where + can + you + глагол…?", uz: "Where + can + you + fe’l…?" },
+          why: { en: "Where can you buy Samarkand bread? — At the Siyob Bazaar!", ru: "Where can you buy Samarkand bread? — На Сиабском базаре!", uz: "Where can you buy Samarkand bread? — Siyob bozorida!" },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a2-blog-read-e14", kind: "listen", instr: LISTEN,
+          say: "On my last day I got up early because I wanted to see the sunrise. There were almost no tourists, so it was very quiet.",
+          prompt: "Why was it quiet?",
+          options: ["There were almost no tourists.", "It was raining.", "The bazaar was closed."], answer: 0,
+          hint: { en: "Listen for so: what comes before it is the reason.", ru: "Слушайте so: то, что стоит перед ним, — причина.", uz: "so ga quloq soling: undan oldingi qism — sabab." },
+          why: { en: "“There were almost no tourists, so it was very quiet.”", ru: "«There were almost no tourists, so it was very quiet» — туристов почти не было.", uz: "“There were almost no tourists, so it was very quiet” — sayyohlar deyarli yo‘q edi." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a2-blog-read-e15", kind: "dict", instr: DICT,
+          say: "I also bought a beautiful scarf for my mum.",
+          answer: ["I also bought a beautiful scarf for my mum.", "I also bought a beautiful scarf for my mom."],
+          hint: { en: "Nine words. also comes before the verb.", ru: "Девять слов. also стоит перед глаголом.", uz: "To‘qqiz so‘z. also fe’ldan oldin keladi." },
+          why: { en: "I also bought a beautiful scarf for my mum. — also before the main verb.", ru: "I also bought a beautiful scarf for my mum. — also перед основным глаголом.", uz: "I also bought a beautiful scarf for my mum. — also asosiy fe’ldan oldin." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a2-blog-read-e16", kind: "mc",
+          instr: { en: "Read the end of the post and choose the correct answer.", ru: "Прочитайте конец поста и выберите правильный ответ.", uz: "Postning oxirini o‘qing va to‘g‘ri javobni tanlang." },
+          prompt: "What advice does Olga give to other travellers?",
+          options: ["Wear comfortable shoes and try the bread.", "Go in summer because it is cool.", "Don't visit the Registan in the evening."], answer: 0,
+          wrong: {
+            1: { en: "She says it was very hot in the afternoons.", ru: "Она пишет, что после обеда было очень жарко.", uz: "U tushdan keyin juda issiq bo‘lganini yozadi." },
+            2: { en: "She loved the evening light show.", ru: "Ей понравилось вечернее световое шоу.", uz: "Unga kechki yorug‘lik shousi yoqdi." },
+          },
+          hint: { en: "Look for the sentence with If you go to Samarkand….", ru: "Найдите предложение с If you go to Samarkand….", uz: "If you go to Samarkand… gapini toping." },
+          why: { en: "“If you go to Samarkand, wear comfortable shoes and try the bread.”", ru: "«If you go to Samarkand, wear comfortable shoes and try the bread» — удобная обувь и хлеб.", uz: "“If you go to Samarkand, wear comfortable shoes and try the bread” — qulay poyabzal va non." },
+        },
+      },
+      {
+        t: "speak", mode: "shadow",
+        prompt: {
+          en: "Listen and repeat these sentences about Olga's trip. Then tell a friend about it in your own words: start with Olga went to Samarkand by….",
+          ru: "Послушайте и повторите предложения о поездке Ольги. Затем расскажите о ней другу своими словами: начните с Olga went to Samarkand by….",
+          uz: "Olganing sayohati haqidagi gaplarni tinglang va takrorlang. Keyin do‘stingizga o‘z so‘zlaringiz bilan aytib bering: Olga went to Samarkand by… deb boshlang.",
+        },
+        lines: [
+          { voice: "f", text: "Olga went to Samarkand by fast train.", tr: { ru: "Ольга поехала в Самарканд на скоростном поезде.", uz: "Olga Samarqandga tezyurar poyezdda bordi." } },
+          { voice: "m", text: "She stayed in a guesthouse that was close to the Registan.", tr: { ru: "Она остановилась в гостевом доме, который был рядом с Регистаном.", uz: "U Registonga yaqin mehmon uyida to‘xtadi." } },
+          { voice: "f2", text: "The bazaar was crowded, but people were friendly.", tr: { ru: "На базаре было многолюдно, но люди были дружелюбными.", uz: "Bozor gavjum edi, lekin odamlar do‘stona edi." } },
+          { voice: "m2", text: "She got up early because she wanted to see the sunrise.", tr: { ru: "Она встала рано, потому что хотела увидеть рассвет.", uz: "U erta turdi, chunki quyosh chiqishini ko‘rmoqchi edi." } },
+          { voice: "f", text: "It was very hot, so her feet hurt after long walks.", tr: { ru: "Было очень жарко, поэтому после долгих прогулок у неё болели ноги.", uz: "Havo juda issiq edi, shuning uchun uzoq yurishlardan keyin oyoqlari og‘ridi." } },
+        ],
+      },
+      {
+        t: "write", min: 60,
+        prompt: {
+          en: "Write a comment under Olga's post about a city that you love. Say where it is, when you went there, what you did and one thing that was not perfect. Use and, but, so, because and also, and one relative clause (who, which, that or where).",
+          ru: "Напишите комментарий под постом Ольги о городе, который вы любите. Расскажите, где он находится, когда вы там были, что делали и что было не идеально. Используйте and, but, so, because и also, а также одно определительное придаточное (who, which, that или where).",
+          uz: "Olganing posti ostiga o‘zingiz yaxshi ko‘rgan shahar haqida izoh yozing. U qayerda joylashganini, u yerga qachon borganingizni, nima qilganingizni va nima mukammal bo‘lmaganini ayting. and, but, so, because va also hamda bitta nisbiy ergash gap (who, which, that yoki where) ishlating.",
+        },
+        tips: [
+          { en: "Start like a real comment: Great post, Olga! My favourite city is…", ru: "Начните как настоящий комментарий: Great post, Olga! My favourite city is…", uz: "Haqiqiy izohdek boshlang: Great post, Olga! My favourite city is…" },
+          { en: "because + reason, so + result: I went in May because it isn't too hot.", ru: "because + причина, so + результат: I went in May because it isn't too hot.", uz: "because + sabab, so + natija: I went in May because it isn't too hot." },
+          { en: "Put also before the main verb: We also visited….", ru: "Ставьте also перед основным глаголом: We also visited….", uz: "also ni asosiy fe’ldan oldin qo‘ying: We also visited…." },
+        ],
+        model: "Great post, Olga! My favourite city is Bukhara, which is about three hours from Samarkand by train. I went there last spring with my family because my father wanted to show us the old town. We stayed in a hotel that was next to the Lyabi-Hauz pool, so we walked everywhere. We also visited the Ark and a small shop where an old man makes knives. The weather was perfect, but the restaurants were very busy in the evening. You must go there!",
+        modelTr: {
+          ru: "Отличный пост, Ольга! Мой любимый город — Бухара, которая находится примерно в трёх часах езды на поезде от Самарканда. Я была там прошлой весной с семьёй, потому что папа хотел показать нам старый город. Мы жили в гостинице рядом с прудом Ляби-Хауз, поэтому везде ходили пешком. Ещё мы побывали в Арке и в маленькой мастерской, где пожилой мастер делает ножи. Погода была идеальной, но вечером в ресторанах было очень много людей. Обязательно туда съездите!",
+          uz: "Ajoyib post, Olga! Sevimli shahrim — Samarqanddan poyezdda uch soatcha masofadagi Buxoro. O‘tgan bahorda oilam bilan u yerga bordim, chunki dadam bizga eski shaharni ko‘rsatmoqchi edi. Labi hovuz yonidagi mehmonxonada turdik, shuning uchun hamma joyga piyoda bordik. Ark va keksa usta pichoq yasaydigan kichik do‘konga ham bordik. Ob-havo ajoyib edi, lekin kechqurun restoranlar juda gavjum edi. Albatta u yerga boring!",
+        },
+      },
+    ],
+    quiz: [
+      {
+        id: "a2-blog-read-q1", kind: "mc",
+        instr: { en: "Choose the correct answer about the post.", ru: "Выберите правильный ответ о посте.", uz: "Post haqida to‘g‘ri javobni tanlang." },
+        prompt: "Where did Olga stay in Samarkand?",
+        options: ["In a small guesthouse near the Registan", "In a big hotel near the station", "With a friend's family"], answer: 0,
+        hint: { en: "Remember paragraph 2.", ru: "Вспомните второй абзац.", uz: "Ikkinchi xatboshini eslang." },
+        why: { en: "“I stayed in a small guesthouse that is very close to the Registan.”", ru: "«I stayed in a small guesthouse that is very close to the Registan» — в маленьком гостевом доме.", uz: "“I stayed in a small guesthouse that is very close to the Registan” — kichik mehmon uyida." },
+      },
+      {
+        id: "a2-blog-read-q2", kind: "mc",
+        instr: { en: "Choose the correct answer about the post.", ru: "Выберите правильный ответ о посте.", uz: "Post haqida to‘g‘ri javobni tanlang." },
+        prompt: "Why did Olga's feet hurt?",
+        options: ["She walked a lot.", "Her shoes were too small.", "She fell at the bazaar."], answer: 0,
+        hint: { en: "“I walked so much that…”", ru: "«I walked so much that…»", uz: "“I walked so much that…”" },
+        why: { en: "“I walked so much that my feet hurt!”", ru: "«I walked so much that my feet hurt!» — она много ходила.", uz: "“I walked so much that my feet hurt!” — u ko‘p yurdi." },
+      },
+      {
+        id: "a2-blog-read-q3", kind: "fill",
+        instr: { en: "Write the linker: and, but, so or because.", ru: "Впишите связку: and, but, so или because.", uz: "Bog‘lovchini yozing: and, but, so yoki because." },
+        prompt: "There were almost no tourists, ___ it was very quiet.",
+        answer: ["so"],
+        tr: { ru: "Туристов почти не было, поэтому было очень тихо.", uz: "Sayyohlar deyarli yo‘q edi, shuning uchun juda sokin edi." },
+        hint: { en: "Quiet is the result.", ru: "Тишина — это результат.", uz: "Sokinlik — natija." },
+        why: { en: "Result → so.", ru: "Результат → so (поэтому).", uz: "Natija → so (shuning uchun)." },
+      },
+      {
+        id: "a2-blog-read-q4", kind: "fix", instr: FIX,
+        sentence: "Samarkand is a city who I always wanted to visit.", at: 4, answer: ["which", "that"],
+        hint: { en: "A city is not a person.", ru: "Город — не человек.", uz: "Shahar — odam emas." },
+        why: { en: "Things and places as nouns → which or that: a city which I always wanted to visit.", ru: "Предметы и места (как существительное) → which или that: a city which I always wanted to visit.", uz: "Narsa va joylar (ot sifatida) → which yoki that: a city which I always wanted to visit." },
+      },
+      {
+        id: "a2-blog-read-q5", kind: "order", instr: ORDER,
+        words: ["It", "was", "crowded,", "but", "people", "were", "friendly."],
+        tr: { ru: "Там было многолюдно, но люди были дружелюбными.", uz: "U yer gavjum edi, lekin odamlar do‘stona edi." },
+        hint: { en: "Negative idea + but + positive idea.", ru: "Минус + but + плюс.", uz: "Salbiy fikr + but + ijobiy fikr." },
+        why: { en: "It was crowded, but people were friendly. — but joins two contrasting ideas.", ru: "It was crowded, but people were friendly. — but соединяет две противоположные мысли.", uz: "It was crowded, but people were friendly. — but ikki qarama-qarshi fikrni bog‘laydi." },
+      },
+    ],
+  },
   /* @@NEXT@@ */
 ];
