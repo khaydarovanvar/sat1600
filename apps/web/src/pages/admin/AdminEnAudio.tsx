@@ -8,7 +8,7 @@ import { AudioLines, CircleDollarSign, FlaskConical, Mic, Play, RefreshCw } from
 import { EN_PATH, EN_SLOT, loadLesson, type ELesson } from "@sat1600/shared";
 import { useT, useTitle } from "@/lib/hooks";
 import { AdminHead, Guard, useAdmin } from "@/layouts/AdminShell";
-import { clipPlan, planCost, recordClips, type TtsItem, type TtsResult } from "@/lib/tts";
+import { clipPlan, planCost, recordClips, type TtsItem, type TtsMode, type TtsResult } from "@/lib/tts";
 import { cloudOn } from "@/lib/cloud";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -36,13 +36,15 @@ export default function AdminEnAudio() {
   const [busy, setBusy] = useState("");
   const [prog, setProg] = useState("");
   const [res, setRes] = useState<TtsResult | null>(null);
+  const [mode, setMode] = useState<TtsMode>("listen");
 
-  const pick = async (id: string) => {
+  const pick = async (id: string, m: TtsMode = mode) => {
     setSel(id); setRes(null); setPlan(null);
     const l = await loadLesson(id);
     setL(l || null);
-    if (l) setPlan(clipPlan(l));
+    if (l) setPlan(clipPlan(l, m));
   };
+  const switchMode = (m: TtsMode) => { setMode(m); void pick(sel, m); };
   useMemo(() => { void pick(sel); }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
   const run = async (items: TtsItem[], dry: boolean, label: string) => {
@@ -92,8 +94,17 @@ export default function AdminEnAudio() {
                 className="h-10 rounded-xl border border-line bg-surface px-3 text-sm font-semibold">
                 {ready.map((p) => <option key={p.id} value={p.id}>{p.level.toUpperCase()} · {p.title}</option>)}
               </select>
+              <div className="flex rounded-xl border border-line p-0.5 text-sm font-bold">
+                {(["listen", "all"] as const).map((m) => (
+                  <button key={m} type="button" onClick={() => switchMode(m)}
+                    className={m === mode ? "rounded-lg bg-green px-3 py-1.5 text-white" : "rounded-lg px-3 py-1.5 text-ink-2"}>
+                    {t(m === "listen" ? "ena_mode_listen" : "ena_mode_all")}
+                  </button>
+                ))}
+              </div>
               {cost && <Badge variant="muted">{t("ena_cost", { c: cost.clips, ch: cost.chars, cr: cost.credits })}</Badge>}
             </div>
+            <p className="text-xs text-ink-2">{t(mode === "listen" ? "ena_mode_listen_d" : "ena_mode_all_d")}</p>
             {!L && <p className="text-sm text-ink-2">…</p>}
             {L && (
               <div className="flex flex-wrap items-center gap-2">
