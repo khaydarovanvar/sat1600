@@ -22,9 +22,9 @@ export function DesmosWorkspace({ id, exprs, bounds, className, height = 360, ti
   const [list, setList] = useState(showList), [full, setFull] = useState(false);
   const listRef = useRef(list); listRef.current = list;
   const load = useCallback((c: DesmosCalculator) => {
-    calc.current = c; c.updateSettings({ expressions: listRef.current }); c.setBlank(); c.setExpressions(exprs); if (bounds) c.setMathBounds(bounds); onReady?.(c);
+    calc.current = c; c.updateSettings({ expressionsCollapsed: !listRef.current }); c.setBlank(); c.setExpressions(exprs); if (bounds) c.setMathBounds(bounds); onReady?.(c);
   }, [exprs, bounds, onReady]);
-  useEffect(() => { calc.current?.updateSettings({ expressions: list }); }, [list]);
+  useEffect(() => { calc.current?.updateSettings({ expressionsCollapsed: !list }); }, [list]);
   useEffect(() => { const c = calc.current; if (c) setTimeout(() => c.resize(), 30); }, [full]);
   useEffect(() => {
     if (!full) return;

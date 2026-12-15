@@ -70,7 +70,7 @@ export function S01() {
           <div className="flex min-w-0 flex-wrap items-center gap-4 rounded-2xl bg-mint/50 p-4">
             <Ring v={50} size={88} />
             <div className="min-w-0 flex-1">
-              <Tag tone="blue">Algebra · Systems of two linear equations</Tag>
+              <Tag tone="blue" className="whitespace-normal">Algebra · Systems of two linear equations</Tag>
               <b className="mt-1.5 block font-display text-[18px]">Solving systems by substitution and by graphing</b>
               <p className="text-[13px] text-ink-2">Section 4 of 7 · See it in Desmos · about 12 min left</p>
             </div>

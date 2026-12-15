@@ -51,13 +51,13 @@ export function A02() {
       {(["math", "rw"] as const).map((sec) => (
         <Panel key={sec} title={sec === "math" ? "Math" : "Reading and Writing"} icon={sec === "math" ? <Sigma /> : <BookOpen />}>
           <div className="grid gap-2">{DOMAINS_S.filter((d) => d.sec === sec).map((d) => { const o = open.includes(d.id); return (
-            <div key={d.id} className="rounded-2xl border border-line">
+            <div key={d.id} className="min-w-0 rounded-2xl border border-line">
               <div className="flex min-w-0 items-center gap-2 px-3 py-2.5">
                 <GripVertical className="size-4 shrink-0 cursor-grab text-ink-2" />
                 <button onClick={() => setOpen(o ? open.filter((x) => x !== d.id) : [...open, d.id])} className="flex min-w-0 flex-1 items-center gap-2 text-left" aria-expanded={o}>{o ? <ChevronDown className="size-4" /> : <ChevronRight className="size-4" />}<b className="truncate">{d.name}</b><span className="text-[12.5px] text-ink-2">{d.skills.length} skills</span></button>
                 <St s="Published" /><Button size="icon" variant="ghost" aria-label="Edit domain"><Pencil /></Button>
               </div>
-              {o && <div className="grid gap-1.5 border-t border-line p-2 pl-9">{d.skills.map((s, k) => (
+              {o && <div className="grid min-w-0 gap-1.5 border-t border-line p-2 pl-9 max-sm:pl-2">{d.skills.map((s, k) => (
                 <div key={s.id} className="flex min-w-0 items-center gap-2 rounded-xl px-2 py-1.5 hover:bg-canvas"><GripVertical className="size-4 shrink-0 text-ink-2" /><span className="w-6 text-[12px] text-ink-2">{k + 1}</span><span className="min-w-0 flex-1 truncate text-[14px]">{s.name}</span><span className="text-[12.5px] text-ink-2">{s.lessons} lessons</span><Button size="icon" variant="ghost" aria-label="Move up"><ArrowUp /></Button><Button size="icon" variant="ghost" aria-label="Move down"><ArrowDown /></Button></div>))}
                 <Button size="sm" variant="ghost" className="justify-self-start"><Plus />Add skill</Button></div>}
             </div>); })}</div>

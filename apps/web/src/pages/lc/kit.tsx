@@ -199,9 +199,9 @@ export function StateView({ kind, what }: { kind: "loading" | "empty" | "error";
 /** Pager used by step-based screens. */
 export function StepNav({ back = "Previous", next = "Next", mid }: { back?: string; next?: string; mid?: ReactNode }) {
   return (
-    <div className="flex items-center gap-3 border-t border-line pt-4">
+    <div className="flex flex-wrap items-center gap-3 border-t border-line pt-4">
       <Button variant="outline" className="rounded-full"><ArrowLeft />{back}</Button>
-      <span className="flex flex-1 justify-center">{mid}</span>
+      <span className="flex flex-1 justify-center max-sm:order-last max-sm:basis-full">{mid}</span>
       <Button className="rounded-full">{next}<ArrowRight /></Button>
     </div>
   );
