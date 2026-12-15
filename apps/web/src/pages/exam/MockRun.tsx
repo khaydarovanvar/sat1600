@@ -18,6 +18,7 @@ import { LanguageMenu, Logo } from "@/components/common";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { BankQuestion, BankText } from "@/components/BankText";
 import { MockTutor, type ChatMsg } from "@/components/MockTutor";
+import { MascotReaction } from "@/components/Mascot";
 import { DesmosCalc } from "@/components/Desmos";
 import { Grapher } from "@/components/Grapher";
 import { clock, QuestionGrid, REF } from "@/components/exam";
@@ -212,6 +213,9 @@ function Runner({ init }: { init: Stage }) {
   const panel = pref.panel && (ai || isMath);
   const tab = !ai && pref.tab === "ai" ? "calc" : !isMath && pref.tab !== "ai" ? "ai" : pref.tab;
   const c = checked[q.id];
+  // AI Companion only: correct answers in a row up to this question, for the mascot's streak.
+  let run = 0;
+  for (let k = i; k >= 0; k--) { const x = checked[ids[k]]; if (x?.correct) run++; else break; }
   const drag = (e: React.PointerEvent) => {
     const box = paneRef.current?.getBoundingClientRect(); if (!box) return;
     (e.target as HTMLElement).setPointerCapture(e.pointerId);
@@ -269,11 +273,12 @@ function Runner({ init }: { init: Stage }) {
                       <span className="text-xs text-ink-2">{t("mk_check_note")}</span>
                     </div>
                   ) : (
-                    <div className={cn("rounded-2xl border px-4 py-3", c.correct ? "border-green/40 bg-mint" : "border-err-line bg-err-bg")} role="status">
-                      <p className="flex items-center gap-2 font-bold">{c.correct ? <CheckCircle2 className="size-5 text-green-ink" /> : <XCircle className="size-5 text-err" />}{t(c.correct ? "mk_right" : "mk_wrong")}</p>
+                    <MascotReaction state={c.correct ? "correct" : "incorrect"} streak={c.correct ? run : 0}
+                      section={isMath ? "math" : "rw"} token={q.id}>
+                      <p className="flex items-center gap-1.5 text-sm font-semibold">{c.correct ? <CheckCircle2 className="size-4 text-green-ink" /> : <XCircle className="size-4 text-err" />}{t(c.correct ? "mk_right" : "mk_wrong")}</p>
                       {c.rationale ? <BankText text={c.rationale} className="mt-2 text-sm" /> : <p className="mt-1 text-sm text-ink-2">{t("mk_no_expl")}</p>}
                       <Button variant="link" className="h-auto px-0" onClick={() => setPref({ panel: true, tab: "ai" })}><Bot className="size-4" />{t("mk_ask_tutor")}</Button>
-                    </div>
+                    </MascotReaction>
                   )}
                 </div>
               )}

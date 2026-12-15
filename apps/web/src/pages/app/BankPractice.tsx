@@ -6,14 +6,14 @@ import { toast } from "sonner";
 import { ArrowLeft, ArrowRight, Bot, Calculator, CheckCircle2, Loader2, LogIn, PanelRightClose, RotateCcw, XCircle } from "lucide-react";
 import { useT, useTitle } from "@/lib/hooks";
 import { cloudOn, isSample, useCloud } from "@/lib/cloud";
-import { bankAnswer, bankErr, bankQuestion, bankReveal, bankStreak, bumpStreak, domainLabel, loadSet, type PracticeQ } from "@/lib/bank";
+import { bankAnswer, bankErr, bankQuestion, bankReveal, bankStreak, bumpStreak, domainLabel, loadSet, noteResult, tallyOf, type BankTally, type PracticeQ } from "@/lib/bank";
 import type { Ans, Checked } from "@/lib/mocks";
 import { BankQuestion, BankText } from "@/components/BankText";
 import { MockTutor, type ChatMsg } from "@/components/MockTutor";
 import { DesmosCalc } from "@/components/Desmos";
 import { Grapher } from "@/components/Grapher";
 import { Note } from "@/components/common";
-import { MascotReaction } from "@/components/Mascot";
+import { MascotReaction, SessionCelebration } from "@/components/Mascot";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -33,6 +33,7 @@ export default function BankPractice() {
   const [res, setRes] = useState<Checked | null>(null), [busy, setBusy] = useState(false);
   // Streak counts only answers checked here and now, so re-opening an old question cannot inflate it.
   const [streak, setStreak] = useState(bankStreak), [fresh, setFresh] = useState(false);
+  const [tally, setTally] = useState<BankTally | null>(null);
   const [chat, setChat] = useState<Record<string, ChatMsg[]>>({});
   const [tool, setToolS] = useState<Tool>(() => { try { const v = localStorage.getItem(TOOL_KEY); return v === "ai" || v === "calc" ? v : null; } catch { return null; } });
   const setTool = (v: Tool) => { setToolS(v); try { if (v) localStorage.setItem(TOOL_KEY, v); else localStorage.removeItem(TOOL_KEY); } catch { /* ignore */ } };
@@ -74,7 +75,7 @@ export default function BankPractice() {
     try {
       // The server is the only judge of the answer; the mascot just reacts to what it says.
       const r = await bankAnswer(q.id, ans);
-      setRes(r); setFresh(true); setStreak(bumpStreak(r.correct));
+      setRes(r); setFresh(true); setStreak(bumpStreak(r.correct)); setTally(noteResult(q.id, r.correct));
     } catch (e) { toast.error(t("qb_err_" + bankErr(e), { defaultValue: t("mk_err_error") })); }
     finally { setBusy(false); }
   };
@@ -107,6 +108,8 @@ export default function BankPractice() {
   }
   if (!q) return <>{nav2}<div className="grid place-items-center py-24"><Loader2 className="size-7 animate-spin text-ink-2" aria-label={t("loading")} /></div></>;
 
+  // When the last question of a set has just been checked, the set is finished: celebrate it.
+  const done = set && fresh && at === set.ids.length - 1 && res ? tallyOf(set.ids, tally ?? undefined) : null;
   const blank = ans == null || ans === "";
   return (
     <>
@@ -133,6 +136,7 @@ export default function BankPractice() {
                   <span className="text-xs text-ink-2">{t("qb_check_note")}</span>
                 </div>
               ) : (
+                <>
                 <MascotReaction
                   state={res.correct ? "correct" : "incorrect"} streak={fresh && res.correct ? streak : 0}
                   section={q.section} token={q.id + (fresh ? "f" : "s")} quiet={!fresh}>
@@ -148,6 +152,14 @@ export default function BankPractice() {
                     {set && at >= 0 && at < set.ids.length - 1 && <Button size="sm" className="ml-auto" onClick={() => go(at + 1)}>{t("next")}<ArrowRight /></Button>}
                   </div>
                 </MascotReaction>
+                {done && (
+                  <SessionCelebration className="mt-4" right={done.right} total={done.done}>
+                    <div className="mt-1 flex flex-wrap justify-center gap-2">
+                      <Button variant="outline" size="sm" asChild><Link to={back}>{t("qb_back")}</Link></Button>
+                    </div>
+                  </SessionCelebration>
+                )}
+                </>
               )}
             </div>
           </div>

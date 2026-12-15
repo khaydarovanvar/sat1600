@@ -6,7 +6,7 @@ import { toast } from "sonner";
 import { ArrowRight, BookOpen, Calculator, ChevronDown, ChevronLeft, ChevronRight, ImageIcon, Layers, Loader2, LogIn, RotateCcw, Search, Shuffle } from "lucide-react";
 import { useT, useTitle } from "@/lib/hooks";
 import { cloudOn, isSample, useCloud } from "@/lib/cloud";
-import { bankBrowse, bankErr, bankPick, bankTopics, domainLabel, saveSet, type BankFilter, type BankItem, type QStatus, type Sec, type Topic } from "@/lib/bank";
+import { bankBrowse, bankErr, bankPick, bankTopics, domainLabel, saveSet, type BankFilter, type BankItem, type QStatus, type Sec, type Topic, resetTally } from "@/lib/bank";
 import type { Diff } from "@/lib/mocks";
 import { EmptyState, Note, PageHeader } from "@/components/common";
 import { Button } from "@/components/ui/button";
@@ -94,6 +94,7 @@ function Bank() {
 
   const label = skill || (domain ? domainLabel(t, domain) : t(section === "math" ? "math" : "rw_long"));
   const openQ = (r: BankItem) => {
+    resetTally();                       // a new set starts its own streak and tally
     saveSet({ ids: (data?.rows ?? []).map((x) => x.id), label, back: "/question-bank?" + sp.toString() });
     nav(`/question-bank/q/${encodeURIComponent(r.id)}`);
   };
@@ -103,6 +104,7 @@ function Bank() {
     try {
       const ids = await bankPick(filter, 10);
       if (!ids.length) { toast(t("none_match")); return; }
+      resetTally();
       saveSet({ ids, label, back: "/question-bank?" + sp.toString() });
       nav(`/question-bank/q/${encodeURIComponent(ids[0])}`);
     } catch (e) { toast.error(t("qb_err_" + bankErr(e), { defaultValue: t("mk_err_error") })); } finally { setPicking(false); }
