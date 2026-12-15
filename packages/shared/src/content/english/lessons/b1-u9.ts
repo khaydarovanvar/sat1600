@@ -231,10 +231,10 @@ export const LESSONS: ELesson[] = [
       {
         t: "ex", ex: {
           id: "b1-rel-def-e8", kind: "order", instr: ORDER,
-          words: ["The", "phone", "I", "bought", "last", "week", "has", "stopped", "working."],
-          tr: { ru: "Телефон, который я купил на прошлой неделе, перестал работать.", uz: "O‘tgan hafta sotib olgan telefonim ishlamay qoldi." },
-          hint: { en: "The phone + (that) I bought last week + has stopped…", ru: "The phone + (that) I bought last week + has stopped…", uz: "The phone + (that) I bought last week + has stopped…" },
-          why: { en: "The clause I bought last week comes straight after phone. that is left out because I is the subject.", ru: "Придаточное I bought last week стоит сразу после phone. that опущено, потому что подлежащее — I.", uz: "I bought last week ergash gapi phone dan darhol keyin keladi. that tushib qolgan, chunki ega — I." },
+          words: ["The", "cake", "my", "grandmother", "made", "tasted", "amazing."],
+          tr: { ru: "Торт, который испекла моя бабушка, был потрясающим на вкус.", uz: "Buvim pishirgan tort juda mazali edi." },
+          hint: { en: "The cake + (that) my grandmother made + tasted…", ru: "The cake + (that) my grandmother made + tasted…", uz: "The cake + (that) my grandmother made + tasted…" },
+          why: { en: "The clause my grandmother made comes straight after cake. that is left out because my grandmother is the subject.", ru: "Придаточное my grandmother made стоит сразу после cake. that опущено, потому что подлежащее — my grandmother.", uz: "my grandmother made ergash gapi cake dan darhol keyin keladi. that tushib qolgan, chunki ega — my grandmother." },
         },
       },
       {
@@ -1412,10 +1412,10 @@ export const LESSONS: ELesson[] = [
       {
         t: "ex", ex: {
           id: "b1-town-write-e9", kind: "order", instr: ORDER,
-          words: ["My", "town,", "which", "is", "near", "the", "mountains,", "is", "very", "peaceful."],
-          tr: { ru: "Мой город, который находится недалеко от гор, очень спокойный.", uz: "Tog‘lar yaqinidagi shaharcham juda osuda." },
+          words: ["My", "town,", "which", "lies", "near", "the", "mountains,", "has", "a", "lot", "of", "parks."],
+          tr: { ru: "В моём городе, который находится недалеко от гор, много парков.", uz: "Tog‘lar yaqinida joylashgan shaharchamda bog‘lar ko‘p." },
           hint: { en: "Name, + which + extra fact, + main verb.", ru: "Название, + which + доп. факт, + главный глагол.", uz: "Nom, + which + qo‘shimcha fakt, + asosiy fe’l." },
-          why: { en: "The extra information (which is near the mountains) goes between commas after My town.", ru: "Дополнительная информация (which is near the mountains) стоит в запятых после My town.", uz: "Qo‘shimcha ma’lumot (which is near the mountains) My town dan keyin vergullar ichida turadi." },
+          why: { en: "The extra information (which lies near the mountains) goes between commas after My town.", ru: "Дополнительная информация (which lies near the mountains) стоит в запятых после My town.", uz: "Qo‘shimcha ma’lumot (which lies near the mountains) My town dan keyin vergullar ichida turadi." },
         },
       },
       {
@@ -1546,10 +1546,10 @@ export const LESSONS: ELesson[] = [
       },
       {
         id: "b1-town-write-q4", kind: "order", instr: ORDER,
-        words: ["It", "is", "definitely", "worth", "visiting."],
-        tr: { ru: "Его определённо стоит посетить.", uz: "Unga albatta borishga arziydi." },
-        hint: { en: "It is + adverb + worth + -ing.", ru: "It is + наречие + worth + -ing.", uz: "It is + ravish + worth + -ing." },
-        why: { en: "definitely goes after is and before worth: It is definitely worth visiting.", ru: "definitely ставится после is и перед worth: It is definitely worth visiting.", uz: "definitely is dan keyin va worth dan oldin keladi: It is definitely worth visiting." },
+        words: ["I", "definitely", "recommend", "visiting", "the", "old", "bazaar."],
+        tr: { ru: "Я определённо советую посетить старый базар.", uz: "Eski bozorga borishni albatta tavsiya qilaman." },
+        hint: { en: "I + adverb + recommend + -ing…", ru: "I + наречие + recommend + -ing…", uz: "I + ravish + recommend + -ing…" },
+        why: { en: "definitely goes before the main verb, and recommend is followed by -ing: I definitely recommend visiting…", ru: "definitely ставится перед основным глаголом, а после recommend идёт -ing: I definitely recommend visiting…", uz: "definitely asosiy fe’ldan oldin keladi, recommend dan keyin esa -ing: I definitely recommend visiting…" },
       },
       {
         id: "b1-town-write-q5", kind: "mc", instr: CHOOSE,

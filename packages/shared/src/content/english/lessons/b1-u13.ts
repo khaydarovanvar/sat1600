@@ -1483,7 +1483,7 @@ export const LESSONS: ELesson[] = [
         id: "b1-media-words-q2", kind: "fill",
         instr: { en: "Complete with one word.", ru: "Дополните одним словом.", uz: "Bitta so‘z bilan to‘ldiring." },
         prompt: "This newspaper is a ___ source: its journalists always check the facts.",
-        answer: ["reliable", "trustworthy", "good"],
+        answer: ["reliable", "trustworthy"],
         tr: { ru: "Эта газета — надёжный источник: её журналисты всегда проверяют факты.", uz: "Bu gazeta ishonchli manba: uning jurnalistlari doim faktlarni tekshiradi." },
         hint: { en: "You can trust it.", ru: "Ему можно доверять.", uz: "Unga ishonsa bo‘ladi." },
         why: { en: "reliable = you can trust it.", ru: "reliable — надёжный.", uz: "reliable — ishonchli." },
@@ -1576,9 +1576,9 @@ export const LESSONS: ELesson[] = [
       {
         t: "listen", title: "Switched On: our digital habits",
         intro: {
-          en: "Sara and Aziz present Switched On, a podcast about life online. Today their guest is Dr Dilnoza Karimova, a psychologist. Listen for numbers from her research, for opinions, and for her three tips.",
-          ru: "Сара и Азиз ведут подкаст Switched On о жизни в интернете. Сегодня у них в гостях психолог Дильноза Каримова. Слушайте числа из её исследования, мнения и три её совета.",
-          uz: "Sara va Aziz internetdagi hayot haqidagi Switched On podkastini olib borishadi. Bugun ularning mehmoni — psixolog Dilnoza Karimova. Uning tadqiqotidagi raqamlarga, fikrlarga va uchta maslahatiga quloq soling.",
+          en: "Sara and Aziz present Switched On, a podcast about life online. Today their guest is Dr Dilnoza Karimova, a psychologist. Listen for numbers from her research, for opinions, and for her three tips. (The podcast, the guest and her figures are invented for this lesson.)",
+          ru: "Сара и Азиз ведут подкаст Switched On о жизни в интернете. Сегодня у них в гостях психолог Дильноза Каримова. Слушайте числа из её исследования, мнения и три её совета. (Подкаст, гостья и её цифры придуманы для этого урока.)",
+          uz: "Sara va Aziz internetdagi hayot haqidagi Switched On podkastini olib borishadi. Bugun ularning mehmoni — psixolog Dilnoza Karimova. Uning tadqiqotidagi raqamlarga, fikrlarga va uchta maslahatiga quloq soling. (Podkast, mehmon va uning raqamlari shu dars uchun o‘ylab topilgan.)",
         },
         lines: [
           { who: "Sara", voice: "f", text: "Hello and welcome to Switched On, the podcast about life online. I'm Sara.", tr: { ru: "Здравствуйте и добро пожаловать в Switched On — подкаст о жизни в интернете. Я Сара.", uz: "Salom, internetdagi hayot haqidagi Switched On podkastiga xush kelibsiz. Men Saraman." } },
