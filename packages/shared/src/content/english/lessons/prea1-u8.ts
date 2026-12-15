@@ -522,9 +522,8 @@ export const LESSONS: ELesson[] = [
           say: "Excuse me, how much is this water? — It's four thousand sum.",
           prompt: "How much is the water?",
           options: ["4,000 sum", "6,000 sum", "14,000 sum"], answer: 0,
-          wrong: { 2: { en: "fourteen = 14. You hear four.", ru: "fourteen — это 14. А звучит four.", uz: "fourteen — bu 14. Eshitilgani esa four." } },
           hint: { en: "Listen for the number after It's.", ru: "Слушайте число после It's.", uz: "It's dan keyingi songa quloq soling." },
-          why: { en: "It's four thousand sum = 4,000 sum.", ru: "It's four thousand sum — 4 000 сумов.", uz: "It's four thousand sum — 4 000 so‘m." },
+          why: { en: "It's four thousand sum = 4,000 sum. Not fourteen (14): you hear four.", ru: "It's four thousand sum — 4 000 сумов. Не fourteen (14): звучит four.", uz: "It's four thousand sum — 4 000 so‘m. fourteen (14) emas: four eshitiladi." },
         },
       },
       {
@@ -567,9 +566,8 @@ export const LESSONS: ELesson[] = [
           say: "It's hot and sunny. And in London? — It's cold and it's raining here!",
           prompt: "What's the weather like in London?",
           options: ["It's hot and sunny.", "It's cold and it's raining.", "It's warm."], answer: 1,
-          wrong: { 0: { en: "Hot and sunny is Bukhara, where Mum is.", ru: "Жарко и солнечно — в Бухаре, где мама.", uz: "Issiq va quyoshli — Buxoroda, onasi turgan joyda." } },
           hint: { en: "Dilnoza is in London. Listen to her answer.", ru: "Дильноза в Лондоне. Слушайте её ответ.", uz: "Dilnoza Londonda. Uning javobiga quloq soling." },
-          why: { en: "Dilnoza says: It's cold and it's raining here!", ru: "Дильноза говорит: It's cold and it's raining here! — здесь холодно и идёт дождь.", uz: "Dilnoza aytadi: It's cold and it's raining here! — bu yerda sovuq va yomg‘ir yog‘yapti." },
+          why: { en: "Dilnoza is in London: It's cold and it's raining here! Hot and sunny is Bukhara, where Mum is.", ru: "Дильноза в Лондоне: It's cold and it's raining here! — здесь холодно и идёт дождь. Жарко и солнечно — в Бухаре, где мама.", uz: "Dilnoza Londonda: It's cold and it's raining here! — bu yerda sovuq va yomg‘ir yog‘yapti. Issiq va quyoshli — Buxoroda, onasi turgan joyda." },
         },
       },
       {
@@ -891,11 +889,11 @@ export const LESSONS: ELesson[] = [
       {
         t: "ex", ex: {
           id: "prea1-write-first-e1", kind: "mc",
-          instr: { en: "Choose the sentence that is written correctly.", ru: "Выберите правильно написанное предложение.", uz: "To‘g‘ri yozilgan gapni tanlang." },
-          prompt: "Which sentence is correct?",
-          options: ["my name is anna.", "My name is Anna.", "My name is anna"], answer: 1,
-          hint: { en: "Check the first letter, the name and the end.", ru: "Проверьте первую букву, имя и конец.", uz: "Birinchi harfni, ismni va oxirini tekshiring." },
-          why: { en: "My (capital) … Anna (a name, capital) … full stop at the end.", ru: "My — с большой буквы, Anna — имя, тоже с большой, в конце — точка.", uz: "My — bosh harf, Anna — ism, u ham bosh harf, oxirida — nuqta." },
+          instr: { en: "Which word needs a capital letter?", ru: "Какое слово нужно написать с большой буквы?", uz: "Qaysi so‘z bosh harf bilan yozilishi kerak?" },
+          prompt: "My friend lives in samarkand.",
+          options: ["friend", "lives", "samarkand"], answer: 2,
+          hint: { en: "Find the name of a city.", ru: "Найдите название города.", uz: "Shahar nomini toping." },
+          why: { en: "Samarkand is a city, so it needs a capital letter: My friend lives in Samarkand.", ru: "Samarkand — это город, поэтому с большой буквы: My friend lives in Samarkand.", uz: "Samarkand — shahar, shuning uchun bosh harf bilan: My friend lives in Samarkand." },
         },
       },
       {
@@ -913,10 +911,10 @@ export const LESSONS: ELesson[] = [
           id: "prea1-write-first-e3", kind: "mc",
           instr: { en: "Choose the correct punctuation.", ru: "Выберите правильную пунктуацию.", uz: "To‘g‘ri tinish belgisini tanlang." },
           prompt: "Which one is correct?",
-          options: ["What is your name.", "What is your name?", "what is your name?"], answer: 1,
+          options: ["What is your name.", "What is your name?", "What is your name"], answer: 1,
           wrong: {
             0: { en: "It is a question — it needs ?", ru: "Это вопрос — нужен знак ?", uz: "Bu savol — ? belgisi kerak." },
-            2: { en: "The first word needs a capital letter.", ru: "Первое слово — с большой буквы.", uz: "Birinchi so‘z bosh harf bilan yoziladi." },
+            2: { en: "A sentence needs a mark at the end.", ru: "В конце предложения нужен знак.", uz: "Gap oxirida belgi kerak." },
           },
           hint: { en: "Is it a question?", ru: "Это вопрос?", uz: "Bu savolmi?" },
           why: { en: "A question: capital letter at the start, ? at the end.", ru: "Вопрос: в начале — заглавная буква, в конце — ?", uz: "Savol: boshida bosh harf, oxirida ?" },
@@ -1096,11 +1094,11 @@ export const LESSONS: ELesson[] = [
     quiz: [
       {
         id: "prea1-write-first-q1", kind: "mc",
-        instr: CHOOSE,
-        prompt: "Which sentence is correct?",
-        options: ["i live in moscow.", "I live in Moscow.", "I live in moscow"], answer: 1,
-        hint: { en: "I and city names: capital letters.", ru: "I и названия городов — с большой буквы.", uz: "I va shahar nomlari — bosh harf bilan." },
-        why: { en: "I live in Moscow. — capital I, capital Moscow, full stop.", ru: "I live in Moscow. — I и Moscow с большой буквы, в конце точка.", uz: "I live in Moscow. — I va Moscow bosh harf bilan, oxirida nuqta." },
+        instr: { en: "Which word needs a capital letter?", ru: "Какое слово нужно написать с большой буквы?", uz: "Qaysi so‘z bosh harf bilan yozilishi kerak?" },
+        prompt: "My brother and i live in Moscow.",
+        options: ["brother", "i", "live"], answer: 1,
+        hint: { en: "One small word is always a capital letter.", ru: "Одно короткое слово всегда пишется с большой буквы.", uz: "Bitta qisqa so‘z doim bosh harf bilan yoziladi." },
+        why: { en: "I is always a capital letter: My brother and I live in Moscow.", ru: "I всегда с большой буквы: My brother and I live in Moscow.", uz: "I doim bosh harf bilan: My brother and I live in Moscow." },
       },
       {
         id: "prea1-write-first-q2", kind: "fill",
