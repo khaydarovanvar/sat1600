@@ -1150,4 +1150,788 @@ export const LESSONS: ELesson[] = [
       },
     ],
   },
+  {
+    id: "b1-deduce-speak", level: "b1", unit: "b1-u8", title: "Speaking: what's happening here?",
+    mins: 15, skills: ["speaking", "listening", "grammar"],
+    goal: {
+      en: "You will be able to describe a photo or a situation, say where things are, speculate about who the people are, what they are doing and how they feel (She must be…, They might be…, It can't be…), and give your evidence, as in a speaking exam.",
+      ru: "Вы научитесь описывать фотографию или ситуацию, говорить, где что находится, высказывать предположения о том, кто эти люди, что они делают и что чувствуют (She must be…, They might be…, It can't be…), и объяснять, на чём основаны ваши выводы, как на устном экзамене.",
+      uz: "Siz rasm yoki vaziyatni tasvirlashni, narsalar qayerda ekanini aytishni, odamlar kim ekani, nima qilayotgani va nimani his qilayotgani haqida taxmin qilishni (She must be…, They might be…, It can't be…) hamda og‘zaki imtihondagidek dalillaringizni keltirishni o‘rganasiz.",
+    },
+    blocks: [
+      {
+        t: "explain",
+        head: { en: "Describing a photo: where and what", ru: "Описание фотографии: где и что", uz: "Rasmni tasvirlash: qayerda va nima" },
+        body: {
+          en: "In many speaking exams you get a photo and have to talk about it for about a minute. Start with the general situation (where the people are), then describe details. Use the present continuous for what people are doing at the moment of the photo: A man is holding flowers. Use place phrases to help the listener \"see\" the photo. Note: in the background (not on the background).",
+          ru: "На многих устных экзаменах вам дают фотографию, и нужно говорить о ней около минуты. Начните с общей ситуации (где находятся люди), затем опишите детали. Для того, что люди делают в момент съёмки, используйте Present Continuous: A man is holding flowers. Фразы о местоположении помогают слушателю «увидеть» фото. Обратите внимание: in the background (а не on the background — «на заднем плане»).",
+          uz: "Ko‘p og‘zaki imtihonlarda sizga rasm beriladi va u haqida taxminan bir daqiqa gapirishingiz kerak. Umumiy vaziyatdan boshlang (odamlar qayerda), keyin tafsilotlarni tasvirlang. Rasmga olingan paytda odamlar nima qilayotgani uchun Present Continuous ishlating: A man is holding flowers. Joy iboralari tinglovchiga rasmni «ko‘rish»ga yordam beradi. E’tibor bering: in the background (on the background emas — «orqa fonda»).",
+        },
+        rules: [
+          { en: "Start: In this photo I can see… · The photo shows… · It looks like a / an + place.", ru: "Начало: In this photo I can see… · The photo shows… · It looks like a / an + место.", uz: "Boshlash: In this photo I can see… · The photo shows… · It looks like a / an + joy." },
+          { en: "Place: in the foreground · in the background · in the middle · on the left / right · next to…", ru: "Место: in the foreground (на переднем плане) · in the background (на заднем плане) · in the middle · on the left / right · next to…", uz: "Joy: in the foreground (old fonda) · in the background (orqa fonda) · in the middle · on the left / right · next to…" },
+          { en: "Action now: She's holding… · They're waiting for… · He's wearing…", ru: "Действие: She's holding… · They're waiting for… · He's wearing…", uz: "Harakat: She's holding… · They're waiting for… · He's wearing…" },
+          { en: "look + adjective (She looks tired) · look like + noun (It looks like a wedding) · look as if + sentence (It looks as if they're celebrating)", ru: "look + прилагательное (She looks tired) · look like + существительное (It looks like a wedding) · look as if + предложение (It looks as if they're celebrating)", uz: "look + sifat (She looks tired) · look like + ot (It looks like a wedding) · look as if + gap (It looks as if they're celebrating)" },
+        ],
+        pattern: "where → who → what they're doing → how they look",
+      },
+      {
+        t: "explain",
+        head: { en: "Speculating: who, why, how they feel", ru: "Предположения: кто, почему, что чувствуют", uz: "Taxmin qilish: kim, nega, nimani his qilyapti" },
+        body: {
+          en: "A photo never tells you everything, so the examiner wants you to speculate. Use the modals from this unit and always add evidence: Judging by…, because…, so… To guess about something that happened before the photo, use modal + have + past participle: The road is wet, so it must have rained. He looks sad. He might have lost his job. You will study this form in detail at B2; for now, use it in these simple phrases.",
+          ru: "Фотография никогда не рассказывает всего, поэтому экзаменатор ждёт от вас предположений. Используйте модальные глаголы из этого раздела и всегда добавляйте доказательство: Judging by… (судя по…), because…, so… Чтобы предположить, что случилось ДО снимка, используйте модальный глагол + have + 3-я форма: The road is wet, so it must have rained (должно быть, шёл дождь). He looks sad. He might have lost his job (возможно, он потерял работу). Подробно эту форму вы изучите на уровне B2, а пока используйте её в таких простых фразах.",
+          uz: "Rasm hech qachon hamma narsani aytmaydi, shuning uchun imtihon oluvchi sizdan taxmin kutadi. Shu bo‘limdagi modal fe’llarni ishlating va doim dalil qo‘shing: Judging by… (…ga qaraganda), because…, so… Rasmdan OLDIN nima bo‘lganini taxmin qilish uchun modal fe’l + have + 3-shakl ishlating: The road is wet, so it must have rained (yomg‘ir yog‘gan bo‘lsa kerak). He looks sad. He might have lost his job (balki ishidan ayrilgandir). Bu shaklni B2 darajasida batafsil o‘rganasiz, hozircha uni shunday oddiy iboralarda ishlating.",
+        },
+        rules: [
+          { en: "Sure: She must be a teacher — she's standing in front of a class.", ru: "Уверенно: She must be a teacher — she's standing in front of a class.", uz: "Ishonch bilan: She must be a teacher — she's standing in front of a class." },
+          { en: "Possible: They might / could be sisters. Perhaps they're on holiday. I'd say he's about thirty.", ru: "Возможно: They might / could be sisters. Perhaps they're on holiday. I'd say he's about thirty. (Я бы сказал, ему около тридцати.)", uz: "Ehtimol: They might / could be sisters. Perhaps they're on holiday. I'd say he's about thirty. (Menimcha, u o‘ttizlarda.)" },
+          { en: "Sure not: It can't be summer — everyone is wearing a coat.", ru: "Точно нет: It can't be summer — everyone is wearing a coat.", uz: "Aniq emas: It can't be summer — everyone is wearing a coat." },
+          { en: "Before the photo: They must have won. · She might have missed the bus. · It's hard to say, but…", ru: "До снимка: They must have won. · She might have missed the bus. · It's hard to say, but… (Трудно сказать, но…)", uz: "Rasmdan oldin: They must have won. · She might have missed the bus. · It's hard to say, but… (Aytish qiyin, lekin…)" },
+        ],
+        pattern: "Judging by + evidence, + must / might / can't + be…",
+      },
+      {
+        t: "explain",
+        head: { en: "Strategy: Describe → Guess → Reason", ru: "Стратегия: описать → предположить → обосновать", uz: "Strategiya: tasvirlash → taxmin qilish → asoslash" },
+        body: {
+          en: "Don't just list what you see (a man, a table, a cup). For each part of the photo, follow three steps: describe it, make a guess, and give a reason. If you don't know a word, describe it: a thing for carrying babies. Keep talking: use fillers like Let me see… or What else?… instead of being silent.",
+          ru: "Не перечисляйте просто то, что видите (a man, a table, a cup). Для каждой части фото сделайте три шага: опишите, предположите и объясните. Если не знаете слова, опишите предмет: a thing for carrying babies. Не замолкайте: используйте фразы-паузы вроде Let me see… (Так, посмотрим…) или What else?… (Что ещё?…).",
+          uz: "Ko‘rganlaringizni shunchaki sanab o‘tmang (a man, a table, a cup). Rasmning har bir qismi uchun uch qadamni bajaring: tasvirlang, taxmin qiling va sabab keltiring. So‘zni bilmasangiz, narsani tasvirlang: a thing for carrying babies. Jim qolmang: Let me see… (Qani, ko‘raylik…) yoki What else?… (Yana nima?…) kabi to‘ldiruvchi iboralarni ishlating.",
+        },
+        rules: [
+          { en: "Describe: A young man is holding a big bunch of flowers.", ru: "Опишите: A young man is holding a big bunch of flowers.", uz: "Tasvirlang: A young man is holding a big bunch of flowers." },
+          { en: "Guess: He must be waiting for someone special.", ru: "Предположите: He must be waiting for someone special.", uz: "Taxmin qiling: He must be waiting for someone special." },
+          { en: "Reason: …because he looks nervous and he keeps checking the board.", ru: "Обоснуйте: …because he looks nervous and he keeps checking the board.", uz: "Asoslang: …because he looks nervous and he keeps checking the board." },
+        ],
+        pattern: "Describe → Guess → Reason",
+      },
+      {
+        t: "examples",
+        items: [
+          { en: "In this photo I can see a young man at an airport.", tr: { ru: "На этой фотографии я вижу молодого человека в аэропорту.", uz: "Bu rasmda men aeroportdagi yigitni ko‘ryapman." }, hl: "In this photo I can see" },
+          { en: "In the background there are lots of people with suitcases.", tr: { ru: "На заднем плане много людей с чемоданами.", uz: "Orqa fonda chamadonli ko‘p odamlar bor." }, hl: "In the background" },
+          { en: "Judging by the flowers, he must be waiting for someone special.", tr: { ru: "Судя по цветам, он, должно быть, ждёт кого-то особенного.", uz: "Gullarga qaraganda, u kimnidir alohida odamni kutayotgan bo‘lsa kerak." }, hl: "Judging by the flowers" },
+          { en: "She looks tired, but happy.", tr: { ru: "Она выглядит уставшей, но счастливой.", uz: "U charchagan, lekin baxtli ko‘rinadi." }, hl: "looks tired", note: { en: "look + adjective, without like.", ru: "look + прилагательное, без like.", uz: "look + sifat, like siz." } },
+          { en: "It looks like a wedding party.", tr: { ru: "Похоже на свадьбу.", uz: "To‘y bazmiga o‘xshaydi." }, hl: "looks like a wedding", note: { en: "look like + noun.", ru: "look like + существительное.", uz: "look like + ot." } },
+          { en: "It looks as if they're celebrating something.", tr: { ru: "Похоже, они что-то празднуют.", uz: "Ular nimanidir nishonlayotganga o‘xshaydi." }, hl: "looks as if" },
+          { en: "They might be colleagues, or they could be old friends.", tr: { ru: "Они могут быть коллегами, а может, это старые друзья.", uz: "Ular hamkasblar bo‘lishi mumkin, yoki eski do‘stlar bo‘lishi mumkin." }, hl: "might be colleagues" },
+          { en: "Everyone is wearing a coat, so it can't be summer.", tr: { ru: "Все в пальто, так что это не может быть лето.", uz: "Hamma palto kiygan, demak, bu yoz bo‘lishi mumkin emas." }, hl: "can't be summer" },
+          { en: "The road is wet, so it must have rained.", tr: { ru: "Дорога мокрая, значит, прошёл дождь.", uz: "Yo‘l ho‘l, demak, yomg‘ir yog‘gan bo‘lsa kerak." }, hl: "must have rained", note: { en: "must have + past participle = a guess about the past.", ru: "must have + 3-я форма = предположение о прошлом.", uz: "must have + 3-shakl = o‘tmish haqidagi taxmin." } },
+          { en: "It's hard to say, but I'd say she's about forty.", tr: { ru: "Трудно сказать, но я бы сказал, что ей около сорока.", uz: "Aytish qiyin, lekin menimcha, u qirqlarda." }, hl: "I'd say" },
+        ],
+      },
+      {
+        t: "vocab",
+        words: [
+          { w: "background", ipa: "/ˈbæk.ɡraʊnd/", pos: "noun", def: { en: "the part of a picture that is behind the main things or people", ru: "часть картинки позади главных предметов или людей; задний план, фон", uz: "rasmning asosiy narsalar yoki odamlar orqasidagi qismi; orqa fon" }, tr: { ru: "задний план, фон", uz: "orqa fon" }, ex: "In the background you can see some mountains.", exTr: { ru: "На заднем плане видны горы.", uz: "Orqa fonda tog‘lar ko‘rinib turibdi." } },
+          { w: "foreground", ipa: "/ˈfɔː.ɡraʊnd/", pos: "noun", def: { en: "the part of a picture that is nearest to you", ru: "часть картинки, ближайшая к вам; передний план", uz: "rasmning sizga eng yaqin qismi; old fon" }, tr: { ru: "передний план", uz: "old fon" }, ex: "In the foreground there's a little girl with a balloon.", exTr: { ru: "На переднем плане маленькая девочка с воздушным шариком.", uz: "Old fonda pufak ushlagan kichkina qizcha bor." } },
+          { w: "judging by", ipa: "/ˈdʒʌdʒ.ɪŋ baɪ/", pos: "phrase", def: { en: "used before the evidence for your opinion", ru: "используется перед фактом, на котором основано ваше мнение; судя по", uz: "fikringiz asoslangan dalildan oldin ishlatiladi; …ga qaraganda" }, tr: { ru: "судя по", uz: "…ga qaraganda" }, ex: "Judging by his uniform, he must be a pilot.", exTr: { ru: "Судя по форме, он, должно быть, пилот.", uz: "Formasiga qaraganda, u uchuvchi bo‘lsa kerak." } },
+          { w: "look like", ipa: "/ˈlʊk laɪk/", pos: "verb", def: { en: "to seem to be something (+ noun); to be similar to someone", ru: "казаться чем-то (+ существительное); быть похожим на кого-то", uz: "biror narsaga o‘xshab ko‘rinmoq (+ ot); kimgadir o‘xshamoq" }, tr: { ru: "быть похожим на", uz: "o‘xshamoq" }, ex: "It looks like a birthday party.", exTr: { ru: "Это похоже на день рождения.", uz: "Bu tug‘ilgan kun bazmiga o‘xshaydi." } },
+          { w: "perhaps", ipa: "/pəˈhæps/", pos: "adverb", def: { en: "possibly; maybe", ru: "возможно; может быть", uz: "ehtimol; balki" }, tr: { ru: "возможно", uz: "ehtimol, balki" }, ex: "Perhaps they're waiting for a taxi.", exTr: { ru: "Возможно, они ждут такси.", uz: "Balki ular taksi kutayotgandir." } },
+          { w: "celebrate", ipa: "/ˈsel.ə.breɪt/", pos: "verb", def: { en: "to do something enjoyable for a special day or a success", ru: "делать что-то приятное по случаю особого дня или успеха; праздновать", uz: "maxsus kun yoki muvaffaqiyat munosabati bilan yoqimli narsa qilmoq; nishonlamoq" }, tr: { ru: "праздновать", uz: "nishonlamoq" }, ex: "The team is celebrating their win.", exTr: { ru: "Команда празднует победу.", uz: "Jamoa g‘alabasini nishonlayapti." } },
+          { w: "upset", ipa: "/ʌpˈset/", pos: "adjective", def: { en: "unhappy and worried because something bad happened", ru: "расстроенный из-за того, что случилось что-то плохое", uz: "yomon narsa yuz bergani uchun xafa va xavotirda" }, tr: { ru: "расстроенный", uz: "xafa" }, ex: "The boy looks upset. He might have lost his toy.", exTr: { ru: "Мальчик выглядит расстроенным. Возможно, он потерял игрушку.", uz: "Bola xafa ko‘rinadi. Balki o‘yinchog‘ini yo‘qotgandir." } },
+          { w: "relaxed", ipa: "/rɪˈlækst/", pos: "adjective", def: { en: "calm and not worried", ru: "спокойный, без беспокойства; расслабленный", uz: "xotirjam va tashvishsiz" }, tr: { ru: "расслабленный", uz: "xotirjam" }, ex: "The people on the beach look very relaxed.", exTr: { ru: "Люди на пляже выглядят очень расслабленными.", uz: "Plyajdagi odamlar juda xotirjam ko‘rinadi." } },
+          { w: "crowd", ipa: "/kraʊd/", pos: "noun", def: { en: "a large group of people in one place", ru: "большая группа людей в одном месте; толпа", uz: "bir joydagi katta odamlar guruhi; olomon" }, tr: { ru: "толпа", uz: "olomon" }, ex: "There's a huge crowd outside the stadium.", exTr: { ru: "У стадиона огромная толпа.", uz: "Stadion tashqarisida katta olomon bor." } },
+          { w: "suitcase", ipa: "/ˈsuːt.keɪs/", pos: "noun", def: { en: "a large bag with a handle for carrying clothes when you travel", ru: "большая сумка с ручкой для одежды в поездке; чемодан", uz: "sayohatda kiyim olib yurish uchun dastali katta sumka; chamadon" }, tr: { ru: "чемодан", uz: "chamadon" }, ex: "She's pulling a heavy suitcase.", exTr: { ru: "Она тащит тяжёлый чемодан.", uz: "U og‘ir chamadonni sudrab ketyapti." } },
+          { w: "it's hard to say", ipa: "/ɪts ˌhɑːd tə ˈseɪ/", pos: "phrase", def: { en: "used when you are not sure about something", ru: "используется, когда вы в чём-то не уверены; трудно сказать", uz: "biror narsaga ishonchingiz komil bo‘lmaganda ishlatiladi; aytish qiyin" }, tr: { ru: "трудно сказать", uz: "aytish qiyin" }, ex: "It's hard to say where they are. It could be Spain.", exTr: { ru: "Трудно сказать, где они. Может быть, это Испания.", uz: "Ular qayerdaligini aytish qiyin. Ispaniya bo‘lishi mumkin." } },
+        ],
+      },
+      {
+        t: "listen",
+        title: "A speaking exam: describe the photo",
+        intro: {
+          en: "Dilnoza is taking a speaking exam. The examiner gives her a photo of a man at an airport. Listen to how she describes it, speculates and gives reasons.",
+          ru: "Дильноза сдаёт устный экзамен. Экзаменатор даёт ей фотографию мужчины в аэропорту. Послушайте, как она описывает фото, делает предположения и объясняет их.",
+          uz: "Dilnoza og‘zaki imtihon topshiryapti. Imtihon oluvchi unga aeroportdagi erkakning rasmini beradi. U rasmni qanday tasvirlashi, taxmin qilishi va sabab keltirishini tinglang.",
+        },
+        lines: [
+          { who: "Examiner", voice: "m2", text: "Dilnoza, here is your photo. Please tell me what you can see and what you think is happening.", tr: { ru: "Дильноза, вот ваша фотография. Расскажите, пожалуйста, что вы видите и что, по-вашему, происходит.", uz: "Dilnoza, mana sizning rasmingiz. Iltimos, nimani ko‘rayotganingizni va nima bo‘layapti deb o‘ylashingizni ayting." } },
+          { who: "Dilnoza", voice: "f", text: "OK. In this photo I can see a young man at an airport. He's standing in the arrivals hall, and he's holding a big bunch of flowers and a sign that says \"Welcome home, Sara\".", tr: { ru: "Хорошо. На этой фотографии я вижу молодого человека в аэропорту. Он стоит в зале прилёта и держит большой букет цветов и табличку с надписью «С возвращением домой, Сара».", uz: "Xo‘p. Bu rasmda aeroportdagi yigitni ko‘ryapman. U kelish zalida turibdi, qo‘lida katta guldasta va «Uyga xush kelibsan, Sara» degan yozuv bor." } },
+          { who: "Dilnoza", voice: "f", text: "Judging by the flowers, he must be waiting for someone special. It might be his girlfriend, or it could be his sister. He looks a bit nervous, so I'd say it's probably his girlfriend.", tr: { ru: "Судя по цветам, он, должно быть, ждёт кого-то особенного. Это может быть его девушка, а может, сестра. Он выглядит немного взволнованным, так что я бы сказала, что это, скорее всего, его девушка.", uz: "Gullarga qaraganda, u kimnidir alohida odamni kutayotgan bo‘lsa kerak. Bu uning sevgilisi yoki opasi bo‘lishi mumkin. U biroz hayajonlangan ko‘rinadi, shuning uchun menimcha, bu ehtimol sevgilisi." } },
+          { who: "Dilnoza", voice: "f", text: "In the background there are lots of people with suitcases. They look tired, so they must have just arrived from a long flight.", tr: { ru: "На заднем плане много людей с чемоданами. Они выглядят уставшими, так что, должно быть, только что прилетели после долгого перелёта.", uz: "Orqa fonda chamadonli ko‘p odamlar bor. Ular charchagan ko‘rinadi, demak, uzoq parvozdan endigina kelgan bo‘lsa kerak." } },
+          { who: "Dilnoza", voice: "f", text: "The man is wearing a suit and a tie, so he can't be on holiday. Perhaps he came straight from work.", tr: { ru: "Мужчина в костюме и галстуке, так что он не может быть в отпуске. Возможно, он приехал прямо с работы.", uz: "Erkak kostyum va galstuk taqqan, demak, u ta’tilda bo‘lishi mumkin emas. Balki u to‘g‘ri ishdan kelgandir." } },
+          { who: "Examiner", voice: "m2", text: "Thank you. Why do you think Sara has been away?", tr: { ru: "Спасибо. Как вы думаете, почему Сара была в отъезде?", uz: "Rahmat. Sizningcha, Sara nega uzoqda bo‘lgan?" } },
+          { who: "Dilnoza", voice: "f", text: "It's hard to say. She might be a student who studies abroad, or she might work in another country. The sign says \"Welcome home\", so it can't be a short business trip. She must be coming back after a long time.", tr: { ru: "Трудно сказать. Она может быть студенткой, которая учится за границей, или, может быть, работает в другой стране. На табличке написано «С возвращением домой», так что это не может быть короткая командировка. Должно быть, она возвращается после долгого отсутствия.", uz: "Aytish qiyin. U chet elda o‘qiydigan talaba bo‘lishi mumkin, yoki boshqa davlatda ishlashi mumkin. Yozuvda «Uyga xush kelibsan» deyilgan, demak, bu qisqa xizmat safari bo‘lishi mumkin emas. U uzoq vaqtdan keyin qaytayotgan bo‘lsa kerak." } },
+          { who: "Examiner", voice: "m2", text: "And how do you think the man feels?", tr: { ru: "А что, по-вашему, чувствует мужчина?", uz: "Sizningcha, erkak o‘zini qanday his qilyapti?" } },
+          { who: "Dilnoza", voice: "f", text: "He looks happy, but also a little nervous. It looks as if he's planning something. Maybe he's going to ask her to marry him! That would explain the flowers.", tr: { ru: "Он выглядит счастливым, но и немного взволнованным. Похоже, он что-то задумал. Может быть, он собирается сделать ей предложение! Это объяснило бы цветы.", uz: "U baxtli, lekin biroz hayajonlangan ham ko‘rinadi. Nimanidir rejalashtirayotganga o‘xshaydi. Balki unga turmush qurishni taklif qilmoqchidir! Gullar shuning uchun bo‘lsa kerak." } },
+          { who: "Examiner", voice: "m2", text: "Thank you, Dilnoza. That's the end of the test.", tr: { ru: "Спасибо, Дильноза. На этом экзамен окончен.", uz: "Rahmat, Dilnoza. Imtihon tugadi." } },
+        ],
+      },
+      {
+        t: "mistakes",
+        items: [
+          {
+            wrong: "On the background there are some mountains.", right: "In the background there are some mountains.",
+            why: { en: "Use in with background, foreground and the middle. Russian «на заднем плане» and Uzbek «orqa fonda» make on feel natural, but it's wrong.", ru: "С background, foreground и the middle используется in. Из-за «на заднем плане» хочется сказать on, но это ошибка.", uz: "background, foreground va the middle bilan in ishlatiladi. «orqa fonda» tufayli on deyish tabiiy tuyuladi, lekin bu xato." },
+          },
+          {
+            wrong: "She looks like tired.", right: "She looks tired.",
+            why: { en: "look + adjective (looks tired). Use look like only before a noun: She looks like a teacher.", ru: "look + прилагательное (looks tired). look like — только перед существительным: She looks like a teacher.", uz: "look + sifat (looks tired). look like faqat otdan oldin: She looks like a teacher." },
+          },
+          {
+            wrong: "It can be a birthday party.", right: "It could / might be a birthday party.",
+            why: { en: "For a guess about this situation, use could, might or may, not can.", ru: "Для предположения о данной ситуации используйте could, might или may, а не can.", uz: "Shu vaziyat haqidagi taxmin uchun can emas, could, might yoki may ishlating." },
+          },
+          {
+            wrong: "There is a man, a table, a cup and a window.", right: "There's a man sitting at a table with a cup. He might be waiting for someone.",
+            why: { en: "Don't just list things. Describe, guess and give a reason.", ru: "Не перечисляйте предметы. Опишите, предположите и объясните.", uz: "Narsalarni shunchaki sanab o‘tmang. Tasvirlang, taxmin qiling va sabab keltiring." },
+          },
+          {
+            wrong: "They're wearing uniforms, so they mustn't be tourists.", right: "They're wearing uniforms, so they can't be tourists.",
+            why: { en: "The negative of must (deduction) is can't. mustn't means \"not allowed\".", ru: "Отрицание must в значении вывода — can't. mustn't значит «нельзя».", uz: "Xulosa ma’nosidagi must ning inkori — can't. mustn't «mumkin emas, taqiqlangan» degani." },
+          },
+        ],
+      },
+      {
+        t: "ex", ex: {
+          id: "b1-deduce-speak-e1", kind: "listen", instr: LISTEN,
+          say: "Judging by the flowers, he must be waiting for someone special.",
+          prompt: "How sure is Dilnoza that he is waiting for someone special?",
+          options: ["Very sure", "Not sure at all", "Sure that he isn't"], answer: 0,
+          hint: { en: "Listen for the modal verb.", ru: "Слушайте модальный глагол.", uz: "Modal fe’lga quloq soling." },
+          why: { en: "must be waiting = she is almost sure, and the flowers are her evidence.", ru: "must be waiting = она почти уверена, а цветы — её доказательство.", uz: "must be waiting = u deyarli ishonadi, gullar esa uning dalili." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "b1-deduce-speak-e2", kind: "listen", instr: LISTEN,
+          say: "The man is wearing a suit and a tie, so he can't be on holiday.",
+          prompt: "What does Dilnoza think?",
+          options: ["He is definitely not on holiday.", "He might be on holiday.", "He is going on holiday."], answer: 0,
+          hint: { en: "can't be = sure it isn't true.", ru: "can't be = уверена, что это не так.", uz: "can't be = bunday emasligiga ishonchi komil." },
+          why: { en: "The suit and tie are her evidence: he can't be on holiday.", ru: "Костюм и галстук — её доказательство: he can't be on holiday.", uz: "Kostyum va galstuk — uning dalili: he can't be on holiday." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "b1-deduce-speak-e3", kind: "mc",
+          instr: { en: "Think about Dilnoza's answer. Choose the correct answer.", ru: "Вспомните ответ Дильнозы. Выберите правильный ответ.", uz: "Dilnozaning javobini eslang. To‘g‘ri javobni tanlang." },
+          prompt: "Why does Dilnoza think Sara has been away for a long time?",
+          options: ["The sign says \"Welcome home\".", "Sara has a lot of suitcases.", "The man is wearing a suit."], answer: 0,
+          hint: { en: "What is written on the sign?", ru: "Что написано на табличке?", uz: "Yozuvda nima yozilgan?" },
+          why: { en: "\"Welcome home\" suggests a long time away, so it can't be a short business trip.", ru: "«Welcome home» говорит о долгом отсутствии, поэтому это не может быть короткая командировка.", uz: "«Welcome home» uzoq vaqt yo‘q bo‘lganini bildiradi, shuning uchun bu qisqa xizmat safari bo‘lishi mumkin emas." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "b1-deduce-speak-e4", kind: "mc",
+          instr: { en: "Think about Dilnoza's answer. Choose the correct answer.", ru: "Вспомните ответ Дильнозы. Выберите правильный ответ.", uz: "Dilnozaning javobini eslang. To‘g‘ri javobni tanlang." },
+          prompt: "Why does she say the people in the background must have just arrived from a long flight?",
+          options: ["They look tired and have suitcases.", "They are holding flowers.", "They are wearing suits."], answer: 0,
+          hint: { en: "Describe → Guess → Reason. What is the reason?", ru: "Описание → предположение → причина. Какая причина?", uz: "Tasvir → taxmin → sabab. Sabab nima?" },
+          why: { en: "They look tired and they have suitcases: that is her evidence.", ru: "Они выглядят уставшими и у них чемоданы — это её доказательство.", uz: "Ular charchagan ko‘rinadi va chamadonlari bor — bu uning dalili." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "b1-deduce-speak-e5", kind: "match",
+          instr: { en: "Match each phrase with its use.", ru: "Соедините каждую фразу с её назначением.", uz: "Har bir iborani vazifasi bilan moslang." },
+          pairs: [
+            { en: "In the foreground…", m: { en: "talks about the front of the photo", ru: "говорит о переднем плане фото", uz: "rasmning old qismi haqida gapiradi" } },
+            { en: "In the background…", m: { en: "talks about the back of the photo", ru: "говорит о заднем плане фото", uz: "rasmning orqa qismi haqida gapiradi" } },
+            { en: "Judging by…", m: { en: "introduces your evidence", ru: "вводит ваше доказательство", uz: "dalilingizni kiritadi" } },
+            { en: "It's hard to say.", m: { en: "shows you aren't sure", ru: "показывает, что вы не уверены", uz: "ishonchingiz komil emasligini ko‘rsatadi" } },
+            { en: "Let me see…", m: { en: "gives you time to think", ru: "даёт время подумать", uz: "o‘ylash uchun vaqt beradi" } },
+          ],
+          hint: { en: "Think about where each phrase appears in a photo description.", ru: "Подумайте, где каждая фраза встречается в описании фото.", uz: "Har bir ibora rasm tavsifining qayerida kelishini o‘ylang." },
+          why: { en: "Place phrases (foreground, background), evidence (Judging by), uncertainty (It's hard to say) and a filler (Let me see).", ru: "Фразы места (foreground, background), доказательство (Judging by), неуверенность (It's hard to say) и пауза (Let me see).", uz: "Joy iboralari (foreground, background), dalil (Judging by), ishonchsizlik (It's hard to say) va to‘ldiruvchi (Let me see)." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "b1-deduce-speak-e6", kind: "mc", instr: CHOOSE,
+          prompt: "The woman on the left looks ___.",
+          options: ["worried", "like worried", "as worried"], answer: 0,
+          wrong: { 1: { en: "look like + noun. Before an adjective, use look without like.", ru: "look like + существительное. Перед прилагательным — look без like.", uz: "look like + ot. Sifatdan oldin like siz look ishlatiladi." } },
+          hint: { en: "worried is an adjective.", ru: "worried — прилагательное.", uz: "worried — sifat." },
+          why: { en: "look + adjective: She looks worried.", ru: "look + прилагательное: She looks worried.", uz: "look + sifat: She looks worried." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "b1-deduce-speak-e7", kind: "mc", instr: CHOOSE,
+          prompt: "Everyone is dancing and there's a big cake. It looks ___ a birthday party.",
+          options: ["like", "as", "such"], answer: 0,
+          hint: { en: "a birthday party is a noun phrase.", ru: "a birthday party — существительное.", uz: "a birthday party — ot." },
+          why: { en: "look like + noun: It looks like a birthday party.", ru: "look like + существительное: It looks like a birthday party.", uz: "look like + ot: It looks like a birthday party." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "b1-deduce-speak-e8", kind: "fill",
+          instr: { en: "Complete with one word.", ru: "Дополните одним словом.", uz: "Bitta so‘z bilan to‘ldiring." },
+          prompt: "___ by their clothes, they must be going to a wedding.",
+          answer: ["Judging"],
+          tr: { ru: "Судя по их одежде, они, должно быть, идут на свадьбу.", uz: "Kiyimlariga qaraganda, ular to‘yga ketayotgan bo‘lsa kerak." },
+          hint: { en: "___ by = судя по / …ga qaraganda.", ru: "___ by = судя по.", uz: "___ by = …ga qaraganda." },
+          why: { en: "Judging by + evidence: Judging by their clothes, they must be going to a wedding.", ru: "Judging by + доказательство: Judging by their clothes, they must be going to a wedding.", uz: "Judging by + dalil: Judging by their clothes, they must be going to a wedding." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "b1-deduce-speak-e9", kind: "fill",
+          instr: { en: "Complete with must, might or can't.", ru: "Дополните словом must, might или can't.", uz: "must, might yoki can't bilan to‘ldiring." },
+          prompt: "There's snow on the trees and everyone is wearing a hat, so it ___ be summer.",
+          answer: ["can't", "cannot", "couldn't", "could not"],
+          tr: { ru: "На деревьях снег, и все в шапках, так что это не может быть лето.", uz: "Daraxtlarda qor bor va hamma shapka kiygan, demak, bu yoz bo‘lishi mumkin emas." },
+          hint: { en: "You're sure it isn't summer.", ru: "Вы уверены, что это не лето.", uz: "Bu yoz emasligiga ishonchingiz komil." },
+          why: { en: "Negative deduction = can't: it can't be summer.", ru: "Отрицательный вывод = can't: it can't be summer.", uz: "Inkor xulosa = can't: it can't be summer." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "b1-deduce-speak-e10", kind: "mc", instr: CHOOSE,
+          prompt: "The ground is white and the children are building a snowman. It ___ snowed last night.",
+          options: ["must have", "can't have", "must"], answer: 0,
+          wrong: { 2: { en: "For a guess about the past, add have + past participle: must have snowed.", ru: "Для предположения о прошлом добавьте have + 3-ю форму: must have snowed.", uz: "O‘tmish haqidagi taxmin uchun have + 3-shakl qo‘shing: must have snowed." } },
+          hint: { en: "A guess about the past (last night).", ru: "Предположение о прошлом (last night).", uz: "O‘tmish haqidagi taxmin (last night)." },
+          why: { en: "must have + past participle = I'm sure it happened: It must have snowed last night.", ru: "must have + 3-я форма = я уверен, что это произошло: It must have snowed last night.", uz: "must have + 3-shakl = bu sodir bo‘lganiga ishonchim komil: It must have snowed last night." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "b1-deduce-speak-e11", kind: "multi", instr: CHOOSE_ALL,
+          prompt: "Which sentences are good ways to speculate about a photo?",
+          options: ["She might be waiting for a bus.", "She must be very cold. She's shaking.", "It can be a hospital.", "They look like happy.", "It looks as if they're celebrating something."], answer: [0, 1, 4],
+          hint: { en: "Check can and look like.", ru: "Проверьте can и look like.", uz: "can va look like ni tekshiring." },
+          why: { en: "It could / might be a hospital (not can). They look happy (no like before an adjective).", ru: "It could / might be a hospital (а не can). They look happy (без like перед прилагательным).", uz: "It could / might be a hospital (can emas). They look happy (sifatdan oldin like siz)." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "b1-deduce-speak-e12", kind: "order", instr: ORDER_Q,
+          words: ["What", "do", "you", "think", "is", "happening", "here?"],
+          tr: { ru: "Как вы думаете, что здесь происходит?", uz: "Sizningcha, bu yerda nima bo‘lyapti?" },
+          hint: { en: "What + do you think + is happening…?", ru: "What + do you think + is happening…?", uz: "What + do you think + is happening…?" },
+          why: { en: "What is the subject of is happening, so after do you think the order is What … is happening here?", ru: "What — подлежащее для is happening, поэтому после do you think порядок: What … is happening here?", uz: "What — is happening ning egasi, shuning uchun do you think dan keyin tartib: What … is happening here?" },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "b1-deduce-speak-e13", kind: "order", instr: ORDER,
+          words: ["It", "looks", "as", "if", "they've", "just", "won", "a", "match."],
+          tr: { ru: "Похоже, они только что выиграли матч.", uz: "Ular hozirgina o‘yinda g‘alaba qozonganga o‘xshaydi." },
+          hint: { en: "It looks as if + subject + verb.", ru: "It looks as if + подлежащее + глагол.", uz: "It looks as if + ega + fe’l." },
+          why: { en: "look as if + a full sentence: It looks as if they've just won a match.", ru: "look as if + полное предложение: It looks as if they've just won a match.", uz: "look as if + to‘liq gap: It looks as if they've just won a match." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "b1-deduce-speak-e14", kind: "fix", instr: FIX,
+          sentence: "On the background there are some old houses.", at: 0, answer: ["In"],
+          hint: { en: "Which preposition goes with background?", ru: "Какой предлог употребляется с background?", uz: "background bilan qaysi predlog ishlatiladi?" },
+          why: { en: "in the background / in the foreground / in the middle.", ru: "in the background / in the foreground / in the middle.", uz: "in the background / in the foreground / in the middle." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "b1-deduce-speak-e15", kind: "fix", instr: FIX,
+          sentence: "They're all wearing uniforms, so they mustn't be tourists.", at: 6, answer: ["can't", "cannot", "couldn't"],
+          hint: { en: "A deduction, not a rule.", ru: "Вывод, а не правило.", uz: "Xulosa, qoida emas." },
+          why: { en: "Negative deduction = can't: they can't be tourists.", ru: "Отрицательный вывод = can't: they can't be tourists.", uz: "Inkor xulosa = can't: they can't be tourists." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "b1-deduce-speak-e16", kind: "dict", instr: DICT,
+          say: "Judging by the snow, it must be winter.",
+          answer: ["Judging by the snow, it must be winter.", "Judging by the snow it must be winter."],
+          hint: { en: "Eight words. Judging by + evidence.", ru: "Восемь слов. Judging by + доказательство.", uz: "Sakkiz so‘z. Judging by + dalil." },
+          why: { en: "Evidence (the snow) + deduction (it must be winter).", ru: "Доказательство (снег) + вывод (должно быть, зима).", uz: "Dalil (qor) + xulosa (qish bo‘lsa kerak)." },
+        },
+      },
+      {
+        t: "speak", mode: "shadow",
+        prompt: {
+          en: "Listen and repeat these useful exam phrases. Sound sure with must and can't, and a little less sure with might and perhaps.",
+          ru: "Послушайте и повторите полезные экзаменационные фразы. С must и can't говорите уверенно, с might и perhaps — чуть менее уверенно.",
+          uz: "Foydali imtihon iboralarini tinglang va takrorlang. must va can't bilan ishonch bilan, might va perhaps bilan esa biroz kamroq ishonch bilan gapiring.",
+        },
+        lines: [
+          { voice: "f", text: "In this photo I can see a family in a park.", tr: { ru: "На этой фотографии я вижу семью в парке.", uz: "Bu rasmda bog‘dagi oilani ko‘ryapman." } },
+          { voice: "m", text: "In the background there's a big crowd.", tr: { ru: "На заднем плане большая толпа.", uz: "Orqa fonda katta olomon bor." } },
+          { voice: "f2", text: "Judging by their clothes, it must be quite cold.", tr: { ru: "Судя по одежде, должно быть, довольно холодно.", uz: "Kiyimlariga qaraganda, havo ancha sovuq bo‘lsa kerak." } },
+          { voice: "m2", text: "They might be celebrating a birthday.", tr: { ru: "Может быть, они празднуют день рождения.", uz: "Balki ular tug‘ilgan kunni nishonlayotgandir." } },
+          { voice: "f", text: "It's hard to say, but she looks a bit upset.", tr: { ru: "Трудно сказать, но она выглядит немного расстроенной.", uz: "Aytish qiyin, lekin u biroz xafa ko‘rinadi." } },
+          { voice: "m", text: "He's wearing a uniform, so he can't be a tourist.", tr: { ru: "Он в форме, так что он не может быть туристом.", uz: "U forma kiygan, demak, u sayyoh bo‘lishi mumkin emas." } },
+        ],
+      },
+      {
+        t: "speak", mode: "role",
+        prompt: {
+          en: "Role-play: you are the student (Timur) in a speaking exam. The photo shows a girl sitting alone on a bench in the rain with a broken umbrella. Read Timur's lines aloud. Then try again and describe a photo from your own phone.",
+          ru: "Ролевая игра: вы — студент (Тимур) на устном экзамене. На фото девушка одна сидит на скамейке под дождём со сломанным зонтом. Прочитайте вслух реплики Тимура. Затем попробуйте ещё раз и опишите фотографию из своего телефона.",
+          uz: "Rolli o‘yin: siz og‘zaki imtihondagi talabasiz (Temur). Rasmda yomg‘irda singan soyabon bilan skameykada yolg‘iz o‘tirgan qiz bor. Temurning gaplarini ovoz chiqarib o‘qing. Keyin yana urinib ko‘ring va o‘z telefoningizdagi rasmni tasvirlang.",
+        },
+        lines: [
+          { who: "Examiner", voice: "f2", text: "Timur, what can you see in this photo?", tr: { ru: "Тимур, что вы видите на этой фотографии?", uz: "Temur, bu rasmda nimani ko‘ryapsiz?" } },
+          { who: "Timur", voice: "m", text: "I can see a young woman sitting alone on a bench in a park. It's raining, and her umbrella is broken.", tr: { ru: "Я вижу молодую женщину, которая одна сидит на скамейке в парке. Идёт дождь, и её зонт сломан.", uz: "Bog‘dagi skameykada yolg‘iz o‘tirgan yosh ayolni ko‘ryapman. Yomg‘ir yog‘yapti, soyaboni esa singan." } },
+          { who: "Examiner", voice: "f2", text: "How do you think she feels?", tr: { ru: "Как вы думаете, что она чувствует?", uz: "Sizningcha, u o‘zini qanday his qilyapti?" } },
+          { who: "Timur", voice: "m", text: "She looks upset. Judging by her face, she might be waiting for someone who is late.", tr: { ru: "Она выглядит расстроенной. Судя по её лицу, она, может быть, ждёт кого-то, кто опаздывает.", uz: "U xafa ko‘rinadi. Yuziga qaraganda, kechikayotgan birovni kutayotgan bo‘lishi mumkin." } },
+          { who: "Examiner", voice: "f2", text: "Why do you think she is sitting in the rain?", tr: { ru: "Почему, по-вашему, она сидит под дождём?", uz: "Sizningcha, u nega yomg‘irda o‘tiribdi?" } },
+          { who: "Timur", voice: "m", text: "It's hard to say. She can't be enjoying it, because she's completely wet. Perhaps she's had some bad news and doesn't want to go home.", tr: { ru: "Трудно сказать. Ей вряд ли это нравится, ведь она совсем промокла. Возможно, она получила плохие новости и не хочет идти домой.", uz: "Aytish qiyin. Bundan zavqlanayotgan bo‘lishi mumkin emas, chunki u butunlay ho‘l bo‘lgan. Balki yomon xabar olgandir va uyga borgisi kelmayotgandir." } },
+        ],
+      },
+      {
+        t: "write", min: 100,
+        prompt: {
+          en: "Imagine a photo: an old man and a young boy are sitting at a table in a garden. There's a chessboard between them, and the boy is laughing. Describe the photo (at least 100 words). Say where things are, then speculate: who are they, where are they, what is happening, and how do they feel? Give a reason for each guess.",
+          ru: "Представьте фотографию: пожилой мужчина и мальчик сидят за столом в саду. Между ними шахматная доска, мальчик смеётся. Опишите фото (не меньше 100 слов). Скажите, где что находится, затем сделайте предположения: кто они, где они, что происходит и что они чувствуют? Обоснуйте каждое предположение.",
+          uz: "Rasmni tasavvur qiling: bog‘da stol atrofida keksa kishi va kichkina bola o‘tiribdi. Ular orasida shaxmat taxtasi bor, bola kulyapti. Rasmni tasvirlang (kamida 100 so‘z). Narsalar qayerda ekanini ayting, keyin taxmin qiling: ular kim, qayerda, nima bo‘lyapti va o‘zlarini qanday his qilyapti? Har bir taxmin uchun sabab keltiring.",
+        },
+        tips: [
+          { en: "Start with In this photo I can see… and use in the foreground / in the background.", ru: "Начните с In this photo I can see… и используйте in the foreground / in the background.", uz: "In this photo I can see… bilan boshlang va in the foreground / in the background ishlating." },
+          { en: "Use must, might / could and can't, and Judging by… for evidence.", ru: "Используйте must, might / could и can't, а для доказательств — Judging by…", uz: "must, might / could va can't ishlating, dalil uchun esa Judging by…" },
+          { en: "Remember: looks + adjective, looks like + noun.", ru: "Помните: looks + прилагательное, looks like + существительное.", uz: "Esda tuting: looks + sifat, looks like + ot." },
+        ],
+        model: "In this photo I can see an old man and a young boy sitting at a wooden table in a garden. In the foreground there's a chessboard, and in the background there are some fruit trees. Judging by the sunshine and their T-shirts, it must be summer. The man looks about seventy, so he might be the boy's grandfather. They could be at the family's house in the countryside. The boy is laughing, so he must be winning the game, or perhaps his grandfather has just made a funny mistake. The old man doesn't look upset at all. In fact, he looks very relaxed and proud. It looks as if they spend a lot of time together.",
+        modelTr: {
+          ru: "На этой фотографии я вижу пожилого мужчину и мальчика, которые сидят за деревянным столом в саду. На переднем плане шахматная доска, а на заднем — фруктовые деревья. Судя по солнцу и футболкам, должно быть, лето. Мужчине на вид около семидесяти, так что он, возможно, дедушка мальчика. Они могут быть на семейной даче за городом. Мальчик смеётся, значит, он, должно быть, выигрывает партию, а может, дедушка только что сделал смешную ошибку. Пожилой мужчина совсем не выглядит расстроенным. Наоборот, он кажется очень спокойным и гордым. Похоже, они проводят много времени вместе.",
+          uz: "Bu rasmda bog‘da yog‘och stol atrofida o‘tirgan keksa kishi va kichkina bolani ko‘ryapman. Old fonda shaxmat taxtasi, orqa fonda esa mevali daraxtlar bor. Quyoshga va futbolkalariga qaraganda, yoz bo‘lsa kerak. Kishi yetmish yoshlarda ko‘rinadi, demak, u bolaning bobosi bo‘lishi mumkin. Ular oilaning qishloqdagi hovlisida bo‘lishi mumkin. Bola kulyapti, demak, u o‘yinda yutayotgan bo‘lsa kerak, yoki balki bobosi hozirgina kulgili xato qilgandir. Keksa kishi umuman xafa ko‘rinmaydi. Aksincha, u juda xotirjam va mamnun ko‘rinadi. Ular ko‘p vaqtni birga o‘tkazishadiganga o‘xshaydi.",
+        },
+      },
+    ],
+    quiz: [
+      {
+        id: "b1-deduce-speak-q1", kind: "mc", instr: CHOOSE,
+        prompt: "Which is the best start for describing a photo?",
+        options: ["In this photo I can see two women in a market.", "There is woman, woman, market.", "On this photo I am seeing two women."], answer: 0,
+        hint: { en: "Check the preposition and the verb.", ru: "Проверьте предлог и глагол.", uz: "Predlog va fe’lni tekshiring." },
+        why: { en: "In this photo (not on), I can see (not I am seeing).", ru: "In this photo (а не on), I can see (а не I am seeing).", uz: "In this photo (on emas), I can see (I am seeing emas)." },
+      },
+      {
+        id: "b1-deduce-speak-q2", kind: "mc", instr: CHOOSE,
+        prompt: "He's holding a camera and a map. He ___ be a tourist.",
+        options: ["must", "mustn't", "can"], answer: 0,
+        hint: { en: "Strong evidence, positive guess.", ru: "Сильный факт, утвердительный вывод.", uz: "Kuchli dalil, bo‘lishli xulosa." },
+        why: { en: "The camera and the map are strong evidence: He must be a tourist.", ru: "Фотоаппарат и карта — сильные доказательства: He must be a tourist.", uz: "Fotoapparat va xarita — kuchli dalil: He must be a tourist." },
+      },
+      {
+        id: "b1-deduce-speak-q3", kind: "fill",
+        instr: { en: "Complete with one word.", ru: "Дополните одним словом.", uz: "Bitta so‘z bilan to‘ldiring." },
+        prompt: "It looks ___ if they're having a picnic.",
+        answer: ["as"],
+        tr: { ru: "Похоже, что у них пикник.", uz: "Ular piknik qilayotganga o‘xshaydi." },
+        hint: { en: "look ___ if + sentence.", ru: "look ___ if + предложение.", uz: "look ___ if + gap." },
+        why: { en: "look as if + a full sentence: It looks as if they're having a picnic.", ru: "look as if + полное предложение: It looks as if they're having a picnic.", uz: "look as if + to‘liq gap: It looks as if they're having a picnic." },
+      },
+      {
+        id: "b1-deduce-speak-q4", kind: "fix", instr: FIX,
+        sentence: "The little girl looks like sad because she's crying.", at: 4, answer: ["very", "so", "really", "quite"],
+        hint: { en: "sad is an adjective. Replace like with a word that makes sad stronger.", ru: "sad — прилагательное. Замените like словом, которое усиливает sad.", uz: "sad — sifat. like ni sad ni kuchaytiradigan so‘z bilan almashtiring." },
+        why: { en: "look + adjective, no like: The little girl looks very sad.", ru: "look + прилагательное, без like: The little girl looks very sad.", uz: "look + sifat, like siz: The little girl looks very sad." },
+      },
+      {
+        id: "b1-deduce-speak-q5", kind: "mc", instr: CHOOSE,
+        prompt: "What is the best strategy for describing a photo in an exam?",
+        options: ["Describe, guess and give a reason.", "List everything you can see.", "Stay silent until you are sure."], answer: 0,
+        hint: { en: "Three steps.", ru: "Три шага.", uz: "Uch qadam." },
+        why: { en: "Describe → Guess → Reason shows both your vocabulary and your grammar.", ru: "Описание → предположение → обоснование показывает и словарный запас, и грамматику.", uz: "Tasvir → taxmin → sabab ham lug‘at boyligingizni, ham grammatikangizni ko‘rsatadi." },
+      },
+    ],
+  },
+  {
+    id: "b1-crime-words", level: "b1", unit: "b1-u8", title: "Crime and law (basic)",
+    mins: 15, skills: ["vocabulary", "reading", "speaking"],
+    goal: {
+      en: "You will be able to use basic words for crime and the law (crime, thief, burglar, witness, arrest, court, guilty, fine, prison…), tell the difference between steal and rob, and report a simple crime story.",
+      ru: "Вы научитесь использовать базовые слова о преступлениях и законе (crime, thief, burglar, witness, arrest, court, guilty, fine, prison…), различать steal и rob и пересказывать простую историю о преступлении.",
+      uz: "Siz jinoyat va qonun haqidagi asosiy so‘zlarni (crime, thief, burglar, witness, arrest, court, guilty, fine, prison…) ishlatishni, steal va rob farqini ajratishni hamda oddiy jinoyat voqeasini hikoya qilishni o‘rganasiz.",
+    },
+    blocks: [
+      {
+        t: "explain",
+        head: { en: "Crimes and criminals", ru: "Преступления и преступники", uz: "Jinoyatlar va jinoyatchilar" },
+        body: {
+          en: "A crime is something that is against the law, and a person who does it is a criminal. We say commit a crime (not make or do a crime). For many crimes, English has three related words: the crime, the person and the verb. Learn them together as a family.",
+          ru: "Crime — это действие, нарушающее закон, а человек, который его совершает, — criminal (преступник). Говорят commit a crime — совершить преступление (а не make или do a crime). Для многих преступлений в английском есть три связанных слова: само преступление, человек и глагол. Учите их вместе, как семью слов.",
+          uz: "Crime — qonunga zid harakat, uni qilgan odam esa criminal (jinoyatchi). commit a crime — jinoyat sodir etmoq deyiladi (make yoki do a crime emas). Ko‘p jinoyatlar uchun ingliz tilida bir-biriga bog‘liq uchta so‘z bor: jinoyatning o‘zi, odam va fe’l. Ularni bitta so‘zlar oilasi sifatida birga o‘rganing.",
+        },
+        rules: [
+          { en: "theft – a thief – steal (stole, stolen): taking something that isn't yours", ru: "theft (кража) – a thief (вор) – steal (stole, stolen): взять чужое", uz: "theft (o‘g‘irlik) – a thief (o‘g‘ri) – steal (stole, stolen): o‘zganikini olmoq" },
+          { en: "robbery – a robber – rob (robbed): taking from a person or a place, often with violence", ru: "robbery (ограбление) – a robber (грабитель) – rob (robbed): отнять у человека или из места, часто с насилием", uz: "robbery (talonchilik) – a robber (talonchi) – rob (robbed): odamdan yoki joydan, ko‘pincha zo‘ravonlik bilan tortib olmoq" },
+          { en: "burglary – a burglar – break into a house: entering a building to steal", ru: "burglary (кража со взломом) – a burglar (взломщик) – break into a house: проникнуть в здание, чтобы украсть", uz: "burglary (uyni o‘marish) – a burglar (uy o‘g‘risi) – break into a house: o‘g‘irlik qilish uchun binoga bostirib kirmoq" },
+          { en: "commit a crime · a serious / minor crime · report a crime to the police", ru: "commit a crime (совершить преступление) · a serious / minor crime (тяжкое / мелкое) · report a crime to the police (заявить в полицию)", uz: "commit a crime (jinoyat sodir etmoq) · a serious / minor crime (og‘ir / yengil) · report a crime to the police (politsiyaga xabar bermoq)" },
+        ],
+        pattern: "crime – person – verb: theft – thief – steal",
+      },
+      {
+        t: "explain",
+        head: { en: "steal or rob? A common trap", ru: "steal или rob? Частая ловушка", uz: "steal yoki rob? Ko‘p uchraydigan tuzoq" },
+        body: {
+          en: "In Russian and Uzbek one verb (украсть / o‘g‘irlamoq) often covers both, but English has two patterns. You steal a THING (from a person or a place). You rob a PERSON or a PLACE (of a thing). So: Someone stole my phone. / Someone robbed me. In the passive: My phone was stolen. / I was robbed. Never say \"robbed my phone\" or \"stole me\".",
+          ru: "В русском одним глаголом «украсть, ограбить» часто передают оба значения, а в английском две разные конструкции. Steal — ВЕЩЬ (from a person / place: у кого / откуда). Rob — ЧЕЛОВЕКА или МЕСТО (of a thing: лишить чего-то). Поэтому: Someone stole my phone. (У меня украли телефон.) / Someone robbed me. (Меня ограбили.) В страдательном залоге: My phone was stolen. / I was robbed. Никогда не говорите «robbed my phone» или «stole me».",
+          uz: "O‘zbek tilida bitta fe’l (o‘g‘irlamoq, talamoq) ko‘pincha ikkala ma’noni beradi, ingliz tilida esa ikki xil qolip bor. Steal — NARSAni o‘g‘irlamoq (from a person / place: kimdan / qayerdan). Rob — ODAMni yoki JOYni talamoq (of a thing). Shuning uchun: Someone stole my phone. (Telefonimni o‘g‘irlashdi.) / Someone robbed me. (Meni talashdi.) Majhul nisbatda: My phone was stolen. / I was robbed. Hech qachon «robbed my phone» yoki «stole me» demang.",
+        },
+        rules: [
+          { en: "steal + thing (+ from + person / place): He stole a bike from the shop.", ru: "steal + вещь (+ from + человек / место): He stole a bike from the shop.", uz: "steal + narsa (+ from + odam / joy): He stole a bike from the shop." },
+          { en: "rob + person / place (+ of + thing): They robbed a bank. They robbed him of his watch.", ru: "rob + человек / место (+ of + вещь): They robbed a bank. They robbed him of his watch.", uz: "rob + odam / joy (+ of + narsa): They robbed a bank. They robbed him of his watch." },
+          { en: "Passive: My wallet was stolen. (thing) · The bank was robbed. (place) · I was robbed. (person)", ru: "Пассив: My wallet was stolen. (вещь) · The bank was robbed. (место) · I was robbed. (человек)", uz: "Majhul nisbat: My wallet was stolen. (narsa) · The bank was robbed. (joy) · I was robbed. (odam)" },
+          { en: "Forms: steal – stole – stolen · rob – robbed – robbed (double b)", ru: "Формы: steal – stole – stolen · rob – robbed – robbed (двойная b)", uz: "Shakllar: steal – stole – stolen · rob – robbed – robbed (ikkita b)" },
+        ],
+        pattern: "steal a THING · rob a PERSON / PLACE",
+      },
+      {
+        t: "explain",
+        head: { en: "From crime to court", ru: "От преступления до суда", uz: "Jinoyatdan sudgacha" },
+        body: {
+          en: "Here is the usual story of a crime. A witness sees the crime and tells the police. A police officer arrests the suspect (arrest someone for doing something). Then the case goes to court, where a judge (and sometimes a jury) decides if the person is guilty or innocent. If they are guilty, the punishment might be a fine (money) or prison. Note the prepositions: guilty of theft, arrested for stealing, go to prison, sent to prison, in prison.",
+          ru: "Обычная история преступления такова. Свидетель (witness) видит преступление и сообщает в полицию. Полицейский арестовывает (arrest) подозреваемого: arrest someone for doing something. Потом дело передают в суд (court), где судья (judge), а иногда присяжные, решает, виновен человек (guilty) или невиновен (innocent). Если он виновен, наказанием может быть штраф (fine) или тюрьма (prison). Обратите внимание на предлоги: guilty of theft, arrested for stealing, go to prison, sent to prison, in prison.",
+          uz: "Jinoyatning odatiy tarixi shunday. Guvoh (witness) jinoyatni ko‘radi va politsiyaga xabar beradi. Politsiyachi gumondorni hibsga oladi (arrest): arrest someone for doing something. Keyin ish sudga (court) o‘tadi, u yerda sudya (judge), ba’zan esa hakamlar hay’ati odam aybdor (guilty) yoki aybsiz (innocent) ekanini hal qiladi. Agar u aybdor bo‘lsa, jazo jarima (fine) yoki qamoq (prison) bo‘lishi mumkin. Predloglarga e’tibor bering: guilty of theft, arrested for stealing, go to prison, sent to prison, in prison.",
+        },
+        rules: [
+          { en: "witness a crime → report it → the police arrest the suspect", ru: "witness a crime (стать свидетелем) → report it (заявить) → the police arrest the suspect (арестовать подозреваемого)", uz: "witness a crime (guvoh bo‘lmoq) → report it (xabar bermoq) → the police arrest the suspect (gumondorni hibsga olmoq)" },
+          { en: "go to court → the judge finds him guilty (of…) / innocent", ru: "go to court (предстать перед судом) → the judge finds him guilty (of…) / innocent (судья признаёт виновным / невиновным)", uz: "go to court (sudga bormoq) → the judge finds him guilty (of…) / innocent (sudya aybdor / aybsiz deb topadi)" },
+          { en: "pay a fine · go to prison / be sent to prison · spend two years in prison", ru: "pay a fine (заплатить штраф) · go to prison / be sent to prison (сесть в тюрьму) · spend two years in prison (провести два года в тюрьме)", uz: "pay a fine (jarima to‘lamoq) · go to prison / be sent to prison (qamalmoq) · spend two years in prison (ikki yil qamoqda o‘tirmoq)" },
+          { en: "the police is plural: The police are… / The police have arrested…", ru: "the police — множественное число: The police are… / The police have arrested…", uz: "the police — ko‘plikda: The police are… / The police have arrested…" },
+        ],
+        pattern: "witness → police → arrest → court → judge → guilty / innocent → fine / prison",
+      },
+      {
+        t: "examples",
+        items: [
+          { en: "Someone stole my phone on the metro.", tr: { ru: "В метро у меня украли телефон.", uz: "Metroda telefonimni o‘g‘irlab ketishdi." }, hl: "stole my phone" },
+          { en: "Two men robbed a jewellery shop in the city centre.", tr: { ru: "Двое мужчин ограбили ювелирный магазин в центре города.", uz: "Ikki erkak shahar markazidagi zargarlik do‘konini talon-toroj qildi." }, hl: "robbed a jewellery shop" },
+          { en: "My grandmother was robbed on her way home from the market.", tr: { ru: "Мою бабушку ограбили по дороге с рынка.", uz: "Buvimni bozordan uyga qaytayotganda talab ketishdi." }, hl: "was robbed", note: { en: "A person is robbed; a thing is stolen.", ru: "Человека грабят (robbed), а вещь крадут (stolen).", uz: "Odam talanadi (robbed), narsa esa o‘g‘irlanadi (stolen)." } },
+          { en: "A burglar broke into our neighbours' flat while they were on holiday.", tr: { ru: "Пока соседи были в отпуске, в их квартиру залез вор.", uz: "Qo‘shnilarimiz ta’tilda bo‘lganida, ularning kvartirasiga o‘g‘ri tushdi." }, hl: "broke into" },
+          { en: "A witness saw the thief and called the police.", tr: { ru: "Свидетель увидел вора и вызвал полицию.", uz: "Guvoh o‘g‘rini ko‘rib, politsiyani chaqirdi." }, hl: "A witness" },
+          { en: "The police arrested him for stealing a car.", tr: { ru: "Полиция арестовала его за кражу машины.", uz: "Politsiya uni mashina o‘g‘irlagani uchun hibsga oldi." }, hl: "arrested him for stealing" },
+          { en: "The judge found her guilty of theft.", tr: { ru: "Судья признал её виновной в краже.", uz: "Sudya uni o‘g‘irlikda aybdor deb topdi." }, hl: "guilty of theft" },
+          { en: "He said he was innocent, but nobody believed him.", tr: { ru: "Он сказал, что невиновен, но ему никто не поверил.", uz: "U aybsiz ekanini aytdi, lekin unga hech kim ishonmadi." }, hl: "innocent" },
+          { en: "She had to pay a fine for parking in the wrong place.", tr: { ru: "Ей пришлось заплатить штраф за парковку в неположенном месте.", uz: "Noto‘g‘ri joyda mashina qo‘ygani uchun jarima to‘lashiga to‘g‘ri keldi." }, hl: "pay a fine" },
+          { en: "The robber was sent to prison for five years.", tr: { ru: "Грабителя посадили в тюрьму на пять лет.", uz: "Talonchi besh yilga qamoqqa yuborildi." }, hl: "sent to prison" },
+        ],
+      },
+      {
+        t: "vocab",
+        words: [
+          { w: "crime", ipa: "/kraɪm/", pos: "noun", def: { en: "an action that is against the law", ru: "действие, нарушающее закон; преступление", uz: "qonunga zid harakat; jinoyat" }, tr: { ru: "преступление", uz: "jinoyat" }, ex: "Crime in our city has fallen this year.", exTr: { ru: "В этом году преступность в нашем городе снизилась.", uz: "Bu yil shahrimizda jinoyatchilik kamaydi." } },
+          { w: "criminal", ipa: "/ˈkrɪm.ɪ.nəl/", pos: "noun", def: { en: "a person who has committed a crime", ru: "человек, совершивший преступление; преступник", uz: "jinoyat sodir etgan odam; jinoyatchi" }, tr: { ru: "преступник", uz: "jinoyatchi" }, ex: "The police are looking for a dangerous criminal.", exTr: { ru: "Полиция ищет опасного преступника.", uz: "Politsiya xavfli jinoyatchini qidiryapti." } },
+          { w: "thief", ipa: "/θiːf/", pos: "noun", def: { en: "a person who steals things, usually secretly (plural: thieves)", ru: "человек, который ворует, обычно тайно (мн. ч. thieves); вор", uz: "odatda yashirincha narsa o‘g‘irlaydigan odam (ko‘plik: thieves); o‘g‘ri" }, tr: { ru: "вор", uz: "o‘g‘ri" }, ex: "A thief took my bag while I was paying.", exTr: { ru: "Пока я расплачивалась, вор забрал мою сумку.", uz: "Men pul to‘layotganimda o‘g‘ri sumkamni olib ketdi." } },
+          { w: "steal", ipa: "/stiːl/", pos: "verb", def: { en: "to take something that belongs to someone else (stole, stolen)", ru: "взять то, что принадлежит другому (stole, stolen); красть", uz: "boshqa birovga tegishli narsani olmoq (stole, stolen); o‘g‘irlamoq" }, tr: { ru: "красть", uz: "o‘g‘irlamoq" }, ex: "Someone stole my bike from outside the shop.", exTr: { ru: "Кто-то украл мой велосипед у магазина.", uz: "Kimdir do‘kon oldidan velosipedimni o‘g‘irladi." } },
+          { w: "robber", ipa: "/ˈrɒb.ə/", pos: "noun", def: { en: "a person who takes money or things from a person or a place, often using violence", ru: "человек, который отнимает деньги или вещи у людей или из мест, часто с применением силы; грабитель", uz: "odamdan yoki joydan, ko‘pincha kuch ishlatib, pul yoki narsa tortib oladigan odam; talonchi" }, tr: { ru: "грабитель", uz: "talonchi" }, ex: "The bank robbers escaped in a black car.", exTr: { ru: "Грабители банка скрылись на чёрной машине.", uz: "Bank talonchilari qora mashinada qochib ketishdi." } },
+          { w: "rob", ipa: "/rɒb/", pos: "verb", def: { en: "to take money or things from a person or a place (robbed, robbed)", ru: "отнять деньги или вещи у человека или из какого-то места (robbed, robbed); грабить", uz: "odamdan yoki biror joydan pul yoki narsa tortib olmoq (robbed, robbed); talamoq" }, tr: { ru: "грабить", uz: "talamoq" }, ex: "Two men robbed the petrol station last night.", exTr: { ru: "Вчера ночью двое мужчин ограбили заправку.", uz: "Kecha kechasi ikki erkak yoqilg‘i quyish shoxobchasini talab ketdi." } },
+          { w: "burglar", ipa: "/ˈbɜː.ɡlə/", pos: "noun", def: { en: "a person who goes into a building, usually at night, to steal things", ru: "человек, который проникает в здание (обычно ночью), чтобы украсть; взломщик, квартирный вор", uz: "odatda kechasi narsa o‘g‘irlash uchun binoga kiradigan odam; uy o‘g‘risi" }, tr: { ru: "взломщик", uz: "uy o‘g‘risi" }, ex: "The burglar came in through the kitchen window.", exTr: { ru: "Взломщик проник через кухонное окно.", uz: "Uy o‘g‘risi oshxona derazasidan kirgan." } },
+          { w: "witness", ipa: "/ˈwɪt.nəs/", pos: "noun", def: { en: "a person who sees a crime or an accident happen", ru: "человек, который видел преступление или происшествие; свидетель", uz: "jinoyat yoki baxtsiz hodisa sodir bo‘lganini ko‘rgan odam; guvoh" }, tr: { ru: "свидетель", uz: "guvoh" }, ex: "The police are asking witnesses to call them.", exTr: { ru: "Полиция просит свидетелей позвонить.", uz: "Politsiya guvohlardan qo‘ng‘iroq qilishni so‘ramoqda." } },
+          { w: "arrest", ipa: "/əˈrest/", pos: "verb", def: { en: "(of the police) to take someone away because they may have committed a crime", ru: "(о полиции) задержать человека, который, возможно, совершил преступление; арестовать", uz: "(politsiya haqida) jinoyat qilgan bo‘lishi mumkin bo‘lgan odamni olib ketmoq; hibsga olmoq" }, tr: { ru: "арестовать", uz: "hibsga olmoq" }, ex: "The police arrested three men after the robbery.", exTr: { ru: "После ограбления полиция арестовала троих мужчин.", uz: "Talonchilikdan keyin politsiya uch erkakni hibsga oldi." } },
+          { w: "court", ipa: "/kɔːt/", pos: "noun", def: { en: "the place where a judge decides if someone is guilty", ru: "место, где судья решает, виновен ли человек; суд", uz: "sudya odamning aybdor yoki aybsizligini hal qiladigan joy; sud" }, tr: { ru: "суд", uz: "sud" }, ex: "The case will go to court next month.", exTr: { ru: "Дело рассмотрят в суде в следующем месяце.", uz: "Ish keyingi oy sudda ko‘riladi." } },
+          { w: "judge", ipa: "/dʒʌdʒ/", pos: "noun", def: { en: "the person who controls a court and decides the punishment", ru: "человек, который руководит судом и назначает наказание; судья", uz: "sudni boshqaradigan va jazoni belgilaydigan odam; sudya" }, tr: { ru: "судья", uz: "sudya" }, ex: "The judge sent him to prison for two years.", exTr: { ru: "Судья приговорил его к двум годам тюрьмы.", uz: "Sudya uni ikki yilga qamoqqa hukm qildi." } },
+          { w: "guilty", ipa: "/ˈɡɪl.ti/", pos: "adjective", def: { en: "having done a crime (guilty of…); also feeling bad about something you did", ru: "совершивший преступление (guilty of…); также чувствующий вину; виновный", uz: "jinoyat qilgan (guilty of…); shuningdek, qilgan ishidan o‘zini aybdor his qiladigan; aybdor" }, tr: { ru: "виновный", uz: "aybdor" }, ex: "He was found guilty of robbery.", exTr: { ru: "Его признали виновным в ограблении.", uz: "U talonchilikda aybdor deb topildi." } },
+          { w: "innocent", ipa: "/ˈɪn.ə.sənt/", pos: "adjective", def: { en: "not guilty; did not do the crime", ru: "не виновный; не совершавший преступления; невиновный", uz: "aybdor emas; jinoyatni qilmagan; aybsiz" }, tr: { ru: "невиновный", uz: "aybsiz" }, ex: "She was innocent, so the judge let her go.", exTr: { ru: "Она была невиновна, поэтому судья её отпустил.", uz: "U aybsiz edi, shuning uchun sudya uni qo‘yib yubordi." } },
+          { w: "fine", ipa: "/faɪn/", pos: "noun", def: { en: "money you must pay as a punishment", ru: "деньги, которые нужно заплатить в качестве наказания; штраф", uz: "jazo sifatida to‘lanishi kerak bo‘lgan pul; jarima" }, tr: { ru: "штраф", uz: "jarima" }, ex: "I got a fine for driving too fast.", exTr: { ru: "Я получил штраф за превышение скорости.", uz: "Juda tez haydaganim uchun jarima oldim." } },
+          { w: "prison", ipa: "/ˈprɪz.ən/", pos: "noun", def: { en: "a building where criminals must stay as a punishment", ru: "здание, где преступники отбывают наказание; тюрьма", uz: "jinoyatchilar jazo sifatida saqlanadigan bino; qamoqxona" }, tr: { ru: "тюрьма", uz: "qamoqxona" }, ex: "He spent three years in prison.", exTr: { ru: "Он провёл три года в тюрьме.", uz: "U uch yil qamoqda o‘tirdi." } },
+        ],
+      },
+      {
+        t: "reading",
+        title: "Bike thief caught by \"balcony detective\"",
+        text: "Tashkent, Tuesday. A 72-year-old woman has helped the police to catch a thief who stole more than twenty bicycles from outside a sports centre in the city.\n\nNodira Yusupova was sitting on her balcony on Saturday morning when she saw a young man cutting the lock of a blue bicycle. \"He looked very calm, as if it was his own bike,\" she said. She took a photo with her phone and called the police. Twenty minutes later, two police officers arrested the man in a nearby street. He still had the bike with him.\n\nOn Monday the 24-year-old man appeared in court. He said he was innocent, but the judge looked at Mrs Yusupova's photo and found him guilty of theft. He had to pay a large fine and give back the bikes, and he will spend six months in prison.\n\nMrs Yusupova's neighbours now have a new name for her: \"the balcony detective\".",
+        tr: {
+          ru: "Ташкент, вторник. 72-летняя женщина помогла полиции поймать вора, который украл более двадцати велосипедов у одного из спортивных центров города.\n\nВ субботу утром Нодира Юсупова сидела на балконе, когда увидела, как молодой человек перерезает замок синего велосипеда. «Он выглядел очень спокойным, как будто это был его собственный велосипед», — рассказала она. Она сфотографировала его на телефон и позвонила в полицию. Через двадцать минут двое полицейских задержали мужчину на соседней улице. Велосипед всё ещё был при нём.\n\nВ понедельник 24-летний мужчина предстал перед судом. Он заявил, что невиновен, но судья посмотрел на фотографию госпожи Юсуповой и признал его виновным в краже. Ему пришлось заплатить крупный штраф и вернуть велосипеды, а ещё он проведёт шесть месяцев в тюрьме.\n\nТеперь у соседей есть для госпожи Юсуповой новое прозвище: «детектив с балкона».",
+          uz: "Toshkent, seshanba. 72 yoshli ayol shahardagi sport markazi oldidan yigirmadan ortiq velosipedni o‘g‘irlagan o‘g‘rini qo‘lga olishda politsiyaga yordam berdi.\n\nShanba kuni ertalab Nodira Yusupova balkonida o‘tirgan edi, shunda u bir yigitning ko‘k velosiped qulfini kesayotganini ko‘rib qoldi. «U juda xotirjam ko‘rinardi, go‘yo bu o‘zining velosipedidek», — dedi u. U telefonida suratga oldi va politsiyaga qo‘ng‘iroq qildi. Yigirma daqiqadan keyin ikki politsiyachi o‘sha erkakni yaqin ko‘chada hibsga oldi. Velosiped hali ham uning yonida edi.\n\nDushanba kuni 24 yoshli erkak sudga keltirildi. U o‘zini aybsiz deb aytdi, lekin sudya Yusupova opaning suratini ko‘rib, uni o‘g‘irlikda aybdor deb topdi. U katta jarima to‘lashi va velosipedlarni qaytarib berishiga to‘g‘ri keldi, shuningdek, olti oy qamoqda o‘tiradi.\n\nEndi qo‘shnilari Yusupova opani yangi nom bilan atashadi: «balkondagi detektiv».",
+        },
+        note: {
+          en: "Find the crime words in the text: thief, stole, police officers, arrested, court, innocent, judge, guilty of theft, fine, prison.",
+          ru: "Найдите в тексте слова о преступлении: thief, stole, police officers, arrested, court, innocent, judge, guilty of theft, fine, prison.",
+          uz: "Matndan jinoyat haqidagi so‘zlarni toping: thief, stole, police officers, arrested, court, innocent, judge, guilty of theft, fine, prison.",
+        },
+      },
+      {
+        t: "mistakes",
+        items: [
+          {
+            wrong: "Someone robbed my phone.", right: "Someone stole my phone.",
+            why: { en: "You steal a thing. You rob a person or a place: Someone robbed me.", ru: "Вещь крадут — steal. Человека или место грабят — rob: Someone robbed me.", uz: "Narsa o‘g‘irlanadi — steal. Odam yoki joy talanadi — rob: Someone robbed me." },
+          },
+          {
+            wrong: "A thief stole me in the market.", right: "A thief robbed me in the market. / A thief stole my bag in the market.",
+            why: { en: "steal is not used with a person as the object. Use rob + person, or steal + thing.", ru: "После steal не ставится человек. Используйте rob + человек или steal + вещь.", uz: "steal dan keyin odam kelmaydi. rob + odam yoki steal + narsa ishlating." },
+          },
+          {
+            wrong: "He made a crime.", right: "He committed a crime.",
+            why: { en: "The collocation is commit a crime (совершить / sodir etmoq), not make or do.", ru: "Устойчивое сочетание — commit a crime (совершить преступление), а не make или do.", uz: "Barqaror birikma — commit a crime (jinoyat sodir etmoq), make yoki do emas." },
+          },
+          {
+            wrong: "The police has arrested the robber.", right: "The police have arrested the robber.",
+            why: { en: "the police is always plural in English: the police are / have.", ru: "the police в английском всегда во множественном числе: the police are / have.", uz: "Ingliz tilida the police har doim ko‘plikda: the police are / have." },
+          },
+          {
+            wrong: "She was found guilty in the robbery.", right: "She was found guilty of the robbery.",
+            why: { en: "guilty of + crime (виновен в… / …da aybdor). Don't translate «в» / «-da» as in.", ru: "guilty of + преступление. Не переводите «в» как in.", uz: "guilty of + jinoyat. «-da» ni in deb tarjima qilmang." },
+          },
+          {
+            wrong: "He was sent in prison for three years.", right: "He was sent to prison for three years.",
+            why: { en: "go / be sent to prison (movement), but be in prison (place). No the in both.", ru: "go / be sent to prison (движение), но be in prison (место). Артикль the не нужен.", uz: "go / be sent to prison (harakat), lekin be in prison (joy). Ikkalasida ham the kerak emas." },
+          },
+        ],
+      },
+      {
+        t: "ex", ex: {
+          id: "b1-crime-words-e1", kind: "match",
+          instr: { en: "Match each person with the correct description.", ru: "Соедините каждого человека с правильным описанием.", uz: "Har bir odamni to‘g‘ri tavsif bilan moslang." },
+          pairs: [
+            { en: "thief", m: { en: "takes things secretly", ru: "тайно берёт чужие вещи", uz: "yashirincha birovning narsasini oladi" } },
+            { en: "robber", m: { en: "takes money from a person or a bank, often with violence", ru: "отнимает деньги у человека или из банка, часто с насилием", uz: "odamdan yoki bankdan, ko‘pincha zo‘ravonlik bilan pul tortib oladi" } },
+            { en: "burglar", m: { en: "breaks into houses to steal", ru: "проникает в дома, чтобы красть", uz: "o‘g‘irlik qilish uchun uylarga bostirib kiradi" } },
+            { en: "witness", m: { en: "sees a crime and tells the police", ru: "видит преступление и сообщает полиции", uz: "jinoyatni ko‘radi va politsiyaga aytadi" } },
+            { en: "judge", m: { en: "decides the punishment in court", ru: "назначает наказание в суде", uz: "sudda jazoni belgilaydi" } },
+            { en: "police officer", m: { en: "arrests suspects", ru: "арестовывает подозреваемых", uz: "gumondorlarni hibsga oladi" } },
+          ],
+          hint: { en: "Think about what each person does.", ru: "Подумайте, что делает каждый человек.", uz: "Har bir odam nima qilishini o‘ylang." },
+          why: { en: "thief – steals, robber – robs, burglar – breaks in, witness – sees, judge – decides, police officer – arrests.", ru: "thief – крадёт, robber – грабит, burglar – взламывает, witness – видит, judge – решает, police officer – арестовывает.", uz: "thief – o‘g‘irlaydi, robber – talaydi, burglar – bostirib kiradi, witness – ko‘radi, judge – hal qiladi, police officer – hibsga oladi." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "b1-crime-words-e2", kind: "mc", instr: CHOOSE,
+          prompt: "Someone ___ my wallet on the bus.",
+          options: ["stole", "robbed", "stolen"], answer: 0,
+          wrong: { 1: { en: "You rob a person or a place, not a thing. A wallet is a thing.", ru: "rob — человека или место, а не вещь. Кошелёк — вещь.", uz: "rob — odamni yoki joyni, narsani emas. Hamyon — narsa." } },
+          hint: { en: "A wallet is a thing.", ru: "Кошелёк — это вещь.", uz: "Hamyon — narsa." },
+          why: { en: "steal + thing: Someone stole my wallet.", ru: "steal + вещь: Someone stole my wallet.", uz: "steal + narsa: Someone stole my wallet." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "b1-crime-words-e3", kind: "mc", instr: CHOOSE,
+          prompt: "Three men in masks ___ the bank and escaped in a car.",
+          options: ["robbed", "stole", "burgled"], answer: 0,
+          wrong: { 1: { en: "You steal money FROM a bank, but you rob a bank.", ru: "Деньги крадут ИЗ банка (steal from), а сам банк грабят (rob).", uz: "Pulni bankdan o‘g‘irlashadi (steal from), bankning o‘zini esa talashadi (rob)." } },
+          hint: { en: "A bank is a place.", ru: "Банк — это место.", uz: "Bank — joy." },
+          why: { en: "rob + place: They robbed the bank.", ru: "rob + место: They robbed the bank.", uz: "rob + joy: They robbed the bank." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "b1-crime-words-e4", kind: "mc", instr: CHOOSE,
+          prompt: "I was ___ on my way home last night. They took my phone and my watch.",
+          options: ["robbed", "stolen", "stole"], answer: 0,
+          wrong: { 1: { en: "A person is robbed. Things are stolen: My phone was stolen.", ru: "Человека грабят (robbed). Вещи крадут: My phone was stolen.", uz: "Odam talanadi (robbed). Narsalar o‘g‘irlanadi: My phone was stolen." } },
+          hint: { en: "The subject I is a person.", ru: "Подлежащее I — это человек.", uz: "I ega — odam." },
+          why: { en: "Person + was robbed: I was robbed.", ru: "Человек + was robbed: I was robbed.", uz: "Odam + was robbed: I was robbed." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "b1-crime-words-e5", kind: "fill", instr: FILL_VERB,
+          prompt: "My bike was ___ (steal) from outside the library yesterday.",
+          answer: ["stolen"],
+          tr: { ru: "Вчера мой велосипед украли у библиотеки.", uz: "Kecha velosipedimni kutubxona oldidan o‘g‘irlab ketishdi." },
+          hint: { en: "Passive: was + 3rd form. steal – stole – ?", ru: "Пассив: was + 3-я форма. steal – stole – ?", uz: "Majhul nisbat: was + 3-shakl. steal – stole – ?" },
+          why: { en: "steal – stole – stolen: My bike was stolen.", ru: "steal – stole – stolen: My bike was stolen.", uz: "steal – stole – stolen: My bike was stolen." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "b1-crime-words-e6", kind: "fill",
+          instr: { en: "Complete with one word from the vocabulary.", ru: "Дополните одним словом из словаря урока.", uz: "Dars lug‘atidan bitta so‘z bilan to‘ldiring." },
+          prompt: "Two hours after the robbery, the police ___ a man at the train station.",
+          answer: ["arrested"],
+          tr: { ru: "Через два часа после ограбления полиция арестовала мужчину на вокзале.", uz: "Talonchilikdan ikki soat o‘tib politsiya vokzalda bir erkakni hibsga oldi." },
+          hint: { en: "What do the police do to a suspect? Past form.", ru: "Что полиция делает с подозреваемым? Прошедшая форма.", uz: "Politsiya gumondorga nima qiladi? O‘tgan zamon shakli." },
+          why: { en: "The police arrested a man (took him to the police station).", ru: "The police arrested a man — полиция задержала мужчину.", uz: "The police arrested a man — politsiya erkakni hibsga oldi." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "b1-crime-words-e7", kind: "fill",
+          instr: { en: "Complete with one word from the vocabulary.", ru: "Дополните одним словом из словаря урока.", uz: "Dars lug‘atidan bitta so‘z bilan to‘ldiring." },
+          prompt: "The judge decided that she was ___ and she went home free.",
+          answer: ["innocent"],
+          tr: { ru: "Судья решил, что она невиновна, и она ушла домой свободной.", uz: "Sudya uni aybsiz deb topdi va u ozod holda uyiga ketdi." },
+          hint: { en: "The opposite of guilty.", ru: "Противоположность guilty.", uz: "guilty ning teskarisi." },
+          why: { en: "innocent = not guilty, so she was free.", ru: "innocent = невиновна, поэтому её отпустили.", uz: "innocent = aybsiz, shuning uchun u ozod bo‘ldi." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "b1-crime-words-e8", kind: "fill",
+          instr: { en: "Complete with one word from the vocabulary.", ru: "Дополните одним словом из словаря урока.", uz: "Dars lug‘atidan bitta so‘z bilan to‘ldiring." },
+          prompt: "He parked in front of the hospital entrance, so he had to pay a ___.",
+          answer: ["fine"],
+          tr: { ru: "Он припарковался у входа в больницу, поэтому ему пришлось заплатить штраф.", uz: "U mashinasini kasalxona kirish joyi oldida qo‘ydi, shuning uchun jarima to‘lashiga to‘g‘ri keldi." },
+          hint: { en: "Money you pay as a punishment.", ru: "Деньги, которые платят в наказание.", uz: "Jazo sifatida to‘lanadigan pul." },
+          why: { en: "pay a fine = pay money as a punishment.", ru: "pay a fine = заплатить штраф.", uz: "pay a fine = jarima to‘lamoq." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "b1-crime-words-e9", kind: "multi", instr: CHOOSE_ALL,
+          prompt: "steal or rob? Which sentences are correct?",
+          options: ["Someone stole my laptop from the car.", "They robbed an old man in the park.", "A thief robbed my bike.", "My car was stolen last week.", "He stole the bank in 2019."], answer: [0, 1, 3],
+          hint: { en: "steal a thing, rob a person or a place.", ru: "steal — вещь, rob — человека или место.", uz: "steal — narsani, rob — odamni yoki joyni." },
+          why: { en: "A thief stole my bike (a thing). He robbed the bank (a place).", ru: "A thief stole my bike (вещь). He robbed the bank (место).", uz: "A thief stole my bike (narsa). He robbed the bank (joy)." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "b1-crime-words-e10", kind: "order", instr: ORDER,
+          words: ["The", "police", "arrested", "him", "for", "stealing", "a", "car."],
+          tr: { ru: "Полиция арестовала его за кражу машины.", uz: "Politsiya uni mashina o‘g‘irlagani uchun hibsga oldi." },
+          hint: { en: "arrest someone for + -ing.", ru: "arrest someone for + -ing.", uz: "arrest someone for + -ing." },
+          why: { en: "arrest + person + for + -ing: The police arrested him for stealing a car.", ru: "arrest + человек + for + -ing: The police arrested him for stealing a car.", uz: "arrest + odam + for + -ing: The police arrested him for stealing a car." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "b1-crime-words-e11", kind: "order", instr: ORDER_Q,
+          words: ["Did", "anyone", "see", "who", "robbed", "the", "shop?"],
+          tr: { ru: "Кто-нибудь видел, кто ограбил магазин?", uz: "Do‘konni kim talaganini birortasi ko‘rdimi?" },
+          hint: { en: "Did + anyone + see + who…?", ru: "Did + anyone + see + who…?", uz: "Did + anyone + see + who…?" },
+          why: { en: "Did anyone see who robbed the shop? (rob + place).", ru: "Did anyone see who robbed the shop? (rob + место).", uz: "Did anyone see who robbed the shop? (rob + joy)." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "b1-crime-words-e12", kind: "fix", instr: FIX,
+          sentence: "A thief robbed my bicycle from the garden.", at: 2, answer: ["stole", "took"],
+          hint: { en: "A bicycle is a thing.", ru: "Велосипед — вещь.", uz: "Velosiped — narsa." },
+          why: { en: "steal + thing: A thief stole my bicycle from the garden.", ru: "steal + вещь: A thief stole my bicycle from the garden.", uz: "steal + narsa: A thief stole my bicycle from the garden." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "b1-crime-words-e13", kind: "fix", instr: FIX,
+          sentence: "Two men stole a jewellery shop in the city centre.", at: 2, answer: ["robbed"],
+          hint: { en: "A shop is a place.", ru: "Магазин — это место.", uz: "Do‘kon — joy." },
+          why: { en: "rob + place: Two men robbed a jewellery shop.", ru: "rob + место: Two men robbed a jewellery shop.", uz: "rob + joy: Two men robbed a jewellery shop." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "b1-crime-words-e14", kind: "fix", instr: FIX,
+          sentence: "The judge decided he was innocent, so he went to prison for five years.", at: 5, answer: ["guilty"],
+          hint: { en: "Who goes to prison?", ru: "Кто попадает в тюрьму?", uz: "Kim qamoqqa tushadi?" },
+          why: { en: "Only a guilty person goes to prison: The judge decided he was guilty.", ru: "В тюрьму попадает только виновный: The judge decided he was guilty.", uz: "Faqat aybdor odam qamoqqa tushadi: The judge decided he was guilty." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "b1-crime-words-e15", kind: "mc",
+          instr: { en: "Read the news story. Choose the correct answer.", ru: "Прочитайте новость. Выберите правильный ответ.", uz: "Yangilikni o‘qing. To‘g‘ri javobni tanlang." },
+          prompt: "What did Mrs Yusupova do when she saw the thief?",
+          options: ["She took a photo and called the police.", "She ran after him.", "She shouted at him from the balcony."], answer: 0,
+          hint: { en: "Look at the second paragraph.", ru: "Посмотрите на второй абзац.", uz: "Ikkinchi xatboshiga qarang." },
+          why: { en: "She took a photo with her phone and called the police. She was the witness.", ru: "Она сфотографировала его на телефон и позвонила в полицию. Она была свидетелем.", uz: "U telefonida suratga oldi va politsiyaga qo‘ng‘iroq qildi. U guvoh edi." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "b1-crime-words-e16", kind: "mc",
+          instr: { en: "Read the news story. Choose the correct answer.", ru: "Прочитайте новость. Выберите правильный ответ.", uz: "Yangilikni o‘qing. To‘g‘ri javobni tanlang." },
+          prompt: "What happened in court?",
+          options: ["The judge found the man guilty of theft.", "The judge decided the man was innocent.", "Mrs Yusupova had to pay a fine."], answer: 0,
+          hint: { en: "Look at the third paragraph.", ru: "Посмотрите на третий абзац.", uz: "Uchinchi xatboshiga qarang." },
+          why: { en: "He said he was innocent, but the judge found him guilty of theft because of the photo.", ru: "Он утверждал, что невиновен, но судья из-за фотографии признал его виновным в краже.", uz: "U aybsizman dedi, lekin sudya surat tufayli uni o‘g‘irlikda aybdor deb topdi." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "b1-crime-words-e17", kind: "listen", instr: LISTEN,
+          say: "The judge said she was guilty, but she didn't have to go to prison. She only had to pay a fine.",
+          prompt: "What was her punishment?",
+          options: ["A fine", "Prison", "No punishment"], answer: 0,
+          wrong: { 1: { en: "Listen again: she didn't have to go to prison.", ru: "Послушайте ещё раз: she didn't have to go to prison.", uz: "Yana tinglang: she didn't have to go to prison." } },
+          hint: { en: "Listen for only had to…", ru: "Слушайте only had to…", uz: "only had to… ga quloq soling." },
+          why: { en: "She was guilty, but her only punishment was a fine.", ru: "Она была виновна, но её единственным наказанием был штраф.", uz: "U aybdor edi, lekin uning yagona jazosi jarima bo‘ldi." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "b1-crime-words-e18", kind: "listen", instr: LISTEN,
+          say: "My car was stolen last night, but luckily a neighbour saw the thief and called the police.",
+          prompt: "Who was the witness?",
+          options: ["A neighbour", "The speaker", "A police officer"], answer: 0,
+          hint: { en: "Who saw the thief?", ru: "Кто видел вора?", uz: "O‘g‘rini kim ko‘rdi?" },
+          why: { en: "A witness is the person who saw the crime: the neighbour.", ru: "Свидетель — тот, кто видел преступление: сосед.", uz: "Guvoh — jinoyatni ko‘rgan odam: qo‘shni." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "b1-crime-words-e19", kind: "dict", instr: DICT,
+          say: "Someone stole my bike from outside the shop.",
+          answer: ["Someone stole my bike from outside the shop."],
+          hint: { en: "Eight words. steal → stole.", ru: "Восемь слов. steal → stole.", uz: "Sakkiz so‘z. steal → stole." },
+          why: { en: "steal + thing + from + place.", ru: "steal + вещь + from + место.", uz: "steal + narsa + from + joy." },
+        },
+      },
+      {
+        t: "speak", mode: "shadow",
+        prompt: {
+          en: "Listen and repeat. Be careful with thief /θiːf/ (th, not s or t) and with the stress: WIT-ness, ar-REST, IN-no-cent.",
+          ru: "Послушайте и повторите. Следите за thief /θiːf/ (звук th, а не s или t) и за ударением: WIT-ness, ar-REST, IN-no-cent.",
+          uz: "Tinglang va takrorlang. thief /θiːf/ ga ehtiyot bo‘ling (th, s yoki t emas) va urg‘uga e’tibor bering: WIT-ness, ar-REST, IN-no-cent.",
+        },
+        lines: [
+          { voice: "f", text: "Someone stole my phone on the metro.", tr: { ru: "В метро у меня украли телефон.", uz: "Metroda telefonimni o‘g‘irlashdi." } },
+          { voice: "m", text: "Two men robbed a bank in the city centre.", tr: { ru: "Двое мужчин ограбили банк в центре города.", uz: "Ikki erkak shahar markazidagi bankni taladi." } },
+          { voice: "f2", text: "A witness saw the thief and called the police.", tr: { ru: "Свидетель увидел вора и вызвал полицию.", uz: "Guvoh o‘g‘rini ko‘rib, politsiyani chaqirdi." } },
+          { voice: "m2", text: "The police arrested him the same day.", tr: { ru: "Полиция арестовала его в тот же день.", uz: "Politsiya uni o‘sha kuniyoq hibsga oldi." } },
+          { voice: "f", text: "The judge found him guilty, and he went to prison.", tr: { ru: "Судья признал его виновным, и он сел в тюрьму.", uz: "Sudya uni aybdor deb topdi va u qamoqqa tushdi." } },
+        ],
+      },
+      {
+        t: "write", min: 100,
+        prompt: {
+          en: "Write a short news story (at least 100 words) about a crime in your town. You can invent it. Say what was stolen or who was robbed, who the witness was, how the police caught the criminal, and what happened in court.",
+          ru: "Напишите короткую новость (не меньше 100 слов) о преступлении в вашем городе. Можно придумать. Расскажите, что украли или кого ограбили, кто был свидетелем, как полиция поймала преступника и что было в суде.",
+          uz: "Shahringizdagi jinoyat haqida qisqa yangilik yozing (kamida 100 so‘z). Uni o‘ylab topishingiz mumkin. Nima o‘g‘irlangani yoki kim talanganini, guvoh kim bo‘lganini, politsiya jinoyatchini qanday ushlaganini va sudda nima bo‘lganini ayting.",
+        },
+        tips: [
+          { en: "steal a thing, rob a person or a place.", ru: "steal — вещь, rob — человека или место.", uz: "steal — narsani, rob — odamni yoki joyni." },
+          { en: "Use collocations: arrest someone for…, found guilty of…, pay a fine, sent to prison.", ru: "Используйте сочетания: arrest someone for…, found guilty of…, pay a fine, sent to prison.", uz: "Birikmalarni ishlating: arrest someone for…, found guilty of…, pay a fine, sent to prison." },
+          { en: "Start like a real news story: place, day, and the main fact in one sentence.", ru: "Начните как настоящая новость: место, день и главный факт в одном предложении.", uz: "Haqiqiy yangilik kabi boshlang: joy, kun va asosiy fakt bitta gapda." },
+        ],
+        model: "Samarkand, Friday. A young man who robbed a small shop near the Registan has been sent to prison. Last month he walked into the shop late in the evening and asked for some water. When the shop assistant opened the cash register, he took all the money and ran away. A taxi driver was waiting outside and saw everything. He was an excellent witness: he remembered the man's red jacket and his car number. The police arrested the robber the next morning at his flat. Last week he appeared in court. The judge found him guilty of robbery and sent him to prison for two years. He also had to pay back all the money.",
+        modelTr: {
+          ru: "Самарканд, пятница. Молодой человек, ограбивший небольшой магазин недалеко от Регистана, отправлен в тюрьму. В прошлом месяце он поздно вечером зашёл в магазин и попросил воды. Когда продавщица открыла кассу, он забрал все деньги и убежал. Снаружи ждал таксист, который всё видел. Он оказался прекрасным свидетелем: запомнил красную куртку мужчины и номер его машины. На следующее утро полиция арестовала грабителя у него в квартире. На прошлой неделе он предстал перед судом. Судья признал его виновным в ограблении и приговорил к двум годам тюрьмы. Ему также пришлось вернуть все деньги.",
+          uz: "Samarqand, juma. Registon yaqinidagi kichik do‘konni talagan yigit qamoqqa yuborildi. O‘tgan oy u kechqurun kech do‘konga kirib, suv so‘ragan. Sotuvchi kassani ochganida, u barcha pulni olib qochib ketgan. Tashqarida taksi haydovchisi kutib turgan va hammasini ko‘rgan. U a’lo guvoh bo‘lib chiqdi: erkakning qizil kurtkasini va mashinasining raqamini eslab qoldi. Politsiya ertasi kuni ertalab talonchini o‘z kvartirasida hibsga oldi. O‘tgan hafta u sudga keltirildi. Sudya uni talonchilikda aybdor deb topdi va ikki yilga qamoqqa hukm qildi. Shuningdek, u barcha pulni qaytarib berishiga to‘g‘ri keldi.",
+        },
+      },
+    ],
+    quiz: [
+      {
+        id: "b1-crime-words-q1", kind: "mc", instr: CHOOSE,
+        prompt: "A person who breaks into houses to steal things is a ___.",
+        options: ["burglar", "judge", "witness", "police officer"], answer: 0,
+        hint: { en: "breaks into houses…", ru: "проникает в дома…", uz: "uylarga bostirib kiradi…" },
+        why: { en: "A burglar breaks into buildings to steal.", ru: "Burglar — тот, кто проникает в здания, чтобы красть.", uz: "Burglar — o‘g‘irlik uchun binolarga bostirib kiradigan odam." },
+      },
+      {
+        id: "b1-crime-words-q2", kind: "mc", instr: CHOOSE,
+        prompt: "Help! I've been ___!",
+        options: ["robbed", "stolen", "stole"], answer: 0,
+        hint: { en: "I is a person.", ru: "I — человек.", uz: "I — odam." },
+        why: { en: "A person is robbed: I've been robbed!", ru: "Человека грабят: I've been robbed!", uz: "Odam talanadi: I've been robbed!" },
+      },
+      {
+        id: "b1-crime-words-q3", kind: "fill",
+        instr: { en: "Complete with one word.", ru: "Дополните одним словом.", uz: "Bitta so‘z bilan to‘ldiring." },
+        prompt: "He was found guilty ___ theft and sent to prison.",
+        answer: ["of"],
+        tr: { ru: "Его признали виновным в краже и отправили в тюрьму.", uz: "U o‘g‘irlikda aybdor deb topildi va qamoqqa yuborildi." },
+        hint: { en: "guilty + preposition + crime.", ru: "guilty + предлог + преступление.", uz: "guilty + predlog + jinoyat." },
+        why: { en: "guilty of + crime: guilty of theft.", ru: "guilty of + преступление: guilty of theft.", uz: "guilty of + jinoyat: guilty of theft." },
+      },
+      {
+        id: "b1-crime-words-q4", kind: "fix", instr: FIX,
+        sentence: "Somebody robbed my passport at the airport.", at: 1, answer: ["stole", "took"],
+        hint: { en: "A passport is a thing.", ru: "Паспорт — вещь.", uz: "Pasport — narsa." },
+        why: { en: "steal + thing: Somebody stole my passport.", ru: "steal + вещь: Somebody stole my passport.", uz: "steal + narsa: Somebody stole my passport." },
+      },
+      {
+        id: "b1-crime-words-q5", kind: "match",
+        instr: { en: "Match the beginnings and endings.", ru: "Соедините начала и окончания.", uz: "Boshlanish va tugallanishlarni moslang." },
+        pairs: [
+          { en: "commit", m: { en: "a crime", ru: "a crime (совершить преступление)", uz: "a crime (jinoyat sodir etmoq)" } },
+          { en: "pay", m: { en: "a fine", ru: "a fine (заплатить штраф)", uz: "a fine (jarima to‘lamoq)" } },
+          { en: "go to", m: { en: "prison", ru: "prison (сесть в тюрьму)", uz: "prison (qamalmoq)" } },
+          { en: "report a crime to", m: { en: "the police", ru: "the police (заявить в полицию)", uz: "the police (politsiyaga xabar bermoq)" } },
+        ],
+        hint: { en: "These are fixed collocations.", ru: "Это устойчивые сочетания.", uz: "Bular barqaror birikmalar." },
+        why: { en: "commit a crime, pay a fine, go to prison, report a crime to the police.", ru: "commit a crime, pay a fine, go to prison, report a crime to the police.", uz: "commit a crime, pay a fine, go to prison, report a crime to the police." },
+      },
+    ],
+  },
 ];

@@ -1,0 +1,1991 @@
+/* English Academy · unit b1-u11 — lesson content, loaded on demand. */
+import type { ELesson } from "../../../english";
+import { CHOOSE, CHOOSE_ALL, FILL_VERB, ORDER, ORDER_Q, FIX, LISTEN, DICT } from "./shared";
+
+export const LESSONS: ELesson[] = [
+  {
+    id: "b1-work-words", level: "b1", unit: "b1-u11", title: "Work and careers",
+    mins: 15, skills: ["vocabulary", "reading", "speaking"],
+    goal: {
+      en: "You will be able to talk about jobs and careers: the difference between job, work and career, how people apply for jobs and get promoted, and the different ways of leaving a job.",
+      ru: "Вы научитесь говорить о работе и карьере: различать job, work и career, рассказывать, как люди ищут работу и получают повышение, и называть разные способы уйти с работы.",
+      uz: "Siz ish va martaba haqida gapirishni o‘rganasiz: job, work va career farqini, odamlar qanday ishga ariza berishi va lavozimi ko‘tarilishini hamda ishdan ketishning turli yo‘llarini aytib bera olasiz.",
+    },
+    blocks: [
+      {
+        t: "explain",
+        head: { en: "job, work, career, profession", ru: "job, work, career, profession", uz: "job, work, career, profession" },
+        body: {
+          en: "In Russian and Uzbek one word (работа / ish) covers most of these ideas, but English has four. A job is a particular position that you are paid for: it is countable (a job, two jobs). Work is the activity of doing your job, or the place where you do it: it is uncountable, so we never say a work or works in this meaning. A career is the series of jobs you do during your working life, often in one area. A profession is a type of job that needs special training and qualifications, like a doctor, a lawyer or a teacher.",
+          ru: "В русском одно слово «работа» покрывает почти все эти значения, а в английском их четыре. Job — это конкретная должность, за которую платят; слово исчисляемое (a job, two jobs). Work — это сам процесс работы или место, где вы работаете; слово неисчисляемое, поэтому в этом значении нельзя сказать a work или works. Career — это вся цепочка должностей за трудовую жизнь, обычно в одной сфере. Profession — это вид деятельности, который требует специального образования и квалификации: врач, юрист, учитель.",
+          uz: "O‘zbek tilida «ish» so‘zi bu ma’nolarning deyarli hammasini bildiradi, ingliz tilida esa to‘rtta so‘z bor. Job — maosh to‘lanadigan aniq lavozim; u sanaladigan ot (a job, two jobs). Work — ishlash jarayonining o‘zi yoki ishlaydigan joy; u sanalmaydigan ot, shuning uchun bu ma’noda a work yoki works deyilmaydi. Career — butun mehnat faoliyatingiz davomidagi ishlar zanjiri, odatda bir sohada. Profession — maxsus ta’lim va malaka talab qiladigan kasb turi: shifokor, huquqshunos, o‘qituvchi.",
+        },
+        rules: [
+          { en: "job (countable): I've got a new job. She has two part-time jobs.", ru: "job (исчисляемое): I've got a new job. She has two part-time jobs.", uz: "job (sanaladigan): I've got a new job. She has two part-time jobs." },
+          { en: "work (uncountable): I have a lot of work today. I go to work by bus. NOT: a work, many works.", ru: "work (неисчисляемое): I have a lot of work today. I go to work by bus. НЕ: a work, many works.", uz: "work (sanalmaydigan): I have a lot of work today. I go to work by bus. EMAS: a work, many works." },
+          { en: "career: She has had a long career in medicine. He wants a career in IT.", ru: "career: She has had a long career in medicine. He wants a career in IT.", uz: "career: She has had a long career in medicine. He wants a career in IT." },
+          { en: "profession: a job that needs special training. To ask about someone's job, say What do you do?, not What is your profession?", ru: "profession: профессия, требующая особой подготовки. Чтобы спросить о работе, говорят What do you do?, а не What is your profession?", uz: "profession: maxsus tayyorgarlik talab qiladigan kasb. Kimningdir ishi haqida so‘rash uchun What is your profession? emas, What do you do? deyiladi." },
+        ],
+        pattern: "a job · work (no a) · a career · a profession",
+      },
+      {
+        t: "explain",
+        head: { en: "Getting a job, moving up, leaving", ru: "Устроиться, расти, уйти", uz: "Ishga kirish, o‘sish, ketish" },
+        body: {
+          en: "These words follow a working life from start to finish. Learn them in their usual word partners (collocations), not alone. Notice that experience is uncountable when it means the knowledge you get from working: we say a lot of experience, not experiences. There are also three different ways to leave a job: you resign (your decision), you are fired (because of your work or behaviour), or you are made redundant (the company doesn't need your position any more: it is not your fault).",
+          ru: "Эти слова описывают трудовую жизнь от начала до конца. Учите их в типичных сочетаниях (коллокациях), а не по отдельности. Обратите внимание: experience в значении «опыт работы» — неисчисляемое: a lot of experience, а не experiences. Уйти с работы можно тремя способами: resign — уволиться по собственному желанию, be fired — быть уволенным за плохую работу или поведение, be made redundant — попасть под сокращение (компании больше не нужна эта должность, вашей вины нет).",
+          uz: "Bu so‘zlar mehnat faoliyatini boshidan oxirigacha tasvirlaydi. Ularni alohida emas, odatiy birikmalarda (kollokatsiyalarda) o‘rganing. E’tibor bering: experience «ish tajribasi» ma’nosida sanalmaydi: a lot of experience deyiladi, experiences emas. Ishdan ketishning uch yo‘li bor: resign — o‘z xohishi bilan ketish, be fired — yomon ish yoki xulq uchun haydalish, be made redundant — shtat qisqarishi (kompaniyaga bu lavozim endi kerak emas, sizning aybingiz yo‘q).",
+        },
+        rules: [
+          { en: "apply for a job / an internship → send an application (before the deadline)", ru: "apply for a job / an internship → send an application (до deadline)", uz: "apply for a job / an internship → send an application (deadline dan oldin)" },
+          { en: "have the right qualifications · have experience (of / in sth) · have good skills", ru: "have the right qualifications · have experience (of / in sth) · have good skills", uz: "have the right qualifications · have experience (of / in sth) · have good skills" },
+          { en: "get a promotion = be promoted · a heavy workload · meet / miss a deadline", ru: "get a promotion = be promoted · a heavy workload · meet / miss a deadline", uz: "get a promotion = be promoted · a heavy workload · meet / miss a deadline" },
+          { en: "employer = the person or company that pays you · employee = the person who works for them", ru: "employer — работодатель (тот, кто платит) · employee — сотрудник (тот, кто работает)", uz: "employer — ish beruvchi (maosh to‘laydigan) · employee — xodim (ishlaydigan odam)" },
+          { en: "resign (from a job) · be fired · be made redundant", ru: "resign (from a job) — уволиться сам · be fired — быть уволенным · be made redundant — попасть под сокращение", uz: "resign (from a job) — o‘zi ketish · be fired — haydalish · be made redundant — qisqartirilish" },
+        ],
+        pattern: "apply for → get the job → get a promotion → resign / be fired / be made redundant",
+      },
+      {
+        t: "examples",
+        items: [
+          { en: "I've just got a new job at a bank in Tashkent.", tr: { ru: "Я только что устроился на новую работу в банк в Ташкенте.", uz: "Men hozirgina Toshkentdagi bankda yangi ishga kirdim." }, hl: "a new job" },
+          { en: "Sorry, I can't talk now. I've got too much work.", tr: { ru: "Извини, не могу сейчас говорить. У меня слишком много работы.", uz: "Kechirasiz, hozir gaplasha olmayman. Ishim juda ko‘p." }, hl: "too much work", note: { en: "work is uncountable: much work, a lot of work.", ru: "work — неисчисляемое: much work, a lot of work.", uz: "work — sanalmaydigan: much work, a lot of work." } },
+          { en: "Madina wants a career in international law.", tr: { ru: "Мадина хочет сделать карьеру в международном праве.", uz: "Madina xalqaro huquq sohasida martaba qurmoqchi." }, hl: "a career in" },
+          { en: "Nursing is a difficult but rewarding profession.", tr: { ru: "Медсестра — трудная, но благодарная профессия.", uz: "Hamshiralik — og‘ir, lekin qadrli kasb." }, hl: "profession" },
+          { en: "Timur applied for an internship at an IT company.", tr: { ru: "Тимур подал заявку на стажировку в IT-компании.", uz: "Temur IT kompaniyasida amaliyot o‘tash uchun ariza berdi." }, hl: "applied for an internship" },
+          { en: "You need a degree and two years' experience for this position.", tr: { ru: "Для этой должности нужны диплом и два года опыта.", uz: "Bu lavozim uchun diplom va ikki yillik tajriba kerak." }, hl: "two years' experience" },
+          { en: "The deadline for applications is Friday, 30 May.", tr: { ru: "Крайний срок подачи заявок — пятница, 30 мая.", uz: "Arizalar topshirishning oxirgi muddati — 30-may, juma." }, hl: "The deadline for applications" },
+          { en: "After three years, Olga got a promotion and became a team leader.", tr: { ru: "Через три года Ольга получила повышение и стала руководителем команды.", uz: "Uch yildan keyin Olganing lavozimi ko‘tarildi va u jamoa rahbari bo‘ldi." }, hl: "got a promotion" },
+          { en: "He resigned because the workload was too heavy.", tr: { ru: "Он уволился, потому что нагрузка была слишком большой.", uz: "U ish yuki juda og‘ir bo‘lgani uchun ishdan bo‘shadi." }, hl: "resigned" },
+          { en: "Fifty employees were made redundant when the factory closed.", tr: { ru: "Когда завод закрылся, пятьдесят сотрудников попали под сокращение.", uz: "Zavod yopilganda ellikta xodim qisqartirildi." }, hl: "were made redundant", note: { en: "Not their fault: the company didn't need them any more.", ru: "Это не их вина: компании они больше были не нужны.", uz: "Bu ularning aybi emas: kompaniyaga ular endi kerak emas edi." } },
+          { en: "She was fired for being late every day.", tr: { ru: "Её уволили за то, что она каждый день опаздывала.", uz: "U har kuni kechikkani uchun ishdan haydaldi." }, hl: "was fired" },
+          { en: "Good employers help their employees learn new skills.", tr: { ru: "Хорошие работодатели помогают сотрудникам осваивать новые навыки.", uz: "Yaxshi ish beruvchilar xodimlariga yangi ko‘nikmalarni o‘rganishga yordam beradi." }, hl: "employers help their employees" },
+        ],
+      },
+      {
+        t: "vocab",
+        words: [
+          { w: "career", ipa: "/kəˈrɪə/", pos: "noun", def: { en: "the jobs you do during your working life, usually in one area", ru: "все должности за трудовую жизнь, обычно в одной сфере", uz: "mehnat faoliyati davomidagi ishlar, odatda bir sohada" }, tr: { ru: "карьера", uz: "martaba" }, ex: "My father had a long career in teaching.", exTr: { ru: "У моего отца была долгая карьера в преподавании.", uz: "Otam uzoq yillar o‘qituvchilik qilgan." } },
+          { w: "profession", ipa: "/prəˈfeʃ.ən/", pos: "noun", def: { en: "a job that needs special training and a high level of education", ru: "работа, требующая особой подготовки и высокого уровня образования", uz: "maxsus tayyorgarlik va yuqori ta’lim talab qiladigan ish" }, tr: { ru: "профессия", uz: "kasb" }, ex: "Medicine is a very respected profession in Uzbekistan.", exTr: { ru: "Медицина — очень уважаемая профессия в Узбекистане.", uz: "Tibbiyot O‘zbekistonda juda hurmatli kasb." } },
+          { w: "employer", ipa: "/ɪmˈplɔɪ.ə/", pos: "noun", def: { en: "a person or company that pays people to work for them", ru: "человек или компания, которые платят людям за работу; работодатель", uz: "odamlarga ishlagani uchun maosh to‘laydigan shaxs yoki kompaniya" }, tr: { ru: "работодатель", uz: "ish beruvchi" }, ex: "The bank is the biggest employer in our town.", exTr: { ru: "Банк — крупнейший работодатель в нашем городе.", uz: "Bank shahrimizdagi eng katta ish beruvchi." } },
+          { w: "employee", ipa: "/ɪmˈplɔɪ.iː/", pos: "noun", def: { en: "a person who is paid to work for a person or company", ru: "человек, которому платят за работу на компанию; сотрудник", uz: "kompaniyada ishlab, maosh oladigan odam" }, tr: { ru: "сотрудник", uz: "xodim" }, ex: "The company has about 300 employees.", exTr: { ru: "В компании около 300 сотрудников.", uz: "Kompaniyada 300 ga yaqin xodim bor." } },
+          { w: "apply for", ipa: "/əˈplaɪ fɔː/", pos: "phrasal verb", def: { en: "to ask officially for a job, a place or a visa, usually in writing", ru: "официально просить о работе, месте учёбы или визе, обычно письменно; подавать заявку", uz: "ish, o‘qish joyi yoki viza so‘rab rasman murojaat qilmoq, odatda yozma ravishda" }, tr: { ru: "подавать заявку на", uz: "ariza bermoq" }, ex: "I'm going to apply for a job at the airport.", exTr: { ru: "Я собираюсь подать заявку на работу в аэропорту.", uz: "Men aeroportdagi ishga ariza bermoqchiman." } },
+          { w: "qualifications", ipa: "/ˌkwɒl.ɪ.fɪˈkeɪ.ʃənz/", pos: "noun", def: { en: "exams you have passed, degrees and certificates that show you can do a job", ru: "дипломы, сертификаты и сданные экзамены, которые показывают, что вы можете выполнять работу; квалификация", uz: "ishni bajara olishingizni ko‘rsatadigan diplom, sertifikat va topshirilgan imtihonlar; malaka" }, tr: { ru: "квалификация", uz: "malaka" }, ex: "What qualifications do you need to become a pilot?", exTr: { ru: "Какая квалификация нужна, чтобы стать пилотом?", uz: "Uchuvchi bo‘lish uchun qanday malaka kerak?" } },
+          { w: "experience", ipa: "/ɪkˈspɪə.ri.əns/", pos: "noun (uncountable)", def: { en: "the knowledge and skill you get by doing a job for some time", ru: "знания и умения, которые вы получаете, долго выполняя работу; опыт (неисчисляемое)", uz: "biror ishni bir muddat bajarish orqali olingan bilim va mahorat; tajriba (sanalmaydi)" }, tr: { ru: "опыт", uz: "tajriba" }, ex: "Do you have any experience of working with children?", exTr: { ru: "У вас есть опыт работы с детьми?", uz: "Bolalar bilan ishlash tajribangiz bormi?" } },
+          { w: "skills", ipa: "/skɪlz/", pos: "noun", def: { en: "things you can do well because you have learned and practised them", ru: "то, что вы умеете делать хорошо, потому что учились и практиковались; навыки", uz: "o‘rganib, mashq qilganingiz uchun yaxshi qila oladigan narsalar; ko‘nikmalar" }, tr: { ru: "навыки", uz: "ko‘nikmalar" }, ex: "This job needs good computer skills.", exTr: { ru: "Для этой работы нужны хорошие компьютерные навыки.", uz: "Bu ish uchun yaxshi kompyuter ko‘nikmalari kerak." } },
+          { w: "promotion", ipa: "/prəˈməʊ.ʃən/", pos: "noun", def: { en: "a move to a higher and more important job in the same company", ru: "переход на более высокую и важную должность в той же компании; повышение", uz: "o‘sha kompaniyada yuqoriroq va muhimroq lavozimga o‘tish" }, tr: { ru: "повышение", uz: "lavozim ko‘tarilishi" }, ex: "If you work hard, you'll get a promotion next year.", exTr: { ru: "Если будешь усердно работать, в следующем году получишь повышение.", uz: "Qattiq ishlasang, kelasi yili lavoziming ko‘tariladi." } },
+          { w: "resign", ipa: "/rɪˈzaɪn/", pos: "verb", def: { en: "to leave your job because you decide to", ru: "уйти с работы по собственному решению; уволиться", uz: "o‘z qaroringiz bilan ishdan ketmoq; ishdan bo‘shamoq" }, tr: { ru: "уволиться (сам)", uz: "ishdan bo‘shamoq" }, ex: "She resigned to start her own business.", exTr: { ru: "Она уволилась, чтобы открыть свой бизнес.", uz: "U o‘z biznesini boshlash uchun ishdan bo‘shadi." } },
+          { w: "be fired", ipa: "/bi ˈfaɪəd/", pos: "phrase", def: { en: "to lose your job because your employer is not happy with your work or behaviour", ru: "потерять работу, потому что работодатель недоволен вашей работой или поведением; быть уволенным", uz: "ish beruvchi ishingiz yoki xulqingizdan norozi bo‘lgani uchun ishdan ayrilmoq" }, tr: { ru: "быть уволенным", uz: "ishdan haydalmoq" }, ex: "He was fired for stealing money from the shop.", exTr: { ru: "Его уволили за кражу денег из магазина.", uz: "U do‘kondan pul o‘g‘irlagani uchun ishdan haydaldi." } },
+          { w: "be made redundant", ipa: "/bi ˌmeɪd rɪˈdʌn.dənt/", pos: "phrase", def: { en: "to lose your job because the company does not need your position any more", ru: "потерять работу, потому что компании больше не нужна ваша должность; попасть под сокращение", uz: "kompaniyaga lavozimingiz endi kerak bo‘lmagani uchun ishdan ayrilmoq; qisqartirilmoq" }, tr: { ru: "попасть под сокращение", uz: "qisqartirilmoq" }, ex: "My uncle was made redundant when the bank closed its office.", exTr: { ru: "Мой дядя попал под сокращение, когда банк закрыл отделение.", uz: "Bank filialini yopganda amakim qisqartirildi." } },
+          { w: "internship", ipa: "/ˈɪn.tɜːn.ʃɪp/", pos: "noun", def: { en: "a short period of work, often for students, to get experience", ru: "короткий период работы (часто для студентов), чтобы получить опыт; стажировка", uz: "tajriba olish uchun qisqa muddatli ish (ko‘pincha talabalar uchun); amaliyot, stajirovka" }, tr: { ru: "стажировка", uz: "amaliyot" }, ex: "Dilnoza did a three-month internship at a hotel.", exTr: { ru: "Дильноза прошла трёхмесячную стажировку в отеле.", uz: "Dilnoza mehmonxonada uch oylik amaliyot o‘tadi." } },
+          { w: "deadline", ipa: "/ˈded.laɪn/", pos: "noun", def: { en: "the time or day by which you must finish something", ru: "время или день, к которому нужно что-то закончить; крайний срок, дедлайн", uz: "biror ishni tugatish kerak bo‘lgan vaqt yoki kun; oxirgi muddat" }, tr: { ru: "крайний срок", uz: "oxirgi muddat" }, ex: "We worked all night to meet the deadline.", exTr: { ru: "Мы работали всю ночь, чтобы успеть к сроку.", uz: "Muddatga ulgurish uchun tun bo‘yi ishladik." } },
+          { w: "workload", ipa: "/ˈwɜːk.ləʊd/", pos: "noun", def: { en: "the amount of work a person has to do", ru: "количество работы, которое человек должен сделать; нагрузка", uz: "odam bajarishi kerak bo‘lgan ish hajmi; ish yuki" }, tr: { ru: "нагрузка", uz: "ish yuki" }, ex: "Teachers have a heavy workload at the end of the year.", exTr: { ru: "В конце года у учителей большая нагрузка.", uz: "Yil oxirida o‘qituvchilarning ish yuki og‘ir bo‘ladi." } },
+        ],
+      },
+      {
+        t: "reading",
+        title: "Nobody starts at the top",
+        text: "When Dilnoza finished university in Tashkent, she wanted a career in marketing, but she had no experience. She applied for more than twenty jobs. Most employers never replied, and two of them told her that she didn't have the right qualifications. Then she saw an advert for a six-month internship at a large hotel in Samarkand. She sent her application on the last day before the deadline, and a week later she got the place.\n\nThe internship was hard work. The pay was low and the workload was heavy: she often stayed in the office until eight in the evening. But she learned important skills, like writing reports, organising events and dealing with unhappy guests. At the end of the six months, the hotel offered her a full-time job.\n\nThree years later, she got a promotion and became the marketing manager. Now she has a team of five employees. \"I always tell my interns that experience is more important than a perfect CV,\" she says. \"Nobody starts at the top.\"\n\nNot everything has been easy. Last year the hotel had financial problems, and ten people were made redundant. Dilnoza kept her job, but she thought about resigning and starting her own business. \"In the end I decided to stay,\" she says. \"I love what I do, and that is the best thing you can say about any job.\"",
+        tr: {
+          ru: "Когда Дильноза окончила университет в Ташкенте, она хотела сделать карьеру в маркетинге, но у неё не было опыта. Она подала заявки более чем на двадцать вакансий. Большинство работодателей так и не ответили, а двое сказали, что у неё нет нужной квалификации. Потом она увидела объявление о шестимесячной стажировке в большом отеле в Самарканде. Она отправила заявку в последний день перед крайним сроком, и через неделю её взяли.\n\nСтажировка была тяжёлой. Платили мало, а нагрузка была большой: она часто оставалась в офисе до восьми вечера. Но она освоила важные навыки: писать отчёты, организовывать мероприятия и общаться с недовольными гостями. В конце шести месяцев отель предложил ей работу на полный день.\n\nЧерез три года она получила повышение и стала менеджером по маркетингу. Сейчас у неё команда из пяти сотрудников. «Я всегда говорю своим стажёрам, что опыт важнее идеального резюме, — говорит она. — Никто не начинает с самого верха».\n\nНе всё было легко. В прошлом году у отеля были финансовые проблемы, и десять человек попали под сокращение. Дильноза сохранила работу, но думала уволиться и открыть своё дело. «В итоге я решила остаться, — говорит она. — Я люблю то, что делаю, а это лучшее, что можно сказать о любой работе».",
+          uz: "Dilnoza Toshkentda universitetni bitirganda marketing sohasida martaba qurmoqchi edi, lekin tajribasi yo‘q edi. U yigirmadan ortiq ishga ariza berdi. Ko‘p ish beruvchilar javob ham bermadi, ikkitasi esa unda kerakli malaka yo‘qligini aytdi. Keyin u Samarqanddagi katta mehmonxonada olti oylik amaliyot haqidagi e’lonni ko‘rdi. Arizasini oxirgi muddatdan oldingi so‘nggi kuni yubordi va bir haftadan keyin uni qabul qilishdi.\n\nAmaliyot og‘ir bo‘ldi. Maosh kam, ish yuki esa og‘ir edi: u ko‘pincha kechki sakkizgacha ofisda qolardi. Lekin u muhim ko‘nikmalarni o‘rgandi: hisobot yozish, tadbirlar tashkil qilish va norozi mehmonlar bilan muomala qilish. Olti oy oxirida mehmonxona unga to‘liq stavkali ish taklif qildi.\n\nUch yildan keyin uning lavozimi ko‘tarildi va u marketing menejeri bo‘ldi. Hozir uning besh xodimdan iborat jamoasi bor. «Men amaliyotchilarimga doim tajriba mukammal rezyumedan muhimroq ekanini aytaman, — deydi u. — Hech kim cho‘qqidan boshlamaydi».\n\nHamma narsa oson bo‘lmadi. O‘tgan yili mehmonxonada moliyaviy muammolar bo‘ldi va o‘n kishi qisqartirildi. Dilnoza ishini saqlab qoldi, lekin ishdan bo‘shab, o‘z biznesini boshlash haqida o‘yladi. «Oxir-oqibat qolishga qaror qildim, — deydi u. — Men qilayotgan ishimni yaxshi ko‘raman, bu esa har qanday ish haqida aytish mumkin bo‘lgan eng yaxshi gap».",
+        },
+        note: {
+          en: "Notice the word partners: applied for jobs, the right qualifications, before the deadline, a heavy workload, got a promotion, were made redundant.",
+          ru: "Обратите внимание на сочетания: applied for jobs, the right qualifications, before the deadline, a heavy workload, got a promotion, were made redundant.",
+          uz: "Birikmalarga e’tibor bering: applied for jobs, the right qualifications, before the deadline, a heavy workload, got a promotion, were made redundant.",
+        },
+      },
+      {
+        t: "mistakes",
+        items: [
+          {
+            wrong: "I'm looking for a work in a hotel.", right: "I'm looking for a job in a hotel.",
+            why: { en: "work is uncountable, so you can't say a work. For one position, use a job.", ru: "work — неисчисляемое, a work сказать нельзя. Для конкретной должности используйте a job.", uz: "work sanalmaydi, a work deb bo‘lmaydi. Aniq lavozim uchun a job ishlating." },
+          },
+          {
+            wrong: "She has a lot of experiences in sales.", right: "She has a lot of experience in sales.",
+            why: { en: "Work experience is uncountable: no -s. (experiences with -s means interesting events in your life.)", ru: "Опыт работы — experience без -s. (experiences с -s — это яркие события в жизни, «впечатления».)", uz: "Ish tajribasi — experience, -s siz. (experiences -s bilan — hayotdagi qiziqarli voqealar, «taassurotlar».)" },
+          },
+          {
+            wrong: "I applied to this job last week.", right: "I applied for this job last week.",
+            why: { en: "apply for a job / a visa / an internship. (apply to + the company or university: I applied to Google.)", ru: "apply for a job / a visa / an internship. (apply to + компания или университет: I applied to Google.)", uz: "apply for a job / a visa / an internship. (apply to + kompaniya yoki universitet: I applied to Google.)" },
+          },
+          {
+            wrong: "What is your profession? — I'm a shop assistant.", right: "What do you do? — I'm a shop assistant.",
+            why: { en: "Russian «профессия» is used for any job, but English profession is only for jobs with long training (doctor, lawyer). In conversation, ask What do you do?", ru: "Русское «профессия» подходит для любой работы, а английское profession — только для работы с долгим обучением (врач, юрист). В разговоре спрашивают What do you do?", uz: "Rus tilidagi «professiya» so‘zi har qanday ishga ishlatiladi, inglizcha profession esa faqat uzoq tayyorgarlik talab qiladigan kasblarga (shifokor, huquqshunos). Suhbatda What do you do? deb so‘raladi." },
+          },
+          {
+            wrong: "He wants to make a career in banking.", right: "He wants a career in banking. / He wants to build a career in banking.",
+            why: { en: "«Сделать карьеру» is not make a career in English. Say have / build a career, or be successful in your career.", ru: "«Сделать карьеру» по-английски не make a career. Говорите have / build a career или be successful in your career.", uz: "«Martaba qilmoq» inglizchada make a career emas. have / build a career yoki be successful in your career deng." },
+          },
+          {
+            wrong: "My employee pays me every month.", right: "My employer pays me every month.",
+            why: { en: "-er = the one who employs (pays). -ee = the one who is employed (works).", ru: "-er — тот, кто нанимает (платит). -ee — тот, кого наняли (работает).", uz: "-er — ishga oluvchi (maosh to‘laydi). -ee — ishga olingan (ishlaydi)." },
+          },
+        ],
+      },
+      {
+        t: "ex", ex: {
+          id: "b1-work-words-e1", kind: "mc", instr: CHOOSE,
+          prompt: "I'm looking for a new ___. I'd like to work in a bank.",
+          options: ["job", "work", "career", "works"], answer: 0,
+          wrong: {
+            1: { en: "work is uncountable, so a new work is wrong.", ru: "work — неисчисляемое, поэтому a new work неверно.", uz: "work sanalmaydi, shuning uchun a new work noto‘g‘ri." },
+            2: { en: "A career is your whole working life. You look for one job at a time.", ru: "Career — это вся трудовая жизнь. Ищут одну конкретную работу — job.", uz: "Career — butun mehnat faoliyati. Bitta aniq ish — job qidiriladi." },
+          },
+          hint: { en: "a new ___: you need a countable noun.", ru: "a new ___: нужно исчисляемое существительное.", uz: "a new ___: sanaladigan ot kerak." },
+          why: { en: "One position you are paid for = a job.", ru: "Одна оплачиваемая должность — a job.", uz: "Maosh to‘lanadigan bitta lavozim — a job." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "b1-work-words-e2", kind: "mc", instr: CHOOSE,
+          prompt: "I can't come to the café tonight. I have a lot of ___ to finish.",
+          options: ["work", "jobs", "careers", "professions"], answer: 0,
+          hint: { en: "a lot of + the activity of working.", ru: "a lot of + сам процесс работы.", uz: "a lot of + ishlash jarayoni." },
+          why: { en: "work = the tasks you have to do. It is uncountable: a lot of work.", ru: "work — задачи, которые нужно сделать. Неисчисляемое: a lot of work.", uz: "work — bajarish kerak bo‘lgan vazifalar. Sanalmaydi: a lot of work." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "b1-work-words-e3", kind: "mc", instr: CHOOSE,
+          prompt: "Aziz has worked in hospitals for thirty years. He has had a long ___ in medicine.",
+          options: ["career", "work", "job", "employer"], answer: 0,
+          wrong: { 2: { en: "a long job sounds strange. For thirty years of working life, use career.", ru: "a long job звучит странно. Для тридцати лет трудовой жизни подходит career.", uz: "a long job g‘alati eshitiladi. O‘ttiz yillik mehnat faoliyati uchun career mos." } },
+          hint: { en: "Thirty years, many jobs, one area.", ru: "Тридцать лет, много должностей, одна сфера.", uz: "O‘ttiz yil, ko‘p lavozim, bitta soha." },
+          why: { en: "A career is the series of jobs in your working life: a long career in medicine.", ru: "Career — цепочка должностей за трудовую жизнь: a long career in medicine.", uz: "Career — mehnat faoliyatidagi ishlar zanjiri: a long career in medicine." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "b1-work-words-e4", kind: "match",
+          instr: { en: "Match the word with its meaning.", ru: "Соедините слово с его значением.", uz: "So‘zni ma’nosi bilan moslang." },
+          pairs: [
+            { en: "employer", m: { en: "the company that pays you", ru: "компания, которая вам платит", uz: "sizga maosh to‘laydigan kompaniya" } },
+            { en: "employee", m: { en: "a person who works for a company", ru: "человек, который работает на компанию", uz: "kompaniyada ishlaydigan odam" } },
+            { en: "internship", m: { en: "a short job to get experience", ru: "короткая работа, чтобы получить опыт", uz: "tajriba olish uchun qisqa ish" } },
+            { en: "deadline", m: { en: "the last day to finish something", ru: "последний день, чтобы что-то закончить", uz: "biror narsani tugatish uchun oxirgi kun" } },
+            { en: "workload", m: { en: "how much work you have", ru: "сколько у вас работы", uz: "qancha ishingiz borligi" } },
+            { en: "promotion", m: { en: "a move to a higher position", ru: "переход на более высокую должность", uz: "yuqoriroq lavozimga o‘tish" } },
+          ],
+          hint: { en: "-er pays, -ee works.", ru: "-er платит, -ee работает.", uz: "-er maosh to‘laydi, -ee ishlaydi." },
+          why: { en: "employer pays, employee works; an internship gives experience; a deadline is a time limit; workload is the amount of work; a promotion is a step up.", ru: "employer платит, employee работает; internship даёт опыт; deadline — крайний срок; workload — объём работы; promotion — шаг вверх.", uz: "employer to‘laydi, employee ishlaydi; internship tajriba beradi; deadline — muddat; workload — ish hajmi; promotion — yuqoriga qadam." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "b1-work-words-e5", kind: "match",
+          instr: { en: "Match each way of leaving a job with the situation.", ru: "Соедините способ ухода с работы с ситуацией.", uz: "Ishdan ketish usulini vaziyat bilan moslang." },
+          pairs: [
+            { en: "She resigned.", m: { en: "She decided to leave for a better job.", ru: "Она сама решила уйти на лучшую работу.", uz: "U yaxshiroq ishga o‘tish uchun o‘zi ketishga qaror qildi." } },
+            { en: "He was fired.", m: { en: "He was rude to customers again and again.", ru: "Он снова и снова грубил клиентам.", uz: "U mijozlarga qayta-qayta qo‘pollik qildi." } },
+            { en: "They were made redundant.", m: { en: "The company closed their department.", ru: "Компания закрыла их отдел.", uz: "Kompaniya ularning bo‘limini yopdi." } },
+            { en: "She retired.", m: { en: "She stopped working because she was 63.", ru: "Она перестала работать, потому что ей было 63.", uz: "U 63 yoshga to‘lgani uchun ishlashni to‘xtatdi." } },
+          ],
+          hint: { en: "Whose decision was it, and why?", ru: "Чьё это было решение и почему?", uz: "Bu kimning qarori edi va nima uchun?" },
+          why: { en: "resign = your choice; be fired = your fault; be made redundant = the company doesn't need the job; retire = you stop working because of your age.", ru: "resign — ваш выбор; be fired — ваша вина; be made redundant — должность не нужна компании; retire — уход на пенсию по возрасту.", uz: "resign — o‘z tanlovingiz; be fired — o‘z aybingiz; be made redundant — lavozim kompaniyaga kerak emas; retire — yosh sababli nafaqaga chiqish." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "b1-work-words-e6", kind: "fill",
+          instr: { en: "Write the missing preposition.", ru: "Впишите пропущенный предлог.", uz: "Tushib qolgan predlogni yozing." },
+          prompt: "Timur is going to apply ___ the internship at the bank.",
+          answer: ["for"],
+          tr: { ru: "Тимур собирается подать заявку на стажировку в банке.", uz: "Temur bankdagi amaliyotga ariza bermoqchi." },
+          hint: { en: "apply ___ a job / a visa.", ru: "apply ___ a job / a visa.", uz: "apply ___ a job / a visa." },
+          why: { en: "We apply for a job, an internship or a visa.", ru: "Говорят apply for a job, an internship, a visa.", uz: "apply for a job, an internship, a visa deyiladi." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "b1-work-words-e7", kind: "fill",
+          instr: { en: "Complete the sentence with one word from the lesson.", ru: "Дополните предложение одним словом из урока.", uz: "Gapni darsdagi bitta so‘z bilan to‘ldiring." },
+          prompt: "Madina has worked as a nurse for six years, so she has a lot of ___.",
+          answer: ["experience"],
+          tr: { ru: "Мадина работает медсестрой шесть лет, поэтому у неё большой опыт.", uz: "Madina olti yildan beri hamshira bo‘lib ishlaydi, shuning uchun tajribasi katta." },
+          hint: { en: "What do you get from working for years? (no -s)", ru: "Что вы получаете за годы работы? (без -s)", uz: "Yillar davomida ishlab nimaga ega bo‘lasiz? (-s siz)" },
+          why: { en: "a lot of experience: uncountable, no -s.", ru: "a lot of experience — неисчисляемое, без -s.", uz: "a lot of experience — sanalmaydi, -s siz." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "b1-work-words-e8", kind: "fill",
+          instr: { en: "Complete the sentence with one word from the lesson.", ru: "Дополните предложение одним словом из урока.", uz: "Gapni darsdagi bitta so‘z bilan to‘ldiring." },
+          prompt: "The ___ for applications is 30 June. After that date, we won't accept any more.",
+          answer: ["deadline"],
+          tr: { ru: "Крайний срок подачи заявок — 30 июня. После этой даты мы больше не принимаем заявки.", uz: "Arizalar uchun oxirgi muddat — 30-iyun. Bu sanadan keyin boshqa ariza qabul qilmaymiz." },
+          hint: { en: "The last possible day.", ru: "Последний возможный день.", uz: "Oxirgi mumkin bo‘lgan kun." },
+          why: { en: "deadline = the time by which something must be done.", ru: "deadline — время, к которому что-то должно быть сделано.", uz: "deadline — biror ish bajarilishi kerak bo‘lgan vaqt." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "b1-work-words-e9", kind: "fill",
+          instr: { en: "Write the correct form of the word in brackets.", ru: "Напишите правильную форму слова в скобках.", uz: "Qavs ichidagi so‘zning to‘g‘ri shaklini yozing." },
+          prompt: "Our company is small. It has only twelve ___ (employ).",
+          answer: ["employees"],
+          tr: { ru: "Наша компания маленькая. В ней всего двенадцать сотрудников.", uz: "Kompaniyamiz kichik. Unda bor-yo‘g‘i o‘n ikki xodim bor." },
+          hint: { en: "The people who work there. Plural.", ru: "Люди, которые там работают. Множественное число.", uz: "U yerda ishlaydigan odamlar. Ko‘plik." },
+          why: { en: "employ → employee (a person who works) → twelve employees.", ru: "employ → employee (тот, кто работает) → twelve employees.", uz: "employ → employee (ishlaydigan odam) → twelve employees." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "b1-work-words-e10", kind: "fix", instr: FIX,
+          sentence: "He has a lot of experiences in sales.", at: 5, answer: ["experience"],
+          hint: { en: "Work experience is uncountable.", ru: "Опыт работы — неисчисляемое.", uz: "Ish tajribasi sanalmaydi." },
+          why: { en: "a lot of experience, without -s.", ru: "a lot of experience, без -s.", uz: "a lot of experience, -s siz." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "b1-work-words-e11", kind: "fix", instr: FIX,
+          sentence: "I'm looking for a work in a hotel.", at: 4, answer: ["job"],
+          hint: { en: "a + countable noun.", ru: "a + исчисляемое существительное.", uz: "a + sanaladigan ot." },
+          why: { en: "work is uncountable, so after a use job: a job in a hotel.", ru: "work — неисчисляемое, поэтому после a нужно job: a job in a hotel.", uz: "work sanalmaydi, shuning uchun a dan keyin job kerak: a job in a hotel." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "b1-work-words-e12", kind: "fix", instr: FIX,
+          sentence: "I applied to the job last week, but they haven't replied.", at: 2, answer: ["for"],
+          hint: { en: "apply ___ a job.", ru: "apply ___ a job.", uz: "apply ___ a job." },
+          why: { en: "apply for a job (apply to is for a company or university).", ru: "apply for a job (apply to — для компании или университета).", uz: "apply for a job (apply to — kompaniya yoki universitet uchun)." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "b1-work-words-e13", kind: "multi", instr: CHOOSE_ALL,
+          prompt: "Which sentences are correct?",
+          options: ["I have a lot of work this week.", "She has found a new work.", "He has a successful career in law.", "They have many experiences in IT.", "Do you have any experience with children?"],
+          answer: [0, 2, 4],
+          hint: { en: "Check work and experience: are they countable?", ru: "Проверьте work и experience: они исчисляемые?", uz: "work va experience ni tekshiring: ular sanaladimi?" },
+          why: { en: "a new work → a new job; many experiences → a lot of experience. The other three are correct.", ru: "a new work → a new job; many experiences → a lot of experience. Остальные три верны.", uz: "a new work → a new job; many experiences → a lot of experience. Qolgan uchtasi to‘g‘ri." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "b1-work-words-e14", kind: "order", instr: ORDER_Q,
+          words: ["What", "qualifications", "do", "you", "need", "for", "this", "job?"],
+          tr: { ru: "Какая квалификация нужна для этой работы?", uz: "Bu ish uchun qanday malaka kerak?" },
+          hint: { en: "What + noun + do + you + verb…", ru: "What + существительное + do + you + глагол…", uz: "What + ot + do + you + fe’l…" },
+          why: { en: "What qualifications do you need for this job? (wh-word + noun + auxiliary + subject + verb).", ru: "What qualifications do you need for this job? (вопросительное слово + сущ. + вспом. глагол + подлежащее + глагол).", uz: "What qualifications do you need for this job? (so‘roq so‘z + ot + yordamchi fe’l + ega + fe’l)." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "b1-work-words-e15", kind: "order", instr: ORDER_Q,
+          words: ["How", "many", "employees", "does", "the", "company", "have?"],
+          tr: { ru: "Сколько сотрудников в компании?", uz: "Kompaniyada nechta xodim bor?" },
+          hint: { en: "How many + noun + does + subject + have?", ru: "How many + существительное + does + подлежащее + have?", uz: "How many + ot + does + ega + have?" },
+          why: { en: "How many employees does the company have?", ru: "How many employees does the company have?", uz: "How many employees does the company have?" },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "b1-work-words-e16", kind: "mc",
+          instr: { en: "Read \"Nobody starts at the top\" again and choose the answer.", ru: "Перечитайте текст «Nobody starts at the top» и выберите ответ.", uz: "«Nobody starts at the top» matnini qayta o‘qing va javobni tanlang." },
+          prompt: "Why did two employers say no to Dilnoza at first?",
+          options: ["She didn't have the right qualifications.", "She sent her application after the deadline.", "She wanted too much money."], answer: 0,
+          wrong: { 1: { en: "That was the hotel, and she sent it on the last day, before the deadline.", ru: "Это было с отелем, и она успела в последний день, до крайнего срока.", uz: "Bu mehmonxona bilan bo‘lgan, va u oxirgi kuni, muddatdan oldin yuborgan." } },
+          hint: { en: "Look at the first paragraph.", ru: "Посмотрите первый абзац.", uz: "Birinchi xatboshiga qarang." },
+          why: { en: "\"two of them told her that she didn't have the right qualifications.\"", ru: "«two of them told her that she didn't have the right qualifications» — двое сказали, что у неё нет нужной квалификации.", uz: "«two of them told her that she didn't have the right qualifications» — ikkitasi unda kerakli malaka yo‘qligini aytgan." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "b1-work-words-e17", kind: "mc",
+          instr: { en: "Read \"Nobody starts at the top\" again and choose the answer.", ru: "Перечитайте текст «Nobody starts at the top» и выберите ответ.", uz: "«Nobody starts at the top» matnini qayta o‘qing va javobni tanlang." },
+          prompt: "What happened to Dilnoza last year?",
+          options: ["She was made redundant.", "She thought about resigning but stayed.", "She was fired.", "She got her first promotion."], answer: 1,
+          wrong: { 0: { en: "Ten other people were made redundant. Dilnoza kept her job.", ru: "Под сокращение попали десять других людей. Дильноза сохранила работу.", uz: "Boshqa o‘n kishi qisqartirildi. Dilnoza ishini saqlab qoldi." } },
+          hint: { en: "Look at the last paragraph.", ru: "Посмотрите последний абзац.", uz: "Oxirgi xatboshiga qarang." },
+          why: { en: "\"she thought about resigning… In the end I decided to stay.\"", ru: "«she thought about resigning… In the end I decided to stay» — думала уволиться, но осталась.", uz: "«she thought about resigning… In the end I decided to stay» — ketishni o‘yladi, lekin qoldi." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "b1-work-words-e18", kind: "listen", instr: LISTEN,
+          say: "After my internship, the bank offered me a full-time job, and I accepted it immediately.",
+          prompt: "What happened after the internship?",
+          options: ["He got a full-time job.", "He resigned.", "He applied for another internship."], answer: 0,
+          hint: { en: "Listen for offered me…", ru: "Слушайте offered me…", uz: "offered me… ga quloq soling." },
+          why: { en: "The bank offered him a full-time job and he accepted it.", ru: "Банк предложил ему работу на полный день, и он согласился.", uz: "Bank unga to‘liq stavkali ish taklif qildi va u rozi bo‘ldi." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "b1-work-words-e19", kind: "dict", instr: DICT,
+          say: "She was made redundant last year.",
+          answer: ["She was made redundant last year."],
+          hint: { en: "Six words. was made + adjective.", ru: "Шесть слов. was made + прилагательное.", uz: "Olti so‘z. was made + sifat." },
+          why: { en: "be made redundant = lose your job because the company doesn't need your position.", ru: "be made redundant — потерять работу из-за сокращения должности.", uz: "be made redundant — lavozim qisqargani uchun ishdan ayrilish." },
+        },
+      },
+      {
+        t: "speak", mode: "shadow",
+        prompt: {
+          en: "Listen and repeat. Notice the stress: caREER /kəˈrɪə/ (second syllable), emPLOYer, employEE, proMOtion.",
+          ru: "Послушайте и повторите. Ударение: caREER /kəˈrɪə/ (на втором слоге, не как в русском «карьера» на первом звуке), emPLOYer, employEE, proMOtion.",
+          uz: "Tinglang va takrorlang. Urg‘u: caREER /kəˈrɪə/ (ikkinchi bo‘g‘inda), emPLOYer, employEE, proMOtion.",
+        },
+        lines: [
+          { voice: "f", text: "I'd like a career in marketing.", tr: { ru: "Я бы хотела сделать карьеру в маркетинге.", uz: "Men marketing sohasida martaba qurmoqchiman." } },
+          { voice: "m", text: "I've applied for an internship at a bank.", tr: { ru: "Я подал заявку на стажировку в банке.", uz: "Men bankdagi amaliyotga ariza berdim." } },
+          { voice: "f2", text: "You need good skills and some experience.", tr: { ru: "Нужны хорошие навыки и некоторый опыт.", uz: "Yaxshi ko‘nikmalar va biroz tajriba kerak." } },
+          { voice: "m2", text: "He got a promotion after two years.", tr: { ru: "Он получил повышение через два года.", uz: "Ikki yildan keyin uning lavozimi ko‘tarildi." } },
+          { voice: "f", text: "The workload is heavy, but I love my job.", tr: { ru: "Нагрузка большая, но я люблю свою работу.", uz: "Ish yuki og‘ir, lekin ishimni yaxshi ko‘raman." } },
+        ],
+      },
+      {
+        t: "write", min: 100,
+        prompt: {
+          en: "Write about your job or the career you would like to have (at least 100 words). What do you do or want to do? What qualifications, skills and experience do you need? What is the workload like? Where would you like to be in ten years?",
+          ru: "Напишите о своей работе или о карьере, которую хотели бы иметь (не меньше 100 слов). Чем вы занимаетесь или хотите заниматься? Какая квалификация, навыки и опыт нужны? Какая там нагрузка? Где вы хотели бы быть через десять лет?",
+          uz: "Ishingiz yoki qurmoqchi bo‘lgan martabangiz haqida yozing (kamida 100 so‘z). Nima ish qilasiz yoki qilmoqchisiz? Qanday malaka, ko‘nikma va tajriba kerak? Ish yuki qanday? O‘n yildan keyin qayerda bo‘lishni xohlaysiz?",
+        },
+        tips: [
+          { en: "Use job for one position, work for the activity (no a), career for your whole working life.", ru: "job — одна должность, work — сам процесс (без a), career — вся трудовая жизнь.", uz: "job — bitta lavozim, work — jarayonning o‘zi (a siz), career — butun mehnat faoliyati." },
+          { en: "Use word partners: apply for, get a promotion, a heavy workload, meet a deadline.", ru: "Используйте сочетания: apply for, get a promotion, a heavy workload, meet a deadline.", uz: "Birikmalardan foydalaning: apply for, get a promotion, a heavy workload, meet a deadline." },
+          { en: "experience has no -s when it means work experience.", ru: "experience в значении «опыт работы» — без -s.", uz: "experience «ish tajribasi» ma’nosida -s olmaydi." },
+        ],
+        model: "I am a second-year student, and I would like a career in IT. My dream job is to be a software developer in a big international company. For this profession you need a degree in computer science and good English, because most documentation is in English. You also need skills like problem-solving and teamwork. At the moment I don't have much experience, so next summer I'm going to apply for an internship at a tech company in Tashkent. I know the workload can be heavy and there are always deadlines, but I enjoy difficult work. In ten years I hope to get a promotion and lead my own team of developers.",
+        modelTr: {
+          ru: "Я студент второго курса и хотел бы сделать карьеру в IT. Работа моей мечты — разработчик программного обеспечения в большой международной компании. Для этой профессии нужны диплом по информатике и хороший английский, потому что большая часть документации на английском. Ещё нужны такие навыки, как умение решать проблемы и работать в команде. Пока у меня мало опыта, поэтому следующим летом я собираюсь подать заявку на стажировку в технологической компании в Ташкенте. Я знаю, что нагрузка может быть большой и всегда есть дедлайны, но мне нравится сложная работа. Через десять лет я надеюсь получить повышение и руководить своей командой разработчиков.",
+          uz: "Men ikkinchi kurs talabasiman va IT sohasida martaba qurmoqchiman. Orzuimdagi ish — katta xalqaro kompaniyada dasturchi bo‘lish. Bu kasb uchun informatika bo‘yicha diplom va yaxshi ingliz tili kerak, chunki hujjatlarning ko‘pi ingliz tilida. Muammolarni hal qilish va jamoada ishlash kabi ko‘nikmalar ham kerak. Hozircha tajribam kam, shuning uchun kelasi yozda Toshkentdagi texnologiya kompaniyasida amaliyot o‘tash uchun ariza bermoqchiman. Bilaman, ish yuki og‘ir bo‘lishi mumkin va doim muddatlar bor, lekin men qiyin ishni yoqtiraman. O‘n yildan keyin lavozimim ko‘tarilib, o‘z dasturchilar jamoamga rahbarlik qilishni umid qilaman.",
+        },
+      },
+    ],
+    quiz: [
+      {
+        id: "b1-work-words-q1", kind: "mc", instr: CHOOSE,
+        prompt: "I don't have much ___. This will be my first job.",
+        options: ["experience", "experiences", "an experience", "career"], answer: 0,
+        hint: { en: "Work experience: countable or uncountable?", ru: "Опыт работы: исчисляемое или нет?", uz: "Ish tajribasi: sanaladimi yoki yo‘qmi?" },
+        why: { en: "much + uncountable noun: much experience.", ru: "much + неисчисляемое: much experience.", uz: "much + sanalmaydigan ot: much experience." },
+      },
+      {
+        id: "b1-work-words-q2", kind: "mc", instr: CHOOSE,
+        prompt: "The factory closed, and two hundred workers ___.",
+        options: ["were made redundant", "resigned", "got a promotion", "applied for"], answer: 0,
+        wrong: { 1: { en: "resign = your own decision. Here the factory closed.", ru: "resign — ваше собственное решение. А здесь закрылся завод.", uz: "resign — o‘z qaroringiz. Bu yerda esa zavod yopilgan." } },
+        hint: { en: "It was not their decision or their fault.", ru: "Это не их решение и не их вина.", uz: "Bu ularning qarori ham, aybi ham emas." },
+        why: { en: "When a company doesn't need the jobs any more, workers are made redundant.", ru: "Когда должности больше не нужны компании, работников сокращают: were made redundant.", uz: "Kompaniyaga lavozimlar kerak bo‘lmasa, ishchilar qisqartiriladi: were made redundant." },
+      },
+      {
+        id: "b1-work-words-q3", kind: "fix", instr: FIX,
+        sentence: "My employee pays me on the last day of every month.", at: 1, answer: ["employer"],
+        hint: { en: "Who pays you?", ru: "Кто вам платит?", uz: "Sizga kim maosh to‘laydi?" },
+        why: { en: "The employer pays; the employee works.", ru: "Платит employer (работодатель); работает employee (сотрудник).", uz: "employer (ish beruvchi) to‘laydi; employee (xodim) ishlaydi." },
+      },
+      {
+        id: "b1-work-words-q4", kind: "fill",
+        instr: { en: "Complete the sentence with one word from the lesson.", ru: "Дополните предложение одним словом из урока.", uz: "Gapni darsdagi bitta so‘z bilan to‘ldiring." },
+        prompt: "She worked very hard, and after two years she got a ___ to team leader.",
+        answer: ["promotion"],
+        tr: { ru: "Она очень много работала и через два года получила повышение до руководителя команды.", uz: "U juda qattiq ishladi va ikki yildan keyin jamoa rahbari lavozimiga ko‘tarildi." },
+        hint: { en: "A move to a higher position.", ru: "Переход на более высокую должность.", uz: "Yuqoriroq lavozimga o‘tish." },
+        why: { en: "get a promotion = move to a higher job in the same company.", ru: "get a promotion — получить повышение в той же компании.", uz: "get a promotion — o‘sha kompaniyada lavozim ko‘tarilishi." },
+      },
+      {
+        id: "b1-work-words-q5", kind: "order", instr: ORDER_Q,
+        words: ["Did", "you", "apply", "for", "the", "internship?"],
+        tr: { ru: "Ты подавал заявку на стажировку?", uz: "Amaliyotga ariza berdingmi?" },
+        hint: { en: "Did + you + verb + for…", ru: "Did + you + глагол + for…", uz: "Did + you + fe’l + for…" },
+        why: { en: "Did you apply for the internship? (apply for).", ru: "Did you apply for the internship? (apply for).", uz: "Did you apply for the internship? (apply for)." },
+      },
+    ],
+  },
+  {
+    id: "b1-job-interview", level: "b1", unit: "b1-u11", title: "A job interview",
+    mins: 15, skills: ["speaking", "listening", "vocabulary"],
+    goal: {
+      en: "You will be able to answer the most common interview questions (Tell me about yourself, strengths and weaknesses, Why do you want this job?), ask the interviewer good questions, and keep a polite, formal tone.",
+      ru: "Вы научитесь отвечать на самые частые вопросы на собеседовании (Tell me about yourself, сильные и слабые стороны, Why do you want this job?), задавать хорошие вопросы интервьюеру и сохранять вежливый, официальный тон.",
+      uz: "Siz suhbatdagi eng ko‘p beriladigan savollarga (Tell me about yourself, kuchli va zaif tomonlar, Why do you want this job?) javob berishni, suhbatdoshga yaxshi savollar berishni va xushmuomala, rasmiy ohangni saqlashni o‘rganasiz.",
+    },
+    blocks: [
+      {
+        t: "explain",
+        head: { en: "The four big questions and how to answer them", ru: "Четыре главных вопроса и как на них отвечать", uz: "To‘rtta asosiy savol va ularga qanday javob berish" },
+        body: {
+          en: "Almost every interview includes these four questions. Prepare an answer for each one, but don't learn it word for word: speak naturally. Keep each answer short (about one minute), connect it to the job, and give a real example. Use the present perfect for your experience up to now (I've worked as…, I've been studying…) and the past simple for finished events (Last summer I organised…).",
+          ru: "Почти на каждом собеседовании звучат эти четыре вопроса. Подготовьте ответ на каждый, но не заучивайте его наизусть: говорите естественно. Отвечайте коротко (около минуты), связывайте ответ с работой и приводите реальный пример. Для опыта до настоящего момента используйте Present Perfect (I've worked as…, I've been studying…), а для законченных событий — Past Simple (Last summer I organised…).",
+          uz: "Deyarli har bir suhbatda shu to‘rtta savol beriladi. Har biriga javob tayyorlang, lekin uni yod olmang: tabiiy gapiring. Qisqa javob bering (taxminan bir daqiqa), javobni ish bilan bog‘lang va real misol keltiring. Hozirgacha bo‘lgan tajriba uchun Present Perfect (I've worked as…, I've been studying…), tugagan voqealar uchun Past Simple (Last summer I organised…) ishlating.",
+        },
+        rules: [
+          { en: "Tell me about yourself → now (who you are), past (your experience), future (why you are here). Not your family or your whole life story.", ru: "Tell me about yourself → сейчас (кто вы), прошлое (ваш опыт), будущее (почему вы здесь). Не рассказывайте о семье и всей своей жизни.", uz: "Tell me about yourself → hozir (kimsiz), o‘tmish (tajribangiz), kelajak (nega shu yerdasiz). Oilangiz yoki butun hayotingiz haqida gapirmang." },
+          { en: "What are your strengths? → two strengths that fit the job + an example: For example, I was responsible for…", ru: "What are your strengths? → две сильные стороны, подходящие для работы, + пример: For example, I was responsible for…", uz: "What are your strengths? → ishga mos ikkita kuchli tomon + misol: For example, I was responsible for…" },
+          { en: "What is your biggest weakness? → a real but small weakness + what you are doing about it: …but I'm learning to… Never say I don't have any weaknesses.", ru: "What is your biggest weakness? → настоящая, но небольшая слабость + что вы с ней делаете: …but I'm learning to… Никогда не говорите I don't have any weaknesses.", uz: "What is your biggest weakness? → haqiqiy, lekin kichik zaiflik + u bilan nima qilayotganingiz: …but I'm learning to… Hech qachon I don't have any weaknesses demang." },
+          { en: "Why do you want this job? → the company (I've read that you…) + what you can bring (I could use my…). Not Because I need money.", ru: "Why do you want this job? → компания (I've read that you…) + что вы можете дать (I could use my…). Не Because I need money.", uz: "Why do you want this job? → kompaniya (I've read that you…) + nima bera olishingiz (I could use my…). Because I need money emas." },
+        ],
+        pattern: "I'm… (now) → I've… (experience) → I'd like to… (future)",
+      },
+      {
+        t: "explain",
+        head: { en: "Asking questions and sounding polite", ru: "Задавать вопросы и звучать вежливо", uz: "Savol berish va xushmuomala bo‘lish" },
+        body: {
+          en: "At the end, the interviewer usually asks: Do you have any questions for us? Always have one or two ready: it shows you are interested. Ask about the work, the team or the training. Don't start with salary or holidays. An interview is formal, so use full, polite sentences: Good morning (not Hi), Thank you for your time, I'd like to…, Could you tell me…? Avoid slang like yeah, gonna, stuff or cool. Contractions (I'm, I've) are fine when you speak.",
+          ru: "В конце интервьюер обычно спрашивает: Do you have any questions for us? Всегда держите наготове один-два вопроса: это показывает ваш интерес. Спрашивайте о работе, команде или обучении. Не начинайте с зарплаты или отпуска. Собеседование — официальная ситуация, поэтому говорите полными вежливыми предложениями: Good morning (а не Hi), Thank you for your time, I'd like to…, Could you tell me…? Избегайте сленга: yeah, gonna, stuff, cool. Сокращения (I'm, I've) в устной речи — нормально.",
+          uz: "Oxirida suhbatdosh odatda so‘raydi: Do you have any questions for us? Doim bir-ikkita savolni tayyor tuting: bu qiziqishingizni ko‘rsatadi. Ish, jamoa yoki o‘qitish haqida so‘rang. Maosh yoki ta’tildan boshlamang. Suhbat — rasmiy vaziyat, shuning uchun to‘liq, xushmuomala gaplar ishlating: Good morning (Hi emas), Thank you for your time, I'd like to…, Could you tell me…? Jargon so‘zlardan saqlaning: yeah, gonna, stuff, cool. Og‘zaki nutqda qisqartmalar (I'm, I've) mumkin.",
+        },
+        rules: [
+          { en: "Good questions: What does a typical day look like? · Is there any training for new employees? · What are the next steps?", ru: "Хорошие вопросы: What does a typical day look like? · Is there any training for new employees? · What are the next steps?", uz: "Yaxshi savollar: What does a typical day look like? · Is there any training for new employees? · What are the next steps?" },
+          { en: "Polite starters: I'd like to ask… · Could you tell me…? · I was wondering if…", ru: "Вежливые начала: I'd like to ask… · Could you tell me…? · I was wondering if…", uz: "Xushmuomala boshlanmalar: I'd like to ask… · Could you tell me…? · I was wondering if…" },
+          { en: "Start and finish: Good morning. Thank you for inviting me. · Thank you very much for your time.", ru: "Начало и конец: Good morning. Thank you for inviting me. · Thank you very much for your time.", uz: "Boshlanish va tugash: Good morning. Thank you for inviting me. · Thank you very much for your time." },
+          { en: "Useful verbs + prepositions: work as a…, be responsible for, be good at, deal with, work under pressure.", ru: "Полезные глаголы с предлогами: work as a…, be responsible for, be good at, deal with, work under pressure.", uz: "Foydali fe’l + predlog birikmalari: work as a…, be responsible for, be good at, deal with, work under pressure." },
+        ],
+      },
+      {
+        t: "examples",
+        items: [
+          { en: "I'm in my final year at university, and I'm studying economics.", tr: { ru: "Я на последнем курсе университета, изучаю экономику.", uz: "Men universitetning so‘nggi kursidaman, iqtisodiyot o‘qiyman." }, hl: "I'm in my final year" },
+          { en: "I've worked as a volunteer guide for two summers.", tr: { ru: "Я два лета работал волонтёром-гидом.", uz: "Men ikki yoz ko‘ngilli gid bo‘lib ishladim." }, hl: "I've worked as", note: { en: "work as + a job: I work as a nurse. Not work like a nurse.", ru: "work as + профессия: I work as a nurse. Не work like a nurse.", uz: "work as + kasb: I work as a nurse. work like a nurse emas." } },
+          { en: "One of my strengths is that I'm very well organised.", tr: { ru: "Одна из моих сильных сторон — я очень организованный.", uz: "Kuchli tomonlarimdan biri — men juda tartibliman." }, hl: "One of my strengths is" },
+          { en: "For example, I was responsible for a team of five volunteers.", tr: { ru: "Например, я отвечал за команду из пяти волонтёров.", uz: "Masalan, men besh nafar ko‘ngillidan iborat jamoa uchun mas’ul edim." }, hl: "I was responsible for" },
+          { en: "I work well under pressure, and I always meet my deadlines.", tr: { ru: "Я хорошо работаю в условиях стресса и всегда укладываюсь в сроки.", uz: "Men bosim ostida yaxshi ishlayman va doim muddatlarga ulguraman." }, hl: "work well under pressure" },
+          { en: "My main weakness is public speaking, but I'm working on it.", tr: { ru: "Моя главная слабость — публичные выступления, но я над этим работаю.", uz: "Asosiy zaif tomonim — omma oldida gapirish, lekin buning ustida ishlayapman." }, hl: "but I'm working on it", note: { en: "A real weakness + what you are doing about it.", ru: "Настоящая слабость + что вы с ней делаете.", uz: "Haqiqiy zaiflik + u bilan nima qilayotganingiz." } },
+          { en: "I'd like to work for your company because you work with international clients.", tr: { ru: "Я хотел бы работать в вашей компании, потому что вы работаете с международными клиентами.", uz: "Kompaniyangizda ishlashni xohlayman, chunki siz xalqaro mijozlar bilan ishlaysiz." }, hl: "I'd like to work for your company because" },
+          { en: "I think I could bring a lot of energy and new ideas to the team.", tr: { ru: "Думаю, я мог бы привнести в команду много энергии и новых идей.", uz: "O‘ylaymanki, jamoaga ko‘p g‘ayrat va yangi g‘oyalar olib kela olaman." }, hl: "I could bring" },
+          { en: "Could you tell me what a typical day looks like?", tr: { ru: "Не могли бы вы рассказать, как выглядит обычный рабочий день?", uz: "Odatdagi ish kuni qanday o‘tishini aytib bera olasizmi?" }, hl: "Could you tell me" },
+          { en: "Is there any training for new employees?", tr: { ru: "Есть ли обучение для новых сотрудников?", uz: "Yangi xodimlar uchun o‘qitish bormi?" }, hl: "Is there any training" },
+          { en: "Thank you very much for your time.", tr: { ru: "Большое спасибо, что уделили мне время.", uz: "Vaqt ajratganingiz uchun katta rahmat." }, hl: "Thank you very much for your time" },
+        ],
+      },
+      {
+        t: "vocab",
+        words: [
+          { w: "strength", ipa: "/streŋθ/", pos: "noun", def: { en: "a good quality or ability that makes you good at something", ru: "хорошее качество или способность; сильная сторона", uz: "biror ishda yaxshi bo‘lishga yordam beradigan fazilat; kuchli tomon" }, tr: { ru: "сильная сторона", uz: "kuchli tomon" }, ex: "Her biggest strength is her patience.", exTr: { ru: "Её главная сильная сторона — терпение.", uz: "Uning eng katta kuchli tomoni — sabr-toqati." } },
+          { w: "weakness", ipa: "/ˈwiːk.nəs/", pos: "noun", def: { en: "something you are not very good at", ru: "то, что у вас получается не очень хорошо; слабость", uz: "unchalik yaxshi qila olmaydigan narsangiz; zaif tomon" }, tr: { ru: "слабая сторона", uz: "zaif tomon" }, ex: "My weakness is that I get nervous before presentations.", exTr: { ru: "Моя слабость в том, что я нервничаю перед презентациями.", uz: "Zaif tomonim — taqdimotdan oldin hayajonlanaman." } },
+          { w: "reliable", ipa: "/rɪˈlaɪ.ə.bəl/", pos: "adjective", def: { en: "someone you can trust to do what they promise", ru: "тот, на кого можно положиться; надёжный", uz: "va’dasini bajarishiga ishonsa bo‘ladigan; ishonchli" }, tr: { ru: "надёжный", uz: "ishonchli" }, ex: "We need a reliable person to open the shop every morning.", exTr: { ru: "Нам нужен надёжный человек, который будет открывать магазин каждое утро.", uz: "Bizga har kuni ertalab do‘konni ochadigan ishonchli odam kerak." } },
+          { w: "hard-working", ipa: "/ˌhɑːdˈwɜː.kɪŋ/", pos: "adjective", def: { en: "putting a lot of effort into your work", ru: "вкладывающий много сил в работу; трудолюбивый", uz: "ishiga ko‘p kuch sarflaydigan; mehnatkash" }, tr: { ru: "трудолюбивый", uz: "mehnatkash" }, ex: "Timur is a hard-working student.", exTr: { ru: "Тимур — трудолюбивый студент.", uz: "Temur — mehnatkash talaba." } },
+          { w: "organised", ipa: "/ˈɔː.ɡə.naɪzd/", pos: "adjective", def: { en: "able to plan your time and work well", ru: "умеющий хорошо планировать время и работу; организованный", uz: "vaqti va ishini yaxshi rejalashtira oladigan; tartibli" }, tr: { ru: "организованный", uz: "tartibli" }, ex: "You need to be very organised to work in events.", exTr: { ru: "Чтобы работать в сфере мероприятий, нужно быть очень организованным.", uz: "Tadbirlar sohasida ishlash uchun juda tartibli bo‘lish kerak." } },
+          { w: "motivated", ipa: "/ˈməʊ.tɪ.veɪ.tɪd/", pos: "adjective", def: { en: "wanting to do something well and working hard for it", ru: "очень желающий хорошо что-то сделать; мотивированный", uz: "biror ishni yaxshi qilishni juda xohlaydigan; g‘ayratli" }, tr: { ru: "мотивированный", uz: "motivatsiyali" }, ex: "We are looking for motivated young people.", exTr: { ru: "Мы ищем мотивированных молодых людей.", uz: "Biz g‘ayratli yoshlarni qidiryapmiz." } },
+          { w: "team player", ipa: "/ˈtiːm ˌpleɪ.ə/", pos: "noun", def: { en: "a person who works well with other people in a group", ru: "человек, который хорошо работает в команде", uz: "jamoada boshqalar bilan yaxshi ishlaydigan odam" }, tr: { ru: "командный игрок", uz: "jamoaviy ishchi" }, ex: "I'm a team player, but I can also work alone.", exTr: { ru: "Я умею работать в команде, но могу работать и один.", uz: "Men jamoada ishlay olaman, lekin yolg‘iz ham ishlay olaman." } },
+          { w: "work under pressure", ipa: "/ˌwɜːk ˌʌn.də ˈpreʃ.ə/", pos: "phrase", def: { en: "to work well when there is a lot to do or little time", ru: "хорошо работать, когда много дел или мало времени; работать в условиях стресса", uz: "ish ko‘p yoki vaqt kam bo‘lganda ham yaxshi ishlamoq; bosim ostida ishlamoq" }, tr: { ru: "работать под давлением", uz: "bosim ostida ishlamoq" }, ex: "Nurses have to work under pressure every day.", exTr: { ru: "Медсёстрам приходится каждый день работать в условиях стресса.", uz: "Hamshiralar har kuni bosim ostida ishlashga majbur." } },
+          { w: "be responsible for", ipa: "/bi rɪˈspɒn.sə.bəl fɔː/", pos: "phrase", def: { en: "to have the job of looking after something or someone", ru: "иметь обязанность заниматься чем-то или кем-то; отвечать за", uz: "biror narsa yoki kimga qarash vazifasiga ega bo‘lmoq; mas’ul bo‘lmoq" }, tr: { ru: "отвечать за", uz: "mas’ul bo‘lmoq" }, ex: "In my last job I was responsible for the company website.", exTr: { ru: "На прошлой работе я отвечал за сайт компании.", uz: "Oldingi ishimda kompaniya veb-sayti uchun mas’ul edim." } },
+          { w: "opportunity", ipa: "/ˌɒp.əˈtjuː.nə.ti/", pos: "noun", def: { en: "a chance to do something good or useful", ru: "шанс сделать что-то хорошее или полезное; возможность", uz: "yaxshi yoki foydali ish qilish imkoni" }, tr: { ru: "возможность", uz: "imkoniyat" }, ex: "This internship is a great opportunity to learn.", exTr: { ru: "Эта стажировка — отличная возможность учиться.", uz: "Bu amaliyot o‘rganish uchun ajoyib imkoniyat." } },
+          { w: "candidate", ipa: "/ˈkæn.dɪ.dət/", pos: "noun", def: { en: "a person who is trying to get a job", ru: "человек, который претендует на работу; кандидат", uz: "ishga kirishga harakat qilayotgan odam; nomzod" }, tr: { ru: "кандидат", uz: "nomzod" }, ex: "We interviewed six candidates for the position.", exTr: { ru: "Мы провели собеседование с шестью кандидатами на эту должность.", uz: "Bu lavozim uchun oltita nomzod bilan suhbat o‘tkazdik." } },
+          { w: "position", ipa: "/pəˈzɪʃ.ən/", pos: "noun", def: { en: "a job in a company (a formal word)", ru: "должность в компании (официальное слово)", uz: "kompaniyadagi ish o‘rni (rasmiy so‘z); lavozim" }, tr: { ru: "должность", uz: "lavozim" }, ex: "I'm interested in the position of sales assistant.", exTr: { ru: "Меня интересует должность помощника по продажам.", uz: "Meni sotuv yordamchisi lavozimi qiziqtiradi." } },
+        ],
+      },
+      {
+        t: "dialog",
+        lines: [
+          { who: "Ms Karimova", voice: "f2", text: "Good morning, Aziz. Please take a seat. Thank you for coming.", tr: { ru: "Доброе утро, Азиз. Присаживайтесь, пожалуйста. Спасибо, что пришли.", uz: "Xayrli tong, Aziz. Marhamat, o‘tiring. Kelganingiz uchun rahmat." } },
+          { who: "Aziz", voice: "m", text: "Good morning. Thank you for inviting me.", tr: { ru: "Доброе утро. Спасибо за приглашение.", uz: "Xayrli tong. Taklif qilganingiz uchun rahmat." } },
+          { who: "Ms Karimova", voice: "f2", text: "So, let's start. Could you tell me a little about yourself?", tr: { ru: "Итак, начнём. Не могли бы вы немного рассказать о себе?", uz: "Xo‘sh, boshlaymiz. O‘zingiz haqingizda biroz gapirib bera olasizmi?" } },
+          { who: "Aziz", voice: "m", text: "Of course. I'm in my final year at university in Tashkent, and I'm studying English and tourism. Last summer I worked as a volunteer guide in Samarkand, and I really enjoyed it. Now I'd like to get experience in a professional travel company.", tr: { ru: "Конечно. Я на последнем курсе университета в Ташкенте, изучаю английский и туризм. Прошлым летом я работал волонтёром-гидом в Самарканде, и мне очень понравилось. Теперь я хотел бы получить опыт в профессиональной туристической компании.", uz: "Albatta. Men Toshkentdagi universitetning so‘nggi kursidaman, ingliz tili va turizmni o‘qiyman. O‘tgan yozda Samarqandda ko‘ngilli gid bo‘lib ishladim va bu menga juda yoqdi. Endi professional sayyohlik kompaniyasida tajriba orttirmoqchiman." } },
+          { who: "Ms Karimova", voice: "f2", text: "Why do you want to work for us?", tr: { ru: "Почему вы хотите работать у нас?", uz: "Nega bizda ishlashni xohlaysiz?" } },
+          { who: "Aziz", voice: "m", text: "I've read a lot about your company. You organise tours for international visitors, and that's exactly where I want to build my career. I could also use my languages: I speak Uzbek, Russian and English.", tr: { ru: "Я много читал о вашей компании. Вы организуете туры для иностранных гостей, и это как раз та сфера, где я хочу строить карьеру. Ещё я мог бы использовать свои языки: я говорю на узбекском, русском и английском.", uz: "Kompaniyangiz haqida ko‘p o‘qiganman. Siz xorijiy mehmonlar uchun sayohatlar tashkil qilasiz, men aynan shu sohada martaba qurmoqchiman. Bundan tashqari, tillarimdan foydalana olaman: o‘zbek, rus va ingliz tillarida gapiraman." } },
+          { who: "Ms Karimova", voice: "f2", text: "What would you say are your main strengths?", tr: { ru: "Какие у вас, по-вашему, главные сильные стороны?", uz: "Sizningcha, asosiy kuchli tomonlaringiz qaysilar?" } },
+          { who: "Aziz", voice: "m", text: "I think I'm good at communicating with people, and I'm very reliable. For example, as a volunteer I was responsible for a group of twenty tourists, and I never lost anyone!", tr: { ru: "Думаю, я хорошо общаюсь с людьми и очень надёжен. Например, как волонтёр я отвечал за группу из двадцати туристов и ни разу никого не потерял!", uz: "O‘ylaymanki, men odamlar bilan yaxshi muloqot qilaman va juda ishonchliman. Masalan, ko‘ngilli sifatida yigirma nafar sayyohdan iborat guruh uchun mas’ul edim va birortasini ham yo‘qotmadim!" } },
+          { who: "Ms Karimova", voice: "f2", text: "That's good to hear. And what about your weaknesses?", tr: { ru: "Приятно слышать. А ваши слабые стороны?", uz: "Buni eshitish yoqimli. Zaif tomonlaringiz-chi?" } },
+          { who: "Aziz", voice: "m", text: "Sometimes I find it hard to say no, so I take on too much work. But I'm learning to plan my time better. Now I make a list of priorities every morning.", tr: { ru: "Иногда мне трудно отказать, и я беру на себя слишком много работы. Но я учусь лучше планировать время. Теперь каждое утро я составляю список приоритетов.", uz: "Ba’zan «yo‘q» deyish menga qiyin, shuning uchun o‘zimga juda ko‘p ish olaman. Lekin vaqtimni yaxshiroq rejalashtirishni o‘rganyapman. Endi har kuni ertalab ustuvor vazifalar ro‘yxatini tuzaman." } },
+          { who: "Ms Karimova", voice: "f2", text: "Good. Do you have any questions for us?", tr: { ru: "Хорошо. У вас есть к нам вопросы?", uz: "Yaxshi. Bizga savollaringiz bormi?" } },
+          { who: "Aziz", voice: "m", text: "Yes. Could you tell me what a typical day for an intern looks like? And is there any training at the start?", tr: { ru: "Да. Не могли бы вы рассказать, как выглядит обычный день стажёра? И есть ли обучение в начале?", uz: "Ha. Amaliyotchining odatdagi kuni qanday o‘tishini aytib bera olasizmi? Boshida o‘qitish bormi?" } },
+          { who: "Ms Karimova", voice: "f2", text: "Interns work with our tour managers and help with bookings. And yes, there's a week of training.", tr: { ru: "Стажёры работают с нашими менеджерами туров и помогают с бронированием. И да, есть неделя обучения.", uz: "Amaliyotchilar tur menejerlarimiz bilan ishlaydi va bron qilishda yordam beradi. Ha, bir haftalik o‘qitish bor." } },
+          { who: "Aziz", voice: "m", text: "That sounds great. Thank you very much for your time.", tr: { ru: "Звучит отлично. Большое спасибо, что уделили мне время.", uz: "Juda zo‘r. Vaqt ajratganingiz uchun katta rahmat." } },
+          { who: "Ms Karimova", voice: "f2", text: "Thank you, Aziz. We'll let you know by Friday.", tr: { ru: "Спасибо, Азиз. Мы сообщим вам до пятницы.", uz: "Rahmat, Aziz. Juma kunigacha sizga xabar beramiz." } },
+        ],
+      },
+      {
+        t: "mistakes",
+        items: [
+          {
+            wrong: "I work here since 2022.", right: "I have worked here since 2022.",
+            why: { en: "With since / for and a situation that continues now, use the present perfect, not the present simple (Russian «работаю с 2022» uses the present).", ru: "С since / for и ситуацией, которая продолжается сейчас, нужен Present Perfect, а не Present Simple (в русском «работаю с 2022» — настоящее время).", uz: "since / for va hozir ham davom etayotgan vaziyat bilan Present Simple emas, Present Perfect kerak (o‘zbekchada «2022-yildan beri ishlayman» — hozirgi zamon)." },
+          },
+          {
+            wrong: "I have experience in sales during three years.", right: "I have experience in sales for three years. / I have three years' experience in sales.",
+            why: { en: "For a length of time use for, not during. during + a noun: during the summer.", ru: "Для длительности используйте for, а не during. during + существительное: during the summer.", uz: "Davomiylik uchun during emas, for ishlating. during + ot: during the summer." },
+          },
+          {
+            wrong: "I very like working with people.", right: "I really like working with people.",
+            why: { en: "very can't go before a verb. Use really like or like … very much.", ru: "very не ставится перед глаголом. Говорите really like или like … very much.", uz: "very fe’ldan oldin kelmaydi. really like yoki like … very much deng." },
+          },
+          {
+            wrong: "I am responsible of the company website.", right: "I am responsible for the company website.",
+            why: { en: "The preposition is for: be responsible for (Russian «ответственный за» helps you remember).", ru: "Предлог — for: be responsible for (как в русском «ответственный за»).", uz: "Predlog — for: be responsible for." },
+          },
+          {
+            wrong: "Hi! So how much will you pay me?", right: "Good morning. Could you tell me what a typical day looks like?",
+            why: { en: "An interview is formal: start with Good morning, and ask about the job first. Salary usually comes later, when they offer you the job.", ru: "Собеседование — официальная ситуация: начните с Good morning и спрашивайте сначала о работе. О зарплате обычно говорят позже, когда предлагают работу.", uz: "Suhbat — rasmiy vaziyat: Good morning bilan boshlang va avval ish haqida so‘rang. Maosh haqida odatda keyinroq, ish taklif qilinganda gaplashiladi." },
+          },
+        ],
+      },
+      {
+        t: "ex", ex: {
+          id: "b1-job-interview-e1", kind: "mc",
+          instr: { en: "Choose the best answer to the interviewer's question.", ru: "Выберите лучший ответ на вопрос интервьюера.", uz: "Suhbatdoshning savoliga eng yaxshi javobni tanlang." },
+          prompt: "Tell me about yourself.",
+          options: [
+            "I was born in Bukhara in 2004. My father is a doctor and my mother is a teacher, and I have two sisters.",
+            "I'm a final-year economics student. Last summer I did an internship at a bank, and now I'd like to start my career in finance.",
+            "What do you want to know?",
+            "I'm a good person and everybody likes me.",
+          ], answer: 1,
+          wrong: { 0: { en: "The interviewer wants to know about your studies and experience, not your family.", ru: "Интервьюеру важны ваша учёба и опыт, а не семья.", uz: "Suhbatdoshni oilangiz emas, o‘qishingiz va tajribangiz qiziqtiradi." } },
+          hint: { en: "Now → past → future, connected to work.", ru: "Сейчас → прошлое → будущее, всё связано с работой.", uz: "Hozir → o‘tmish → kelajak, ish bilan bog‘liq." },
+          why: { en: "The best answer says who you are now, your experience, and what you want next.", ru: "Лучший ответ: кто вы сейчас, ваш опыт и чего вы хотите дальше.", uz: "Eng yaxshi javob: hozir kimsiz, tajribangiz va keyin nimani xohlaysiz." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "b1-job-interview-e2", kind: "mc",
+          instr: { en: "Choose the best answer to the interviewer's question.", ru: "Выберите лучший ответ на вопрос интервьюера.", uz: "Suhbatdoshning savoliga eng yaxshi javobni tanlang." },
+          prompt: "What is your biggest weakness?",
+          options: [
+            "I don't have any weaknesses.",
+            "Sometimes I spend too long on small details, so now I set a time limit for each task.",
+            "I'm often late in the morning.",
+            "I don't really like working with other people.",
+          ], answer: 1,
+          wrong: {
+            0: { en: "Everybody has weaknesses. This answer sounds dishonest.", ru: "Слабости есть у всех. Такой ответ звучит неискренне.", uz: "Hammaning zaif tomoni bor. Bu javob samimiy eshitilmaydi." },
+            2: { en: "This is a serious problem for any employer, and you say nothing about fixing it.", ru: "Для любого работодателя это серьёзная проблема, и вы ничего не говорите о том, как её решаете.", uz: "Bu har qanday ish beruvchi uchun jiddiy muammo, va siz uni qanday hal qilayotganingizni aytmayapsiz." },
+          },
+          hint: { en: "A small, real weakness + what you are doing about it.", ru: "Небольшая настоящая слабость + что вы с ней делаете.", uz: "Kichik, haqiqiy zaiflik + u bilan nima qilayotganingiz." },
+          why: { en: "Answer 2 is honest, the weakness is not serious, and it shows how you are improving.", ru: "Ответ 2 честный, слабость несерьёзная, и он показывает, как вы совершенствуетесь.", uz: "2-javob samimiy, zaiflik jiddiy emas va siz qanday o‘sayotganingizni ko‘rsatadi." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "b1-job-interview-e3", kind: "mc",
+          instr: { en: "Choose the best answer to the interviewer's question.", ru: "Выберите лучший ответ на вопрос интервьюера.", uz: "Suhbatdoshning savoliga eng yaxshi javobni tanlang." },
+          prompt: "Why do you want this job?",
+          options: [
+            "Because I need money.",
+            "My friend works here, and she says it's easy.",
+            "You work with clients from many countries, and I'd like to use my English and Russian every day.",
+          ], answer: 2,
+          hint: { en: "Talk about the company and what you can bring.", ru: "Скажите о компании и о том, что вы можете дать.", uz: "Kompaniya va nima bera olishingiz haqida gapiring." },
+          why: { en: "A good answer connects the company to your skills.", ru: "Хороший ответ связывает компанию с вашими навыками.", uz: "Yaxshi javob kompaniyani ko‘nikmalaringiz bilan bog‘laydi." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "b1-job-interview-e4", kind: "multi",
+          instr: { en: "Choose all the good questions to ask at the end of an interview.", ru: "Выберите все хорошие вопросы, которые можно задать в конце собеседования.", uz: "Suhbat oxirida berish mumkin bo‘lgan barcha yaxshi savollarni tanlang." },
+          prompt: "Do you have any questions for us?",
+          options: [
+            "Could you tell me more about the team?",
+            "What are the next steps in the process?",
+            "Yeah, so what's the money like?",
+            "Do I really have to come every day?",
+            "Is there any training for new interns?",
+          ],
+          answer: [0, 1, 4],
+          hint: { en: "Polite, formal, and about the job.", ru: "Вежливо, официально и о работе.", uz: "Xushmuomala, rasmiy va ish haqida." },
+          why: { en: "Questions 1, 2 and 5 are polite and show interest. 3 is informal and about money; 4 sounds lazy.", ru: "Вопросы 1, 2 и 5 вежливые и показывают интерес. 3 — неформальный и о деньгах; 4 звучит так, будто вы ленитесь.", uz: "1, 2 va 5-savollar xushmuomala va qiziqishni ko‘rsatadi. 3 — norasmiy va pul haqida; 4 dangasalikdek eshitiladi." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "b1-job-interview-e5", kind: "match",
+          instr: { en: "Match each interview question with a good beginning of an answer.", ru: "Соедините вопрос на собеседовании с хорошим началом ответа.", uz: "Har bir suhbat savolini javobning yaxshi boshlanishi bilan moslang." },
+          pairs: [
+            { en: "Tell me about yourself.", m: { en: "I'm a final-year student of…", ru: "I'm a final-year student of… (Я студент последнего курса…)", uz: "I'm a final-year student of… (Men … so‘nggi kurs talabasiman)" } },
+            { en: "What are your strengths?", m: { en: "I'm very reliable. For example, …", ru: "I'm very reliable. For example, … (Я очень надёжный. Например, …)", uz: "I'm very reliable. For example, … (Men juda ishonchliman. Masalan, …)" } },
+            { en: "What is your biggest weakness?", m: { en: "Sometimes I…, but I'm learning to…", ru: "Sometimes I…, but I'm learning to… (Иногда я…, но я учусь…)", uz: "Sometimes I…, but I'm learning to… (Ba’zan men…, lekin … o‘rganyapman)" } },
+            { en: "Why do you want this job?", m: { en: "I've read that your company…", ru: "I've read that your company… (Я читал, что ваша компания…)", uz: "I've read that your company… (Kompaniyangiz … ekanini o‘qiganman)" } },
+            { en: "Do you have any questions?", m: { en: "Yes. Could you tell me…?", ru: "Yes. Could you tell me…? (Да. Не могли бы вы рассказать…?)", uz: "Yes. Could you tell me…? (Ha. … aytib bera olasizmi?)" } },
+          ],
+          hint: { en: "Use the four big questions from the lesson.", ru: "Вспомните четыре главных вопроса из урока.", uz: "Darsdagi to‘rtta asosiy savolni eslang." },
+          why: { en: "About yourself → who you are; strengths → quality + example; weakness → problem + improvement; why this job → the company; questions → a polite question.", ru: "О себе → кто вы; сильные стороны → качество + пример; слабость → проблема + улучшение; почему эта работа → компания; вопросы → вежливый вопрос.", uz: "O‘zingiz haqingizda → kimsiz; kuchli tomonlar → fazilat + misol; zaiflik → muammo + yaxshilanish; nega bu ish → kompaniya; savollar → xushmuomala savol." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "b1-job-interview-e6", kind: "fill",
+          instr: { en: "Write the missing preposition.", ru: "Впишите пропущенный предлог.", uz: "Tushib qolgan predlogni yozing." },
+          prompt: "Last summer I worked ___ a volunteer guide in Samarkand.",
+          answer: ["as"],
+          tr: { ru: "Прошлым летом я работал волонтёром-гидом в Самарканде.", uz: "O‘tgan yozda Samarqandda ko‘ngilli gid bo‘lib ishladim." },
+          hint: { en: "work ___ + a job.", ru: "work ___ + профессия.", uz: "work ___ + kasb." },
+          why: { en: "work as a guide / a nurse / a waiter.", ru: "work as a guide / a nurse / a waiter.", uz: "work as a guide / a nurse / a waiter." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "b1-job-interview-e7", kind: "fill",
+          instr: { en: "Write the missing preposition.", ru: "Впишите пропущенный предлог.", uz: "Tushib qolgan predlogni yozing." },
+          prompt: "I'm good ___ solving problems and working in a team.",
+          answer: ["at"],
+          tr: { ru: "Я хорошо умею решать проблемы и работать в команде.", uz: "Men muammolarni hal qilish va jamoada ishlashni yaxshi uddalayman." },
+          hint: { en: "be good ___ + -ing.", ru: "be good ___ + -ing.", uz: "be good ___ + -ing." },
+          why: { en: "be good at + noun / -ing: good at solving problems.", ru: "be good at + существительное / -ing: good at solving problems.", uz: "be good at + ot / -ing: good at solving problems." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "b1-job-interview-e8", kind: "fill", instr: FILL_VERB,
+          prompt: "I ___ (study) English since I was ten, so I can speak it quite well.",
+          answer: ["have been studying", "have studied"],
+          tr: { ru: "Я учу английский с десяти лет, поэтому говорю на нём довольно хорошо.", uz: "O‘n yoshimdan beri ingliz tilini o‘rganaman, shuning uchun uni ancha yaxshi gapiraman." },
+          hint: { en: "since + a time that continues now → present perfect (continuous).", ru: "since + то, что продолжается сейчас → Present Perfect (Continuous).", uz: "since + hozir ham davom etayotgan narsa → Present Perfect (Continuous)." },
+          why: { en: "I have been studying (or have studied) English since I was ten. Not I study.", ru: "I have been studying (или have studied) English since I was ten. Не I study.", uz: "I have been studying (yoki have studied) English since I was ten. I study emas." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "b1-job-interview-e9", kind: "fix", instr: FIX,
+          sentence: "I have experience in sales during three years.", at: 5, answer: ["for"],
+          hint: { en: "A length of time.", ru: "Длительность.", uz: "Davomiylik." },
+          why: { en: "for three years. during is used with a noun like the summer, the interview.", ru: "for three years. during используется с существительным: the summer, the interview.", uz: "for three years. during ot bilan ishlatiladi: the summer, the interview." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "b1-job-interview-e10", kind: "fix", instr: FIX,
+          sentence: "I very like working with customers.", at: 1, answer: ["really"],
+          hint: { en: "very can't go before a verb.", ru: "very не ставится перед глаголом.", uz: "very fe’ldan oldin kelmaydi." },
+          why: { en: "I really like working with customers.", ru: "I really like working with customers.", uz: "I really like working with customers." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "b1-job-interview-e11", kind: "fix", instr: FIX,
+          sentence: "Thank you for invite me to the interview.", at: 3, answer: ["inviting"],
+          hint: { en: "After a preposition, use the -ing form.", ru: "После предлога нужна форма -ing.", uz: "Predlogdan keyin -ing shakli keladi." },
+          why: { en: "Thank you for + -ing: Thank you for inviting me.", ru: "Thank you for + -ing: Thank you for inviting me.", uz: "Thank you for + -ing: Thank you for inviting me." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "b1-job-interview-e12", kind: "order", instr: ORDER_Q,
+          words: ["Why", "do", "you", "want", "to", "work", "for", "us?"],
+          tr: { ru: "Почему вы хотите работать у нас?", uz: "Nega bizda ishlashni xohlaysiz?" },
+          hint: { en: "Why + do + you + want to…", ru: "Why + do + you + want to…", uz: "Why + do + you + want to…" },
+          why: { en: "Why do you want to work for us? (work for + company).", ru: "Why do you want to work for us? (work for + компания).", uz: "Why do you want to work for us? (work for + kompaniya)." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "b1-job-interview-e13", kind: "order", instr: ORDER_Q,
+          words: ["Is", "there", "any", "training", "for", "new", "interns?"],
+          tr: { ru: "Есть ли обучение для новых стажёров?", uz: "Yangi amaliyotchilar uchun o‘qitish bormi?" },
+          hint: { en: "Is + there + any…", ru: "Is + there + any…", uz: "Is + there + any…" },
+          why: { en: "Is there any training for new interns?", ru: "Is there any training for new interns?", uz: "Is there any training for new interns?" },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "b1-job-interview-e14", kind: "mc", instr: CHOOSE,
+          prompt: "Read the dialogue again. What example does Aziz give to show he is reliable?",
+          options: ["He was responsible for twenty tourists and never lost anyone.", "He has never been late for work.", "He speaks three languages.", "He makes a list every morning."], answer: 0,
+          wrong: { 3: { en: "The list is about his weakness: planning his time.", ru: "Список связан с его слабостью — планированием времени.", uz: "Ro‘yxat uning zaif tomoni — vaqtni rejalashtirish bilan bog‘liq." } },
+          hint: { en: "Look at his answer about strengths.", ru: "Посмотрите его ответ о сильных сторонах.", uz: "Kuchli tomonlar haqidagi javobiga qarang." },
+          why: { en: "\"as a volunteer I was responsible for a group of twenty tourists, and I never lost anyone!\"", ru: "«as a volunteer I was responsible for a group of twenty tourists, and I never lost anyone!»", uz: "«as a volunteer I was responsible for a group of twenty tourists, and I never lost anyone!»" },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "b1-job-interview-e15", kind: "listen", instr: LISTEN,
+          say: "My main strength is that I stay calm under pressure. For example, last year I organised a conference for two hundred people in just three weeks.",
+          prompt: "What example does the candidate give?",
+          options: ["She organised a conference.", "She managed a team of two hundred people.", "She worked for three weeks without a break."], answer: 0,
+          wrong: { 1: { en: "Two hundred people came to the conference. She didn't manage them.", ru: "Двести человек были участниками конференции. Она ими не руководила.", uz: "Ikki yuz kishi konferensiya qatnashchilari edi. U ularga rahbarlik qilmagan." } },
+          hint: { en: "Listen after For example…", ru: "Слушайте после For example…", uz: "For example… dan keyin quloq soling." },
+          why: { en: "She organised a conference for 200 people in three weeks.", ru: "Она организовала конференцию на 200 человек за три недели.", uz: "U uch hafta ichida 200 kishilik konferensiya tashkil qildi." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "b1-job-interview-e16", kind: "listen", instr: LISTEN,
+          say: "Sometimes I find it hard to say no, so I take on too much work. But now I plan my week every Monday morning.",
+          prompt: "What is the candidate's weakness?",
+          options: ["He takes on too much work.", "He is often late on Mondays.", "He doesn't like planning."], answer: 0,
+          hint: { en: "hard to say no → …", ru: "hard to say no → …", uz: "hard to say no → …" },
+          why: { en: "He can't say no, so he takes on too much work. Now he plans his week to fix it.", ru: "Ему трудно отказать, поэтому он берёт слишком много работы. Теперь он планирует неделю, чтобы это исправить.", uz: "Unga «yo‘q» deyish qiyin, shuning uchun ko‘p ish oladi. Endi buni tuzatish uchun haftasini rejalashtiradi." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "b1-job-interview-e17", kind: "dict", instr: DICT,
+          say: "Thank you for inviting me.",
+          answer: ["Thank you for inviting me."],
+          hint: { en: "Five words. for + -ing.", ru: "Пять слов. for + -ing.", uz: "Besh so‘z. for + -ing." },
+          why: { en: "A polite way to start: Thank you for inviting me.", ru: "Вежливое начало: Thank you for inviting me.", uz: "Xushmuomala boshlanish: Thank you for inviting me." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "b1-job-interview-e18", kind: "dict", instr: DICT,
+          say: "I've worked as a volunteer for two years.",
+          answer: ["I've worked as a volunteer for two years.", "I have worked as a volunteer for two years."],
+          hint: { en: "Present perfect + as + for.", ru: "Present Perfect + as + for.", uz: "Present Perfect + as + for." },
+          why: { en: "I've worked as a volunteer for two years: experience up to now.", ru: "I've worked as a volunteer for two years — опыт до настоящего момента.", uz: "I've worked as a volunteer for two years — hozirgacha bo‘lgan tajriba." },
+        },
+      },
+      {
+        t: "speak", mode: "role",
+        prompt: {
+          en: "Role-play: you are the candidate, Madina. Read her answers aloud in a calm, polite voice. Then try again with your own information.",
+          ru: "Ролевая игра: вы — кандидат Мадина. Прочитайте её ответы вслух спокойным вежливым голосом. Потом попробуйте ещё раз, рассказывая о себе.",
+          uz: "Rolli o‘yin: siz — nomzod Madinasiz. Uning javoblarini xotirjam, xushmuomala ovozda o‘qing. Keyin o‘zingiz haqingizdagi ma’lumot bilan yana urinib ko‘ring.",
+        },
+        lines: [
+          { who: "Interviewer", voice: "m2", text: "Good afternoon. Could you tell me a little about yourself?", tr: { ru: "Добрый день. Не могли бы вы немного рассказать о себе?", uz: "Xayrli kun. O‘zingiz haqingizda biroz gapirib bera olasizmi?" } },
+          { who: "Madina", voice: "f", text: "Of course. I'm a second-year student of computer science, and I've worked as a part-time IT assistant at my university for a year.", tr: { ru: "Конечно. Я студентка второго курса факультета информатики и уже год работаю IT-ассистентом на полставки в своём университете.", uz: "Albatta. Men informatika fakultetining ikkinchi kurs talabasiman va bir yildan beri universitetimda yarim stavkada IT yordamchisi bo‘lib ishlayman." } },
+          { who: "Interviewer", voice: "m2", text: "What would you say are your strengths?", tr: { ru: "Какие у вас, по-вашему, сильные стороны?", uz: "Sizningcha, kuchli tomonlaringiz qaysilar?" } },
+          { who: "Madina", voice: "f", text: "I'm organised and I work well under pressure. For example, I helped to set up forty computers before the exams.", tr: { ru: "Я организованная и хорошо работаю в условиях стресса. Например, я помогла подготовить сорок компьютеров перед экзаменами.", uz: "Men tartibliman va bosim ostida yaxshi ishlayman. Masalan, imtihonlardan oldin qirqta kompyuterni sozlashga yordam berdim." } },
+          { who: "Interviewer", voice: "m2", text: "Do you have any questions for us?", tr: { ru: "У вас есть к нам вопросы?", uz: "Bizga savollaringiz bormi?" } },
+          { who: "Madina", voice: "f", text: "Yes, could you tell me what the next steps are? Thank you very much for your time.", tr: { ru: "Да, не могли бы вы сказать, какие следующие шаги? Большое спасибо, что уделили мне время.", uz: "Ha, keyingi bosqichlar qanday ekanini aytib bera olasizmi? Vaqt ajratganingiz uchun katta rahmat." } },
+        ],
+      },
+      {
+        t: "write", min: 100,
+        prompt: {
+          en: "Imagine you have an interview for an internship or a job you would really like. Write your answers to two questions (at least 100 words in total): \"Tell me about yourself.\" and \"Why do you want this job?\"",
+          ru: "Представьте, что у вас собеседование на стажировку или работу, которую вы очень хотите. Напишите ответы на два вопроса (всего не меньше 100 слов): \"Tell me about yourself.\" и \"Why do you want this job?\"",
+          uz: "Juda xohlagan amaliyot yoki ishingiz uchun suhbatga borayotganingizni tasavvur qiling. Ikki savolga javob yozing (jami kamida 100 so‘z): \"Tell me about yourself.\" va \"Why do you want this job?\"",
+        },
+        tips: [
+          { en: "About yourself: now → past → future. Leave out your family.", ru: "О себе: сейчас → прошлое → будущее. Семью не упоминайте.", uz: "O‘zingiz haqingizda: hozir → o‘tmish → kelajak. Oilangizni tilga olmang." },
+          { en: "Use the present perfect for experience up to now: I've worked as…, I've been learning…", ru: "Для опыта до настоящего момента — Present Perfect: I've worked as…, I've been learning…", uz: "Hozirgacha bo‘lgan tajriba uchun Present Perfect: I've worked as…, I've been learning…" },
+          { en: "Why this job: one fact about the company + one thing you can bring.", ru: "Почему эта работа: один факт о компании + одно, что вы можете дать.", uz: "Nega bu ish: kompaniya haqida bitta fakt + siz bera oladigan bitta narsa." },
+        ],
+        model: "Tell me about yourself: I'm a third-year student of international relations at a university in Tashkent. I've been learning English for eight years, and I also speak Russian and some Turkish. Last summer I worked as a volunteer at a film festival, where I was responsible for meeting foreign guests at the airport. I'm organised and I enjoy working with people. Now I'd like to get experience in a real company.\n\nWhy do you want this job? I've read that your company organises business conferences in Central Asia, and that's exactly the area I'm interested in. I think I could use my languages and my volunteer experience in this role, and it would be a great opportunity to learn from professionals.",
+        modelTr: {
+          ru: "Расскажите о себе: Я студентка третьего курса по специальности «международные отношения» в университете в Ташкенте. Я учу английский восемь лет, а также говорю по-русски и немного по-турецки. Прошлым летом я работала волонтёром на кинофестивале, где отвечала за встречу иностранных гостей в аэропорту. Я организованная, и мне нравится работать с людьми. Теперь я хотела бы получить опыт в настоящей компании.\n\nПочему вы хотите эту работу? Я читала, что ваша компания организует деловые конференции в Центральной Азии, и это как раз та сфера, которая меня интересует. Думаю, я могла бы использовать на этой должности свои языки и волонтёрский опыт, и это была бы отличная возможность учиться у профессионалов.",
+          uz: "O‘zingiz haqingizda gapirib bering: Men Toshkentdagi universitetning xalqaro munosabatlar yo‘nalishi uchinchi kurs talabasiman. Sakkiz yildan beri ingliz tilini o‘rganaman, rus tilida va biroz turk tilida ham gapiraman. O‘tgan yozda kinofestivalda ko‘ngilli bo‘lib ishladim, u yerda xorijiy mehmonlarni aeroportda kutib olishga mas’ul edim. Men tartibliman va odamlar bilan ishlashni yoqtiraman. Endi haqiqiy kompaniyada tajriba orttirmoqchiman.\n\nNega bu ishni xohlaysiz? Kompaniyangiz Markaziy Osiyoda biznes konferensiyalar tashkil qilishini o‘qiganman, meni aynan shu soha qiziqtiradi. O‘ylaymanki, bu lavozimda tillarim va ko‘ngillilik tajribamdan foydalana olaman, bu esa mutaxassislardan o‘rganish uchun ajoyib imkoniyat bo‘lardi.",
+        },
+      },
+    ],
+    quiz: [
+      {
+        id: "b1-job-interview-q1", kind: "mc",
+        instr: { en: "Choose the best answer to the interviewer's question.", ru: "Выберите лучший ответ на вопрос интервьюера.", uz: "Suhbatdoshning savoliga eng yaxshi javobni tanlang." },
+        prompt: "What would you say are your strengths?",
+        options: ["I'm hard-working. For example, I finished my degree while working part-time.", "I'm perfect at everything.", "My strengths? I don't know."], answer: 0,
+        hint: { en: "A quality + an example.", ru: "Качество + пример.", uz: "Fazilat + misol." },
+        why: { en: "A strength with a real example is the most convincing answer.", ru: "Сильная сторона с реальным примером — самый убедительный ответ.", uz: "Real misol bilan aytilgan kuchli tomon — eng ishonarli javob." },
+      },
+      {
+        id: "b1-job-interview-q2", kind: "fill",
+        instr: { en: "Write the missing preposition.", ru: "Впишите пропущенный предлог.", uz: "Tushib qolgan predlogni yozing." },
+        prompt: "In my last job I was responsible ___ the company's social media.",
+        answer: ["for"],
+        tr: { ru: "На прошлой работе я отвечал за соцсети компании.", uz: "Oldingi ishimda kompaniyaning ijtimoiy tarmoqlari uchun mas’ul edim." },
+        hint: { en: "be responsible ___", ru: "be responsible ___", uz: "be responsible ___" },
+        why: { en: "be responsible for something.", ru: "be responsible for something.", uz: "be responsible for something." },
+      },
+      {
+        id: "b1-job-interview-q3", kind: "fix", instr: FIX,
+        sentence: "Thank you very much for you time.", at: 5, answer: ["your"],
+        hint: { en: "Whose time? You need a possessive.", ru: "Чьё время? Нужно притяжательное местоимение.", uz: "Kimning vaqti? Egalik olmoshi kerak." },
+        why: { en: "Thank you very much for your time: the polite way to finish an interview.", ru: "Thank you very much for your time — вежливое завершение собеседования.", uz: "Thank you very much for your time — suhbatni xushmuomala yakunlash." },
+      },
+      {
+        id: "b1-job-interview-q4", kind: "mc", instr: CHOOSE,
+        prompt: "Which question is the most polite to ask an interviewer?",
+        options: ["Could you tell me when I'll hear from you?", "When do you call me?", "Tell me when you call."], answer: 0,
+        hint: { en: "Look for a polite starter.", ru: "Ищите вежливое начало.", uz: "Xushmuomala boshlanmani qidiring." },
+        why: { en: "Could you tell me…? is polite and formal, and the word order after it is like a statement (when I'll hear).", ru: "Could you tell me…? — вежливо и официально, а порядок слов после него как в утверждении (when I'll hear).", uz: "Could you tell me…? — xushmuomala va rasmiy, undan keyingi so‘z tartibi darak gapdagidek (when I'll hear)." },
+      },
+      {
+        id: "b1-job-interview-q5", kind: "order", instr: ORDER_Q,
+        words: ["What", "did", "you", "enjoy", "about", "your", "last", "job?"],
+        tr: { ru: "Что вам нравилось на прошлой работе?", uz: "Oldingi ishingizda sizga nima yoqardi?" },
+        hint: { en: "What + did + you + verb…", ru: "What + did + you + глагол…", uz: "What + did + you + fe’l…" },
+        why: { en: "What did you enjoy about your last job?", ru: "What did you enjoy about your last job?", uz: "What did you enjoy about your last job?" },
+      },
+    ],
+  },
+  {
+    id: "b1-cv-write", level: "b1", unit: "b1-u11", title: "Writing: a simple CV and cover email",
+    mins: 25, skills: ["writing", "reading", "vocabulary"],
+    goal: {
+      en: "You will be able to write a simple one-page CV in English (personal details, education, experience, skills, languages) and a short, formal cover email to apply for an internship.",
+      ru: "Вы научитесь составлять простое резюме на одну страницу на английском (личные данные, образование, опыт, навыки, языки) и короткое официальное сопроводительное письмо для заявки на стажировку.",
+      uz: "Siz ingliz tilida bir sahifali oddiy rezyume (shaxsiy ma’lumotlar, ta’lim, tajriba, ko‘nikmalar, tillar) va amaliyotga ariza berish uchun qisqa rasmiy ilova xat yozishni o‘rganasiz.",
+    },
+    blocks: [
+      {
+        t: "explain",
+        head: { en: "A CV: sections and style", ru: "Резюме: разделы и стиль", uz: "Rezyume: bo‘limlar va uslub" },
+        body: {
+          en: "A CV (in American English, a résumé) is a short summary of your education, experience and skills. For a student, one page is enough. Use clear headings, and in Education and Work experience put the newest item first. Don't write full sentences with I: use short phrases that begin with an action verb in the past simple (Organised…, Helped…, Dealt with…). For jobs you still do, use the present (Lead walking tours…). For international applications you don't need a photo, your date of birth or your marital status.",
+          ru: "CV (в американском английском — résumé) — это краткое изложение вашего образования, опыта и навыков. Студенту достаточно одной страницы. Используйте понятные заголовки, а в разделах Education и Work experience ставьте самое новое первым. Не пишите полные предложения с I: используйте короткие фразы, которые начинаются с глагола действия в Past Simple (Organised…, Helped…, Dealt with…). Для работы, которую вы делаете сейчас, — настоящее время (Lead walking tours…). Для международных заявок не нужны фото, дата рождения и семейное положение.",
+          uz: "CV (amerika ingliz tilida — résumé) — ta’lim, tajriba va ko‘nikmalaringizning qisqacha bayoni. Talaba uchun bir sahifa yetarli. Aniq sarlavhalar ishlating, Education va Work experience bo‘limlarida esa eng yangisini birinchi yozing. I bilan to‘liq gaplar yozmang: Past Simple dagi harakat fe’li bilan boshlanadigan qisqa iboralar ishlating (Organised…, Helped…, Dealt with…). Hozir ham bajarayotgan ishingiz uchun hozirgi zamon ishlating (Lead walking tours…). Xalqaro arizalar uchun surat, tug‘ilgan sana va oilaviy holat shart emas.",
+        },
+        rules: [
+          { en: "Personal details: name, city, phone, email.", ru: "Personal details: имя, город, телефон, e-mail.", uz: "Personal details: ism, shahar, telefon, e-mail." },
+          { en: "Profile: two or three lines about who you are and what you are looking for.", ru: "Profile: две-три строки о том, кто вы и что ищете.", uz: "Profile: kimligingiz va nima qidirayotganingiz haqida ikki-uch qator." },
+          { en: "Education and Work experience: dates, place, title, newest first; 2–3 bullet points with action verbs.", ru: "Education и Work experience: даты, место, должность, самое новое первым; 2–3 пункта с глаголами действия.", uz: "Education va Work experience: sanalar, joy, lavozim, eng yangisi birinchi; harakat fe’llari bilan 2–3 band." },
+          { en: "Skills and Languages: give levels — native, fluent, upper-intermediate (B2), intermediate (B1), basic.", ru: "Skills и Languages: указывайте уровень — native, fluent, upper-intermediate (B2), intermediate (B1), basic.", uz: "Skills va Languages: darajani ko‘rsating — native, fluent, upper-intermediate (B2), intermediate (B1), basic." },
+          { en: "References: Available on request.", ru: "References: Available on request (рекомендации предоставляются по запросу).", uz: "References: Available on request (tavsiyalar so‘rov bo‘yicha beriladi)." },
+        ],
+        pattern: "Personal details → Profile → Education → Work experience → Skills → Languages → References",
+      },
+      {
+        t: "explain",
+        head: { en: "A cover email: four short parts", ru: "Сопроводительное письмо: четыре коротких части", uz: "Ilova xat: to‘rtta qisqa qism" },
+        body: {
+          en: "When you send your CV, you write a short cover email (or cover letter). It explains which job you want and why you are a good candidate. Keep it under 200 words, polite and formal. Write a clear subject line. Start with Dear + title + surname (Dear Ms Karimova). If you don't know the name, write Dear Sir or Madam or Dear Hiring Manager. Then write four short paragraphs: why you are writing, why you are suitable, why this company and when you are available, and a polite ending.",
+          ru: "Отправляя резюме, вы пишете короткое сопроводительное письмо (cover email / cover letter). В нём вы объясняете, на какую должность претендуете и почему вы хороший кандидат. Пишите меньше 200 слов, вежливо и официально. Укажите понятную тему письма. Начните с Dear + обращение + фамилия (Dear Ms Karimova). Если имени не знаете, пишите Dear Sir or Madam или Dear Hiring Manager. Дальше четыре коротких абзаца: зачем вы пишете, почему вы подходите, почему эта компания и когда вы свободны, и вежливое завершение.",
+          uz: "Rezyume yuborganda qisqa ilova xat (cover email / cover letter) yozasiz. Unda qaysi lavozimni xohlashingiz va nega yaxshi nomzod ekaningizni tushuntirasiz. 200 so‘zdan kam, xushmuomala va rasmiy yozing. Xatning aniq mavzusini yozing. Dear + murojaat + familiya bilan boshlang (Dear Ms Karimova). Ismni bilmasangiz, Dear Sir or Madam yoki Dear Hiring Manager deb yozing. Keyin to‘rtta qisqa xatboshi: nega yozyapsiz, nega mos kelasiz, nega aynan shu kompaniya va qachon bo‘shsiz, hamda xushmuomala yakun.",
+        },
+        rules: [
+          { en: "1 Reason: I am writing to apply for the position of… / the internship in… which was advertised on…", ru: "1 Причина: I am writing to apply for the position of… / the internship in… which was advertised on…", uz: "1 Sabab: I am writing to apply for the position of… / the internship in… which was advertised on…" },
+          { en: "2 You: I am currently… · I have experience in… · I believe I could…", ru: "2 Вы: I am currently… · I have experience in… · I believe I could…", uz: "2 Siz: I am currently… · I have experience in… · I believe I could…" },
+          { en: "3 The company and dates: I am very interested in your company because… · I am available from…", ru: "3 Компания и даты: I am very interested in your company because… · I am available from…", uz: "3 Kompaniya va sanalar: I am very interested in your company because… · I am available from…" },
+          { en: "4 Ending: I have attached my CV. Thank you for considering my application. I look forward to hearing from you. Kind regards, + full name", ru: "4 Завершение: I have attached my CV. Thank you for considering my application. I look forward to hearing from you. Kind regards, + полное имя", uz: "4 Yakun: I have attached my CV. Thank you for considering my application. I look forward to hearing from you. Kind regards, + to‘liq ism" },
+        ],
+        pattern: "Subject → Dear… → why I'm writing → why me → why you + dates → I look forward to hearing from you. → Kind regards,",
+      },
+      {
+        t: "explain",
+        head: { en: "Formal style: what to avoid", ru: "Официальный стиль: чего избегать", uz: "Rasmiy uslub: nimalardan qochish kerak" },
+        body: {
+          en: "A cover email is formal writing, so it is different from a message to a friend. Write full forms (I am, I would), not contractions. Don't use Hi, Hey, emojis, exclamation marks or slang (gonna, wanna). Don't translate Russian or Uzbek phrases word for word: «Жду ответа» / «Javobingizni kutaman» is I look forward to hearing from you in English, and «Пишу вам, чтобы…» is I am writing to…, not I write to…",
+          ru: "Сопроводительное письмо — это официальный текст, он отличается от сообщения другу. Пишите полные формы (I am, I would), а не сокращения. Не используйте Hi, Hey, смайлики, восклицательные знаки и сленг (gonna, wanna). Не переводите русские фразы дословно: «Жду ответа» по-английски — I look forward to hearing from you, а «Пишу вам, чтобы…» — I am writing to…, а не I write to…",
+          uz: "Ilova xat — rasmiy matn, u do‘stga yozilgan xabardan farq qiladi. Qisqartmalar emas, to‘liq shakllarni yozing (I am, I would). Hi, Hey, smayliklar, undov belgilari va jargon (gonna, wanna) ishlatmang. O‘zbekcha iboralarni so‘zma-so‘z tarjima qilmang: «Javobingizni kutaman» inglizchada I look forward to hearing from you, «Sizga … uchun yozyapman» esa I write to… emas, I am writing to… bo‘ladi.",
+        },
+        rules: [
+          { en: "I look forward to + -ing: I look forward to hearing from you. (NOT to hear)", ru: "I look forward to + -ing: I look forward to hearing from you. (НЕ to hear)", uz: "I look forward to + -ing: I look forward to hearing from you. (to hear EMAS)" },
+          { en: "Yours sincerely after Dear + name; Yours faithfully after Dear Sir or Madam; Kind regards / Best regards in most emails.", ru: "Yours sincerely — после Dear + имя; Yours faithfully — после Dear Sir or Madam; Kind regards / Best regards — в большинстве писем по e-mail.", uz: "Yours sincerely — Dear + ismdan keyin; Yours faithfully — Dear Sir or Madam dan keyin; Kind regards / Best regards — ko‘pchilik elektron xatlarda." },
+          { en: "Title + surname: Dear Mr Karimov, Dear Ms Petrova. NOT Dear Mr Aziz.", ru: "Обращение + фамилия: Dear Mr Karimov, Dear Ms Petrova. НЕ Dear Mr Aziz.", uz: "Murojaat + familiya: Dear Mr Karimov, Dear Ms Petrova. Dear Mr Aziz EMAS." },
+        ],
+      },
+      {
+        t: "examples",
+        items: [
+          { en: "I am writing to apply for the internship in hotel management.", tr: { ru: "Пишу вам, чтобы подать заявку на стажировку в сфере гостиничного менеджмента.", uz: "Mehmonxona boshqaruvi bo‘yicha amaliyotga ariza berish uchun yozyapman." }, hl: "I am writing to apply for" },
+          { en: "The position was advertised on your website on 3 March.", tr: { ru: "Вакансия была размещена на вашем сайте 3 марта.", uz: "Bu lavozim haqidagi e’lon 3-mart kuni saytingizda chiqqan edi." }, hl: "was advertised on your website" },
+          { en: "I am currently a third-year student of tourism in Samarkand.", tr: { ru: "Сейчас я студент третьего курса по специальности «туризм» в Самарканде.", uz: "Hozir men Samarqandda turizm yo‘nalishining uchinchi kurs talabasiman." }, hl: "I am currently" },
+          { en: "I have experience in customer service and event planning.", tr: { ru: "У меня есть опыт в обслуживании клиентов и планировании мероприятий.", uz: "Mijozlarga xizmat ko‘rsatish va tadbirlarni rejalashtirishda tajribam bor." }, hl: "I have experience in" },
+          { en: "I believe I could help your international guests feel welcome.", tr: { ru: "Я уверен, что смог бы помочь вашим иностранным гостям чувствовать себя желанными.", uz: "Ishonamanki, xorijiy mehmonlaringizga o‘zlarini xush kutib olingandek his qilishlariga yordam bera olaman." }, hl: "I believe I could" },
+          { en: "I am available from 1 June to 31 August.", tr: { ru: "Я свободен с 1 июня по 31 августа.", uz: "Men 1-iyundan 31-avgustgacha bo‘shman." }, hl: "I am available from" },
+          { en: "I have attached my CV.", tr: { ru: "Я прикрепил своё резюме.", uz: "Rezyumemni ilova qildim." }, hl: "I have attached" },
+          { en: "Thank you for considering my application.", tr: { ru: "Спасибо, что рассматриваете мою заявку.", uz: "Arizamni ko‘rib chiqayotganingiz uchun rahmat." }, hl: "Thank you for considering" },
+          { en: "I look forward to hearing from you.", tr: { ru: "Жду вашего ответа.", uz: "Javobingizni kutib qolaman." }, hl: "I look forward to hearing", note: { en: "to here is a preposition, so the verb takes -ing.", ru: "to здесь — предлог, поэтому глагол с -ing.", uz: "to bu yerda predlog, shuning uchun fe’l -ing oladi." } },
+          { en: "Welcomed guests and dealt with bookings in English and Russian.", tr: { ru: "Встречал гостей и занимался бронированием на английском и русском.", uz: "Mehmonlarni kutib oldim va ingliz hamda rus tillarida bronlar bilan shug‘ullandim." }, hl: "Welcomed guests", note: { en: "A CV bullet point: no I, action verb first.", ru: "Пункт резюме: без I, глагол действия в начале.", uz: "Rezyume bandi: I siz, harakat fe’li boshida." } },
+          { en: "English: upper-intermediate (IELTS 6.5).", tr: { ru: "Английский: выше среднего (IELTS 6.5).", uz: "Ingliz tili: o‘rtadan yuqori (IELTS 6.5)." }, hl: "upper-intermediate" },
+        ],
+      },
+      {
+        t: "vocab",
+        words: [
+          { w: "CV", ipa: "/ˌsiː ˈviː/", pos: "noun", def: { en: "a short document about your education, work experience and skills (US: résumé)", ru: "короткий документ о вашем образовании, опыте и навыках; резюме", uz: "ta’lim, ish tajribasi va ko‘nikmalaringiz haqidagi qisqa hujjat; rezyume" }, tr: { ru: "резюме", uz: "rezyume" }, ex: "Please send your CV to our email address.", exTr: { ru: "Пожалуйста, пришлите своё резюме на наш электронный адрес.", uz: "Iltimos, rezyumengizni elektron manzilimizga yuboring." } },
+          { w: "cover email", ipa: "/ˈkʌv.ər ˌiː.meɪl/", pos: "noun", def: { en: "a short email you send with your CV to explain why you want the job", ru: "короткое письмо, которое вы отправляете вместе с резюме; сопроводительное письмо", uz: "rezyume bilan birga yuboriladigan qisqa xat; ilova xat" }, tr: { ru: "сопроводительное письмо", uz: "ilova xat" }, ex: "Her cover email was short, clear and polite.", exTr: { ru: "Её сопроводительное письмо было коротким, понятным и вежливым.", uz: "Uning ilova xati qisqa, aniq va xushmuomala edi." } },
+          { w: "advertise", ipa: "/ˈæd.və.taɪz/", pos: "verb", def: { en: "to tell people about a job, product or event, for example online or in a newspaper", ru: "сообщать людям о вакансии, товаре или событии, например в интернете или газете; размещать объявление", uz: "ish, mahsulot yoki tadbir haqida odamlarga, masalan internetda yoki gazetada xabar bermoq; e’lon qilmoq" }, tr: { ru: "рекламировать, размещать объявление", uz: "e’lon bermoq" }, ex: "The job was advertised in Monday's newspaper.", exTr: { ru: "Вакансия была опубликована в понедельничной газете.", uz: "Ish haqidagi e’lon dushanba kungi gazetada chiqdi." } },
+          { w: "attach", ipa: "/əˈtætʃ/", pos: "verb", def: { en: "to add a file to an email", ru: "добавить файл к письму; прикрепить", uz: "elektron xatga fayl qo‘shmoq; biriktirmoq" }, tr: { ru: "прикреплять", uz: "biriktirmoq" }, ex: "I have attached my CV and a copy of my diploma.", exTr: { ru: "Я прикрепил резюме и копию диплома.", uz: "Rezyumem va diplomim nusxasini biriktirdim." } },
+          { w: "available", ipa: "/əˈveɪ.lə.bəl/", pos: "adjective", def: { en: "free to do something, for example to start work or come to an interview", ru: "свободный для чего-то, например чтобы начать работу или прийти на собеседование", uz: "biror ish uchun bo‘sh, masalan ishni boshlash yoki suhbatga kelish uchun" }, tr: { ru: "свободный, доступный", uz: "bo‘sh, mavjud" }, ex: "I am available for an interview on any weekday.", exTr: { ru: "Я могу прийти на собеседование в любой будний день.", uz: "Har qanday ish kunida suhbatga kela olaman." } },
+          { w: "fluent", ipa: "/ˈfluː.ənt/", pos: "adjective", def: { en: "able to speak a language easily and well", ru: "свободно и хорошо говорящий на языке", uz: "tilda oson va yaxshi gapira oladigan; ravon" }, tr: { ru: "свободный (о языке)", uz: "ravon" }, ex: "She is fluent in Russian and Turkish.", exTr: { ru: "Она свободно говорит по-русски и по-турецки.", uz: "U rus va turk tillarida ravon gapiradi." } },
+          { w: "native", ipa: "/ˈneɪ.tɪv/", pos: "adjective", def: { en: "(of a language) the first language you learned as a child", ru: "(о языке) первый язык, который вы выучили в детстве; родной", uz: "(til haqida) bolalikda o‘rgangan birinchi tilingiz; ona tili" }, tr: { ru: "родной", uz: "ona (tili)" }, ex: "Languages: Uzbek (native), Russian (fluent).", exTr: { ru: "Языки: узбекский (родной), русский (свободно).", uz: "Tillar: o‘zbek (ona tili), rus (ravon)." } },
+          { w: "intermediate", ipa: "/ˌɪn.təˈmiː.di.ət/", pos: "adjective", def: { en: "at a middle level, not a beginner and not advanced (B1)", ru: "среднего уровня — не начинающий и не продвинутый (B1)", uz: "o‘rta darajadagi — boshlang‘ich ham, yuqori ham emas (B1)" }, tr: { ru: "средний (уровень)", uz: "o‘rta (daraja)" }, ex: "My German is intermediate, but my English is fluent.", exTr: { ru: "Мой немецкий — среднего уровня, а английский — свободный.", uz: "Nemis tilim o‘rta darajada, ingliz tilim esa ravon." } },
+          { w: "reference", ipa: "/ˈref.ər.əns/", pos: "noun", def: { en: "a letter or a person (often a teacher or old boss) who says you are good for a job", ru: "письмо или человек (часто учитель или бывший начальник), который рекомендует вас; рекомендация", uz: "sizni ishga tavsiya qiladigan xat yoki odam (ko‘pincha o‘qituvchi yoki sobiq rahbar); tavsiyanoma" }, tr: { ru: "рекомендация", uz: "tavsiyanoma" }, ex: "My professor agreed to give me a reference.", exTr: { ru: "Мой профессор согласился дать мне рекомендацию.", uz: "Professorim menga tavsiyanoma berishga rozi bo‘ldi." } },
+          { w: "achievement", ipa: "/əˈtʃiːv.mənt/", pos: "noun", def: { en: "something good that you did with effort", ru: "что-то хорошее, чего вы добились своими усилиями; достижение", uz: "kuch sarflab erishgan yaxshi narsangiz; yutuq" }, tr: { ru: "достижение", uz: "yutuq" }, ex: "Winning the city English competition was my biggest achievement.", exTr: { ru: "Победа в городском конкурсе по английскому — моё главное достижение.", uz: "Shahar ingliz tili tanlovida g‘olib bo‘lish — eng katta yutug‘im." } },
+          { w: "look forward to", ipa: "/lʊk ˈfɔː.wəd tuː/", pos: "phrasal verb", def: { en: "to wait for something with pleasure; used with a noun or -ing", ru: "ждать чего-то с удовольствием; употребляется с существительным или -ing", uz: "biror narsani zavq bilan kutmoq; ot yoki -ing bilan ishlatiladi" }, tr: { ru: "с нетерпением ждать", uz: "intiqlik bilan kutmoq" }, ex: "I look forward to meeting you.", exTr: { ru: "С нетерпением жду встречи с вами.", uz: "Siz bilan uchrashishni intiqlik bilan kutaman." } },
+          { w: "enthusiastic", ipa: "/ɪnˌθjuː.ziˈæs.tɪk/", pos: "adjective", def: { en: "very interested and excited about something", ru: "очень заинтересованный и увлечённый; полный энтузиазма", uz: "biror narsaga juda qiziqqan va ishtiyoqli" }, tr: { ru: "увлечённый", uz: "ishtiyoqli" }, ex: "We are looking for an enthusiastic young designer.", exTr: { ru: "Мы ищем увлечённого молодого дизайнера.", uz: "Biz ishtiyoqli yosh dizayner qidiryapmiz." } },
+        ],
+      },
+      {
+        t: "reading",
+        title: "Model CV",
+        text: "KAMOLA YUSUPOVA\nSamarkand, Uzbekistan · +998 90 000 00 00 · kamola.yusupova@example.com\n\nPROFILE\nHard-working third-year tourism student with experience in customer service. Fluent in three languages. Looking for a summer internship in hotel management.\n\nEDUCATION\n2023 – present: Bachelor's degree in Tourism, Samarkand Institute of Tourism\n2012 – 2023: School No. 21, Samarkand (special English programme)\n\nWORK EXPERIENCE\nJune – August 2025: Receptionist (summer job), Blue Dome Hotel, Samarkand\n• Welcomed guests and dealt with bookings in English and Russian\n• Answered phone calls and emails from international guests\n• Helped to organise a conference for 80 people\n2024 – present: Volunteer guide, Samarkand Old City walking tours (weekends)\n• Lead walking tours for groups of up to 15 tourists\n\nSKILLS\nCustomer service · teamwork · problem solving · Microsoft Word and Excel\n\nLANGUAGES\nUzbek (native) · Russian (fluent) · English (upper-intermediate, IELTS 6.5) · Turkish (basic)\n\nACHIEVEMENTS\nWinner of the city student English competition, 2022\n\nREFERENCES\nAvailable on request",
+        tr: {
+          ru: "КАМОЛА ЮСУПОВА\nСамарканд, Узбекистан · +998 90 000 00 00 · kamola.yusupova@example.com\n\nПРОФИЛЬ\nТрудолюбивая студентка третьего курса по специальности «туризм» с опытом обслуживания клиентов. Свободно владею тремя языками. Ищу летнюю стажировку в сфере гостиничного менеджмента.\n\nОБРАЗОВАНИЕ\n2023 – по настоящее время: бакалавриат по туризму, Самаркандский институт туризма\n2012 – 2023: школа № 21, Самарканд (программа углублённого английского)\n\nОПЫТ РАБОТЫ\nИюнь – август 2025: администратор (летняя работа), отель Blue Dome, Самарканд\n• Встречала гостей и занималась бронированием на английском и русском\n• Отвечала на звонки и письма иностранных гостей\n• Помогала организовать конференцию на 80 человек\n2024 – по настоящее время: волонтёр-гид, пешеходные экскурсии по Старому городу Самарканда (выходные)\n• Провожу пешеходные экскурсии для групп до 15 туристов\n\nНАВЫКИ\nОбслуживание клиентов · работа в команде · решение проблем · Microsoft Word и Excel\n\nЯЗЫКИ\nУзбекский (родной) · русский (свободно) · английский (выше среднего, IELTS 6.5) · турецкий (базовый)\n\nДОСТИЖЕНИЯ\nПобедитель городского студенческого конкурса по английскому языку, 2022\n\nРЕКОМЕНДАЦИИ\nПредоставляются по запросу",
+          uz: "KAMOLA YUSUPOVA\nSamarqand, O‘zbekiston · +998 90 000 00 00 · kamola.yusupova@example.com\n\nPROFIL\nMijozlarga xizmat ko‘rsatish tajribasiga ega, mehnatkash, turizm yo‘nalishi uchinchi kurs talabasi. Uch tilda ravon gapiraman. Mehmonxona boshqaruvi bo‘yicha yozgi amaliyot qidiryapman.\n\nTA’LIM\n2023 – hozirgacha: turizm bo‘yicha bakalavriat, Samarqand turizm instituti\n2012 – 2023: 21-maktab, Samarqand (ingliz tili chuqurlashtirilgan dastur)\n\nISH TAJRIBASI\n2025-yil iyun – avgust: administrator (yozgi ish), Blue Dome mehmonxonasi, Samarqand\n• Mehmonlarni kutib oldim, ingliz va rus tillarida bronlar bilan shug‘ullandim\n• Xorijiy mehmonlarning qo‘ng‘iroqlari va xatlariga javob berdim\n• 80 kishilik konferensiyani tashkil qilishga yordam berdim\n2024 – hozirgacha: ko‘ngilli gid, Samarqand eski shahri bo‘ylab piyoda sayohatlar (dam olish kunlari)\n• 15 nafargacha sayyohdan iborat guruhlar uchun piyoda sayohatlar o‘tkazaman\n\nKO‘NIKMALAR\nMijozlarga xizmat ko‘rsatish · jamoada ishlash · muammolarni hal qilish · Microsoft Word va Excel\n\nTILLAR\nO‘zbek (ona tili) · rus (ravon) · ingliz (o‘rtadan yuqori, IELTS 6.5) · turk (boshlang‘ich)\n\nYUTUQLAR\nTalabalar o‘rtasidagi shahar ingliz tili tanlovi g‘olibi, 2022\n\nTAVSIYALAR\nSo‘rov bo‘yicha taqdim etiladi",
+        },
+        note: {
+          en: "Notice: newest first, no I in the bullet points, past simple for finished jobs (Welcomed, Answered, Helped) and present for the job she still does (Lead).",
+          ru: "Обратите внимание: самое новое первым, в пунктах нет I, для законченной работы — Past Simple (Welcomed, Answered, Helped), для текущей — настоящее время (Lead).",
+          uz: "E’tibor bering: eng yangisi birinchi, bandlarda I yo‘q, tugagan ish uchun Past Simple (Welcomed, Answered, Helped), hozirgi ish uchun hozirgi zamon (Lead).",
+        },
+      },
+      {
+        t: "reading",
+        title: "Model cover email",
+        text: "Subject: Application for the summer internship in hotel management\n\nDear Mr Lee,\n\nI am writing to apply for the summer internship in hotel management which was advertised on your website on 3 March.\n\nI am currently a third-year student of tourism in Samarkand. Last summer I worked as a receptionist at the Blue Dome Hotel, where I welcomed guests, dealt with bookings and helped to organise a conference for 80 people. This experience taught me how important it is to stay calm and polite, even when the hotel is very busy. I speak Uzbek, Russian and English fluently, and I believe I could help your international guests feel welcome.\n\nI am very interested in your hotel because it is famous for its excellent service, and I would like to learn from your team. I am available from 1 June to 31 August, and I could come for an interview at any time.\n\nI have attached my CV. Thank you for considering my application. I look forward to hearing from you.\n\nKind regards,\nKamola Yusupova",
+        tr: {
+          ru: "Тема: Заявка на летнюю стажировку в сфере гостиничного менеджмента\n\nУважаемый мистер Ли!\n\nПишу вам, чтобы подать заявку на летнюю стажировку в сфере гостиничного менеджмента, объявление о которой было размещено на вашем сайте 3 марта.\n\nСейчас я студентка третьего курса по специальности «туризм» в Самарканде. Прошлым летом я работала администратором в отеле Blue Dome, где встречала гостей, занималась бронированием и помогала организовать конференцию на 80 человек. Этот опыт научил меня, как важно оставаться спокойной и вежливой, даже когда в отеле очень много работы. Я свободно говорю на узбекском, русском и английском языках и уверена, что смогла бы помочь вашим иностранным гостям чувствовать себя желанными.\n\nВаш отель очень интересует меня, потому что он славится отличным сервисом, и я хотела бы учиться у вашей команды. Я свободна с 1 июня по 31 августа и могу прийти на собеседование в любое время.\n\nПрилагаю своё резюме. Спасибо, что рассматриваете мою заявку. Жду вашего ответа.\n\nС уважением,\nКамола Юсупова",
+          uz: "Mavzu: Mehmonxona boshqaruvi bo‘yicha yozgi amaliyotga ariza\n\nHurmatli janob Li!\n\nSaytingizda 3-mart kuni e’lon qilingan mehmonxona boshqaruvi bo‘yicha yozgi amaliyotga ariza berish uchun yozyapman.\n\nHozir men Samarqandda turizm yo‘nalishining uchinchi kurs talabasiman. O‘tgan yozda Blue Dome mehmonxonasida administrator bo‘lib ishladim: mehmonlarni kutib oldim, bronlar bilan shug‘ullandim va 80 kishilik konferensiyani tashkil qilishga yordam berdim. Bu tajriba mehmonxonada ish juda ko‘p bo‘lganda ham xotirjam va xushmuomala bo‘lish qanchalik muhimligini o‘rgatdi. Men o‘zbek, rus va ingliz tillarida ravon gapiraman va xorijiy mehmonlaringizga o‘zlarini xush kutib olingandek his qilishlariga yordam bera olaman deb ishonaman.\n\nMehmonxonangiz meni juda qiziqtiradi, chunki u a’lo xizmati bilan mashhur va men jamoangizdan o‘rganishni xohlayman. Men 1-iyundan 31-avgustgacha bo‘shman va istalgan vaqtda suhbatga kela olaman.\n\nRezyumemni ilova qildim. Arizamni ko‘rib chiqayotganingiz uchun rahmat. Javobingizni kutib qolaman.\n\nHurmat bilan,\nKamola Yusupova",
+        },
+        note: {
+          en: "Four paragraphs: why she is writing → why she is suitable → why this hotel + dates → a polite ending. No contractions, no Hi, no emojis.",
+          ru: "Четыре абзаца: зачем она пишет → почему подходит → почему этот отель + даты → вежливое завершение. Никаких сокращений, Hi и смайликов.",
+          uz: "To‘rtta xatboshi: nega yozyapti → nega mos keladi → nega aynan shu mehmonxona + sanalar → xushmuomala yakun. Qisqartmalar, Hi va smayliklar yo‘q.",
+        },
+      },
+      {
+        t: "mistakes",
+        items: [
+          {
+            wrong: "I write to apply for the position of receptionist.", right: "I am writing to apply for the position of receptionist.",
+            why: { en: "For the reason of your letter, English uses the present continuous: I am writing to…", ru: "Для цели письма в английском используется Present Continuous: I am writing to…", uz: "Xatning maqsadi uchun ingliz tilida Present Continuous ishlatiladi: I am writing to…" },
+          },
+          {
+            wrong: "I look forward to hear from you.", right: "I look forward to hearing from you.",
+            why: { en: "In look forward to, to is a preposition, so the verb takes -ing.", ru: "В look forward to частица to — это предлог, поэтому глагол с -ing.", uz: "look forward to dagi to — predlog, shuning uchun fe’l -ing oladi." },
+          },
+          {
+            wrong: "Dear Mr Aziz,", right: "Dear Mr Karimov,",
+            why: { en: "Use Mr / Ms with the surname, not the first name. If you don't know the name: Dear Sir or Madam.", ru: "Mr / Ms употребляется с фамилией, а не с именем. Если имени не знаете: Dear Sir or Madam.", uz: "Mr / Ms familiya bilan ishlatiladi, ism bilan emas. Ismni bilmasangiz: Dear Sir or Madam." },
+          },
+          {
+            wrong: "Hi! I'm gonna apply for your internship :)", right: "Dear Sir or Madam, I am writing to apply for your internship.",
+            why: { en: "A cover email is formal: no Hi, no slang (gonna), no contractions, no emojis.", ru: "Сопроводительное письмо — официальное: никаких Hi, сленга (gonna), сокращений и смайликов.", uz: "Ilova xat — rasmiy: Hi, jargon (gonna), qisqartmalar va smayliklar bo‘lmaydi." },
+          },
+          {
+            wrong: "I have attached my CV. Waiting for your answer.", right: "I have attached my CV. I look forward to hearing from you.",
+            why: { en: "«Жду ответа» / «Javobingizni kutaman» translated word for word sounds rude in English. Use the standard phrase.", ru: "Дословный перевод «Жду ответа» звучит по-английски грубо. Используйте стандартную фразу.", uz: "«Javobingizni kutaman» ning so‘zma-so‘z tarjimasi inglizchada qo‘pol eshitiladi. Standart iborani ishlating." },
+          },
+          {
+            wrong: "I am interested on this position.", right: "I am interested in this position.",
+            why: { en: "be interested in (not on, not about).", ru: "be interested in (не on и не about).", uz: "be interested in (on ham, about ham emas)." },
+          },
+        ],
+      },
+      {
+        t: "ex", ex: {
+          id: "b1-cv-write-e1", kind: "match",
+          instr: { en: "Match the CV section with what you write in it.", ru: "Соедините раздел резюме с тем, что в нём пишут.", uz: "Rezyume bo‘limini unda yoziladigan narsa bilan moslang." },
+          pairs: [
+            { en: "Personal details", m: { en: "phone, email, city", ru: "телефон, e-mail, город", uz: "telefon, e-mail, shahar" } },
+            { en: "Education", m: { en: "university and school, with dates", ru: "университет и школа с датами", uz: "universitet va maktab, sanalari bilan" } },
+            { en: "Work experience", m: { en: "jobs, dates and what you did", ru: "места работы, даты и что вы делали", uz: "ish joylari, sanalar va nima qilganingiz" } },
+            { en: "Languages", m: { en: "Uzbek (native), English (B1)", ru: "Uzbek (native), English (B1) — языки и уровни", uz: "Uzbek (native), English (B1) — tillar va darajalar" } },
+            { en: "References", m: { en: "Available on request", ru: "Available on request — рекомендации по запросу", uz: "Available on request — tavsiyalar so‘rov bo‘yicha" } },
+          ],
+          hint: { en: "Look at Kamola's CV.", ru: "Посмотрите резюме Камолы.", uz: "Kamolaning rezyumesiga qarang." },
+          why: { en: "Each section has one job: contact details, studies, jobs, languages and people who can recommend you.", ru: "У каждого раздела своя задача: контакты, учёба, работа, языки и люди, которые могут вас рекомендовать.", uz: "Har bir bo‘limning o‘z vazifasi bor: aloqa ma’lumotlari, o‘qish, ish, tillar va sizni tavsiya qila oladigan odamlar." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "b1-cv-write-e2", kind: "mc", instr: CHOOSE,
+          prompt: "Which line is best for the Work experience section of a CV?",
+          options: ["Welcomed guests and dealt with bookings.", "I was welcoming guests every day and it was really nice.", "Guests, bookings, phone.", "I'm a very good receptionist!"], answer: 0,
+          hint: { en: "Short, no I, action verb first.", ru: "Коротко, без I, глагол действия в начале.", uz: "Qisqa, I siz, harakat fe’li boshida." },
+          why: { en: "CV bullet points start with an action verb and give clear facts.", ru: "Пункты резюме начинаются с глагола действия и дают чёткие факты.", uz: "Rezyume bandlari harakat fe’li bilan boshlanadi va aniq faktlarni beradi." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "b1-cv-write-e3", kind: "mc", instr: CHOOSE,
+          prompt: "In a CV, the Education and Work experience sections usually list things…",
+          options: ["with the newest first.", "with the oldest first.", "in alphabetical order."], answer: 0,
+          hint: { en: "What does the employer want to see first?", ru: "Что работодатель хочет увидеть первым?", uz: "Ish beruvchi birinchi navbatda nimani ko‘rishni xohlaydi?" },
+          why: { en: "Newest first (reverse chronological order): your latest job or degree is the most important.", ru: "Самое новое первым (обратный хронологический порядок): последняя работа или учёба важнее всего.", uz: "Eng yangisi birinchi (teskari xronologik tartib): oxirgi ish yoki o‘qish eng muhim." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "b1-cv-write-e4", kind: "mc", instr: CHOOSE,
+          prompt: "You don't know the name of the person who will read your email. How do you start?",
+          options: ["Dear Sir or Madam,", "Hello my friend,", "Dear Mr Manager,", "Hi there!"], answer: 0,
+          wrong: { 2: { en: "Mr needs a surname, not a job title.", ru: "После Mr нужна фамилия, а не должность.", uz: "Mr dan keyin lavozim emas, familiya kerak." } },
+          hint: { en: "The standard formal greeting.", ru: "Стандартное официальное приветствие.", uz: "Standart rasmiy murojaat." },
+          why: { en: "Dear Sir or Madam (or Dear Hiring Manager) when you don't know the name.", ru: "Dear Sir or Madam (или Dear Hiring Manager), если имя неизвестно.", uz: "Ism noma’lum bo‘lsa — Dear Sir or Madam (yoki Dear Hiring Manager)." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "b1-cv-write-e5", kind: "fill",
+          instr: { en: "Write the missing word.", ru: "Впишите пропущенное слово.", uz: "Tushib qolgan so‘zni yozing." },
+          prompt: "I am writing to apply ___ the position of sales assistant.",
+          answer: ["for"],
+          tr: { ru: "Пишу, чтобы подать заявку на должность помощника по продажам.", uz: "Sotuv yordamchisi lavozimiga ariza berish uchun yozyapman." },
+          hint: { en: "apply ___ a job.", ru: "apply ___ a job.", uz: "apply ___ a job." },
+          why: { en: "apply for a position / a job / an internship.", ru: "apply for a position / a job / an internship.", uz: "apply for a position / a job / an internship." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "b1-cv-write-e6", kind: "fill", instr: FILL_VERB,
+          prompt: "I look forward to ___ (hear) from you.",
+          answer: ["hearing"],
+          tr: { ru: "Жду вашего ответа.", uz: "Javobingizni kutib qolaman." },
+          hint: { en: "look forward to + -ing.", ru: "look forward to + -ing.", uz: "look forward to + -ing." },
+          why: { en: "to is a preposition here: I look forward to hearing from you.", ru: "to здесь — предлог: I look forward to hearing from you.", uz: "to bu yerda predlog: I look forward to hearing from you." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "b1-cv-write-e7", kind: "fill",
+          instr: { en: "Complete the sentence with one word from the lesson.", ru: "Дополните предложение одним словом из урока.", uz: "Gapni darsdagi bitta so‘z bilan to‘ldiring." },
+          prompt: "I have ___ my CV to this email.",
+          answer: ["attached"],
+          tr: { ru: "Я прикрепил резюме к этому письму.", uz: "Rezyumemni ushbu xatga biriktirdim." },
+          hint: { en: "You add a file to an email.", ru: "Вы добавляете файл к письму.", uz: "Siz xatga fayl qo‘shasiz." },
+          why: { en: "attach a file → I have attached my CV.", ru: "attach a file → I have attached my CV.", uz: "attach a file → I have attached my CV." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "b1-cv-write-e8", kind: "fill",
+          instr: { en: "Complete the sentence with one word from the lesson.", ru: "Дополните предложение одним словом из урока.", uz: "Gapni darsdagi bitta so‘z bilan to‘ldiring." },
+          prompt: "I am ___ for an interview at any time next week.",
+          answer: ["available", "free"],
+          tr: { ru: "Я могу прийти на собеседование в любое время на следующей неделе.", uz: "Kelasi hafta istalgan vaqtda suhbatga kela olaman." },
+          hint: { en: "Free to come. It starts with a…", ru: "Свободен, чтобы прийти. Начинается на a…", uz: "Kelishga bo‘sh. a… harfi bilan boshlanadi." },
+          why: { en: "be available for an interview = be free to come.", ru: "be available for an interview — быть свободным для собеседования.", uz: "be available for an interview — suhbat uchun bo‘sh bo‘lmoq." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "b1-cv-write-e9", kind: "fix", instr: FIX,
+          sentence: "I look forward to hear from you soon.", at: 4, answer: ["hearing"],
+          hint: { en: "look forward to + ?", ru: "look forward to + ?", uz: "look forward to + ?" },
+          why: { en: "look forward to + -ing: hearing.", ru: "look forward to + -ing: hearing.", uz: "look forward to + -ing: hearing." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "b1-cv-write-e10", kind: "fix", instr: FIX,
+          sentence: "I am very interested on the position of receptionist.", at: 4, answer: ["in"],
+          hint: { en: "interested + which preposition?", ru: "interested + какой предлог?", uz: "interested + qaysi predlog?" },
+          why: { en: "be interested in something.", ru: "be interested in something.", uz: "be interested in something." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "b1-cv-write-e11", kind: "fix", instr: FIX,
+          sentence: "Thank you for consider my application.", at: 3, answer: ["considering"],
+          hint: { en: "After a preposition → -ing.", ru: "После предлога → -ing.", uz: "Predlogdan keyin → -ing." },
+          why: { en: "Thank you for considering my application.", ru: "Thank you for considering my application.", uz: "Thank you for considering my application." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "b1-cv-write-e12", kind: "multi",
+          instr: { en: "Choose all the phrases that are right for a formal cover email.", ru: "Выберите все фразы, подходящие для официального сопроводительного письма.", uz: "Rasmiy ilova xatga mos keladigan barcha iboralarni tanlang." },
+          prompt: "Which phrases can you use?",
+          options: ["I am writing to apply for…", "Hey there!", "I look forward to hearing from you.", "Kind regards,", "See ya!", "I'm gonna be free in June."],
+          answer: [0, 2, 3],
+          hint: { en: "Formal = no slang, no Hey.", ru: "Официально = без сленга и Hey.", uz: "Rasmiy = jargon va Hey siz." },
+          why: { en: "1, 3 and 4 are standard formal phrases. Hey there!, See ya! and gonna are informal.", ru: "1, 3 и 4 — стандартные официальные фразы. Hey there!, See ya! и gonna — разговорные.", uz: "1, 3 va 4 — standart rasmiy iboralar. Hey there!, See ya! va gonna — norasmiy." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "b1-cv-write-e13", kind: "order", instr: ORDER,
+          words: ["I", "look", "forward", "to", "hearing", "from", "you."],
+          tr: { ru: "Жду вашего ответа.", uz: "Javobingizni kutib qolaman." },
+          hint: { en: "The standard last sentence.", ru: "Стандартное последнее предложение.", uz: "Standart oxirgi gap." },
+          why: { en: "I look forward to hearing from you.", ru: "I look forward to hearing from you.", uz: "I look forward to hearing from you." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "b1-cv-write-e14", kind: "order", instr: ORDER,
+          words: ["Thank", "you", "for", "considering", "my", "application."],
+          tr: { ru: "Спасибо, что рассматриваете мою заявку.", uz: "Arizamni ko‘rib chiqayotganingiz uchun rahmat." },
+          hint: { en: "Thank you for + -ing…", ru: "Thank you for + -ing…", uz: "Thank you for + -ing…" },
+          why: { en: "Thank you for considering my application.", ru: "Thank you for considering my application.", uz: "Thank you for considering my application." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "b1-cv-write-e15", kind: "mc",
+          instr: { en: "Read the model CV and email again and choose the answer.", ru: "Перечитайте образец резюме и письма и выберите ответ.", uz: "Namuna rezyume va xatni qayta o‘qing va javobni tanlang." },
+          prompt: "What did Kamola do at the Blue Dome Hotel?",
+          options: ["She worked as a receptionist for the summer.", "She was the hotel manager.", "She led walking tours."], answer: 0,
+          wrong: { 2: { en: "She leads walking tours as a volunteer guide, not at the hotel.", ru: "Экскурсии она проводит как волонтёр-гид, а не в отеле.", uz: "Piyoda sayohatlarni u mehmonxonada emas, ko‘ngilli gid sifatida o‘tkazadi." } },
+          hint: { en: "Look at Work experience.", ru: "Посмотрите раздел Work experience.", uz: "Work experience bo‘limiga qarang." },
+          why: { en: "June – August 2025: Receptionist (summer job), Blue Dome Hotel.", ru: "June – August 2025: Receptionist (summer job), Blue Dome Hotel — летняя работа администратором.", uz: "June – August 2025: Receptionist (summer job), Blue Dome Hotel — yozgi administrator ishi." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "b1-cv-write-e16", kind: "mc",
+          instr: { en: "Read the model CV and email again and choose the answer.", ru: "Перечитайте образец резюме и письма и выберите ответ.", uz: "Namuna rezyume va xatni qayta o‘qing va javobni tanlang." },
+          prompt: "When can Kamola start the internship?",
+          options: ["On 1 June", "On 3 March", "At any time"], answer: 0,
+          wrong: {
+            1: { en: "3 March is the day the internship was advertised.", ru: "3 марта — день, когда разместили объявление.", uz: "3-mart — e’lon berilgan kun." },
+            2: { en: "At any time is about the interview, not the internship.", ru: "At any time относится к собеседованию, а не к стажировке.", uz: "At any time suhbatga tegishli, amaliyotga emas." },
+          },
+          hint: { en: "Look for available from…", ru: "Найдите available from…", uz: "available from… ni toping." },
+          why: { en: "\"I am available from 1 June to 31 August.\"", ru: "«I am available from 1 June to 31 August» — она свободна с 1 июня.", uz: "«I am available from 1 June to 31 August» — u 1-iyundan bo‘sh." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "b1-cv-write-e17", kind: "mc", instr: CHOOSE,
+          prompt: "Your email starts with Dear Sir or Madam. Which ending is correct in a formal British letter?",
+          options: ["Yours faithfully,", "Yours sincerely,", "Love,", "Bye for now,"], answer: 0,
+          wrong: { 1: { en: "Yours sincerely is used when you know the name (Dear Mr Lee).", ru: "Yours sincerely используют, когда имя известно (Dear Mr Lee).", uz: "Yours sincerely ism ma’lum bo‘lganda ishlatiladi (Dear Mr Lee)." } },
+          hint: { en: "No name → faithfully.", ru: "Нет имени → faithfully.", uz: "Ism yo‘q → faithfully." },
+          why: { en: "Dear Sir or Madam → Yours faithfully. Dear Mr Lee → Yours sincerely. Kind regards works in most emails.", ru: "Dear Sir or Madam → Yours faithfully. Dear Mr Lee → Yours sincerely. Kind regards подходит для большинства писем.", uz: "Dear Sir or Madam → Yours faithfully. Dear Mr Lee → Yours sincerely. Kind regards ko‘pchilik xatlarga mos." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "b1-cv-write-e18", kind: "dict", instr: DICT,
+          say: "I am available for an interview next week.",
+          answer: ["I am available for an interview next week.", "I'm available for an interview next week."],
+          hint: { en: "available for + an interview.", ru: "available for + an interview.", uz: "available for + an interview." },
+          why: { en: "In a formal email, write the full form I am.", ru: "В официальном письме пишите полную форму I am.", uz: "Rasmiy xatda to‘liq shakl — I am yoziladi." },
+        },
+      },
+      {
+        t: "speak", mode: "shadow",
+        prompt: {
+          en: "Listen and repeat the key phrases of a cover email. Say them clearly and politely, as if you were reading your email to the employer.",
+          ru: "Послушайте и повторите ключевые фразы сопроводительного письма. Произносите их чётко и вежливо, как будто читаете письмо работодателю.",
+          uz: "Ilova xatning asosiy iboralarini tinglang va takrorlang. Ularni ish beruvchiga xatingizni o‘qib berayotgandek aniq va xushmuomala ayting.",
+        },
+        lines: [
+          { voice: "f", text: "I am writing to apply for the internship in hotel management.", tr: { ru: "Пишу, чтобы подать заявку на стажировку в сфере гостиничного менеджмента.", uz: "Mehmonxona boshqaruvi bo‘yicha amaliyotga ariza berish uchun yozyapman." } },
+          { voice: "m", text: "I am currently a second-year student of economics.", tr: { ru: "Сейчас я студент второго курса экономического факультета.", uz: "Hozir men iqtisodiyot yo‘nalishining ikkinchi kurs talabasiman." } },
+          { voice: "f2", text: "I believe I could make a useful contribution to your team.", tr: { ru: "Я уверена, что смогла бы принести пользу вашей команде.", uz: "Ishonamanki, jamoangizga foydali hissa qo‘sha olaman." } },
+          { voice: "m2", text: "I have attached my CV. Thank you for considering my application.", tr: { ru: "Прилагаю резюме. Спасибо, что рассматриваете мою заявку.", uz: "Rezyumemni ilova qildim. Arizamni ko‘rib chiqayotganingiz uchun rahmat." } },
+          { voice: "f", text: "I look forward to hearing from you.", tr: { ru: "Жду вашего ответа.", uz: "Javobingizni kutib qolaman." } },
+        ],
+      },
+      {
+        t: "write", min: 130,
+        prompt: {
+          en: "Write a cover email (at least 130 words) to apply for an internship you would like (in a bank, an IT company, a hotel, a school…). Include a subject line, a formal greeting, four short paragraphs (why you are writing, why you are suitable, why this company + when you are available, a polite ending) and a formal closing. If you like, plan your CV first using the sections from the lesson.",
+          ru: "Напишите сопроводительное письмо (не меньше 130 слов), чтобы подать заявку на стажировку, которая вам интересна (в банке, IT-компании, отеле, школе…). Включите тему письма, официальное обращение, четыре коротких абзаца (зачем пишете, почему подходите, почему эта компания + когда вы свободны, вежливое завершение) и официальную подпись. По желанию сначала набросайте резюме по разделам из урока.",
+          uz: "O‘zingizga qiziq bo‘lgan amaliyotga (bankda, IT kompaniyasida, mehmonxonada, maktabda…) ariza berish uchun ilova xat yozing (kamida 130 so‘z). Xat mavzusi, rasmiy murojaat, to‘rtta qisqa xatboshi (nega yozyapsiz, nega mos kelasiz, nega aynan shu kompaniya + qachon bo‘shsiz, xushmuomala yakun) va rasmiy imzoni kiriting. Xohlasangiz, avval darsdagi bo‘limlar asosida rezyumeingizni rejalashtiring.",
+        },
+        tips: [
+          { en: "Start: I am writing to apply for… which was advertised on…", ru: "Начало: I am writing to apply for… which was advertised on…", uz: "Boshlanish: I am writing to apply for… which was advertised on…" },
+          { en: "Give one real example of your experience (Last summer I…) and mention your languages.", ru: "Приведите один реальный пример своего опыта (Last summer I…) и упомяните языки.", uz: "Tajribangizdan bitta real misol keltiring (Last summer I…) va tillaringizni tilga oling." },
+          { en: "No contractions or emojis. Finish with I look forward to hearing from you. Kind regards, + your full name.", ru: "Никаких сокращений и смайликов. Закончите фразой I look forward to hearing from you. Kind regards, + полное имя.", uz: "Qisqartma va smayliklar yo‘q. I look forward to hearing from you. Kind regards, + to‘liq ismingiz bilan tugating." },
+        ],
+        model: "Subject: Application for the summer internship in software development\n\nDear Ms Ivanova,\n\nI am writing to apply for the summer internship in software development which was advertised on your company's website last week.\n\nI am currently a third-year student of computer science at a university in Tashkent. Last year I worked part-time as an IT assistant in my faculty, where I helped teachers with their computers and created a simple website for student events. I have good skills in Python and JavaScript, and I am a reliable team player. I speak Uzbek and Russian fluently, and my English is upper-intermediate.\n\nI am very interested in your company because you develop mobile apps for banks, and I would like to build my career in this area. I am available from 15 June to 31 August.\n\nI have attached my CV. Thank you for considering my application. I look forward to hearing from you.\n\nKind regards,\nTimur Rakhimov",
+        modelTr: {
+          ru: "Тема: Заявка на летнюю стажировку по разработке программного обеспечения\n\nУважаемая госпожа Иванова!\n\nПишу вам, чтобы подать заявку на летнюю стажировку по разработке программного обеспечения, объявление о которой было размещено на сайте вашей компании на прошлой неделе.\n\nСейчас я студент третьего курса по специальности «информатика» в университете в Ташкенте. В прошлом году я работал на полставки IT-ассистентом на своём факультете: помогал преподавателям с компьютерами и создал простой сайт для студенческих мероприятий. Я хорошо владею Python и JavaScript и умею надёжно работать в команде. Я свободно говорю на узбекском и русском, а мой английский — выше среднего.\n\nВаша компания очень интересует меня, потому что вы разрабатываете мобильные приложения для банков, а я хотел бы строить карьеру именно в этой сфере. Я свободен с 15 июня по 31 августа.\n\nПрилагаю своё резюме. Спасибо, что рассматриваете мою заявку. Жду вашего ответа.\n\nС уважением,\nТимур Рахимов",
+          uz: "Mavzu: Dasturiy ta’minot ishlab chiqish bo‘yicha yozgi amaliyotga ariza\n\nHurmatli Ivanova xonim!\n\nO‘tgan hafta kompaniyangiz saytida e’lon qilingan dasturiy ta’minot ishlab chiqish bo‘yicha yozgi amaliyotga ariza berish uchun yozyapman.\n\nHozir men Toshkentdagi universitetning informatika yo‘nalishi uchinchi kurs talabasiman. O‘tgan yili fakultetimda yarim stavkada IT yordamchisi bo‘lib ishladim: o‘qituvchilarga kompyuterlari bo‘yicha yordam berdim va talabalar tadbirlari uchun oddiy veb-sayt yaratdim. Python va JavaScript bo‘yicha yaxshi ko‘nikmalarim bor, jamoada ishonchli ishlay olaman. O‘zbek va rus tillarida ravon gapiraman, ingliz tilim esa o‘rtadan yuqori darajada.\n\nKompaniyangiz meni juda qiziqtiradi, chunki siz banklar uchun mobil ilovalar yaratasiz, men esa aynan shu sohada martaba qurmoqchiman. Men 15-iyundan 31-avgustgacha bo‘shman.\n\nRezyumemni ilova qildim. Arizamni ko‘rib chiqayotganingiz uchun rahmat. Javobingizni kutib qolaman.\n\nHurmat bilan,\nTemur Rahimov",
+        },
+      },
+    ],
+    quiz: [
+      {
+        id: "b1-cv-write-q1", kind: "mc", instr: CHOOSE,
+        prompt: "Which is the best first sentence for a cover email?",
+        options: ["I am writing to apply for the position of junior accountant.", "Hi! I want your job.", "I write you because I need work.", "My name is Aziz and I was born in 2004."], answer: 0,
+        hint: { en: "Formal, and it says why you are writing.", ru: "Официально и объясняет, зачем вы пишете.", uz: "Rasmiy va nega yozayotganingizni aytadi." },
+        why: { en: "I am writing to apply for… is the standard formal opening.", ru: "I am writing to apply for… — стандартное официальное начало.", uz: "I am writing to apply for… — standart rasmiy boshlanish." },
+      },
+      {
+        id: "b1-cv-write-q2", kind: "fill",
+        instr: { en: "Write the missing word.", ru: "Впишите пропущенное слово.", uz: "Tushib qolgan so‘zni yozing." },
+        prompt: "I look forward ___ hearing from you.",
+        answer: ["to"],
+        tr: { ru: "Жду вашего ответа.", uz: "Javobingizni kutib qolaman." },
+        hint: { en: "look forward ___ + -ing.", ru: "look forward ___ + -ing.", uz: "look forward ___ + -ing." },
+        why: { en: "look forward to + -ing.", ru: "look forward to + -ing.", uz: "look forward to + -ing." },
+      },
+      {
+        id: "b1-cv-write-q3", kind: "fix", instr: FIX,
+        sentence: "I have attach my CV to this email.", at: 2, answer: ["attached"],
+        hint: { en: "have + past participle.", ru: "have + третья форма глагола.", uz: "have + fe’lning uchinchi shakli." },
+        why: { en: "Present perfect: I have attached my CV.", ru: "Present Perfect: I have attached my CV.", uz: "Present Perfect: I have attached my CV." },
+      },
+      {
+        id: "b1-cv-write-q4", kind: "mc", instr: CHOOSE,
+        prompt: "In which CV section do you write \"English (intermediate, B1)\"?",
+        options: ["Languages", "Personal details", "References"], answer: 0,
+        hint: { en: "It is about a language level.", ru: "Речь об уровне языка.", uz: "Gap til darajasi haqida." },
+        why: { en: "Language levels go in the Languages section.", ru: "Уровни языков указывают в разделе Languages.", uz: "Til darajalari Languages bo‘limida yoziladi." },
+      },
+      {
+        id: "b1-cv-write-q5", kind: "order", instr: ORDER_Q,
+        words: ["Why", "are", "you", "interested", "in", "this", "position?"],
+        tr: { ru: "Почему вас интересует эта должность?", uz: "Nega sizni bu lavozim qiziqtiradi?" },
+        hint: { en: "Why + are + you + interested in…", ru: "Why + are + you + interested in…", uz: "Why + are + you + interested in…" },
+        why: { en: "Why are you interested in this position? Answer it in paragraph 3 of your email.", ru: "Why are you interested in this position? На этот вопрос отвечает третий абзац письма.", uz: "Why are you interested in this position? Bu savolga xatning 3-xatboshisi javob beradi." },
+      },
+    ],
+  },
+  {
+    id: "b1-work-listen", level: "b1", unit: "b1-u11", title: "Listening: a day at work",
+    mins: 15, skills: ["listening", "vocabulary", "speaking"],
+    goal: {
+      en: "You will be able to understand two people describing their working day (a nurse and a software developer): first the main idea, then details like times, days and opinions. You will also be able to describe your own working or study day.",
+      ru: "Вы научитесь понимать на слух, как два человека описывают свой рабочий день (медсестра и разработчик программ): сначала общую идею, затем детали — время, дни и мнения. А также сможете описать свой рабочий или учебный день.",
+      uz: "Siz ikki kishining (hamshira va dasturchi) ish kunini tasvirlashini tinglab tushunishni o‘rganasiz: avval asosiy fikrni, keyin vaqt, kunlar va fikrlar kabi tafsilotlarni. Shuningdek, o‘zingizning ish yoki o‘qish kuningizni tasvirlab bera olasiz.",
+    },
+    blocks: [
+      {
+        t: "explain",
+        head: { en: "How to listen: main idea first, details second", ru: "Как слушать: сначала главное, потом детали", uz: "Qanday tinglash kerak: avval asosiy fikr, keyin tafsilotlar" },
+        body: {
+          en: "Don't try to understand every word. Before you listen, think about the job: what does a nurse or a developer do every day? The first time, listen for the main idea: who is speaking, what their job is, and if they like it. The second time, listen for details: times, days, numbers and reasons. Signal words help you follow the order of the day (First, After that, Then) and find opinions (The best part is…, The hardest part is…). If you miss something, keep listening: the next sentence often explains it.",
+          ru: "Не пытайтесь понять каждое слово. Перед прослушиванием подумайте о профессии: что каждый день делает медсестра или разработчик? В первый раз слушайте главное: кто говорит, кем работает и нравится ли ему работа. Во второй раз — детали: время, дни, числа и причины. Слова-сигналы помогают следить за порядком дня (First, After that, Then) и находить мнения (The best part is…, The hardest part is…). Если что-то пропустили, слушайте дальше: следующее предложение часто это объясняет.",
+          uz: "Har bir so‘zni tushunishga urinmang. Tinglashdan oldin kasb haqida o‘ylang: hamshira yoki dasturchi har kuni nima qiladi? Birinchi marta asosiy fikrni tinglang: kim gapiryapti, kim bo‘lib ishlaydi va ishini yoqtiradimi. Ikkinchi marta tafsilotlarni tinglang: vaqt, kunlar, raqamlar va sabablar. Signal so‘zlar kun tartibini kuzatishga (First, After that, Then) va fikrlarni topishga (The best part is…, The hardest part is…) yordam beradi. Biror narsani o‘tkazib yuborsangiz, tinglashda davom eting: keyingi gap ko‘pincha uni tushuntiradi.",
+        },
+        rules: [
+          { en: "Listen 1 (main idea): Who? What job? Happy or not?", ru: "1-е прослушивание (главное): Кто? Какая работа? Доволен или нет?", uz: "1-tinglash (asosiy fikr): Kim? Qanday ish? Mamnunmi yoki yo‘q?" },
+          { en: "Listen 2 (details): times (at eight, at about ten), days (on Tuesdays), numbers (twelve-hour shifts).", ru: "2-е прослушивание (детали): время (at eight, at about ten), дни (on Tuesdays), числа (twelve-hour shifts).", uz: "2-tinglash (tafsilotlar): vaqt (at eight, at about ten), kunlar (on Tuesdays), raqamlar (twelve-hour shifts)." },
+          { en: "Order: First… After that… Then… · Opinion: The best / worst / hardest part is…", ru: "Порядок: First… After that… Then… · Мнение: The best / worst / hardest part is…", uz: "Tartib: First… After that… Then… · Fikr: The best / worst / hardest part is…" },
+        ],
+      },
+      {
+        t: "explain",
+        head: { en: "Talking about a working day", ru: "Как рассказывать о рабочем дне", uz: "Ish kuni haqida qanday gapirish kerak" },
+        body: {
+          en: "Use the present simple for routines (I start at eight, We have a meeting every morning) and the present continuous for temporary situations (This month I'm working nights). Frequency words go before the main verb but after be (I usually start…, I'm never late). Learn the common work collocations with work and have.",
+          ru: "Для привычных действий используйте Present Simple (I start at eight, We have a meeting every morning), а для временных ситуаций — Present Continuous (This month I'm working nights). Наречия частоты стоят перед смысловым глаголом, но после be (I usually start…, I'm never late). Выучите частые сочетания с work и have.",
+          uz: "Odatiy ishlar uchun Present Simple (I start at eight, We have a meeting every morning), vaqtinchalik vaziyatlar uchun Present Continuous ishlating (This month I'm working nights). Takroriylik ravishlari asosiy fe’ldan oldin, lekin be dan keyin keladi (I usually start…, I'm never late). work va have bilan keladigan ko‘p uchraydigan birikmalarni o‘rganing.",
+        },
+        rules: [
+          { en: "work shifts / nights / from home / overtime / at weekends", ru: "work shifts / nights / from home / overtime / at weekends", uz: "work shifts / nights / from home / overtime / at weekends" },
+          { en: "have a break / a meeting / lunch · start / finish at…", ru: "have a break / a meeting / lunch · start / finish at…", uz: "have a break / a meeting / lunch · start / finish at…" },
+          { en: "Routine → present simple: I usually start at ten. Temporary → present continuous: This week I'm working at the office.", ru: "Привычка → Present Simple: I usually start at ten. Временно → Present Continuous: This week I'm working at the office.", uz: "Odat → Present Simple: I usually start at ten. Vaqtinchalik → Present Continuous: This week I'm working at the office." },
+        ],
+        pattern: "I usually + verb (routine) · This month I'm + -ing (temporary)",
+      },
+      {
+        t: "examples",
+        items: [
+          { en: "I work twelve-hour shifts, three or four days a week.", tr: { ru: "Я работаю двенадцатичасовыми сменами, три-четыре дня в неделю.", uz: "Men haftasiga uch-to‘rt kun, o‘n ikki soatlik smenada ishlayman." }, hl: "twelve-hour shifts", note: { en: "twelve-hour is an adjective here, so no -s: a twelve-hour shift.", ru: "twelve-hour здесь прилагательное, поэтому без -s: a twelve-hour shift.", uz: "twelve-hour bu yerda sifat, shuning uchun -s siz: a twelve-hour shift." } },
+          { en: "This month I'm working nights.", tr: { ru: "В этом месяце я работаю по ночам.", uz: "Bu oy men tunda ishlayapman." }, hl: "I'm working nights", note: { en: "A temporary situation → present continuous.", ru: "Временная ситуация → Present Continuous.", uz: "Vaqtinchalik vaziyat → Present Continuous." } },
+          { en: "First, I get a handover from the day nurses.", tr: { ru: "Сначала я принимаю смену у дневных медсестёр.", uz: "Avval kunduzgi hamshiralardan smenani qabul qilaman." }, hl: "First" },
+          { en: "After that, I check every patient and give them their medicine.", tr: { ru: "После этого я проверяю каждого пациента и даю им лекарства.", uz: "Shundan keyin har bir bemorni tekshiraman va dorilarini beraman." }, hl: "After that" },
+          { en: "I usually have a break at about two in the morning.", tr: { ru: "Обычно у меня перерыв около двух часов ночи.", uz: "Odatda tungi soat ikkilarda tanaffus qilaman." }, hl: "have a break" },
+          { en: "I work from home three days a week.", tr: { ru: "Я работаю из дома три дня в неделю.", uz: "Haftasiga uch kun uydan ishlayman." }, hl: "work from home" },
+          { en: "My hours are flexible, so I usually start at about ten.", tr: { ru: "У меня гибкий график, поэтому я обычно начинаю около десяти.", uz: "Ish vaqtim moslashuvchan, shuning uchun odatda soat o‘nlarda boshlayman." }, hl: "flexible" },
+          { en: "We have a short online meeting every morning.", tr: { ru: "Каждое утро у нас короткая онлайн-встреча.", uz: "Har kuni ertalab qisqa onlayn yig‘ilishimiz bo‘ladi." }, hl: "have a short online meeting" },
+          { en: "The best part of my job is solving difficult problems.", tr: { ru: "Лучшее в моей работе — решать сложные задачи.", uz: "Ishimning eng yaxshi tomoni — qiyin muammolarni hal qilish." }, hl: "The best part of my job is" },
+          { en: "The hardest part is when a patient is very ill.", tr: { ru: "Самое трудное — когда пациент очень болен.", uz: "Eng qiyini — bemor juda og‘ir kasal bo‘lganda." }, hl: "The hardest part is" },
+          { en: "Before a deadline we sometimes work overtime.", tr: { ru: "Перед дедлайном мы иногда работаем сверхурочно.", uz: "Muddat oldidan ba’zan qo‘shimcha ishlaymiz." }, hl: "work overtime" },
+        ],
+      },
+      {
+        t: "vocab",
+        words: [
+          { w: "shift", ipa: "/ʃɪft/", pos: "noun", def: { en: "a fixed period of work, for example in a hospital or factory (day shift, night shift)", ru: "определённый период работы, например в больнице или на заводе; смена", uz: "masalan, shifoxona yoki zavoddagi belgilangan ish vaqti; smena" }, tr: { ru: "смена", uz: "smena" }, ex: "Her shift starts at seven in the morning.", exTr: { ru: "Её смена начинается в семь утра.", uz: "Uning smenasi ertalab soat yettida boshlanadi." } },
+          { w: "ward", ipa: "/wɔːd/", pos: "noun", def: { en: "a large room or part of a hospital for patients with the same kind of problem", ru: "большая палата или отделение больницы для пациентов с похожими проблемами", uz: "bir xil muammoli bemorlar uchun shifoxonadagi katta xona yoki bo‘lim" }, tr: { ru: "отделение, палата", uz: "bo‘lim, palata" }, ex: "She works in the children's ward.", exTr: { ru: "Она работает в детском отделении.", uz: "U bolalar bo‘limida ishlaydi." } },
+          { w: "patient", ipa: "/ˈpeɪ.ʃənt/", pos: "noun", def: { en: "a person who is getting medical care", ru: "человек, которого лечат; пациент", uz: "tibbiy yordam olayotgan odam; bemor" }, tr: { ru: "пациент", uz: "bemor" }, ex: "The nurse spoke to each patient.", exTr: { ru: "Медсестра поговорила с каждым пациентом.", uz: "Hamshira har bir bemor bilan gaplashdi." } },
+          { w: "handover", ipa: "/ˈhænd.əʊ.və/", pos: "noun", def: { en: "the time when one worker gives information and work to the next worker", ru: "момент, когда один работник передаёт информацию и дела следующему; передача смены", uz: "bir xodim keyingi xodimga ma’lumot va ishni topshiradigan payt; smena topshirish" }, tr: { ru: "передача смены", uz: "smena topshirish" }, ex: "The handover takes about twenty minutes.", exTr: { ru: "Передача смены занимает около двадцати минут.", uz: "Smena topshirish taxminan yigirma daqiqa davom etadi." } },
+          { w: "break", ipa: "/breɪk/", pos: "noun", def: { en: "a short time when you stop working to rest or eat", ru: "короткое время, когда вы прекращаете работу, чтобы отдохнуть или поесть; перерыв", uz: "dam olish yoki ovqatlanish uchun ishni to‘xtatadigan qisqa vaqt; tanaffus" }, tr: { ru: "перерыв", uz: "tanaffus" }, ex: "Let's have a ten-minute break.", exTr: { ru: "Давайте сделаем десятиминутный перерыв.", uz: "O‘n daqiqalik tanaffus qilaylik." } },
+          { w: "rewarding", ipa: "/rɪˈwɔː.dɪŋ/", pos: "adjective", def: { en: "making you feel happy because you are doing something useful", ru: "приносящий удовлетворение, потому что вы делаете что-то полезное", uz: "foydali ish qilayotganingiz uchun mamnuniyat beradigan" }, tr: { ru: "приносящий удовлетворение", uz: "mamnuniyat beradigan" }, ex: "Teaching children is hard but rewarding.", exTr: { ru: "Учить детей трудно, но это приносит удовлетворение.", uz: "Bolalarni o‘qitish qiyin, lekin mamnuniyat beradi." } },
+          { w: "tiring", ipa: "/ˈtaɪə.rɪŋ/", pos: "adjective", def: { en: "making you feel tired", ru: "утомительный", uz: "charchatadigan" }, tr: { ru: "утомительный", uz: "charchatadigan" }, ex: "Night shifts are very tiring.", exTr: { ru: "Ночные смены очень утомительны.", uz: "Tungi smenalar juda charchatadi." } },
+          { w: "flexible", ipa: "/ˈflek.sə.bəl/", pos: "adjective", def: { en: "(of working hours) you can change them; you can choose when to start and finish", ru: "(о рабочем времени) который можно менять; гибкий", uz: "(ish vaqti haqida) o‘zgartirsa bo‘ladigan; moslashuvchan" }, tr: { ru: "гибкий", uz: "moslashuvchan" }, ex: "I like this company because the hours are flexible.", exTr: { ru: "Мне нравится эта компания, потому что у неё гибкий график.", uz: "Bu kompaniya menga yoqadi, chunki ish vaqti moslashuvchan." } },
+          { w: "work from home", ipa: "/ˌwɜːk frəm ˈhəʊm/", pos: "phrase", def: { en: "to do your job at home, usually on a computer, not in an office", ru: "выполнять работу дома (обычно за компьютером), а не в офисе; работать удалённо", uz: "ishni ofisda emas, uyda (odatda kompyuterda) bajarmoq; masofadan ishlamoq" }, tr: { ru: "работать из дома", uz: "uydan ishlamoq" }, ex: "On Fridays everyone works from home.", exTr: { ru: "По пятницам все работают из дома.", uz: "Juma kunlari hamma uydan ishlaydi." } },
+          { w: "bug", ipa: "/bʌɡ/", pos: "noun", def: { en: "a mistake in a computer program", ru: "ошибка в компьютерной программе; баг", uz: "kompyuter dasturidagi xato; bag" }, tr: { ru: "ошибка (в программе)", uz: "dasturdagi xato" }, ex: "It took me two days to fix the bug.", exTr: { ru: "У меня ушло два дня, чтобы исправить ошибку.", uz: "Xatoni tuzatishga ikki kunim ketdi." } },
+          { w: "overtime", ipa: "/ˈəʊ.və.taɪm/", pos: "noun", def: { en: "extra time that you work after your normal hours", ru: "дополнительное время работы сверх обычного графика; сверхурочные", uz: "odatdagi ish vaqtidan tashqari qo‘shimcha ishlangan vaqt" }, tr: { ru: "сверхурочная работа", uz: "qo‘shimcha ish vaqti" }, ex: "We often work overtime in December.", exTr: { ru: "В декабре мы часто работаем сверхурочно.", uz: "Dekabrda ko‘pincha qo‘shimcha ishlaymiz." } },
+          { w: "colleague", ipa: "/ˈkɒl.iːɡ/", pos: "noun", def: { en: "a person you work with", ru: "человек, с которым вы работаете; коллега", uz: "birga ishlaydigan odam; hamkasb" }, tr: { ru: "коллега", uz: "hamkasb" }, ex: "My colleagues helped me a lot in my first week.", exTr: { ru: "Коллеги очень помогли мне в первую неделю.", uz: "Birinchi haftamda hamkasblarim menga ko‘p yordam berishdi." } },
+        ],
+      },
+      {
+        t: "listen",
+        title: "Nodira, a nurse",
+        intro: {
+          en: "Listen to Nodira talking about her job. The first time, answer: what is her job, and does she like it? Then listen again for times and details.",
+          ru: "Послушайте, как Нодира рассказывает о своей работе. В первый раз ответьте: кем она работает и нравится ли ей работа? Потом послушайте ещё раз, обращая внимание на время и детали.",
+          uz: "Nodiraning ishi haqidagi hikoyasini tinglang. Birinchi marta javob bering: u kim bo‘lib ishlaydi va ishini yoqtiradimi? Keyin vaqt va tafsilotlar uchun qayta tinglang.",
+        },
+        lines: [
+          { who: "Nodira", voice: "f", text: "Hi, I'm Nodira. I'm a nurse in the children's ward of a big hospital in Tashkent.", tr: { ru: "Привет, я Нодира. Я медсестра в детском отделении большой больницы в Ташкенте.", uz: "Salom, men Nodiraman. Toshkentdagi katta shifoxonaning bolalar bo‘limida hamshiraman." } },
+          { who: "Nodira", voice: "f", text: "I work twelve-hour shifts, usually three or four days a week. This month I'm working nights, so I start at eight in the evening and finish at eight in the morning.", tr: { ru: "Я работаю двенадцатичасовыми сменами, обычно три-четыре дня в неделю. В этом месяце я работаю по ночам, поэтому начинаю в восемь вечера и заканчиваю в восемь утра.", uz: "Men o‘n ikki soatlik smenalarda, odatda haftasiga uch-to‘rt kun ishlayman. Bu oy tunda ishlayapman, shuning uchun kechki sakkizda boshlab, ertalab sakkizda tugataman." } },
+          { who: "Nodira", voice: "f", text: "First, I get a handover from the day nurses. They tell me about each patient. After that, I check every child, give them their medicine and write everything down.", tr: { ru: "Сначала я принимаю смену у дневных медсестёр. Они рассказывают мне о каждом пациенте. После этого я проверяю каждого ребёнка, даю им лекарства и всё записываю.", uz: "Avval kunduzgi hamshiralardan smenani qabul qilaman. Ular menga har bir bemor haqida aytib berishadi. Shundan keyin har bir bolani tekshiraman, dorilarini beraman va hammasini yozib qo‘yaman." } },
+          { who: "Nodira", voice: "f", text: "The hardest part is when a child is very ill and the parents are frightened. You have to stay calm and explain things clearly.", tr: { ru: "Самое трудное — когда ребёнок очень болен, а родители напуганы. Нужно сохранять спокойствие и всё понятно объяснять.", uz: "Eng qiyini — bola juda og‘ir kasal bo‘lib, ota-onasi qo‘rqib turganda. Xotirjam bo‘lib, hammasini tushunarli qilib tushuntirish kerak." } },
+          { who: "Nodira", voice: "f", text: "We don't get many breaks. I usually have one break of about forty minutes at around two in the morning.", tr: { ru: "Перерывов у нас немного. Обычно у меня один перерыв минут на сорок около двух часов ночи.", uz: "Tanaffuslarimiz ko‘p emas. Odatda tungi soat ikkilarda qirq daqiqacha bitta tanaffus qilaman." } },
+          { who: "Nodira", voice: "f", text: "It's tiring, and the pay isn't very high, but it's really rewarding. When a child goes home healthy, I feel I've done something important.", tr: { ru: "Это утомительно, и платят не очень много, но работа приносит настоящее удовлетворение. Когда ребёнок уходит домой здоровым, я чувствую, что сделала что-то важное.", uz: "Bu charchatadi, maosh ham unchalik yuqori emas, lekin juda katta mamnuniyat beradi. Bola sog‘ayib uyiga ketganda, muhim ish qilganimni his qilaman." } },
+        ],
+      },
+      {
+        t: "listen",
+        title: "Timur, a software developer",
+        intro: {
+          en: "Now listen to Timur. How is his working day different from Nodira's? Listen for days, times and the best and worst parts of his job.",
+          ru: "Теперь послушайте Тимура. Чем его рабочий день отличается от дня Нодиры? Слушайте дни, время, а также что ему нравится и не нравится в работе.",
+          uz: "Endi Temurni tinglang. Uning ish kuni Nodiranikidan nimasi bilan farq qiladi? Kunlar, vaqt hamda ishining eng yaxshi va eng yomon tomonlariga quloq soling.",
+        },
+        lines: [
+          { who: "Timur", voice: "m", text: "Hello, I'm Timur, and I'm a software developer. I write code for a company that makes apps for banks.", tr: { ru: "Здравствуйте, я Тимур, разработчик программного обеспечения. Я пишу код для компании, которая делает приложения для банков.", uz: "Salom, men Temurman, dasturchiman. Banklar uchun ilovalar yaratadigan kompaniyaga kod yozaman." } },
+          { who: "Timur", voice: "m", text: "I work from home three days a week and go to the office on Tuesdays and Thursdays. My hours are flexible, so I usually start at about ten.", tr: { ru: "Три дня в неделю я работаю из дома, а по вторникам и четвергам езжу в офис. У меня гибкий график, поэтому обычно я начинаю около десяти.", uz: "Haftasiga uch kun uydan ishlayman, seshanba va payshanba kunlari ofisga boraman. Ish vaqtim moslashuvchan, shuning uchun odatda soat o‘nlarda boshlayman." } },
+          { who: "Timur", voice: "m", text: "Every morning at half past ten we have a short online meeting. Everyone says what they did yesterday and what they're going to do today.", tr: { ru: "Каждое утро в половине одиннадцатого у нас короткая онлайн-встреча. Каждый рассказывает, что сделал вчера и что собирается делать сегодня.", uz: "Har kuni ertalab soat o‘n yarimda qisqa onlayn yig‘ilish o‘tkazamiz. Har kim kecha nima qilganini va bugun nima qilmoqchi ekanini aytadi." } },
+          { who: "Timur", voice: "m", text: "Then I spend most of the day writing code and fixing bugs. A bug is a mistake in the program. Sometimes it takes five minutes to find one, and sometimes it takes two days!", tr: { ru: "Потом большую часть дня я пишу код и исправляю баги. Баг — это ошибка в программе. Иногда, чтобы найти её, нужно пять минут, а иногда — два дня!", uz: "Keyin kunning ko‘p qismini kod yozish va baglarni tuzatishga sarflayman. Bag — dasturdagi xato. Ba’zan uni topish uchun besh daqiqa ketadi, ba’zan esa ikki kun!" } },
+          { who: "Timur", voice: "m", text: "The best part of my job is solving difficult problems. The worst part is the deadlines. Before a new app comes out, we sometimes work overtime, even at weekends.", tr: { ru: "Лучшее в моей работе — решать сложные задачи. Худшее — дедлайны. Перед выходом нового приложения мы иногда работаем сверхурочно, даже в выходные.", uz: "Ishimning eng yaxshi tomoni — qiyin muammolarni hal qilish. Eng yomoni — muddatlar. Yangi ilova chiqishidan oldin ba’zan qo‘shimcha ishlaymiz, hatto dam olish kunlari ham." } },
+          { who: "Timur", voice: "m", text: "I don't feel stressed most of the time, but I sit at a computer all day, so I try to go to the gym after work.", tr: { ru: "Большую часть времени я не чувствую стресса, но я весь день сижу за компьютером, поэтому стараюсь ходить в спортзал после работы.", uz: "Ko‘pincha stress his qilmayman, lekin kun bo‘yi kompyuter oldida o‘tiraman, shuning uchun ishdan keyin sport zaliga borishga harakat qilaman." } },
+        ],
+      },
+      {
+        t: "mistakes",
+        items: [
+          {
+            wrong: "This month I work nights.", right: "This month I'm working nights.",
+            why: { en: "This month = a temporary situation, so use the present continuous.", ru: "This month — временная ситуация, поэтому нужен Present Continuous.", uz: "This month — vaqtinchalik vaziyat, shuning uchun Present Continuous kerak." },
+          },
+          {
+            wrong: "I work twelve-hours shifts.", right: "I work twelve-hour shifts.",
+            why: { en: "A number + noun before another noun works like an adjective: no -s (a ten-minute break, a five-day week).", ru: "Число + существительное перед другим существительным работает как прилагательное: без -s (a ten-minute break, a five-day week).", uz: "Boshqa ot oldidagi son + ot sifat vazifasini bajaradi: -s olmaydi (a ten-minute break, a five-day week)." },
+          },
+          {
+            wrong: "I work in home on Mondays.", right: "I work from home on Mondays.",
+            why: { en: "The fixed phrase is work from home (not in home, not at home office).", ru: "Устойчивое выражение — work from home (а не in home).", uz: "Turg‘un ibora — work from home (in home emas)." },
+          },
+          {
+            wrong: "I usually am tired after a night shift.", right: "I'm usually tired after a night shift.",
+            why: { en: "Frequency words go after be: I'm usually tired. But before other verbs: I usually start at ten.", ru: "Наречия частоты стоят после be: I'm usually tired. Но перед другими глаголами: I usually start at ten.", uz: "Takroriylik ravishlari be dan keyin keladi: I'm usually tired. Boshqa fe’llardan esa oldin: I usually start at ten." },
+          },
+          {
+            wrong: "I do a break at two o'clock.", right: "I have a break at two o'clock.",
+            why: { en: "We say have (or take) a break, not do a break. Russian «делать перерыв» causes this mistake.", ru: "Говорят have (или take) a break, а не do a break. Ошибка возникает из-за русского «делать перерыв».", uz: "have (yoki take) a break deyiladi, do a break emas." },
+          },
+        ],
+      },
+      {
+        t: "ex", ex: {
+          id: "b1-work-listen-e1", kind: "listen", instr: LISTEN,
+          say: "I work twelve-hour shifts, usually three or four days a week. This month I'm working nights, so I start at eight in the evening and finish at eight in the morning.",
+          prompt: "When does Nodira work this month?",
+          options: ["At night", "In the morning", "Only at weekends"], answer: 0,
+          hint: { en: "Listen for This month I'm working…", ru: "Слушайте This month I'm working…", uz: "This month I'm working… ga quloq soling." },
+          why: { en: "She is working nights: from eight in the evening to eight in the morning.", ru: "Она работает по ночам: с восьми вечера до восьми утра.", uz: "U tunda ishlayapti: kechki sakkizdan ertalab sakkizgacha." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "b1-work-listen-e2", kind: "listen", instr: LISTEN,
+          say: "First, I get a handover from the day nurses. They tell me about each patient. After that, I check every child, give them their medicine and write everything down.",
+          prompt: "What does Nodira do first?",
+          options: ["She gets information from the day nurses.", "She gives the children their medicine.", "She has a break."], answer: 0,
+          wrong: { 1: { en: "She does that after that, not first.", ru: "Это она делает после (after that), а не сначала.", uz: "Buni u keyin (after that) qiladi, avval emas." } },
+          hint: { en: "Listen for First…", ru: "Слушайте First…", uz: "First… ga quloq soling." },
+          why: { en: "First she gets a handover: the day nurses tell her about each patient.", ru: "Сначала она принимает смену: дневные медсёстры рассказывают ей о каждом пациенте.", uz: "Avval u smenani qabul qiladi: kunduzgi hamshiralar unga har bir bemor haqida aytib berishadi." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "b1-work-listen-e3", kind: "listen", instr: LISTEN,
+          say: "We don't get many breaks. I usually have one break of about forty minutes at around two in the morning.",
+          prompt: "When does Nodira usually have a break?",
+          options: ["At about two in the morning", "At eight in the evening", "She never has a break."], answer: 0,
+          wrong: { 2: { en: "She doesn't get many breaks, but she usually has one.", ru: "Перерывов немного, но один обычно есть.", uz: "Tanaffuslar ko‘p emas, lekin odatda bittasi bo‘ladi." } },
+          hint: { en: "Listen for a time.", ru: "Слушайте время.", uz: "Vaqtga quloq soling." },
+          why: { en: "One break of about forty minutes at around two in the morning.", ru: "Один перерыв минут на сорок около двух часов ночи.", uz: "Tungi soat ikkilarda qirq daqiqacha bitta tanaffus." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "b1-work-listen-e4", kind: "listen", instr: LISTEN,
+          say: "It's tiring, and the pay isn't very high, but it's really rewarding. When a child goes home healthy, I feel I've done something important.",
+          prompt: "How does Nodira feel about her job?",
+          options: ["It's tiring but rewarding.", "It's easy and well paid.", "She wants to resign."], answer: 0,
+          hint: { en: "Listen for two adjectives and but.", ru: "Слушайте два прилагательных и but.", uz: "Ikkita sifat va but ga quloq soling." },
+          why: { en: "It's tiring and not well paid, but really rewarding.", ru: "Работа утомительная и низкооплачиваемая, но приносит настоящее удовлетворение.", uz: "Ish charchatadi va maosh past, lekin juda katta mamnuniyat beradi." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "b1-work-listen-e5", kind: "listen", instr: LISTEN,
+          say: "I work from home three days a week and go to the office on Tuesdays and Thursdays. My hours are flexible, so I usually start at about ten.",
+          prompt: "Which days does Timur go to the office?",
+          options: ["Tuesdays and Thursdays", "Every day", "Mondays and Fridays"], answer: 0,
+          hint: { en: "Listen for two days.", ru: "Слушайте два дня недели.", uz: "Ikkita hafta kuniga quloq soling." },
+          why: { en: "He goes to the office on Tuesdays and Thursdays and works from home on the other three days.", ru: "Он ездит в офис по вторникам и четвергам, а остальные три дня работает из дома.", uz: "U seshanba va payshanba kunlari ofisga boradi, qolgan uch kun uydan ishlaydi." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "b1-work-listen-e6", kind: "listen", instr: LISTEN,
+          say: "Every morning at half past ten we have a short online meeting. Everyone says what they did yesterday and what they're going to do today.",
+          prompt: "What happens at half past ten?",
+          options: ["The team has a short online meeting.", "Timur starts work.", "Timur goes to the gym."], answer: 0,
+          wrong: { 1: { en: "He starts at about ten, before the meeting.", ru: "Он начинает около десяти, до встречи.", uz: "U soat o‘nlarda, yig‘ilishdan oldin boshlaydi." } },
+          hint: { en: "half past ten = 10:30.", ru: "half past ten = 10:30.", uz: "half past ten = 10:30." },
+          why: { en: "At 10:30 they have a short online meeting about yesterday and today.", ru: "В 10:30 у них короткая онлайн-встреча о вчерашнем и сегодняшнем дне.", uz: "10:30 da ular kecha va bugun haqida qisqa onlayn yig‘ilish o‘tkazishadi." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "b1-work-listen-e7", kind: "listen", instr: LISTEN,
+          say: "Then I spend most of the day writing code and fixing bugs. A bug is a mistake in the program. Sometimes it takes five minutes to find one, and sometimes it takes two days!",
+          prompt: "What is a bug?",
+          options: ["A mistake in a program", "A short meeting", "A new app for banks"], answer: 0,
+          hint: { en: "Timur explains the word himself.", ru: "Тимур сам объясняет это слово.", uz: "Temur bu so‘zni o‘zi tushuntiradi." },
+          why: { en: "\"A bug is a mistake in the program.\" Speakers often explain new words: keep listening.", ru: "«A bug is a mistake in the program». Говорящие часто сами объясняют новые слова — слушайте дальше.", uz: "«A bug is a mistake in the program». So‘zlovchilar ko‘pincha yangi so‘zlarni o‘zlari tushuntiradi — tinglashda davom eting." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "b1-work-listen-e8", kind: "listen", instr: LISTEN,
+          say: "The best part of my job is solving difficult problems. The worst part is the deadlines. Before a new app comes out, we sometimes work overtime, even at weekends.",
+          prompt: "What is the worst part of Timur's job?",
+          options: ["The deadlines", "Solving difficult problems", "Working from home"], answer: 0,
+          wrong: { 1: { en: "That is the best part.", ru: "Это как раз лучшее в работе.", uz: "Bu aksincha, eng yaxshi tomoni." } },
+          hint: { en: "Listen for The worst part is…", ru: "Слушайте The worst part is…", uz: "The worst part is… ga quloq soling." },
+          why: { en: "The worst part is the deadlines: they sometimes work overtime, even at weekends.", ru: "Худшее — дедлайны: иногда приходится работать сверхурочно, даже в выходные.", uz: "Eng yomoni — muddatlar: ba’zan qo‘shimcha, hatto dam olish kunlari ham ishlashadi." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "b1-work-listen-e9", kind: "multi",
+          instr: { en: "Think about Timur's recording. Choose all the true sentences.", ru: "Вспомните рассказ Тимура. Выберите все верные предложения.", uz: "Temurning hikoyasini eslang. Barcha to‘g‘ri gaplarni tanlang." },
+          prompt: "Which sentences are true about Timur?",
+          options: ["He works from home three days a week.", "He starts work at eight.", "He sometimes works at weekends.", "He feels stressed all the time.", "He tries to go to the gym after work."],
+          answer: [0, 2, 4],
+          hint: { en: "Check the times and how he feels.", ru: "Проверьте время и его самочувствие.", uz: "Vaqt va uning his-tuyg‘ularini tekshiring." },
+          why: { en: "He starts at about ten (not eight), and he doesn't feel stressed most of the time.", ru: "Он начинает около десяти (не в восемь) и большую часть времени не чувствует стресса.", uz: "U soat o‘nlarda boshlaydi (sakkizda emas) va ko‘pincha stress his qilmaydi." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "b1-work-listen-e10", kind: "match",
+          instr: { en: "Match the word from the recordings with its meaning.", ru: "Соедините слово из записей с его значением.", uz: "Yozuvlardagi so‘zni ma’nosi bilan moslang." },
+          pairs: [
+            { en: "shift", m: { en: "a fixed period of work", ru: "определённый период работы (смена)", uz: "belgilangan ish vaqti (smena)" } },
+            { en: "handover", m: { en: "giving information to the next worker", ru: "передача информации следующему работнику", uz: "keyingi xodimga ma’lumot topshirish" } },
+            { en: "ward", m: { en: "a part of a hospital", ru: "отделение больницы", uz: "shifoxona bo‘limi" } },
+            { en: "bug", m: { en: "a mistake in a program", ru: "ошибка в программе", uz: "dasturdagi xato" } },
+            { en: "overtime", m: { en: "extra hours after normal work", ru: "дополнительные часы после обычной работы", uz: "odatdagi ishdan keyingi qo‘shimcha soatlar" } },
+          ],
+          hint: { en: "Three are from Nodira, two from Timur.", ru: "Три слова — от Нодиры, два — от Тимура.", uz: "Uchtasi Nodiradan, ikkitasi Temurdan." },
+          why: { en: "shift, handover and ward are hospital words; bug and overtime came from Timur.", ru: "shift, handover и ward — больничные слова; bug и overtime — из рассказа Тимура.", uz: "shift, handover va ward — shifoxona so‘zlari; bug va overtime — Temurning hikoyasidan." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "b1-work-listen-e11", kind: "fill",
+          instr: { en: "Complete Nodira's sentence with one word.", ru: "Дополните фразу Нодиры одним словом.", uz: "Nodiraning gapini bitta so‘z bilan to‘ldiring." },
+          prompt: "This month I'm working ___, so I start at eight in the evening.",
+          answer: ["nights"],
+          tr: { ru: "В этом месяце я работаю по ночам, поэтому начинаю в восемь вечера.", uz: "Bu oy tunda ishlayapman, shuning uchun kechki sakkizda boshlayman." },
+          hint: { en: "The opposite of days.", ru: "Противоположность days.", uz: "days ning teskarisi." },
+          why: { en: "work nights = work at night, usually for a period of time.", ru: "work nights — работать по ночам (обычно какой-то период).", uz: "work nights — tunda ishlamoq (odatda ma’lum muddat)." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "b1-work-listen-e12", kind: "fill",
+          instr: { en: "Complete Timur's sentence with one word.", ru: "Дополните фразу Тимура одним словом.", uz: "Temurning gapini bitta so‘z bilan to‘ldiring." },
+          prompt: "Before a new app comes out, we sometimes work ___, even at weekends.",
+          answer: ["overtime"],
+          tr: { ru: "Перед выходом нового приложения мы иногда работаем сверхурочно, даже в выходные.", uz: "Yangi ilova chiqishidan oldin ba’zan qo‘shimcha ishlaymiz, hatto dam olish kunlari ham." },
+          hint: { en: "Extra hours.", ru: "Дополнительные часы.", uz: "Qo‘shimcha soatlar." },
+          why: { en: "work overtime = work more than your normal hours.", ru: "work overtime — работать больше обычного.", uz: "work overtime — odatdagidan ko‘proq ishlamoq." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "b1-work-listen-e13", kind: "mc", instr: CHOOSE,
+          prompt: "This month Nodira ___ nights, but usually she works days.",
+          options: ["is working", "works", "work"], answer: 0,
+          wrong: { 1: { en: "works is for a routine. This month is temporary.", ru: "works — для привычного действия, а this month — временная ситуация.", uz: "works — odat uchun, this month esa vaqtinchalik vaziyat." } },
+          hint: { en: "A temporary situation.", ru: "Временная ситуация.", uz: "Vaqtinchalik vaziyat." },
+          why: { en: "Temporary situation → present continuous: she is working nights this month.", ru: "Временная ситуация → Present Continuous: she is working nights this month.", uz: "Vaqtinchalik vaziyat → Present Continuous: she is working nights this month." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "b1-work-listen-e14", kind: "fix", instr: FIX,
+          sentence: "Timur fix bugs and writes code every day.", at: 1, answer: ["fixes"],
+          hint: { en: "he / she / Timur + verb + -s.", ru: "he / she / Timur + глагол + -s.", uz: "he / she / Timur + fe’l + -s." },
+          why: { en: "Present simple, third person: Timur fixes bugs and writes code.", ru: "Present Simple, третье лицо: Timur fixes bugs and writes code.", uz: "Present Simple, uchinchi shaxs: Timur fixes bugs and writes code." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "b1-work-listen-e15", kind: "order", instr: ORDER_Q,
+          words: ["What", "time", "does", "your", "shift", "start?"],
+          tr: { ru: "Во сколько начинается твоя смена?", uz: "Smenang soat nechada boshlanadi?" },
+          hint: { en: "What time + does + subject + verb?", ru: "What time + does + подлежащее + глагол?", uz: "What time + does + ega + fe’l?" },
+          why: { en: "What time does your shift start?", ru: "What time does your shift start?", uz: "What time does your shift start?" },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "b1-work-listen-e16", kind: "dict", instr: DICT,
+          say: "I work from home three days a week.",
+          answer: ["I work from home three days a week.", "I work from home 3 days a week."],
+          hint: { en: "work from home + how often.", ru: "work from home + как часто.", uz: "work from home + qanchalik tez-tez." },
+          why: { en: "work from home; three days a week = how often.", ru: "work from home; three days a week — как часто.", uz: "work from home; three days a week — qanchalik tez-tez." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "b1-work-listen-e17", kind: "dict", instr: DICT,
+          say: "The hardest part is the night shifts.",
+          answer: ["The hardest part is the night shifts."],
+          hint: { en: "The hardest part is…", ru: "The hardest part is…", uz: "The hardest part is…" },
+          why: { en: "The hardest part is… introduces the most difficult thing about a job.", ru: "The hardest part is… — так говорят о самом трудном в работе.", uz: "The hardest part is… — ishdagi eng qiyin narsa haqida shunday deyiladi." },
+        },
+      },
+      {
+        t: "speak", mode: "shadow",
+        prompt: {
+          en: "Listen and repeat. Then change the sentences to describe your own working or study day.",
+          ru: "Послушайте и повторите. Потом измените предложения, чтобы описать свой рабочий или учебный день.",
+          uz: "Tinglang va takrorlang. Keyin gaplarni o‘zgartirib, o‘z ish yoki o‘qish kuningizni tasvirlang.",
+        },
+        lines: [
+          { voice: "f", text: "I usually start work at eight in the morning.", tr: { ru: "Обычно я начинаю работу в восемь утра.", uz: "Odatda ishni ertalab sakkizda boshlayman." } },
+          { voice: "m", text: "First, I check my emails. After that, I have a short meeting.", tr: { ru: "Сначала я проверяю почту. После этого у меня короткая встреча.", uz: "Avval xatlarimni tekshiraman. Shundan keyin qisqa yig‘ilishim bo‘ladi." } },
+          { voice: "f2", text: "This month I'm working from home on Fridays.", tr: { ru: "В этом месяце по пятницам я работаю из дома.", uz: "Bu oy juma kunlari uydan ishlayapman." } },
+          { voice: "m2", text: "The best part of my job is helping people.", tr: { ru: "Лучшее в моей работе — помогать людям.", uz: "Ishimning eng yaxshi tomoni — odamlarga yordam berish." } },
+          { voice: "f", text: "It's tiring, but it's really rewarding.", tr: { ru: "Это утомительно, но приносит настоящее удовлетворение.", uz: "Bu charchatadi, lekin juda katta mamnuniyat beradi." } },
+        ],
+      },
+      {
+        t: "write", min: 100,
+        prompt: {
+          en: "Describe a typical working day (or study day) for you or someone you know (at least 100 words). When does it start and finish? What happens first, after that and then? Is anything different this month? What is the best part and the hardest part?",
+          ru: "Опишите обычный рабочий (или учебный) день — свой или знакомого человека (не меньше 100 слов). Когда он начинается и заканчивается? Что происходит сначала, потом и после этого? Что-то изменилось в этом месяце? Что в нём самое лучшее и самое трудное?",
+          uz: "O‘zingizning yoki tanishingizning odatiy ish (yoki o‘qish) kunini tasvirlang (kamida 100 so‘z). U qachon boshlanib, qachon tugaydi? Avval, keyin va undan so‘ng nima bo‘ladi? Bu oy biror narsa o‘zgardimi? Eng yaxshi va eng qiyin tomoni nima?",
+        },
+        tips: [
+          { en: "Present simple for routines (I start at…), present continuous for this month / this week.", ru: "Present Simple для привычного (I start at…), Present Continuous для this month / this week.", uz: "Odatiy ishlar uchun Present Simple (I start at…), this month / this week uchun Present Continuous." },
+          { en: "Use signal words: First, After that, Then, At about…", ru: "Используйте слова-сигналы: First, After that, Then, At about…", uz: "Signal so‘zlardan foydalaning: First, After that, Then, At about…" },
+          { en: "Finish with an opinion: The best part is… The hardest part is…", ru: "Закончите мнением: The best part is… The hardest part is…", uz: "Fikr bilan yakunlang: The best part is… The hardest part is…" },
+        ],
+        model: "My mother is a teacher at a primary school in Bukhara. She usually gets up at six and leaves home at half past seven. Lessons start at eight. First, she checks the children's homework. After that, she teaches four or five lessons, and she has a short break at about eleven. She finishes at one, but she doesn't go home immediately: she prepares lessons and talks to parents. This month she is also working on Saturdays, because the school is preparing for a big concert. The hardest part of her job is the workload: there is always a lot of marking. But the best part is when her pupils learn something new and feel proud.",
+        modelTr: {
+          ru: "Моя мама — учительница начальной школы в Бухаре. Обычно она встаёт в шесть и выходит из дома в половине восьмого. Уроки начинаются в восемь. Сначала она проверяет домашние задания детей. После этого ведёт четыре-пять уроков, а около одиннадцати у неё короткий перерыв. Она заканчивает в час, но домой сразу не идёт: готовит уроки и разговаривает с родителями. В этом месяце она работает ещё и по субботам, потому что школа готовится к большому концерту. Самое трудное в её работе — нагрузка: проверять всегда нужно очень много. Но самое лучшее — когда ученики узнают что-то новое и гордятся собой.",
+          uz: "Onam Buxorodagi boshlang‘ich maktabda o‘qituvchi. U odatda oltida turadi va yetti yarimda uydan chiqadi. Darslar sakkizda boshlanadi. Avval u bolalarning uy vazifalarini tekshiradi. Shundan keyin to‘rt-besh dars o‘tadi, soat o‘n birlarda qisqa tanaffus qiladi. U birda tugatadi, lekin darhol uyga ketmaydi: darslarga tayyorlanadi va ota-onalar bilan gaplashadi. Bu oy u shanba kunlari ham ishlayapti, chunki maktab katta konsertga tayyorlanyapti. Ishining eng qiyin tomoni — ish yuki: tekshiradigan narsa doim ko‘p. Lekin eng yaxshi tomoni — o‘quvchilari yangi narsa o‘rganib, o‘zlari bilan faxrlanganda.",
+        },
+      },
+    ],
+    quiz: [
+      {
+        id: "b1-work-listen-q1", kind: "listen", instr: LISTEN,
+        say: "I'm a chef in a hotel restaurant. I usually start at two in the afternoon and finish at about eleven at night. The hardest part is standing all day, but I love creating new dishes.",
+        prompt: "What does the chef love about the job?",
+        options: ["Creating new dishes", "Standing all day", "Finishing early"], answer: 0,
+        wrong: { 1: { en: "Standing all day is the hardest part.", ru: "Стоять весь день — это самое трудное.", uz: "Kun bo‘yi tik turish — eng qiyin tomoni." } },
+        hint: { en: "Listen after but I love…", ru: "Слушайте после but I love…", uz: "but I love… dan keyin quloq soling." },
+        why: { en: "\"I love creating new dishes.\"", ru: "«I love creating new dishes» — ему нравится придумывать новые блюда.", uz: "«I love creating new dishes» — unga yangi taomlar yaratish yoqadi." },
+      },
+      {
+        id: "b1-work-listen-q2", kind: "listen", instr: LISTEN,
+        say: "I'm a taxi driver. This week I'm working from six in the evening until two in the morning, because my colleague is on holiday.",
+        prompt: "Why is the taxi driver working in the evening this week?",
+        options: ["His colleague is on holiday.", "He prefers working at night.", "He always works in the evening."], answer: 0,
+        hint: { en: "Listen for because…", ru: "Слушайте because…", uz: "because… ga quloq soling." },
+        why: { en: "This week is temporary: his colleague is on holiday.", ru: "This week — временно: его коллега в отпуске.", uz: "This week — vaqtinchalik: hamkasbi ta’tilda." },
+      },
+      {
+        id: "b1-work-listen-q3", kind: "fill",
+        instr: { en: "Complete the sentence with one word.", ru: "Дополните предложение одним словом.", uz: "Gapni bitta so‘z bilan to‘ldiring." },
+        prompt: "I usually have a ten-minute ___ at eleven to drink some tea.",
+        answer: ["break"],
+        tr: { ru: "Обычно в одиннадцать у меня десятиминутный перерыв, чтобы выпить чаю.", uz: "Odatda soat o‘n birda choy ichish uchun o‘n daqiqalik tanaffus qilaman." },
+        hint: { en: "A short rest from work.", ru: "Короткий отдых от работы.", uz: "Ishdan qisqa dam olish." },
+        why: { en: "have a break = stop working for a short time.", ru: "have a break — ненадолго прервать работу.", uz: "have a break — qisqa vaqt ishni to‘xtatmoq." },
+      },
+      {
+        id: "b1-work-listen-q4", kind: "dict", instr: DICT,
+        say: "My hours are flexible.",
+        answer: ["My hours are flexible."],
+        hint: { en: "Four words.", ru: "Четыре слова.", uz: "To‘rt so‘z." },
+        why: { en: "flexible hours = you can choose when to start and finish.", ru: "flexible hours — можно выбирать, когда начинать и заканчивать.", uz: "flexible hours — qachon boshlash va tugatishni tanlash mumkin." },
+      },
+      {
+        id: "b1-work-listen-q5", kind: "mc", instr: CHOOSE,
+        prompt: "Which job description fits Nodira?",
+        options: ["She is a nurse who is working night shifts this month.", "She is a developer who works from home.", "She is a teacher who works at weekends."], answer: 0,
+        hint: { en: "Think about the first recording.", ru: "Вспомните первую запись.", uz: "Birinchi yozuvni eslang." },
+        why: { en: "Nodira is a nurse in a children's ward, and this month she is working nights.", ru: "Нодира — медсестра в детском отделении, в этом месяце она работает по ночам.", uz: "Nodira — bolalar bo‘limida hamshira, bu oy u tunda ishlayapti." },
+      },
+    ],
+  },
+  {
+    id: "b1-indirect", level: "b1", unit: "b1-u11", title: "Indirect questions",
+    mins: 20, skills: ["grammar", "speaking", "listening"],
+    goal: {
+      en: "You will be able to ask polite indirect questions (Could you tell me where…? Do you know if…? I wonder whether…) with the correct statement word order and no do / does / did, in interviews, offices, shops and with people you don't know.",
+      ru: "Вы научитесь задавать вежливые косвенные вопросы (Could you tell me where…? Do you know if…? I wonder whether…) с прямым порядком слов и без do / does / did — на собеседованиях, в офисах, магазинах и в разговоре с незнакомыми людьми.",
+      uz: "Siz xushmuomala bilvosita savollar berishni o‘rganasiz (Could you tell me where…? Do you know if…? I wonder whether…): darak gap tartibida va do / does / did siz — suhbatlarda, idoralarda, do‘konlarda va notanish odamlar bilan.",
+    },
+    blocks: [
+      {
+        t: "explain",
+        head: { en: "Wh-questions: statement word order", ru: "Вопросы с вопросительным словом: прямой порядок слов", uz: "So‘roq so‘zli savollar: darak gap tartibi" },
+        body: {
+          en: "An indirect question starts with a polite phrase like Could you tell me…? or Do you know…? After the question word, the word order is like a normal statement: subject + verb. We do NOT use do, does or did, so the main verb takes its own ending (-s, -ed or an irregular past form). With be and modals, the verb moves after the subject: where is the office → where the office is.",
+          ru: "Косвенный вопрос начинается с вежливой фразы, например Could you tell me…? или Do you know…? После вопросительного слова порядок слов как в обычном утвердительном предложении: подлежащее + глагол. Do, does и did НЕ используются, поэтому смысловой глагол сам получает окончание (-s, -ed или неправильную форму прошедшего времени). С be и модальными глаголами глагол переходит после подлежащего: where is the office → where the office is.",
+          uz: "Bilvosita savol Could you tell me…? yoki Do you know…? kabi xushmuomala ibora bilan boshlanadi. So‘roq so‘zdan keyin so‘z tartibi oddiy darak gapdagidek bo‘ladi: ega + fe’l. do, does va did ishlatilMAYDI, shuning uchun asosiy fe’l qo‘shimchani o‘zi oladi (-s, -ed yoki noto‘g‘ri fe’lning o‘tgan zamon shakli). be va modal fe’llarda fe’l egadan keyinga o‘tadi: where is the office → where the office is.",
+        },
+        rules: [
+          { en: "Where is the office? → Could you tell me where the office is?", ru: "Where is the office? → Could you tell me where the office is?", uz: "Where is the office? → Could you tell me where the office is?" },
+          { en: "What time does the interview start? → Do you know what time the interview starts? (does disappears, start → starts)", ru: "What time does the interview start? → Do you know what time the interview starts? (does исчезает, start → starts)", uz: "What time does the interview start? → Do you know what time the interview starts? (does tushib qoladi, start → starts)" },
+          { en: "When did she call? → Could you tell me when she called? (did disappears, call → called)", ru: "When did she call? → Could you tell me when she called? (did исчезает, call → called)", uz: "When did she call? → Could you tell me when she called? (did tushib qoladi, call → called)" },
+          { en: "Where can I park? → Do you know where I can park?", ru: "Where can I park? → Do you know where I can park?", uz: "Where can I park? → Do you know where I can park?" },
+        ],
+        pattern: "Could you tell me / Do you know + wh-word + subject + verb",
+      },
+      {
+        t: "explain",
+        head: { en: "Yes / no questions: if or whether", ru: "Общие вопросы (да / нет): if или whether", uz: "Ha / yo‘q savollari: if yoki whether" },
+        body: {
+          en: "When the direct question has no question word (a yes / no question), use if or whether. They mean the same; whether is a little more formal. Then use statement word order again, without do / does / did. Don't use that here: that is for statements (I know that…), not questions.",
+          ru: "Если в прямом вопросе нет вопросительного слова (вопрос «да / нет»), используйте if или whether. Они значат одно и то же; whether чуть официальнее. Дальше снова прямой порядок слов без do / does / did. Не используйте здесь that: that нужен для утверждений (I know that…), а не для вопросов.",
+          uz: "To‘g‘ri savolda so‘roq so‘z bo‘lmasa (ha / yo‘q savoli), if yoki whether ishlating. Ularning ma’nosi bir xil; whether biroz rasmiyroq. Keyin yana darak gap tartibi, do / does / did siz. Bu yerda that ishlatmang: that savollar uchun emas, darak gaplar uchun (I know that…).",
+        },
+        rules: [
+          { en: "Is the job full-time? → Do you know if the job is full-time?", ru: "Is the job full-time? → Do you know if the job is full-time?", uz: "Is the job full-time? → Do you know if the job is full-time?" },
+          { en: "Does the company offer training? → Could you tell me whether the company offers training?", ru: "Does the company offer training? → Could you tell me whether the company offers training?", uz: "Does the company offer training? → Could you tell me whether the company offers training?" },
+          { en: "Did she get the job? → I wonder if she got the job.", ru: "Did she get the job? → I wonder if she got the job.", uz: "Did she get the job? → I wonder if she got the job." },
+        ],
+        pattern: "Do you know / I wonder + if / whether + subject + verb",
+      },
+      {
+        t: "explain",
+        head: { en: "Punctuation and when to use them", ru: "Пунктуация и когда их использовать", uz: "Tinish belgilari va qachon ishlatish kerak" },
+        body: {
+          en: "Look at the beginning of the sentence. If it is a question (Could you tell me…? Do you know…? Would you mind telling me…?), finish with a question mark. If it is a statement (I wonder…, I'd like to know…, I was wondering if…), finish with a full stop. Indirect questions sound polite and careful, so use them with people you don't know, in interviews, at reception, in shops and in formal emails. With friends and family, direct questions are fine: too many indirect questions can sound strange.",
+          ru: "Посмотрите на начало предложения. Если это вопрос (Could you tell me…? Do you know…? Would you mind telling me…?), ставьте вопросительный знак. Если это утверждение (I wonder…, I'd like to know…, I was wondering if…), ставьте точку. Косвенные вопросы звучат вежливо и деликатно, поэтому их используют с незнакомыми людьми, на собеседованиях, на ресепшене, в магазинах и в официальных письмах. С друзьями и семьёй прямые вопросы — нормально: слишком много косвенных вопросов звучит странно.",
+          uz: "Gapning boshiga qarang. Agar u savol bo‘lsa (Could you tell me…? Do you know…? Would you mind telling me…?), so‘roq belgisi qo‘ying. Agar darak gap bo‘lsa (I wonder…, I'd like to know…, I was wondering if…), nuqta qo‘ying. Bilvosita savollar xushmuomala va nozik eshitiladi, shuning uchun ularni notanish odamlar bilan, suhbatlarda, qabulxonada, do‘konlarda va rasmiy xatlarda ishlating. Do‘stlar va oila bilan to‘g‘ri savollar bemalol: juda ko‘p bilvosita savol g‘alati eshitilishi mumkin.",
+        },
+        rules: [
+          { en: "Question starter → ?: Do you know where the lift is?", ru: "Начало-вопрос → ?: Do you know where the lift is?", uz: "Savol boshlanma → ?: Do you know where the lift is?" },
+          { en: "Statement starter → .: I wonder where the lift is.", ru: "Начало-утверждение → .: I wonder where the lift is.", uz: "Darak boshlanma → .: I wonder where the lift is." },
+          { en: "When who / what is the subject, the order doesn't change: Who is responsible for interns? → Do you know who is responsible for interns?", ru: "Если who / what — подлежащее, порядок не меняется: Who is responsible for interns? → Do you know who is responsible for interns?", uz: "who / what ega bo‘lsa, tartib o‘zgarmaydi: Who is responsible for interns? → Do you know who is responsible for interns?" },
+        ],
+      },
+      {
+        t: "examples",
+        items: [
+          { en: "Could you tell me where the meeting room is?", tr: { ru: "Не подскажете, где переговорная?", uz: "Majlislar xonasi qayerdaligini aytib bera olasizmi?" }, hl: "where the meeting room is", note: { en: "Not where is the meeting room: the verb goes to the end.", ru: "Не where is the meeting room: глагол уходит в конец.", uz: "where is the meeting room emas: fe’l oxiriga o‘tadi." } },
+          { en: "Do you know what time the interview starts?", tr: { ru: "Вы не знаете, во сколько начинается собеседование?", uz: "Suhbat soat nechada boshlanishini bilasizmi?" }, hl: "what time the interview starts", note: { en: "No does, and start takes -s.", ru: "Без does, а start получает -s.", uz: "does yo‘q, start esa -s oladi." } },
+          { en: "Could you tell me when you sent the email?", tr: { ru: "Не могли бы вы сказать, когда отправили письмо?", uz: "Xatni qachon yuborganingizni ayta olasizmi?" }, hl: "when you sent" },
+          { en: "Do you know where I can park my car?", tr: { ru: "Вы не знаете, где я могу припарковать машину?", uz: "Mashinamni qayerga qo‘yishim mumkinligini bilasizmi?" }, hl: "where I can park" },
+          { en: "Do you know if the job is full-time?", tr: { ru: "Вы не знаете, это работа на полный день?", uz: "Bu ish to‘liq stavkali ekanini bilasizmi?" }, hl: "if the job is full-time" },
+          { en: "Could you tell me whether the company offers training?", tr: { ru: "Не могли бы вы сказать, проводит ли компания обучение?", uz: "Kompaniya o‘qitish taklif qiladimi yoki yo‘qligini ayta olasizmi?" }, hl: "whether the company offers training" },
+          { en: "I wonder whether she got the job.", tr: { ru: "Интересно, получила ли она эту работу.", uz: "Qiziq, u ishga kirdimikan." }, hl: "I wonder whether", note: { en: "I wonder… is a statement, so it ends with a full stop.", ru: "I wonder… — утверждение, поэтому в конце точка.", uz: "I wonder… — darak gap, shuning uchun oxirida nuqta." } },
+          { en: "I'd like to know how many people work in your team.", tr: { ru: "Я хотел бы узнать, сколько человек работает в вашей команде.", uz: "Jamoangizda necha kishi ishlashini bilmoqchi edim." }, hl: "how many people work" },
+          { en: "I was wondering if I could leave a little early today.", tr: { ru: "Я хотел спросить, нельзя ли мне сегодня уйти немного пораньше.", uz: "Bugun biroz ertaroq keta olamanmi deb so‘ramoqchi edim." }, hl: "I was wondering if", note: { en: "Very polite: good for asking your boss for something.", ru: "Очень вежливо: подходит, чтобы попросить о чём-то начальника.", uz: "Juda xushmuomala: rahbardan biror narsa so‘rash uchun mos." } },
+          { en: "Would you mind telling me how much the course costs?", tr: { ru: "Не скажете, сколько стоит курс?", uz: "Kurs qancha turishini aytib yubormaysizmi?" }, hl: "how much the course costs" },
+          { en: "Do you know who is responsible for the interns?", tr: { ru: "Вы не знаете, кто отвечает за стажёров?", uz: "Amaliyotchilar uchun kim mas’ulligini bilasizmi?" }, hl: "who is responsible" },
+        ],
+      },
+      {
+        t: "vocab",
+        words: [
+          { w: "Could you tell me…?", ipa: "/kʊd ju ˈtel miː/", pos: "phrase", def: { en: "a polite way to start a question, especially to a stranger", ru: "вежливый способ начать вопрос, особенно к незнакомому человеку", uz: "savolni, ayniqsa notanish odamga, xushmuomala boshlash usuli" }, tr: { ru: "Не подскажете…?", uz: "Ayta olasizmi…?" }, ex: "Could you tell me where the station is?", exTr: { ru: "Не подскажете, где вокзал?", uz: "Vokzal qayerdaligini ayta olasizmi?" } },
+          { w: "Do you know…?", ipa: "/də ju ˈnəʊ/", pos: "phrase", def: { en: "a polite way to ask for information", ru: "вежливый способ попросить информацию", uz: "ma’lumot so‘rashning xushmuomala usuli" }, tr: { ru: "Вы не знаете…?", uz: "Bilasizmi…?" }, ex: "Do you know if the museum is open on Mondays?", exTr: { ru: "Вы не знаете, музей открыт по понедельникам?", uz: "Muzey dushanba kunlari ochiqligini bilasizmi?" } },
+          { w: "wonder", ipa: "/ˈwʌn.də/", pos: "verb", def: { en: "to think about something and want to know the answer", ru: "думать о чём-то и хотеть узнать ответ; интересоваться", uz: "biror narsa haqida o‘ylab, javobini bilishni xohlamoq" }, tr: { ru: "интересоваться, задаваться вопросом", uz: "qiziqmoq" }, ex: "I wonder why he resigned.", exTr: { ru: "Интересно, почему он уволился.", uz: "Qiziq, u nega ishdan bo‘shadi ekan." } },
+          { w: "I was wondering if…", ipa: "/aɪ wəz ˈwʌn.dər.ɪŋ ɪf/", pos: "phrase", def: { en: "a very polite way to ask for something or ask a question", ru: "очень вежливый способ о чём-то попросить или спросить", uz: "biror narsa so‘rash yoki savol berishning juda xushmuomala usuli" }, tr: { ru: "Я хотел бы узнать, не…", uz: "… mumkinmikan deb so‘ramoqchi edim" }, ex: "I was wondering if you could help me with my CV.", exTr: { ru: "Я хотел спросить, не могли бы вы помочь мне с резюме.", uz: "Rezyumem bo‘yicha yordam bera olarmikansiz deb so‘ramoqchi edim." } },
+          { w: "whether", ipa: "/ˈweð.ə/", pos: "conjunction", def: { en: "if (used for yes / no questions; a little more formal than if)", ru: "ли (для вопросов «да / нет»; чуть официальнее, чем if)", uz: "-mi (ha / yo‘q savollari uchun; if dan biroz rasmiyroq)" }, tr: { ru: "ли", uz: "-mi, yoki yo‘qmi" }, ex: "I'm not sure whether the office is open today.", exTr: { ru: "Я не уверен, открыт ли сегодня офис.", uz: "Bugun ofis ochiqmi yoki yo‘qmi, aniq bilmayman." } },
+          { w: "if", ipa: "/ɪf/", pos: "conjunction", def: { en: "used in indirect yes / no questions (= whether)", ru: "используется в косвенных вопросах «да / нет» (= whether); «ли»", uz: "bilvosita ha / yo‘q savollarida ishlatiladi (= whether); «-mi»" }, tr: { ru: "ли", uz: "-mi" }, ex: "Do you know if Timur is at work today?", exTr: { ru: "Ты не знаешь, Тимур сегодня на работе?", uz: "Temur bugun ishdami, bilasanmi?" } },
+          { w: "I'd like to know…", ipa: "/aɪd ˈlaɪk tə ˈnəʊ/", pos: "phrase", def: { en: "a polite, formal way to ask for information, often in emails", ru: "вежливый официальный способ запросить информацию, часто в письмах", uz: "ma’lumot so‘rashning xushmuomala, rasmiy usuli, ko‘pincha xatlarda" }, tr: { ru: "Я хотел бы узнать…", uz: "Bilmoqchi edim…" }, ex: "I'd like to know when the course starts.", exTr: { ru: "Я хотел бы узнать, когда начинается курс.", uz: "Kurs qachon boshlanishini bilmoqchi edim." } },
+          { w: "Would you mind telling me…?", ipa: "/wʊd ju ˈmaɪnd ˈtel.ɪŋ miː/", pos: "phrase", def: { en: "a very polite way to ask a question, often about something personal", ru: "очень вежливый способ задать вопрос, часто о чём-то личном", uz: "savol berishning juda xushmuomala usuli, ko‘pincha shaxsiy narsa haqida" }, tr: { ru: "Не могли бы вы сказать…?", uz: "Aytib yubormaysizmi…?" }, ex: "Would you mind telling me why you left your last job?", exTr: { ru: "Не могли бы вы сказать, почему ушли с прошлой работы?", uz: "Oldingi ishingizdan nega ketganingizni aytib yubormaysizmi?" } },
+          { w: "reception", ipa: "/rɪˈsep.ʃən/", pos: "noun", def: { en: "the place near the entrance of a hotel or office where visitors go first", ru: "место у входа в отель или офис, куда сначала подходят посетители; ресепшен", uz: "mehmonxona yoki ofis kirishidagi, tashrif buyuruvchilar avval boradigan joy; qabulxona" }, tr: { ru: "ресепшен, стойка регистрации", uz: "qabulxona" }, ex: "Please wait at reception.", exTr: { ru: "Пожалуйста, подождите на ресепшене.", uz: "Iltimos, qabulxonada kuting." } },
+          { w: "opening hours", ipa: "/ˈəʊ.pən.ɪŋ ˌaʊəz/", pos: "noun", def: { en: "the times when a shop, office or bank is open", ru: "время, когда магазин, офис или банк открыт; часы работы", uz: "do‘kon, ofis yoki bank ochiq bo‘ladigan vaqt; ish vaqti" }, tr: { ru: "часы работы", uz: "ish vaqti" }, ex: "Could you tell me what your opening hours are?", exTr: { ru: "Не подскажете, какие у вас часы работы?", uz: "Ish vaqtingiz qanday ekanini ayta olasizmi?" } },
+          { w: "salary", ipa: "/ˈsæl.ər.i/", pos: "noun", def: { en: "the money you get for your job, usually every month", ru: "деньги, которые вы получаете за работу, обычно каждый месяц; зарплата", uz: "ishingiz uchun, odatda har oy oladigan pul; maosh" }, tr: { ru: "зарплата", uz: "maosh" }, ex: "I'd like to know what the starting salary is.", exTr: { ru: "Я хотел бы узнать, какая начальная зарплата.", uz: "Boshlang‘ich maosh qancha ekanini bilmoqchi edim." } },
+        ],
+      },
+      {
+        t: "dialog",
+        lines: [
+          { who: "Madina", voice: "f", text: "Good morning. I have an interview at ten with Ms Saidova. Could you tell me where her office is?", tr: { ru: "Доброе утро. У меня собеседование в десять с госпожой Саидовой. Не подскажете, где её кабинет?", uz: "Xayrli tong. Soat o‘nda Saidova xonim bilan suhbatim bor. Uning xonasi qayerdaligini ayta olasizmi?" } },
+          { who: "Receptionist", voice: "m2", text: "Of course. It's on the third floor, room 305.", tr: { ru: "Конечно. На третьем этаже, кабинет 305.", uz: "Albatta. Uchinchi qavatda, 305-xona." } },
+          { who: "Madina", voice: "f", text: "Thank you. Do you know if there's a lift?", tr: { ru: "Спасибо. Вы не знаете, здесь есть лифт?", uz: "Rahmat. Bu yerda lift bormi, bilasizmi?" } },
+          { who: "Receptionist", voice: "m2", text: "Yes, it's just behind you, on the left.", tr: { ru: "Да, он прямо за вами, слева.", uz: "Ha, aynan orqangizda, chap tomonda." } },
+          { who: "Madina", voice: "f", text: "Great. I was wondering if I could leave my coat somewhere.", tr: { ru: "Отлично. Я хотела спросить, можно ли где-нибудь оставить пальто.", uz: "Zo‘r. Paltomni biror joyga qoldirsam bo‘ladimi deb so‘ramoqchi edim." } },
+          { who: "Receptionist", voice: "m2", text: "You can leave it here at reception.", tr: { ru: "Можете оставить его здесь, на ресепшене.", uz: "Shu yerda, qabulxonada qoldirishingiz mumkin." } },
+          { who: "Madina", voice: "f", text: "Thanks. Sorry, one more question. Do you know how long the interview usually takes?", tr: { ru: "Спасибо. Извините, ещё один вопрос. Вы не знаете, сколько обычно длится собеседование?", uz: "Rahmat. Kechirasiz, yana bitta savol. Suhbat odatda qancha davom etishini bilasizmi?" } },
+          { who: "Receptionist", voice: "m2", text: "I'm not sure, but I think it's about forty-five minutes.", tr: { ru: "Точно не знаю, но думаю, около сорока пяти минут.", uz: "Aniq bilmayman, lekin menimcha, qirq besh daqiqacha." } },
+          { who: "Madina", voice: "f", text: "And could you tell me what the Wi-Fi password is? I'd like to check my presentation.", tr: { ru: "А не подскажете, какой пароль от Wi-Fi? Я хотела бы проверить свою презентацию.", uz: "Wi-Fi paroli qanday ekanini ham ayta olasizmi? Taqdimotimni tekshirib olmoqchi edim." } },
+          { who: "Receptionist", voice: "m2", text: "It's on the card on the table. Good luck with your interview!", tr: { ru: "Он на карточке на столе. Удачи на собеседовании!", uz: "U stol ustidagi kartochkada. Suhbatingizga omad!" } },
+          { who: "Madina", voice: "f", text: "Thank you so much. You've been very helpful.", tr: { ru: "Большое спасибо. Вы мне очень помогли.", uz: "Katta rahmat. Menga juda yordam berdingiz." } },
+        ],
+      },
+      {
+        t: "mistakes",
+        items: [
+          {
+            wrong: "Could you tell me where is the office?", right: "Could you tell me where the office is?",
+            why: { en: "After the question word, use statement order: subject + verb. The most common mistake with indirect questions.", ru: "После вопросительного слова — прямой порядок: подлежащее + глагол. Самая частая ошибка в косвенных вопросах.", uz: "So‘roq so‘zdan keyin darak gap tartibi: ega + fe’l. Bilvosita savollardagi eng ko‘p uchraydigan xato." },
+          },
+          {
+            wrong: "Do you know what time does the interview start?", right: "Do you know what time the interview starts?",
+            why: { en: "No does in an indirect question. The main verb takes -s instead.", ru: "В косвенном вопросе нет does. Вместо этого смысловой глагол получает -s.", uz: "Bilvosita savolda does bo‘lmaydi. Uning o‘rniga asosiy fe’l -s oladi." },
+          },
+          {
+            wrong: "Could you tell me when did you send the email?", right: "Could you tell me when you sent the email?",
+            why: { en: "No did: the main verb goes into the past (sent).", ru: "Без did: смысловой глагол ставится в прошедшее время (sent).", uz: "did siz: asosiy fe’l o‘tgan zamonga o‘tadi (sent)." },
+          },
+          {
+            wrong: "Can you tell me does the job include training?", right: "Can you tell me if the job includes training?",
+            why: { en: "Yes / no questions need if or whether, then statement order.", ru: "Для вопросов «да / нет» нужны if или whether, затем прямой порядок слов.", uz: "Ha / yo‘q savollari uchun if yoki whether, keyin darak gap tartibi kerak." },
+          },
+          {
+            wrong: "I wonder whether she got the job?", right: "I wonder whether she got the job.",
+            why: { en: "I wonder… is a statement, so it ends with a full stop, not a question mark.", ru: "I wonder… — утверждение, поэтому в конце точка, а не вопросительный знак.", uz: "I wonder… — darak gap, shuning uchun oxirida so‘roq belgisi emas, nuqta qo‘yiladi." },
+          },
+          {
+            wrong: "Do you know where can I park?", right: "Do you know where I can park?",
+            why: { en: "Modal verbs also go after the subject: where I can park.", ru: "Модальные глаголы тоже ставятся после подлежащего: where I can park.", uz: "Modal fe’llar ham egadan keyin keladi: where I can park." },
+          },
+        ],
+      },
+      {
+        t: "ex", ex: {
+          id: "b1-indirect-e1", kind: "mc", instr: CHOOSE,
+          prompt: "Excuse me, could you tell me where ___?",
+          options: ["the station is", "is the station", "does the station is"], answer: 0,
+          wrong: { 1: { en: "That is the order of a direct question. After Could you tell me, use subject + verb.", ru: "Это порядок прямого вопроса. После Could you tell me — подлежащее + глагол.", uz: "Bu to‘g‘ri savol tartibi. Could you tell me dan keyin ega + fe’l." } },
+          hint: { en: "subject + verb", ru: "подлежащее + глагол", uz: "ega + fe’l" },
+          why: { en: "Where is the station? → Could you tell me where the station is?", ru: "Where is the station? → Could you tell me where the station is?", uz: "Where is the station? → Could you tell me where the station is?" },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "b1-indirect-e2", kind: "mc", instr: CHOOSE,
+          prompt: "Do you know what time ___ on Saturdays?",
+          options: ["the bank opens", "does the bank open", "the bank open"], answer: 0,
+          wrong: {
+            1: { en: "No does in an indirect question.", ru: "В косвенном вопросе нет does.", uz: "Bilvosita savolda does bo‘lmaydi." },
+            2: { en: "Without does, the verb needs -s: the bank opens.", ru: "Без does глаголу нужно -s: the bank opens.", uz: "does siz fe’lga -s kerak: the bank opens." },
+          },
+          hint: { en: "No does, so the verb takes -s.", ru: "Без does — глагол с -s.", uz: "does yo‘q — fe’l -s oladi." },
+          why: { en: "What time does the bank open? → Do you know what time the bank opens?", ru: "What time does the bank open? → Do you know what time the bank opens?", uz: "What time does the bank open? → Do you know what time the bank opens?" },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "b1-indirect-e3", kind: "mc", instr: CHOOSE,
+          prompt: "I'd like to know ___ the job is full-time.",
+          options: ["if", "that", "what", "does"], answer: 0,
+          wrong: { 1: { en: "that is for statements (I know that…), not questions.", ru: "that — для утверждений (I know that…), а не для вопросов.", uz: "that — savollar uchun emas, darak gaplar uchun (I know that…)." } },
+          hint: { en: "A yes / no question: Is the job full-time?", ru: "Вопрос «да / нет»: Is the job full-time?", uz: "Ha / yo‘q savoli: Is the job full-time?" },
+          why: { en: "Yes / no questions use if or whether: I'd like to know if the job is full-time.", ru: "В вопросах «да / нет» используют if или whether: I'd like to know if the job is full-time.", uz: "Ha / yo‘q savollarida if yoki whether ishlatiladi: I'd like to know if the job is full-time." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "b1-indirect-e4", kind: "mc", instr: CHOOSE,
+          prompt: "Could you tell me when ___ the application?",
+          options: ["you sent", "did you send", "you did send", "you send did"], answer: 0,
+          hint: { en: "No did: put the verb in the past.", ru: "Без did: глагол в прошедшем времени.", uz: "did siz: fe’l o‘tgan zamonda." },
+          why: { en: "When did you send it? → Could you tell me when you sent it?", ru: "When did you send it? → Could you tell me when you sent it?", uz: "When did you send it? → Could you tell me when you sent it?" },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "b1-indirect-e5", kind: "fill",
+          instr: { en: "Make the question indirect. Write the missing word.", ru: "Сделайте вопрос косвенным. Впишите пропущенное слово.", uz: "Savolni bilvosita qiling. Tushib qolgan so‘zni yozing." },
+          prompt: "Where is the meeting room? → Could you tell me where the meeting room ___?",
+          answer: ["is"],
+          tr: { ru: "Не подскажете, где переговорная?", uz: "Majlislar xonasi qayerdaligini ayta olasizmi?" },
+          hint: { en: "The verb moves to the end.", ru: "Глагол уходит в конец.", uz: "Fe’l oxiriga o‘tadi." },
+          why: { en: "where the meeting room is: subject + verb.", ru: "where the meeting room is — подлежащее + глагол.", uz: "where the meeting room is — ega + fe’l." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "b1-indirect-e6", kind: "fill",
+          instr: { en: "Make the question indirect. Write the missing word.", ru: "Сделайте вопрос косвенным. Впишите пропущенное слово.", uz: "Savolni bilvosita qiling. Tushib qolgan so‘zni yozing." },
+          prompt: "Does the company offer training? → Do you know ___ the company offers training?",
+          answer: ["if", "whether"],
+          tr: { ru: "Вы не знаете, проводит ли компания обучение?", uz: "Kompaniya o‘qitish taklif qiladimi, bilasizmi?" },
+          hint: { en: "A yes / no question.", ru: "Вопрос «да / нет».", uz: "Ha / yo‘q savoli." },
+          why: { en: "if or whether: both are correct.", ru: "if или whether — оба верны.", uz: "if yoki whether — ikkalasi ham to‘g‘ri." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "b1-indirect-e7", kind: "fill", instr: FILL_VERB,
+          prompt: "What time does the shop close? → Do you know what time the shop ___ (close)?",
+          answer: ["closes"],
+          tr: { ru: "Вы не знаете, во сколько закрывается магазин?", uz: "Do‘kon soat nechada yopilishini bilasizmi?" },
+          hint: { en: "does disappears → the verb needs -s.", ru: "does исчезает → глаголу нужно -s.", uz: "does tushib qoladi → fe’lga -s kerak." },
+          why: { en: "the shop closes (third person singular).", ru: "the shop closes (третье лицо, единственное число).", uz: "the shop closes (uchinchi shaxs, birlik)." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "b1-indirect-e8", kind: "fill", instr: FILL_VERB,
+          prompt: "When did the interview finish? → Could you tell me when the interview ___ (finish)?",
+          answer: ["finished"],
+          tr: { ru: "Не могли бы вы сказать, когда закончилось собеседование?", uz: "Suhbat qachon tugaganini ayta olasizmi?" },
+          hint: { en: "did disappears → the verb goes into the past.", ru: "did исчезает → глагол в прошедшем времени.", uz: "did tushib qoladi → fe’l o‘tgan zamonda." },
+          why: { en: "when the interview finished.", ru: "when the interview finished.", uz: "when the interview finished." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "b1-indirect-e9", kind: "fill",
+          instr: { en: "Make the question indirect. Write the missing word.", ru: "Сделайте вопрос косвенным. Впишите пропущенное слово.", uz: "Savolni bilvosita qiling. Tushib qolgan so‘zni yozing." },
+          prompt: "Can I pay by card? → Do you know if I ___ pay by card?",
+          answer: ["can"],
+          tr: { ru: "Вы не знаете, можно ли расплатиться картой?", uz: "Karta bilan to‘lasa bo‘ladimi, bilasizmi?" },
+          hint: { en: "The modal goes after the subject.", ru: "Модальный глагол стоит после подлежащего.", uz: "Modal fe’l egadan keyin keladi." },
+          why: { en: "if I can pay: subject + modal + verb.", ru: "if I can pay — подлежащее + модальный глагол + глагол.", uz: "if I can pay — ega + modal fe’l + fe’l." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "b1-indirect-e10", kind: "order", instr: ORDER_Q,
+          words: ["Could", "you", "tell", "me", "what", "time", "the", "interview", "starts?"],
+          tr: { ru: "Не подскажете, во сколько начинается собеседование?", uz: "Suhbat soat nechada boshlanishini ayta olasizmi?" },
+          hint: { en: "Could you tell me + what time + subject + verb.", ru: "Could you tell me + what time + подлежащее + глагол.", uz: "Could you tell me + what time + ega + fe’l." },
+          why: { en: "Could you tell me what time the interview starts?", ru: "Could you tell me what time the interview starts?", uz: "Could you tell me what time the interview starts?" },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "b1-indirect-e11", kind: "order", instr: ORDER_Q,
+          words: ["Do", "you", "know", "where", "the", "nearest", "bank", "is?"],
+          tr: { ru: "Вы не знаете, где ближайший банк?", uz: "Eng yaqin bank qayerdaligini bilasizmi?" },
+          hint: { en: "is goes at the end.", ru: "is ставится в конец.", uz: "is oxiriga qo‘yiladi." },
+          why: { en: "Do you know where the nearest bank is?", ru: "Do you know where the nearest bank is?", uz: "Do you know where the nearest bank is?" },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "b1-indirect-e12", kind: "order", instr: ORDER,
+          words: ["I", "wonder", "whether", "she", "got", "the", "job."],
+          extra: ["did"],
+          tr: { ru: "Интересно, получила ли она работу.", uz: "Qiziq, u ishga kirdimikan." },
+          hint: { en: "One word is not needed.", ru: "Одно слово лишнее.", uz: "Bitta so‘z ortiqcha." },
+          why: { en: "No did in an indirect question: I wonder whether she got the job.", ru: "В косвенном вопросе нет did: I wonder whether she got the job.", uz: "Bilvosita savolda did bo‘lmaydi: I wonder whether she got the job." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "b1-indirect-e13", kind: "fix", instr: FIX,
+          sentence: "Do you know what time the bank open?", at: 7, answer: ["opens"],
+          hint: { en: "Without does, what does the verb need?", ru: "Что нужно глаголу без does?", uz: "does siz fe’lga nima kerak?" },
+          why: { en: "the bank opens: the -s comes back when does disappears.", ru: "the bank opens: когда does исчезает, -s возвращается к глаголу.", uz: "the bank opens: does tushib qolganda -s fe’lga qaytadi." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "b1-indirect-e14", kind: "fix", instr: FIX,
+          sentence: "I wonder that he is coming to the meeting.", at: 2, answer: ["if", "whether"],
+          hint: { en: "A yes / no question inside the sentence.", ru: "Внутри предложения вопрос «да / нет».", uz: "Gap ichida ha / yo‘q savoli bor." },
+          why: { en: "I wonder if / whether he is coming. that is for statements.", ru: "I wonder if / whether he is coming. that — для утверждений.", uz: "I wonder if / whether he is coming. that — darak gaplar uchun." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "b1-indirect-e15", kind: "fix", instr: FIX,
+          sentence: "Can you tell me if the job include free lunch?", at: 7, answer: ["includes"],
+          hint: { en: "the job = it → verb + -s.", ru: "the job = it → глагол + -s.", uz: "the job = it → fe’l + -s." },
+          why: { en: "if the job includes free lunch.", ru: "if the job includes free lunch.", uz: "if the job includes free lunch." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "b1-indirect-e16", kind: "multi", instr: CHOOSE_ALL,
+          prompt: "Which sentences are correct?",
+          options: ["Could you tell me where the toilets are?", "Do you know where are the toilets?", "I wonder if the train is late.", "Do you know if does she speak English?", "Could you tell me how much this costs?"],
+          answer: [0, 2, 4],
+          hint: { en: "Check the word order and look for do / does.", ru: "Проверьте порядок слов и найдите do / does.", uz: "So‘z tartibini tekshiring va do / does ni qidiring." },
+          why: { en: "2 should be where the toilets are; 4 should be if she speaks English.", ru: "Во 2 нужно where the toilets are; в 4 — if she speaks English.", uz: "2 da where the toilets are; 4 da if she speaks English bo‘lishi kerak." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "b1-indirect-e17", kind: "match",
+          instr: { en: "Match each direct question with its indirect form.", ru: "Соедините прямой вопрос с его косвенной формой.", uz: "Har bir to‘g‘ri savolni bilvosita shakli bilan moslang." },
+          pairs: [
+            { en: "Where is the lift?", m: { en: "Could you tell me where the lift is?", ru: "Could you tell me where the lift is? (Не подскажете, где лифт?)", uz: "Could you tell me where the lift is? (Lift qayerdaligini ayta olasizmi?)" } },
+            { en: "Is it far?", m: { en: "Do you know if it's far?", ru: "Do you know if it's far? (Вы не знаете, это далеко?)", uz: "Do you know if it's far? (Uzoqmi, bilasizmi?)" } },
+            { en: "What does she do?", m: { en: "Do you know what she does?", ru: "Do you know what she does? (Вы не знаете, кем она работает?)", uz: "Do you know what she does? (U nima ish qilishini bilasizmi?)" } },
+            { en: "When did he leave?", m: { en: "Could you tell me when he left?", ru: "Could you tell me when he left? (Не скажете, когда он ушёл?)", uz: "Could you tell me when he left? (U qachon ketganini ayta olasizmi?)" } },
+            { en: "Can I sit here?", m: { en: "I wonder if I can sit here.", ru: "I wonder if I can sit here. (Интересно, можно ли здесь сесть.)", uz: "I wonder if I can sit here. (Bu yerga o‘tirsam bo‘larmikan.)" } },
+          ],
+          hint: { en: "Look at the verbs: is, does, did, can.", ru: "Смотрите на глаголы: is, does, did, can.", uz: "Fe’llarga qarang: is, does, did, can." },
+          why: { en: "is → the lift is; does do → she does; did leave → he left; yes / no → if.", ru: "is → the lift is; does do → she does; did leave → he left; да / нет → if.", uz: "is → the lift is; does do → she does; did leave → he left; ha / yo‘q → if." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "b1-indirect-e18", kind: "listen", instr: LISTEN,
+          say: "Excuse me, could you tell me where the interview room is? I have an interview at eleven with the manager.",
+          prompt: "What does the speaker want to know?",
+          options: ["Where the interview room is", "What time the interview is", "Who the manager is"], answer: 0,
+          wrong: { 1: { en: "She already knows the time: eleven.", ru: "Время она уже знает: одиннадцать.", uz: "Vaqtni u allaqachon biladi: o‘n bir." } },
+          hint: { en: "Listen to the words after could you tell me.", ru: "Слушайте слова после could you tell me.", uz: "could you tell me dan keyingi so‘zlarga quloq soling." },
+          why: { en: "could you tell me where the interview room is = Where is the interview room?", ru: "could you tell me where the interview room is = Where is the interview room?", uz: "could you tell me where the interview room is = Where is the interview room?" },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "b1-indirect-e19", kind: "mc", instr: CHOOSE,
+          prompt: "Which sentence should end with a full stop, not a question mark?",
+          options: ["I wonder whether the shop is open", "Could you tell me whether the shop is open", "Do you know whether the shop is open"], answer: 0,
+          hint: { en: "Which beginning is a statement, not a question?", ru: "Какое начало — утверждение, а не вопрос?", uz: "Qaysi boshlanma savol emas, darak gap?" },
+          why: { en: "I wonder… is a statement, so it ends with a full stop. The other two start with a question.", ru: "I wonder… — утверждение, поэтому в конце точка. Два других начинаются с вопроса.", uz: "I wonder… — darak gap, shuning uchun nuqta qo‘yiladi. Qolgan ikkitasi savol bilan boshlanadi." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "b1-indirect-e20", kind: "dict", instr: DICT,
+          say: "Do you know if the bank is open today?",
+          answer: ["Do you know if the bank is open today?", "Do you know whether the bank is open today?"],
+          hint: { en: "Do you know if + subject + is…", ru: "Do you know if + подлежащее + is…", uz: "Do you know if + ega + is…" },
+          why: { en: "Is the bank open today? → Do you know if the bank is open today?", ru: "Is the bank open today? → Do you know if the bank is open today?", uz: "Is the bank open today? → Do you know if the bank is open today?" },
+        },
+      },
+      {
+        t: "speak", mode: "shadow",
+        prompt: {
+          en: "Listen and repeat. Use a polite, rising tone on the questions with Could you tell me…? and Do you know…?",
+          ru: "Послушайте и повторите. В вопросах с Could you tell me…? и Do you know…? используйте вежливую восходящую интонацию.",
+          uz: "Tinglang va takrorlang. Could you tell me…? va Do you know…? bilan boshlanadigan savollarda xushmuomala, ko‘tariluvchi ohangdan foydalaning.",
+        },
+        lines: [
+          { voice: "f", text: "Could you tell me where the meeting room is?", tr: { ru: "Не подскажете, где переговорная?", uz: "Majlislar xonasi qayerdaligini ayta olasizmi?" } },
+          { voice: "m", text: "Do you know what time the interview starts?", tr: { ru: "Вы не знаете, во сколько начинается собеседование?", uz: "Suhbat soat nechada boshlanishini bilasizmi?" } },
+          { voice: "f2", text: "I'd like to know if there is any training for new employees.", tr: { ru: "Я хотела бы узнать, есть ли обучение для новых сотрудников.", uz: "Yangi xodimlar uchun o‘qitish bor-yo‘qligini bilmoqchi edim." } },
+          { voice: "m2", text: "I was wondering if I could leave a little early today.", tr: { ru: "Я хотел спросить, нельзя ли мне сегодня уйти немного пораньше.", uz: "Bugun biroz ertaroq keta olamanmi deb so‘ramoqchi edim." } },
+          { voice: "f", text: "Would you mind telling me how much the course costs?", tr: { ru: "Не скажете, сколько стоит курс?", uz: "Kurs qancha turishini aytib yubormaysizmi?" } },
+        ],
+      },
+      {
+        t: "write", min: 100,
+        prompt: {
+          en: "You want to do an internship or a course. Write a polite email (at least 100 words) to the company or school asking for more information. Use at least four indirect questions (Could you tell me…? I'd like to know if… I was wondering whether…). Ask about dates, hours, training, cost or salary, and how to apply.",
+          ru: "Вы хотите пройти стажировку или курс. Напишите вежливое письмо (не меньше 100 слов) в компанию или школу и попросите больше информации. Используйте не меньше четырёх косвенных вопросов (Could you tell me…? I'd like to know if… I was wondering whether…). Спросите о датах, графике, обучении, стоимости или зарплате и о том, как подать заявку.",
+          uz: "Siz amaliyot yoki kursda o‘qimoqchisiz. Kompaniya yoki maktabga qo‘shimcha ma’lumot so‘rab xushmuomala xat yozing (kamida 100 so‘z). Kamida to‘rtta bilvosita savol ishlating (Could you tell me…? I'd like to know if… I was wondering whether…). Sanalar, ish vaqti, o‘qitish, narx yoki maosh va qanday ariza berish haqida so‘rang.",
+        },
+        tips: [
+          { en: "Statement order after the question word or if / whether, and no do / does / did.", ru: "После вопросительного слова или if / whether — прямой порядок слов и без do / does / did.", uz: "So‘roq so‘z yoki if / whether dan keyin darak gap tartibi va do / does / did siz." },
+          { en: "Question mark after Could you tell me…? Full stop after I'd like to know… and I was wondering…", ru: "Вопросительный знак после Could you tell me…? Точка после I'd like to know… и I was wondering…", uz: "Could you tell me…? dan keyin so‘roq belgisi. I'd like to know… va I was wondering… dan keyin nuqta." },
+          { en: "Start with Dear… and finish with I look forward to hearing from you.", ru: "Начните с Dear… и закончите I look forward to hearing from you.", uz: "Dear… bilan boshlang va I look forward to hearing from you bilan tugating." },
+        ],
+        model: "Dear Sir or Madam,\n\nI saw on your website that you offer summer internships in marketing, and I am very interested. I am a second-year economics student in Tashkent, and I would like to ask a few questions.\n\nCould you tell me when the internship starts and how long it lasts? I would also like to know if interns work full-time or part-time. I was wondering whether there is any training at the beginning, because I have not worked in marketing before. Finally, could you tell me if the internship is paid, and what I need to send with my application?\n\nThank you for your help. I look forward to hearing from you.\n\nKind regards,\nDilnoza Karimova",
+        modelTr: {
+          ru: "Уважаемые господа!\n\nЯ увидела на вашем сайте, что вы предлагаете летние стажировки в сфере маркетинга, и меня это очень интересует. Я студентка второго курса экономического факультета в Ташкенте и хотела бы задать несколько вопросов.\n\nНе могли бы вы сказать, когда начинается стажировка и сколько она длится? Я также хотела бы узнать, работают ли стажёры полный или неполный день. Мне хотелось бы узнать, есть ли обучение в начале, потому что я раньше не работала в маркетинге. И наконец, не могли бы вы сказать, оплачивается ли стажировка и что нужно отправить вместе с заявкой?\n\nСпасибо за помощь. Жду вашего ответа.\n\nС уважением,\nДильноза Каримова",
+          uz: "Hurmatli janoblar!\n\nSaytingizda marketing bo‘yicha yozgi amaliyotlar taklif qilishingizni ko‘rdim va bu meni juda qiziqtirdi. Men Toshkentda iqtisodiyot yo‘nalishining ikkinchi kurs talabasiman va bir nechta savol bermoqchi edim.\n\nAmaliyot qachon boshlanishi va qancha davom etishini ayta olasizmi? Amaliyotchilar to‘liq yoki yarim stavkada ishlashini ham bilmoqchi edim. Boshida o‘qitish bormikan deb so‘ramoqchi edim, chunki ilgari marketingda ishlamaganman. Va nihoyat, amaliyot pullikmi va ariza bilan birga nima yuborishim kerakligini ayta olasizmi?\n\nYordamingiz uchun rahmat. Javobingizni kutib qolaman.\n\nHurmat bilan,\nDilnoza Karimova",
+        },
+      },
+    ],
+    quiz: [
+      {
+        id: "b1-indirect-q1", kind: "mc", instr: CHOOSE,
+        prompt: "Do you know where ___?",
+        options: ["Madina lives", "does Madina live", "lives Madina"], answer: 0,
+        hint: { en: "subject + verb, no does.", ru: "подлежащее + глагол, без does.", uz: "ega + fe’l, does siz." },
+        why: { en: "Where does Madina live? → Do you know where Madina lives?", ru: "Where does Madina live? → Do you know where Madina lives?", uz: "Where does Madina live? → Do you know where Madina lives?" },
+      },
+      {
+        id: "b1-indirect-q2", kind: "fill",
+        instr: { en: "Make the question indirect. Write the missing word.", ru: "Сделайте вопрос косвенным. Впишите пропущенное слово.", uz: "Savolni bilvosita qiling. Tushib qolgan so‘zni yozing." },
+        prompt: "Is the internship paid? → I'd like to know ___ the internship is paid.",
+        answer: ["if", "whether"],
+        tr: { ru: "Я хотел бы узнать, оплачивается ли стажировка.", uz: "Amaliyot pullikmi yoki yo‘qligini bilmoqchi edim." },
+        hint: { en: "A yes / no question.", ru: "Вопрос «да / нет».", uz: "Ha / yo‘q savoli." },
+        why: { en: "if or whether + statement order.", ru: "if или whether + прямой порядок слов.", uz: "if yoki whether + darak gap tartibi." },
+      },
+      {
+        id: "b1-indirect-q3", kind: "fix", instr: FIX,
+        sentence: "Could you tell me what time the train leave?", at: 8, answer: ["leaves"],
+        hint: { en: "No does → the verb needs -s.", ru: "Без does → глаголу нужно -s.", uz: "does yo‘q → fe’lga -s kerak." },
+        why: { en: "Could you tell me what time the train leaves?", ru: "Could you tell me what time the train leaves?", uz: "Could you tell me what time the train leaves?" },
+      },
+      {
+        id: "b1-indirect-q4", kind: "order", instr: ORDER_Q,
+        words: ["Could", "you", "tell", "me", "how", "much", "it", "costs?"],
+        extra: ["does"],
+        tr: { ru: "Не подскажете, сколько это стоит?", uz: "Bu qancha turishini ayta olasizmi?" },
+        hint: { en: "One word is not needed.", ru: "Одно слово лишнее.", uz: "Bitta so‘z ortiqcha." },
+        why: { en: "Could you tell me how much it costs? No does.", ru: "Could you tell me how much it costs? Без does.", uz: "Could you tell me how much it costs? does siz." },
+      },
+      {
+        id: "b1-indirect-q5", kind: "listen", instr: LISTEN,
+        say: "I was wondering whether you could send me the application form again. I can't find it in my email.",
+        prompt: "What does the speaker ask for?",
+        options: ["The application form", "The interviewer's name", "A new deadline"], answer: 0,
+        hint: { en: "Listen after I was wondering whether…", ru: "Слушайте после I was wondering whether…", uz: "I was wondering whether… dan keyin quloq soling." },
+        why: { en: "He politely asks them to send the application form again.", ru: "Он вежливо просит прислать форму заявки ещё раз.", uz: "U ariza shaklini yana yuborishlarini xushmuomala so‘rayapti." },
+      },
+    ],
+  },
+];

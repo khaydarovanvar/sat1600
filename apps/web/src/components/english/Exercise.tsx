@@ -26,7 +26,14 @@ export function correctText(ex: EEx): string {
     case "fill": return ex.prompt.replace("___", ex.answer[0]);
     case "dict": return ex.answer[0];
     case "order": return ex.words.join(" ");
-    case "fix": { const w = ex.sentence.split(" "); w[ex.at] = ex.answer[0]; return w.join(" "); }
+    case "fix": {
+      const w = ex.sentence.split(" ");
+      // Keep any punctuation that was attached to the wrong word, so the
+      // corrected sentence still ends with its full stop.
+      const tail = (w[ex.at].match(/[.,!?;:]+$/) ?? [""])[0];
+      w[ex.at] = ex.answer[0] + tail;
+      return w.join(" ");
+    }
     case "match": return ex.pairs.map((p) => p.en).join(", ");
   }
 }
