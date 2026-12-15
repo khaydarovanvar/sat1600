@@ -1552,5 +1552,395 @@ export const LESSONS: ELesson[] = [
       },
     ],
   },
-  /* @@NEXT@@ */
+  {
+    id: "a2-email-write", level: "a2", unit: "a2-u16", title: "Writing: an informal email",
+    mins: 25, skills: ["writing", "reading", "vocabulary"],
+    goal: {
+      en: "You will be able to write an informal email to a friend of 80–100 words: greet them, say why you are writing, give your news, ask questions and close it, joining your ideas with and, but, so, because and also.",
+      ru: "Вы научитесь писать неформальное письмо другу на 80–100 слов: поздороваться, объяснить, зачем пишете, рассказать новости, задать вопросы и попрощаться, соединяя мысли словами and, but, so, because и also.",
+      uz: "Siz do‘stingizga 80–100 so‘zli norasmiy xat yoza olasiz: salomlashish, nima uchun yozayotganingizni aytish, yangiliklaringizni aytib berish, savollar berish va xatni yakunlash, fikrlarni and, but, so, because va also bilan bog‘lash.",
+    },
+    blocks: [
+      {
+        t: "explain",
+        head: { en: "The five parts of an informal email", ru: "Пять частей неформального письма", uz: "Norasmiy xatning beshta qismi" },
+        body: {
+          en: "An informal email to a friend has five parts. 1) Greeting: Hi Sara, / Hello Tom, / Dear Anna, (with a comma). 2) Opening: Thanks for your email. / How are you? / Sorry I didn't write earlier. 3) Reason for writing: I'm writing to tell you… / I'm writing because…. 4) News and questions, in one or two short paragraphs: Guess what? I…. / How's your new job? 5) Closing: Write soon! / Hope to hear from you soon. Then Best wishes, / Love, / See you soon, and your name on a new line.",
+          ru: "Неформальное письмо другу состоит из пяти частей. 1) Приветствие: Hi Sara, / Hello Tom, / Dear Anna, (с запятой). 2) Начало: Thanks for your email. (Спасибо за письмо.) / How are you? / Sorry I didn't write earlier. (Извини, что не написал раньше.) 3) Причина письма: I'm writing to tell you… (Пишу, чтобы рассказать…) / I'm writing because…. 4) Новости и вопросы — один-два коротких абзаца: Guess what? I…. (Представляешь? Я…) / How's your new job? 5) Завершение: Write soon! (Пиши скорее!) / Hope to hear from you soon. Затем Best wishes, / Love, / See you soon, и имя на новой строке.",
+          uz: "Do‘stga yoziladigan norasmiy xat beshta qismdan iborat. 1) Salomlashish: Hi Sara, / Hello Tom, / Dear Anna, (vergul bilan). 2) Kirish: Thanks for your email. (Xating uchun rahmat.) / How are you? / Sorry I didn't write earlier. (Oldinroq yozmaganim uchun uzr.) 3) Yozish sababi: I'm writing to tell you… (Senga … haqida aytish uchun yozyapman) / I'm writing because…. 4) Yangiliklar va savollar — bir-ikki qisqa xatboshida: Guess what? I…. (Bilasanmi? Men…) / How's your new job? 5) Yakun: Write soon! (Tezroq yoz!) / Hope to hear from you soon. Keyin Best wishes, / Love, / See you soon, va yangi qatorda ismingiz.",
+        },
+        rules: [
+          { en: "1 Greeting: Hi + name + comma → Hi Sara,", ru: "1 Приветствие: Hi + имя + запятая → Hi Sara,", uz: "1 Salomlashish: Hi + ism + vergul → Hi Sara," },
+          { en: "2 Opening: Thanks for your email. · How are you? · Sorry I didn't write earlier.", ru: "2 Начало: Thanks for your email. · How are you? · Sorry I didn't write earlier.", uz: "2 Kirish: Thanks for your email. · How are you? · Sorry I didn't write earlier." },
+          { en: "3 Reason: I'm writing to tell you… · I'm writing to ask you… · I'm writing because…", ru: "3 Причина: I'm writing to tell you… · I'm writing to ask you… · I'm writing because…", uz: "3 Sabab: I'm writing to tell you… · I'm writing to ask you… · I'm writing because…" },
+          { en: "4 News + 1–2 questions: Guess what? … · How's your…? · Are you free on…?", ru: "4 Новости + 1–2 вопроса: Guess what? … · How's your…? · Are you free on…?", uz: "4 Yangiliklar + 1–2 savol: Guess what? … · How's your…? · Are you free on…?" },
+          { en: "5 Closing: Write soon! → Best wishes, / Love, → your name.", ru: "5 Завершение: Write soon! → Best wishes, / Love, → ваше имя.", uz: "5 Yakun: Write soon! → Best wishes, / Love, → ismingiz." },
+        ],
+        pattern: "Hi Sara, → Thanks for… → I'm writing to… → news + questions → Write soon! → Best wishes, Timur",
+      },
+      {
+        t: "explain",
+        head: { en: "Joining ideas: and, but, so, because, also", ru: "Соединяем мысли: and, but, so, because, also", uz: "Fikrlarni bog‘lash: and, but, so, because, also" },
+        body: {
+          en: "Short sentences are fine, but a good email joins some of them. And adds: I went to Bukhara and visited my aunt. But shows a contrast: The hotel was nice, but the food was bad. So gives a result: I was busy, so I didn't write. Because gives a reason: I didn't write because I was busy. Put a comma before but and so when they join two sentences. Also goes before the main verb (I also met Tom) but after be (I'm also tired). Don't start a sentence with Because or put because and so in the same sentence.",
+          ru: "Короткие предложения — это нормально, но в хорошем письме некоторые из них соединены. And добавляет: I went to Bukhara and visited my aunt. But — противопоставление: The hotel was nice, but the food was bad. So — результат («поэтому»): I was busy, so I didn't write. Because — причина («потому что»): I didn't write because I was busy. Перед but и so ставьте запятую, когда они соединяют два предложения. Also стоит перед основным глаголом (I also met Tom), но после be (I'm also tired). Не начинайте отдельное предложение с Because и не ставьте because и so в одно предложение (по-русски «так как…, поэтому» можно, по-английски — нет).",
+          uz: "Qisqa gaplar ham yaxshi, lekin yaxshi xatda ularning ba’zilari bog‘lanadi. And qo‘shadi: I went to Bukhara and visited my aunt. But — qarama-qarshilik: The hotel was nice, but the food was bad. So — natija (“shuning uchun”): I was busy, so I didn't write. Because — sabab (“chunki”): I didn't write because I was busy. but va so ikki gapni bog‘laganda, ulardan oldin vergul qo‘ying. Also asosiy fe’ldan oldin (I also met Tom), lekin be dan keyin keladi (I'm also tired). Gapni Because bilan alohida boshlamang va bitta gapda because va so ni birga ishlatmang.",
+        },
+        rules: [
+          { en: "…, but … (contrast) · …, so … (result) · … because … (reason).", ru: "…, but … (противопоставление) · …, so … (результат) · … because … (причина).", uz: "…, but … (qarama-qarshilik) · …, so … (natija) · … because … (sabab)." },
+          { en: "also: before the main verb (I also play chess), after be (She's also a teacher).", ru: "also: перед основным глаголом (I also play chess), после be (She's also a teacher).", uz: "also: asosiy fe’ldan oldin (I also play chess), be dan keyin (She's also a teacher)." },
+          { en: "NOT: Because I was busy, so I didn't write. → choose one linker.", ru: "НЕ: Because I was busy, so I didn't write. → выберите одну связку.", uz: "XATO: Because I was busy, so I didn't write. → bitta bog‘lovchini tanlang." },
+        ],
+        pattern: "reason + so + result · result + because + reason",
+      },
+      {
+        t: "explain",
+        head: { en: "Informal style: what to use and what NOT to use", ru: "Неформальный стиль: что использовать и чего НЕ использовать", uz: "Norasmiy uslub: nima ishlatiladi va nima ishlatilMAYDI" },
+        body: {
+          en: "Write to a friend like you speak to them. Use contractions (I'm, can't, didn't), short questions (How about you?) and the odd exclamation mark (Guess what!). Do NOT use formal phrases from business letters: Dear Sir or Madam, I am writing to inform you, Yours faithfully. Write short paragraphs: one idea in each. Before you send it, check three things: did you answer your friend's questions, did you ask at least one question, and did you close the email?",
+          ru: "Пишите другу так, как вы с ним говорите. Используйте сокращения (I'm, can't, didn't), короткие вопросы (How about you? — А ты?) и иногда восклицательный знак (Guess what!). НЕ используйте официальные фразы из деловых писем: Dear Sir or Madam, I am writing to inform you, Yours faithfully. Пишите короткими абзацами: одна мысль — один абзац. Перед отправкой проверьте три вещи: ответили ли вы на вопросы друга, задали ли хотя бы один вопрос и завершили ли письмо?",
+          uz: "Do‘stingizga u bilan qanday gaplashsangiz, shunday yozing. Qisqartmalardan (I'm, can't, didn't), qisqa savollardan (How about you? — Sen-chi?) va ba’zan undov belgisidan (Guess what!) foydalaning. Rasmiy xatlardagi iboralarni ISHLATMANG: Dear Sir or Madam, I am writing to inform you, Yours faithfully. Qisqa xatboshilar bilan yozing: har birida bitta fikr. Yuborishdan oldin uch narsani tekshiring: do‘stingizning savollariga javob berdingizmi, kamida bitta savol berdingizmi va xatni yakunladingizmi?",
+        },
+        rules: [
+          { en: "Informal ✓: Hi Tom, · Thanks for your email! · I can't wait! · Love, / Best wishes,", ru: "Неформально ✓: Hi Tom, · Thanks for your email! · I can't wait! · Love, / Best wishes,", uz: "Norasmiy ✓: Hi Tom, · Thanks for your email! · I can't wait! · Love, / Best wishes," },
+          { en: "Too formal for a friend ✗: Dear Sir or Madam · I am writing to inform you · Yours faithfully", ru: "Слишком официально для друга ✗: Dear Sir or Madam · I am writing to inform you · Yours faithfully", uz: "Do‘st uchun juda rasmiy ✗: Dear Sir or Madam · I am writing to inform you · Yours faithfully" },
+          { en: "Check: answer their questions · ask a question · close the email.", ru: "Проверьте: ответили на вопросы · задали вопрос · завершили письмо.", uz: "Tekshiring: savollarga javob berdingiz · savol berdingiz · xatni yakunladingiz." },
+        ],
+      },
+      {
+        t: "examples",
+        items: [
+          { en: "Hi Sara, thanks for your email and the lovely photos!", tr: { ru: "Привет, Сара! Спасибо за письмо и чудесные фотографии!", uz: "Salom, Sara! Xating va chiroyli suratlaring uchun rahmat!" }, hl: "thanks for your email" },
+          { en: "Sorry I didn't write earlier, but I was very busy with exams.", tr: { ru: "Извини, что не написал раньше: я был очень занят экзаменами.", uz: "Oldinroq yozmaganim uchun uzr, imtihonlar bilan juda band edim." }, hl: "Sorry I didn't write earlier" },
+          {
+            en: "I'm writing to tell you some great news.", tr: { ru: "Пишу, чтобы рассказать тебе отличную новость.", uz: "Senga ajoyib yangilik aytish uchun yozyapman." }, hl: "I'm writing to tell you",
+            note: { en: "writing TO tell (to + verb shows the purpose), not “for tell”.", ru: "writing TO tell (to + глагол — цель), а не «for tell».", uz: "writing TO tell (to + fe’l — maqsad), “for tell” emas." },
+          },
+          { en: "Guess what? I passed my driving test!", tr: { ru: "Представляешь? Я сдал экзамен по вождению!", uz: "Bilasanmi? Haydovchilik imtihonidan o‘tdim!" }, hl: "Guess what?" },
+          { en: "I was ill last week, so I didn't go to school.", tr: { ru: "На прошлой неделе я болел, поэтому не ходил в школу.", uz: "O‘tgan hafta kasal edim, shuning uchun maktabga bormadim." }, hl: ", so" },
+          { en: "We're moving to Tashkent because my dad has a new job there.", tr: { ru: "Мы переезжаем в Ташкент, потому что у папы там новая работа.", uz: "Toshkentga ko‘chyapmiz, chunki dadam u yerda yangi ishga kirdi." }, hl: "because" },
+          {
+            en: "I also started guitar lessons.", tr: { ru: "А ещё я начал заниматься на гитаре.", uz: "Gitara darslariga ham qatnay boshladim." }, hl: "also",
+            note: { en: "also before the main verb (started).", ru: "also перед основным глаголом (started).", uz: "also asosiy fe’ldan (started) oldin." },
+          },
+          { en: "How's your new school? Do you like your teachers?", tr: { ru: "Как твоя новая школа? Тебе нравятся учителя?", uz: "Yangi maktabing qalay? O‘qituvchilaring yoqyaptimi?" }, hl: "How's your new school?" },
+          { en: "By the way, are you free next Saturday?", tr: { ru: "Кстати, ты свободен в следующую субботу?", uz: "Aytgancha, keyingi shanba bo‘shmisan?" }, hl: "By the way" },
+          { en: "I can't wait to see you!", tr: { ru: "Не могу дождаться встречи с тобой!", uz: "Seni ko‘rishga sabrim chidamayapti!" }, hl: "I can't wait" },
+          { en: "Write soon and tell me all your news. Best wishes, Timur", tr: { ru: "Пиши скорее и расскажи все свои новости. С наилучшими пожеланиями, Тимур", uz: "Tezroq yoz va barcha yangiliklaringni aytib ber. Eng yaxshi tilaklar bilan, Temur" }, hl: "Write soon" },
+        ],
+      },
+      {
+        t: "vocab",
+        words: [
+          { w: "news", ipa: "/njuːz/", pos: "noun", def: { en: "new information about something that happened; it takes a singular verb", ru: "новая информация о том, что произошло; глагол в единственном числе", uz: "sodir bo‘lgan voqea haqida yangi ma’lumot; fe’l birlikda" }, tr: { ru: "новости", uz: "yangilik" }, ex: "I have some good news: I've got a new job!", exTr: { ru: "У меня хорошие новости: у меня новая работа!", uz: "Yaxshi yangiligim bor: yangi ishga kirdim!" } },
+          { w: "reply", ipa: "/rɪˈplaɪ/", pos: "verb", def: { en: "to answer a letter, email or message", ru: "ответить на письмо или сообщение", uz: "xat yoki xabarga javob berish" }, tr: { ru: "ответить", uz: "javob bermoq" }, ex: "Sorry, I forgot to reply to your message.", exTr: { ru: "Извини, я забыл ответить на твоё сообщение.", uz: "Kechir, xabaringga javob berishni unutibman." } },
+          { w: "Guess what?", ipa: "/ˌɡes ˈwɒt/", pos: "phrase", def: { en: "said before surprising news", ru: "говорят перед неожиданной новостью", uz: "kutilmagan yangilikdan oldin aytiladi" }, tr: { ru: "Представляешь?", uz: "Bilasanmi?" }, ex: "Guess what? We won the match!", exTr: { ru: "Представляешь? Мы выиграли матч!", uz: "Bilasanmi? O‘yinda yutdik!" } },
+          { w: "by the way", ipa: "/ˌbaɪ ðə ˈweɪ/", pos: "phrase", def: { en: "used to start a new topic", ru: "используется, чтобы перейти к новой теме", uz: "yangi mavzuni boshlash uchun ishlatiladi" }, tr: { ru: "кстати", uz: "aytgancha" }, ex: "By the way, Aziz says hello.", exTr: { ru: "Кстати, Азиз передаёт привет.", uz: "Aytgancha, Aziz salom aytyapti." } },
+          { w: "can't wait", ipa: "/ˌkɑːnt ˈweɪt/", pos: "phrase", def: { en: "to be very excited about something in the future", ru: "очень ждать чего-то в будущем", uz: "kelajakdagi biror narsani juda intiqlik bilan kutish" }, tr: { ru: "не могу дождаться", uz: "sabrim chidamayapti" }, ex: "I can't wait for the summer holidays!", exTr: { ru: "Не могу дождаться летних каникул!", uz: "Yozgi ta’tilni intiqlik bilan kutyapman!" } },
+          { w: "hope", ipa: "/həʊp/", pos: "verb", def: { en: "to want something to happen", ru: "желать, чтобы что-то произошло", uz: "biror narsa bo‘lishini xohlash" }, tr: { ru: "надеяться", uz: "umid qilmoq" }, ex: "I hope you're well.", exTr: { ru: "Надеюсь, у тебя всё хорошо.", uz: "Umid qilamanki, yaxshisan." } },
+          { w: "invite", ipa: "/ɪnˈvaɪt/", pos: "verb", def: { en: "to ask someone to come to an event", ru: "просить кого-то прийти на мероприятие", uz: "birovni tadbirga kelishga chaqirish" }, tr: { ru: "приглашать", uz: "taklif qilmoq" }, ex: "I want to invite you to my birthday party.", exTr: { ru: "Хочу пригласить тебя на свой день рождения.", uz: "Seni tug‘ilgan kunimga taklif qilmoqchiman." } },
+          { w: "miss", ipa: "/mɪs/", pos: "verb", def: { en: "to feel sad because someone is not with you", ru: "грустить, потому что кого-то нет рядом", uz: "kimdir yoningizda bo‘lmagani uchun qayg‘urish" }, tr: { ru: "скучать", uz: "sog‘inmoq" }, ex: "We all miss you very much.", exTr: { ru: "Мы все очень по тебе скучаем.", uz: "Hammamiz seni juda sog‘indik." } },
+          { w: "plans", ipa: "/plænz/", pos: "noun", def: { en: "things you have decided to do in the future", ru: "то, что вы решили сделать в будущем", uz: "kelajakda qilishga qaror qilgan narsalaringiz" }, tr: { ru: "планы", uz: "rejalar" }, ex: "What are your plans for the summer?", exTr: { ru: "Какие у тебя планы на лето?", uz: "Yozga qanday rejalaring bor?" } },
+          { w: "Write soon!", ipa: "/ˌraɪt ˈsuːn/", pos: "phrase", def: { en: "a friendly way to ask for a reply", ru: "дружеская просьба ответить", uz: "javob so‘rashning do‘stona usuli" }, tr: { ru: "Пиши скорее!", uz: "Tezroq yoz!" }, ex: "That's all for now. Write soon!", exTr: { ru: "Пока всё. Пиши скорее!", uz: "Hozircha shu. Tezroq yoz!" } },
+          { w: "Best wishes,", ipa: "/ˌbest ˈwɪʃ.ɪz/", pos: "phrase", def: { en: "a friendly way to end an email", ru: "дружеская фраза в конце письма", uz: "xatni do‘stona yakunlash iborasi" }, tr: { ru: "С наилучшими пожеланиями,", uz: "Eng yaxshi tilaklar bilan," }, ex: "Best wishes, Dilnoza", exTr: { ru: "С наилучшими пожеланиями, Дильноза", uz: "Eng yaxshi tilaklar bilan, Dilnoza" } },
+          { w: "Love,", ipa: "/lʌv/", pos: "phrase", def: { en: "a warm way to end an email to family or a close friend", ru: "тёплое завершение письма родным или близкому другу", uz: "oila a’zosi yoki yaqin do‘stga xatni iliq yakunlash" }, tr: { ru: "Целую, / С любовью,", uz: "Mehr bilan," }, ex: "Love, Madina", exTr: { ru: "Целую, Мадина", uz: "Mehr bilan, Madina" } },
+        ],
+      },
+      {
+        t: "reading",
+        title: "Model email: Timur writes to Sara",
+        text: "Hi Sara,\n\nThanks for your email and the photos from London. They're great! Sorry I didn't reply earlier, but I was very busy with exams.\n\nI'm writing because I have some big news. Guess what? I passed my English exam, so next summer I'm going to do a language course in Manchester! The course is three weeks long, and I'm going to stay with a family who live near the city centre.\n\nI also have a question. Is Manchester far from London? Maybe we can meet at the weekend. I really want to see the places that you write about in your emails.\n\nHow's your new job? Do you still take the bus to work every day?\n\nWrite soon and tell me all your news!\n\nBest wishes,\nTimur",
+        tr: {
+          ru: "Привет, Сара!\n\nСпасибо за письмо и фотографии из Лондона. Они отличные! Извини, что не ответил раньше: я был очень занят экзаменами.\n\nЯ пишу, потому что у меня большая новость. Представляешь? Я сдал экзамен по английскому, поэтому следующим летом поеду на языковые курсы в Манчестер! Курс длится три недели, и я буду жить в семье, которая живёт недалеко от центра города.\n\nУ меня также есть вопрос. Манчестер далеко от Лондона? Может, встретимся на выходных? Мне очень хочется увидеть места, о которых ты пишешь в своих письмах.\n\nКак твоя новая работа? Ты всё ещё ездишь на работу на автобусе каждый день?\n\nПиши скорее и расскажи все свои новости!\n\nС наилучшими пожеланиями,\nТимур",
+          uz: "Salom, Sara!\n\nXating va Londondan yuborgan suratlaring uchun rahmat. Ular ajoyib! Oldinroq javob bermaganim uchun uzr, imtihonlar bilan juda band edim.\n\nSenga yozyapman, chunki katta yangiligim bor. Bilasanmi? Ingliz tili imtihonidan o‘tdim, shuning uchun kelasi yozda Manchesterga til kursiga boraman! Kurs uch hafta davom etadi va men shahar markazi yaqinida yashaydigan bir oilanikida turaman.\n\nYana bir savolim bor. Manchester Londondan uzoqmi? Balki dam olish kunlari uchrasharmiz. Xatlaringda yozadigan joylarni juda ko‘rgim keladi.\n\nYangi ishing qalay? Hali ham har kuni ishga avtobusda borasanmi?\n\nTezroq yoz va barcha yangiliklaringni aytib ber!\n\nEng yaxshi tilaklar bilan,\nTemur",
+        },
+        note: {
+          en: "Find the five parts: greeting, opening, reason for writing, news and questions, closing. Underline and, but, so, because and also.",
+          ru: "Найдите пять частей: приветствие, начало, причину письма, новости и вопросы, завершение. Подчеркните and, but, so, because и also.",
+          uz: "Beshta qismni toping: salomlashish, kirish, yozish sababi, yangiliklar va savollar, yakun. and, but, so, because va also ning tagiga chizing.",
+        },
+      },
+      {
+        t: "mistakes",
+        items: [
+          {
+            wrong: "Dear Sir, how are you? It's Timur!", right: "Hi Tom, how are you? It's Timur!",
+            why: { en: "Dear Sir is for formal letters to people you don't know. Use Hi + name for a friend.", ru: "Dear Sir — для официальных писем незнакомым людям. Другу пишут Hi + имя.", uz: "Dear Sir — notanish odamlarga rasmiy xatlar uchun. Do‘stga Hi + ism deb yoziladi." },
+          },
+          {
+            wrong: "I'm writing for tell you my news.", right: "I'm writing to tell you my news.",
+            why: { en: "To show the purpose, use to + verb, not for + verb.", ru: "Цель выражается через to + глагол, а не for + глагол (калька с «для того чтобы»).", uz: "Maqsad to + fe’l bilan ifodalanadi, for + fe’l bilan emas." },
+          },
+          {
+            wrong: "I want to say you about my holiday.", right: "I want to tell you about my holiday.",
+            why: { en: "tell + person: tell you, tell me. say doesn't take a person directly (say to you / say hello).", ru: "tell + человек: tell you, tell me. После say человек сразу не ставится (say to you / say hello). «Сказать тебе» = tell you.", uz: "tell + odam: tell you, tell me. say dan keyin odam to‘g‘ridan-to‘g‘ri kelmaydi (say to you / say hello). “Senga aytmoq” = tell you." },
+          },
+          {
+            wrong: "Waiting your answer.", right: "Write soon! / Hope to hear from you soon.",
+            why: { en: "“Waiting your answer” is a direct translation of жду ответа / javobingni kutaman. Use Write soon! or Hope to hear from you soon.", ru: "«Waiting your answer» — дословный перевод «Жду ответа». По-английски: Write soon! или Hope to hear from you soon.", uz: "“Waiting your answer” — “Javobingni kutaman” ning so‘zma-so‘z tarjimasi. Inglizchada: Write soon! yoki Hope to hear from you soon." },
+          },
+          {
+            wrong: "I am also like football.", right: "I also like football.",
+            why: { en: "With a normal verb, use also before the verb and no am. (I'm also busy is correct, because there is no other verb.)", ru: "С обычным глаголом also ставится перед глаголом, а am не нужно. (I'm also busy — верно, там нет другого глагола.)", uz: "Oddiy fe’l bilan also fe’ldan oldin keladi va am kerak emas. (I'm also busy — to‘g‘ri, chunki boshqa fe’l yo‘q.)" },
+          },
+          {
+            wrong: "Because I was busy, so I didn't write.", right: "I was busy, so I didn't write.",
+            why: { en: "Use one linker, not two: …, so … OR I didn't write because I was busy.", ru: "Нужна одна связка, а не две: …, so … ИЛИ I didn't write because I was busy.", uz: "Ikkita emas, bitta bog‘lovchi kerak: …, so … YOKI I didn't write because I was busy." },
+          },
+        ],
+      },
+      {
+        t: "ex", ex: {
+          id: "a2-email-write-e1", kind: "mc", instr: CHOOSE,
+          prompt: "Which greeting is best for an email to a friend?",
+          options: ["Hi Tom,", "Dear Sir or Madam,", "To Mr Tom Brown,"], answer: 0,
+          wrong: {
+            1: { en: "This is for formal letters when you don't know the name.", ru: "Это для официальных писем, когда имя неизвестно.", uz: "Bu ism noma’lum bo‘lgan rasmiy xatlar uchun." },
+            2: { en: "Too formal for a friend.", ru: "Слишком официально для друга.", uz: "Do‘st uchun juda rasmiy." },
+          },
+          hint: { en: "Friends are informal.", ru: "С друзьями — неформально.", uz: "Do‘stlar bilan — norasmiy." },
+          why: { en: "Hi + name + comma is the usual informal greeting.", ru: "Hi + имя + запятая — обычное неформальное приветствие.", uz: "Hi + ism + vergul — odatiy norasmiy salomlashish." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a2-email-write-e2", kind: "mc", instr: CHOOSE,
+          prompt: "Which is a good way to end an email to a friend?",
+          options: ["Yours faithfully,", "Best wishes,", "Goodbye forever,"], answer: 1,
+          wrong: {
+            0: { en: "Yours faithfully is for very formal letters.", ru: "Yours faithfully — для очень официальных писем.", uz: "Yours faithfully — juda rasmiy xatlar uchun." },
+            2: { en: "This sounds like you never want to see them again!", ru: "Это звучит так, будто вы больше никогда не хотите видеться!", uz: "Bu boshqa hech qachon ko‘rishmaslik kabi eshitiladi!" },
+          },
+          hint: { en: "Friendly and common.", ru: "Дружелюбно и часто встречается.", uz: "Do‘stona va ko‘p ishlatiladi." },
+          why: { en: "Best wishes, (or Love, / See you soon,) + your name.", ru: "Best wishes, (или Love, / See you soon,) + ваше имя.", uz: "Best wishes, (yoki Love, / See you soon,) + ismingiz." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a2-email-write-e3", kind: "match",
+          instr: { en: "Match each sentence with its part of the email.", ru: "Соедините каждое предложение с частью письма.", uz: "Har bir gapni xatning qismi bilan moslang." },
+          pairs: [
+            { en: "Hi Anna,", m: { en: "greeting", ru: "приветствие", uz: "salomlashish" } },
+            { en: "Thanks for your email.", m: { en: "opening", ru: "начало письма", uz: "kirish" } },
+            { en: "I'm writing to tell you about my new flat.", m: { en: "reason for writing", ru: "причина письма", uz: "yozish sababi" } },
+            { en: "How's your new school?", m: { en: "question to your friend", ru: "вопрос другу", uz: "do‘stga savol" } },
+            { en: "Write soon!", m: { en: "closing", ru: "завершение", uz: "yakun" } },
+          ],
+          hint: { en: "Think of the five parts in order.", ru: "Вспомните пять частей по порядку.", uz: "Beshta qismni tartib bilan eslang." },
+          why: { en: "greeting → opening → reason → news and questions → closing.", ru: "приветствие → начало → причина → новости и вопросы → завершение.", uz: "salomlashish → kirish → sabab → yangiliklar va savollar → yakun." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a2-email-write-e4", kind: "fill",
+          instr: { en: "Write one word.", ru: "Впишите одно слово.", uz: "Bitta so‘z yozing." },
+          prompt: "Thanks ___ your email and the photos!",
+          answer: ["for"],
+          tr: { ru: "Спасибо за письмо и фотографии!", uz: "Xating va suratlar uchun rahmat!" },
+          hint: { en: "Thanks ___ + noun.", ru: "Thanks ___ + существительное.", uz: "Thanks ___ + ot." },
+          why: { en: "Thanks for + noun: Thanks for your email.", ru: "Thanks for + существительное: Thanks for your email.", uz: "Thanks for + ot: Thanks for your email." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a2-email-write-e5", kind: "fill",
+          instr: { en: "Write the linker: and, but, so or because.", ru: "Впишите связку: and, but, so или because.", uz: "Bog‘lovchini yozing: and, but, so yoki because." },
+          prompt: "I was very busy last week, ___ I didn't reply to your email.",
+          answer: ["so"],
+          tr: { ru: "На прошлой неделе я был очень занят, поэтому не ответил на твоё письмо.", uz: "O‘tgan hafta juda band edim, shuning uchun xatingga javob bermadim." },
+          hint: { en: "Not replying is the result.", ru: "Не ответил — это результат.", uz: "Javob bermaslik — natija." },
+          why: { en: "reason, so + result: I was busy, so I didn't reply.", ru: "причина, so + результат: I was busy, so I didn't reply.", uz: "sabab, so + natija: I was busy, so I didn't reply." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a2-email-write-e6", kind: "fill",
+          instr: { en: "Write the linker: and, but, so or because.", ru: "Впишите связку: and, but, so или because.", uz: "Bog‘lovchini yozing: and, but, so yoki because." },
+          prompt: "I can't come to your party ___ I have an exam on Monday.",
+          answer: ["because"],
+          tr: { ru: "Я не смогу прийти на твою вечеринку, потому что у меня экзамен в понедельник.", uz: "Bazmingga kela olmayman, chunki dushanba kuni imtihonim bor." },
+          hint: { en: "The exam is the reason.", ru: "Экзамен — это причина.", uz: "Imtihon — sabab." },
+          why: { en: "result + because + reason.", ru: "результат + because + причина.", uz: "natija + because + sabab." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a2-email-write-e7", kind: "fill",
+          instr: { en: "Write the linker: and, but, so or because.", ru: "Впишите связку: and, but, so или because.", uz: "Bog‘lovchini yozing: and, but, so yoki because." },
+          prompt: "The hotel was really nice, ___ the food was terrible.",
+          answer: ["but"],
+          tr: { ru: "Гостиница была очень хорошей, но еда — ужасной.", uz: "Mehmonxona juda yaxshi edi, lekin ovqat dahshatli edi." },
+          hint: { en: "One good thing, one bad thing.", ru: "Одно хорошее, одно плохое.", uz: "Bitta yaxshi, bitta yomon narsa." },
+          why: { en: "but shows a contrast: nice ↔ terrible.", ru: "but показывает противопоставление: nice ↔ terrible.", uz: "but qarama-qarshilikni ko‘rsatadi: nice ↔ terrible." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a2-email-write-e8", kind: "order", instr: ORDER,
+          words: ["I'm", "writing", "to", "tell", "you", "some", "news."], extra: ["for"],
+          tr: { ru: "Пишу, чтобы рассказать тебе новости.", uz: "Senga yangilik aytish uchun yozyapman." },
+          hint: { en: "I'm writing + to + verb. One word is extra.", ru: "I'm writing + to + глагол. Одно слово лишнее.", uz: "I'm writing + to + fe’l. Bitta so‘z ortiqcha." },
+          why: { en: "I'm writing to tell you some news. — to + verb shows the purpose, so for is extra.", ru: "I'm writing to tell you some news. — to + глагол выражает цель, поэтому for лишнее.", uz: "I'm writing to tell you some news. — to + fe’l maqsadni bildiradi, shuning uchun for ortiqcha." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a2-email-write-e9", kind: "order", instr: ORDER_Q,
+          words: ["How's", "your", "new", "job", "going?"],
+          tr: { ru: "Как дела на новой работе?", uz: "Yangi ishing qanday ketyapti?" },
+          hint: { en: "How's + your + noun + going?", ru: "How's + your + существительное + going?", uz: "How's + your + ot + going?" },
+          why: { en: "How's your new job going? — a friendly question for the news part.", ru: "How's your new job going? — дружеский вопрос для части с новостями.", uz: "How's your new job going? — yangiliklar qismi uchun do‘stona savol." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a2-email-write-e10", kind: "fix", instr: FIX,
+          sentence: "I want to say you about my new flat.", at: 3, answer: ["tell"],
+          hint: { en: "Which verb takes a person directly: say or tell?", ru: "Какой глагол принимает человека напрямую: say или tell?", uz: "Qaysi fe’ldan keyin odam to‘g‘ridan-to‘g‘ri keladi: say yoki tell?" },
+          why: { en: "tell + person: I want to tell you about my new flat.", ru: "tell + человек: I want to tell you about my new flat.", uz: "tell + odam: I want to tell you about my new flat." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a2-email-write-e11", kind: "fix", instr: FIX,
+          sentence: "I am writing for invite you to my birthday party.", at: 3, answer: ["to"],
+          hint: { en: "Purpose: ___ + verb.", ru: "Цель: ___ + глагол.", uz: "Maqsad: ___ + fe’l." },
+          why: { en: "to + verb shows the purpose: I am writing to invite you.", ru: "to + глагол выражает цель: I am writing to invite you.", uz: "to + fe’l maqsadni bildiradi: I am writing to invite you." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a2-email-write-e12", kind: "fix", instr: FIX,
+          sentence: "Thank you for you email and the photos.", at: 3, answer: ["your"],
+          hint: { en: "Whose email? Possessive word.", ru: "Чьё письмо? Нужно притяжательное слово.", uz: "Kimning xati? Egalik so‘zi kerak." },
+          why: { en: "your email (possessive), not you email.", ru: "your email (притяжательное местоимение), а не you email.", uz: "your email (egalik olmoshi), you email emas." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a2-email-write-e13", kind: "multi",
+          instr: { en: "Choose ALL the phrases that are good for an email to a friend.", ru: "Выберите ВСЕ фразы, которые подходят для письма другу.", uz: "Do‘stga xat uchun mos BARCHA iboralarni tanlang." },
+          prompt: "Which phrases sound friendly and informal?",
+          options: ["Guess what?", "Write soon!", "Yours faithfully,", "I am writing to inform you that", "Hope you're well."], answer: [0, 1, 4],
+          hint: { en: "Two of them are from business letters.", ru: "Две фразы — из деловых писем.", uz: "Ulardan ikkitasi rasmiy xatlardan." },
+          why: {
+            en: "Guess what?, Write soon! and Hope you're well. are informal. Yours faithfully and I am writing to inform you are for formal letters.",
+            ru: "Guess what?, Write soon! и Hope you're well. — неформальные. Yours faithfully и I am writing to inform you — для официальных писем.",
+            uz: "Guess what?, Write soon! va Hope you're well. — norasmiy. Yours faithfully va I am writing to inform you — rasmiy xatlar uchun.",
+          },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a2-email-write-e14", kind: "mc",
+          instr: { en: "Read Timur's email and choose the correct answer.", ru: "Прочитайте письмо Тимура и выберите правильный ответ.", uz: "Temurning xatini o‘qing va to‘g‘ri javobni tanlang." },
+          prompt: "Why is Timur writing to Sara?",
+          options: ["To tell her his news and ask some questions", "To say sorry for a big mistake", "To invite her to Tashkent"], answer: 0,
+          hint: { en: "Find “I'm writing because…”.", ru: "Найдите «I'm writing because…».", uz: "“I'm writing because…” ni toping." },
+          why: { en: "“I'm writing because I have some big news.” He also asks about Manchester and her job.", ru: "«I'm writing because I have some big news». Он также спрашивает про Манчестер и её работу.", uz: "“I'm writing because I have some big news”. U Manchester va Saraning ishi haqida ham so‘raydi." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a2-email-write-e15", kind: "mc",
+          instr: { en: "Read Timur's email and choose the correct answer.", ru: "Прочитайте письмо Тимура и выберите правильный ответ.", uz: "Temurning xatini o‘qing va to‘g‘ri javobni tanlang." },
+          prompt: "Where is Timur going to stay in Manchester?",
+          options: ["With a family who live near the centre", "In a hotel near the station", "With Sara in London"], answer: 0,
+          hint: { en: "Look for who.", ru: "Найдите who.", uz: "who ni toping." },
+          why: { en: "“I'm going to stay with a family who live near the city centre.”", ru: "«I'm going to stay with a family who live near the city centre» — в семье недалеко от центра.", uz: "“I'm going to stay with a family who live near the city centre” — markaz yaqinidagi oilada." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a2-email-write-e16", kind: "listen", instr: LISTEN,
+          say: "Hi Madina, it's Anna. Thanks for your email! Sorry I didn't write back sooner. I was in Moscow for my sister's wedding.",
+          prompt: "Why didn't Anna write back sooner?",
+          options: ["She was at her sister's wedding.", "She was ill.", "She lost her phone."], answer: 0,
+          hint: { en: "Listen to the last sentence.", ru: "Слушайте последнее предложение.", uz: "Oxirgi gapga quloq soling." },
+          why: { en: "“I was in Moscow for my sister's wedding.”", ru: "«I was in Moscow for my sister's wedding» — она была на свадьбе сестры.", uz: "“I was in Moscow for my sister's wedding” — u opasining to‘yida edi." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a2-email-write-e17", kind: "dict", instr: DICT,
+          say: "Write soon and tell me all your news!",
+          answer: ["Write soon and tell me all your news!", "Write soon and tell me all your news."],
+          hint: { en: "Eight words. tell + me.", ru: "Восемь слов. tell + me.", uz: "Sakkiz so‘z. tell + me." },
+          why: { en: "Write soon and tell me all your news! — a friendly closing line.", ru: "Write soon and tell me all your news! — дружеская фраза в конце письма.", uz: "Write soon and tell me all your news! — xat oxiridagi do‘stona ibora." },
+        },
+      },
+      {
+        t: "speak", mode: "shadow",
+        prompt: {
+          en: "Listen and repeat these useful email phrases. Say them aloud, then use five of them in your email below.",
+          ru: "Послушайте и повторите полезные фразы для писем. Произнесите их вслух, а затем используйте пять из них в своём письме ниже.",
+          uz: "Xat uchun foydali iboralarni tinglang va takrorlang. Ularni ovoz chiqarib ayting, keyin quyidagi xatingizda beshtasini ishlating.",
+        },
+        lines: [
+          { voice: "f", text: "Thanks for your email. It was great to hear from you!", tr: { ru: "Спасибо за письмо. Было здорово получить от тебя весточку!", uz: "Xating uchun rahmat. Sendan xabar olganim juda yaxshi bo‘ldi!" } },
+          { voice: "m", text: "Sorry I didn't write earlier.", tr: { ru: "Извини, что не написал раньше.", uz: "Oldinroq yozmaganim uchun uzr." } },
+          { voice: "f2", text: "I'm writing to tell you some good news.", tr: { ru: "Пишу, чтобы рассказать тебе хорошую новость.", uz: "Senga yaxshi yangilik aytish uchun yozyapman." } },
+          { voice: "m2", text: "Guess what? I've got a new job!", tr: { ru: "Представляешь? У меня новая работа!", uz: "Bilasanmi? Yangi ishga kirdim!" } },
+          { voice: "f", text: "How about you? What are your plans for the summer?", tr: { ru: "А ты? Какие у тебя планы на лето?", uz: "Sen-chi? Yozga qanday rejalaring bor?" } },
+          { voice: "m", text: "Write soon! Best wishes, Timur.", tr: { ru: "Пиши скорее! С наилучшими пожеланиями, Тимур.", uz: "Tezroq yoz! Eng yaxshi tilaklar bilan, Temur." } },
+        ],
+      },
+      {
+        t: "write", min: 80,
+        prompt: {
+          en: "Write an email to an English-speaking friend (80–100 words). Thank them for their last email, say why you are writing, give two pieces of news (a new school or job, a trip, a new hobby…), ask two questions and close the email. Use and, but, so, because and also.",
+          ru: "Напишите письмо англоязычному другу (80–100 слов). Поблагодарите за последнее письмо, объясните, зачем пишете, расскажите две новости (новая школа или работа, поездка, новое хобби…), задайте два вопроса и завершите письмо. Используйте and, but, so, because и also.",
+          uz: "Ingliz tilida gapiradigan do‘stingizga xat yozing (80–100 so‘z). Oxirgi xati uchun rahmat ayting, nima uchun yozayotganingizni tushuntiring, ikkita yangilik aytib bering (yangi maktab yoki ish, sayohat, yangi qiziqish…), ikkita savol bering va xatni yakunlang. and, but, so, because va also ishlating.",
+        },
+        tips: [
+          { en: "Follow the five parts: greeting → opening → reason → news + questions → closing.", ru: "Следуйте пяти частям: приветствие → начало → причина → новости + вопросы → завершение.", uz: "Beshta qismga amal qiling: salomlashish → kirish → sabab → yangiliklar + savollar → yakun." },
+          { en: "One idea per paragraph, and use contractions: I'm, didn't, can't.", ru: "Одна мысль — один абзац; используйте сокращения: I'm, didn't, can't.", uz: "Har xatboshida bitta fikr; qisqartmalarni ishlating: I'm, didn't, can't." },
+          { en: "Check before you finish: did you ask two questions? Did you write Best wishes, + your name?", ru: "Проверьте в конце: задали ли вы два вопроса? Написали ли Best wishes, + имя?", uz: "Oxirida tekshiring: ikkita savol berdingizmi? Best wishes, + ismingizni yozdingizmi?" },
+        ],
+        model: "Hi Tom,\n\nThanks for your email and the funny photos of your cat! Sorry I didn't reply earlier, but I was very busy.\n\nI'm writing to tell you my news. Guess what? I started a new job at a hotel in Tashkent, so now I speak English every day! The work is hard, but my colleagues are really friendly. I also joined a football club which plays every Sunday, because I want to get fit.\n\nHow's university? Are you still coming to Uzbekistan in the summer?\n\nWrite soon!\n\nBest wishes,\nAziz",
+        modelTr: {
+          ru: "Привет, Том!\n\nСпасибо за письмо и смешные фотографии твоего кота! Извини, что не ответил раньше: я был очень занят.\n\nПишу, чтобы рассказать свои новости. Представляешь? Я начал работать в гостинице в Ташкенте, поэтому теперь говорю по-английски каждый день! Работа тяжёлая, но коллеги очень дружелюбные. Ещё я записался в футбольный клуб, который играет каждое воскресенье, потому что хочу прийти в форму.\n\nКак университет? Ты всё ещё собираешься приехать в Узбекистан летом?\n\nПиши скорее!\n\nС наилучшими пожеланиями,\nАзиз",
+          uz: "Salom, Tom!\n\nXating va mushugingning kulgili suratlari uchun rahmat! Oldinroq javob bermaganim uchun uzr, juda band edim.\n\nYangiliklarimni aytish uchun yozyapman. Bilasanmi? Toshkentdagi bir mehmonxonada yangi ish boshladim, shuning uchun endi har kuni inglizcha gaplashaman! Ish og‘ir, lekin hamkasblarim juda do‘stona. Sog‘lom bo‘lishni xohlaganim uchun har yakshanba o‘ynaydigan futbol klubiga ham qo‘shildim.\n\nUniversitet qalay? Yozda hali ham O‘zbekistonga kelmoqchimisan?\n\nTezroq yoz!\n\nEng yaxshi tilaklar bilan,\nAziz",
+        },
+      },
+    ],
+    quiz: [
+      {
+        id: "a2-email-write-q1", kind: "mc", instr: CHOOSE,
+        prompt: "Which sentence is a good opening for an email to a friend?",
+        options: ["Thanks for your email!", "I am writing to complain about your service.", "Dear Sir or Madam,"], answer: 0,
+        hint: { en: "Friendly and informal.", ru: "Дружелюбно и неформально.", uz: "Do‘stona va norasmiy." },
+        why: { en: "Thanks for your email! is a typical friendly opening. The others are formal.", ru: "Thanks for your email! — типичное дружеское начало. Остальные — официальные.", uz: "Thanks for your email! — odatiy do‘stona kirish. Qolganlari rasmiy." },
+      },
+      {
+        id: "a2-email-write-q2", kind: "fill",
+        instr: { en: "Write one word.", ru: "Впишите одно слово.", uz: "Bitta so‘z yozing." },
+        prompt: "I'm writing ___ tell you about my new job.",
+        answer: ["to"],
+        tr: { ru: "Пишу, чтобы рассказать тебе о своей новой работе.", uz: "Senga yangi ishim haqida aytish uchun yozyapman." },
+        hint: { en: "Purpose: ___ + verb.", ru: "Цель: ___ + глагол.", uz: "Maqsad: ___ + fe’l." },
+        why: { en: "to + verb for purpose: I'm writing to tell you….", ru: "to + глагол для цели: I'm writing to tell you….", uz: "Maqsad uchun to + fe’l: I'm writing to tell you…." },
+      },
+      {
+        id: "a2-email-write-q3", kind: "fix", instr: FIX,
+        sentence: "I was ill last week, because I didn't go to school.", at: 5, answer: ["so"],
+        hint: { en: "Not going to school is the result.", ru: "Не пошёл в школу — это результат.", uz: "Maktabga bormaslik — natija." },
+        why: { en: "reason, so + result: I was ill last week, so I didn't go to school.", ru: "причина, so + результат: I was ill last week, so I didn't go to school.", uz: "sabab, so + natija: I was ill last week, so I didn't go to school." },
+      },
+      {
+        id: "a2-email-write-q4", kind: "order", instr: ORDER,
+        words: ["Write", "soon", "and", "tell", "me", "your", "news!"],
+        tr: { ru: "Пиши скорее и расскажи свои новости!", uz: "Tezroq yoz va yangiliklaringni aytib ber!" },
+        hint: { en: "Start with Write.", ru: "Начните с Write.", uz: "Write bilan boshlang." },
+        why: { en: "Write soon and tell me your news! — a friendly closing.", ru: "Write soon and tell me your news! — дружеское завершение письма.", uz: "Write soon and tell me your news! — do‘stona yakun." },
+      },
+      {
+        id: "a2-email-write-q5", kind: "mc", instr: CHOOSE,
+        prompt: "Which ending is NOT good for an email to a friend?",
+        options: ["Best wishes,", "Love,", "Yours faithfully,", "See you soon,"], answer: 2,
+        hint: { en: "One of them is for formal letters.", ru: "Одно из них — для официальных писем.", uz: "Ulardan biri rasmiy xatlar uchun." },
+        why: { en: "Yours faithfully is very formal. Best wishes, Love and See you soon are friendly.", ru: "Yours faithfully — очень официально. Best wishes, Love и See you soon — дружеские.", uz: "Yours faithfully — juda rasmiy. Best wishes, Love va See you soon — do‘stona." },
+      },
+    ],
+  },
 ];
