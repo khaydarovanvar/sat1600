@@ -750,5 +750,699 @@ export const LESSONS: ELesson[] = [
       },
     ],
   },
+  {
+    id: "a1-restaurant", level: "a1", unit: "a1-u13", title: "At the restaurant",
+    mins: 15, skills: ["speaking", "listening", "vocabulary"],
+    goal: {
+      en: "You will be able to book a table, order a starter, a main course and a dessert politely with I'll have… and Could I have…?, understand the waiter's questions, and ask for the bill.",
+      ru: "Вы научитесь бронировать столик, вежливо заказывать закуску, основное блюдо и десерт с помощью I'll have… и Could I have…?, понимать вопросы официанта и просить счёт.",
+      uz: "Siz stol band qilishni, I'll have… va Could I have…? yordamida yengil taom, asosiy taom va shirinlikni muloyim buyurtma qilishni, ofitsiant savollarini tushunishni va hisobni so‘rashni o‘rganasiz.",
+    },
+    blocks: [
+      {
+        t: "explain",
+        head: { en: "Four steps in a restaurant", ru: "Четыре шага в ресторане", uz: "Restoranda to‘rt qadam" },
+        body: {
+          en: "A restaurant visit has four steps. 1) Book a table by phone: I'd like to book a table for two for Friday at seven. 2) Arrive: We've got a reservation. or, with no booking, A table for three, please. 3) Order. A meal has a starter (a small first dish, like soup or salad), a main course (the big dish) and a dessert (something sweet). Say I'll have… or I'd like…: I'll have the soup for a starter and the fish for my main course. 4) Pay: Could I have the bill, please? Can I pay by card? In many countries people leave a tip for the waiter, about 10% of the bill.",
+          ru: "Поход в ресторан — это четыре шага. 1) Забронировать столик по телефону: I'd like to book a table for two for Friday at seven. 2) Прийти: We've got a reservation (у нас бронь) или, без брони, A table for three, please (столик на троих). 3) Заказать. Обед состоит из starter (закуска или первое: суп, салат), main course (основное блюдо) и dessert (десерт, сладкое). Говорите I'll have… или I'd like…: I'll have the soup for a starter and the fish for my main course. 4) Заплатить: Could I have the bill, please? (Можно счёт?) Can I pay by card? (Можно картой?) Во многих странах официанту оставляют чаевые — tip, около 10% счёта.",
+          uz: "Restoranga borish to‘rt qadamdan iborat. 1) Telefonda stol band qilish: I'd like to book a table for two for Friday at seven. 2) Kelish: We've got a reservation (bizda bron bor) yoki bronsiz: A table for three, please (uch kishilik stol). 3) Buyurtma berish. Ovqat starter (yengil birinchi taom: sho‘rva, salat), main course (asosiy taom) va dessert (shirinlik) dan iborat. I'll have… yoki I'd like… deng: I'll have the soup for a starter and the fish for my main course. 4) To‘lash: Could I have the bill, please? (Hisobni bering, iltimos.) Can I pay by card? (Karta bilan to‘lasam bo‘ladimi?) Ko‘p davlatlarda ofitsiantga choychaqa — tip qoldiriladi, hisobning taxminan 10%.",
+        },
+        rules: [
+          { en: "Book: I'd like to book a table for two for Saturday.", ru: "Бронь: I'd like to book a table for two for Saturday.", uz: "Band qilish: I'd like to book a table for two for Saturday." },
+          { en: "Arrive: We've got a reservation. / A table for three, please.", ru: "Приход: We've got a reservation. / A table for three, please.", uz: "Kelish: We've got a reservation. / A table for three, please." },
+          { en: "Order: starter → main course → dessert. I'll have… / I'd like…", ru: "Заказ: starter → main course → dessert. I'll have… / I'd like…", uz: "Buyurtma: starter → main course → dessert. I'll have… / I'd like…" },
+          { en: "Pay: Could I have the bill, please? Can I pay by card?", ru: "Оплата: Could I have the bill, please? Can I pay by card?", uz: "To‘lov: Could I have the bill, please? Can I pay by card?" },
+        ],
+        pattern: "book → arrive → order → pay",
+      },
+      {
+        t: "explain",
+        head: { en: "Polite phrases and the waiter's questions", ru: "Вежливые фразы и вопросы официанта", uz: "Muloyim iboralar va ofitsiant savollari" },
+        body: {
+          en: "In a café, Can I have…? is fine. In a restaurant, be a little more polite: Could I have…?, I'd like… or I'll have… I'll have… means “I decide now” — learn it as a fixed phrase. Never say Give me… — it sounds rude. Listen for the waiter's questions: Are you ready to order? What would you like to drink? Anything else? Would you like a dessert? Enjoy your meal! Answer Anything else? with No, thank you. That's all. Two traps for Russian speakers: «счёт» in a restaurant is the bill (NOT account), and «я возьму суп» is I'll have the soup (NOT I take the soup).",
+          ru: "В кафе можно сказать Can I have…? В ресторане будьте чуть вежливее: Could I have…?, I'd like… или I'll have… I'll have… значит «я решаю сейчас, возьму» — запомните это как готовую фразу. Никогда не говорите Give me… — это грубо. Слушайте вопросы официанта: Are you ready to order? (Готовы заказать?) What would you like to drink? (Что будете пить?) Anything else? (Что-нибудь ещё?) Would you like a dessert? Enjoy your meal! (Приятного аппетита!) На Anything else? отвечайте No, thank you. That's all. Две ловушки: «счёт» в ресторане — the bill (НЕ account), а «я возьму суп» — I'll have the soup (НЕ I take the soup).",
+          uz: "Kafeda Can I have…? deyish mumkin. Restoranda biroz muloyimroq bo‘ling: Could I have…?, I'd like… yoki I'll have… I'll have… «hozir tanladim, shuni olaman» degani — uni tayyor ibora sifatida yodlang. Hech qachon Give me… demang — bu qo‘pol. Ofitsiant savollarini tinglang: Are you ready to order? (Buyurtma berishga tayyormisiz?) What would you like to drink? (Nima ichasiz?) Anything else? (Yana biror narsa?) Would you like a dessert? Enjoy your meal! (Yoqimli ishtaha!) Anything else? ga No, thank you. That's all. deb javob bering. Ikki tuzoq: restorandagi «hisob» — the bill (account emas), «sho‘rva olaman» — I'll have the soup (I take the soup emas).",
+        },
+        rules: [
+          { en: "You: Could I have…? · I'd like… · I'll have… (NOT Give me…, NOT I take…)", ru: "Вы: Could I have…? · I'd like… · I'll have… (НЕ Give me…, НЕ I take…)", uz: "Siz: Could I have…? · I'd like… · I'll have… (Give me… va I take… — XATO)" },
+          { en: "Waiter: Are you ready to order? · Anything else? · Enjoy your meal!", ru: "Официант: Are you ready to order? · Anything else? · Enjoy your meal!", uz: "Ofitsiant: Are you ready to order? · Anything else? · Enjoy your meal!" },
+          { en: "the bill (UK) = the check (US). A tip = extra money for the waiter.", ru: "the bill (UK) = the check (US). Tip — чаевые официанту.", uz: "the bill (UK) = the check (US). Tip — ofitsiantga choychaqa." },
+        ],
+        pattern: "I'll have the + dish + for a starter / for my main course / for dessert",
+      },
+      {
+        t: "examples",
+        items: [
+          { en: "I'd like to book a table for two, please.", tr: { ru: "Я бы хотел забронировать столик на двоих.", uz: "Ikki kishilik stol band qilmoqchi edim." }, hl: "book a table" },
+          { en: "We've got a reservation for eight o'clock.", tr: { ru: "У нас бронь на восемь часов.", uz: "Bizda soat sakkizga bron bor." }, hl: "reservation" },
+          { en: "Could I see the menu, please?", tr: { ru: "Можно посмотреть меню?", uz: "Menyuni ko‘rsam bo‘ladimi?" }, hl: "see the menu" },
+          { en: "Are you ready to order?", tr: { ru: "Вы готовы сделать заказ?", uz: "Buyurtma berishga tayyormisiz?" }, hl: "ready to order" },
+          {
+            en: "I'll have the tomato soup for a starter.", tr: { ru: "На закуску я возьму томатный суп.", uz: "Birinchi taomga pomidor sho‘rvasini olaman." }, hl: "I'll have",
+            note: { en: "I'll have = I decide now. Not “I take”.", ru: "I'll have = «я возьму» (решаю сейчас). Не «I take».", uz: "I'll have = «shuni olaman» (hozir tanladim). “I take” emas." },
+          },
+          { en: "For my main course, I'd like the chicken with rice.", tr: { ru: "На основное блюдо я бы хотела курицу с рисом.", uz: "Asosiy taomga guruchli tovuq istardim." }, hl: "main course" },
+          { en: "What would you like to drink?", tr: { ru: "Что будете пить?", uz: "Nima ichasiz?" }, hl: "would you like to drink" },
+          { en: "Could I have some water, please?", tr: { ru: "Можно мне воды, пожалуйста?", uz: "Menga suv bersangiz, iltimos." }, hl: "Could I have" },
+          { en: "The chocolate cake is delicious!", tr: { ru: "Шоколадный торт очень вкусный!", uz: "Shokoladli tort juda mazali!" }, hl: "delicious" },
+          {
+            en: "Could we have the bill, please?", tr: { ru: "Принесите, пожалуйста, счёт.", uz: "Hisobni olib kelsangiz, iltimos." }, hl: "the bill",
+            note: { en: "In American English: the check.", ru: "В американском английском — the check.", uz: "Amerika ingliz tilida — the check." },
+          },
+          { en: "Can I pay by card?", tr: { ru: "Можно заплатить картой?", uz: "Karta bilan to‘lasam bo‘ladimi?" }, hl: "pay by card" },
+          { en: "We usually leave a tip of ten per cent.", tr: { ru: "Мы обычно оставляем десять процентов чаевых.", uz: "Biz odatda o‘n foiz choychaqa qoldiramiz." }, hl: "tip" },
+        ],
+      },
+      {
+        t: "vocab",
+        words: [
+          { w: "book", ipa: "/bʊk/", pos: "verb", def: { en: "to ask for a table or a room for a future time", ru: "заранее заказать столик или номер", uz: "oldindan stol yoki xona buyurtma qilmoq" }, tr: { ru: "бронировать", uz: "band qilmoq" }, ex: "Let's book a table for Friday.", exTr: { ru: "Давай забронируем столик на пятницу.", uz: "Juma kuniga stol band qilaylik." } },
+          { w: "reservation", ipa: "/ˌrezəˈveɪʃn/", pos: "noun", def: { en: "a booked table or room", ru: "забронированный столик или номер", uz: "band qilingan stol yoki xona" }, tr: { ru: "бронь", uz: "bron" }, ex: "We've got a reservation for six.", exTr: { ru: "У нас бронь на шесть.", uz: "Bizda soat oltiga bron bor." } },
+          { w: "menu", ipa: "/ˈmenjuː/", pos: "noun", def: { en: "a list of food and drinks with prices", ru: "список блюд и напитков с ценами", uz: "narxlari bilan taom va ichimliklar ro‘yxati" }, tr: { ru: "меню", uz: "menyu" }, ex: "The menu is in English and Uzbek.", exTr: { ru: "Меню на английском и узбекском.", uz: "Menyu ingliz va o‘zbek tilida." } },
+          { w: "starter", ipa: "/ˈstɑːtə/", pos: "noun", def: { en: "a small first dish, like soup or salad", ru: "небольшое первое блюдо: суп, салат", uz: "kichik birinchi taom: sho‘rva, salat" }, tr: { ru: "закуска, первое", uz: "yengil birinchi taom" }, ex: "I'll have a salad for a starter.", exTr: { ru: "На закуску я возьму салат.", uz: "Birinchisiga salat olaman." } },
+          { w: "main course", ipa: "/ˌmeɪn ˈkɔːs/", pos: "noun", def: { en: "the biggest dish of the meal", ru: "самое большое блюдо обеда", uz: "ovqatning eng katta taomi" }, tr: { ru: "основное блюдо", uz: "asosiy taom" }, ex: "For my main course, I'd like lamb.", exTr: { ru: "На основное блюдо я бы хотел баранину.", uz: "Asosiy taomga qo‘y go‘shti istardim." } },
+          { w: "dessert", ipa: "/dɪˈzɜːt/", pos: "noun", def: { en: "something sweet at the end of a meal", ru: "сладкое в конце еды", uz: "ovqat oxiridagi shirinlik" }, tr: { ru: "десерт", uz: "shirinlik" }, ex: "Ice cream is my favourite dessert.", exTr: { ru: "Мороженое — мой любимый десерт.", uz: "Muzqaymoq — sevimli shirinligim." } },
+          { w: "waiter", ipa: "/ˈweɪtə/", pos: "noun", def: { en: "a person who brings food to your table", ru: "человек, который приносит еду к столу", uz: "stolga ovqat olib keladigan odam" }, tr: { ru: "официант", uz: "ofitsiant" }, ex: "The waiter brings us the menu.", exTr: { ru: "Официант приносит нам меню.", uz: "Ofitsiant bizga menyu olib keladi." } },
+          { w: "order", ipa: "/ˈɔːdə/", pos: "verb", def: { en: "to say what food you want in a café or restaurant", ru: "сказать, какую еду вы хотите в кафе или ресторане", uz: "kafe yoki restoranda qaysi taomni xohlashingizni aytmoq" }, tr: { ru: "заказывать", uz: "buyurtma bermoq" }, ex: "Are you ready to order?", exTr: { ru: "Вы готовы заказать?", uz: "Buyurtma berishga tayyormisiz?" } },
+          { w: "bill", ipa: "/bɪl/", pos: "noun", def: { en: "the paper that shows how much you must pay", ru: "бумага, где написано, сколько платить", uz: "qancha to‘lashni ko‘rsatadigan qog‘oz" }, tr: { ru: "счёт", uz: "hisob" }, ex: "Could I have the bill, please?", exTr: { ru: "Можно счёт, пожалуйста?", uz: "Hisobni bersangiz, iltimos." } },
+          { w: "tip", ipa: "/tɪp/", pos: "noun", def: { en: "extra money you give the waiter to say thank you", ru: "дополнительные деньги официанту в благодарность", uz: "rahmat sifatida ofitsiantga beriladigan qo‘shimcha pul" }, tr: { ru: "чаевые", uz: "choychaqa" }, ex: "We leave a tip on the table.", exTr: { ru: "Мы оставляем чаевые на столе.", uz: "Biz choychaqani stolda qoldiramiz." } },
+          { w: "delicious", ipa: "/dɪˈlɪʃəs/", pos: "adjective", def: { en: "it tastes very good", ru: "очень вкусный", uz: "juda mazali" }, tr: { ru: "очень вкусный", uz: "mazali" }, ex: "Your plov is delicious!", exTr: { ru: "Твой плов очень вкусный!", uz: "Paloving juda mazali!" } },
+          { w: "vegetarian", ipa: "/ˌvedʒəˈteəriən/", pos: "adjective", def: { en: "with no meat or fish", ru: "без мяса и рыбы", uz: "go‘sht va baliqsiz" }, tr: { ru: "вегетарианский", uz: "vegetarian" }, ex: "Have you got any vegetarian dishes?", exTr: { ru: "У вас есть вегетарианские блюда?", uz: "Sizda vegetarian taomlar bormi?" } },
+        ],
+      },
+      {
+        t: "dialog",
+        lines: [
+          { who: "Waiter", voice: "m2", text: "Good evening. Have you got a reservation?", tr: { ru: "Добрый вечер. У вас есть бронь?", uz: "Xayrli kech. Bron qilganmisiz?" } },
+          { who: "Timur", voice: "m", text: "Yes, a table for two. The name is Karimov.", tr: { ru: "Да, столик на двоих. Фамилия Каримов.", uz: "Ha, ikki kishilik stol. Familiya — Karimov." } },
+          { who: "Waiter", voice: "m2", text: "This way, please. Here's the menu. What would you like to drink?", tr: { ru: "Проходите, пожалуйста. Вот меню. Что будете пить?", uz: "Marhamat, bu yoqqa. Mana menyu. Nima ichasiz?" } },
+          { who: "Olga", voice: "f", text: "Could I have some orange juice, please?", tr: { ru: "Можно мне апельсиновый сок, пожалуйста?", uz: "Menga apelsin sharbati bersangiz, iltimos." } },
+          { who: "Timur", voice: "m", text: "And a bottle of water for me, please.", tr: { ru: "А мне бутылку воды, пожалуйста.", uz: "Menga esa bir shisha suv, iltimos." } },
+          { who: "Waiter", voice: "m2", text: "Are you ready to order?", tr: { ru: "Готовы сделать заказ?", uz: "Buyurtma berishga tayyormisiz?" } },
+          { who: "Olga", voice: "f", text: "Yes. I'll have the tomato soup for a starter and the fish for my main course.", tr: { ru: "Да. На закуску я возьму томатный суп, а на основное — рыбу.", uz: "Ha. Birinchisiga pomidor sho‘rvasi, asosiy taomga esa baliq olaman." } },
+          { who: "Timur", voice: "m", text: "I'd like the lamb kebab, please. No starter for me.", tr: { ru: "Мне, пожалуйста, шашлык из баранины. Закуску не надо.", uz: "Menga qo‘y go‘shtidan kabob, iltimos. Birinchi taom kerak emas." } },
+          { who: "Waiter", voice: "m2", text: "Would you like a dessert?", tr: { ru: "Хотите десерт?", uz: "Shirinlik olasizmi?" } },
+          { who: "Olga", voice: "f", text: "Yes, please. The chocolate cake looks delicious!", tr: { ru: "Да, пожалуйста. Шоколадный торт выглядит очень аппетитно!", uz: "Ha, iltimos. Shokoladli tort juda mazali ko‘rinyapti!" } },
+          { who: "Timur", voice: "m", text: "And could we have the bill, please? Can I pay by card?", tr: { ru: "И принесите, пожалуйста, счёт. Можно заплатить картой?", uz: "Hisobni ham olib kelsangiz. Karta bilan to‘lasam bo‘ladimi?" } },
+          { who: "Waiter", voice: "m2", text: "Of course. Enjoy your meal!", tr: { ru: "Конечно. Приятного аппетита!", uz: "Albatta. Yoqimli ishtaha!" } },
+        ],
+      },
+      {
+        t: "mistakes",
+        items: [
+          {
+            wrong: "Give me the menu.", right: "Could I have the menu, please?",
+            why: { en: "Give me… sounds like an order to a servant. Use Could I have…, please?", ru: "Give me… звучит как приказ. Говорите Could I have…, please?", uz: "Give me… buyruqdek eshitiladi. Could I have…, please? deng." },
+          },
+          {
+            wrong: "I take the chicken.", right: "I'll have the chicken.",
+            why: { en: "Russian «я возьму» is I'll have in a restaurant, not I take.", ru: "Русское «я возьму» в ресторане — I'll have, а не I take.", uz: "Restoranda «olaman» — I'll have, I take emas." },
+          },
+          {
+            wrong: "Can I have the account, please?", right: "Can I have the bill, please?",
+            why: { en: "«Счёт» in a restaurant is the bill. An account is in a bank.", ru: "«Счёт» в ресторане — the bill. Account — это счёт в банке.", uz: "Restorandagi «hisob» — the bill. Account — bankdagi hisob raqam." },
+          },
+          {
+            wrong: "A table for two persons, please.", right: "A table for two, please.",
+            why: { en: "Just say a table for two. If you add a word, use people, not persons.", ru: "Говорят просто a table for two. Если добавить слово, то people, а не persons.", uz: "Shunchaki a table for two deyiladi. So‘z qo‘shsangiz, persons emas, people." },
+          },
+          {
+            wrong: "I'd like ice cream for desert.", right: "I'd like ice cream for dessert.",
+            why: { en: "dessert (ss) = sweet food. desert (one s) = a sandy place like the Sahara.", ru: "dessert (две s) — сладкое. desert (одна s) — пустыня, как Сахара.", uz: "dessert (ikkita s) — shirinlik. desert (bitta s) — Sahroi Kabir kabi cho‘l." },
+          },
+        ],
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-restaurant-e1", kind: "match",
+          instr: { en: "Match the word with its meaning.", ru: "Соедините слово с его значением.", uz: "So‘zni ma’nosi bilan moslang." },
+          pairs: [
+            { en: "starter", m: { en: "a small first dish", ru: "небольшое первое блюдо", uz: "kichik birinchi taom" } },
+            { en: "main course", m: { en: "the big dish of the meal", ru: "основное блюдо", uz: "asosiy katta taom" } },
+            { en: "dessert", m: { en: "something sweet at the end", ru: "сладкое в конце", uz: "oxiridagi shirinlik" } },
+            { en: "bill", m: { en: "the paper with the price", ru: "бумага с суммой к оплате", uz: "to‘lov summasi yozilgan qog‘oz" } },
+            { en: "tip", m: { en: "extra money for the waiter", ru: "деньги официанту сверх счёта", uz: "ofitsiantga qo‘shimcha pul" } },
+          ],
+          hint: { en: "Think of the order of a meal, then paying.", ru: "Вспомните порядок блюд, а потом оплату.", uz: "Taomlar tartibini, keyin to‘lovni eslang." },
+          why: { en: "starter → main course → dessert, then the bill and a tip.", ru: "starter → main course → dessert, затем bill и tip.", uz: "starter → main course → dessert, keyin bill va tip." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-restaurant-e2", kind: "mc", instr: CHOOSE,
+          prompt: "What do you usually eat LAST in a restaurant?",
+          options: ["a starter", "a main course", "a dessert"], answer: 2,
+          hint: { en: "Something sweet.", ru: "Что-то сладкое.", uz: "Shirin narsa." },
+          why: { en: "The dessert comes at the end of the meal.", ru: "Десерт подают в конце.", uz: "Shirinlik ovqat oxirida keladi." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-restaurant-e3", kind: "mc",
+          instr: { en: "Choose the most polite sentence.", ru: "Выберите самый вежливый вариант.", uz: "Eng muloyim variantni tanlang." },
+          prompt: "You want the menu. What do you say?",
+          options: ["Give me the menu.", "Could I have the menu, please?", "I want menu."], answer: 1,
+          wrong: {
+            0: { en: "Give me… sounds rude.", ru: "Give me… звучит грубо.", uz: "Give me… qo‘pol eshitiladi." },
+            2: { en: "Too direct, and the article the is missing.", ru: "Слишком резко, и не хватает артикля the.", uz: "Juda keskin, the artikli ham yo‘q." },
+          },
+          hint: { en: "Could + please = polite.", ru: "Could + please = вежливо.", uz: "Could + please = muloyim." },
+          why: { en: "Could I have…, please? is the polite way to ask in a restaurant.", ru: "Could I have…, please? — вежливая просьба в ресторане.", uz: "Could I have…, please? — restoranda muloyim so‘rash usuli." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-restaurant-e4", kind: "fill",
+          instr: { en: "Write one word.", ru: "Впишите одно слово.", uz: "Bitta so‘z yozing." },
+          prompt: "Hello, I'd like to ___ a table for four for Saturday evening.",
+          answer: ["book", "reserve"],
+          tr: { ru: "Здравствуйте, я бы хотел забронировать столик на четверых на субботний вечер.", uz: "Assalomu alaykum, shanba kechqurunga to‘rt kishilik stol band qilmoqchi edim." },
+          hint: { en: "The verb means “reserve”.", ru: "Глагол со значением «забронировать».", uz: "«Band qilmoq» ma’nosidagi fe’l." },
+          why: { en: "We book (or reserve) a table.", ru: "Столик бронируют — book (или reserve) a table.", uz: "Stol band qilinadi — book (yoki reserve) a table." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-restaurant-e5", kind: "fill",
+          instr: { en: "Write one word.", ru: "Впишите одно слово.", uz: "Bitta so‘z yozing." },
+          prompt: "We want to pay now. Could we have the ___, please?",
+          answer: ["bill", "check"],
+          tr: { ru: "Мы хотим заплатить. Принесите, пожалуйста, счёт.", uz: "Hozir to‘lamoqchimiz. Hisobni olib kelsangiz, iltimos." },
+          hint: { en: "Not account!", ru: "Не account!", uz: "account emas!" },
+          why: { en: "the bill (UK) or the check (US).", ru: "the bill (UK) или the check (US).", uz: "the bill (UK) yoki the check (US)." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-restaurant-e6", kind: "mc", instr: CHOOSE,
+          prompt: "Waiter: Anything else? — You: …",
+          options: ["No, thank you. That's all.", "No, I don't.", "Yes, I'm."], answer: 0,
+          wrong: {
+            1: { en: "Anything else? is not a do-question.", ru: "Anything else? — это не вопрос с do.", uz: "Anything else? — do bilan savol emas." },
+            2: { en: "We never end a short answer with I'm.", ru: "Краткий ответ никогда не заканчивается на I'm.", uz: "Qisqa javob hech qachon I'm bilan tugamaydi." },
+          },
+          hint: { en: "A polite no + you have everything.", ru: "Вежливое «нет» + у вас всё есть.", uz: "Muloyim «yo‘q» + hammasi bor." },
+          why: { en: "No, thank you. That's all. = I don't want anything more.", ru: "No, thank you. That's all. = Больше ничего не нужно.", uz: "No, thank you. That's all. = Boshqa hech narsa kerak emas." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-restaurant-e7", kind: "fix", instr: FIX,
+          sentence: "Could I has the bill, please?", at: 2, answer: ["have"],
+          hint: { en: "After could, the verb is in the base form.", ru: "После could — начальная форма глагола.", uz: "could dan keyin fe’lning bosh shakli keladi." },
+          why: { en: "Could + have: Could I have the bill, please?", ru: "Could + have: Could I have the bill, please?", uz: "Could + have: Could I have the bill, please?" },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-restaurant-e8", kind: "fix", instr: FIX,
+          sentence: "A table for two persons, please.", at: 4, answer: ["people"],
+          hint: { en: "The plural of person in everyday English.", ru: "Обычное множественное число от person.", uz: "person ning odatiy ko‘plik shakli." },
+          why: { en: "We say people: a table for two people (or just a table for two).", ru: "Говорят people: a table for two people (или просто a table for two).", uz: "people deyiladi: a table for two people (yoki shunchaki a table for two)." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-restaurant-e9", kind: "fix", instr: FIX,
+          sentence: "I'd like chocolate cake for desert.", at: 5, answer: ["dessert"],
+          hint: { en: "Check the spelling: sweet food has double s.", ru: "Проверьте написание: у сладкого две s.", uz: "Imloni tekshiring: shirinlikda ikkita s bor." },
+          why: { en: "dessert = sweet food; desert = sand and sun.", ru: "dessert — сладкое; desert — пустыня.", uz: "dessert — shirinlik; desert — cho‘l." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-restaurant-e10", kind: "order", instr: ORDER,
+          words: ["I'd", "like", "to", "book", "a", "table."], extra: ["booking"],
+          tr: { ru: "Я бы хотел забронировать столик.", uz: "Stol band qilmoqchi edim." },
+          hint: { en: "I'd like + to + verb. One word is extra.", ru: "I'd like + to + глагол. Одно слово лишнее.", uz: "I'd like + to + fe’l. Bitta so‘z ortiqcha." },
+          why: { en: "I'd like to book a table. — would like + to + verb.", ru: "I'd like to book a table. — would like + to + глагол.", uz: "I'd like to book a table. — would like + to + fe’l." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-restaurant-e11", kind: "order", instr: ORDER_Q,
+          words: ["What", "would", "you", "like", "for", "dessert?"],
+          tr: { ru: "Что вы будете на десерт?", uz: "Shirinlikka nima olasiz?" },
+          hint: { en: "What + would + you + like…?", ru: "What + would + you + like…?", uz: "What + would + you + like…?" },
+          why: { en: "What would you like for dessert? — the waiter's polite question.", ru: "What would you like for dessert? — вежливый вопрос официанта.", uz: "What would you like for dessert? — ofitsiantning muloyim savoli." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-restaurant-e12", kind: "listen", instr: LISTEN,
+          say: "Good evening. A table for three, please. We haven't got a reservation.",
+          prompt: "How many people want a table?",
+          options: ["Two", "Three", "Four"], answer: 1,
+          hint: { en: "Listen for “a table for…”.", ru: "Слушайте после «a table for…».", uz: "“a table for…” dan keyin tinglang." },
+          why: { en: "A table for three = three people.", ru: "A table for three — три человека.", uz: "A table for three — uch kishi." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-restaurant-e13", kind: "listen", instr: LISTEN,
+          say: "For my main course I'll have the chicken with rice, and for dessert, the ice cream, please.",
+          prompt: "What does she want for dessert?",
+          options: ["Chicken", "Rice", "Ice cream"], answer: 2,
+          wrong: {
+            0: { en: "Chicken is her main course.", ru: "Курица — её основное блюдо.", uz: "Tovuq — uning asosiy taomi." },
+            1: { en: "Rice comes with the chicken.", ru: "Рис — гарнир к курице.", uz: "Guruch tovuq bilan keladi." },
+          },
+          hint: { en: "Listen after “for dessert”.", ru: "Слушайте после «for dessert».", uz: "“for dessert” dan keyin tinglang." },
+          why: { en: "“…and for dessert, the ice cream.”", ru: "«…and for dessert, the ice cream» — мороженое.", uz: "“…and for dessert, the ice cream” — muzqaymoq." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-restaurant-e14", kind: "multi",
+          instr: { en: "Choose all the things a WAITER says.", ru: "Выберите все фразы, которые говорит ОФИЦИАНТ.", uz: "OFITSIANT aytadigan barcha iboralarni tanlang." },
+          prompt: "Which sentences does the waiter say?",
+          options: ["Are you ready to order?", "Enjoy your meal!", "Could I have the bill, please?", "What would you like to drink?", "A table for two, please."], answer: [0, 1, 3],
+          hint: { en: "The guest asks for the bill and a table.", ru: "Счёт и столик просит гость.", uz: "Hisob va stolni mehmon so‘raydi." },
+          why: { en: "The waiter asks about ordering and drinks and says Enjoy your meal! The guest asks for the bill and a table.", ru: "Официант спрашивает о заказе и напитках и говорит Enjoy your meal! Счёт и столик просит гость.", uz: "Ofitsiant buyurtma va ichimlik haqida so‘raydi va Enjoy your meal! deydi. Hisob va stolni mehmon so‘raydi." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-restaurant-e15", kind: "dict", instr: DICT,
+          say: "Could we have the bill, please?",
+          answer: ["Could we have the bill, please?"],
+          hint: { en: "Six words. A polite question.", ru: "Шесть слов. Вежливый вопрос.", uz: "Olti so‘z. Muloyim savol." },
+          why: { en: "Could we have the bill, please? — asking to pay.", ru: "Could we have the bill, please? — просьба принести счёт.", uz: "Could we have the bill, please? — hisobni so‘rash." },
+        },
+      },
+      {
+        t: "speak", mode: "role",
+        prompt: {
+          en: "Role-play: you are the guest. Listen to the waiter and read the guest's lines aloud. Then do it again and order your own favourite food.",
+          ru: "Ролевая игра: вы — гость. Слушайте официанта и читайте вслух реплики гостя. Потом повторите и закажите свои любимые блюда.",
+          uz: "Rolli o‘yin: siz — mehmonsiz. Ofitsiantni tinglang va mehmonning gaplarini ovoz chiqarib o‘qing. Keyin yana takrorlang va sevimli taomlaringizni buyurtma qiling.",
+        },
+        lines: [
+          { who: "Waiter", voice: "m2", text: "Good evening. Have you got a reservation?", tr: { ru: "Добрый вечер. У вас есть бронь?", uz: "Xayrli kech. Bron qilganmisiz?" } },
+          { who: "Guest", voice: "f", text: "Yes, a table for two. The name is Rahimova.", tr: { ru: "Да, столик на двоих. Фамилия Рахимова.", uz: "Ha, ikki kishilik stol. Familiya — Rahimova." } },
+          { who: "Waiter", voice: "m2", text: "Here's the menu. What would you like to drink?", tr: { ru: "Вот меню. Что будете пить?", uz: "Mana menyu. Nima ichasiz?" } },
+          { who: "Guest", voice: "f", text: "Could I have some apple juice, please?", tr: { ru: "Можно мне яблочный сок, пожалуйста?", uz: "Menga olma sharbati bersangiz, iltimos." } },
+          { who: "Waiter", voice: "m2", text: "Are you ready to order?", tr: { ru: "Готовы заказать?", uz: "Buyurtma berishga tayyormisiz?" } },
+          { who: "Guest", voice: "f", text: "Yes. I'll have the salad for a starter and the beef for my main course.", tr: { ru: "Да. На закуску салат, а на основное — говядину.", uz: "Ha. Birinchisiga salat, asosiy taomga mol go‘shti olaman." } },
+          { who: "Waiter", voice: "m2", text: "Anything else?", tr: { ru: "Что-нибудь ещё?", uz: "Yana biror narsa?" } },
+          { who: "Guest", voice: "f", text: "No, thank you. That's all.", tr: { ru: "Нет, спасибо. Это всё.", uz: "Yo‘q, rahmat. Shu yetarli." } },
+        ],
+      },
+      {
+        t: "write", min: 30,
+        prompt: {
+          en: "You are in a restaurant with a friend. Write what you say: ask for a table, order a drink, a starter, a main course and a dessert, and ask for the bill.",
+          ru: "Вы в ресторане с другом. Напишите, что вы говорите: попросите столик, закажите напиток, закуску, основное блюдо и десерт и попросите счёт.",
+          uz: "Siz do‘stingiz bilan restorandasiz. Nima deyishingizni yozing: stol so‘rang, ichimlik, birinchi taom, asosiy taom va shirinlik buyurtma qiling, keyin hisobni so‘rang.",
+        },
+        tips: [
+          { en: "Use I'll have… and I'd like… — not I take or Give me.", ru: "Используйте I'll have… и I'd like… — не I take и не Give me.", uz: "I'll have… va I'd like… ishlating — I take va Give me emas." },
+          { en: "Add please to every request.", ru: "Добавляйте please к каждой просьбе.", uz: "Har bir iltimosga please qo‘shing." },
+        ],
+        model: "Good evening. A table for two, please. Could I have the menu, please? I'd like a glass of orange juice. For a starter I'll have the vegetable soup, and for my main course I'll have the chicken with rice. For dessert, I'd like the chocolate cake. Could we have the bill, please?",
+        modelTr: {
+          ru: "Добрый вечер. Столик на двоих, пожалуйста. Можно меню? Я бы хотел стакан апельсинового сока. На закуску я возьму овощной суп, а на основное — курицу с рисом. На десерт я бы хотел шоколадный торт. Принесите, пожалуйста, счёт.",
+          uz: "Xayrli kech. Ikki kishilik stol, iltimos. Menyuni bersangiz? Bir stakan apelsin sharbati istardim. Birinchisiga sabzavotli sho‘rva, asosiy taomga esa guruchli tovuq olaman. Shirinlikka shokoladli tort istardim. Hisobni olib kelsangiz, iltimos.",
+        },
+      },
+    ],
+    quiz: [
+      {
+        id: "a1-restaurant-q1", kind: "mc", instr: CHOOSE,
+        prompt: "We want to pay. Can I have the ___, please?",
+        options: ["menu", "bill", "tip"], answer: 1,
+        hint: { en: "The paper with the price.", ru: "Бумага с суммой.", uz: "Summa yozilgan qog‘oz." },
+        why: { en: "To pay, ask for the bill.", ru: "Чтобы заплатить, просят the bill.", uz: "To‘lash uchun the bill so‘raladi." },
+      },
+      {
+        id: "a1-restaurant-q2", kind: "fill",
+        instr: { en: "Write one word.", ru: "Впишите одно слово.", uz: "Bitta so‘z yozing." },
+        prompt: "I'll ___ the lamb kebab, please.",
+        answer: ["have"],
+        tr: { ru: "Я возьму шашлык из баранины, пожалуйста.", uz: "Qo‘y go‘shtidan kabob olaman, iltimos." },
+        hint: { en: "The fixed phrase for ordering: I'll …", ru: "Готовая фраза для заказа: I'll …", uz: "Buyurtma uchun tayyor ibora: I'll …" },
+        why: { en: "I'll have… = I decide now (for ordering).", ru: "I'll have… = «я возьму» (при заказе).", uz: "I'll have… = «shuni olaman» (buyurtmada)." },
+      },
+      {
+        id: "a1-restaurant-q3", kind: "mc", instr: CHOOSE,
+        prompt: "Waiter: Are you ready to order? — You: …",
+        options: ["Yes, I'll have the soup, please.", "Yes, give me soup.", "Yes, I take soup."], answer: 0,
+        hint: { en: "Polite + the fixed phrase for ordering.", ru: "Вежливо + готовая фраза для заказа.", uz: "Muloyim + buyurtma uchun tayyor ibora." },
+        why: { en: "I'll have the soup, please. Give me is rude; I take is a translation mistake.", ru: "I'll have the soup, please. Give me — грубо; I take — ошибка перевода.", uz: "I'll have the soup, please. Give me — qo‘pol; I take — tarjima xatosi." },
+      },
+      {
+        id: "a1-restaurant-q4", kind: "order", instr: ORDER_Q,
+        words: ["What", "would", "you", "like", "to", "drink?"],
+        tr: { ru: "Что вы будете пить?", uz: "Nima ichasiz?" },
+        hint: { en: "What + would + you + like + to + verb?", ru: "What + would + you + like + to + глагол?", uz: "What + would + you + like + to + fe’l?" },
+        why: { en: "What would you like to drink? — the waiter's question.", ru: "What would you like to drink? — вопрос официанта.", uz: "What would you like to drink? — ofitsiant savoli." },
+      },
+      {
+        id: "a1-restaurant-q5", kind: "mc", instr: CHOOSE,
+        prompt: "A tip is…",
+        options: ["extra money for the waiter", "the first dish", "a booked table"], answer: 0,
+        hint: { en: "You leave it on the table after you pay.", ru: "Его оставляют на столе после оплаты.", uz: "U to‘lovdan keyin stolda qoldiriladi." },
+        why: { en: "A tip is extra money to say thank you to the waiter.", ru: "Tip — чаевые, деньги в благодарность официанту.", uz: "Tip — ofitsiantga rahmat sifatida beriladigan pul." },
+      },
+    ],
+  },
+  {
+    id: "a1-body-health", level: "a1", unit: "a1-u13", title: "Body and health",
+    mins: 15, skills: ["vocabulary", "speaking", "listening"],
+    goal: {
+      en: "You will be able to say what is wrong when you are ill: I've got a headache / a cold / a sore throat, My back hurts, I feel tired, and ask a friend What's wrong?",
+      ru: "Вы научитесь говорить, что с вами, когда вы болеете: I've got a headache / a cold / a sore throat, My back hurts, I feel tired, — и спрашивать друга What's wrong?",
+      uz: "Siz kasal bo‘lganingizda nima bo‘lganini aytishni o‘rganasiz: I've got a headache / a cold / a sore throat, My back hurts, I feel tired — va do‘stingizdan What's wrong? deb so‘rashni.",
+    },
+    blocks: [
+      {
+        t: "explain",
+        head: { en: "I've got a… · My … hurts", ru: "I've got a… · My … hurts", uz: "I've got a… · My … hurts" },
+        body: {
+          en: "There are two easy ways to say what is wrong. 1) I've got a + problem: I've got a headache, a stomach ache, a sore throat, a cold, a cough, a temperature. Don't forget a! With he/she: He's got a cold. 2) My + body part + hurts: My head hurts. My back hurts. With plural body parts there is no -s: My eyes hurt. My feet hurt. Pronunciation: ache sounds like make /eɪk/: headache /ˈhedeɪk/. The ch in stomach sounds like k: /ˈstʌmək/.",
+          ru: "Есть два простых способа сказать, что болит. 1) I've got a + проблема: I've got a headache (у меня болит голова), a stomach ache (болит живот), a sore throat (болит горло), a cold (простуда), a cough (кашель), a temperature (температура). Не забывайте a! С he/she: He's got a cold. 2) My + часть тела + hurts: My head hurts. My back hurts (болит спина). Если часть тела во множественном числе — без -s: My eyes hurt. My feet hurt. Произношение: ache звучит как в make /eɪk/: headache /ˈhedeɪk/. ch в stomach читается как k: /ˈstʌmək/.",
+          uz: "Nima og‘riyotganini aytishning ikki oson usuli bor. 1) I've got a + muammo: I've got a headache (boshim og‘riyapti), a stomach ache (qornim og‘riyapti), a sore throat (tomog‘im og‘riyapti), a cold (shamollaganman), a cough (yo‘talim bor), a temperature (isitmam bor). a ni unutmang! he/she bilan: He's got a cold. 2) My + tana a’zosi + hurts: My head hurts. My back hurts (belim og‘riyapti). Tana a’zosi ko‘plikda bo‘lsa, -s yo‘q: My eyes hurt. My feet hurt. Talaffuz: ache — make dagi kabi /eɪk/: headache /ˈhedeɪk/. stomach dagi ch — k kabi o‘qiladi: /ˈstʌmək/.",
+        },
+        rules: [
+          { en: "I've got a headache / a stomach ache / a sore throat / a cold / a cough / a temperature.", ru: "I've got a headache / a stomach ache / a sore throat / a cold / a cough / a temperature.", uz: "I've got a headache / a stomach ache / a sore throat / a cold / a cough / a temperature." },
+          { en: "My head / back / leg hurts. · My eyes / feet / teeth hurt (no -s).", ru: "My head / back / leg hurts. · My eyes / feet / teeth hurt (без -s).", uz: "My head / back / leg hurts. · My eyes / feet / teeth hurt (-s siz)." },
+          { en: "He's got / She's got a cold. (has got with he/she)", ru: "He's got / She's got a cold. (с he/she — has got)", uz: "He's got / She's got a cold. (he/she bilan — has got)" },
+        ],
+        pattern: "I've got a + problem · My + body part + hurts",
+      },
+      {
+        t: "explain",
+        head: { en: "How do you feel?", ru: "Как вы себя чувствуете?", uz: "O‘zingizni qanday his qilyapsiz?" },
+        body: {
+          en: "Use I feel or I'm with adjectives: I feel tired. I'm ill. I feel better now. Ill and sick both mean “not well”. In British English I feel sick also means you want to vomit. Careful with cold: I'm cold = I need a warm jacket. I've got a cold = I'm ill, with a runny nose and a cough. Russian «у меня болит голова» is I've got a headache or My head hurts — never My head is ill. For medicine, we say take: Take this medicine.",
+          ru: "С прилагательными используйте I feel или I'm: I feel tired (я устал). I'm ill (я болен). I feel better now (мне уже лучше). Ill и sick оба значат «больной». В британском английском I feel sick ещё значит «меня тошнит». Осторожно с cold: I'm cold — мне холодно. I've got a cold — я простудился (насморк, кашель). «У меня болит голова» — I've got a headache или My head hurts, но никогда не My head is ill. С лекарством используем take: Take this medicine — Принимай это лекарство.",
+          uz: "Sifatlar bilan I feel yoki I'm ishlating: I feel tired (charchadim). I'm ill (kasalman). I feel better now (endi yaxshiroqman). Ill va sick ikkalasi ham «kasal» degani. Britaniya ingliz tilida I feel sick «ko‘nglim ayniyapti» ma’nosini ham beradi. cold bilan ehtiyot bo‘ling: I'm cold — sovqotyapman. I've got a cold — shamolladim (tumov, yo‘tal). «Boshim og‘riyapti» — I've got a headache yoki My head hurts; My head is ill — XATO. Dori bilan take ishlatiladi: Take this medicine — Bu dorini iching.",
+        },
+        rules: [
+          { en: "I feel tired / ill / better. · I'm ill / tired.", ru: "I feel tired / ill / better. · I'm ill / tired.", uz: "I feel tired / ill / better. · I'm ill / tired." },
+          { en: "I'm cold = I need a jacket · I've got a cold = an illness.", ru: "I'm cold = мне холодно · I've got a cold = простуда.", uz: "I'm cold = sovqotyapman · I've got a cold = shamollash." },
+          { en: "NOT My head is ill. → My head hurts. / I've got a headache.", ru: "НЕ My head is ill. → My head hurts. / I've got a headache.", uz: "My head is ill — XATO. → My head hurts. / I've got a headache." },
+        ],
+        pattern: "I feel + adjective · take medicine",
+      },
+      {
+        t: "examples",
+        items: [
+          { en: "I've got a headache.", tr: { ru: "У меня болит голова.", uz: "Boshim og‘riyapti." }, hl: "a headache" },
+          { en: "Aziz has got a stomach ache.", tr: { ru: "У Азиза болит живот.", uz: "Azizning qorni og‘riyapti." }, hl: "has got a stomach ache" },
+          { en: "She's got a sore throat and a cough.", tr: { ru: "У неё болит горло и кашель.", uz: "Uning tomog‘i og‘riyapti va yo‘tali bor." }, hl: "sore throat" },
+          {
+            en: "I've got a cold, so I'm at home today.", tr: { ru: "Я простужен, поэтому сегодня дома.", uz: "Shamollaganman, shuning uchun bugun uydaman." }, hl: "a cold",
+            note: { en: "a cold = an illness. I'm cold = I feel the low temperature.", ru: "a cold — простуда. I'm cold — мне холодно.", uz: "a cold — shamollash. I'm cold — sovqotyapman." },
+          },
+          {
+            en: "The baby has got a temperature.", tr: { ru: "У малыша температура.", uz: "Chaqaloqning isitmasi bor." }, hl: "temperature",
+            note: { en: "temperature (UK) = fever.", ru: "temperature (брит.) = fever (жар).", uz: "temperature (brit.) = fever (isitma)." },
+          },
+          { en: "My back hurts.", tr: { ru: "У меня болит спина.", uz: "Belim og‘riyapti." }, hl: "hurts" },
+          {
+            en: "My feet hurt after the long walk.", tr: { ru: "После долгой прогулки у меня болят ноги.", uz: "Uzoq sayrdan keyin oyoqlarim og‘riyapti." }, hl: "My feet hurt",
+            note: { en: "feet is plural, so hurt has no -s.", ru: "feet — множественное число, поэтому hurt без -s.", uz: "feet — ko‘plik, shuning uchun hurt -s siz." },
+          },
+          { en: "I'm very tired today.", tr: { ru: "Я сегодня очень устал.", uz: "Bugun juda charchadim." }, hl: "tired" },
+          { en: "Olga is ill, so she isn't at school.", tr: { ru: "Ольга болеет, поэтому её нет в школе.", uz: "Olga kasal, shuning uchun maktabda emas." }, hl: "ill" },
+          { en: "Take this medicine after dinner.", tr: { ru: "Прими это лекарство после ужина.", uz: "Bu dorini kechki ovqatdan keyin ich." }, hl: "medicine" },
+          { en: "I feel better now, thank you.", tr: { ru: "Мне уже лучше, спасибо.", uz: "Endi yaxshiroqman, rahmat." }, hl: "feel better" },
+        ],
+      },
+      {
+        t: "vocab",
+        words: [
+          { w: "throat", ipa: "/θrəʊt/", pos: "noun", def: { en: "the inside of your neck; food goes down it", ru: "внутренняя часть шеи, через неё проходит еда", uz: "bo‘yinning ichki qismi; ovqat undan o‘tadi" }, tr: { ru: "горло", uz: "tomoq" }, ex: "My throat is red.", exTr: { ru: "У меня красное горло.", uz: "Tomog‘im qizarib ketgan." } },
+          { w: "stomach", ipa: "/ˈstʌmək/", pos: "noun", def: { en: "the part of your body where food goes", ru: "часть тела, куда попадает еда", uz: "ovqat tushadigan tana qismi" }, tr: { ru: "живот, желудок", uz: "qorin, oshqozon" }, ex: "My stomach is empty.", exTr: { ru: "У меня пустой желудок.", uz: "Qornim och." } },
+          { w: "tooth", ipa: "/tuːθ/", pos: "noun", def: { en: "one of the white things in your mouth; plural teeth", ru: "один из белых зубов во рту; мн. ч. teeth", uz: "og‘izdagi oq tishlardan biri; ko‘pligi teeth" }, tr: { ru: "зуб", uz: "tish" }, ex: "I brush my teeth twice a day.", exTr: { ru: "Я чищу зубы два раза в день.", uz: "Men tishimni kuniga ikki marta yuvaman." } },
+          { w: "headache", ipa: "/ˈhedeɪk/", pos: "noun", def: { en: "a pain in your head", ru: "боль в голове", uz: "boshdagi og‘riq" }, tr: { ru: "головная боль", uz: "bosh og‘rig‘i" }, ex: "I've got a headache.", exTr: { ru: "У меня болит голова.", uz: "Boshim og‘riyapti." } },
+          { w: "stomach ache", ipa: "/ˈstʌmək eɪk/", pos: "noun", def: { en: "a pain in your stomach", ru: "боль в животе", uz: "qorindagi og‘riq" }, tr: { ru: "боль в животе", uz: "qorin og‘rig‘i" }, ex: "Too much ice cream gives me a stomach ache.", exTr: { ru: "От большого количества мороженого у меня болит живот.", uz: "Ko‘p muzqaymoqdan qornim og‘riydi." } },
+          { w: "sore throat", ipa: "/ˌsɔː ˈθrəʊt/", pos: "noun", def: { en: "your throat hurts when you eat or speak", ru: "горло болит, когда вы едите или говорите", uz: "ovqatlanganda yoki gapirganda tomoq og‘riydi" }, tr: { ru: "больное горло", uz: "tomoq og‘rig‘i" }, ex: "She's got a sore throat.", exTr: { ru: "У неё болит горло.", uz: "Uning tomog‘i og‘riyapti." } },
+          { w: "cold", ipa: "/kəʊld/", pos: "noun", def: { en: "a small illness: a runny nose and a cough", ru: "лёгкая болезнь: насморк и кашель", uz: "yengil kasallik: tumov va yo‘tal" }, tr: { ru: "простуда", uz: "shamollash" }, ex: "I've got a cold.", exTr: { ru: "Я простудился.", uz: "Shamolladim." } },
+          { w: "cough", ipa: "/kɒf/", pos: "noun", def: { en: "when air comes out of your throat with a loud noise", ru: "когда воздух с шумом выходит из горла", uz: "havo tomoqdan shovqin bilan chiqishi" }, tr: { ru: "кашель", uz: "yo‘tal" }, ex: "He's got a bad cough.", exTr: { ru: "У него сильный кашель.", uz: "Uning qattiq yo‘tali bor." } },
+          { w: "temperature", ipa: "/ˈtemprətʃə/", pos: "noun", def: { en: "when your body is too hot because you are ill", ru: "когда тело слишком горячее из-за болезни", uz: "kasallik tufayli tana juda issiq bo‘lishi" }, tr: { ru: "температура, жар", uz: "isitma, harorat" }, ex: "Have you got a temperature?", exTr: { ru: "У тебя есть температура?", uz: "Isitmang bormi?" } },
+          { w: "fever", ipa: "/ˈfiːvə/", pos: "noun", def: { en: "a high temperature (a medical or American word)", ru: "высокая температура (медицинское или американское слово)", uz: "yuqori harorat (tibbiy yoki amerikacha so‘z)" }, tr: { ru: "жар, лихорадка", uz: "isitma" }, ex: "The child has got a fever.", exTr: { ru: "У ребёнка жар.", uz: "Bolaning isitmasi bor." } },
+          { w: "tired", ipa: "/ˈtaɪəd/", pos: "adjective", def: { en: "you need to rest or sleep", ru: "вам нужно отдохнуть или поспать", uz: "dam olish yoki uxlash kerak" }, tr: { ru: "уставший", uz: "charchagan" }, ex: "I'm tired after work.", exTr: { ru: "Я устаю после работы.", uz: "Ishdan keyin charchayman." } },
+          { w: "ill", ipa: "/ɪl/", pos: "adjective", def: { en: "not well, not healthy (also sick)", ru: "нездоровый, больной (также sick)", uz: "sog‘lom emas, kasal (sick ham)" }, tr: { ru: "больной", uz: "kasal" }, ex: "My brother is ill today.", exTr: { ru: "Мой брат сегодня болеет.", uz: "Ukam bugun kasal." } },
+          { w: "medicine", ipa: "/ˈmedsn/", pos: "noun", def: { en: "something you take to get better", ru: "то, что принимают, чтобы выздороветь", uz: "tuzalish uchun qabul qilinadigan narsa" }, tr: { ru: "лекарство", uz: "dori" }, ex: "Take this medicine three times a day.", exTr: { ru: "Принимай это лекарство три раза в день.", uz: "Bu dorini kuniga uch marta ich." } },
+          { w: "hurt", ipa: "/hɜːt/", pos: "verb", def: { en: "to give you pain", ru: "причинять боль, болеть", uz: "og‘rimoq, og‘riq bermoq" }, tr: { ru: "болеть", uz: "og‘rimoq" }, ex: "My arm hurts.", exTr: { ru: "У меня болит рука.", uz: "Qo‘lim og‘riyapti." } },
+        ],
+      },
+      {
+        t: "dialog",
+        lines: [
+          { who: "Madina", voice: "f2", text: "Hi, Dilnoza! Are you at school today?", tr: { ru: "Привет, Дильноза! Ты сегодня в школе?", uz: "Salom, Dilnoza! Bugun maktabdamisan?" } },
+          { who: "Dilnoza", voice: "f", text: "No, I'm at home. I'm ill.", tr: { ru: "Нет, я дома. Я болею.", uz: "Yo‘q, uydaman. Kasalman." } },
+          { who: "Madina", voice: "f2", text: "Oh no! What's wrong?", tr: { ru: "Ой! Что случилось?", uz: "Voy! Nima bo‘ldi?" } },
+          { who: "Dilnoza", voice: "f", text: "I've got a cold. I've got a sore throat and a bad cough.", tr: { ru: "Я простудилась. У меня болит горло и сильный кашель.", uz: "Shamolladim. Tomog‘im og‘riyapti va qattiq yo‘talyapman." } },
+          { who: "Madina", voice: "f2", text: "Have you got a temperature?", tr: { ru: "У тебя есть температура?", uz: "Isitmang bormi?" } },
+          { who: "Dilnoza", voice: "f", text: "Yes, a little. And my head hurts too. I feel very tired.", tr: { ru: "Да, небольшая. И голова тоже болит. Я очень устала.", uz: "Ha, ozgina. Boshim ham og‘riyapti. Juda holsizman." } },
+          { who: "Madina", voice: "f2", text: "Poor you! Drink a lot of hot tea with lemon.", tr: { ru: "Бедняжка! Пей много горячего чая с лимоном.", uz: "Bechora! Limonli issiq choyni ko‘p ich." } },
+          { who: "Dilnoza", voice: "f", text: "Thanks. My mum is at the chemist's now. She's buying some medicine for me.", tr: { ru: "Спасибо. Мама сейчас в аптеке. Она покупает мне лекарство.", uz: "Rahmat. Oyim hozir dorixonada. Menga dori olyapti." } },
+          { who: "Madina", voice: "f2", text: "Get well soon!", tr: { ru: "Выздоравливай скорее!", uz: "Tezroq tuzalib ket!" } },
+        ],
+      },
+      {
+        t: "mistakes",
+        items: [
+          {
+            wrong: "My head is ill.", right: "My head hurts. / I've got a headache.",
+            why: { en: "A body part hurts; a person is ill. «Болит голова» = My head hurts.", ru: "Часть тела hurts, а человек ill. «Болит голова» = My head hurts.", uz: "Tana a’zosi hurts, odam esa ill bo‘ladi. «Boshim og‘riyapti» = My head hurts." },
+          },
+          {
+            wrong: "I have got headache.", right: "I have got a headache.",
+            why: { en: "headache, cold, cough and sore throat are countable: use a.", ru: "headache, cold, cough и sore throat — исчисляемые: нужен a.", uz: "headache, cold, cough va sore throat — sanaladigan otlar: a kerak." },
+          },
+          {
+            wrong: "My legs hurts.", right: "My legs hurt.",
+            why: { en: "legs is plural (= they), so no -s: My legs hurt.", ru: "legs — множественное число (= they), поэтому без -s: My legs hurt.", uz: "legs — ko‘plik (= they), shuning uchun -s yo‘q: My legs hurt." },
+          },
+          {
+            wrong: "I'm cold. (meaning: I've got an illness)", right: "I've got a cold.",
+            why: { en: "I'm cold = I feel the low temperature. The illness is I've got a cold.", ru: "I'm cold — мне холодно. Простуда — I've got a cold.", uz: "I'm cold — sovqotyapman. Shamollash — I've got a cold." },
+          },
+          {
+            wrong: "My tooths hurt.", right: "My teeth hurt.",
+            why: { en: "tooth has an irregular plural: one tooth, two teeth (like foot → feet).", ru: "У tooth неправильное множественное число: one tooth, two teeth (как foot → feet).", uz: "tooth ning ko‘pligi noto‘g‘ri: one tooth, two teeth (foot → feet kabi)." },
+          },
+        ],
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-body-health-e1", kind: "match",
+          instr: { en: "Match the problem with its meaning.", ru: "Соедините проблему с её значением.", uz: "Muammoni ma’nosi bilan moslang." },
+          pairs: [
+            { en: "a headache", m: { en: "a pain in your head", ru: "боль в голове", uz: "boshdagi og‘riq" } },
+            { en: "a sore throat", m: { en: "it hurts when you eat or speak", ru: "больно есть и говорить", uz: "ovqatlanish va gapirish og‘riqli" } },
+            { en: "a cough", m: { en: "a loud noise from your throat", ru: "громкий звук из горла", uz: "tomoqdan chiqadigan baland ovoz" } },
+            { en: "a temperature", m: { en: "your body is too hot", ru: "тело слишком горячее", uz: "tana juda issiq" } },
+            { en: "tired", m: { en: "you need to sleep", ru: "вам нужно поспать", uz: "uxlash kerak" } },
+          ],
+          hint: { en: "head + ache = pain in the head.", ru: "head + ache = боль в голове.", uz: "head + ache = boshdagi og‘riq." },
+          why: { en: "headache — head; sore throat — eating and speaking; cough — noise; temperature — hot; tired — sleep.", ru: "headache — голова; sore throat — есть и говорить; cough — звук; temperature — жар; tired — сон.", uz: "headache — bosh; sore throat — yeish va gapirish; cough — ovoz; temperature — issiq; tired — uyqu." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-body-health-e2", kind: "mc", instr: CHOOSE,
+          prompt: "Timur eats a lot of cake. Now he's got a ___.",
+          options: ["headache", "stomach ache", "sore throat"], answer: 1,
+          hint: { en: "Where does the food go?", ru: "Куда попадает еда?", uz: "Ovqat qayerga tushadi?" },
+          why: { en: "Too much food → a pain in the stomach: a stomach ache.", ru: "Слишком много еды → боль в животе: a stomach ache.", uz: "Juda ko‘p ovqat → qorin og‘rig‘i: a stomach ache." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-body-health-e3", kind: "mc", instr: CHOOSE,
+          prompt: "You have got a runny nose and a cough. You say: …",
+          options: ["I'm cold.", "I've got a cold.", "I've cold."], answer: 1,
+          wrong: {
+            0: { en: "I'm cold = you need a jacket, not an illness.", ru: "I'm cold — вам холодно, это не болезнь.", uz: "I'm cold — sovqotyapsiz, bu kasallik emas." },
+            2: { en: "You need got and a: I've got a cold.", ru: "Нужны got и a: I've got a cold.", uz: "got va a kerak: I've got a cold." },
+          },
+          hint: { en: "The illness takes a.", ru: "Болезнь — с артиклем a.", uz: "Kasallik a bilan keladi." },
+          why: { en: "The illness is a cold: I've got a cold.", ru: "Простуда — a cold: I've got a cold.", uz: "Shamollash — a cold: I've got a cold." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-body-health-e4", kind: "fill",
+          instr: { en: "Write one word.", ru: "Впишите одно слово.", uz: "Bitta so‘z yozing." },
+          prompt: "My eyes ___ after a long day at the computer.",
+          answer: ["hurt", "ache"],
+          tr: { ru: "После долгого дня за компьютером у меня болят глаза.", uz: "Kompyuter oldida uzoq kundan keyin ko‘zlarim og‘riydi." },
+          hint: { en: "eyes = plural, so no -s.", ru: "eyes — множественное число, без -s.", uz: "eyes — ko‘plik, -s siz." },
+          why: { en: "My eyes hurt. With a plural body part the verb has no -s.", ru: "My eyes hurt. С частью тела во множественном числе глагол без -s.", uz: "My eyes hurt. Ko‘plikdagi tana a’zosi bilan fe’l -s olmaydi." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-body-health-e5", kind: "fill",
+          instr: { en: "Write one word.", ru: "Впишите одно слово.", uz: "Bitta so‘z yozing." },
+          prompt: "He's got a high ___ — 39 degrees!",
+          answer: ["temperature", "fever"],
+          tr: { ru: "У него высокая температура — 39 градусов!", uz: "Uning isitmasi baland — 39 daraja!" },
+          hint: { en: "Your body is too hot.", ru: "Тело слишком горячее.", uz: "Tana juda issiq." },
+          why: { en: "A high temperature (or fever) = your body is too hot.", ru: "A high temperature (или fever) — высокая температура.", uz: "A high temperature (yoki fever) — yuqori harorat." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-body-health-e6", kind: "fix", instr: FIX,
+          sentence: "Aziz have got a bad cough.", at: 1, answer: ["has"],
+          hint: { en: "Aziz = he.", ru: "Азиз = he.", uz: "Aziz = he." },
+          why: { en: "With he/she: has got. Aziz has got a bad cough.", ru: "С he/she — has got: Aziz has got a bad cough.", uz: "he/she bilan — has got: Aziz has got a bad cough." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-body-health-e7", kind: "fix", instr: FIX,
+          sentence: "My legs hurts after football.", at: 2, answer: ["hurt", "ache"],
+          hint: { en: "legs = they.", ru: "legs = they.", uz: "legs = they." },
+          why: { en: "Plural subject → no -s: My legs hurt after football.", ru: "Подлежащее во множественном числе → без -s: My legs hurt after football.", uz: "Ega ko‘plikda → -s yo‘q: My legs hurt after football." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-body-health-e8", kind: "fix", instr: FIX,
+          sentence: "The dentist looks at my tooths.", at: 5, answer: ["teeth"],
+          hint: { en: "An irregular plural, like foot → feet.", ru: "Неправильное множественное число, как foot → feet.", uz: "Noto‘g‘ri ko‘plik, foot → feet kabi." },
+          why: { en: "one tooth → two teeth.", ru: "one tooth → two teeth.", uz: "one tooth → two teeth." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-body-health-e9", kind: "order", instr: ORDER,
+          words: ["I've", "got", "a", "sore", "throat."], extra: ["am"],
+          tr: { ru: "У меня болит горло.", uz: "Tomog‘im og‘riyapti." },
+          hint: { en: "I've got a + problem. One word is extra.", ru: "I've got a + проблема. Одно слово лишнее.", uz: "I've got a + muammo. Bitta so‘z ortiqcha." },
+          why: { en: "I've got a sore throat. — sore (adjective) before throat.", ru: "I've got a sore throat. — sore (прилагательное) перед throat.", uz: "I've got a sore throat. — sore (sifat) throat dan oldin." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-body-health-e10", kind: "order", instr: ORDER_Q,
+          words: ["Why", "are", "you", "so", "tired?"],
+          tr: { ru: "Почему ты такой уставший?", uz: "Nega bunchalik charchagansan?" },
+          hint: { en: "Why + are + you…?", ru: "Why + are + you…?", uz: "Why + are + you…?" },
+          why: { en: "In a question, are comes before you: Why are you so tired?", ru: "В вопросе are стоит перед you: Why are you so tired?", uz: "So‘roq gapda are you dan oldin: Why are you so tired?" },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-body-health-e11", kind: "listen", instr: LISTEN,
+          say: "I'm not at work today. I've got a bad cough and a temperature.",
+          prompt: "What's wrong with the man?",
+          options: ["A headache and a cold", "A cough and a temperature", "A stomach ache"], answer: 1,
+          hint: { en: "Listen for two problems after I've got.", ru: "Слушайте две проблемы после I've got.", uz: "I've got dan keyingi ikki muammoni tinglang." },
+          why: { en: "“I've got a bad cough and a temperature.”", ru: "«I've got a bad cough and a temperature» — кашель и температура.", uz: "“I've got a bad cough and a temperature” — yo‘tal va isitma." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-body-health-e12", kind: "listen", instr: LISTEN,
+          say: "My stomach doesn't hurt now, but I feel very tired.",
+          prompt: "How does she feel now?",
+          options: ["Her stomach hurts.", "She feels tired.", "She feels fine."], answer: 1,
+          wrong: {
+            0: { en: "Listen again: her stomach doesn't hurt now.", ru: "Послушайте ещё раз: живот уже не болит.", uz: "Yana tinglang: qorni endi og‘rimayapti." },
+            2: { en: "Not fine — listen after but.", ru: "Не хорошо — слушайте после but.", uz: "Yaxshi emas — but dan keyin tinglang." },
+          },
+          hint: { en: "Listen after but.", ru: "Слушайте после but.", uz: "but dan keyin tinglang." },
+          why: { en: "Her stomach is OK now, but she feels very tired.", ru: "Живот прошёл, но она очень устала.", uz: "Qorni tuzaldi, lekin u juda charchagan." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-body-health-e13", kind: "multi", instr: CHOOSE_ALL,
+          prompt: "Which sentences are correct?",
+          options: ["I've got a headache.", "I have got headache.", "My feet hurt.", "My head is ill.", "I feel tired."], answer: [0, 2, 4],
+          hint: { en: "Check a, the verb hurt and the word ill.", ru: "Проверьте a, глагол hurt и слово ill.", uz: "a, hurt fe’li va ill so‘zini tekshiring." },
+          why: { en: "Correct: I've got a headache, My feet hurt, I feel tired. headache needs a; a head hurts, it isn't ill.", ru: "Верно: I've got a headache, My feet hurt, I feel tired. headache нужен a; голова hurts, а не ill.", uz: "To‘g‘ri: I've got a headache, My feet hurt, I feel tired. headache ga a kerak; bosh hurts, ill emas." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-body-health-e14", kind: "dict", instr: DICT,
+          say: "My back hurts today.",
+          answer: ["My back hurts today."],
+          hint: { en: "Four words. hurts with -s.", ru: "Четыре слова. hurts с -s.", uz: "To‘rt so‘z. hurts -s bilan." },
+          why: { en: "My back hurts today. — back is singular, so hurts.", ru: "My back hurts today. — back в единственном числе, поэтому hurts.", uz: "My back hurts today. — back birlikda, shuning uchun hurts." },
+        },
+      },
+      {
+        t: "speak", mode: "shadow",
+        prompt: {
+          en: "Listen and repeat. Say ache like make /eɪk/, and stomach with a k sound.",
+          ru: "Послушайте и повторите. ache произносите как в make /eɪk/, а stomach — со звуком k.",
+          uz: "Tinglang va takrorlang. ache ni make dagi kabi /eɪk/, stomach ni esa k tovushi bilan ayting.",
+        },
+        lines: [
+          { voice: "f", text: "I've got a headache.", tr: { ru: "У меня болит голова.", uz: "Boshim og‘riyapti." } },
+          { voice: "m", text: "I've got a stomach ache.", tr: { ru: "У меня болит живот.", uz: "Qornim og‘riyapti." } },
+          { voice: "f2", text: "My throat hurts and I've got a cough.", tr: { ru: "У меня болит горло и кашель.", uz: "Tomog‘im og‘riyapti va yo‘talim bor." } },
+          { voice: "m2", text: "I feel very tired today.", tr: { ru: "Я сегодня очень устал.", uz: "Bugun o‘zimni juda charchagan his qilyapman." } },
+          { voice: "f", text: "I feel better now, thank you.", tr: { ru: "Мне уже лучше, спасибо.", uz: "Endi yaxshiroqman, rahmat." } },
+        ],
+      },
+      {
+        t: "write", min: 30,
+        prompt: {
+          en: "You are ill today and you can't go to school or work. Write a message to your teacher or a friend: what's wrong, what hurts and how you feel.",
+          ru: "Вы сегодня заболели и не можете пойти в школу или на работу. Напишите сообщение учителю или другу: что с вами, что болит и как вы себя чувствуете.",
+          uz: "Bugun kasal bo‘lib qoldingiz va maktab yoki ishga bora olmaysiz. O‘qituvchingiz yoki do‘stingizga xabar yozing: nima bo‘ldi, nima og‘riyapti va o‘zingizni qanday his qilyapsiz.",
+        },
+        tips: [
+          { en: "I've got a + problem (don't forget a).", ru: "I've got a + проблема (не забудьте a).", uz: "I've got a + muammo (a ni unutmang)." },
+          { en: "My + body part + hurts.", ru: "My + часть тела + hurts.", uz: "My + tana a’zosi + hurts." },
+          { en: "End with See you soon! or See you next week!", ru: "Закончите словами See you soon! или See you next week!", uz: "See you soon! yoki See you next week! bilan tugating." },
+        ],
+        model: "Hi Anna! Sorry, I can't come to the lesson today. I'm ill. I've got a bad cold and a sore throat. My head hurts too, and I've got a temperature. I feel very tired, so I'm in bed. See you next week! Timur",
+        modelTr: {
+          ru: "Привет, Анна! Извини, я не могу прийти сегодня на урок. Я заболел. У меня сильная простуда и болит горло. Ещё болит голова и есть температура. Я очень устал, поэтому лежу в постели. Увидимся на следующей неделе! Тимур",
+          uz: "Salom, Anna! Kechirasan, bugun darsga bora olmayman. Kasalman. Qattiq shamolladim, tomog‘im og‘riyapti. Boshim ham og‘riyapti, isitmam ham bor. Juda holsizman, shuning uchun yotibman. Kelasi haftada ko‘rishamiz! Timur",
+        },
+      },
+    ],
+    quiz: [
+      {
+        id: "a1-body-health-q1", kind: "mc", instr: CHOOSE,
+        prompt: "A pain in your head is…",
+        options: ["a headache", "a sore throat", "a cough"], answer: 0,
+        hint: { en: "head + ache.", ru: "head + ache.", uz: "head + ache." },
+        why: { en: "head + ache (pain) = headache.", ru: "head + ache (боль) = headache.", uz: "head + ache (og‘riq) = headache." },
+      },
+      {
+        id: "a1-body-health-q2", kind: "fill",
+        instr: { en: "Write one word.", ru: "Впишите одно слово.", uz: "Bitta so‘z yozing." },
+        prompt: "She's got a sore ___. She can't speak.",
+        answer: ["throat"],
+        tr: { ru: "У неё болит горло. Она не может говорить.", uz: "Uning tomog‘i og‘riyapti. U gapira olmaydi." },
+        hint: { en: "The inside of your neck.", ru: "Внутренняя часть шеи.", uz: "Bo‘yinning ichki qismi." },
+        why: { en: "a sore throat — it hurts when you speak.", ru: "a sore throat — больно говорить.", uz: "a sore throat — gapirish og‘riqli." },
+      },
+      {
+        id: "a1-body-health-q3", kind: "mc", instr: CHOOSE,
+        prompt: "My feet ___.",
+        options: ["hurt", "hurts", "is hurt"], answer: 0,
+        hint: { en: "feet = plural.", ru: "feet — множественное число.", uz: "feet — ko‘plik." },
+        why: { en: "Plural subject → hurt without -s.", ru: "Подлежащее во множественном числе → hurt без -s.", uz: "Ega ko‘plikda → hurt -s siz." },
+      },
+      {
+        id: "a1-body-health-q4", kind: "order", instr: ORDER_Q,
+        words: ["What's", "wrong", "with", "your", "leg?"],
+        tr: { ru: "Что у тебя с ногой?", uz: "Oyog‘ingga nima bo‘ldi?" },
+        hint: { en: "What's wrong with + body part?", ru: "What's wrong with + часть тела?", uz: "What's wrong with + tana a’zosi?" },
+        why: { en: "What's wrong with your leg? — asking about a problem.", ru: "What's wrong with your leg? — вопрос о проблеме.", uz: "What's wrong with your leg? — muammo haqida savol." },
+      },
+      {
+        id: "a1-body-health-q5", kind: "fix", instr: FIX,
+        sentence: "My brother has got a sore throat and he feel ill.", at: 9, answer: ["feels"],
+        hint: { en: "he + verb + -s.", ru: "he + глагол + -s.", uz: "he + fe’l + -s." },
+        why: { en: "Present Simple with he: he feels ill.", ru: "Present Simple с he: he feels ill.", uz: "he bilan Present Simple: he feels ill." },
+      },
+    ],
+  },
   // @@NEXT
 ];

@@ -1076,5 +1076,703 @@ export const LESSONS: ELesson[] = [
       },
     ],
   },
-  // @@MORE@@
+  {
+    id: "a1-tech", level: "a1", unit: "a1-u10", title: "Technology basics",
+    mins: 15, skills: ["vocabulary", "reading", "writing"],
+    goal: {
+      en: "You will be able to name everyday technology (phone, laptop, charger, Wi-Fi…) and say what you do with it: send a message, charge your phone, download an app.",
+      ru: "Вы сможете называть привычную технику (phone, laptop, charger, Wi-Fi…) и говорить, что вы с ней делаете: send a message, charge your phone, download an app.",
+      uz: "Siz kundalik texnikani (phone, laptop, charger, Wi-Fi…) nomlay olasiz va u bilan nima qilishingizni ayta olasiz: send a message, charge your phone, download an app.",
+    },
+    blocks: [
+      {
+        t: "explain",
+        head: { en: "Things and actions", ru: "Предметы и действия", uz: "Narsalar va harakatlar" },
+        body: {
+          en: "Many technology words in Russian and Uzbek come from English, so they look easy, but some are different. Learn the words in pairs: a verb + a noun. This way you can use them in sentences at once.",
+          ru: "Многие слова о технике пришли в русский и узбекский из английского, поэтому кажутся лёгкими, но некоторые отличаются. Учите слова парами: глагол + существительное. Так их сразу можно использовать в предложениях.",
+          uz: "Texnikaga oid ko‘p so‘zlar o‘zbek va rus tillariga ingliz tilidan kirgan, shuning uchun oson ko‘rinadi, lekin ba’zilari farq qiladi. So‘zlarni juft qilib o‘rganing: fe’l + ot. Shunda ularni darhol gapda ishlata olasiz.",
+        },
+        rules: [
+          { en: "send a message / an email · charge your phone · download an app · upload a photo · go online · enter your password.", ru: "send a message / an email (отправить сообщение / письмо) · charge your phone (зарядить телефон) · download an app (скачать приложение) · upload a photo (загрузить фото) · go online (выйти в интернет) · enter your password (ввести пароль).", uz: "send a message / an email (xabar / xat yubormoq) · charge your phone (telefonni quvvatlamoq) · download an app (ilova yuklab olmoq) · upload a photo (rasm joylamoq) · go online (internetga kirmoq) · enter your password (parolni kiritmoq)." },
+          { en: "download = from the internet to your phone. upload = from your phone to the internet.", ru: "download — из интернета на ваш телефон. upload — с вашего телефона в интернет.", uz: "download — internetdan telefoningizga. upload — telefoningizdan internetga." },
+          { en: "laptop = a small computer (ноутбук). notebook = a paper book for writing (тетрадь)!", ru: "laptop — это ноутбук. А notebook по-английски — бумажная тетрадь или блокнот!", uz: "laptop — noutbuk. notebook esa ingliz tilida qog‘oz daftar!" },
+        ],
+        pattern: "verb + noun: send a message · charge your phone · download an app",
+      },
+      {
+        t: "explain",
+        head: { en: "Talking about your devices now", ru: "Говорим о технике прямо сейчас", uz: "Qurilmalar haqida hozir gapiramiz" },
+        body: {
+          en: "Use the Present Continuous for what is happening with your devices now: My phone is charging. I'm downloading a film. The Wi-Fi isn't working. Say Wi-Fi as /ˈwaɪ.faɪ/ (“why-fie”), not “vee-fee”.",
+          ru: "Для того, что происходит с техникой сейчас, используйте Present Continuous: My phone is charging. I'm downloading a film. The Wi-Fi isn't working. Wi-Fi произносится /ˈwaɪ.faɪ/ («уай-фай»), а не «ви-фи».",
+          uz: "Qurilmalar bilan hozir nima bo‘layotganini aytish uchun Present Continuous ishlating: My phone is charging. I'm downloading a film. The Wi-Fi isn't working. Wi-Fi /ˈwaɪ.faɪ/ (“vay-fay”) deb talaffuz qilinadi, “vi-fi” emas.",
+        },
+        rules: [
+          { en: "My battery is low. = almost no power. My battery is dead. = no power at all.", ru: "My battery is low. — батарея почти села. My battery is dead. — батарея полностью села.", uz: "My battery is low. — quvvat deyarli tugagan. My battery is dead. — quvvat butunlay tugagan." },
+          { en: "online / offline: I'm online now. She's offline.", ru: "online / offline: I'm online now (я сейчас в сети). She's offline (её нет в сети).", uz: "online / offline: I'm online now (hozir tarmoqdaman). She's offline (u tarmoqda emas)." },
+        ],
+      },
+      {
+        t: "examples",
+        items: [
+          { en: "My phone is charging. Where's my charger?", tr: { ru: "Мой телефон заряжается. Где моя зарядка?", uz: "Telefonim quvvatlanyapti. Zaryadlovchim qayerda?" }, hl: "charging" },
+          { en: "I'm sending a message to my sister.", tr: { ru: "Я отправляю сообщение сестре.", uz: "Opamga xabar yuboryapman." }, hl: "sending a message" },
+          { en: "Can you send me an email?", tr: { ru: "Можешь прислать мне электронное письмо?", uz: "Menga elektron xat yubora olasanmi?" }, hl: "an email" },
+          {
+            en: "Timur is downloading a new app.", tr: { ru: "Тимур скачивает новое приложение.", uz: "Temur yangi ilova yuklab olyapti." }, hl: "downloading",
+            note: { en: "download: internet → your device.", ru: "download: интернет → ваше устройство.", uz: "download: internet → qurilmangiz." },
+          },
+          {
+            en: "Madina is uploading her photos.", tr: { ru: "Мадина загружает свои фотографии.", uz: "Madina rasmlarini joylayapti." }, hl: "uploading",
+            note: { en: "upload: your device → internet.", ru: "upload: ваше устройство → интернет.", uz: "upload: qurilmangiz → internet." },
+          },
+          { en: "What's the Wi-Fi password?", tr: { ru: "Какой пароль от Wi-Fi?", uz: "Wi-Fi paroli qanday?" }, hl: "password" },
+          { en: "My battery is low.", tr: { ru: "У меня садится батарея.", uz: "Batareyam tugayapti." }, hl: "battery is low" },
+          {
+            en: "I do my homework on my laptop.", tr: { ru: "Я делаю уроки на ноутбуке.", uz: "Uy vazifamni noutbukda qilaman." }, hl: "laptop",
+            note: { en: "laptop, not notebook!", ru: "laptop, а не notebook!", uz: "notebook emas, laptop!" },
+          },
+          { en: "The screen on my tablet is very big.", tr: { ru: "У моего планшета очень большой экран.", uz: "Planshetimning ekrani juda katta." }, hl: "screen" },
+          { en: "This website has free English lessons.", tr: { ru: "На этом сайте есть бесплатные уроки английского.", uz: "Bu saytda bepul ingliz tili darslari bor." }, hl: "website" },
+          { en: "Are you online? I can't see you.", tr: { ru: "Ты в сети? Я тебя не вижу.", uz: "Tarmoqdamisan? Seni ko‘rmayapman." }, hl: "online" },
+        ],
+      },
+      {
+        t: "vocab",
+        words: [
+          { w: "phone", ipa: "/fəʊn/", pos: "noun", def: { en: "a device for calls and messages", ru: "устройство для звонков и сообщений", uz: "qo‘ng‘iroq va xabarlar uchun qurilma" }, tr: { ru: "телефон", uz: "telefon" }, ex: "My phone is in my bag.", exTr: { ru: "Мой телефон в сумке.", uz: "Telefonim sumkamda." } },
+          { w: "laptop", ipa: "/ˈlæp.tɒp/", pos: "noun", def: { en: "a small computer you can carry", ru: "небольшой переносной компьютер", uz: "olib yurish mumkin bo‘lgan kichik kompyuter" }, tr: { ru: "ноутбук", uz: "noutbuk" }, ex: "I'm working on my laptop.", exTr: { ru: "Я работаю на ноутбуке.", uz: "Noutbukimda ishlayapman." } },
+          { w: "tablet", ipa: "/ˈtæb.lət/", pos: "noun", def: { en: "a flat computer with a big touch screen", ru: "плоский компьютер с большим сенсорным экраном", uz: "katta sensorli ekranli yassi kompyuter" }, tr: { ru: "планшет", uz: "planshet" }, ex: "My little brother watches cartoons on his tablet.", exTr: { ru: "Мой младший брат смотрит мультики на планшете.", uz: "Ukam planshetida multfilm ko‘radi." } },
+          { w: "charger", ipa: "/ˈtʃɑː.dʒə/", pos: "noun", def: { en: "a thing that gives power to a phone or laptop", ru: "то, что заряжает телефон или ноутбук", uz: "telefon yoki noutbukni quvvatlaydigan narsa" }, tr: { ru: "зарядное устройство", uz: "zaryadlovchi" }, ex: "Can I use your charger?", exTr: { ru: "Можно взять твою зарядку?", uz: "Zaryadlovchingdan foydalansam maylimi?" } },
+          { w: "app", ipa: "/æp/", pos: "noun", def: { en: "a program on a phone or tablet", ru: "программа на телефоне или планшете", uz: "telefon yoki planshetdagi dastur" }, tr: { ru: "приложение", uz: "ilova" }, ex: "This app helps me learn English.", exTr: { ru: "Это приложение помогает мне учить английский.", uz: "Bu ilova menga ingliz tilini o‘rganishga yordam beradi." } },
+          { w: "message", ipa: "/ˈmes.ɪdʒ/", pos: "noun", def: { en: "a short text you send to someone", ru: "короткий текст, который вы кому-то отправляете", uz: "kimgadir yuboradigan qisqa matn" }, tr: { ru: "сообщение", uz: "xabar" }, ex: "I have three new messages.", exTr: { ru: "У меня три новых сообщения.", uz: "Menda uchta yangi xabar bor." } },
+          { w: "email", ipa: "/ˈiː.meɪl/", pos: "noun", def: { en: "a letter you send on the internet", ru: "письмо, которое отправляют через интернет", uz: "internet orqali yuboriladigan xat" }, tr: { ru: "электронное письмо", uz: "elektron xat" }, ex: "My teacher is reading my email.", exTr: { ru: "Мой учитель читает моё письмо.", uz: "Ustozim xatimni o‘qiyapti." } },
+          { w: "website", ipa: "/ˈweb.saɪt/", pos: "noun", def: { en: "a place on the internet with pages", ru: "место в интернете со страницами", uz: "internetdagi sahifalardan iborat joy" }, tr: { ru: "сайт", uz: "sayt" }, ex: "The school has a new website.", exTr: { ru: "У школы новый сайт.", uz: "Maktabning yangi sayti bor." } },
+          { w: "password", ipa: "/ˈpɑːs.wɜːd/", pos: "noun", def: { en: "a secret word that opens your account", ru: "секретное слово для входа в аккаунт", uz: "akkauntingizni ochadigan maxfiy so‘z" }, tr: { ru: "пароль", uz: "parol" }, ex: "Don't tell anyone your password.", exTr: { ru: "Никому не говори свой пароль.", uz: "Parolingni hech kimga aytma." } },
+          { w: "download", ipa: "/ˌdaʊnˈləʊd/", pos: "verb", def: { en: "take a file from the internet to your device", ru: "переносить файл из интернета на устройство", uz: "faylni internetdan qurilmaga olmoq" }, tr: { ru: "скачивать", uz: "yuklab olmoq" }, ex: "I'm downloading a film for the trip.", exTr: { ru: "Я скачиваю фильм в дорогу.", uz: "Safar uchun film yuklab olyapman." } },
+          { w: "upload", ipa: "/ˌʌpˈləʊd/", pos: "verb", def: { en: "put a file from your device on the internet", ru: "размещать файл с устройства в интернете", uz: "faylni qurilmadan internetga joylamoq" }, tr: { ru: "загружать (в сеть)", uz: "joylamoq" }, ex: "She uploads a photo every day.", exTr: { ru: "Она каждый день выкладывает фото.", uz: "U har kuni bitta rasm joylaydi." } },
+          { w: "screen", ipa: "/skriːn/", pos: "noun", def: { en: "the flat glass part where you see pictures", ru: "плоская стеклянная часть, где видно изображение", uz: "tasvir ko‘rinadigan yassi shisha qism" }, tr: { ru: "экран", uz: "ekran" }, ex: "My phone screen is broken.", exTr: { ru: "У моего телефона разбит экран.", uz: "Telefonimning ekrani singan." } },
+          { w: "battery", ipa: "/ˈbæt.ər.i/", pos: "noun", def: { en: "the part that keeps power in a phone", ru: "часть, которая хранит заряд в телефоне", uz: "telefonda quvvatni saqlaydigan qism" }, tr: { ru: "батарея, аккумулятор", uz: "batareya" }, ex: "My battery is low.", exTr: { ru: "У меня садится батарея.", uz: "Batareyam tugayapti." } },
+          { w: "Wi-Fi", ipa: "/ˈwaɪ.faɪ/", pos: "noun", def: { en: "internet with no wires", ru: "интернет без проводов", uz: "simsiz internet" }, tr: { ru: "вай-фай", uz: "vay-fay" }, ex: "Is there Wi-Fi in this café?", exTr: { ru: "В этом кафе есть вай-фай?", uz: "Bu kafeda vay-fay bormi?" } },
+          { w: "online", ipa: "/ˌɒnˈlaɪn/", pos: "adjective", def: { en: "connected to the internet", ru: "подключённый к интернету", uz: "internetga ulangan" }, tr: { ru: "в сети, онлайн", uz: "tarmoqda, onlayn" }, ex: "My friends are online now.", exTr: { ru: "Мои друзья сейчас в сети.", uz: "Do‘stlarim hozir tarmoqda." } },
+        ],
+      },
+      {
+        t: "dialog",
+        lines: [
+          { who: "Grandma", voice: "f2", text: "Aziz, help me, please! My phone isn't working.", tr: { ru: "Азиз, помоги, пожалуйста! Мой телефон не работает.", uz: "Aziz, yordam ber, iltimos! Telefonim ishlamayapti." } },
+          { who: "Aziz", voice: "m", text: "Let me see. Oh, the battery is dead. Where's your charger?", tr: { ru: "Дай посмотреть. А, батарея села. Где твоя зарядка?", uz: "Ko‘rsating-chi. E, batareya butunlay tugabdi. Zaryadlovchingiz qayerda?" } },
+          { who: "Grandma", voice: "f2", text: "It's in my bag.", tr: { ru: "В сумке.", uz: "Sumkamda." } },
+          { who: "Aziz", voice: "m", text: "OK, it's charging now. What do you want to do?", tr: { ru: "Так, теперь он заряжается. Что ты хочешь сделать?", uz: "Mana, hozir quvvatlanyapti. Nima qilmoqchisiz?" } },
+          { who: "Grandma", voice: "f2", text: "I want to send a message to your aunt in Moscow.", tr: { ru: "Хочу отправить сообщение твоей тёте в Москву.", uz: "Moskvadagi xolangga xabar yubormoqchiman." } },
+          { who: "Aziz", voice: "m", text: "Easy! The Wi-Fi is on. Open this app and write your message here.", tr: { ru: "Легко! Вай-фай включён. Открой это приложение и напиши сообщение здесь.", uz: "Oson! Vay-fay yoqilgan. Mana bu ilovani oching va xabaringizni shu yerga yozing." } },
+          { who: "Grandma", voice: "f2", text: "Thank you, my clever boy!", tr: { ru: "Спасибо, мой умный мальчик!", uz: "Rahmat, aqlli bolam!" } },
+        ],
+      },
+      {
+        t: "mistakes",
+        items: [
+          {
+            wrong: "I do my homework on my notebook.", right: "I do my homework on my laptop.",
+            why: { en: "In English a notebook is a paper book. A small computer is a laptop.", ru: "По-английски notebook — это бумажная тетрадь. Ноутбук — laptop.", uz: "Ingliz tilida notebook — qog‘oz daftar. Noutbuk — laptop." },
+          },
+          {
+            wrong: "What is your parol?", right: "What is your password?",
+            why: { en: "The Russian/Uzbek word “parol” is password in English.", ru: "Русское «пароль» по-английски — password.", uz: "O‘zbekcha “parol” ingliz tilida password." },
+          },
+          {
+            wrong: "Send me message.", right: "Send me a message.",
+            why: { en: "message is a countable noun: it needs a.", ru: "message — исчисляемое существительное, перед ним нужен артикль a.", uz: "message — sanaladigan ot, oldidan a artikli kerak." },
+          },
+          {
+            wrong: "I'm downloading my photos to Instagram.", right: "I'm uploading my photos to Instagram.",
+            why: { en: "Your photos go from your phone to the internet: that is upload.", ru: "Фото идут с телефона в интернет — это upload.", uz: "Rasmlar telefondan internetga ketadi — bu upload." },
+          },
+          {
+            wrong: "My phone sat down.", right: "My battery is dead.",
+            why: { en: "Don't translate «телефон сел». Say: My battery is dead / low.", ru: "Не переводите «телефон сел» дословно. Говорите: My battery is dead / low.", uz: "“Telefon o‘chib qoldi” ni so‘zma-so‘z tarjima qilmang. Ayting: My battery is dead / low." },
+          },
+          {
+            wrong: "I am in the internet.", right: "I am online.",
+            why: { en: "Say online, or on the internet, not in the internet.", ru: "Говорят online или on the internet, а не in the internet.", uz: "online yoki on the internet deyiladi, in the internet emas." },
+          },
+        ],
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-tech-e1", kind: "match",
+          instr: { en: "Match the word with its meaning.", ru: "Соедините слово с его значением.", uz: "So‘zni ma’nosi bilan moslang." },
+          pairs: [
+            { en: "charger", m: { en: "it gives power to your phone", ru: "заряжает телефон", uz: "telefonni quvvatlaydi" } },
+            { en: "password", m: { en: "a secret word", ru: "секретное слово", uz: "maxfiy so‘z" } },
+            { en: "screen", m: { en: "where you see pictures", ru: "где видно изображение", uz: "tasvir ko‘rinadigan joy" } },
+            { en: "app", m: { en: "a program on a phone", ru: "программа на телефоне", uz: "telefondagi dastur" } },
+            { en: "website", m: { en: "pages on the internet", ru: "страницы в интернете", uz: "internetdagi sahifalar" } },
+          ],
+          hint: { en: "Think about what each thing does.", ru: "Подумайте, для чего нужна каждая вещь.", uz: "Har bir narsa nima uchun kerakligini o‘ylang." },
+          why: { en: "charger = power · password = secret word · screen = pictures · app = program · website = internet pages.", ru: "charger — зарядка · password — пароль · screen — экран · app — приложение · website — сайт.", uz: "charger — zaryadlovchi · password — parol · screen — ekran · app — ilova · website — sayt." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-tech-e2", kind: "mc", instr: CHOOSE,
+          prompt: "My phone is dead. I need my ___.",
+          options: ["charger", "website", "password"], answer: 0,
+          hint: { en: "What gives power to a phone?", ru: "Что заряжает телефон?", uz: "Telefonni nima quvvatlaydi?" },
+          why: { en: "A dead phone needs a charger.", ru: "Севшему телефону нужна зарядка — charger.", uz: "O‘chib qolgan telefonga zaryadlovchi — charger kerak." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-tech-e3", kind: "mc", instr: CHOOSE,
+          prompt: "I'm putting my holiday photos on the internet. I'm ___ them.",
+          options: ["downloading", "uploading", "charging"], answer: 1,
+          wrong: { 0: { en: "download = from the internet to you. Here the photos go to the internet.", ru: "download — из интернета к вам. Здесь фото идут в интернет.", uz: "download — internetdan sizga. Bu yerda rasmlar internetga ketyapti." } },
+          hint: { en: "up = to the internet, down = from the internet.", ru: "up — в интернет, down — из интернета.", uz: "up — internetga, down — internetdan." },
+          why: { en: "From your phone to the internet = upload.", ru: "С телефона в интернет = upload.", uz: "Telefondan internetga = upload." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-tech-e4", kind: "fill",
+          instr: { en: "Write the missing word.", ru: "Впишите пропущенное слово.", uz: "Tushirib qoldirilgan so‘zni yozing." },
+          prompt: "Can you send me an ___? My address is madina@mail.uz.",
+          answer: ["email", "e-mail"],
+          tr: { ru: "Можешь прислать мне письмо? Мой адрес madina@mail.uz.", uz: "Menga elektron xat yubora olasanmi? Manzilim madina@mail.uz." },
+          hint: { en: "The address has @.", ru: "В адресе есть @.", uz: "Manzilda @ bor." },
+          why: { en: "An address with @ is for an email.", ru: "Адрес с @ — для email.", uz: "@ li manzil email uchun." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-tech-e5", kind: "fill",
+          instr: { en: "Write the missing word.", ru: "Впишите пропущенное слово.", uz: "Tushirib qoldirilgan so‘zni yozing." },
+          prompt: "My phone's ___ is low. Can I use your charger?",
+          answer: ["battery"],
+          tr: { ru: "У моего телефона садится батарея. Можно взять твою зарядку?", uz: "Telefonimning batareyasi tugayapti. Zaryadlovchingdan foydalansam maylimi?" },
+          hint: { en: "It keeps the power in the phone.", ru: "Она хранит заряд в телефоне.", uz: "U telefonda quvvatni saqlaydi." },
+          why: { en: "The battery is low → we need a charger.", ru: "Батарея садится → нужна зарядка.", uz: "Batareya tugayapti → zaryadlovchi kerak." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-tech-e6", kind: "fill",
+          instr: { en: "Write the missing word.", ru: "Впишите пропущенное слово.", uz: "Tushirib qoldirilgan so‘zni yozing." },
+          prompt: "What's the Wi-Fi ___? — It's sunflower25.",
+          answer: ["password"],
+          tr: { ru: "Какой пароль от Wi-Fi? — sunflower25.", uz: "Wi-Fi paroli qanday? — sunflower25." },
+          hint: { en: "A secret word for the Wi-Fi.", ru: "Секретное слово для Wi-Fi.", uz: "Wi-Fi uchun maxfiy so‘z." },
+          why: { en: "sunflower25 is the password.", ru: "sunflower25 — это пароль (password).", uz: "sunflower25 — bu parol (password)." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-tech-e7", kind: "mc", instr: CHOOSE,
+          prompt: "Which verb goes with a message?",
+          options: ["make a message", "send a message", "do a message"], answer: 1,
+          hint: { en: "You write it and then you…", ru: "Вы пишете его, а потом…", uz: "Uni yozasiz, keyin esa…" },
+          why: { en: "We send a message (and send an email).", ru: "Говорят send a message (и send an email).", uz: "send a message deyiladi (send an email ham)." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-tech-e8", kind: "fix", instr: FIX,
+          sentence: "I am writing a mesage to my sister.", at: 4, answer: ["message"],
+          hint: { en: "Check the spelling.", ru: "Проверьте написание.", uz: "Imloni tekshiring." },
+          why: { en: "message has two s: m-e-s-s-a-g-e.", ru: "В message две s: m-e-s-s-a-g-e.", uz: "message da ikkita s bor: m-e-s-s-a-g-e." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-tech-e9", kind: "fix", instr: FIX,
+          sentence: "I do my homework on my new notebook every evening.", at: 7, answer: ["laptop"],
+          hint: { en: "A false friend: it means a small computer here.", ru: "Ложный друг: здесь имеется в виду компьютер.", uz: "Soxta do‘st: bu yerda kompyuter nazarda tutilgan." },
+          why: { en: "A small computer is a laptop. A notebook is a paper book.", ru: "Ноутбук — laptop. notebook — бумажная тетрадь.", uz: "Noutbuk — laptop. notebook — qog‘oz daftar." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-tech-e10", kind: "order", instr: ORDER,
+          words: ["I", "am", "downloading", "a", "new", "app"],
+          tr: { ru: "Я скачиваю новое приложение.", uz: "Yangi ilova yuklab olyapman." },
+          hint: { en: "I + am + -ing + a + adjective + noun.", ru: "I + am + -ing + a + прилагательное + существительное.", uz: "I + am + -ing + a + sifat + ot." },
+          why: { en: "I am downloading a new app.", ru: "I am downloading a new app.", uz: "I am downloading a new app." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-tech-e11", kind: "order", instr: ORDER,
+          words: ["She", "is", "sending", "an", "email", "to", "her", "teacher"],
+          tr: { ru: "Она отправляет письмо своему учителю.", uz: "U ustoziga elektron xat yuboryapti." },
+          hint: { en: "send + an email + to + person.", ru: "send + an email + to + человек.", uz: "send + an email + to + odam." },
+          why: { en: "She is sending an email to her teacher.", ru: "She is sending an email to her teacher.", uz: "She is sending an email to her teacher." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-tech-e12", kind: "multi",
+          instr: { en: "Choose all the correct answers.", ru: "Выберите все правильные ответы.", uz: "Barcha to‘g‘ri javoblarni tanlang." },
+          prompt: "Which things can you charge?",
+          options: ["a phone", "a laptop", "a password", "a tablet", "a website"], answer: [0, 1, 3],
+          hint: { en: "Which things have a battery?", ru: "У каких вещей есть батарея?", uz: "Qaysi narsalarda batareya bor?" },
+          why: { en: "Phones, laptops and tablets have batteries. A password and a website don't.", ru: "У телефона, ноутбука и планшета есть батарея. У пароля и сайта — нет.", uz: "Telefon, noutbuk va planshetda batareya bor. Parol va saytda yo‘q." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-tech-e13", kind: "listen", instr: LISTEN,
+          say: "Hi, Mum. I can't call you now because my battery is low. I'm sending you a message.",
+          prompt: "Why can't he call?",
+          options: ["His battery is low.", "He has no Wi-Fi.", "He doesn't know the number."], answer: 0,
+          hint: { en: "Listen after “because”.", ru: "Слушайте после «because».", uz: "“because” dan keyin quloq soling." },
+          why: { en: "…because my battery is low.", ru: "…because my battery is low — потому что садится батарея.", uz: "…because my battery is low — chunki batareyam tugayapti." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-tech-e14", kind: "listen", instr: LISTEN,
+          say: "The Wi-Fi in the café isn't working, so Anna is doing her homework offline on her tablet.",
+          prompt: "What is Anna using?",
+          options: ["Her laptop", "Her tablet", "Her phone"], answer: 1,
+          hint: { en: "Listen to the last words.", ru: "Слушайте последние слова.", uz: "Oxirgi so‘zlarga quloq soling." },
+          why: { en: "…on her tablet.", ru: "…on her tablet — на планшете.", uz: "…on her tablet — planshetida." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-tech-e15", kind: "dict", instr: DICT,
+          say: "I'm online at the moment.",
+          answer: ["I'm online at the moment.", "I am online at the moment."],
+          hint: { en: "Five words. online = on the internet.", ru: "Пять слов. online — в сети.", uz: "Beshta so‘z. online — tarmoqda." },
+          why: { en: "I'm online at the moment.", ru: "I'm online at the moment. — Я сейчас в сети.", uz: "I'm online at the moment. — Hozir tarmoqdaman." },
+        },
+      },
+      {
+        t: "speak", mode: "shadow",
+        prompt: {
+          en: "Listen and repeat these useful sentences. Say Wi-Fi as “why-fie”.",
+          ru: "Послушайте и повторите эти полезные фразы. Wi-Fi произносите «уай-фай».",
+          uz: "Ushbu foydali gaplarni tinglang va takrorlang. Wi-Fi ni “vay-fay” deb ayting.",
+        },
+        lines: [
+          { voice: "f", text: "My battery is low. Can I use your charger?", tr: { ru: "У меня садится батарея. Можно взять твою зарядку?", uz: "Batareyam tugayapti. Zaryadlovchingdan foydalansam maylimi?" } },
+          { voice: "m", text: "What's the Wi-Fi password?", tr: { ru: "Какой пароль от вай-фая?", uz: "Vay-fay paroli qanday?" } },
+          { voice: "f2", text: "I'm sending you a message now.", tr: { ru: "Я отправляю тебе сообщение.", uz: "Hozir senga xabar yuboryapman." } },
+          { voice: "m2", text: "Can you send me an email?", tr: { ru: "Можешь прислать мне письмо?", uz: "Menga elektron xat yubora olasanmi?" } },
+          { voice: "f", text: "I'm downloading a new app.", tr: { ru: "Я скачиваю новое приложение.", uz: "Yangi ilova yuklab olyapman." } },
+        ],
+      },
+      {
+        t: "write", min: 25,
+        prompt: {
+          en: "Write about your phone or laptop. What do you usually do on it? What apps or websites do you like? What are you doing on it today?",
+          ru: "Напишите о своём телефоне или ноутбуке. Что вы обычно на нём делаете? Какие приложения или сайты вам нравятся? Что вы делаете на нём сегодня?",
+          uz: "Telefoningiz yoki noutbukingiz haqida yozing. Odatda unda nima qilasiz? Qaysi ilova yoki saytlar sizga yoqadi? Bugun unda nima qilyapsiz?",
+        },
+        tips: [
+          { en: "Use word pairs: send a message, download an app, charge my phone.", ru: "Используйте пары слов: send a message, download an app, charge my phone.", uz: "So‘z juftliklarini ishlating: send a message, download an app, charge my phone." },
+          { en: "Habits → Present Simple; today → Present Continuous.", ru: "Привычки → Present Simple; сегодня → Present Continuous.", uz: "Odatlar → Present Simple; bugun → Present Continuous." },
+        ],
+        model: "I have a black phone and an old laptop. I usually send messages to my friends and watch videos on my phone. I like a good English app. Today I am downloading a new game, and my laptop is charging.",
+        modelTr: {
+          ru: "У меня чёрный телефон и старый ноутбук. Обычно я отправляю сообщения друзьям и смотрю видео на телефоне. Мне нравится одно хорошее приложение для английского. Сегодня я скачиваю новую игру, а мой ноутбук заряжается.",
+          uz: "Menda qora telefon va eski noutbuk bor. Odatda do‘stlarimga xabar yuboraman va telefonimda video ko‘raman. Menga bitta yaxshi ingliz tili ilovasi yoqadi. Bugun yangi o‘yin yuklab olyapman, noutbukim esa quvvatlanyapti.",
+        },
+      },
+    ],
+    quiz: [
+      {
+        id: "a1-tech-q1", kind: "mc", instr: CHOOSE,
+        prompt: "My phone's battery is low. Where's my ___?",
+        options: ["charger", "website", "password"], answer: 0,
+        hint: { en: "It gives power.", ru: "Он даёт заряд.", uz: "U quvvat beradi." },
+        why: { en: "A low battery needs a charger.", ru: "Севшей батарее нужна зарядка.", uz: "Tugayotgan batareyaga zaryadlovchi kerak." },
+      },
+      {
+        id: "a1-tech-q2", kind: "fill",
+        instr: { en: "Write the missing verb with -ing.", ru: "Впишите пропущенный глагол с -ing.", uz: "Tushirib qoldirilgan fe’lni -ing bilan yozing." },
+        prompt: "I'm ___ a message to my brother. He's waiting for it.",
+        answer: ["sending", "writing"],
+        tr: { ru: "Я отправляю сообщение брату. Он его ждёт.", uz: "Akamga xabar yuboryapman. U kutyapti." },
+        hint: { en: "What do we do with a message?", ru: "Что мы делаем с сообщением?", uz: "Xabar bilan nima qilamiz?" },
+        why: { en: "send a message → I'm sending a message.", ru: "send a message → I'm sending a message.", uz: "send a message → I'm sending a message." },
+      },
+      {
+        id: "a1-tech-q3", kind: "match",
+        instr: { en: "Match the verb with its meaning.", ru: "Соедините глагол с его значением.", uz: "Fe’lni ma’nosi bilan moslang." },
+        pairs: [
+          { en: "download", m: { en: "internet → your device", ru: "интернет → ваше устройство", uz: "internet → qurilmangiz" } },
+          { en: "upload", m: { en: "your device → internet", ru: "ваше устройство → интернет", uz: "qurilmangiz → internet" } },
+          { en: "charge", m: { en: "give power to a battery", ru: "заряжать батарею", uz: "batareyani quvvatlamoq" } },
+        ],
+        hint: { en: "down = to you, up = to the internet.", ru: "down — к вам, up — в интернет.", uz: "down — sizga, up — internetga." },
+        why: { en: "download = get from the internet; upload = put on the internet; charge = give power.", ru: "download — скачать; upload — загрузить в сеть; charge — зарядить.", uz: "download — yuklab olish; upload — joylash; charge — quvvatlash." },
+      },
+      {
+        id: "a1-tech-q4", kind: "fix", instr: FIX,
+        sentence: "Please write your pasword here.", at: 3, answer: ["password"],
+        hint: { en: "pass + word.", ru: "pass + word.", uz: "pass + word." },
+        why: { en: "password = pass + word: double s.", ru: "password = pass + word: две s.", uz: "password = pass + word: ikkita s." },
+      },
+      {
+        id: "a1-tech-q5", kind: "mc", instr: CHOOSE,
+        prompt: "Which word means “connected to the internet”?",
+        options: ["online", "screen", "charger"], answer: 0,
+        hint: { en: "I'm ___ now.", ru: "I'm ___ now.", uz: "I'm ___ now." },
+        why: { en: "online = connected to the internet.", ru: "online — в сети, подключён к интернету.", uz: "online — tarmoqda, internetga ulangan." },
+      },
+    ],
+  },
+  {
+    id: "a1-phone-call", level: "a1", unit: "a1-u10", title: "A simple phone call",
+    mins: 15, skills: ["speaking", "listening", "vocabulary"],
+    goal: {
+      en: "You will be able to make a simple phone call: say who you are, ask for a person, take or leave a message and say you will call back.",
+      ru: "Вы сможете сделать простой телефонный звонок: представиться, попросить нужного человека, принять или оставить сообщение и сказать, что перезвоните.",
+      uz: "Siz oddiy telefon qo‘ng‘irog‘ini amalga oshira olasiz: o‘zingizni tanishtirish, kerakli odamni so‘rash, xabar qabul qilish yoki qoldirish va qayta qo‘ng‘iroq qilishingizni aytish.",
+    },
+    blocks: [
+      {
+        t: "explain",
+        head: { en: "Starting a call", ru: "Как начать разговор", uz: "Qo‘ng‘iroqni qanday boshlash kerak" },
+        body: {
+          en: "On the phone, people can't see you, so say who you are first. In English we say “This is…”, not “I am…”. Then ask for the person politely with Can I speak to…, please? If you answer the phone and the person is you, say “Speaking.” If you need to go and get someone, say “Just a moment, please.”",
+          ru: "По телефону вас не видят, поэтому сначала скажите, кто вы. По-английски говорят «This is…», а не «I am…». Затем вежливо попросите нужного человека: Can I speak to…, please? Если спрашивают вас, ответьте «Speaking» («Я слушаю», «Это я»). Если нужно позвать кого-то, скажите «Just a moment, please» («Минуточку»).",
+          uz: "Telefonda sizni ko‘rishmaydi, shuning uchun avval kimligingizni ayting. Ingliz tilida “I am…” emas, “This is…” deyiladi. Keyin kerakli odamni xushmuomalalik bilan so‘rang: Can I speak to…, please? Agar sizni so‘rashsa, “Speaking” (“Men eshitaman”, “Bu menman”) deng. Kimnidir chaqirish kerak bo‘lsa, “Just a moment, please” (“Bir daqiqa”) deng.",
+        },
+        rules: [
+          { en: "Hello, this is Aziz. (NOT Hello, I am Aziz.)", ru: "Hello, this is Aziz. (НЕ Hello, I am Aziz.)", uz: "Hello, this is Aziz. (Hello, I am Aziz — XATO.)" },
+          { en: "Can I speak to Madina, please?", ru: "Can I speak to Madina, please? — Можно Мадину, пожалуйста?", uz: "Can I speak to Madina, please? — Madina bilan gaplashsam bo‘ladimi?" },
+          { en: "Answers: Speaking. / Just a moment, please. / Who's calling, please?", ru: "Ответы: Speaking. (Это я.) / Just a moment, please. (Минуточку.) / Who's calling, please? (Кто звонит?)", uz: "Javoblar: Speaking. (Bu menman.) / Just a moment, please. (Bir daqiqa.) / Who's calling, please? (Kim qo‘ng‘iroq qilyapti?)" },
+        ],
+        pattern: "Hello, this is + name. Can I speak to + name, please?",
+      },
+      {
+        t: "explain",
+        head: { en: "When the person isn't there", ru: "Когда нужного человека нет", uz: "Kerakli odam bo‘lmasa" },
+        body: {
+          en: "If the person can't come to the phone, explain with the Present Continuous: He's not here right now. She's having a shower. Then offer to take a message. The caller can leave a message or say I'll call back later. Strategy: speak slowly, spell names letter by letter and say phone numbers in small groups.",
+          ru: "Если человек не может подойти, объясните это с помощью Present Continuous: He's not here right now. She's having a shower. Затем предложите принять сообщение. Звонящий может оставить сообщение или сказать I'll call back later (перезвоню позже). Совет: говорите медленно, называйте имена по буквам, а номера телефонов — небольшими группами цифр.",
+          uz: "Agar odam telefonga kela olmasa, buni Present Continuous bilan tushuntiring: He's not here right now. She's having a shower. Keyin xabar qabul qilishni taklif qiling. Qo‘ng‘iroq qiluvchi xabar qoldirishi yoki I'll call back later (keyinroq qayta qo‘ng‘iroq qilaman) deyishi mumkin. Maslahat: sekin gapiring, ismlarni harfma-harf ayting, telefon raqamlarini kichik guruhlarga bo‘lib ayting.",
+        },
+        rules: [
+          { en: "Sorry, he's not here right now. / She's busy at the moment.", ru: "Sorry, he's not here right now. (Извините, его сейчас нет.) / She's busy at the moment. (Она сейчас занята.)", uz: "Sorry, he's not here right now. (Kechirasiz, u hozir yo‘q.) / She's busy at the moment. (U hozir band.)" },
+          { en: "Can I take a message? (I write it) · Can I leave a message? (you give it)", ru: "Can I take a message? — Что-нибудь передать? (записываю я) · Can I leave a message? — Можно оставить сообщение? (оставляете вы)", uz: "Can I take a message? — Biror narsa yetkazaymi? (men yozib olaman) · Can I leave a message? — Xabar qoldirsam bo‘ladimi? (siz qoldirasiz)" },
+          { en: "I'll call back later. · Thanks. Bye!", ru: "I'll call back later. — Я перезвоню позже. · Thanks. Bye! — Спасибо. Пока!", uz: "I'll call back later. — Keyinroq qayta qo‘ng‘iroq qilaman. · Thanks. Bye! — Rahmat. Xayr!" },
+          { en: "Don't say “Wait!” — it sounds rude. Say “Just a moment, please.”", ru: "Не говорите «Wait!» — это звучит грубо. Говорите «Just a moment, please».", uz: "“Wait!” demang — qo‘pol eshitiladi. “Just a moment, please” deng." },
+        ],
+      },
+      {
+        t: "examples",
+        items: [
+          {
+            en: "Hello, this is Dilnoza.", tr: { ru: "Алло, это Дильноза.", uz: "Allo, bu Dilnoza." }, hl: "this is",
+            note: { en: "On the phone: this is + your name.", ru: "По телефону: this is + ваше имя.", uz: "Telefonda: this is + ismingiz." },
+          },
+          { en: "Can I speak to Mr Karimov, please?", tr: { ru: "Можно поговорить с господином Каримовым, пожалуйста?", uz: "Janob Karimov bilan gaplashsam bo‘ladimi?" }, hl: "Can I speak to" },
+          { en: "Speaking.", tr: { ru: "Я слушаю. (Это я.)", uz: "Eshitaman. (Bu menman.)" }, hl: "Speaking" },
+          { en: "Who's calling, please?", tr: { ru: "Кто звонит, скажите, пожалуйста?", uz: "Kim qo‘ng‘iroq qilyapti, iltimos?" }, hl: "Who's calling" },
+          { en: "Just a moment, please.", tr: { ru: "Минуточку, пожалуйста.", uz: "Bir daqiqa, iltimos." }, hl: "Just a moment" },
+          { en: "Sorry, he's not here right now.", tr: { ru: "Извините, его сейчас нет.", uz: "Kechirasiz, u hozir yo‘q." }, hl: "he's not here right now" },
+          { en: "She's having a shower at the moment.", tr: { ru: "Она сейчас в душе.", uz: "U hozir dush qabul qilyapti." }, hl: "She's having a shower" },
+          { en: "Can I take a message?", tr: { ru: "Что-нибудь передать?", uz: "Biror narsa yetkazaymi?" }, hl: "take a message" },
+          {
+            en: "Can you tell him Timur called?", tr: { ru: "Передайте ему, пожалуйста, что звонил Тимур.", uz: "Unga Temur qo‘ng‘iroq qilganini aytib qo‘ya olasizmi?" }, hl: "tell him",
+            note: { en: "called = past of call. Just learn it as a phrase for now.", ru: "called — прошедшее время от call. Пока просто запомните фразу целиком.", uz: "called — call ning o‘tgan zamon shakli. Hozircha iborani butunligicha yodlang." },
+          },
+          { en: "OK, thanks. I'll call back later.", tr: { ru: "Хорошо, спасибо. Я перезвоню позже.", uz: "Xo‘p, rahmat. Keyinroq qayta qo‘ng‘iroq qilaman." }, hl: "I'll call back later" },
+          { en: "Sorry, I think you have the wrong number.", tr: { ru: "Извините, кажется, вы ошиблись номером.", uz: "Kechirasiz, menimcha, siz noto‘g‘ri raqam terdingiz." }, hl: "wrong number" },
+        ],
+      },
+      {
+        t: "vocab",
+        words: [
+          { w: "call", ipa: "/kɔːl/", pos: "verb", def: { en: "phone someone", ru: "позвонить кому-то", uz: "kimgadir qo‘ng‘iroq qilmoq" }, tr: { ru: "звонить", uz: "qo‘ng‘iroq qilmoq" }, ex: "I call my grandmother every Sunday.", exTr: { ru: "Я звоню бабушке каждое воскресенье.", uz: "Har yakshanba buvimga qo‘ng‘iroq qilaman." } },
+          { w: "call back", ipa: "/ˌkɔːl ˈbæk/", pos: "phrase", def: { en: "phone again later", ru: "позвонить снова позже", uz: "keyinroq yana qo‘ng‘iroq qilmoq" }, tr: { ru: "перезвонить", uz: "qayta qo‘ng‘iroq qilmoq" }, ex: "She's busy. Can you call back in an hour?", exTr: { ru: "Она занята. Можете перезвонить через час?", uz: "U band. Bir soatdan keyin qayta qo‘ng‘iroq qila olasizmi?" } },
+          { w: "speak to", ipa: "/ˈspiːk tə/", pos: "phrase", def: { en: "talk with someone", ru: "говорить с кем-то", uz: "kim bilandir gaplashmoq" }, tr: { ru: "поговорить с", uz: "bilan gaplashmoq" }, ex: "Can I speak to Olga, please?", exTr: { ru: "Можно Ольгу, пожалуйста?", uz: "Olga bilan gaplashsam bo‘ladimi?" } },
+          { w: "speaking", ipa: "/ˈspiː.kɪŋ/", pos: "phrase", def: { en: "on the phone: “I am the person you want”", ru: "по телефону: «это я, тот, кто вам нужен»", uz: "telefonda: “siz so‘ragan odam menman”" }, tr: { ru: "это я, слушаю", uz: "bu menman" }, ex: "Can I speak to Anna? — Speaking.", exTr: { ru: "Можно Анну? — Это я.", uz: "Anna bilan gaplashsam bo‘ladimi? — Bu menman." } },
+          { w: "just a moment", ipa: "/ˌdʒʌst ə ˈməʊ.mənt/", pos: "phrase", def: { en: "please wait a little", ru: "подождите немного", uz: "biroz kuting" }, tr: { ru: "минуточку", uz: "bir daqiqa" }, ex: "Just a moment, please. I'm getting him.", exTr: { ru: "Минуточку, пожалуйста. Сейчас позову его.", uz: "Bir daqiqa, iltimos. Hozir uni chaqiraman." } },
+          { w: "hold on", ipa: "/ˌhəʊld ˈɒn/", pos: "phrase", def: { en: "wait on the phone", ru: "подождать у телефона", uz: "telefonda kutib turmoq" }, tr: { ru: "не вешайте трубку", uz: "kutib turing" }, ex: "Hold on, please. She's coming.", exTr: { ru: "Подождите, пожалуйста. Она идёт.", uz: "Kutib turing, iltimos. U kelyapti." } },
+          { w: "take a message", ipa: "/ˌteɪk ə ˈmes.ɪdʒ/", pos: "phrase", def: { en: "write down words for another person", ru: "записать слова для другого человека", uz: "boshqa odam uchun so‘zlarni yozib olmoq" }, tr: { ru: "принять сообщение", uz: "xabarni yozib olmoq" }, ex: "He's out. Can I take a message?", exTr: { ru: "Его нет. Что-нибудь передать?", uz: "U yo‘q. Biror narsa yetkazaymi?" } },
+          { w: "leave a message", ipa: "/ˌliːv ə ˈmes.ɪdʒ/", pos: "phrase", def: { en: "give words for another person to hear later", ru: "оставить слова, которые человек услышит позже", uz: "keyinroq eshitishi uchun so‘z qoldirmoq" }, tr: { ru: "оставить сообщение", uz: "xabar qoldirmoq" }, ex: "Can I leave a message for Timur?", exTr: { ru: "Можно оставить сообщение для Тимура?", uz: "Temur uchun xabar qoldirsam bo‘ladimi?" } },
+          { w: "wrong number", ipa: "/ˌrɒŋ ˈnʌm.bə/", pos: "phrase", def: { en: "a phone number that is not correct", ru: "неправильный номер телефона", uz: "noto‘g‘ri telefon raqami" }, tr: { ru: "не тот номер", uz: "noto‘g‘ri raqam" }, ex: "Sorry, wrong number.", exTr: { ru: "Извините, ошиблись номером.", uz: "Kechirasiz, raqam noto‘g‘ri." } },
+          { w: "busy", ipa: "/ˈbɪz.i/", pos: "adjective", def: { en: "with a lot to do; not free", ru: "занятый, не свободный", uz: "ishi ko‘p, bo‘sh emas" }, tr: { ru: "занятой", uz: "band" }, ex: "I'm busy right now. I'll call you later.", exTr: { ru: "Я сейчас занят. Перезвоню позже.", uz: "Hozir bandman. Keyinroq qo‘ng‘iroq qilaman." } },
+          { w: "later", ipa: "/ˈleɪ.tə/", pos: "adverb", def: { en: "after now, at another time", ru: "после, в другое время", uz: "keyinroq, boshqa vaqtda" }, tr: { ru: "позже", uz: "keyinroq" }, ex: "See you later!", exTr: { ru: "Увидимся позже!", uz: "Keyinroq ko‘rishamiz!" } },
+        ],
+      },
+      {
+        t: "dialog",
+        lines: [
+          { who: "Mrs Rahimova", voice: "f2", text: "Hello?", tr: { ru: "Алло?", uz: "Allo?" } },
+          { who: "Timur", voice: "m", text: "Hello, this is Timur. Can I speak to Madina, please?", tr: { ru: "Здравствуйте, это Тимур. Можно Мадину, пожалуйста?", uz: "Assalomu alaykum, bu Temur. Madina bilan gaplashsam bo‘ladimi?" } },
+          { who: "Mrs Rahimova", voice: "f2", text: "Just a moment, Timur… Sorry, she's not here right now. She's at the gym.", tr: { ru: "Минуточку, Тимур… Извини, её сейчас нет. Она в спортзале.", uz: "Bir daqiqa, Temur… Kechirasan, u hozir yo‘q. U sport zalida." } },
+          { who: "Timur", voice: "m", text: "Oh, OK. Can I leave a message?", tr: { ru: "А, понятно. Можно оставить сообщение?", uz: "Ha, tushunarli. Xabar qoldirsam bo‘ladimi?" } },
+          { who: "Mrs Rahimova", voice: "f2", text: "Of course.", tr: { ru: "Конечно.", uz: "Albatta." } },
+          { who: "Timur", voice: "m", text: "Can you tell her the English class is at five tomorrow?", tr: { ru: "Передайте ей, пожалуйста, что урок английского завтра в пять.", uz: "Unga ertaga ingliz tili darsi soat beshda ekanini aytib qo‘ya olasizmi?" } },
+          { who: "Mrs Rahimova", voice: "f2", text: "Yes, no problem.", tr: { ru: "Да, конечно.", uz: "Ha, albatta." } },
+          { who: "Timur", voice: "m", text: "Thank you. I'll call back later. Goodbye!", tr: { ru: "Спасибо. Я перезвоню позже. До свидания!", uz: "Rahmat. Keyinroq qayta qo‘ng‘iroq qilaman. Xayr!" } },
+        ],
+      },
+      {
+        t: "mistakes",
+        items: [
+          {
+            wrong: "Hello, I am Aziz.", right: "Hello, this is Aziz.",
+            why: { en: "On the phone, say who you are with “this is”.", ru: "По телефону представляются словами «this is».", uz: "Telefonda o‘zingizni “this is” bilan tanishtirasiz." },
+          },
+          {
+            wrong: "Allo?", right: "Hello?",
+            why: { en: "English speakers answer the phone with Hello?", ru: "Англоговорящие отвечают на звонок словом Hello?, а не «Алло».", uz: "Ingliz tilida telefonga “Allo” emas, Hello? deb javob beriladi." },
+          },
+          {
+            wrong: "Wait!", right: "Just a moment, please.",
+            why: { en: "“Wait!” sounds like an order. Just a moment, please is polite.", ru: "«Wait!» звучит как приказ. Just a moment, please — вежливо.", uz: "“Wait!” buyruqdek eshitiladi. Just a moment, please — xushmuomala." },
+          },
+          {
+            wrong: "Can I take message?", right: "Can I take a message?",
+            why: { en: "message needs the article a.", ru: "Перед message нужен артикль a.", uz: "message oldidan a artikli kerak." },
+          },
+          {
+            wrong: "I call back later.", right: "I'll call back later.",
+            why: { en: "For a promise about later, use I'll (I will).", ru: "Для обещания на будущее нужно I'll (I will).", uz: "Keyingi vaqt uchun va’da berishda I'll (I will) ishlatiladi." },
+          },
+          {
+            wrong: "Who are you?", right: "Who's calling, please?",
+            why: { en: "“Who are you?” is rude on the phone.", ru: "«Who are you?» по телефону звучит грубо.", uz: "Telefonda “Who are you?” qo‘pol eshitiladi." },
+          },
+        ],
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-phone-call-e1", kind: "mc",
+          instr: { en: "Choose the best phrase.", ru: "Выберите лучший вариант.", uz: "Eng mos iborani tanlang." },
+          prompt: "You call your friend's house. What do you say first?",
+          options: ["Hello, this is Anna.", "Hello, I am Anna.", "Allo, Anna here is."], answer: 0,
+          wrong: {
+            1: { en: "On the phone we say this is, not I am.", ru: "По телефону говорят this is, а не I am.", uz: "Telefonda I am emas, this is deyiladi." },
+            2: { en: "Allo is not English, and the word order is wrong.", ru: "Allo — не английское слово, и порядок слов неверный.", uz: "Allo inglizcha emas, so‘z tartibi ham noto‘g‘ri." },
+          },
+          hint: { en: "this is + name.", ru: "this is + имя.", uz: "this is + ism." },
+          why: { en: "Hello, this is Anna. — the normal way to start a call.", ru: "Hello, this is Anna. — обычное начало звонка.", uz: "Hello, this is Anna. — qo‘ng‘iroqning odatiy boshlanishi." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-phone-call-e2", kind: "mc",
+          instr: { en: "Choose the best reply.", ru: "Выберите лучший ответ.", uz: "Eng mos javobni tanlang." },
+          prompt: "Can I speak to Aziz, please? (Aziz isn't at home.)",
+          options: ["Sorry, he's not here right now.", "No.", "He not here."], answer: 0,
+          wrong: {
+            1: { en: "Correct but not polite. Add a full, kind answer.", ru: "Правильно, но невежливо. Ответьте полным, вежливым предложением.", uz: "To‘g‘ri, lekin xushmuomala emas. To‘liq, muloyim javob bering." },
+            2: { en: "The verb is missing: he's (he is).", ru: "Не хватает глагола: he's (he is).", uz: "Fe’l yetishmaydi: he's (he is)." },
+          },
+          hint: { en: "Polite + full sentence.", ru: "Вежливо и полным предложением.", uz: "Xushmuomala va to‘liq gap." },
+          why: { en: "Sorry, he's not here right now. — polite and correct.", ru: "Sorry, he's not here right now. — вежливо и правильно.", uz: "Sorry, he's not here right now. — xushmuomala va to‘g‘ri." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-phone-call-e3", kind: "match",
+          instr: { en: "Match the phrase with its meaning.", ru: "Соедините фразу с её значением.", uz: "Iborani ma’nosi bilan moslang." },
+          pairs: [
+            { en: "Just a moment.", m: { en: "Please wait a little.", ru: "Подождите немного.", uz: "Biroz kuting." } },
+            { en: "Can I take a message?", m: { en: "I can write down your words.", ru: "Я могу записать, что передать.", uz: "So‘zlaringizni yozib olishim mumkin." } },
+            { en: "I'll call back later.", m: { en: "I will phone again.", ru: "Я позвоню ещё раз.", uz: "Yana qo‘ng‘iroq qilaman." } },
+            { en: "Speaking.", m: { en: "I am the person you want.", ru: "Это я, тот, кто вам нужен.", uz: "Siz so‘ragan odam menman." } },
+            { en: "Wrong number.", m: { en: "You called the wrong person.", ru: "Вы попали не туда.", uz: "Siz boshqa odamga qo‘ng‘iroq qildingiz." } },
+          ],
+          hint: { en: "Think about when people say each phrase.", ru: "Подумайте, когда говорят каждую фразу.", uz: "Har bir ibora qachon aytilishini o‘ylang." },
+          why: { en: "These five phrases are the core of a simple phone call.", ru: "Эти пять фраз — основа простого телефонного разговора.", uz: "Bu beshta ibora oddiy telefon suhbatining asosi." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-phone-call-e4", kind: "fill",
+          instr: { en: "Write the missing word.", ru: "Впишите пропущенное слово.", uz: "Tushirib qoldirilgan so‘zni yozing." },
+          prompt: "Hello, ___ is Dilnoza. Can I speak to Olga, please?",
+          answer: ["this"],
+          tr: { ru: "Здравствуйте, это Дильноза. Можно Ольгу, пожалуйста?", uz: "Assalomu alaykum, bu Dilnoza. Olga bilan gaplashsam bo‘ladimi?" },
+          hint: { en: "On the phone: ___ is + name.", ru: "По телефону: ___ is + имя.", uz: "Telefonda: ___ is + ism." },
+          why: { en: "Hello, this is Dilnoza.", ru: "Hello, this is Dilnoza. — так представляются по телефону.", uz: "Hello, this is Dilnoza. — telefonda shunday tanishtiriladi." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-phone-call-e5", kind: "fill",
+          instr: { en: "Write the missing word.", ru: "Впишите пропущенное слово.", uz: "Tushirib qoldirilgan so‘zni yozing." },
+          prompt: "I'm sorry, she's busy at the moment. Can I take a ___?",
+          answer: ["message"],
+          tr: { ru: "Извините, она сейчас занята. Что-нибудь передать?", uz: "Kechirasiz, u hozir band. Biror narsa yetkazaymi?" },
+          hint: { en: "take a m…", ru: "take a m…", uz: "take a m…" },
+          why: { en: "Can I take a message? = I can write it down for her.", ru: "Can I take a message? — Я могу записать для неё.", uz: "Can I take a message? — Uning uchun yozib olishim mumkin." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-phone-call-e6", kind: "fill",
+          instr: { en: "Write the missing word.", ru: "Впишите пропущенное слово.", uz: "Tushirib qoldirilgan so‘zni yozing." },
+          prompt: "OK, thanks. I'll call ___ later.",
+          answer: ["back"],
+          tr: { ru: "Хорошо, спасибо. Я перезвоню позже.", uz: "Xo‘p, rahmat. Keyinroq qayta qo‘ng‘iroq qilaman." },
+          hint: { en: "call ___ = phone again.", ru: "call ___ = позвонить снова.", uz: "call ___ = yana qo‘ng‘iroq qilmoq." },
+          why: { en: "call back = phone again.", ru: "call back — перезвонить.", uz: "call back — qayta qo‘ng‘iroq qilmoq." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-phone-call-e7", kind: "order", instr: ORDER,
+          words: ["I'm", "calling", "about", "the", "English", "class"],
+          tr: { ru: "Я звоню насчёт урока английского.", uz: "Ingliz tili darsi haqida qo‘ng‘iroq qilyapman." },
+          hint: { en: "I'm + calling + about + topic.", ru: "I'm + calling + about + тема.", uz: "I'm + calling + about + mavzu." },
+          why: { en: "I'm calling about the English class. — say why you are calling.", ru: "I'm calling about the English class. — так говорят, зачем звонят.", uz: "I'm calling about the English class. — nima uchun qo‘ng‘iroq qilayotganingizni shunday aytasiz." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-phone-call-e8", kind: "order", instr: ORDER,
+          words: ["She's", "having", "a", "shower", "at", "the", "moment"], extra: ["has"],
+          tr: { ru: "Она сейчас в душе.", uz: "U hozir dush qabul qilyapti." },
+          hint: { en: "Present Continuous. One word is extra.", ru: "Present Continuous. Одно слово лишнее.", uz: "Present Continuous. Bitta so‘z ortiqcha." },
+          why: { en: "She's having a shower at the moment. — have a shower is an action, so -ing is fine.", ru: "She's having a shower at the moment. — have a shower — действие, поэтому -ing возможно.", uz: "She's having a shower at the moment. — have a shower harakat, shuning uchun -ing mumkin." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-phone-call-e9", kind: "fix", instr: FIX,
+          sentence: "Can I speak at Timur, please?", at: 3, answer: ["to"],
+          hint: { en: "speak + which preposition?", ru: "speak + какой предлог?", uz: "speak + qaysi predlog?" },
+          why: { en: "speak to someone: Can I speak to Timur, please?", ru: "speak to someone: Can I speak to Timur, please?", uz: "speak to someone: Can I speak to Timur, please?" },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-phone-call-e10", kind: "fix", instr: FIX,
+          sentence: "Thank you. I call back later.", at: 2, answer: ["I'll"],
+          hint: { en: "A promise about later.", ru: "Обещание на будущее.", uz: "Kelajak uchun va’da." },
+          why: { en: "I'll call back later. — I'll = I will.", ru: "I'll call back later. — I'll = I will.", uz: "I'll call back later. — I'll = I will." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-phone-call-e11", kind: "mc",
+          instr: { en: "Choose the polite reply.", ru: "Выберите вежливый ответ.", uz: "Xushmuomala javobni tanlang." },
+          prompt: "Someone asks for your father. He is in the next room. You say:",
+          options: ["Wait!", "Just a moment, please.", "Who are you?"], answer: 1,
+          wrong: {
+            0: { en: "Wait! sounds like an order.", ru: "Wait! звучит как приказ.", uz: "Wait! buyruqdek eshitiladi." },
+            2: { en: "Who are you? is rude. Say Who's calling, please?", ru: "Who are you? грубо. Скажите Who's calling, please?", uz: "Who are you? qo‘pol. Who's calling, please? deng." },
+          },
+          hint: { en: "Polite phrase for “wait”.", ru: "Вежливая фраза вместо «подождите».", uz: "“Kuting” ning xushmuomala shakli." },
+          why: { en: "Just a moment, please. — polite.", ru: "Just a moment, please. — вежливо.", uz: "Just a moment, please. — xushmuomala." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-phone-call-e12", kind: "listen", instr: LISTEN,
+          say: "Hello, this is Olga. Can I speak to Anna, please? — Sorry, Olga, she's not here right now. She's at the bank.",
+          prompt: "Where is Anna?",
+          options: ["At home", "At the bank", "At work"], answer: 1,
+          wrong: { 0: { en: "She's not here — so not at home.", ru: "She's not here — значит, не дома.", uz: "She's not here — demak, uyda emas." } },
+          hint: { en: "Listen to the last sentence.", ru: "Слушайте последнее предложение.", uz: "Oxirgi gapga quloq soling." },
+          why: { en: "She's at the bank.", ru: "She's at the bank — она в банке.", uz: "She's at the bank — u bankda." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-phone-call-e13", kind: "listen", instr: LISTEN,
+          say: "Can I leave a message? Please tell Anna the party is on Friday at seven. Thanks!",
+          prompt: "What is the message?",
+          options: ["The party is on Friday.", "The party is on Saturday.", "Anna must call the bank."], answer: 0,
+          hint: { en: "Listen for a day.", ru: "Слушайте день недели.", uz: "Hafta kuniga quloq soling." },
+          why: { en: "…the party is on Friday at seven.", ru: "…the party is on Friday at seven — вечеринка в пятницу в семь.", uz: "…the party is on Friday at seven — bazm juma kuni soat yettida." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-phone-call-e14", kind: "dict", instr: DICT,
+          say: "Can I speak to Timur, please?",
+          answer: ["Can I speak to Timur, please?", "Can I speak to Timur please?"],
+          hint: { en: "Six words. A polite question.", ru: "Шесть слов. Вежливый вопрос.", uz: "Oltita so‘z. Xushmuomala savol." },
+          why: { en: "Can I speak to Timur, please?", ru: "Can I speak to Timur, please? — Можно Тимура, пожалуйста?", uz: "Can I speak to Timur, please? — Temur bilan gaplashsam bo‘ladimi?" },
+        },
+      },
+      {
+        t: "speak", mode: "role",
+        prompt: {
+          en: "Role-play: you are Sara. You call Tom's home, but Tom is not there. Read Sara's lines aloud.",
+          ru: "Ролевая игра: вы — Сара. Вы звоните Тому домой, но его нет. Прочитайте вслух реплики Сары.",
+          uz: "Rolli o‘yin: siz Sarasiz. Tomning uyiga qo‘ng‘iroq qilasiz, lekin Tom uyda yo‘q. Saraning so‘zlarini ovoz chiqarib o‘qing.",
+        },
+        lines: [
+          { who: "Tom's dad", voice: "m2", text: "Hello?", tr: { ru: "Алло?", uz: "Allo?" } },
+          { who: "Sara", voice: "f", text: "Hello, this is Sara. Can I speak to Tom, please?", tr: { ru: "Здравствуйте, это Сара. Можно Тома, пожалуйста?", uz: "Assalomu alaykum, bu Sara. Tom bilan gaplashsam bo‘ladimi?" } },
+          { who: "Tom's dad", voice: "m2", text: "Sorry, Sara, he's not here right now. He's playing football.", tr: { ru: "Извини, Сара, его сейчас нет. Он играет в футбол.", uz: "Kechirasan, Sara, u hozir yo‘q. Futbol o‘ynayapti." } },
+          { who: "Sara", voice: "f", text: "Oh, OK. Can I leave a message?", tr: { ru: "А, понятно. Можно оставить сообщение?", uz: "Ha, tushunarli. Xabar qoldirsam bo‘ladimi?" } },
+          { who: "Tom's dad", voice: "m2", text: "Of course. Just a moment, I need a pen… OK.", tr: { ru: "Конечно. Минуточку, нужна ручка… Готово.", uz: "Albatta. Bir daqiqa, ruchka kerak… Bo‘ldi." } },
+          { who: "Sara", voice: "f", text: "Please tell him the test is on Monday. I'll call back later. Thank you! Bye!", tr: { ru: "Передайте ему, пожалуйста, что тест в понедельник. Я перезвоню позже. Спасибо! До свидания!", uz: "Iltimos, unga test dushanba kuni ekanini ayting. Keyinroq qayta qo‘ng‘iroq qilaman. Rahmat! Xayr!" } },
+        ],
+      },
+      {
+        t: "write", min: 25,
+        prompt: {
+          en: "You answer the phone at home. A caller wants to speak to your brother, but he isn't there. Write the dialogue (6–8 short lines): say why he can't come to the phone and take a message.",
+          ru: "Вы отвечаете на звонок дома. Звонящий хочет поговорить с вашим братом, но его нет. Напишите диалог (6–8 коротких реплик): объясните, почему он не может подойти, и примите сообщение.",
+          uz: "Uyda telefonga javob beryapsiz. Qo‘ng‘iroq qiluvchi akangiz bilan gaplashmoqchi, lekin u uyda yo‘q. Dialog yozing (6–8 ta qisqa gap): nega u telefonga kela olmasligini ayting va xabarni yozib oling.",
+        },
+        tips: [
+          { en: "Use the Present Continuous to explain: He's playing football.", ru: "Объясняйте с помощью Present Continuous: He's playing football.", uz: "Present Continuous bilan tushuntiring: He's playing football." },
+          { en: "Use the phone phrases: This is…, Just a moment, Can I take a message?", ru: "Используйте телефонные фразы: This is…, Just a moment, Can I take a message?", uz: "Telefon iboralarini ishlating: This is…, Just a moment, Can I take a message?" },
+        ],
+        model: "A: Hello? B: Hello, this is Kamol. Can I speak to Bobur, please? A: Sorry, he's not here right now. He's playing football in the park. Can I take a message? B: Yes, please. Tell him the match is on Saturday. A: OK, no problem. B: Thanks. Bye!",
+        modelTr: {
+          ru: "A: Алло? B: Здравствуйте, это Камол. Можно Бобура, пожалуйста? A: Извините, его сейчас нет. Он играет в футбол в парке. Что-нибудь передать? B: Да, пожалуйста. Скажите ему, что матч в субботу. A: Хорошо, без проблем. B: Спасибо. Пока!",
+          uz: "A: Allo? B: Assalomu alaykum, bu Kamol. Bobur bilan gaplashsam bo‘ladimi? A: Kechirasiz, u hozir yo‘q. U bog‘da futbol o‘ynayapti. Biror narsa yetkazaymi? B: Ha, iltimos. Unga o‘yin shanba kuni ekanini ayting. A: Xo‘p, albatta. B: Rahmat. Xayr!",
+        },
+      },
+    ],
+    quiz: [
+      {
+        id: "a1-phone-call-q1", kind: "mc",
+        instr: { en: "Choose the best phrase.", ru: "Выберите лучший вариант.", uz: "Eng mos iborani tanlang." },
+        prompt: "How do you start a phone call?",
+        options: ["Hello, this is Timur.", "Hello, I am Timur speaking you.", "Allo, here Timur."], answer: 0,
+        hint: { en: "this is + name.", ru: "this is + имя.", uz: "this is + ism." },
+        why: { en: "Hello, this is Timur. — say who you are with this is.", ru: "Hello, this is Timur. — по телефону представляются через this is.", uz: "Hello, this is Timur. — telefonda this is bilan tanishtiriladi." },
+      },
+      {
+        id: "a1-phone-call-q2", kind: "fill",
+        instr: { en: "Write the missing word.", ru: "Впишите пропущенное слово.", uz: "Tushirib qoldirilgan so‘zni yozing." },
+        prompt: "Can I ___ to Madina, please?",
+        answer: ["speak", "talk"],
+        tr: { ru: "Можно Мадину, пожалуйста?", uz: "Madina bilan gaplashsam bo‘ladimi?" },
+        hint: { en: "___ to = talk with.", ru: "___ to = поговорить с.", uz: "___ to = bilan gaplashmoq." },
+        why: { en: "Can I speak to…, please? — the standard phrase.", ru: "Can I speak to…, please? — стандартная фраза.", uz: "Can I speak to…, please? — odatiy ibora." },
+      },
+      {
+        id: "a1-phone-call-q3", kind: "mc",
+        instr: { en: "Choose the best reply.", ru: "Выберите лучший ответ.", uz: "Eng mos javobni tanlang." },
+        prompt: "Can I speak to Aziz? (Aziz is at work.)",
+        options: ["Sorry, he's not here right now. Can I take a message?", "No Aziz.", "Aziz is not. Bye."], answer: 0,
+        hint: { en: "Polite, full sentences, and an offer.", ru: "Вежливо, полными предложениями и с предложением помощи.", uz: "Xushmuomala, to‘liq gaplar va taklif bilan." },
+        why: { en: "Explain politely and offer to take a message.", ru: "Вежливо объясните и предложите принять сообщение.", uz: "Muloyimlik bilan tushuntiring va xabarni yozib olishni taklif qiling." },
+      },
+      {
+        id: "a1-phone-call-q4", kind: "fill",
+        instr: { en: "Write the missing word.", ru: "Впишите пропущенное слово.", uz: "Tushirib qoldirilgan so‘zni yozing." },
+        prompt: "Just a ___, please. I'm getting her.",
+        answer: ["moment", "minute", "second"],
+        tr: { ru: "Минуточку, пожалуйста. Сейчас позову её.", uz: "Bir daqiqa, iltimos. Hozir uni chaqiraman." },
+        hint: { en: "Please wait a little.", ru: "Подождите немного.", uz: "Biroz kuting." },
+        why: { en: "Just a moment, please. — the polite way to say “wait”.", ru: "Just a moment, please. — вежливое «подождите».", uz: "Just a moment, please. — “kuting” ning xushmuomala shakli." },
+      },
+      {
+        id: "a1-phone-call-q5", kind: "order", instr: ORDER,
+        words: ["I'm", "calling", "about", "the", "party"],
+        tr: { ru: "Я звоню насчёт вечеринки.", uz: "Bazm haqida qo‘ng‘iroq qilyapman." },
+        hint: { en: "I'm + calling + about…", ru: "I'm + calling + about…", uz: "I'm + calling + about…" },
+        why: { en: "I'm calling about the party.", ru: "I'm calling about the party. — Я звоню насчёт вечеринки.", uz: "I'm calling about the party. — Bazm haqida qo‘ng‘iroq qilyapman." },
+      },
+    ],
+  },
 ];
