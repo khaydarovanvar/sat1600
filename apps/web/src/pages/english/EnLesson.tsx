@@ -19,7 +19,7 @@ export default function EnLessonPage() {
   return <XLTemp><EnLesson /></XLTemp>;
 }
 
-const BLOCK_KEY: Record<EBlock["t"], string> = { explain: "eng_b_explain", examples: "eng_b_examples", vocab: "eng_b_vocab", dialog: "eng_b_dialog", reading: "eng_b_reading", mistakes: "eng_b_mistakes", speak: "eng_b_speak", write: "eng_b_write", ex: "eng_b_ex" };
+const BLOCK_KEY: Record<EBlock["t"], string> = { explain: "eng_b_explain", examples: "eng_b_examples", vocab: "eng_b_vocab", dialog: "eng_b_dialog", reading: "eng_b_reading", listen: "eng_b_listen", mistakes: "eng_b_mistakes", speak: "eng_b_speak", write: "eng_b_write", ex: "eng_b_ex" };
 
 function EnLesson() {
   const { t } = useT();
@@ -236,6 +236,7 @@ function BlockView({ b, support, ex, wr }: { b: EBlock; support: Support; L: ELe
         {b.note && <p lang={x.xl} className="flex gap-2 rounded-xl bg-mint p-3 text-sm"><Lightbulb className="mt-0.5 size-4 shrink-0 text-green-ink" />{x.x3(b.note)}</p>}
       </div>
     );
+    case "listen": return <ListenText b={b} support={support} />;
     case "speak": return (
       <div className="grid gap-4">
         <p lang={x.xl} className="text-[16px] font-semibold">{x.x3(b.prompt)}</p>
@@ -297,6 +298,46 @@ function BlockView({ b, support, ex, wr }: { b: EBlock; support: Support; L: ELe
     );
     case "ex": return ex ? <Exercise ex={b.ex} support={support} value={ex.value} result={ex.result} onChange={ex.onChange} onCheck={ex.onCheck} onRetry={ex.onRetry} /> : <p>{t("eng_b_ex")}</p>;
   }
+}
+
+function ListenText({ b, support }: { b: Extract<EBlock, { t: "listen" }>; support: Support }) {
+  const x = useXL();
+  const { t } = useT();
+  const [cur, setCur] = useState<number | null>(null);
+  const [slow, setSlow] = useState(false);
+  const [open, setOpen] = useState(false);
+  const ctl = useRef<ReturnType<typeof playSeq> | null>(null);
+  useEffect(() => () => ctl.current?.stop(), []);
+  const play = (sl: boolean) => {
+    ctl.current?.stop(); setSlow(sl);
+    ctl.current = playSeq(b.lines.map((l) => ({ voice: l.voice, text: l.text })), { slow: sl, onLine: setCur, onEnd: () => setCur(null), onError: () => setCur(null) });
+  };
+  return (
+    <div className="grid gap-4">
+      {b.title && <h2 lang="en" className="text-2xl font-extrabold">{b.title}</h2>}
+      {b.intro && <p lang={x.xl} className="text-[16px]">{x.x3(b.intro)}</p>}
+      <div className="flex flex-wrap items-center gap-2 rounded-2xl border border-line bg-canvas p-4">
+        {cur == null
+          ? <><Button onClick={() => play(false)} disabled={!canAudio()}><Play />{x.xt("eng_listen_play")}</Button>
+              <Button variant="outline" onClick={() => play(true)} disabled={!canAudio()}>{x.xt("eng_listen_slow")}</Button></>
+          : <Button variant="outline" onClick={() => { ctl.current?.stop(); setCur(null); }}><Square />{t("eng_stop")}</Button>}
+        <span className="text-xs text-ink-2">{cur != null ? `${cur + 1} / ${b.lines.length}${slow ? " · slow" : ""}` : canAudio() ? t("eng_audio_en") : t("eng_say_none")}</span>
+      </div>
+      <p lang={x.xl} className="text-xs text-ink-2">{x.xt("eng_listen_note")}</p>
+      <Button variant="ghost" className="w-fit" onClick={() => setOpen(!open)}>{x.xt(open ? "eng_transcript_hide" : "eng_transcript_show")}</Button>
+      {open && (
+        <ul className="grid gap-2">
+          {b.lines.map((l, i) => (
+            <li key={i} className={cn("grid gap-1 rounded-xl border px-3 py-2", cur === i ? "border-green bg-mint" : "border-line")}>
+              {l.who && <small className="font-bold text-ink-2">{l.who}</small>}
+              <p lang="en" className="font-semibold">{l.text}</p>
+              <TrLine tr={l.tr} support={support} />
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
+  );
 }
 
 function WriteTask({ b, support, value, onChange }: { b: Extract<EBlock, { t: "write" }>; support: Support; value: string; onChange: (v: string) => void }) {

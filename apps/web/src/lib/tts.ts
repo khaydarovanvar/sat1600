@@ -37,6 +37,7 @@ export function clipPlan(L: ELesson, mode: TtsMode = "listen"): TtsItem[] {
     else if (b.t === "examples" && all) for (const e of b.items) add(e.en, "n", "flash");
     else if (b.t === "dialog") for (const l of b.lines) add(l.text, vk(l.voice), "v3");
     else if (b.t === "speak" && all) for (const l of b.lines) add(l.text, vk(l.voice), "v3");
+    else if (b.t === "listen") for (const l of b.lines) { add(l.text, vk(l.voice), "v3"); if (slowToo) add(l.text, vk(l.voice), "flash", true); }
     else if (b.t === "reading") add(b.text.replace(/\n+/g, " "), "n", "v3");
     else if (b.t === "ex") exAudio(b.ex as never);
   }

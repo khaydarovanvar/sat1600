@@ -2,6 +2,7 @@
    The curriculum is small and loads with the app; lesson content is split per level and loaded on demand,
    so the course can grow to hundreds of lessons without slowing any page down. */
 import type { Cefr, ELesson, ELevel, EUnit, ESlot } from "../../english";
+import { UNIT_FILES } from "./lessons/map";
 export { EN_UNITS, EN_TRACKS, EN_TRACK_UNITS, type ETrack } from "./curriculum";
 import { EN_UNITS, EN_TRACK_UNITS } from "./curriculum";
 export { PLACEMENT } from "./placement";
@@ -73,26 +74,20 @@ export const EN_TRACK_PATH: PathSlot[] = slotsOf(EN_TRACK_UNITS);
 export const EN_SLOT: Record<string, PathSlot> = Object.fromEntries([...EN_PATH, ...EN_TRACK_PATH].map((p) => [p.id, p]));
 
 /* ---------- lazy lesson loading ---------- */
-const FILES: Record<string, () => Promise<{ LESSONS: ELesson[] }>> = {
-  prea1: () => import("./lessons/prea1"),
-  a1: () => import("./lessons/a1"),
-  a2: () => import("./lessons/a2"),
-  b1: () => import("./lessons/b1"),
-};
 const cache: Record<string, ELesson> = {};
 const loading: Record<string, Promise<void> | undefined> = {};
-/** The lesson if its level file is already loaded (the player loads it first). */
+/** The lesson if its unit file is already loaded (the player loads it first). */
 export const getLesson = (id: string): ELesson | undefined => cache[id];
 async function loadFile(key: string) {
-  const f = FILES[key];
+  const f = UNIT_FILES[key];
   if (!f) return;
   await (loading[key] ||= f().then((m) => { for (const l of m.LESSONS) cache[l.id] ||= l; }, () => { delete loading[key]; }));
 }
-/** Loads the lesson's level file on first use; undefined for slots whose content is not written yet. */
+/** Loads the lesson's unit file on first use; undefined for slots whose content is not written yet. */
 export async function loadLesson(id: string): Promise<ELesson | undefined> {
   if (cache[id]) return cache[id];
   const s = EN_SLOT[id];
   if (!s?.ready) return undefined;
-  await loadFile(s.track ? "tr-" + s.track : s.level);
+  await loadFile(s.unit);
   return cache[id];
 }
