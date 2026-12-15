@@ -385,7 +385,7 @@ export const LESSONS: ELesson[] = [
         body: {
           en: "English has two “i” sounds. Short /ɪ/ is quick and relaxed: ship, sit, live. Long /iː/ is longer and you smile: sheep, seat, leave. If you change the sound, you change the word! Russian and Uzbek have only one “i”, so it sounds in the middle — and English speakers hear the wrong word.",
           ru: "В английском два звука «и». Короткий /ɪ/ — быстрый и расслабленный, немного похож на «ы»: ship, sit, live. Долгий /iː/ — длинный, губы улыбаются: sheep, seat, leave. Поменяли звук — поменяли слово! В русском и узбекском только одно «и», оно звучит посередине, и англичанин слышит не то слово.",
-          uz: "Ingliz tilida ikkita “i” tovushi bor. Qisqa /ɪ/ — tez va bo‘shashgan, biroz “i” bilan “ы” orasida: ship, sit, live. Cho‘ziq /iː/ — uzun, lablar jilmayadi: sheep, seat, leave. Tovushni o‘zgartirsangiz — so‘z o‘zgaradi! Rus va o‘zbek tillarida faqat bitta “i” bor, u o‘rtada eshitiladi va inglizlar boshqa so‘zni eshitadi.",
+          uz: "Ingliz tilida ikkita “i” tovushi bor. Qisqa /ɪ/ — tez va bo‘shashgan, “i” dan biroz ochiqroq: ship, sit, live. Cho‘ziq /iː/ — uzun, lablar jilmayadi: sheep, seat, leave. Tovushni o‘zgartirsangiz — so‘z o‘zgaradi! Rus va o‘zbek tillarida faqat bitta “i” bor, u o‘rtada eshitiladi va inglizlar boshqa so‘zni eshitadi.",
         },
         rules: [
           { en: "/ɪ/ short: ship, sit, live, fish, milk, big — usually the letter i between consonants.", ru: "/ɪ/ короткий: ship, sit, live, fish, milk, big — обычно буква i между согласными.", uz: "/ɪ/ qisqa: ship, sit, live, fish, milk, big — odatda undoshlar orasidagi i harfi." },

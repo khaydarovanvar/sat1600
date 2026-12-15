@@ -725,7 +725,7 @@ export const LESSONS: ELesson[] = [
       },
       {
         id: "a1-adj-q5", kind: "fix", instr: FIX,
-        sentence: "My parents have two olds cars.", at: 3, answer: ["old"],
+        sentence: "My parents have two olds cars.", at: 4, answer: ["old"],
         hint: { en: "Find the adjective.", ru: "Найдите прилагательное.", uz: "Sifatni toping." },
         why: { en: "Adjectives have no -s: two old cars.", ru: "У прилагательных нет -s: two old cars.", uz: "Sifatga -s qo‘shilmaydi: two old cars." },
       },
