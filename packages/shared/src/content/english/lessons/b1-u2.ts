@@ -1756,7 +1756,7 @@ export const LESSONS: ELesson[] = [
       {
         id: "b1-story-listen-q4", kind: "fix", instr: FIX,
         sentence: "The story was so interested that I listened twice.",
-        at: 3, answer: ["interesting"],
+        at: 4, answer: ["interesting"],
         hint: { en: "The story causes the feeling.", ru: "История вызывает чувство.", uz: "Hikoya tuyg‘uni keltirib chiqaradi." },
         why: { en: "A story is interesting; a person is interested.", ru: "История — interesting; человек — interested.", uz: "Hikoya — interesting; odam — interested." },
       },
