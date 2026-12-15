@@ -34,7 +34,7 @@ export type EEx =
   | (ExBase & { kind: "match"; pairs: { en: string; m: L3 }[] })
   | (ExBase & { kind: "fix"; sentence: string; at: number; answer: string[] })
   | (ExBase & { kind: "dict"; say: string; answer: string[] })
-  | (ExBase & { kind: "listen"; say: string; prompt: string; options: string[]; answer: number });
+  | (ExBase & { kind: "listen"; say: string; prompt: string; options: string[]; answer: number; wrong?: Partial<Record<number, L3>> });
 export type EExKind = EEx["kind"];
 
 export type Voice = "f" | "m" | "f2" | "m2";

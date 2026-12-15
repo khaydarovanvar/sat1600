@@ -114,7 +114,7 @@ export function Exercise({ ex, value, onChange, result, onCheck, onRetry, onNext
         <div role="status" className={cn("grid gap-1.5 rounded-2xl border-2 p-4", result ? "border-green/50 bg-mint" : "border-err-line bg-err-bg")}>
           <b className={cn("flex items-center gap-2", result ? "text-green-ink" : "text-err")}>{result ? <CheckCircle2 className="size-5" /> : <XCircle className="size-5" />}{x.xt(result ? "eng_right" : "eng_wrong")}</b>
           {!result && <p className="text-sm"><span className="font-semibold">{x.xt("eng_correct_is")}</span> <span lang="en" className="font-bold">{correctText(ex)}</span></p>}
-          {!result && ex.kind === "mc" && typeof value === "number" && ex.wrong?.[value] && <p lang={x.xl} className="text-sm">{x.x3(ex.wrong[value]!)}</p>}
+          {!result && (ex.kind === "mc" || ex.kind === "listen") && typeof value === "number" && ex.wrong?.[value] && <p lang={x.xl} className="text-sm">{x.x3(ex.wrong[value]!)}</p>}
           <p lang={x.xl} className="text-sm text-ink">{x.x3(ex.why)}</p>
         </div>
       )}
