@@ -8,4 +8,10 @@ export const UNIT_FILES: Record<string, () => Promise<{ LESSONS: ELesson[] }>> =
   "b1-u1": () => import("./b1-u1"),
   "prea1-u1": () => import("./prea1-u1"),
   "prea1-u2": () => import("./prea1-u2"),
+  "prea1-u3": () => import("./prea1-u3"),
+  "prea1-u4": () => import("./prea1-u4"),
+  "prea1-u5": () => import("./prea1-u5"),
+  "prea1-u6": () => import("./prea1-u6"),
+  "prea1-u7": () => import("./prea1-u7"),
+  "prea1-u8": () => import("./prea1-u8"),
 };
