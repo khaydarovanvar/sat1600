@@ -1444,5 +1444,360 @@ export const LESSONS: ELesson[] = [
       },
     ],
   },
-  // @@NEXT
+  {
+    id: "a1-doctor", level: "a1", unit: "a1-u13", title: "At the doctor (simple)",
+    mins: 15, skills: ["speaking", "listening", "vocabulary"],
+    goal: {
+      en: "You will be able to understand a doctor's questions (What's the matter? Where does it hurt? How long have you had it?), answer them, understand simple advice with You should… and instructions like Take this medicine twice a day, and say Get well soon!",
+      ru: "Вы научитесь понимать вопросы врача (What's the matter? Where does it hurt? How long have you had it?) и отвечать на них, понимать простые советы с You should… и указания вроде Take this medicine twice a day, а также говорить Get well soon!",
+      uz: "Siz shifokor savollarini (What's the matter? Where does it hurt? How long have you had it?) tushunish va ularga javob berishni, You should… bilan oddiy maslahatlarni va Take this medicine twice a day kabi ko‘rsatmalarni tushunishni hamda Get well soon! deyishni o‘rganasiz.",
+    },
+    blocks: [
+      {
+        t: "explain",
+        head: { en: "The doctor's questions and your answers", ru: "Вопросы врача и ваши ответы", uz: "Shifokor savollari va sizning javoblaringiz" },
+        body: {
+          en: "At the doctor's you hear the same questions again and again. Learn them as fixed phrases. What's the matter? or What's wrong? = What is your problem? Where does it hurt? Have you got a temperature? How long have you had it? — this question uses a new tense, but you don't need the grammar now. Just understand it and answer with For + time: For two days. For a week. (Or Since + a day: Since Monday.) Answer the other questions with the words from the last lesson: I've got a… / My … hurts. / I feel…",
+          ru: "У врача вы слышите одни и те же вопросы. Запомните их как готовые фразы. What's the matter? или What's wrong? = Что с вами? / На что жалуетесь? Where does it hurt? — Где болит? Have you got a temperature? — Есть температура? How long have you had it? — Как давно это у вас? В этом вопросе новое время, но грамматика сейчас не нужна. Просто поймите вопрос и ответьте For + срок: For two days (уже два дня). For a week (неделю). (Или Since + день: Since Monday — с понедельника.) На другие вопросы отвечайте словами из прошлого урока: I've got a… / My … hurts. / I feel…",
+          uz: "Shifokor oldida bir xil savollarni qayta-qayta eshitasiz. Ularni tayyor ibora sifatida yodlang. What's the matter? yoki What's wrong? = Nima bezovta qilyapti? Where does it hurt? — Qayeringiz og‘riyapti? Have you got a temperature? — Isitmangiz bormi? How long have you had it? — Bu qachondan beri? Bu savolda yangi zamon bor, lekin hozir grammatikasi kerak emas. Savolni tushuning va For + muddat bilan javob bering: For two days (ikki kundan beri). For a week (bir haftadan beri). (Yoki Since + kun: Since Monday — dushanbadan beri.) Boshqa savollarga o‘tgan darsdagi so‘zlar bilan javob bering: I've got a… / My … hurts. / I feel…",
+        },
+        rules: [
+          { en: "What's the matter? / What's wrong? — I've got a sore throat.", ru: "What's the matter? / What's wrong? — I've got a sore throat.", uz: "What's the matter? / What's wrong? — I've got a sore throat." },
+          { en: "Where does it hurt? — Here. / My ear hurts.", ru: "Where does it hurt? — Here. / My ear hurts.", uz: "Where does it hurt? — Here. / My ear hurts." },
+          { en: "How long have you had it? — For three days. / Since Monday. (fixed phrase)", ru: "How long have you had it? — For three days. / Since Monday. (готовая фраза)", uz: "How long have you had it? — For three days. / Since Monday. (tayyor ibora)" },
+        ],
+        pattern: "How long have you had it? — For + time · Since + day",
+      },
+      {
+        t: "explain",
+        head: { en: "The doctor's advice and instructions", ru: "Советы и указания врача", uz: "Shifokor maslahatlari va ko‘rsatmalari" },
+        body: {
+          en: "The doctor tells you what to do with instructions — the verb with no subject: Take this medicine. Drink a lot of water. Stay in bed. Open your mouth, please. How often? once a day, twice a day, three times a day, after meals. Advice uses You should + verb (= it's a good idea) and You shouldn't + verb (= it's a bad idea). Learn it as a fixed phrase: should never changes (he should, NOT he shoulds) and there is no to after it (NOT should to). At the end, say Thank you, doctor. Friends and family say Get well soon!",
+          ru: "Врач говорит, что делать, с помощью повелительного наклонения — глагол без подлежащего: Take this medicine (принимайте это лекарство). Drink a lot of water. Stay in bed. Open your mouth, please (откройте рот). Как часто? once a day (раз в день), twice a day (два раза в день), three times a day, after meals (после еды). Совет: You should + глагол (= вам стоит, это хорошая идея) и You shouldn't + глагол (= не стоит). Запомните как готовую фразу: should не меняется (he should, а НЕ he shoulds) и после него нет to (НЕ should to). В конце скажите Thank you, doctor. Друзья и родные говорят Get well soon! — Выздоравливай!",
+          uz: "Shifokor nima qilish kerakligini buyruq shaklida aytadi — egasiz fe’l: Take this medicine (bu dorini iching). Drink a lot of water. Stay in bed. Open your mouth, please (og‘zingizni oching). Qanchalik tez-tez? once a day (kuniga bir marta), twice a day (kuniga ikki marta), three times a day, after meals (ovqatdan keyin). Maslahat: You should + fe’l (= …ishingiz kerak, yaxshi fikr) va You shouldn't + fe’l (= …mang, yaxshi emas). Uni tayyor ibora sifatida yodlang: should o‘zgarmaydi (he should; he shoulds — XATO) va undan keyin to yo‘q (should to — XATO). Oxirida Thank you, doctor deng. Do‘st va qarindoshlar Get well soon! — Tezroq tuzalib keting! deyishadi.",
+        },
+        rules: [
+          { en: "Take this medicine once / twice / three times a day.", ru: "Take this medicine once / twice / three times a day.", uz: "Take this medicine once / twice / three times a day." },
+          { en: "You should + verb: You should rest. · You shouldn't + verb: You shouldn't go out.", ru: "You should + глагол: You should rest. · You shouldn't + глагол: You shouldn't go out.", uz: "You should + fe’l: You should rest. · You shouldn't + fe’l: You shouldn't go out." },
+          { en: "should: no -s, no to — She should sleep. (NOT She shoulds to sleep.)", ru: "should: без -s и без to — She should sleep. (НЕ She shoulds to sleep.)", uz: "should: -s ham, to ham yo‘q — She should sleep. (She shoulds to sleep — XATO.)" },
+          { en: "Get well soon! = I hope you are healthy again soon.", ru: "Get well soon! = Выздоравливай скорее!", uz: "Get well soon! = Tezroq tuzalib ket!" },
+        ],
+        pattern: "You should / shouldn't + verb · Take … twice a day",
+      },
+      {
+        t: "examples",
+        items: [
+          { en: "What's the matter? — I've got a sore throat.", tr: { ru: "Что с вами? — У меня болит горло.", uz: "Nima bezovta qilyapti? — Tomog‘im og‘riyapti." }, hl: "What's the matter?" },
+          { en: "Where does it hurt? — Here, in my ear.", tr: { ru: "Где болит? — Вот здесь, в ухе.", uz: "Qayeringiz og‘riyapti? — Mana bu yer, qulog‘im." }, hl: "Where does it hurt?" },
+          {
+            en: "How long have you had this cough? — For four days.", tr: { ru: "Как давно у вас этот кашель? — Четыре дня.", uz: "Bu yo‘tal qachondan beri? — To‘rt kundan beri." }, hl: "How long have you had",
+            note: { en: "A fixed phrase. Answer with For + time.", ru: "Готовая фраза. Отвечайте For + срок.", uz: "Tayyor ibora. For + muddat bilan javob bering." },
+          },
+          { en: "Open your mouth, please.", tr: { ru: "Откройте рот, пожалуйста.", uz: "Og‘zingizni oching, iltimos." }, hl: "Open your mouth" },
+          { en: "You've got a temperature of 38.", tr: { ru: "У вас температура 38.", uz: "Isitmangiz 38." }, hl: "temperature of 38" },
+          {
+            en: "You should stay in bed for two days.", tr: { ru: "Вам стоит два дня полежать в постели.", uz: "Ikki kun yotishingiz kerak." }, hl: "You should stay",
+            note: { en: "should + verb, no to.", ru: "should + глагол, без to.", uz: "should + fe’l, to siz." },
+          },
+          { en: "You shouldn't go to work tomorrow.", tr: { ru: "Вам не стоит завтра идти на работу.", uz: "Ertaga ishga bormasligingiz kerak." }, hl: "shouldn't go" },
+          { en: "Take this medicine twice a day.", tr: { ru: "Принимайте это лекарство два раза в день.", uz: "Bu dorini kuniga ikki marta iching." }, hl: "twice a day" },
+          { en: "Take one tablet after every meal.", tr: { ru: "Принимайте одну таблетку после каждой еды.", uz: "Har ovqatdan keyin bitta tabletka iching." }, hl: "tablet" },
+          { en: "Here's your prescription. The pharmacy is next door.", tr: { ru: "Вот ваш рецепт. Аптека по соседству.", uz: "Mana retseptingiz. Dorixona yonida." }, hl: "prescription" },
+          { en: "Get well soon!", tr: { ru: "Выздоравливай скорее!", uz: "Tezroq tuzalib ket!" }, hl: "Get well soon" },
+        ],
+      },
+      {
+        t: "vocab",
+        words: [
+          { w: "doctor", ipa: "/ˈdɒktə/", pos: "noun", def: { en: "a person who helps ill people get better", ru: "человек, который лечит больных", uz: "kasallarni davolaydigan odam" }, tr: { ru: "врач", uz: "shifokor" }, ex: "I've got an appointment with the doctor.", exTr: { ru: "Я записан к врачу.", uz: "Men shifokor qabuliga yozilganman." } },
+          { w: "patient", ipa: "/ˈpeɪʃnt/", pos: "noun", def: { en: "an ill person who sees a doctor", ru: "больной, который пришёл к врачу", uz: "shifokorga kelgan kasal odam" }, tr: { ru: "пациент", uz: "bemor" }, ex: "The doctor has got ten patients today.", exTr: { ru: "У врача сегодня десять пациентов.", uz: "Shifokorning bugun o‘nta bemori bor." } },
+          { w: "appointment", ipa: "/əˈpɔɪntmənt/", pos: "noun", def: { en: "a time to see a doctor (you book it)", ru: "время приёма у врача (на него записываются)", uz: "shifokor qabuli vaqti (oldindan yoziladi)" }, tr: { ru: "запись на приём", uz: "qabulga yozilish" }, ex: "My appointment is at ten o'clock.", exTr: { ru: "Мой приём в десять часов.", uz: "Qabulim soat o‘nda." } },
+          { w: "matter", ipa: "/ˈmætə/", pos: "noun", def: { en: "a problem; What's the matter? = What's wrong?", ru: "проблема; What's the matter? = Что случилось?", uz: "muammo; What's the matter? = Nima bo‘ldi?" }, tr: { ru: "дело, проблема", uz: "muammo" }, ex: "What's the matter? You look ill.", exTr: { ru: "Что случилось? Ты выглядишь больным.", uz: "Nima bo‘ldi? Kasalga o‘xshaysan." } },
+          { w: "tablet", ipa: "/ˈtæblət/", pos: "noun", def: { en: "a small hard piece of medicine", ru: "маленький твёрдый кусочек лекарства", uz: "dorining kichik qattiq bo‘lagi" }, tr: { ru: "таблетка", uz: "tabletka" }, ex: "Take two tablets in the morning.", exTr: { ru: "Примите две таблетки утром.", uz: "Ertalab ikkita tabletka iching." } },
+          { w: "prescription", ipa: "/prɪˈskrɪpʃn/", pos: "noun", def: { en: "a paper from the doctor; you take it to the pharmacy", ru: "бумага от врача, с ней идут в аптеку", uz: "shifokordan qog‘oz; u bilan dorixonaga boriladi" }, tr: { ru: "рецепт", uz: "retsept" }, ex: "The doctor gives me a prescription.", exTr: { ru: "Врач выписывает мне рецепт.", uz: "Shifokor menga retsept yozib beradi." } },
+          { w: "pharmacy", ipa: "/ˈfɑːməsi/", pos: "noun", def: { en: "a shop that sells medicine (UK also: chemist's)", ru: "магазин, где продают лекарства (брит. также chemist's)", uz: "dori sotiladigan do‘kon (brit. chemist's ham)" }, tr: { ru: "аптека", uz: "dorixona" }, ex: "The pharmacy opens at eight.", exTr: { ru: "Аптека открывается в восемь.", uz: "Dorixona soat sakkizda ochiladi." } },
+          { w: "rest", ipa: "/rest/", pos: "verb", def: { en: "to relax and do nothing, so you get better", ru: "отдыхать и ничего не делать, чтобы поправиться", uz: "tuzalish uchun dam olib, hech narsa qilmaslik" }, tr: { ru: "отдыхать", uz: "dam olmoq" }, ex: "You should rest at home.", exTr: { ru: "Вам стоит отдохнуть дома.", uz: "Uyda dam olishingiz kerak." } },
+          { w: "should", ipa: "/ʃʊd/", pos: "modal verb", def: { en: "it's a good idea to…", ru: "стоит, следует (хорошая идея)", uz: "…ish kerak, …gani yaxshi (yaxshi fikr)" }, tr: { ru: "следует, стоит", uz: "kerak" }, ex: "You should drink more water.", exTr: { ru: "Вам стоит пить больше воды.", uz: "Ko‘proq suv ichishingiz kerak." } },
+          { w: "twice a day", ipa: "/ˌtwaɪs ə ˈdeɪ/", pos: "phrase", def: { en: "two times every day", ru: "два раза каждый день", uz: "har kuni ikki marta" }, tr: { ru: "два раза в день", uz: "kuniga ikki marta" }, ex: "Take the medicine twice a day.", exTr: { ru: "Принимайте лекарство два раза в день.", uz: "Dorini kuniga ikki marta iching." } },
+          { w: "get well soon", ipa: "/ˌɡet wel ˈsuːn/", pos: "phrase", def: { en: "a nice wish for an ill person", ru: "доброе пожелание больному", uz: "kasal odamga yaxshi tilak" }, tr: { ru: "выздоравливай скорее", uz: "tezroq tuzalib ket" }, ex: "Get well soon, Grandma!", exTr: { ru: "Выздоравливай скорее, бабушка!", uz: "Tezroq tuzalib keting, buvijon!" } },
+        ],
+      },
+      {
+        t: "dialog",
+        lines: [
+          { who: "Doctor", voice: "f", text: "Good morning, Timur. Come in and sit down. What's the matter?", tr: { ru: "Доброе утро, Тимур. Заходите, садитесь. На что жалуетесь?", uz: "Xayrli tong, Timur. Kiring, o‘tiring. Nima bezovta qilyapti?" } },
+          { who: "Timur", voice: "m", text: "Good morning, doctor. I've got a bad headache and a sore throat.", tr: { ru: "Доброе утро, доктор. У меня сильно болит голова и горло.", uz: "Xayrli tong, doktor. Boshim qattiq og‘riyapti, tomog‘im ham og‘riyapti." } },
+          { who: "Doctor", voice: "f", text: "How long have you had them?", tr: { ru: "Как давно это у вас?", uz: "Bular qachondan beri?" } },
+          { who: "Timur", voice: "m", text: "For three days.", tr: { ru: "Уже три дня.", uz: "Uch kundan beri." } },
+          { who: "Doctor", voice: "f", text: "Have you got a temperature?", tr: { ru: "Температура есть?", uz: "Isitmangiz bormi?" } },
+          { who: "Timur", voice: "m", text: "Yes, 38 this morning. And I feel very tired.", tr: { ru: "Да, утром было 38. И я чувствую сильную усталость.", uz: "Ha, ertalab 38 edi. Juda holsizman ham." } },
+          { who: "Doctor", voice: "f", text: "Open your mouth, please. Yes, your throat is very red. It's a bad cold.", tr: { ru: "Откройте рот, пожалуйста. Да, горло очень красное. Это сильная простуда.", uz: "Og‘zingizni oching, iltimos. Ha, tomog‘ingiz juda qizargan. Bu qattiq shamollash." } },
+          { who: "Doctor", voice: "f", text: "Take this medicine three times a day, after meals. You should stay at home and rest, and you should drink a lot of warm tea.", tr: { ru: "Принимайте это лекарство три раза в день после еды. Вам стоит остаться дома и отдыхать, и пить много тёплого чая.", uz: "Bu dorini kuniga uch marta, ovqatdan keyin iching. Uyda qolib dam olishingiz va ko‘p iliq choy ichishingiz kerak." } },
+          { who: "Timur", voice: "m", text: "Can I play football on Saturday?", tr: { ru: "А в субботу можно играть в футбол?", uz: "Shanba kuni futbol o‘ynasam bo‘ladimi?" } },
+          { who: "Doctor", voice: "f", text: "No, you shouldn't. Rest for a week.", tr: { ru: "Нет, не стоит. Отдыхайте неделю.", uz: "Yo‘q, o‘ynamang. Bir hafta dam oling." } },
+          { who: "Timur", voice: "m", text: "OK. Thank you, doctor.", tr: { ru: "Хорошо. Спасибо, доктор.", uz: "Mayli. Rahmat, doktor." } },
+          { who: "Doctor", voice: "f", text: "You're welcome. Get well soon!", tr: { ru: "Пожалуйста. Выздоравливайте!", uz: "Arzimaydi. Tezroq tuzalib keting!" } },
+        ],
+      },
+      {
+        t: "mistakes",
+        items: [
+          {
+            wrong: "You should to stay in bed.", right: "You should stay in bed.",
+            why: { en: "No to after should: should + verb.", ru: "После should нет to: should + глагол.", uz: "should dan keyin to yo‘q: should + fe’l." },
+          },
+          {
+            wrong: "He shoulds rest.", right: "He should rest.",
+            why: { en: "should never changes — no -s with he/she.", ru: "should не меняется — с he/she нет -s.", uz: "should o‘zgarmaydi — he/she bilan ham -s yo‘q." },
+          },
+          {
+            wrong: "How long have you had it? — Since three days.", right: "For three days.",
+            why: { en: "Russian «уже три дня» and Uzbek «uch kundan beri» = for + a number of days. Since is for a start day: since Monday.", ru: "«Уже три дня» = for three days (for + количество дней). Since — с начальной точки: since Monday.", uz: "«Uch kundan beri» = for three days (for + kunlar soni). Since — boshlanish nuqtasi bilan: since Monday." },
+          },
+          {
+            wrong: "I need to drink this tablet.", right: "I need to take this tablet.",
+            why: { en: "With tablets and medicine we say take, not drink (Russian «пить таблетку», Uzbek «tabletka ichmoq»).", ru: "С таблетками и лекарствами говорят take, а не drink (в отличие от «пить таблетку»).", uz: "Tabletka va dori bilan drink emas, take ishlatiladi («tabletka ichmoq» dan farqli)." },
+          },
+          {
+            wrong: "Take this medicine two times in a day.", right: "Take this medicine twice a day.",
+            why: { en: "Say once / twice / three times a day — no in.", ru: "Говорят once / twice / three times a day — без in.", uz: "once / twice / three times a day deyiladi — in siz." },
+          },
+          {
+            wrong: "What is your problem? (to a patient)", right: "What's the matter?",
+            why: { en: "What's your problem? can sound angry in English. Doctors say What's the matter? or What's wrong?", ru: "What's your problem? по-английски может звучать грубо («какие у тебя проблемы?»). Врачи говорят What's the matter? или What's wrong?", uz: "What's your problem? inglizchada jahldordek eshitilishi mumkin. Shifokorlar What's the matter? yoki What's wrong? deyishadi." },
+          },
+        ],
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-doctor-e1", kind: "match",
+          instr: { en: "Match the phrase with its meaning.", ru: "Соедините фразу с её значением.", uz: "Iborani ma’nosi bilan moslang." },
+          pairs: [
+            { en: "What's the matter?", m: { en: "What's wrong with you?", ru: "Что с вами?", uz: "Sizga nima bo‘ldi?" } },
+            { en: "Where does it hurt?", m: { en: "a question about the place of the pain", ru: "вопрос о месте боли", uz: "og‘riq joyi haqida savol" } },
+            { en: "How long have you had it?", m: { en: "a question about how many days", ru: "вопрос о том, сколько дней", uz: "necha kundan beri ekani haqida savol" } },
+            { en: "You should rest.", m: { en: "advice: a good idea", ru: "совет: хорошая идея", uz: "maslahat: yaxshi fikr" } },
+            { en: "Get well soon!", m: { en: "a good wish for an ill person", ru: "доброе пожелание больному", uz: "kasalga yaxshi tilak" } },
+          ],
+          hint: { en: "Where = place; How long = time.", ru: "Where — место; How long — время.", uz: "Where — joy; How long — vaqt." },
+          why: { en: "These are the key phrases of a visit to the doctor.", ru: "Это главные фразы визита к врачу.", uz: "Bular shifokor qabulidagi asosiy iboralar." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-doctor-e2", kind: "mc", instr: CHOOSE,
+          prompt: "How long have you had this cough? — …",
+          options: ["For three days.", "Three days ago.", "Since three days."], answer: 0,
+          wrong: {
+            1: { en: "ago tells when something started, but the question asks how long.", ru: "ago говорит, когда что-то началось, а вопрос — «как долго».", uz: "ago qachon boshlanganini bildiradi, savol esa «qancha vaqtdan beri»." },
+            2: { en: "since + a start day (since Monday), not a number of days.", ru: "since + начальный день (since Monday), а не количество дней.", uz: "since + boshlanish kuni (since Monday), kunlar soni emas." },
+          },
+          hint: { en: "For + a period of time.", ru: "For + отрезок времени.", uz: "For + vaqt oralig‘i." },
+          why: { en: "How long…? — For three days.", ru: "How long…? — For three days.", uz: "How long…? — For three days." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-doctor-e3", kind: "mc", instr: CHOOSE,
+          prompt: "You should ___ in bed.",
+          options: ["stay", "to stay", "stays"], answer: 0,
+          wrong: {
+            1: { en: "No to after should.", ru: "После should нет to.", uz: "should dan keyin to yo‘q." },
+            2: { en: "After should, the verb has no -s.", ru: "После should глагол без -s.", uz: "should dan keyin fe’l -s olmaydi." },
+          },
+          hint: { en: "should + base verb.", ru: "should + начальная форма глагола.", uz: "should + fe’lning bosh shakli." },
+          why: { en: "You should stay in bed. — should + verb.", ru: "You should stay in bed. — should + глагол.", uz: "You should stay in bed. — should + fe’l." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-doctor-e4", kind: "fill",
+          instr: { en: "Write one word.", ru: "Впишите одно слово.", uz: "Bitta so‘z yozing." },
+          prompt: "Take this medicine ___ a day — in the morning and in the evening.",
+          answer: ["twice"],
+          tr: { ru: "Принимайте это лекарство два раза в день — утром и вечером.", uz: "Bu dorini kuniga ikki marta iching — ertalab va kechqurun." },
+          hint: { en: "Two times = one word.", ru: "Два раза = одно слово.", uz: "Ikki marta = bitta so‘z." },
+          why: { en: "Morning + evening = two times = twice a day.", ru: "Утром + вечером = два раза = twice a day.", uz: "Ertalab + kechqurun = ikki marta = twice a day." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-doctor-e5", kind: "fill",
+          instr: { en: "Write should or shouldn't.", ru: "Впишите should или shouldn't.", uz: "should yoki shouldn't yozing." },
+          prompt: "You ___ go to school tomorrow. Stay at home and rest.",
+          answer: ["shouldn't", "should not"],
+          tr: { ru: "Тебе не стоит завтра идти в школу. Останься дома и отдыхай.", uz: "Ertaga maktabga bormasliging kerak. Uyda qolib dam ol." },
+          hint: { en: "Going to school is a bad idea now.", ru: "Идти в школу сейчас — плохая идея.", uz: "Hozir maktabga borish — yaxshi fikr emas." },
+          why: { en: "A bad idea → shouldn't: You shouldn't go to school.", ru: "Плохая идея → shouldn't: You shouldn't go to school.", uz: "Yomon fikr → shouldn't: You shouldn't go to school." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-doctor-e6", kind: "fix", instr: FIX,
+          sentence: "She should drinks more water.", at: 2, answer: ["drink"],
+          hint: { en: "should + verb without -s.", ru: "should + глагол без -s.", uz: "should + -s siz fe’l." },
+          why: { en: "After should, the verb never takes -s: She should drink more water.", ru: "После should глагол не получает -s: She should drink more water.", uz: "should dan keyin fe’l -s olmaydi: She should drink more water." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-doctor-e7", kind: "fix", instr: FIX,
+          sentence: "Take one tablet three time a day.", at: 4, answer: ["times"],
+          hint: { en: "three … → plural.", ru: "three … → множественное число.", uz: "three … → ko‘plik." },
+          why: { en: "once, twice, then three times, four times a day.", ru: "once, twice, потом three times, four times a day.", uz: "once, twice, keyin three times, four times a day." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-doctor-e8", kind: "fix", instr: FIX,
+          sentence: "I need to drink this tablet.", at: 3, answer: ["take"],
+          hint: { en: "Which verb goes with medicine and tablets?", ru: "Какой глагол сочетается с лекарством и таблетками?", uz: "Dori va tabletka bilan qaysi fe’l ishlatiladi?" },
+          why: { en: "We take a tablet / take medicine.", ru: "Таблетку «принимают»: take a tablet / take medicine.", uz: "Tabletka «qabul qilinadi»: take a tablet / take medicine." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-doctor-e9", kind: "order", instr: ORDER_Q,
+          words: ["How", "long", "have", "you", "had", "it?"],
+          tr: { ru: "Как давно это у вас?", uz: "Bu qachondan beri?" },
+          hint: { en: "The doctor's fixed question: How long have you…?", ru: "Готовый вопрос врача: How long have you…?", uz: "Shifokorning tayyor savoli: How long have you…?" },
+          why: { en: "How long have you had it? — learn it as one phrase.", ru: "How long have you had it? — запомните целиком.", uz: "How long have you had it? — butunligicha yodlang." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-doctor-e10", kind: "order", instr: ORDER,
+          words: ["Drink", "a", "lot", "of", "warm", "water."],
+          tr: { ru: "Пейте много тёплой воды.", uz: "Ko‘p iliq suv iching." },
+          hint: { en: "An instruction starts with the verb.", ru: "Указание начинается с глагола.", uz: "Ko‘rsatma fe’l bilan boshlanadi." },
+          why: { en: "Drink a lot of warm water. — verb first, then a lot of + adjective + noun.", ru: "Drink a lot of warm water. — сначала глагол, потом a lot of + прилагательное + существительное.", uz: "Drink a lot of warm water. — avval fe’l, keyin a lot of + sifat + ot." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-doctor-e11", kind: "listen", instr: LISTEN,
+          say: "Take two tablets in the morning and one tablet in the evening.",
+          prompt: "How many tablets in the evening?",
+          options: ["One", "Two", "Three"], answer: 0,
+          wrong: {
+            1: { en: "Two tablets are for the morning.", ru: "Две таблетки — утром.", uz: "Ikkita tabletka — ertalab." },
+            2: { en: "Three is the total for the day.", ru: "Три — это за весь день.", uz: "Uchta — butun kun uchun jami." },
+          },
+          hint: { en: "Listen after “in the morning and…”.", ru: "Слушайте после «in the morning and…».", uz: "“in the morning and…” dan keyin tinglang." },
+          why: { en: "Two in the morning, one in the evening.", ru: "Две утром, одна вечером.", uz: "Ikkita ertalab, bitta kechqurun." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-doctor-e12", kind: "listen", instr: LISTEN,
+          say: "What's the matter? — My ear hurts. — How long have you had the pain? — For five days.",
+          prompt: "What hurts, and for how long?",
+          options: ["His ear, for five days", "His eye, for five days", "His ear, for two days"], answer: 0,
+          hint: { en: "Listen for the body part and the number.", ru: "Слушайте часть тела и число.", uz: "Tana a’zosi va sonni tinglang." },
+          why: { en: "“My ear hurts.” — “For five days.”", ru: "«My ear hurts» — ухо. «For five days» — пять дней.", uz: "“My ear hurts” — quloq. “For five days” — besh kun." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-doctor-e13", kind: "multi", instr: CHOOSE_ALL,
+          prompt: "Which pieces of advice are correct English?",
+          options: ["You should rest.", "You should to sleep more.", "You should drink warm tea.", "You shoulds eat fruit.", "You shouldn't go out today."], answer: [0, 2, 4],
+          hint: { en: "should + verb: no to, no -s.", ru: "should + глагол: без to и без -s.", uz: "should + fe’l: to ham, -s ham yo‘q." },
+          why: { en: "Correct: should rest, should drink, shouldn't go. Wrong: should to sleep, shoulds eat.", ru: "Верно: should rest, should drink, shouldn't go. Неверно: should to sleep, shoulds eat.", uz: "To‘g‘ri: should rest, should drink, shouldn't go. Xato: should to sleep, shoulds eat." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-doctor-e14", kind: "mc", instr: CHOOSE,
+          prompt: "Your friend is ill. What do you say at the end of the phone call?",
+          options: ["Get well soon!", "Enjoy your meal!", "Have a nice trip!"], answer: 0,
+          hint: { en: "A wish for an ill person.", ru: "Пожелание больному.", uz: "Kasalga tilak." },
+          why: { en: "Get well soon! = I hope you are better soon.", ru: "Get well soon! = Выздоравливай скорее!", uz: "Get well soon! = Tezroq tuzalib ket!" },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-doctor-e15", kind: "dict", instr: DICT,
+          say: "You should stay in bed and rest.",
+          answer: ["You should stay in bed and rest."],
+          hint: { en: "Seven words. should + verb.", ru: "Семь слов. should + глагол.", uz: "Yetti so‘z. should + fe’l." },
+          why: { en: "You should stay in bed and rest. — the doctor's advice.", ru: "You should stay in bed and rest. — совет врача.", uz: "You should stay in bed and rest. — shifokor maslahati." },
+        },
+      },
+      {
+        t: "speak", mode: "role",
+        prompt: {
+          en: "Role-play: you are the patient. Listen to the doctor and read the patient's lines aloud. Then do it again with a different problem (a headache, a cough, a stomach ache).",
+          ru: "Ролевая игра: вы — пациент. Слушайте врача и читайте вслух реплики пациента. Потом повторите с другой проблемой (головная боль, кашель, боль в животе).",
+          uz: "Rolli o‘yin: siz — bemorsiz. Shifokorni tinglang va bemorning gaplarini ovoz chiqarib o‘qing. Keyin boshqa muammo bilan takrorlang (bosh og‘rig‘i, yo‘tal, qorin og‘rig‘i).",
+        },
+        lines: [
+          { who: "Doctor", voice: "f", text: "Good afternoon. What's the matter?", tr: { ru: "Добрый день. На что жалуетесь?", uz: "Xayrli kun. Nima bezovta qilyapti?" } },
+          { who: "Patient", voice: "m", text: "I've got a stomach ache and I feel sick.", tr: { ru: "У меня болит живот и тошнит.", uz: "Qornim og‘riyapti, ko‘nglim ham ayniyapti." } },
+          { who: "Doctor", voice: "f", text: "How long have you had it?", tr: { ru: "Как давно?", uz: "Qachondan beri?" } },
+          { who: "Patient", voice: "m", text: "For two days.", tr: { ru: "Уже два дня.", uz: "Ikki kundan beri." } },
+          { who: "Doctor", voice: "f", text: "Take this medicine twice a day, after meals. You should drink a lot of water.", tr: { ru: "Принимайте это лекарство два раза в день после еды. Пейте много воды.", uz: "Bu dorini kuniga ikki marta, ovqatdan keyin iching. Ko‘p suv ichishingiz kerak." } },
+          { who: "Patient", voice: "m", text: "Thank you, doctor.", tr: { ru: "Спасибо, доктор.", uz: "Rahmat, doktor." } },
+          { who: "Doctor", voice: "f", text: "You're welcome. Get well soon!", tr: { ru: "Пожалуйста. Выздоравливайте!", uz: "Arzimaydi. Tezroq tuzalib keting!" } },
+        ],
+      },
+      {
+        t: "write", min: 30,
+        prompt: {
+          en: "Write a short conversation at the doctor's (6–8 lines). The patient says what's wrong and for how long; the doctor gives medicine and advice with You should…",
+          ru: "Напишите короткий диалог у врача (6–8 реплик). Пациент говорит, что с ним и как давно; врач даёт лекарство и советы с You should…",
+          uz: "Shifokor qabulida qisqa suhbat yozing (6–8 qator). Bemor nima bo‘lganini va qachondan beri ekanini aytadi; shifokor dori va You should… bilan maslahat beradi.",
+        },
+        tips: [
+          { en: "Answer How long…? with For + time.", ru: "На How long…? отвечайте For + срок.", uz: "How long…? ga For + muddat bilan javob bering." },
+          { en: "should + verb: no to, no -s.", ru: "should + глагол: без to и без -s.", uz: "should + fe’l: to va -s siz." },
+          { en: "Use once / twice / three times a day.", ru: "Используйте once / twice / three times a day.", uz: "once / twice / three times a day ni ishlating." },
+        ],
+        model: "Doctor: Hello. What's the matter? Patient: I've got a bad cough and a sore throat. Doctor: How long have you had it? Patient: For five days. Doctor: Take this medicine three times a day. You should drink warm tea and rest. Patient: Thank you, doctor.",
+        modelTr: {
+          ru: "Врач: Здравствуйте. На что жалуетесь? Пациент: У меня сильный кашель и болит горло. Врач: Как давно? Пациент: Пять дней. Врач: Принимайте это лекарство три раза в день. Пейте тёплый чай и отдыхайте. Пациент: Спасибо, доктор.",
+          uz: "Shifokor: Assalomu alaykum. Nima bezovta qilyapti? Bemor: Qattiq yo‘talyapman, tomog‘im ham og‘riyapti. Shifokor: Qachondan beri? Bemor: Besh kundan beri. Shifokor: Bu dorini kuniga uch marta iching. Iliq choy ichib, dam olishingiz kerak. Bemor: Rahmat, doktor.",
+        },
+      },
+    ],
+    quiz: [
+      {
+        id: "a1-doctor-q1", kind: "mc", instr: CHOOSE,
+        prompt: "What's the ___? — I've got a headache.",
+        options: ["matter", "time", "name"], answer: 0,
+        hint: { en: "The doctor's first question.", ru: "Первый вопрос врача.", uz: "Shifokorning birinchi savoli." },
+        why: { en: "What's the matter? = What's wrong?", ru: "What's the matter? = Что с вами?", uz: "What's the matter? = Nima bo‘ldi?" },
+      },
+      {
+        id: "a1-doctor-q2", kind: "fill",
+        instr: { en: "Write one word.", ru: "Впишите одно слово.", uz: "Bitta so‘z yozing." },
+        prompt: "Take this medicine three ___ a day.",
+        answer: ["times"],
+        tr: { ru: "Принимайте это лекарство три раза в день.", uz: "Bu dorini kuniga uch marta iching." },
+        hint: { en: "three + plural noun.", ru: "three + существительное во мн. ч.", uz: "three + ko‘plikdagi ot." },
+        why: { en: "three times a day.", ru: "three times a day — три раза в день.", uz: "three times a day — kuniga uch marta." },
+      },
+      {
+        id: "a1-doctor-q3", kind: "mc", instr: CHOOSE,
+        prompt: "You should ___ a lot of water.",
+        options: ["drink", "to drink", "drinking"], answer: 0,
+        hint: { en: "should + base verb.", ru: "should + начальная форма.", uz: "should + bosh shakl." },
+        why: { en: "should + verb, no to: You should drink a lot of water.", ru: "should + глагол без to: You should drink a lot of water.", uz: "should + to siz fe’l: You should drink a lot of water." },
+      },
+      {
+        id: "a1-doctor-q4", kind: "order", instr: ORDER_Q,
+        words: ["Where", "does", "it", "hurt?"],
+        tr: { ru: "Где болит?", uz: "Qayeringiz og‘riyapti?" },
+        hint: { en: "Where + does + it + verb?", ru: "Where + does + it + глагол?", uz: "Where + does + it + fe’l?" },
+        why: { en: "Where does it hurt? — does + it, then hurt without -s.", ru: "Where does it hurt? — does + it, затем hurt без -s.", uz: "Where does it hurt? — does + it, keyin -s siz hurt." },
+      },
+      {
+        id: "a1-doctor-q5", kind: "mc", instr: CHOOSE,
+        prompt: "How long have you had a temperature? — …",
+        options: ["For two days.", "Two days ago.", "In two days."], answer: 0,
+        hint: { en: "How long? → For + time.", ru: "How long? → For + срок.", uz: "How long? → For + muddat." },
+        why: { en: "How long…? is answered with For + time: For two days.", ru: "На How long…? отвечают For + срок: For two days.", uz: "How long…? ga For + muddat bilan javob beriladi: For two days." },
+      },
+    ],
+  },
 ];

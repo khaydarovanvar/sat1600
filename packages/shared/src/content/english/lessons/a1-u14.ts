@@ -771,5 +771,370 @@ export const LESSONS: ELesson[] = [
       },
     ],
   },
+  {
+    id: "a1-postcard", level: "a1", unit: "a1-u14", title: "Writing: a postcard",
+    mins: 25, skills: ["writing", "grammar", "reading"],
+    goal: {
+      en: "You will be able to write a holiday postcard: where you are, the weather, what you do every day and what you are doing now.",
+      ru: "Вы сможете написать открытку из отпуска: где вы, какая погода, что вы делаете каждый день и что делаете прямо сейчас.",
+      uz: "Siz ta’tildan otkritka yoza olasiz: qayerdasiz, ob-havo qanday, har kuni nima qilasiz va hozir nima qilyapsiz.",
+    },
+    blocks: [
+      {
+        t: "explain",
+        head: { en: "What goes on a postcard?", ru: "Что пишут в открытке?", uz: "Otkritkaga nima yoziladi?" },
+        body: {
+          en: "A postcard is short: about 40–60 words. It usually follows a simple plan. 1) Greeting: Hi Anna, / Dear Grandma, 2) Where you are: Greetings from Bukhara! / We’re in London for a week. 3) The weather: The weather is great. It’s sunny and hot. 4) What you do every day: Every morning we swim in the sea. 5) What you are doing now: Right now I’m sitting in a café. 6) A feeling and the end: I love it here! Wish you were here! See you soon, / Love, + your name.",
+          ru: "Открытка — короткий текст: примерно 40–60 слов. Обычно она строится по простому плану. 1) Приветствие: Hi Anna, / Dear Grandma, 2) Где вы: Greetings from Bukhara! / We’re in London for a week. 3) Погода: The weather is great. It’s sunny and hot. 4) Что вы делаете каждый день: Every morning we swim in the sea. 5) Что вы делаете сейчас: Right now I’m sitting in a café. 6) Чувства и завершение: I love it here! Wish you were here! See you soon, / Love, + имя.",
+          uz: "Otkritka qisqa bo‘ladi: taxminan 40–60 so‘z. U odatda oddiy reja asosida yoziladi. 1) Salomlashish: Hi Anna, / Dear Grandma, 2) Qayerdasiz: Greetings from Bukhara! / We’re in London for a week. 3) Ob-havo: The weather is great. It’s sunny and hot. 4) Har kuni nima qilasiz: Every morning we swim in the sea. 5) Hozir nima qilyapsiz: Right now I’m sitting in a café. 6) His-tuyg‘u va yakun: I love it here! Wish you were here! See you soon, / Love, + ism.",
+        },
+        rules: [
+          { en: "Where: Greetings from…! · We’re in… for a week.", ru: "Где: Greetings from…! · We’re in… for a week.", uz: "Qayerda: Greetings from…! · We’re in… for a week." },
+          { en: "Weather: The weather is great / terrible. It’s sunny / hot / cold / windy / rainy.", ru: "Погода: The weather is great / terrible. It’s sunny / hot / cold / windy / rainy.", uz: "Ob-havo: The weather is great / terrible. It’s sunny / hot / cold / windy / rainy." },
+          { en: "End: Wish you were here! — a fixed phrase. Learn it as one piece; don’t change were.", ru: "Конец: Wish you were here! — устойчивая фраза («Жаль, что тебя здесь нет!»). Учите её целиком, were не меняйте.", uz: "Yakun: Wish you were here! — tayyor ibora (“Qani endi sen ham shu yerda bo‘lsang!”). Uni butunligicha yodlang, were ni o‘zgartirmang." },
+        ],
+        pattern: "Greetings from… → weather → every day (Present Simple) → now (Present Continuous) → Wish you were here!",
+      },
+      {
+        t: "explain",
+        head: { en: "Every day or right now? Two present tenses", ru: "Каждый день или прямо сейчас? Два настоящих времени", uz: "Har kunimi yoki ayni paytdami? Ikki hozirgi zamon" },
+        body: {
+          en: "A postcard uses both present tenses. For things you do every day on holiday, use the Present Simple: We swim every day. We usually have dinner at eight. Words: every day, every morning, usually, often, always. For things happening now, while you write, use the Present Continuous (am / is / are + -ing): I’m sitting on the beach. My brother is eating an ice cream. Words: now, right now, at the moment, today. Do NOT use -ing with like, love, want and know: I love this city (not I’m loving).",
+          ru: "В открытке нужны оба настоящих времени. Для того, что вы делаете каждый день в отпуске, — Present Simple: We swim every day. We usually have dinner at eight. Слова-подсказки: every day, every morning, usually, often, always. Для того, что происходит сейчас, пока вы пишете, — Present Continuous (am / is / are + -ing): I’m sitting on the beach. My brother is eating an ice cream. Подсказки: now, right now, at the moment, today. НЕ ставьте -ing с like, love, want, know: I love this city (а не I’m loving).",
+          uz: "Otkritkada ikkala hozirgi zamon ham kerak. Ta’tilda har kuni qiladigan ishlar uchun Present Simple: We swim every day. We usually have dinner at eight. Belgi so‘zlar: every day, every morning, usually, often, always. Hozir, siz yozayotgan paytda bo‘layotgan ishlar uchun Present Continuous (am / is / are + -ing): I’m sitting on the beach. My brother is eating an ice cream. Belgi so‘zlar: now, right now, at the moment, today. like, love, want, know bilan -ing ISHLATILMAYDI: I love this city (I’m loving emas).",
+        },
+        rules: [
+          { en: "Every day → Present Simple: We swim / she swims every day.", ru: "Каждый день → Present Simple: We swim / she swims every day.", uz: "Har kuni → Present Simple: We swim / she swims every day." },
+          { en: "Now → Present Continuous: I’m writing · she’s sitting · we’re having lunch.", ru: "Сейчас → Present Continuous: I’m writing · she’s sitting · we’re having lunch.", uz: "Hozir → Present Continuous: I’m writing · she’s sitting · we’re having lunch." },
+          { en: "Weather now: It’s raining today. Weather in general: It rains a lot here in spring.", ru: "Погода сейчас: It’s raining today. Погода вообще: It rains a lot here in spring.", uz: "Hozirgi ob-havo: It’s raining today. Umuman ob-havo: It rains a lot here in spring." },
+          { en: "No -ing: like, love, want, know → I love it here.", ru: "Без -ing: like, love, want, know → I love it here.", uz: "-ing siz: like, love, want, know → I love it here." },
+        ],
+        pattern: "every day → I swim · right now → I’m swimming",
+      },
+      {
+        t: "examples",
+        items: [
+          { en: "Greetings from Bukhara!", tr: { ru: "Привет из Бухары!", uz: "Buxorodan salom!" }, hl: "Greetings from" },
+          { en: "We're in Samarkand for a week.", tr: { ru: "Мы в Самарканде на неделю.", uz: "Biz bir haftaga Samarqanddamiz." }, hl: "We're in" },
+          { en: "The weather is lovely — it's sunny and hot.", tr: { ru: "Погода чудесная — солнечно и жарко.", uz: "Ob-havo ajoyib — quyoshli va issiq." }, hl: "sunny and hot" },
+          {
+            en: "It's raining today, so we're in the hotel.", tr: { ru: "Сегодня идёт дождь, поэтому мы в гостинице.", uz: "Bugun yomg‘ir yog‘yapti, shuning uchun mehmonxonadamiz." }, hl: "It's raining",
+            note: { en: "Rain now, today → Present Continuous.", ru: "Дождь сейчас, сегодня → Present Continuous.", uz: "Hozir, bugun yog‘ayotgan yomg‘ir → Present Continuous." },
+          },
+          { en: "Every morning we have breakfast by the pool.", tr: { ru: "Каждое утро мы завтракаем у бассейна.", uz: "Har kuni ertalab hovuz yonida nonushta qilamiz." }, hl: "we have" },
+          { en: "We usually go to the beach in the afternoon.", tr: { ru: "Днём мы обычно ходим на пляж.", uz: "Tushdan keyin odatda plyajga boramiz." }, hl: "usually go" },
+          {
+            en: "Right now I'm sitting in a café.", tr: { ru: "Прямо сейчас я сижу в кафе.", uz: "Ayni paytda men kafeda o‘tiribman." }, hl: "I'm sitting",
+            note: { en: "Right now → am / is / are + -ing.", ru: "Right now → am / is / are + -ing.", uz: "Right now → am / is / are + -ing." },
+          },
+          { en: "My dad is taking photos of the old mosque.", tr: { ru: "Папа фотографирует старую мечеть.", uz: "Dadam eski masjidni suratga olyapti." }, hl: "is taking" },
+          { en: "The food is delicious.", tr: { ru: "Еда очень вкусная.", uz: "Taomlar juda mazali." }, hl: "delicious" },
+          {
+            en: "I love this city!", tr: { ru: "Я обожаю этот город!", uz: "Men bu shaharni juda yaxshi ko‘raman!" }, hl: "love",
+            note: { en: "love — no -ing, even now.", ru: "love — без -ing, даже «сейчас».", uz: "love — hatto “hozir” bo‘lsa ham -ing siz." },
+          },
+          { en: "Wish you were here!", tr: { ru: "Жаль, что тебя здесь нет!", uz: "Qani endi sen ham shu yerda bo‘lsang!" }, hl: "Wish you were here" },
+          { en: "See you next week! Love, Anna", tr: { ru: "Увидимся на следующей неделе! Целую, Анна", uz: "Keyingi hafta ko‘rishamiz! Mehr bilan, Anna" }, hl: "See you next week" },
+        ],
+      },
+      {
+        t: "vocab",
+        words: [
+          { w: "postcard", ipa: "/ˈpəʊstkɑːd/", pos: "noun", def: { en: "a card with a picture; you write on the back and send it by post", ru: "карточка с картинкой; пишут на обороте и отправляют по почте", uz: "rasmli kartochka; orqasiga yozib, pochta orqali yuboriladi" }, tr: { ru: "открытка", uz: "otkritka" }, ex: "I'm writing a postcard to my grandma.", exTr: { ru: "Я пишу открытку бабушке.", uz: "Men buvimga otkritka yozyapman." } },
+          { w: "holiday", ipa: "/ˈhɒlədeɪ/", pos: "noun", def: { en: "free time away from school or work, often in another place", ru: "время отдыха от учёбы или работы, часто в другом месте", uz: "o‘qish yoki ishdan bo‘sh vaqt, ko‘pincha boshqa joyda" }, tr: { ru: "отпуск, каникулы", uz: "ta’til" }, ex: "We're on holiday in Turkey.", exTr: { ru: "Мы в отпуске в Турции.", uz: "Biz Turkiyada ta’tildamiz." } },
+          { w: "greetings", ipa: "/ˈɡriːtɪŋz/", pos: "noun", def: { en: "a hello; Greetings from… = hello from this place", ru: "приветствие; Greetings from… = привет из…", uz: "salom; Greetings from… = …dan salom" }, tr: { ru: "привет, приветствие", uz: "salom" }, ex: "Greetings from Moscow!", exTr: { ru: "Привет из Москвы!", uz: "Moskvadan salom!" } },
+          { w: "weather", ipa: "/ˈweðə/", pos: "noun", def: { en: "sun, rain, wind, hot or cold outside", ru: "солнце, дождь, ветер, жара или холод на улице", uz: "tashqaridagi quyosh, yomg‘ir, shamol, issiq yoki sovuq" }, tr: { ru: "погода", uz: "ob-havo" }, ex: "The weather is cold today.", exTr: { ru: "Сегодня холодная погода.", uz: "Bugun ob-havo sovuq." } },
+          { w: "sunny", ipa: "/ˈsʌni/", pos: "adjective", def: { en: "with a lot of sun", ru: "с большим количеством солнца", uz: "quyoshi ko‘p" }, tr: { ru: "солнечный", uz: "quyoshli" }, ex: "It's sunny and warm.", exTr: { ru: "Солнечно и тепло.", uz: "Quyoshli va iliq." } },
+          { w: "rainy", ipa: "/ˈreɪni/", pos: "adjective", def: { en: "with a lot of rain", ru: "с дождём, дождливый", uz: "yomg‘irli" }, tr: { ru: "дождливый", uz: "yomg‘irli" }, ex: "It's a rainy day.", exTr: { ru: "Дождливый день.", uz: "Yomg‘irli kun." } },
+          { w: "windy", ipa: "/ˈwɪndi/", pos: "adjective", def: { en: "with a lot of wind", ru: "с сильным ветром", uz: "shamoli kuchli" }, tr: { ru: "ветреный", uz: "shamolli" }, ex: "It's very windy on the beach.", exTr: { ru: "На пляже очень ветрено.", uz: "Plyajda shamol juda kuchli." } },
+          { w: "beach", ipa: "/biːtʃ/", pos: "noun", def: { en: "the sand next to the sea", ru: "песок у моря", uz: "dengiz bo‘yidagi qum" }, tr: { ru: "пляж", uz: "plyaj" }, ex: "We go to the beach every day.", exTr: { ru: "Мы ходим на пляж каждый день.", uz: "Biz har kuni plyajga boramiz." } },
+          { w: "hotel", ipa: "/həʊˈtel/", pos: "noun", def: { en: "a building where you pay to sleep on holiday", ru: "здание, где за плату живут во время поездки", uz: "safarda pul to‘lab yashaydigan bino" }, tr: { ru: "гостиница", uz: "mehmonxona" }, ex: "Our hotel has got a big pool.", exTr: { ru: "В нашей гостинице большой бассейн.", uz: "Mehmonxonamizda katta hovuz bor." } },
+          { w: "sightseeing", ipa: "/ˈsaɪtsiːɪŋ/", pos: "noun", def: { en: "visiting famous places in a city", ru: "осмотр известных мест города", uz: "shahardagi mashhur joylarni ko‘rish" }, tr: { ru: "осмотр достопримечательностей", uz: "diqqatga sazovor joylarni ko‘rish" }, ex: "We go sightseeing in the morning.", exTr: { ru: "Утром мы осматриваем достопримечательности.", uz: "Ertalab diqqatga sazovor joylarni ko‘ramiz." } },
+          { w: "delicious", ipa: "/dɪˈlɪʃəs/", pos: "adjective", def: { en: "very, very tasty", ru: "очень вкусный", uz: "juda mazali" }, tr: { ru: "очень вкусный", uz: "juda mazali" }, ex: "The plov here is delicious.", exTr: { ru: "Плов здесь очень вкусный.", uz: "Bu yerda palov juda mazali." } },
+          { w: "Wish you were here!", ipa: "/ˌwɪʃ juː wə ˈhɪə/", pos: "phrase", def: { en: "I want you to be here with me (a fixed postcard phrase)", ru: "Хочу, чтобы ты был здесь со мной (устойчивая фраза для открыток)", uz: "Sen ham men bilan shu yerda bo‘lishingni xohlayman (otkritkalarda tayyor ibora)" }, tr: { ru: "Жаль, что тебя здесь нет!", uz: "Qani endi sen ham shu yerda bo‘lsang!" }, ex: "The sea is beautiful. Wish you were here!", exTr: { ru: "Море прекрасное. Жаль, что тебя здесь нет!", uz: "Dengiz juda chiroyli. Qani endi sen ham shu yerda bo‘lsang!" } },
+        ],
+      },
+      {
+        t: "reading",
+        title: "A postcard from London",
+        text: "Hi Timur,\nGreetings from London! I'm here with my parents for ten days. The weather isn't great — it's cloudy and it often rains, but we're happy.\nOur hotel is small but very nice. Every morning we have a big English breakfast, and then we go sightseeing. We walk a lot, and in the evening we eat in a different restaurant.\nRight now I'm sitting in a café near the river, and my dad is taking photos of Tower Bridge. Mum is buying presents for everyone!\nWish you were here!\nSee you soon,\nDilnoza",
+        tr: {
+          ru: "Привет, Тимур! Привет из Лондона! Я здесь с родителями на десять дней. Погода не очень — облачно и часто идёт дождь, но мы счастливы. Наша гостиница маленькая, но очень хорошая. Каждое утро у нас большой английский завтрак, а потом мы осматриваем достопримечательности. Мы много гуляем, а вечером ужинаем в разных ресторанах. Прямо сейчас я сижу в кафе у реки, а папа фотографирует Тауэрский мост. Мама покупает всем подарки! Жаль, что тебя здесь нет! До скорой встречи, Дилноза",
+          uz: "Salom, Temur! Londondan salom! Men bu yerda ota-onam bilan o‘n kunga keldim. Ob-havo unchalik yaxshi emas — bulutli va tez-tez yomg‘ir yog‘adi, lekin biz xursandmiz. Mehmonxonamiz kichik, lekin juda yaxshi. Har kuni ertalab katta ingliz nonushtasini qilamiz, keyin diqqatga sazovor joylarni ko‘ramiz. Ko‘p piyoda yuramiz, kechqurun esa har xil restoranlarda ovqatlanamiz. Ayni paytda men daryo yonidagi kafeda o‘tiribman, dadam esa Tauer ko‘prigini suratga olyapti. Oyim hammaga sovg‘a sotib olyapti! Qani endi sen ham shu yerda bo‘lsang! Tez orada ko‘rishguncha, Dilnoza",
+        },
+        note: {
+          en: "Find the two tenses: every morning we have, we go (Present Simple) and right now I’m sitting, my dad is taking (Present Continuous).",
+          ru: "Найдите два времени: every morning we have, we go (Present Simple) и right now I’m sitting, my dad is taking (Present Continuous).",
+          uz: "Ikki zamonni toping: every morning we have, we go (Present Simple) va right now I’m sitting, my dad is taking (Present Continuous).",
+        },
+      },
+      {
+        t: "mistakes",
+        items: [
+          {
+            wrong: "I am swim every day.", right: "I swim every day.",
+            why: { en: "Every day → Present Simple, no am. Am / is / are go with -ing (I am swimming) or with adjectives (I am happy).", ru: "Every day → Present Simple, без am. Am / is / are ставят с -ing (I am swimming) или с прилагательным (I am happy).", uz: "Every day → Present Simple, am siz. Am / is / are -ing bilan (I am swimming) yoki sifat bilan (I am happy) keladi." },
+          },
+          {
+            wrong: "Now I sit in a café.", right: "Now I'm sitting in a café.",
+            why: { en: "In Russian one form (сижу) can mean “now” and “every day”. In English, an action happening now needs am / is / are + -ing.", ru: "В русском одна форма «сижу» значит и «сейчас», и «обычно». В английском действие прямо сейчас — am / is / are + -ing.", uz: "O‘zbek tilida “o‘tiraman” va “o‘tiribman” farq qiladi — ingliz tilida ham shunday: hozirgi harakat uchun am / is / are + -ing kerak." },
+          },
+          {
+            wrong: "I'm loving this city.", right: "I love this city.",
+            why: { en: "Love, like, want and know are not usually used with -ing.", ru: "Love, like, want и know обычно не употребляются с -ing.", uz: "Love, like, want va know odatda -ing bilan ishlatilmaydi." },
+          },
+          {
+            wrong: "Weather is very good.", right: "The weather is very good.",
+            why: { en: "Say the weather — with the article the. There are no articles in Russian and Uzbek, so it is easy to forget.", ru: "Говорят the weather — с артиклем the. В русском артиклей нет, поэтому его легко забыть.", uz: "the weather deyiladi — the artikli bilan. O‘zbek tilida artikl yo‘q, shuning uchun uni unutish oson." },
+          },
+          {
+            wrong: "It is rain today.", right: "It's raining today.",
+            why: { en: "Rain is a verb here. Rain now → It's raining. (It rains = it rains often, in general.)", ru: "Здесь rain — глагол. Дождь сейчас → It's raining. (It rains — дождь бывает вообще, часто.)", uz: "Bu yerda rain — fe’l. Hozir yog‘ayotgan yomg‘ir → It's raining. (It rains — umuman, tez-tez yog‘adi.)" },
+          },
+          {
+            wrong: "Wish you are here!", right: "Wish you were here!",
+            why: { en: "This is a fixed phrase. Learn it as it is: Wish you were here!", ru: "Это устойчивая фраза. Учите её как есть: Wish you were here!", uz: "Bu tayyor ibora. Uni qanday bo‘lsa, shunday yodlang: Wish you were here!" },
+          },
+        ],
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-postcard-e1", kind: "mc", instr: CHOOSE,
+          prompt: "Right now we ___ on the beach.",
+          options: ["lie", "are lying", "lies"], answer: 1,
+          wrong: {
+            0: { en: "Right now → am / is / are + -ing.", ru: "Right now → am / is / are + -ing.", uz: "Right now → am / is / are + -ing." },
+            2: { en: "lies is for he / she / it, and right now needs -ing.", ru: "lies — для he / she / it, а right now требует -ing.", uz: "lies — he / she / it uchun, right now esa -ing talab qiladi." },
+          },
+          hint: { en: "Right now = at this moment.", ru: "Right now = в этот момент.", uz: "Right now = shu daqiqada." },
+          why: { en: "An action at this moment: we are lying (lie → lying: ie → y).", ru: "Действие в этот момент: we are lying (lie → lying: ie → y).", uz: "Shu daqiqadagi harakat: we are lying (lie → lying: ie → y)." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-postcard-e2", kind: "mc", instr: CHOOSE,
+          prompt: "Every day we ___ in the sea.",
+          options: ["swim", "are swimming", "swims"], answer: 0,
+          wrong: {
+            1: { en: "Every day → Present Simple, not -ing.", ru: "Every day → Present Simple, без -ing.", uz: "Every day → Present Simple, -ing siz." },
+            2: { en: "With we there is no -s.", ru: "С we окончание -s не нужно.", uz: "we bilan -s qo‘shilmaydi." },
+          },
+          hint: { en: "Every day = a routine.", ru: "Every day = привычное действие.", uz: "Every day = odatiy harakat." },
+          why: { en: "Things we do every day → Present Simple: we swim.", ru: "То, что делаем каждый день, → Present Simple: we swim.", uz: "Har kuni qiladigan ishlar → Present Simple: we swim." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-postcard-e3", kind: "fill", instr: FILL_VERB,
+          prompt: "Look! My brother ___ (eat) a big ice cream.",
+          answer: ["is eating", "'s eating"],
+          tr: { ru: "Смотри! Мой брат ест большое мороженое.", uz: "Qara! Ukam katta muzqaymoq yeyapti." },
+          hint: { en: "Look! = it is happening now.", ru: "Look! = это происходит сейчас.", uz: "Look! = bu hozir bo‘lyapti." },
+          why: { en: "Look! shows an action now: My brother is eating a big ice cream.", ru: "Look! показывает действие сейчас: My brother is eating a big ice cream.", uz: "Look! hozirgi harakatni ko‘rsatadi: My brother is eating a big ice cream." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-postcard-e4", kind: "fill", instr: FILL_VERB,
+          prompt: "We usually ___ (visit) a museum in the morning.",
+          answer: ["visit"],
+          tr: { ru: "Утром мы обычно ходим в музей.", uz: "Ertalab odatda muzeyga boramiz." },
+          hint: { en: "usually → Present Simple; we → no -s.", ru: "usually → Present Simple; we → без -s.", uz: "usually → Present Simple; we → -s siz." },
+          why: { en: "usually is a routine word: We usually visit a museum.", ru: "usually — слово-подсказка привычки: We usually visit a museum.", uz: "usually — odat belgisi: We usually visit a museum." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-postcard-e5", kind: "match",
+          instr: { en: "Match the weather word with its meaning.", ru: "Соедините слово о погоде с его значением.", uz: "Ob-havo so‘zini ma’nosi bilan moslang." },
+          pairs: [
+            { en: "sunny", m: { en: "a lot of sun", ru: "солнечно", uz: "quyoshli" } },
+            { en: "rainy", m: { en: "a lot of rain", ru: "дождливо", uz: "yomg‘irli" } },
+            { en: "windy", m: { en: "a lot of wind", ru: "ветрено", uz: "shamolli" } },
+            { en: "cloudy", m: { en: "grey sky, no sun", ru: "облачно, пасмурно", uz: "bulutli" } },
+            { en: "hot", m: { en: "very warm", ru: "жарко", uz: "issiq" } },
+          ],
+          hint: { en: "sun → sunny, rain → rainy, wind → windy, cloud → cloudy.", ru: "sun → sunny, rain → rainy, wind → windy, cloud → cloudy.", uz: "sun → sunny, rain → rainy, wind → windy, cloud → cloudy." },
+          why: { en: "Many weather adjectives are noun + -y: sunny, rainy, windy, cloudy.", ru: "Многие прилагательные о погоде — это существительное + -y: sunny, rainy, windy, cloudy.", uz: "Ko‘p ob-havo sifatlari ot + -y: sunny, rainy, windy, cloudy." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-postcard-e6", kind: "order", instr: ORDER,
+          words: ["Wish", "you", "were", "here!"],
+          tr: { ru: "Жаль, что тебя здесь нет!", uz: "Qani endi sen ham shu yerda bo‘lsang!" },
+          hint: { en: "The fixed postcard phrase.", ru: "Устойчивая фраза для открыток.", uz: "Otkritkalardagi tayyor ibora." },
+          why: { en: "Wish you were here! — learn it as one piece.", ru: "Wish you were here! — учите целиком.", uz: "Wish you were here! — butunligicha yodlang." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-postcard-e7", kind: "fix", instr: FIX,
+          sentence: "Right now my sister is buy postcards.", at: 5, answer: ["buying"],
+          hint: { en: "is + verb + -ing.", ru: "is + глагол + -ing.", uz: "is + fe’l + -ing." },
+          why: { en: "Present Continuous needs -ing: my sister is buying postcards.", ru: "Present Continuous требует -ing: my sister is buying postcards.", uz: "Present Continuous -ing talab qiladi: my sister is buying postcards." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-postcard-e8", kind: "fix", instr: FIX,
+          sentence: "The whether is hot and sunny.", at: 1, answer: ["weather"],
+          hint: { en: "Check the spelling: sun, rain, wind…", ru: "Проверьте написание: солнце, дождь, ветер…", uz: "Imlosini tekshiring: quyosh, yomg‘ir, shamol…" },
+          why: { en: "weather = sun, rain, wind. whether sounds the same but is a different word (= ли / -mi).", ru: "weather — погода. whether звучит так же, но это другое слово («ли»).", uz: "weather — ob-havo. whether xuddi shunday eshitiladi, lekin boshqa so‘z (“-mi”)." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-postcard-e9", kind: "mc",
+          instr: { en: "Read Dilnoza’s postcard and choose the correct answer.", ru: "Прочитайте открытку Дилнозы и выберите правильный ответ.", uz: "Dilnozaning otkritkasini o‘qing va to‘g‘ri javobni tanlang." },
+          prompt: "What is the weather like in London?",
+          options: ["cloudy and rainy", "hot and sunny", "cold and snowy"], answer: 0,
+          hint: { en: "Look at the first paragraph.", ru: "Посмотрите на первый абзац.", uz: "Birinchi xatboshiga qarang." },
+          why: { en: "She writes: it's cloudy and it often rains.", ru: "Она пишет: it's cloudy and it often rains — облачно и часто идёт дождь.", uz: "U yozadi: it's cloudy and it often rains — bulutli va tez-tez yomg‘ir yog‘adi." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-postcard-e10", kind: "multi",
+          instr: { en: "Read Dilnoza’s postcard. What is happening right now?", ru: "Прочитайте открытку Дилнозы. Что происходит прямо сейчас?", uz: "Dilnozaning otkritkasini o‘qing. Ayni paytda nima bo‘lyapti?" },
+          prompt: "Choose all the things happening right now.",
+          options: ["Dilnoza is sitting in a café.", "Her dad is taking photos.", "They are having breakfast.", "Her mum is buying presents."], answer: [0, 1, 3],
+          hint: { en: "Look at the paragraph with Right now.", ru: "Посмотрите на абзац с Right now.", uz: "Right now bor xatboshiga qarang." },
+          why: { en: "Right now: Dilnoza is sitting in a café, her dad is taking photos, her mum is buying presents. Breakfast is every morning, not now.", ru: "Сейчас: Дилноза сидит в кафе, папа фотографирует, мама покупает подарки. Завтрак — каждое утро, а не сейчас.", uz: "Hozir: Dilnoza kafeda o‘tiribdi, dadasi suratga olyapti, oyisi sovg‘a sotib olyapti. Nonushta — har kuni ertalab, hozir emas." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-postcard-e11", kind: "mc",
+          instr: { en: "Read Dilnoza’s postcard and choose the correct answer.", ru: "Прочитайте открытку Дилнозы и выберите правильный ответ.", uz: "Dilnozaning otkritkasini o‘qing va to‘g‘ri javobni tanlang." },
+          prompt: "What do they do every morning?",
+          options: ["They have a big breakfast and go sightseeing.", "They swim in the river.", "They buy presents."], answer: 0,
+          hint: { en: "Find “Every morning”.", ru: "Найдите «Every morning».", uz: "“Every morning” ni toping." },
+          why: { en: "Every morning we have a big English breakfast, and then we go sightseeing.", ru: "Every morning we have a big English breakfast, and then we go sightseeing — завтрак, потом осмотр города.", uz: "Every morning we have a big English breakfast, and then we go sightseeing — nonushta, keyin shaharni ko‘rish." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-postcard-e12", kind: "listen", instr: LISTEN,
+          say: "Hi Grandma! We're in Bukhara. It's very hot here. Right now we're having lunch in an old tea house.",
+          prompt: "What are they doing now?",
+          options: ["having lunch", "swimming", "shopping"], answer: 0,
+          hint: { en: "Listen for “Right now”.", ru: "Слушайте после «Right now».", uz: "“Right now” dan keyin tinglang." },
+          why: { en: "Right now we're having lunch in an old tea house.", ru: "Right now we're having lunch — сейчас они обедают в старой чайхане.", uz: "Right now we're having lunch — hozir ular eski choyxonada tushlik qilyapti." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-postcard-e13", kind: "listen", instr: LISTEN,
+          say: "The weather is terrible. It's cold and windy, and it's raining again!",
+          prompt: "What's the weather like?",
+          options: ["cold, windy and rainy", "hot and sunny", "cold but sunny"], answer: 0,
+          wrong: { 2: { en: "Listen again: is there any sun?", ru: "Послушайте ещё раз: есть ли солнце?", uz: "Yana tinglang: quyosh bormi?" } },
+          hint: { en: "Three weather words.", ru: "Три слова о погоде.", uz: "Ob-havo haqida uchta so‘z." },
+          why: { en: "It's cold and windy, and it's raining — terrible weather.", ru: "It's cold and windy, and it's raining — холодно, ветрено и идёт дождь.", uz: "It's cold and windy, and it's raining — sovuq, shamolli va yomg‘ir yog‘yapti." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-postcard-e14", kind: "dict", instr: DICT,
+          say: "We go sightseeing every morning.",
+          answer: ["We go sightseeing every morning.", "Every morning we go sightseeing."],
+          hint: { en: "Five words. sightseeing is one word.", ru: "Пять слов. sightseeing пишется слитно.", uz: "Besh so‘z. sightseeing qo‘shib yoziladi." },
+          why: { en: "We go sightseeing every morning. — Present Simple for a holiday routine.", ru: "We go sightseeing every morning. — Present Simple для привычек в отпуске.", uz: "We go sightseeing every morning. — ta’tildagi odatlar uchun Present Simple." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-postcard-e15", kind: "fill",
+          instr: { en: "Write one word about the weather.", ru: "Впишите одно слово о погоде.", uz: "Ob-havo haqida bitta so‘z yozing." },
+          prompt: "Take an umbrella — it's ___ today!",
+          answer: ["raining", "rainy", "wet"],
+          tr: { ru: "Возьми зонт — сегодня дождь!", uz: "Soyabon ol — bugun yomg‘ir yog‘yapti!" },
+          hint: { en: "Why do you need an umbrella?", ru: "Зачем нужен зонт?", uz: "Soyabon nima uchun kerak?" },
+          why: { en: "An umbrella is for rain: it's raining (now) or it's rainy.", ru: "Зонт нужен от дождя: it's raining (сейчас) или it's rainy.", uz: "Soyabon yomg‘ir uchun: it's raining (hozir) yoki it's rainy." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-postcard-e16", kind: "order", instr: ORDER,
+          words: ["My", "dad", "takes", "a", "lot", "of", "photos."],
+          tr: { ru: "Мой папа делает много фотографий.", uz: "Dadam ko‘p suratga oladi." },
+          hint: { en: "Subject + verb (-s) + a lot of + noun.", ru: "Подлежащее + глагол (-s) + a lot of + существительное.", uz: "Ega + fe’l (-s) + a lot of + ot." },
+          why: { en: "A holiday habit in the Present Simple: My dad takes a lot of photos.", ru: "Привычка в отпуске — Present Simple: My dad takes a lot of photos.", uz: "Ta’tildagi odat — Present Simple: My dad takes a lot of photos." },
+        },
+      },
+      {
+        t: "speak", mode: "shadow",
+        prompt: {
+          en: "Listen and repeat. Notice: every day → Present Simple, right now → -ing.",
+          ru: "Послушайте и повторите. Обратите внимание: every day → Present Simple, right now → -ing.",
+          uz: "Tinglang va takrorlang. E’tibor bering: every day → Present Simple, right now → -ing.",
+        },
+        lines: [
+          { voice: "f", text: "Greetings from Samarkand!", tr: { ru: "Привет из Самарканда!", uz: "Samarqanddan salom!" } },
+          { voice: "m", text: "The weather is lovely. It's sunny and warm.", tr: { ru: "Погода чудесная. Солнечно и тепло.", uz: "Ob-havo ajoyib. Quyoshli va iliq." } },
+          { voice: "f2", text: "Every day we visit a museum or a mosque.", tr: { ru: "Каждый день мы ходим в музей или мечеть.", uz: "Har kuni muzey yoki masjidga boramiz." } },
+          { voice: "m2", text: "Right now I'm drinking green tea in the square.", tr: { ru: "Прямо сейчас я пью зелёный чай на площади.", uz: "Ayni paytda maydonda ko‘k choy ichyapman." } },
+          { voice: "f", text: "Wish you were here!", tr: { ru: "Жаль, что тебя здесь нет!", uz: "Qani endi sen ham shu yerda bo‘lsang!" } },
+        ],
+      },
+      {
+        t: "write", min: 40,
+        prompt: {
+          en: "You are on holiday. Write a postcard to a friend (40–60 words). Say where you are, what the weather is like, what you do every day and what you are doing right now. End with Wish you were here!",
+          ru: "Вы в отпуске. Напишите открытку другу (40–60 слов). Расскажите, где вы, какая погода, что вы делаете каждый день и что делаете прямо сейчас. Закончите фразой Wish you were here!",
+          uz: "Siz ta’tildasiz. Do‘stingizga otkritka yozing (40–60 so‘z). Qayerdaligingiz, ob-havo qandayligi, har kuni nima qilishingiz va ayni paytda nima qilayotganingizni yozing. Wish you were here! bilan tugating.",
+        },
+        tips: [
+          { en: "Every day / usually → Present Simple: we swim, we eat.", ru: "Every day / usually → Present Simple: we swim, we eat.", uz: "Every day / usually → Present Simple: we swim, we eat." },
+          { en: "Right now → am / is / are + -ing: I’m sitting, Mum is reading.", ru: "Right now → am / is / are + -ing: I’m sitting, Mum is reading.", uz: "Right now → am / is / are + -ing: I’m sitting, Mum is reading." },
+          { en: "Keep it short: a postcard has no long paragraphs.", ru: "Пишите коротко: в открытке нет длинных абзацев.", uz: "Qisqa yozing: otkritkada uzun xatboshilar bo‘lmaydi." },
+        ],
+        model: "Hi Olga, greetings from Antalya! We're here for a week. The weather is great — it's sunny and hot every day. Every morning we swim in the sea, and in the afternoon we go to the old town. The food is delicious! Right now I'm lying on the beach and my sister is reading a book. Wish you were here! Love, Madina",
+        modelTr: {
+          ru: "Привет, Ольга, привет из Антальи! Мы здесь на неделю. Погода отличная — каждый день солнечно и жарко. Каждое утро мы плаваем в море, а днём ходим в старый город. Еда очень вкусная! Прямо сейчас я лежу на пляже, а моя сестра читает книгу. Жаль, что тебя здесь нет! Целую, Мадина",
+          uz: "Salom Olga, Antaliyadan salom! Biz bu yerda bir haftaga keldik. Ob-havo zo‘r — har kuni quyoshli va issiq. Har kuni ertalab dengizda suzamiz, tushdan keyin esa eski shaharga boramiz. Taomlar juda mazali! Ayni paytda men plyajda yotibman, singlim esa kitob o‘qiyapti. Qani endi sen ham shu yerda bo‘lsang! Mehr bilan, Madina",
+        },
+      },
+    ],
+    quiz: [
+      {
+        id: "a1-postcard-q1", kind: "mc", instr: CHOOSE,
+        prompt: "Look! Dad ___ a photo of the sea.",
+        options: ["takes", "is taking", "take"], answer: 1,
+        hint: { en: "Look! = now.", ru: "Look! = сейчас.", uz: "Look! = hozir." },
+        why: { en: "An action now → is taking.", ru: "Действие сейчас → is taking.", uz: "Hozirgi harakat → is taking." },
+      },
+      {
+        id: "a1-postcard-q2", kind: "mc", instr: CHOOSE,
+        prompt: "We ___ dinner at eight every evening.",
+        options: ["have", "are having", "has"], answer: 0,
+        hint: { en: "every evening = routine.", ru: "every evening = привычка.", uz: "every evening = odat." },
+        why: { en: "Every evening → Present Simple: we have dinner.", ru: "Every evening → Present Simple: we have dinner.", uz: "Every evening → Present Simple: we have dinner." },
+      },
+      {
+        id: "a1-postcard-q3", kind: "fix", instr: FIX,
+        sentence: "Wish you are here!", at: 2, answer: ["were"],
+        hint: { en: "A fixed phrase — don’t change it.", ru: "Устойчивая фраза — её не меняют.", uz: "Tayyor ibora — o‘zgartirilmaydi." },
+        why: { en: "The postcard phrase is Wish you were here!", ru: "Фраза для открыток — Wish you were here!", uz: "Otkritkadagi ibora — Wish you were here!" },
+      },
+      {
+        id: "a1-postcard-q4", kind: "fill",
+        instr: { en: "Write the missing word.", ru: "Впишите пропущенное слово.", uz: "Tushib qolgan so‘zni yozing." },
+        prompt: "___ from Tashkent! The weather is lovely.",
+        answer: ["Greetings", "Hello", "Hi"],
+        tr: { ru: "Привет из Ташкента! Погода чудесная.", uz: "Toshkentdan salom! Ob-havo ajoyib." },
+        hint: { en: "A postcard often starts “… from + place!”", ru: "Открытка часто начинается «… from + место!»", uz: "Otkritka ko‘pincha “… from + joy!” bilan boshlanadi." },
+        why: { en: "Greetings from Tashkent! = Hello from Tashkent!", ru: "Greetings from Tashkent! — Привет из Ташкента!", uz: "Greetings from Tashkent! — Toshkentdan salom!" },
+      },
+      {
+        id: "a1-postcard-q5", kind: "multi", instr: CHOOSE_ALL,
+        prompt: "Which sentences are correct?",
+        options: ["I love this city!", "I'm loving this city!", "It's raining today.", "It is rain today."], answer: [0, 2],
+        hint: { en: "love — no -ing; rain now — -ing.", ru: "love — без -ing; дождь сейчас — с -ing.", uz: "love — -ing siz; hozirgi yomg‘ir — -ing bilan." },
+        why: { en: "I love this city (no -ing with love) and It's raining today (rain now).", ru: "I love this city (с love без -ing) и It's raining today (дождь сейчас).", uz: "I love this city (love bilan -ing yo‘q) va It's raining today (hozirgi yomg‘ir)." },
+      },
+    ],
+  },
   //@@NEXT
 ];
