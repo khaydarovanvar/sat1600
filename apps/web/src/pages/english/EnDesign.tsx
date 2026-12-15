@@ -1,7 +1,7 @@
 /* English Academy design system: a living reference built from the real components, so it can't drift from the product. */
 import { useState } from "react";
 import { AlertTriangle, CheckCircle2, Inbox, Loader2, PartyPopper, XCircle } from "lucide-react";
-import { CEFR, EN_LESSONS, type EAns, type EEx } from "@sat1600/shared";
+import { CEFR, type EAns, type EEx } from "@sat1600/shared";
 import { useT, useTitle } from "@/lib/hooks";
 import { Bar } from "@/components/kit";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -20,7 +20,11 @@ export default function EnDesign() {
   const { t } = useT();
   useTitle(t("eng_ds_t"));
   const x = useXL();
-  const sample = EN_LESSONS.flatMap((l) => l.blocks).find((b) => b.t === "ex" && b.ex.kind === "mc") as { ex: EEx } | undefined;
+  // A small built-in sample; the design page must not pull lesson content files in.
+  const sample: { ex: EEx } = { ex: { id: "design-mc", kind: "mc", prompt: "She ___ to school every day.", options: ["go", "goes", "going", "is go"], answer: 1,
+    instr: { en: "Choose the correct answer.", ru: "Выберите правильный ответ.", uz: "To‘g‘ri javobni tanlang." },
+    hint: { en: "he / she / it takes -es with go.", ru: "С he / she / it глагол go получает -es.", uz: "He / she / it bilan go fe’liga -es qo‘shiladi." },
+    why: { en: "With she the verb takes -es: goes.", ru: "С she глагол получает -es: goes.", uz: "She bilan fe’l -es oladi: goes." } } };
   const [v, setV] = useState<EAns | undefined>();
   const [res, setRes] = useState<boolean | undefined>();
   return (

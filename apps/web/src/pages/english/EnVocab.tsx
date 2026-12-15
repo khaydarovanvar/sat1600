@@ -4,7 +4,7 @@ import { useMemo, useState } from "react";
 import { Link, useNavigate, useParams, useSearchParams } from "react-router-dom";
 import { ArrowLeft, ArrowRight, BookOpenText, CheckCircle2, Layers, Plus, RotateCcw, Search, Sparkles, Trash2, Volume2 } from "lucide-react";
 import {
-  CEFR, CEFR_CODE, EN_LESSON, EN_WORD, EN_WORDS, XP_EN, createList, deleteList, dueWords, enState, newWords,
+  CEFR, CEFR_CODE, EN_SLOT, EN_WORD, EN_WORDS, XP_EN, createList, deleteList, dueWords, enState, newWords,
   reviewWord, logReview, toggleInList, vocabStats, wordKey, wordLists, wordStage, type Cefr, type SrRec, type VocabWord, type WordStage,
 } from "@sat1600/shared";
 import { useEngine } from "@/lib/store";
@@ -194,7 +194,7 @@ export function EnWord() {
   if (!w) return <div className="grid gap-3"><p className="text-ink-2">{t("eng_wd_not_found")}</p><Button asChild className="justify-self-start"><Link to="/english/vocabulary"><ArrowLeft />{t("eng_vocab_t")}</Link></Button></div>;
   const rec = enState(E).sr?.[wordKey(w.w)];
   const lists = wordLists(E);
-  const L = w.from ? EN_LESSON[w.from] : undefined;
+  const L = w.from ? EN_SLOT[w.from] : undefined;
   return (
     <div className="mx-auto grid w-full max-w-3xl gap-4">
       <Crumbs items={[{ to: "/english/vocabulary", label: t("eng_vocab_t") }, { label: w.w }]} />

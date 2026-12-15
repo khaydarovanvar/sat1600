@@ -119,6 +119,7 @@ const AdminCourses = lazy(() => import("@/pages/admin/AdminCourses"));
 const LessonEditor = lazy(() => import("@/pages/admin/LessonEditor"));
 const AdminVideos = lazy(() => import("@/pages/admin/AdminVideos"));
 const AdminTranslations = lazy(() => import("@/pages/admin/AdminTranslations"));
+const AdminEnAudio = lazy(() => import("@/pages/admin/AdminEnAudio"));
 const MockBuilder = lazy(() => import("@/pages/admin/MockBuilder"));
 const AdminSubscriptions = lazy(() => import("@/pages/admin/AdminSubscriptions"));
 const AdminAnalytics = lazy(() => import("@/pages/admin/AdminAnalytics"));
@@ -289,6 +290,7 @@ const router = createHashRouter([
           { path: "/admin/students", element: <AdminStudents /> },
           { path: "/admin/questions", element: <AdminQuestions /> },
           { path: "/admin/bank", element: <AdminBank /> },
+          { path: "/admin/en-audio", element: <AdminEnAudio /> },
           { path: "/admin/questions/:id", element: <QuestionEditor /> },
           { path: "/admin/courses", element: <AdminCourses /> },
           { path: "/admin/lessons", element: <LessonEditor /> },

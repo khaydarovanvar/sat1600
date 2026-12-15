@@ -4,7 +4,7 @@ import { useMemo, useState } from "react";
 import { CheckCircle2, Lightbulb, RotateCcw, ArrowRight, XCircle, Volume2, Snail } from "lucide-react";
 import { answered, checkEx, type EAns, type EEx, type Support } from "@sat1600/shared";
 import { useT } from "@/lib/hooks";
-import { canSpeak, sayEn } from "@/lib/speech";
+import { canAudio, say as sayAudio } from "@/lib/audio";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -40,7 +40,7 @@ export function Exercise({ ex, value, onChange, result, onCheck, onRetry, onNext
   const [hint, setHint] = useState(false);
   const done = result !== undefined;
   const ok = answered(ex, value);
-  const say = (s: string, rate?: number) => sayEn(s, { rate });
+  const say = (s: string, rate?: number) => sayAudio(s, { slow: rate != null && rate < 0.8 });
 
   return (
     <div className="grid gap-4">
@@ -51,9 +51,9 @@ export function Exercise({ ex, value, onChange, result, onCheck, onRetry, onNext
 
       {(ex.kind === "listen" || ex.kind === "dict" || (ex.kind === "mc" && ex.say)) && (
         <div className="flex flex-wrap items-center gap-2 rounded-2xl border border-line bg-canvas p-3">
-          <Button type="button" onClick={() => say((ex as { say: string }).say)} disabled={!canSpeak()}><Volume2 />{t("eng_play")}</Button>
-          <Button type="button" variant="outline" onClick={() => say((ex as { say: string }).say, 0.65)} disabled={!canSpeak()}><Snail />{t("eng_play_slow")}</Button>
-          <span className="text-xs text-ink-2">{canSpeak() ? t("eng_audio_en") : t("eng_say_none")}</span>
+          <Button type="button" onClick={() => say((ex as { say: string }).say)} disabled={!canAudio()}><Volume2 />{t("eng_play")}</Button>
+          <Button type="button" variant="outline" onClick={() => say((ex as { say: string }).say, 0.65)} disabled={!canAudio()}><Snail />{t("eng_play_slow")}</Button>
+          <span className="text-xs text-ink-2">{canAudio() ? t("eng_audio_en") : t("eng_say_none")}</span>
         </div>
       )}
 

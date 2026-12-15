@@ -14,6 +14,12 @@ export const XLS: XL[] = ["en", "ru", "uz"];
 /** Translations of English target content. English itself needs none. */
 export type Tr = { ru: string; uz: string };
 export type ESkill = "listening" | "reading" | "writing" | "speaking" | "grammar" | "vocabulary" | "pronunciation";
+/** What kind of lesson a path slot is; shown as a badge and used for per-skill progress. */
+export type LKind = "grammar" | "vocab" | "function" | "reading" | "listening" | "writing" | "speaking" | "pron" | "review";
+export const KIND_SKILL: Record<LKind, ESkill> = {
+  grammar: "grammar", vocab: "vocabulary", function: "speaking", reading: "reading", listening: "listening",
+  writing: "writing", speaking: "speaking", pron: "pronunciation", review: "grammar",
+};
 
 /* ---------- content ---------- */
 export interface EWord { w: string; ipa?: string; pos: string; def: L3; tr: Tr; ex: string; exTr?: Tr }
@@ -31,20 +37,29 @@ export type EEx =
   | (ExBase & { kind: "listen"; say: string; prompt: string; options: string[]; answer: number });
 export type EExKind = EEx["kind"];
 
+export type Voice = "f" | "m" | "f2" | "m2";
 export type EBlock =
   | { t: "explain"; head: L3; body: L3; rules?: L3[]; pattern?: string }
   | { t: "examples"; items: EExample[] }
   | { t: "vocab"; words: EWord[] }
-  | { t: "dialog"; lines: { who: string; voice: "f" | "m"; text: string; tr: Tr }[] }
+  | { t: "dialog"; lines: { who: string; voice: Voice; text: string; tr: Tr }[] }
+  | { t: "reading"; title?: string; text: string; tr?: Tr; note?: L3 }
   | { t: "mistakes"; items: { wrong: string; right: string; why: L3 }[] }
+  /** Speaking task: shadow = listen and repeat each line; role = the student reads one part of a short dialogue aloud. */
+  | { t: "speak"; mode: "shadow" | "role"; prompt: L3; lines: { who?: string; voice: Voice; text: string; tr?: Tr }[] }
+  /** Writing task with a model answer, shown after the student writes at least min words (default 20). */
+  | { t: "write"; prompt: L3; min?: number; model: string; modelTr?: Tr; tips?: L3[] }
   | { t: "ex"; ex: EEx };
 
 export interface ELesson {
   id: string; level: Cefr; unit: string; title: string; mins: number; skills: ESkill[];
   /** What the student will be able to do, in the explanation language. */
   goal: L3; blocks: EBlock[];
+  /** Review quiz at the end; the lesson completes at 80% or better (retries allowed). */
+  quiz?: EEx[];
 }
-export interface EUnit { id: string; level: Cefr; n: number; title: string; desc: L3; lessons: { id: string; title: string }[] }
+export interface ESlot { id: string; title: string; k?: LKind; mins?: number; ready?: boolean }
+export interface EUnit { id: string; level: Cefr; n: number; title: string; desc: L3; lessons: ESlot[]; track?: string }
 export interface ELevel { id: Cefr; name: string; desc: L3; can: L3[]; hours: number }
 
 /* ---------- placement ---------- */
@@ -96,8 +111,9 @@ export function answered(ex: EEx, a: EAns | undefined) {
 export type EGoal = "general" | "study" | "work" | "travel" | "ielts" | "school";
 export interface EnSetup { done?: boolean; goals?: EGoal[]; level?: Cefr; target?: Cefr; mins?: number; days?: number; at?: number; how?: "zero" | "self" | "test" }
 export interface EnPlacement { id: string; at: number; ms: number; level: Cefr; byLevel: Partial<Record<Cefr, [number, number]>>; bySkill: Partial<Record<PSkill, [number, number]>>; ans: Record<string, number> }
-/** checked: right on the first check (used for the score). retry: exercises being tried again after a wrong answer. */
-export interface EnLessonRec { step: number; ans: Record<string, EAns>; checked: Record<string, boolean>; retry?: string[]; seen?: number; at: number; done?: number; score?: [number, number] }
+/** checked: right on the first check (used for the score). retry: exercises being tried again after a wrong answer.
+    qz: best review-quiz score [right, total]. */
+export interface EnLessonRec { step: number; ans: Record<string, EAns>; checked: Record<string, boolean>; retry?: string[]; seen?: number; at: number; done?: number; score?: [number, number]; qz?: [number, number] }
 export interface EnState {
   setup: EnSetup; xl?: XL; imm?: Immersion; tr?: boolean;
   place?: EnPlacement[]; prun?: { at: number; idx: number; ans: Record<string, number> } | null;
@@ -122,14 +138,23 @@ export function saveLesson(E: Engine, id: string, p: Partial<EnLessonRec>) {
   const s = enState(E), r = s.les[id] || { step: 0, ans: {}, checked: {}, at: 0 };
   s.les[id] = { ...r, ...p, at: Date.now() }; s.last = id; save(E, s);
 }
+/** The review-quiz pass mark: 80% or better. */
+export const QUIZ_PASS = 0.8;
+export const quizPassed = (L: ELesson, qz?: [number, number]) => !L.quiz?.length || (!!qz && qz[1] > 0 && qz[0] / qz[1] >= QUIZ_PASS);
 /** Lesson finished: score = exercises right on the first check. Minutes count towards the streak. */
-export function finishLesson(E: Engine, L: ELesson) {
+export function finishLesson(E: Engine, L: ELesson, qz?: [number, number]) {
   const r = lessonRec(E, L.id), exs = L.blocks.filter((b) => b.t === "ex") as { t: "ex"; ex: EEx }[];
   const right = exs.filter((b) => r.checked[b.ex.id]).length;
   const first = !r.done;
-  saveLesson(E, L.id, { done: r.done || Date.now(), score: [right, exs.length] });
+  const best = qz && (!r.qz || qz[0] > r.qz[0]) ? qz : r.qz;
+  saveLesson(E, L.id, { done: r.done || Date.now(), score: [right, exs.length], ...(best ? { qz: best } : {}) });
   if (first) E.logMinutes(L.mins);
-  return { right, total: exs.length, first };
+  return { right, total: exs.length, first, qz: best };
+}
+/** A failed quiz run is still remembered (best score), without completing the lesson. */
+export function saveQuizRun(E: Engine, id: string, qz: [number, number]) {
+  const r = lessonRec(E, id);
+  if (!r.qz || qz[0] > r.qz[0]) saveLesson(E, id, { qz });
 }
 export function resetLesson(E: Engine, id: string) { const s = enState(E); delete s.les[id]; save(E, s); }
 export const XP_EN = { lesson: 120, place: 150, word: 5, gram: 40 } as const;
@@ -169,7 +194,7 @@ export function savePlaceRun(E: Engine, run: EnState["prun"]) { const s = enStat
 export const nextCefr = (l: Cefr): Cefr => CEFR[Math.min(CEFR.length - 1, CEFR.indexOf(l) + 1)];
 
 /* ---------- path helpers ---------- */
-import { EN_LESSON, EN_PATH } from "./content/english";
+import { EN_PATH, EN_SLOT } from "./content/english";
 import { weekStart } from "./engine";
 export function levelProgress(E: Engine, l: Cefr) {
   const s = enState(E), slots = EN_PATH.filter((p) => p.level === l), ready = slots.filter((p) => p.ready);
@@ -184,12 +209,12 @@ export function unitProgress(E: Engine, unit: string) {
 /** The lesson to continue: one in progress, else the first unfinished lesson from the student's level up, else any unfinished one. */
 export function nextLesson(E: Engine) {
   const s = enState(E);
-  if (s.last && EN_LESSON[s.last] && !s.les[s.last]?.done && s.les[s.last]?.step) return EN_PATH.find((p) => p.id === s.last)!;
+  if (s.last && EN_SLOT[s.last]?.ready && !s.les[s.last]?.done && s.les[s.last]?.step) return EN_PATH.find((p) => p.id === s.last)!;
   const from = CEFR.indexOf(s.setup.level || "prea1");
   const open = EN_PATH.filter((p) => p.ready && !s.les[p.id]?.done);
   return open.find((p) => CEFR.indexOf(p.level) >= from) || open[0] || null;
 }
 export function lessonsThisWeek(E: Engine) { const ws = weekStart().getTime(); return Object.values(enState(E).les).filter((r) => r.done && r.done >= ws).length; }
 export const lessonStatus = (E: Engine, id: string): "done" | "started" | "new" | "soon" => {
-  if (!EN_LESSON[id]) return "soon"; const r = enState(E).les[id]; return r?.done ? "done" : r && (r.step || Object.keys(r.ans).length) ? "started" : "new";
+  if (!EN_SLOT[id]?.ready) return "soon"; const r = enState(E).les[id]; return r?.done ? "done" : r && (r.step || Object.keys(r.ans).length) ? "started" : "new";
 };
