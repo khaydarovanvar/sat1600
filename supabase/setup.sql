@@ -3931,3 +3931,165 @@ grant execute on function public.mock_fav(text, boolean) to authenticated;
 grant execute on function public.mock_list(jsonb) to authenticated;
 grant execute on function public.mock_summary() to authenticated;
 grant execute on function public.mock_review(uuid) to authenticated;
+
+-- ---------- Question Bank builder, second pass ----------
+-- Marked for review: a student's own flag on a bank question, kept in the bookmarks table
+-- next to saved questions (item_type 'qm'), so there is still one place for a student's lists.
+alter table public.bookmarks drop constraint if exists bookmarks_item_type_check;
+alter table public.bookmarks add constraint bookmarks_item_type_check check (item_type in ('q', 'qm', 'lesson', 'word'));
+
+-- adds: source (College Board / Practice), marked (yes / no)
+create or replace function public.bank_filter(p jsonb, p_uid uuid) returns table (id text, rnd double precision)
+language sql stable as $$
+  select b.id, random()
+  from public.bank_questions b
+  left join public.bank_practice pr on pr.user_id = p_uid and pr.qid = b.id
+  left join public.bookmarks bm on bm.user_id = p_uid and bm.item_type = 'q' and bm.item_id = b.id
+  left join public.bookmarks mk on mk.user_id = p_uid and mk.item_type = 'qm' and mk.item_id = b.id
+  where b.active
+    and (not coalesce((p->>'hide')::boolean, false) or not exists (select 1 from public.bank_test_qids() t where t.qid = b.id))
+    and (coalesce(p->>'section','') = '' or b.section = p->>'section')
+    and (coalesce(p->>'domain','') = '' or b.domain = p->>'domain')
+    and (coalesce(p->>'skill','') = '' or b.skill = p->>'skill')
+    and (coalesce(jsonb_array_length(p->'domains'), 0) = 0
+         or b.domain in (select jsonb_array_elements_text(p->'domains')))
+    and (coalesce(jsonb_array_length(p->'skills'), 0) = 0
+         or b.skill in (select jsonb_array_elements_text(p->'skills')))
+    and (coalesce(p->>'difficulty','') = '' or b.difficulty = p->>'difficulty')
+    and (coalesce(p->>'qtype','') = '' or b.qtype = p->>'qtype')
+    and (coalesce(p->>'source','') = '' or b.source = p->>'source')
+    and (coalesce(p->>'marked','') = ''
+         or (p->>'marked' = 'yes' and mk.item_id is not null)
+         or (p->>'marked' = 'no' and mk.item_id is null))
+    and (coalesce(p->>'status','') = ''
+         or (p->>'status' = 'new'   and pr.qid is null)
+         or (p->>'status' = 'done'  and pr.qid is not null)
+         or (p->>'status' = 'right' and pr.correct)
+         or (p->>'status' = 'wrong' and pr.correct = false)
+         or (p->>'status' = 'saved' and bm.item_id is not null))
+    and (coalesce(p->>'q','') = ''
+         or b.id ilike '%' || (p->>'q') || '%'
+         or b.stem ilike '%' || (p->>'q') || '%'
+         or coalesce(b.stimulus,'') ilike '%' || (p->>'q') || '%');
+$$;
+revoke all on function public.bank_filter(jsonb, uuid) from public, anon, authenticated;
+
+-- how many questions match, without sending any of them (the builder's live count)
+create or replace function public.bank_count(p jsonb) returns int
+language plpgsql stable security definer set search_path = public as $$
+declare uid uuid := auth.uid();
+begin
+  if uid is null then raise exception 'signin'; end if;
+  if length(coalesce(p->>'q','')) > 80 then raise exception 'bad_id'; end if;
+  return (select count(*) from bank_filter(p, uid));
+end $$;
+
+-- topic tree as in 0014, plus the test sources with their counts and the marked count
+create or replace function public.bank_topics(p_hide boolean default false) returns jsonb
+language plpgsql stable security definer set search_path = public as $$
+declare uid uuid := auth.uid(); r jsonb;
+begin
+  if uid is null then raise exception 'signin'; end if;
+  with tq as (select qid from bank_test_qids()),
+  q as (
+    select b.section, b.domain, b.skill, b.difficulty, b.qtype, p.correct, bm.item_id as sv
+    from bank_questions b
+    left join bank_practice p on p.user_id = uid and p.qid = b.id
+    left join bookmarks bm on bm.user_id = uid and bm.item_type = 'q' and bm.item_id = b.id
+    where b.active and (not p_hide or not exists (select 1 from tq where tq.qid = b.id))
+  )
+  select coalesce(jsonb_agg(jsonb_build_object(
+      'section', section, 'domain', domain, 'skill', skill, 'n', n,
+      'easy', e, 'medium', m, 'hard', h, 'done', d, 'right', ok, 'saved', sv,
+      'mc', mc, 'spr', spr) order by section, domain, skill), '[]'::jsonb)
+  into r
+  from (
+    select section, domain, skill, count(*) n,
+      count(*) filter (where difficulty = 'easy') e, count(*) filter (where difficulty = 'medium') m,
+      count(*) filter (where difficulty = 'hard') h,
+      count(correct) d, count(*) filter (where correct) ok, count(sv) sv,
+      count(*) filter (where qtype = 'mc') mc, count(*) filter (where qtype = 'spr') spr
+    from q group by section, domain, skill
+  ) s;
+  return jsonb_build_object('topics', r,
+    'inTests', (select count(*) from bank_questions b where b.active and exists (select 1 from bank_test_qids() t where t.qid = b.id)),
+    'sources', coalesce((select jsonb_agg(jsonb_build_object('source', s.source, 'section', s.section, 'n', s.n) order by s.source, s.section)
+                 from (select source, section, count(*) n from bank_questions where active and source <> ''
+                        group by source, section) s), '[]'::jsonb),
+    'marked', (select count(*) from bookmarks bm join bank_questions b on b.id = bm.item_id and b.active
+                where bm.user_id = uid and bm.item_type = 'qm'));
+end $$;
+
+-- a practice set; with "from"/"to" it only draws from that stretch of the numbered list
+-- (the matching questions numbered 1..N in a fixed order)
+create or replace function public.bank_pick(p jsonb, p_n int) returns jsonb
+language plpgsql volatile security definer set search_path = public as $$
+declare uid uuid := auth.uid();
+        lo int := greatest(coalesce((p->>'from')::int, 1), 1);
+        hi int := coalesce((p->>'to')::int, 2147483647);
+begin
+  if uid is null then raise exception 'signin'; end if;
+  return coalesce((select jsonb_agg(id) from (
+    select id from (select f.id, f.rnd, row_number() over (order by f.id) rn from bank_filter(p, uid) f) x
+     where rn between lo and hi
+     order by rnd limit least(greatest(coalesce(p_n, 10), 1), 100)
+  ) s), '[]'::jsonb);
+end $$;
+
+-- mark or unmark a question for review
+create or replace function public.bank_flag(p_id text, p_on boolean) returns jsonb
+language plpgsql volatile security definer set search_path = public as $$
+declare uid uuid := auth.uid();
+begin
+  if uid is null then raise exception 'signin'; end if;
+  if not exists (select 1 from bank_questions where id = p_id and active) then raise exception 'not_found'; end if;
+  if coalesce(p_on, false) then
+    if (select count(*) from bookmarks where user_id = uid and item_type = 'qm') >= 2000 then raise exception 'limit'; end if;
+    insert into bookmarks (user_id, item_type, item_id) values (uid, 'qm', p_id) on conflict do nothing;
+  else
+    delete from bookmarks where user_id = uid and item_type = 'qm' and item_id = p_id;
+  end if;
+  return jsonb_build_object('marked', exists (select 1 from bookmarks where user_id = uid and item_type = 'qm' and item_id = p_id));
+end $$;
+
+-- the practice page's progress panel: the student's state on each question of a set (up to 100)
+create or replace function public.bank_set_status(p_ids jsonb) returns jsonb
+language plpgsql stable security definer set search_path = public as $$
+declare uid uuid := auth.uid();
+begin
+  if uid is null then raise exception 'signin'; end if;
+  if jsonb_typeof(p_ids) <> 'array' or jsonb_array_length(p_ids) > 100 then raise exception 'bad_batch'; end if;
+  return coalesce((select jsonb_object_agg(i.id, jsonb_build_object(
+      'correct', pr.correct,
+      'saved', exists (select 1 from bookmarks bm where bm.user_id = uid and bm.item_type = 'q' and bm.item_id = i.id),
+      'marked', exists (select 1 from bookmarks bm where bm.user_id = uid and bm.item_type = 'qm' and bm.item_id = i.id)))
+    from (select distinct jsonb_array_elements_text(p_ids) id) i
+    join bank_questions b on b.id = i.id and b.active
+    left join bank_practice pr on pr.user_id = uid and pr.qid = i.id), '{}'::jsonb);
+end $$;
+
+-- bank_question as in 0014, plus whether the student marked it for review
+create or replace function public.bank_question(p_id text) returns jsonb
+language plpgsql stable security definer set search_path = public as $$
+declare uid uuid := auth.uid(); q bank_questions; pr bank_practice;
+begin
+  if uid is null then raise exception 'signin'; end if;
+  select * into q from bank_questions where id = p_id and active;
+  if not found then raise exception 'not_found'; end if;
+  if bank_locked(uid, p_id) then raise exception 'locked'; end if;
+  select * into pr from bank_practice where user_id = uid and qid = p_id;
+  return jsonb_build_object('id', q.id, 'qtype', q.qtype, 'section', q.section, 'stimulus', q.stimulus,
+    'stem', q.stem, 'choices', q.choices, 'figure', q.figure, 'figure_alt', q.figure_alt,
+    'domain', q.domain, 'skill', q.skill, 'difficulty', q.difficulty, 'source', q.source,
+    'saved', exists (select 1 from bookmarks bm where bm.user_id = uid and bm.item_type = 'q' and bm.item_id = p_id),
+    'marked', exists (select 1 from bookmarks bm where bm.user_id = uid and bm.item_type = 'qm' and bm.item_id = p_id),
+    'mine', case when pr.qid is null then null else jsonb_build_object('answer', pr.answer, 'correct', pr.correct, 'tries', pr.tries) end);
+end $$;
+
+revoke all on function public.bank_count(jsonb), public.bank_flag(text, boolean), public.bank_set_status(jsonb) from public, anon;
+grant execute on function public.bank_count(jsonb) to authenticated;
+grant execute on function public.bank_topics(boolean) to authenticated;
+grant execute on function public.bank_pick(jsonb, int) to authenticated;
+grant execute on function public.bank_flag(text, boolean) to authenticated;
+grant execute on function public.bank_set_status(jsonb) to authenticated;
+grant execute on function public.bank_question(text) to authenticated;

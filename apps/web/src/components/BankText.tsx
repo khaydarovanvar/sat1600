@@ -58,13 +58,17 @@ export function BankFigure({ src, alt }: { src: string | null | undefined; alt?:
 
 /** A bank question: passage, figure, stem, then choices (radio group) or a grid-in box.
  *  With `result`, the right and chosen answers are marked and the inputs are read-only. */
-export function BankQuestion({ q, value, onChange, result, big, split }: {
+export function BankQuestion({ q, value, onChange, result, big, split, noPassage, blue }: {
   q: BankQ; value: Ans | null | undefined; onChange?: (v: Ans) => void; big?: boolean; split?: boolean;
+  /** The page shows the passage itself (practice workspace). */
+  noPassage?: boolean;
+  /** Bluebook-style blue for the picked, not yet checked choice. */
+  blue?: boolean;
   result?: Pick<Checked, "correct" | "answer" | "answerDisp"> & { accept?: string[] | null };
 }) {
   const { t } = useT();
   const ro = !!result || !onChange;
-  const passage = (q.stimulus || q.figure) && (
+  const passage = !noPassage && (q.stimulus || q.figure) && (
     <div className="min-w-0">
       <BankFigure src={q.figure} alt={q.figure_alt} />
       <BankText text={q.stimulus} />
@@ -81,10 +85,11 @@ export function BankQuestion({ q, value, onChange, result, big, split }: {
             return (
               <label key={i}
                 className={cn("flex min-h-[52px] cursor-pointer items-center gap-3 rounded-xl border-[1.5px] border-line bg-surface px-3.5 py-2.5 transition-colors has-[:focus-visible]:ring-[3px] has-[:focus-visible]:ring-green-soft/50",
-                  !ro && "hover:border-green/60", chosen && !result && "border-green bg-mint",
+                  !ro && (blue ? "hover:border-[#1D5BD6]/60" : "hover:border-green/60"),
+                  chosen && !result && (blue ? "border-[#1D5BD6] bg-[#EEF4FF] shadow-[inset_0_0_0_1px_#1D5BD6] dark:bg-[#1d2c44]" : "border-green bg-mint"),
                   ok && "border-green bg-mint", bad && "border-err bg-err-bg", ro && "cursor-default")}>
                 <input type="radio" name={"q-" + q.id} className="sr-only" checked={chosen} onChange={() => onChange?.(i)} />
-                <Letter i={i} className={cn(chosen && !result && "border-green bg-green text-white", ok && "border-green bg-green text-white", bad && "border-err bg-err text-white")} />
+                <Letter i={i} className={cn(chosen && !result && (blue ? "border-[#1D5BD6] bg-[#1D5BD6] text-white" : "border-green bg-green text-white"), ok && "border-green bg-green text-white", bad && "border-err bg-err text-white")} />
                 <BankText text={c} className="min-w-0 flex-1" />
                 {ok && <CheckCircle2 className="size-5 shrink-0 text-green-ink" aria-hidden />}
                 {bad && <XCircle className="size-5 shrink-0 text-err" aria-hidden />}
