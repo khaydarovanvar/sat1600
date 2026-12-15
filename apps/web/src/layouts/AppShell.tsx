@@ -41,7 +41,7 @@ const SAT_SIDE: Item[] = [
   { to: "/learn", icon: <BookOpen />, key: "nav_learn" },
   { to: "/practice", icon: <Target />, key: "nav_practice", end: true },
   { to: "/mock-lobby", icon: <ClipboardList />, key: "nav_mock" },
-  { to: "/practice?view=bank", icon: <Layers />, key: "nav_bank" },
+  { to: "/question-bank", icon: <Layers />, key: "nav_bank" },
   { to: "/solution", icon: <Bot />, key: "nav_ai" },
   null,
   { to: "/planner", icon: <CalendarDays />, key: "nav_plan" },
@@ -126,7 +126,7 @@ const IELTS_TOP = [
 ];
 const TOP = [
   { to: "/dashboard", key: "nav_home" }, { to: "/learn", key: "nav_learn" }, { to: "/practice", key: "nav_practice" },
-  { to: "/mock-lobby", key: "nav_mock" }, { to: "/practice?view=bank", key: "nav_bank" }, { to: "/solution", key: "nav_ai" },
+  { to: "/mock-lobby", key: "nav_mock" }, { to: "/question-bank", key: "nav_bank" }, { to: "/solution", key: "nav_ai" },
 ];
 
 /** Which nav item a route belongs to. */
@@ -154,7 +154,8 @@ function section(path: string, search: string) {
   if (path.startsWith("/ielts/speaking")) return "/ielts/speaking";
   if (path.startsWith("/ielts")) return "/ielts";
   if (path.startsWith("/learn") || path.startsWith("/topic") || path.startsWith("/lesson")) return "/learn";
-  if (path.startsWith("/practice")) return search.includes("view=bank") ? "/practice?view=bank" : "/practice";
+  if (path.startsWith("/question-bank") || (path.startsWith("/practice") && search.includes("view=bank"))) return "/question-bank";
+  if (path.startsWith("/practice")) return "/practice";
   if (path.startsWith("/mock") || path.startsWith("/exam")) return "/mock-lobby";
   if (path.startsWith("/support")) return "/help";
   if (path.startsWith("/ai-practice") || path === "/similar") return "/practice";

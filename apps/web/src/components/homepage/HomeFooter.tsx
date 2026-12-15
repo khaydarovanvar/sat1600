@@ -31,7 +31,7 @@ export function HomeFooter() {
         <nav aria-labelledby="f-learning">
           <h2 id="f-learning" className="text-sm font-bold uppercase tracking-wider text-gold">{t("hp_foot_learning")}</h2>
           <ul className="mt-4 grid gap-2.5">
-            <li><Link className={a} to="/practice?view=bank">{t("hp_foot_bank")}</Link></li>
+            <li><Link className={a} to="/question-bank">{t("hp_foot_bank")}</Link></li>
             <li><Link className={a} to="/mock-tests">{t("hp_foot_mocks")}</Link></li>
             <li><Link className={a} to="/ai-practice">{t("hp_foot_ai")}</Link></li>
             <li><Link className={a} to="/learn">{t("hp_foot_resources")}</Link></li>

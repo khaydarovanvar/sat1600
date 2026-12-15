@@ -46,7 +46,7 @@ export default function Dashboard() {
       </Card>
     );
   };
-  const qa: [string, JSX.Element, string][] = [["/practice", <Target />, "qa_prac"], ["/mock-tests", <ClipboardList />, "qa_mock"], ["/practice?view=bank", <Layers />, "qa_bank"], ["/solution", <Sparkles />, "qa_ai"]];
+  const qa: [string, JSX.Element, string][] = [["/practice", <Target />, "qa_prac"], ["/mock-tests", <ClipboardList />, "qa_mock"], ["/question-bank", <Layers />, "qa_bank"], ["/solution", <Sparkles />, "qa_ai"]];
 
   return (
     <>

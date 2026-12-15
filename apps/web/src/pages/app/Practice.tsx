@@ -5,6 +5,7 @@ import { ArrowLeft, ArrowRight, BarChart3, BookOpen, Bookmark, Bot, Calculator a
 import { BANK, DOMAINS, pct, questions, SKILL, type AiMsg, type AttemptSource, type Difficulty, type Question, type Subject } from "@sat1600/shared";
 import { useInterval, useT, useTitle } from "@/lib/hooks";
 import { kv, useEngine } from "@/lib/store";
+import { cloudOn, isSample, useCloud } from "@/lib/cloud";
 import { DiffBadge, IconBox, LETTERS, Note, PageHeader, SubjectBadge, SubjectIcon } from "@/components/common";
 import { Bar, CheckList, Grid } from "@/components/kit";
 import { QuestionBody } from "@/components/Choices";
@@ -59,6 +60,7 @@ export default function Practice() {
 function Setup({ onStart }: { onStart: (ids: string[], timed: boolean, src: PracSession["src"], label: string) => void }) {
   const { t } = useT();
   const E = useEngine();
+  const { session } = useCloud();
   const [sp] = useSearchParams();
   const pre = sp.get("skill");
   const [sub, setSubS] = useState<Sub>(() => (pre && SKILL[pre] ? SKILL[pre].sub : kv.get<Sub>("psub", "math")));
@@ -80,6 +82,12 @@ function Setup({ onStart }: { onStart: (ids: string[], timed: boolean, src: Prac
   return (
     <>
       <PageHeader title={t("pq_t")} sub={t("pq_s")} mascot="thumbs" />
+      {cloudOn && session && !isSample() && (
+        <Note className="items-center">
+          <Layers className="size-4 shrink-0 text-green-ink" /><span className="flex-1">{t("qb_from_prac")}</span>
+          <Button asChild size="sm"><Link to="/question-bank">{t("nav_bank")}<ArrowRight /></Link></Button>
+        </Note>
+      )}
       <Tabs value={sub} onValueChange={(v) => setSub(v as Sub)}>
         <TabsList><TabsTrigger value="math"><CalcIcon />{t("math")}</TabsTrigger><TabsTrigger value="rw"><BookOpen />{t("rw_long")}</TabsTrigger><TabsTrigger value="both"><Layers />{t("both")}</TabsTrigger></TabsList>
       </Tabs>

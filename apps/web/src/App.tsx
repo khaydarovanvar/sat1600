@@ -91,6 +91,8 @@ const Downloads = lazy(() => import("@/pages/account/Downloads"));
 const Help = lazy(() => import("@/pages/account/Help"));
 const SupportChat = lazy(() => import("@/pages/account/SupportChat"));
 const MockLibrary = lazy(() => import("@/pages/exam/MockLibrary"));
+const QuestionBank = lazy(() => import("@/pages/app/QuestionBank"));
+const BankPractice = lazy(() => import("@/pages/app/BankPractice"));
 const MockRun = lazy(() => import("@/pages/exam/MockRun"));
 const MockReport = lazy(() => import("@/pages/exam/MockReport"));
 const ExamCheck = lazy(() => import("@/pages/exam/ExamCheck"));
@@ -207,6 +209,8 @@ const router = createHashRouter([
           { path: "/help", element: <Help /> },
           { path: "/support/:id", element: <SupportChat /> },
           { path: "/mock-lobby", element: <MockLibrary /> },
+          { path: "/question-bank", element: <QuestionBank /> },
+          { path: "/question-bank/q/:id", element: <BankPractice /> },
           { path: "/mock/report/:id", element: <MockReport /> },
           { path: "/exam-check/:type", element: <ExamCheck /> },
           { path: "/exam-review", element: <ReviewSubmit /> },
