@@ -514,7 +514,7 @@ export const LESSONS: ELesson[] = [
       },
       {
         id: "b1-health-words-q3", kind: "fix", instr: FIX,
-        sentence: "I want to cut down of sugar this winter.", at: 3, answer: ["on"],
+        sentence: "I want to cut down of sugar this winter.", at: 5, answer: ["on"],
         hint: { en: "cut down + which preposition?", ru: "cut down + какой предлог?", uz: "cut down + qaysi predlog?" },
         why: { en: "cut down on + noun.", ru: "cut down on + существительное.", uz: "cut down on + ot." },
       },
@@ -1467,10 +1467,10 @@ export const LESSONS: ELesson[] = [
       {
         t: "ex", ex: {
           id: "b1-suffix-e11", kind: "order", instr: ORDER,
-          words: ["Her", "greatest", "achievement", "was", "finishing", "the", "marathon."],
-          tr: { ru: "Её величайшим достижением был финиш марафона.", uz: "Uning eng katta yutug‘i marafonni tugatish bo‘ldi." },
-          hint: { en: "Possessive + superlative + noun + was + -ing form.", ru: "Притяжательное + превосходная степень + существительное + was + форма -ing.", uz: "Egalik + orttirma daraja + ot + was + -ing shakli." },
-          why: { en: "achievement is the noun after her greatest.", ru: "achievement — существительное после her greatest.", uz: "achievement — her greatest dan keyingi ot." },
+          words: ["The", "discussion", "lasted", "for", "almost", "two", "hours."],
+          tr: { ru: "Обсуждение длилось почти два часа.", uz: "Muhokama deyarli ikki soat davom etdi." },
+          hint: { en: "last takes for before a length of time.", ru: "После last перед отрезком времени идёт for.", uz: "last dan keyin vaqt davomiyligidan oldin for keladi." },
+          why: { en: "discussion is the noun from the verb discuss.", ru: "discussion — существительное от глагола discuss.", uz: "discussion — discuss fe’lidan yasalgan ot." },
         },
       },
       {
