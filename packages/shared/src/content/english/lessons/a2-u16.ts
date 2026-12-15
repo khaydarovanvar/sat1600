@@ -804,9 +804,9 @@ export const LESSONS: ELesson[] = [
         },
         rules: [
           { en: "adjective + noun: a quick answer · verb + adverb: answer quickly.", ru: "прилагательное + существительное: a quick answer · глагол + наречие: answer quickly.", uz: "sifat + ot: a quick answer · fe’l + ravish: answer quickly." },
-          { en: "+ly: slow → slowly, bad → badly, quiet → quietly, careful → carefully.", ru: "+ly: slow → slowly, bad → badly, quiet → quietly, careful → carefully.", uz: "+ly: slow → slowly, bad → badly, quiet → quietly, careful → carefully." },
+          { en: "+ly: slow → slowly, bad → badly, quiet → quietly, careful → carefully.", ru: "Добавляем -ly: slow → slowly, bad → badly, quiet → quietly, careful → carefully.", uz: "+ly: slow → slowly, bad → badly, quiet → quietly, careful → carefully." },
           { en: "consonant + y → -ily: easy → easily, happy → happily, angry → angrily.", ru: "согласная + y → -ily: easy → easily, happy → happily, angry → angrily.", uz: "undosh + y → -ily: easy → easily, happy → happily, angry → angrily." },
-          { en: "-le → -ly: gentle → gently, terrible → terribly · -ic → -ically: automatic → automatically.", ru: "-le → -ly: gentle → gently, terrible → terribly · -ic → -ically: automatic → automatically.", uz: "-le → -ly: gentle → gently, terrible → terribly · -ic → -ically: automatic → automatically." },
+          { en: "-le → -ly: gentle → gently, terrible → terribly · -ic → -ically: automatic → automatically.", ru: "-le → -ly: gentle → gently, terrible → terribly · -ic → -ically: automatic → automatically (с добавлением -ally).", uz: "-le → -ly: gentle → gently, terrible → terribly · -ic → -ically: automatic → automatically." },
         ],
         pattern: "adjective + -ly = adverb · easy → easily · gentle → gently · automatic → automatically",
       },
@@ -843,7 +843,7 @@ export const LESSONS: ELesson[] = [
       {
         t: "examples",
         items: [
-          { en: "Please drive carefully, the road is wet.", tr: { ru: "Пожалуйста, веди машину аккуратно, дорога мокрая.", uz: "Iltimos, ehtiyot bo‘lib hayda, yo‘l ho‘l." }, hl: "carefully" },
+          { en: "Please drive carefully because the road is wet.", tr: { ru: "Пожалуйста, веди машину аккуратно: дорога мокрая.", uz: "Iltimos, ehtiyot bo‘lib hayda, chunki yo‘l ho‘l." }, hl: "carefully" },
           { en: "My grandmother walks very slowly.", tr: { ru: "Моя бабушка ходит очень медленно.", uz: "Buvim juda sekin yuradi." }, hl: "slowly" },
           {
             en: "Madina speaks English very well.", tr: { ru: "Мадина очень хорошо говорит по-английски.", uz: "Madina inglizcha juda yaxshi gapiradi." }, hl: "English very well",
@@ -851,7 +851,7 @@ export const LESSONS: ELesson[] = [
           },
           { en: "Timur works hard because he wants to study in London.", tr: { ru: "Тимур усердно работает, потому что хочет учиться в Лондоне.", uz: "Temur astoydil ishlaydi, chunki Londonda o‘qishni xohlaydi." }, hl: "works hard" },
           {
-            en: "I can hardly hear you, the music is too loud.", tr: { ru: "Я тебя почти не слышу, музыка слишком громкая.", uz: "Seni deyarli eshitmayapman, musiqa juda baland." }, hl: "hardly",
+            en: "I can hardly hear you because the music is too loud.", tr: { ru: "Я тебя почти не слышу, музыка слишком громкая.", uz: "Seni deyarli eshitmayapman, musiqa juda baland." }, hl: "hardly",
             note: { en: "hardly = almost not. It goes before the main verb.", ru: "hardly = почти не. Стоит перед основным глаголом.", uz: "hardly = deyarli … emas. Asosiy fe’ldan oldin keladi." },
           },
           { en: "The children played happily in the garden.", tr: { ru: "Дети радостно играли в саду.", uz: "Bolalar bog‘da xursand o‘ynashdi." }, hl: "happily" },
@@ -1035,7 +1035,7 @@ export const LESSONS: ELesson[] = [
           id: "a2-adverbs-e10", kind: "fix", instr: FIX,
           sentence: "You speak English very good for a beginner.", at: 4, answer: ["well"],
           hint: { en: "What is the adverb of good?", ru: "Какое наречие у good?", uz: "good ning ravishi qanday?" },
-          why: { en: "good → well: You speak English very well.", ru: "good → well: You speak English very well.", uz: "good → well: You speak English very well." },
+          why: { en: "good → well: You speak English very well.", ru: "Наречие от good — well: You speak English very well.", uz: "good → well: You speak English very well." },
         },
       },
       {
@@ -1161,7 +1161,7 @@ export const LESSONS: ELesson[] = [
         answer: ["well"],
         tr: { ru: "Мой папа хороший повар. Он очень хорошо готовит.", uz: "Dadam yaxshi oshpaz. U juda yaxshi ovqat pishiradi." },
         hint: { en: "The adverb of good.", ru: "Наречие от good.", uz: "good ning ravishi." },
-        why: { en: "good → well: He cooks very well.", ru: "good → well: He cooks very well.", uz: "good → well: He cooks very well." },
+        why: { en: "good → well: He cooks very well.", ru: "Наречие от good — well: He cooks very well.", uz: "good → well: He cooks very well." },
       },
       {
         id: "a2-adverbs-q3", kind: "fix", instr: FIX,
@@ -1504,10 +1504,10 @@ export const LESSONS: ELesson[] = [
           { en: "because + reason, so + result: I went in May because it isn't too hot.", ru: "because + причина, so + результат: I went in May because it isn't too hot.", uz: "because + sabab, so + natija: I went in May because it isn't too hot." },
           { en: "Put also before the main verb: We also visited….", ru: "Ставьте also перед основным глаголом: We also visited….", uz: "also ni asosiy fe’ldan oldin qo‘ying: We also visited…." },
         ],
-        model: "Great post, Olga! My favourite city is Bukhara, which is about three hours from Samarkand by train. I went there last spring with my family because my father wanted to show us the old town. We stayed in a hotel that was next to the Lyabi-Hauz pool, so we walked everywhere. We also visited the Ark and a small shop where an old man makes knives. The weather was perfect, but the restaurants were very busy in the evening. You must go there!",
+        model: "Great post, Olga! My favourite city is Bukhara, which is not far from Samarkand. I went there last spring with my family because my father wanted to show us the old town. We stayed in a hotel that was next to the Lyabi-Hauz pool, so we walked everywhere. We also visited the Ark and a small shop where an old man makes knives. The weather was perfect, but the restaurants were very busy in the evening. You must go there!",
         modelTr: {
-          ru: "Отличный пост, Ольга! Мой любимый город — Бухара, которая находится примерно в трёх часах езды на поезде от Самарканда. Я была там прошлой весной с семьёй, потому что папа хотел показать нам старый город. Мы жили в гостинице рядом с прудом Ляби-Хауз, поэтому везде ходили пешком. Ещё мы побывали в Арке и в маленькой мастерской, где пожилой мастер делает ножи. Погода была идеальной, но вечером в ресторанах было очень много людей. Обязательно туда съездите!",
-          uz: "Ajoyib post, Olga! Sevimli shahrim — Samarqanddan poyezdda uch soatcha masofadagi Buxoro. O‘tgan bahorda oilam bilan u yerga bordim, chunki dadam bizga eski shaharni ko‘rsatmoqchi edi. Labi hovuz yonidagi mehmonxonada turdik, shuning uchun hamma joyga piyoda bordik. Ark va keksa usta pichoq yasaydigan kichik do‘konga ham bordik. Ob-havo ajoyib edi, lekin kechqurun restoranlar juda gavjum edi. Albatta u yerga boring!",
+          ru: "Отличный пост, Ольга! Мой любимый город — Бухара, которая находится недалеко от Самарканда. Я была там прошлой весной с семьёй, потому что папа хотел показать нам старый город. Мы жили в гостинице рядом с прудом Ляби-Хауз, поэтому везде ходили пешком. Ещё мы побывали в Арке и в маленькой мастерской, где пожилой мастер делает ножи. Погода была идеальной, но вечером в ресторанах было очень много людей. Обязательно туда съездите!",
+          uz: "Ajoyib post, Olga! Sevimli shahrim — Samarqanddan uncha uzoq bo‘lmagan Buxoro. O‘tgan bahorda oilam bilan u yerga bordim, chunki dadam bizga eski shaharni ko‘rsatmoqchi edi. Labi hovuz yonidagi mehmonxonada turdik, shuning uchun hamma joyga piyoda bordik. Ark va keksa usta pichoq yasaydigan kichik do‘konga ham bordik. Ob-havo ajoyib edi, lekin kechqurun restoranlar juda gavjum edi. Albatta u yerga boring!",
         },
       },
     ],
@@ -1541,7 +1541,7 @@ export const LESSONS: ELesson[] = [
         id: "a2-blog-read-q4", kind: "fix", instr: FIX,
         sentence: "Samarkand is a city who I always wanted to visit.", at: 4, answer: ["which", "that"],
         hint: { en: "A city is not a person.", ru: "Город — не человек.", uz: "Shahar — odam emas." },
-        why: { en: "Things and places as nouns → which or that: a city which I always wanted to visit.", ru: "Предметы и места (как существительное) → which или that: a city which I always wanted to visit.", uz: "Narsa va joylar (ot sifatida) → which yoki that: a city which I always wanted to visit." },
+        why: { en: "who is only for people. A city is a thing, and visit needs an object (visit the city), so use which or that: a city which I always wanted to visit.", ru: "who — только для людей. Город — не человек, а после visit нужно дополнение (visit the city), поэтому which или that: a city which I always wanted to visit.", uz: "who faqat odamlar uchun. Shahar — odam emas, visit esa to‘ldiruvchi talab qiladi (visit the city), shuning uchun which yoki that: a city which I always wanted to visit." },
       },
       {
         id: "a2-blog-read-q5", kind: "order", instr: ORDER,

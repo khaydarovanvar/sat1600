@@ -1500,9 +1500,9 @@ export const LESSONS: ELesson[] = [
       },
       {
         id: "a2-phrasal-q5", kind: "fix", instr: FIX,
-        sentence: "He looked for his little brother while their mum was at work.", at: 2, answer: ["after"],
-        hint: { en: "He took care of his brother.", ru: "Он заботился о брате.", uz: "U ukasiga g‘amxo‘rlik qildi." },
-        why: { en: "look after = take care of: He looked after his little brother.", ru: "look after — присматривать: He looked after his little brother.", uz: "look after — qaramoq: He looked after his little brother." },
+        sentence: "A babysitter looks for children while their parents are out.", at: 3, answer: ["after"],
+        hint: { en: "A babysitter's job is to take care of children.", ru: "Работа няни — присматривать за детьми.", uz: "Enagaining ishi — bolalarga qarash." },
+        why: { en: "look after = take care of: A babysitter looks after children. (look for = try to find)", ru: "look after — присматривать: A babysitter looks after children. (look for — искать)", uz: "look after — qaramoq: A babysitter looks after children. (look for — qidirmoq)" },
       },
     ],
   },
