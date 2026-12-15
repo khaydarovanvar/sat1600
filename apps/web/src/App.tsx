@@ -90,7 +90,9 @@ const EditProfile = lazy(() => import("@/pages/account/EditProfile"));
 const Downloads = lazy(() => import("@/pages/account/Downloads"));
 const Help = lazy(() => import("@/pages/account/Help"));
 const SupportChat = lazy(() => import("@/pages/account/SupportChat"));
-const Lobby = lazy(() => import("@/pages/exam/Lobby"));
+const MockLibrary = lazy(() => import("@/pages/exam/MockLibrary"));
+const MockRun = lazy(() => import("@/pages/exam/MockRun"));
+const MockReport = lazy(() => import("@/pages/exam/MockReport"));
 const ExamCheck = lazy(() => import("@/pages/exam/ExamCheck"));
 const ExamWorkspace = lazy(() => import("@/pages/exam/ExamWorkspace"));
 const ReviewSubmit = lazy(() => import("@/pages/exam/ReviewSubmit"));
@@ -109,6 +111,7 @@ const LearningHistory = lazy(() => import("@/pages/ai/LearningHistory"));
 const AdminDashboard = lazy(() => import("@/pages/admin/AdminDashboard"));
 const AdminStudents = lazy(() => import("@/pages/admin/AdminStudents"));
 const AdminQuestions = lazy(() => import("@/pages/admin/AdminQuestions"));
+const AdminBank = lazy(() => import("@/pages/admin/AdminBank"));
 const QuestionEditor = lazy(() => import("@/pages/admin/QuestionEditor"));
 const AdminCourses = lazy(() => import("@/pages/admin/AdminCourses"));
 const LessonEditor = lazy(() => import("@/pages/admin/LessonEditor"));
@@ -171,6 +174,7 @@ const router = createHashRouter([
       { path: "/diagnostic/test", element: <DiagnosticTest /> },
       { path: "/mock-test/:type", element: <MockTest /> },
       { path: "/exam/:type", element: <ExamWorkspace /> },
+      { path: "/mock/run/:id", element: <MockRun /> },
       { path: "/ai-session", element: <AiSession /> },
       { path: "/screens", element: <AdminGate><Screens /></AdminGate> },
       { path: "/admin/login", element: <AdminLogin /> },
@@ -202,7 +206,8 @@ const router = createHashRouter([
           { path: "/downloads", element: <Downloads /> },
           { path: "/help", element: <Help /> },
           { path: "/support/:id", element: <SupportChat /> },
-          { path: "/mock-lobby", element: <Lobby /> },
+          { path: "/mock-lobby", element: <MockLibrary /> },
+          { path: "/mock/report/:id", element: <MockReport /> },
           { path: "/exam-check/:type", element: <ExamCheck /> },
           { path: "/exam-review", element: <ReviewSubmit /> },
           { path: "/exam-results", element: <ExamResults /> },
@@ -279,6 +284,7 @@ const router = createHashRouter([
           { path: "/admin", element: <AdminDashboard /> },
           { path: "/admin/students", element: <AdminStudents /> },
           { path: "/admin/questions", element: <AdminQuestions /> },
+          { path: "/admin/bank", element: <AdminBank /> },
           { path: "/admin/questions/:id", element: <QuestionEditor /> },
           { path: "/admin/courses", element: <AdminCourses /> },
           { path: "/admin/lessons", element: <LessonEditor /> },

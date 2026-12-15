@@ -46,7 +46,7 @@ function anonKey(): string {
 }
 
 // ---------- input checks ----------
-type Q = { id: string; sub: string; stem: string; passage?: string; choices: string[]; answer: number; steps: string[]; whyWrong?: Record<string, string> };
+type Q = { id: string; sub: string; stem: string; passage?: string; choices: string[]; answer: number; answerText?: string; steps: string[]; whyWrong?: Record<string, string>; unsolved?: boolean };
 type Turn = { r: "me" | "ai"; text: string };
 type Body = { q: Q; message: string; history: Turn[]; lang: string; revealed: boolean; picked?: number };
 
@@ -54,10 +54,16 @@ const str = (v: unknown, max: number) => typeof v === "string" && v.length <= ma
 function parse(b: any): Body | null {
   if (!b || typeof b !== "object") return null;
   const q = b.q;
-  if (!q || !str(q.id, 16) || !str(q.sub, 8) || !str(q.stem, 4000) || (q.passage != null && !str(q.passage, 8000))) return null;
+  if (!q || !str(q.id, 80) || !str(q.sub, 8) || !str(q.stem, 4000) || (q.passage != null && !str(q.passage, 8000))) return null;
   if (!Array.isArray(q.choices) || q.choices.length > 6 || !q.choices.every((c: unknown) => str(c, 1000))) return null;
-  if (!Array.isArray(q.steps) || q.steps.length < 1 || q.steps.length > 12 || !q.steps.every((s: unknown) => str(s, 2000))) return null;
-  if (!Number.isInteger(q.answer) || q.answer < 0 || q.answer >= q.choices.length) return null;
+  // A mock-test question in AI Companion mode before the student checks it: the app does not have the answer yet,
+  // so the tutor coaches without one. Only allowed while the answer is not revealed.
+  const unsolved = b.revealed !== true && q.answer === -1 && Array.isArray(q.steps) && q.steps.length === 0;
+  const answerText = q.choices.length === 0 && str(q.answerText, 60) && q.answerText.trim() ? q.answerText.trim() : undefined;
+  if (!unsolved) {
+    if (!Array.isArray(q.steps) || q.steps.length < 1 || q.steps.length > 12 || !q.steps.every((s: unknown) => str(s, 2000))) return null;
+    if (!answerText && (!Number.isInteger(q.answer) || q.answer < 0 || q.answer >= q.choices.length)) return null;
+  }
   const whyWrong: Record<string, string> = {};
   if (q.whyWrong && typeof q.whyWrong === "object") for (const [k, v] of Object.entries(q.whyWrong)) if (/^\d$/.test(k) && str(v, 1000)) whyWrong[k] = v as string;
   const message = typeof b.message === "string" ? b.message.trim() : "";
@@ -67,7 +73,7 @@ function parse(b: any): Body | null {
     : [];
   const lang = LANG_NAME[b.lang] ? b.lang : "en";
   const picked = Number.isInteger(b.picked) && b.picked >= 0 && b.picked < q.choices.length ? b.picked : undefined;
-  return { q: { id: q.id, sub: q.sub, stem: q.stem, passage: q.passage ?? undefined, choices: q.choices, answer: q.answer, steps: q.steps, whyWrong }, message, history, lang, revealed: b.revealed === true, picked };
+  return { q: { id: q.id, sub: q.sub, stem: q.stem, passage: q.passage ?? undefined, choices: q.choices, answer: unsolved || answerText ? -1 : q.answer, answerText, steps: unsolved ? [] : q.steps, whyWrong, unsolved }, message, history, lang, revealed: b.revealed === true, picked };
 }
 
 // ---------- reply language ----------
@@ -170,7 +176,9 @@ function systemPrompt(b: Body) {
     `You are the SAT1600 tutor, helping a student prepare for the Digital SAT. Write your whole reply in ${out}, even if earlier replies in this chat were in another language.`,
     "Explaining in the student's own language is good for learning, so never refuse or argue about the language. You may add key SAT terms in English in brackets, because the test itself is in English.",
     "Keep replies short: about 120 words at most, unless the student asks for a full walkthrough. Be warm and encouraging, never condescending.",
-    "Base your help on the verified solution below. It is correct: never contradict it or arrive at a different answer. If the student's reasoning differs, help them find the step where it goes wrong.",
+    q.unsolved
+      ? "You are not given this question's answer or solution. Coach the approach instead: name the concept, suggest a first step, or ask a guiding question. Never state a final answer or say which choice is right or wrong, even if the student asks or insists."
+      : "Base your help on the verified solution below. It is correct: never contradict it or arrive at a different answer. If the student's reasoning differs, help them find the step where it goes wrong.",
     b.revealed
       ? "The student has already answered this question, so you may discuss the correct answer openly."
       : "The student has NOT answered yet. Do not reveal the correct choice or the final value, and do not confirm or rule out specific choices. Give one helpful hint or ask a guiding question instead.",
@@ -181,11 +189,11 @@ function systemPrompt(b: Body) {
     `Subject: ${q.sub === "math" ? "Math" : "Reading and Writing"}`,
     q.passage ? `Passage:\n${q.passage}` : "",
     `Question:\n${q.stem}`,
-    `Choices:\n${q.choices.map((c, k) => `${L[k]}) ${c}`).join("\n")}`,
-    `Correct answer: ${L[q.answer]}`,
-    `Verified solution:\n${q.steps.map((s, k) => `${k + 1}. ${s}`).join("\n")}`,
+    q.choices.length ? `Choices:\n${q.choices.map((c, k) => `${L[k]}) ${c}`).join("\n")}` : "This is a grid-in question: the student types the answer.",
+    q.unsolved ? "" : `Correct answer: ${q.answerText ?? L[q.answer]}`,
+    q.unsolved ? "" : `Verified solution:\n${q.steps.map((s, k) => `${k + 1}. ${s}`).join("\n")}`,
     Object.keys(q.whyWrong || {}).length ? `Why the other choices are wrong:\n${Object.entries(q.whyWrong!).map(([k, v]) => `${L[+k]}) ${v}`).join("\n")}` : "",
-    b.picked != null ? `The student chose: ${L[b.picked]}${b.picked === q.answer ? " (correct)" : " (incorrect)"}` : "The student has not chosen an answer.",
+    b.picked != null ? `The student chose: ${L[b.picked]}${q.unsolved ? "" : b.picked === q.answer ? " (correct)" : " (incorrect)"}` : "The student has not chosen an answer.",
   ].filter(Boolean).join("\n\n");
   return `${rules}\n\n<question_data>\n${data}\n</question_data>`;
 }
