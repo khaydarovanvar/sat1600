@@ -1038,7 +1038,7 @@ export const LESSONS: ELesson[] = [
       {
         t: "ex", ex: {
           id: "b1-cv-write-e10", kind: "fix", instr: FIX,
-          sentence: "I am very interested on the position of receptionist.", at: 3, answer: ["in"],
+          sentence: "I am very interested on the position of receptionist.", at: 4, answer: ["in"],
           hint: { en: "interested + which preposition?", ru: "interested + какой предлог?", uz: "interested + qaysi predlog?" },
           why: { en: "be interested in something.", ru: "be interested in something.", uz: "be interested in something." },
         },
