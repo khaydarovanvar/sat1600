@@ -205,9 +205,9 @@ export const LESSONS: ELesson[] = [
       {
         t: "ex", ex: {
           id: "a1-hotel-e7", kind: "order", instr: ORDER,
-          words: ["I'd", "like", "a", "double", "room."], extra: ["want"],
+          words: ["I'd", "like", "a", "double", "room."], extra: ["to"],
           tr: { ru: "Я бы хотел двухместный номер.", uz: "Menga ikki kishilik xona kerak edi." },
-          hint: { en: "I'd like + a + adjective + noun. One word is extra.", ru: "I'd like + a + прилагательное + существительное. Одно слово лишнее.", uz: "I'd like + a + sifat + ot. Bitta so‘z ortiqcha." },
+          hint: { en: "I'd like + a + adjective + noun (no to before a noun). One word is extra.", ru: "I'd like + a + прилагательное + существительное. Одно слово лишнее.", uz: "I'd like + a + sifat + ot. Bitta so‘z ortiqcha." },
           why: { en: "I'd like a double room. The adjective double goes before the noun room.", ru: "I'd like a double room. Прилагательное double стоит перед существительным room.", uz: "I'd like a double room. double sifati room otidan oldin keladi." },
         },
       },
@@ -730,5 +730,1130 @@ export const LESSONS: ELesson[] = [
       },
     ],
   },
-  // MORE
+  {
+    id: "a1-announce", level: "a1", unit: "a1-u16", title: "Listening: announcements",
+    mins: 15, skills: ["listening", "vocabulary"],
+    goal: {
+      en: "You will be able to understand short announcements at an airport, a train station, a shop and a school, and catch the key information: gates, platforms, times and numbers.",
+      ru: "Вы научитесь понимать короткие объявления в аэропорту, на вокзале, в магазине и в школе и улавливать главное: выходы, платформы, время и номера.",
+      uz: "Siz aeroport, vokzal, do‘kon va maktabdagi qisqa e’lonlarni tushunishni va asosiy ma’lumotni ilg‘ab olishni o‘rganasiz: chiqish eshiklari, platformalar, vaqt va raqamlar.",
+    },
+    blocks: [
+      {
+        t: "explain",
+        head: { en: "Strategy: listen for key information", ru: "Стратегия: слушайте главное", uz: "Strategiya: asosiy ma’lumotni tinglang" },
+        body: {
+          en: "Announcements are fast, and there is often noise. You don't need every word. Before you listen, read the question and decide what you need: a time, a number or a place. Then wait for the words that come just before it: at gate…, from platform…, at … o'clock, in room…. Numbers are important, so listen carefully to the stress: thirTEEN has the stress at the end, THIRty at the beginning.",
+          ru: "Объявления звучат быстро, часто с шумом. Не нужно понимать каждое слово. Перед прослушиванием прочитайте вопрос и решите, что вам нужно: время, номер или место. Потом ждите слов, которые стоят прямо перед этим: at gate…, from platform…, at … o'clock, in room…. Числа очень важны — слушайте ударение: в thirTEEN (13) оно в конце, в THIRty (30) — в начале.",
+          uz: "E’lonlar tez va ko‘pincha shovqin bilan eshitiladi. Har bir so‘zni tushunish shart emas. Tinglashdan oldin savolni o‘qing va nima kerakligini aniqlang: vaqtmi, raqammi yoki joymi. Keyin undan oldin keladigan so‘zlarni kuting: at gate…, from platform…, at … o'clock, in room…. Raqamlar juda muhim — urg‘uga quloq soling: thirTEEN (13) da urg‘u oxirida, THIRty (30) da boshida.",
+        },
+        rules: [
+          { en: "1. Read the question. 2. Decide: time, number or place? 3. Listen for the word before it.", ru: "1. Прочитайте вопрос. 2. Решите: время, номер или место? 3. Слушайте слово перед ним.", uz: "1. Savolni o‘qing. 2. Aniqlang: vaqt, raqam yoki joy? 3. Undan oldingi so‘zni tinglang." },
+          { en: "13 thirTEEN · 30 THIRty · 14 fourTEEN · 40 FORty · 18 eighTEEN · 80 EIGHTy", ru: "13 thirTEEN · 30 THIRty · 14 fourTEEN · 40 FORty · 18 eighTEEN · 80 EIGHTy — ударение решает!", uz: "13 thirTEEN · 30 THIRty · 14 fourTEEN · 40 FORty · 18 eighTEEN · 80 EIGHTy — urg‘u hal qiladi!" },
+          { en: "Times: nine thirty = 9:30 · ten forty-five = 10:45 · quarter past eight = 8:15.", ru: "Время: nine thirty = 9:30 · ten forty-five = 10:45 · quarter past eight = 8:15.", uz: "Vaqt: nine thirty = 9:30 · ten forty-five = 10:45 · quarter past eight = 8:15." },
+          { en: "Flight numbers are read in single numbers: six oh three = 603 (oh = 0).", ru: "Номера рейсов читают по цифрам: six oh three = 603 (oh = ноль).", uz: "Reys raqamlari raqamma-raqam o‘qiladi: six oh three = 603 (oh = nol)." },
+        ],
+        pattern: "question → what do I need? → listen for gate / platform / at / in room",
+      },
+      {
+        t: "explain",
+        head: { en: "Typical announcement words", ru: "Типичные слова объявлений", uz: "E’lonlardagi odatiy so‘zlar" },
+        body: {
+          en: "Announcements start with Attention, please or Ladies and gentlemen. They use the Present Simple for timetables (The train leaves at…) and the Present Continuous for now (Flight 603 is now boarding). Listen for three important words: delayed means late, cancelled means it doesn't go today, boarding means people are getting on the plane now.",
+          ru: "Объявления начинаются с Attention, please или Ladies and gentlemen. Для расписания используется Present Simple (The train leaves at…), для того, что происходит сейчас, — Present Continuous (Flight 603 is now boarding). Особенно важны три слова: delayed — задерживается, cancelled — отменён, boarding — идёт посадка.",
+          uz: "E’lonlar Attention, please yoki Ladies and gentlemen bilan boshlanadi. Jadval uchun Present Simple (The train leaves at…), hozir bo‘layotgan ish uchun Present Continuous (Flight 603 is now boarding) ishlatiladi. Uchta muhim so‘zga e’tibor bering: delayed — kechikmoqda, cancelled — bekor qilingan, boarding — samolyotga chiqish boshlandi.",
+        },
+        rules: [
+          { en: "Airport: flight, gate, boarding, delayed, departure time.", ru: "Аэропорт: flight (рейс), gate (выход), boarding (посадка), delayed (задерживается), departure time (время вылета).", uz: "Aeroport: flight (reys), gate (chiqish eshigi), boarding (samolyotga chiqish), delayed (kechikmoqda), departure time (jo‘nash vaqti)." },
+          { en: "Station: The train to Samarkand leaves from platform 3. No the before platform + number.", ru: "Вокзал: The train to Samarkand leaves from platform 3. Перед platform + номер артикль the не нужен.", uz: "Vokzal: The train to Samarkand leaves from platform 3. platform + raqamdan oldin the kerak emas." },
+          { en: "Shop: The shop closes in fifteen minutes. in + time = after that time from now.", ru: "Магазин: The shop closes in fifteen minutes — через пятнадцать минут. in + время = «через».", uz: "Do‘kon: The shop closes in fifteen minutes — o‘n besh daqiqadan keyin. in + vaqt = «…dan keyin»." },
+          { en: "Instructions are imperatives: Please go to gate 14. Don't leave your bags.", ru: "Указания — в повелительном наклонении: Please go to gate 14. Don't leave your bags.", uz: "Ko‘rsatmalar buyruq maylida: Please go to gate 14. Don't leave your bags." },
+        ],
+        pattern: "Attention, please · … is now boarding at gate … · … leaves from platform … at … · … is delayed / cancelled",
+      },
+      {
+        t: "examples",
+        items: [
+          { en: "Attention, please. Flight HY 603 is now boarding at gate 14.", tr: { ru: "Внимание. Идёт посадка на рейс HY 603 у выхода 14.", uz: "Diqqat. HY 603 reysiga 14-chiqish eshigida chiqish boshlandi." }, hl: "at gate 14" },
+          { en: "Please have your passport and boarding pass ready.", tr: { ru: "Пожалуйста, приготовьте паспорт и посадочный талон.", uz: "Iltimos, pasport va bortga chiqish talonini tayyorlab qo‘ying." }, hl: "boarding pass" },
+          { en: "Flight HY 211 to London is delayed.", tr: { ru: "Рейс HY 211 в Лондон задерживается.", uz: "Londonga HY 211 reysi kechikmoqda." }, hl: "delayed" },
+          { en: "The new departure time is 10:45.", tr: { ru: "Новое время вылета — 10:45.", uz: "Yangi jo‘nash vaqti — 10:45." }, hl: "departure time" },
+          { en: "The train to Samarkand leaves from platform 3.", tr: { ru: "Поезд в Самарканд отправляется с третьей платформы.", uz: "Samarqandga poyezd 3-platformadan jo‘naydi." }, hl: "from platform 3", note: { en: "No the: from platform 3, at gate 14, in room 18.", ru: "Без the: from platform 3, at gate 14, in room 18.", uz: "the siz: from platform 3, at gate 14, in room 18." } },
+          { en: "The train to Bukhara is cancelled today.", tr: { ru: "Поезд в Бухару сегодня отменён.", uz: "Buxoroga poyezd bugun bekor qilindi." }, hl: "cancelled" },
+          { en: "The shop closes in fifteen minutes.", tr: { ru: "Магазин закрывается через пятнадцать минут.", uz: "Do‘kon o‘n besh daqiqadan keyin yopiladi." }, hl: "in fifteen minutes", note: { en: "in + minutes = after that time from now.", ru: "in + минуты = «через».", uz: "in + daqiqa = «…dan keyin»." } },
+          { en: "Today all fruit is half price!", tr: { ru: "Сегодня все фрукты за полцены!", uz: "Bugun barcha mevalar yarim narxda!" }, hl: "half price" },
+          { en: "The English lesson is in room 18, not room 80.", tr: { ru: "Урок английского в кабинете 18, а не 80.", uz: "Ingliz tili darsi 80-xonada emas, 18-xonada." }, hl: "room 18", note: { en: "eighTEEN or EIGHTy? Listen for the stress.", ru: "eighTEEN или EIGHTy? Слушайте ударение.", uz: "eighTEEN yoki EIGHTy? Urg‘uga quloq soling." } },
+          { en: "Please be at the front gate at quarter past eight.", tr: { ru: "Пожалуйста, будьте у главных ворот в четверть девятого.", uz: "Iltimos, soat sakkizdan chorak o‘tganda asosiy darvoza oldida bo‘ling." }, hl: "at quarter past eight" },
+        ],
+      },
+      {
+        t: "vocab",
+        words: [
+          { w: "announcement", ipa: "/əˈnaʊns.mənt/", pos: "noun", def: { en: "important information that a person says to everyone, often through a speaker", ru: "важная информация для всех, часто через громкоговоритель", uz: "hammaga aytiladigan muhim ma’lumot, ko‘pincha karnay orqali" }, tr: { ru: "объявление", uz: "e’lon" }, ex: "Listen to the announcement!", exTr: { ru: "Послушай объявление!", uz: "E’lonni tingla!" } },
+          { w: "attention", ipa: "/əˈten.ʃən/", pos: "noun", def: { en: "listening and looking carefully", ru: "внимательное слушание", uz: "diqqat bilan tinglash" }, tr: { ru: "внимание", uz: "diqqat" }, ex: "Attention, please!", exTr: { ru: "Внимание!", uz: "Diqqat!" } },
+          { w: "flight", ipa: "/flaɪt/", pos: "noun", def: { en: "a journey by plane; a plane with a number", ru: "полёт на самолёте; рейс", uz: "samolyotda uchish; reys" }, tr: { ru: "рейс", uz: "reys" }, ex: "Our flight is at six.", exTr: { ru: "Наш рейс в шесть.", uz: "Bizning reysimiz oltida." } },
+          { w: "gate", ipa: "/ɡeɪt/", pos: "noun", def: { en: "the door at an airport where you get on the plane", ru: "выход в аэропорту, где садятся в самолёт", uz: "aeroportda samolyotga chiqiladigan eshik" }, tr: { ru: "выход (на посадку)", uz: "chiqish eshigi" }, ex: "Go to gate 7.", exTr: { ru: "Идите к выходу 7.", uz: "7-chiqish eshigiga boring." } },
+          { w: "platform", ipa: "/ˈplæt.fɔːm/", pos: "noun", def: { en: "the place at a station where you get on the train", ru: "место на вокзале, где садятся в поезд", uz: "vokzalda poyezdga chiqiladigan joy" }, tr: { ru: "платформа", uz: "platforma" }, ex: "The train is at platform 2.", exTr: { ru: "Поезд на второй платформе.", uz: "Poyezd 2-platformada." } },
+          { w: "passenger", ipa: "/ˈpæs.ɪn.dʒə/", pos: "noun", def: { en: "a person who travels on a plane, train or bus", ru: "человек, который едет в самолёте, поезде или автобусе", uz: "samolyot, poyezd yoki avtobusda ketayotgan odam" }, tr: { ru: "пассажир", uz: "yo‘lovchi" }, ex: "All passengers, please go to gate 5.", exTr: { ru: "Всех пассажиров просим пройти к выходу 5.", uz: "Barcha yo‘lovchilar, iltimos, 5-chiqish eshigiga boring." } },
+          { w: "boarding pass", ipa: "/ˈbɔː.dɪŋ pɑːs/", pos: "noun", def: { en: "the card you show to get on a plane", ru: "талон, который показывают при посадке в самолёт", uz: "samolyotga chiqishda ko‘rsatiladigan talon" }, tr: { ru: "посадочный талон", uz: "bortga chiqish taloni" }, ex: "Here is my boarding pass.", exTr: { ru: "Вот мой посадочный талон.", uz: "Mana mening talonim." } },
+          { w: "boarding", ipa: "/ˈbɔː.dɪŋ/", pos: "verb", def: { en: "people are getting on the plane now", ru: "люди сейчас садятся в самолёт", uz: "odamlar hozir samolyotga chiqmoqda" }, tr: { ru: "идёт посадка", uz: "chiqish boshlandi" }, ex: "Flight 603 is now boarding.", exTr: { ru: "На рейс 603 идёт посадка.", uz: "603-reysga chiqish boshlandi." } },
+          { w: "delayed", ipa: "/dɪˈleɪd/", pos: "adjective", def: { en: "late, it leaves after the planned time", ru: "опаздывает, отправится позже плана", uz: "kechikkan, rejadagidan keyin jo‘naydi" }, tr: { ru: "задерживается", uz: "kechikmoqda" }, ex: "The bus is delayed by ten minutes.", exTr: { ru: "Автобус задерживается на десять минут.", uz: "Avtobus o‘n daqiqaga kechikmoqda." } },
+          { w: "cancelled", ipa: "/ˈkæn.səld/", pos: "adjective", def: { en: "it doesn't happen; it doesn't go", ru: "не состоится, не поедет", uz: "bo‘lmaydi, jo‘namaydi" }, tr: { ru: "отменён", uz: "bekor qilingan" }, ex: "The lesson is cancelled today.", exTr: { ru: "Урок сегодня отменён.", uz: "Dars bugun bekor qilindi." } },
+          { w: "departure", ipa: "/dɪˈpɑː.tʃə/", pos: "noun", def: { en: "the time when a plane or train leaves", ru: "время, когда самолёт или поезд отправляется", uz: "samolyot yoki poyezd jo‘nab ketish vaqti" }, tr: { ru: "отправление, вылет", uz: "jo‘nash" }, ex: "The departure time is 9:30.", exTr: { ru: "Время отправления — 9:30.", uz: "Jo‘nash vaqti — 9:30." } },
+          { w: "half price", ipa: "/ˌhɑːf ˈpraɪs/", pos: "phrase", def: { en: "for 50% of the normal price", ru: "за 50% от обычной цены", uz: "odatdagi narxning 50 foiziga" }, tr: { ru: "за полцены", uz: "yarim narxda" }, ex: "Bread is half price after 8 pm.", exTr: { ru: "После 20:00 хлеб за полцены.", uz: "Soat 20:00 dan keyin non yarim narxda." } },
+        ],
+      },
+      {
+        t: "listen",
+        title: "Four announcements",
+        intro: {
+          en: "You will hear four announcements: at an airport, a train station, a shop and a school. Listen once for the place, then listen again for numbers and times. Don't open the transcript before the exercises.",
+          ru: "Вы услышите четыре объявления: в аэропорту, на вокзале, в магазине и в школе. Сначала слушайте, где это, потом ещё раз — номера и время. Не открывайте текст до выполнения упражнений.",
+          uz: "Siz to‘rtta e’lonni eshitasiz: aeroportda, vokzalda, do‘konda va maktabda. Avval qayerdaligini tinglang, keyin yana bir marta raqam va vaqtlarni tinglang. Mashqlardan oldin matnni ochmang.",
+        },
+        lines: [
+          { who: "Airport", voice: "f", text: "Attention, please. Flight HY six oh three to Moscow is now boarding at gate fourteen. Please have your passport and boarding pass ready.", tr: { ru: "Внимание. Идёт посадка на рейс HY 603 в Москву у выхода 14. Пожалуйста, приготовьте паспорт и посадочный талон.", uz: "Diqqat. Moskvaga HY 603 reysiga 14-chiqish eshigida chiqish boshlandi. Iltimos, pasport va bortga chiqish talonini tayyorlang." } },
+          { who: "Airport", voice: "f", text: "Ladies and gentlemen, flight HY two one one to London is delayed. The new departure time is ten forty-five.", tr: { ru: "Дамы и господа, рейс HY 211 в Лондон задерживается. Новое время вылета — 10:45.", uz: "Xonimlar va janoblar, Londonga HY 211 reysi kechikmoqda. Yangi jo‘nash vaqti — 10:45." } },
+          { who: "Train station", voice: "m", text: "The train to Samarkand leaves from platform three at nine thirty. Please don't leave your bags on the platform.", tr: { ru: "Поезд в Самарканд отправляется с третьей платформы в 9:30. Пожалуйста, не оставляйте сумки на платформе.", uz: "Samarqandga poyezd 3-platformadan soat 9:30 da jo‘naydi. Iltimos, sumkalaringizni platformada qoldirmang." } },
+          { who: "Train station", voice: "m", text: "We are sorry, but the train to Bukhara is cancelled today. Please go to the ticket office.", tr: { ru: "Приносим извинения: поезд в Бухару сегодня отменён. Пожалуйста, пройдите в кассу.", uz: "Uzr so‘raymiz, Buxoroga poyezd bugun bekor qilindi. Iltimos, chipta kassasiga boring." } },
+          { who: "Shop", voice: "f2", text: "Good evening, shoppers. The shop closes in fifteen minutes, at nine o'clock. Please take your things to the cash desks now. Today all fruit is half price!", tr: { ru: "Добрый вечер, уважаемые покупатели. Магазин закрывается через пятнадцать минут, в девять часов. Пожалуйста, пройдите с покупками к кассам. Сегодня все фрукты за полцены!", uz: "Xayrli kech, hurmatli xaridorlar. Do‘kon o‘n besh daqiqadan keyin, soat to‘qqizda yopiladi. Iltimos, xaridlaringizni kassalarga olib boring. Bugun barcha mevalar yarim narxda!" } },
+          { who: "School", voice: "m2", text: "Good morning, students. Today the English lesson is in room eighteen, not room eighty. The school trip to the museum is on Friday. Please be at the front gate at quarter past eight, and don't forget your lunch!", tr: { ru: "Доброе утро, ученики. Сегодня урок английского в кабинете 18, а не 80. Школьная экскурсия в музей — в пятницу. Пожалуйста, будьте у главных ворот в четверть девятого и не забудьте обед!", uz: "Xayrli tong, o‘quvchilar. Bugun ingliz tili darsi 80-xonada emas, 18-xonada. Muzeyga maktab sayohati juma kuni. Iltimos, soat sakkizdan chorak o‘tganda asosiy darvoza oldida bo‘ling va tushlikni unutmang!" } },
+        ],
+      },
+      {
+        t: "mistakes",
+        items: [
+          {
+            wrong: "The train leaves from the platform three.", right: "The train leaves from platform three.",
+            why: { en: "No the before platform / gate / room + number.", ru: "Перед platform / gate / room + номер артикль the не ставится.", uz: "platform / gate / room + raqamdan oldin the qo‘yilmaydi." },
+          },
+          {
+            wrong: "The flight is delay.", right: "The flight is delayed.",
+            why: { en: "After is use the -ed form: delayed, cancelled.", ru: "После is нужна форма на -ed: delayed, cancelled.", uz: "is dan keyin -ed shakli keladi: delayed, cancelled." },
+          },
+          {
+            wrong: "The shop close at nine.", right: "The shop closes at nine.",
+            why: { en: "The shop = it, so the verb takes -s: closes, leaves, starts.", ru: "The shop = it, поэтому глагол с -s: closes, leaves, starts.", uz: "The shop = it, shuning uchun fe’l -s oladi: closes, leaves, starts." },
+          },
+          {
+            wrong: "The shop closes after fifteen minutes.", right: "The shop closes in fifteen minutes.",
+            why: { en: "«Через 15 минут» / «15 daqiqadan keyin» = in fifteen minutes.", ru: "«Через 15 минут» = in fifteen minutes, не after.", uz: "«15 daqiqadan keyin» = in fifteen minutes, after emas." },
+          },
+          {
+            wrong: "Please go to gate fourty.", right: "Please go to gate forty.",
+            why: { en: "Spelling: four, fourteen, but forty — no u.", ru: "Орфография: four, fourteen, но forty — без u.", uz: "Imlo: four, fourteen, lekin forty — u siz." },
+          },
+        ],
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-announce-e1", kind: "listen", instr: LISTEN,
+          say: "Attention, please. Flight HY six oh three to Moscow is now boarding at gate fourteen.",
+          prompt: "Which gate is the flight to Moscow at?",
+          options: ["Gate 4", "Gate 14", "Gate 40"], answer: 1,
+          wrong: { 2: { en: "FORty has the stress at the start. You heard fourTEEN.", ru: "В FORty ударение в начале. Вы слышали fourTEEN.", uz: "FORty da urg‘u boshida. Siz fourTEEN ni eshitdingiz." } },
+          hint: { en: "Listen for the word after gate.", ru: "Слушайте слово после gate.", uz: "gate dan keyingi so‘zga quloq soling." },
+          why: { en: "…boarding at gate fourteen — 14.", ru: "…boarding at gate fourteen — выход 14.", uz: "…boarding at gate fourteen — 14-eshik." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-announce-e2", kind: "listen", instr: LISTEN,
+          say: "Please have your passport and boarding pass ready.",
+          prompt: "What do passengers need?",
+          options: ["a passport and a boarding pass", "a ticket and a bag", "a phone and money"], answer: 0,
+          hint: { en: "Two documents.", ru: "Два документа.", uz: "Ikkita hujjat." },
+          why: { en: "Have your passport and boarding pass ready.", ru: "Приготовьте паспорт и посадочный талон.", uz: "Pasport va bortga chiqish talonini tayyorlang." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-announce-e3", kind: "listen", instr: LISTEN,
+          say: "Ladies and gentlemen, flight HY two one one to London is delayed. The new departure time is ten forty-five.",
+          prompt: "What is the new departure time of the London flight?",
+          options: ["10:15", "10:45", "11:45"], answer: 1,
+          hint: { en: "Listen for “new departure time”.", ru: "Слушайте после new departure time.", uz: "new departure time dan keyin tinglang." },
+          why: { en: "ten forty-five = 10:45.", ru: "ten forty-five = 10:45.", uz: "ten forty-five = 10:45." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-announce-e4", kind: "listen", instr: LISTEN,
+          say: "The train to Samarkand leaves from platform three at nine thirty.",
+          prompt: "Which platform does the Samarkand train leave from?",
+          options: ["Platform 3", "Platform 13", "Platform 9"], answer: 0,
+          wrong: { 2: { en: "Nine is the time (9:30), not the platform.", ru: "Девять — это время (9:30), а не платформа.", uz: "To‘qqiz — vaqt (9:30), platforma emas." } },
+          hint: { en: "Listen for the word after platform.", ru: "Слушайте слово после platform.", uz: "platform dan keyingi so‘zni tinglang." },
+          why: { en: "…from platform three at nine thirty. Platform 3, time 9:30.", ru: "…from platform three at nine thirty: платформа 3, время 9:30.", uz: "…from platform three at nine thirty: 3-platforma, vaqti 9:30." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-announce-e5", kind: "listen", instr: LISTEN,
+          say: "We are sorry, but the train to Bukhara is cancelled today. Please go to the ticket office.",
+          prompt: "What is the problem with the Bukhara train?",
+          options: ["It is late.", "It doesn't go today.", "It is full."], answer: 1,
+          wrong: { 0: { en: "Late = delayed. You heard cancelled.", ru: "Опаздывает = delayed. Вы слышали cancelled.", uz: "Kechikish = delayed. Siz cancelled ni eshitdingiz." } },
+          hint: { en: "cancelled = ?", ru: "cancelled = ?", uz: "cancelled = ?" },
+          why: { en: "cancelled = the train doesn't go today.", ru: "cancelled — поезд сегодня не поедет.", uz: "cancelled — poyezd bugun jo‘namaydi." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-announce-e6", kind: "listen", instr: LISTEN,
+          say: "Good evening, shoppers. The shop closes in fifteen minutes, at nine o'clock.",
+          prompt: "What time does the shop close?",
+          options: ["8:45", "9:00", "9:15"], answer: 1,
+          wrong: { 2: { en: "Fifteen minutes is the time before it closes. The time is nine o'clock.", ru: "Пятнадцать минут — это сколько осталось. Время закрытия — девять часов.", uz: "O‘n besh daqiqa — qancha qolgani. Yopilish vaqti — soat to‘qqiz." } },
+          hint: { en: "Listen for “at … o'clock”.", ru: "Слушайте at … o'clock.", uz: "at … o'clock ni tinglang." },
+          why: { en: "…in fifteen minutes, at nine o'clock — it closes at 9:00.", ru: "…через пятнадцать минут, в девять — закрывается в 9:00.", uz: "…o‘n besh daqiqadan keyin, soat to‘qqizda — 9:00 da yopiladi." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-announce-e7", kind: "listen", instr: LISTEN,
+          say: "Please take your things to the cash desks now. Today all fruit is half price!",
+          prompt: "What is half price today?",
+          options: ["bread", "fruit", "milk"], answer: 1,
+          hint: { en: "Listen to the last sentence.", ru: "Слушайте последнее предложение.", uz: "Oxirgi gapni tinglang." },
+          why: { en: "Today all fruit is half price.", ru: "Сегодня все фрукты за полцены.", uz: "Bugun barcha mevalar yarim narxda." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-announce-e8", kind: "listen", instr: LISTEN,
+          say: "Good morning, students. Today the English lesson is in room eighteen, not room eighty.",
+          prompt: "Where is the English lesson today?",
+          options: ["Room 18", "Room 80", "Room 8"], answer: 0,
+          wrong: { 1: { en: "Not room eighty — listen to the stress: eighTEEN.", ru: "Не 80 — слушайте ударение: eighTEEN.", uz: "80 emas — urg‘uga quloq soling: eighTEEN." } },
+          hint: { en: "Listen for “not”.", ru: "Слушайте слово not.", uz: "not so‘zini tinglang." },
+          why: { en: "in room eighteen, not room eighty — room 18.", ru: "in room eighteen, not room eighty — кабинет 18.", uz: "in room eighteen, not room eighty — 18-xona." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-announce-e9", kind: "listen", instr: LISTEN,
+          say: "The school trip to the museum is on Friday. Please be at the front gate at quarter past eight.",
+          prompt: "When must students be at the front gate?",
+          options: ["Friday at 8:15", "Friday at 7:45", "Thursday at 8:15"], answer: 0,
+          hint: { en: "Two things: the day and the time.", ru: "Две вещи: день и время.", uz: "Ikki narsa: kun va vaqt." },
+          why: { en: "on Friday … at quarter past eight = Friday, 8:15.", ru: "on Friday … at quarter past eight — пятница, 8:15.", uz: "on Friday … at quarter past eight — juma, 8:15." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-announce-e10", kind: "match", instr: MATCH,
+          pairs: [
+            { en: "delayed", m: { en: "late", ru: "задерживается", uz: "kechikmoqda" } },
+            { en: "cancelled", m: { en: "it doesn't go today", ru: "отменён", uz: "bekor qilingan" } },
+            { en: "boarding", m: { en: "getting on the plane now", ru: "идёт посадка", uz: "samolyotga chiqish boshlandi" } },
+            { en: "platform", m: { en: "where you get on a train", ru: "откуда отправляется поезд", uz: "poyezdga chiqiladigan joy" } },
+            { en: "gate", m: { en: "where you get on a plane", ru: "выход на посадку в самолёт", uz: "samolyotga chiqish eshigi" } },
+          ],
+          hint: { en: "Plane words and train words.", ru: "Слова про самолёт и про поезд.", uz: "Samolyot va poyezd haqidagi so‘zlar." },
+          why: { en: "delayed — late; cancelled — no train/plane today; boarding — getting on now; platform — trains; gate — planes.", ru: "delayed — задерживается; cancelled — отменён; boarding — посадка; platform — поезда; gate — самолёты.", uz: "delayed — kechikmoqda; cancelled — bekor; boarding — chiqish; platform — poyezd; gate — samolyot." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-announce-e11", kind: "mc", instr: CHOOSE,
+          prompt: "The question is: “What time does the bus leave?” What do you listen for?",
+          options: ["a time, for example at ten fifteen", "the name of a city", "a gate number"], answer: 0,
+          hint: { en: "Step 2 of the strategy: time, number or place?", ru: "Шаг 2 стратегии: время, номер или место?", uz: "Strategiyaning 2-qadami: vaqt, raqam yoki joy?" },
+          why: { en: "What time…? → listen for a time, often after at.", ru: "What time…? → ждите время, часто после at.", uz: "What time…? → vaqtni kuting, ko‘pincha at dan keyin." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-announce-e12", kind: "fill", instr: ONE_WORD,
+          prompt: "Flight HY 603 to Moscow is now boarding at ___ 14.",
+          answer: ["gate"],
+          tr: { ru: "Идёт посадка на рейс HY 603 в Москву у выхода 14.", uz: "Moskvaga HY 603 reysiga 14-chiqish eshigida chiqish boshlandi." },
+          hint: { en: "At an airport, you get on the plane at a…", ru: "В аэропорту в самолёт садятся у…", uz: "Aeroportda samolyotga … orqali chiqiladi." },
+          why: { en: "at gate 14 — the airport word for the door to the plane.", ru: "at gate 14 — выход на посадку.", uz: "at gate 14 — samolyotga chiqish eshigi." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-announce-e13", kind: "fix", instr: FIX,
+          sentence: "The train to Bukhara are cancelled today.", at: 4, answer: ["is"],
+          hint: { en: "One train.", ru: "Поезд один.", uz: "Poyezd bitta." },
+          why: { en: "The train = it → is: The train to Bukhara is cancelled.", ru: "The train = it → is: The train to Bukhara is cancelled.", uz: "The train = it → is: The train to Bukhara is cancelled." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-announce-e14", kind: "listen", instr: LISTEN,
+          say: "All passengers to Tashkent, please go to gate fifty.",
+          prompt: "Which gate?",
+          options: ["15", "50", "5"], answer: 1,
+          wrong: { 0: { en: "fifTEEN has the stress at the end. You heard FIFty.", ru: "В fifTEEN ударение в конце. Вы слышали FIFty.", uz: "fifTEEN da urg‘u oxirida. Siz FIFty ni eshitdingiz." } },
+          hint: { en: "Where is the stress?", ru: "Где ударение?", uz: "Urg‘u qayerda?" },
+          why: { en: "FIFty — stress at the beginning = 50.", ru: "FIFty — ударение в начале = 50.", uz: "FIFty — urg‘u boshida = 50." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-announce-e15", kind: "dict", instr: DICT,
+          say: "The train to Samarkand leaves from platform three.",
+          answer: ["The train to Samarkand leaves from platform three.", "The train to Samarkand leaves from platform 3."],
+          hint: { en: "leaves with -s. No the before platform.", ru: "leaves с -s. Без the перед platform.", uz: "leaves -s bilan. platform dan oldin the yo‘q." },
+          why: { en: "The train to Samarkand leaves from platform three.", ru: "The train to Samarkand leaves from platform three. — Поезд в Самарканд отправляется с третьей платформы.", uz: "The train to Samarkand leaves from platform three. — Samarqandga poyezd 3-platformadan jo‘naydi." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-announce-e16", kind: "dict", instr: DICT,
+          say: "The flight to London is delayed.",
+          answer: ["The flight to London is delayed."],
+          hint: { en: "Six words. delayed ends in -ed.", ru: "Шесть слов. delayed оканчивается на -ed.", uz: "Olti so‘z. delayed -ed bilan tugaydi." },
+          why: { en: "The flight to London is delayed. — d-e-l-a-y-e-d.", ru: "The flight to London is delayed. — Рейс в Лондон задерживается.", uz: "The flight to London is delayed. — Londonga reys kechikmoqda." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-announce-e17", kind: "dict", instr: DICT,
+          say: "The shop closes in fifteen minutes.",
+          answer: ["The shop closes in fifteen minutes.", "The shop closes in 15 minutes."],
+          hint: { en: "closes with -s; in + minutes.", ru: "closes с -s; in + минуты.", uz: "closes -s bilan; in + daqiqa." },
+          why: { en: "The shop closes in fifteen minutes. — in = «через» / «…dan keyin».", ru: "The shop closes in fifteen minutes. — Магазин закрывается через пятнадцать минут.", uz: "The shop closes in fifteen minutes. — Do‘kon o‘n besh daqiqadan keyin yopiladi." },
+        },
+      },
+      {
+        t: "speak", mode: "shadow",
+        prompt: {
+          en: "Listen and repeat like an announcer: slowly and clearly. Stress the key information (the numbers and times).",
+          ru: "Послушайте и повторите как диктор: медленно и чётко. Выделяйте голосом главное — числа и время.",
+          uz: "Diktor kabi tinglang va takrorlang: sekin va aniq. Asosiy ma’lumotni — raqam va vaqtni ovoz bilan ajrating.",
+        },
+        lines: [
+          { voice: "f", text: "Attention, please. Flight HY six oh three is now boarding at gate fourteen.", tr: { ru: "Внимание. Идёт посадка на рейс HY 603 у выхода 14.", uz: "Diqqat. HY 603 reysiga 14-chiqish eshigida chiqish boshlandi." } },
+          { voice: "m", text: "The train to Samarkand leaves from platform three at nine thirty.", tr: { ru: "Поезд в Самарканд отправляется с третьей платформы в 9:30.", uz: "Samarqandga poyezd 3-platformadan 9:30 da jo‘naydi." } },
+          { voice: "f2", text: "The shop closes in fifteen minutes.", tr: { ru: "Магазин закрывается через пятнадцать минут.", uz: "Do‘kon o‘n besh daqiqadan keyin yopiladi." } },
+          { voice: "m2", text: "Today the English lesson is in room eighteen, not room eighty.", tr: { ru: "Сегодня урок английского в кабинете 18, а не 80.", uz: "Bugun ingliz tili darsi 80-xonada emas, 18-xonada." } },
+        ],
+      },
+      {
+        t: "write", min: 25,
+        prompt: {
+          en: "Write a school announcement (25–40 words). Start with Good morning, students. Give a place (room …), a day, a time and one instruction (Please… / Don't…).",
+          ru: "Напишите школьное объявление (25–40 слов). Начните с Good morning, students. Укажите место (room …), день, время и одно указание (Please… / Don't…).",
+          uz: "Maktab e’lonini yozing (25–40 so‘z). Good morning, students bilan boshlang. Joy (room …), kun, vaqt va bitta ko‘rsatma (Please… / Don't…) yozing.",
+        },
+        tips: [
+          { en: "Timetable verbs take -s: The concert starts at…", ru: "Глаголы расписания с -s: The concert starts at…", uz: "Jadval fe’llari -s oladi: The concert starts at…" },
+          { en: "No the before room + number: in room 12.", ru: "Без the перед room + номер: in room 12.", uz: "room + raqamdan oldin the yo‘q: in room 12." },
+        ],
+        model: "Good morning, students. Today the maths test is cancelled because Mr Aliyev is ill. The test is now on Thursday at ten o'clock in room twelve. Please bring a pen and a calculator, and don't be late. Thank you!",
+        modelTr: {
+          ru: "Доброе утро, ученики. Сегодня контрольная по математике отменяется, потому что господин Алиев болен. Теперь контрольная в четверг в десять часов в кабинете 12. Пожалуйста, возьмите ручку и калькулятор и не опаздывайте. Спасибо!",
+          uz: "Xayrli tong, o‘quvchilar. Bugun matematika nazorat ishi bekor qilindi, chunki Aliyev domla kasal. Endi nazorat ishi payshanba kuni soat o‘nda, 12-xonada. Iltimos, ruchka va kalkulyator olib keling va kechikmang. Rahmat!",
+        },
+      },
+    ],
+    quiz: [
+      {
+        id: "a1-announce-q1", kind: "listen", instr: LISTEN,
+        say: "The bus to Bukhara leaves from stop number thirteen at seven fifteen.",
+        prompt: "Which stop?",
+        options: ["13", "30", "7"], answer: 0,
+        hint: { en: "thirTEEN or THIRty?", ru: "thirTEEN или THIRty?", uz: "thirTEEN yoki THIRty?" },
+        why: { en: "thirTEEN — stress at the end = 13. Seven fifteen is the time.", ru: "thirTEEN — ударение в конце = 13. Seven fifteen — это время.", uz: "thirTEEN — urg‘u oxirida = 13. Seven fifteen — vaqt." },
+      },
+      {
+        id: "a1-announce-q2", kind: "listen", instr: LISTEN,
+        say: "Ladies and gentlemen, flight two oh six to Istanbul is cancelled. Please go to the information desk.",
+        prompt: "What happens to the flight to Istanbul?",
+        options: ["It is late.", "It doesn't go today.", "It is boarding now."], answer: 1,
+        hint: { en: "Listen for delayed, cancelled or boarding.", ru: "Слушайте: delayed, cancelled или boarding?", uz: "delayed, cancelled yoki boarding ni tinglang." },
+        why: { en: "cancelled = it doesn't go today.", ru: "cancelled — рейс отменён.", uz: "cancelled — reys bekor qilindi." },
+      },
+      {
+        id: "a1-announce-q3", kind: "dict", instr: DICT,
+        say: "Please go to gate twelve.",
+        answer: ["Please go to gate twelve.", "Please go to gate 12."],
+        hint: { en: "An imperative. Five words.", ru: "Повелительное наклонение. Пять слов.", uz: "Buyruq gap. Besh so‘z." },
+        why: { en: "Please go to gate twelve. — no the before gate + number.", ru: "Please go to gate twelve. — без the перед gate + номер.", uz: "Please go to gate twelve. — gate + raqamdan oldin the yo‘q." },
+      },
+      {
+        id: "a1-announce-q4", kind: "fill", instr: ONE_WORD,
+        prompt: "The museum closes ___ ten minutes. Please go to the exit.",
+        answer: ["in"],
+        tr: { ru: "Музей закрывается через десять минут. Пожалуйста, пройдите к выходу.", uz: "Muzey o‘n daqiqadan keyin yopiladi. Iltimos, chiqishga boring." },
+        hint: { en: "«через 10 минут» / «10 daqiqadan keyin».", ru: "«через 10 минут».", uz: "«10 daqiqadan keyin»." },
+        why: { en: "in + time from now: in ten minutes.", ru: "in + время = «через»: in ten minutes.", uz: "in + vaqt = «…dan keyin»: in ten minutes." },
+      },
+      {
+        id: "a1-announce-q5", kind: "mc", instr: CHOOSE,
+        prompt: "Before you listen to an announcement, the best thing to do is…",
+        options: ["read the question and decide what you need", "write every word", "close your eyes and wait"], answer: 0,
+        hint: { en: "Step 1 of the strategy.", ru: "Шаг 1 стратегии.", uz: "Strategiyaning 1-qadami." },
+        why: { en: "Read the question first: then you know if you need a time, a number or a place.", ru: "Сначала прочитайте вопрос — тогда вы знаете, что ждать: время, номер или место.", uz: "Avval savolni o‘qing — shunda vaqt, raqam yoki joy kerakligini bilasiz." },
+      },
+    ],
+  },
+  {
+    id: "a1-about-me", level: "a1", unit: "a1-u16", title: "Speaking: all about me",
+    mins: 15, skills: ["speaking", "listening", "grammar"],
+    goal: {
+      en: "You will be able to give a 1–2 minute talk about yourself: your name, age, family, home, routine, hobbies, abilities and last weekend, with simple linking phrases.",
+      ru: "Вы сможете 1–2 минуты рассказывать о себе: имя, возраст, семья, дом, распорядок дня, увлечения, умения и прошлые выходные — с простыми связующими фразами.",
+      uz: "Siz 1–2 daqiqa o‘zingiz haqingizda gapira olasiz: ism, yosh, oila, uy, kun tartibi, qiziqishlar, qobiliyatlar va o‘tgan dam olish kunlari — oddiy bog‘lovchi iboralar bilan.",
+    },
+    blocks: [
+      {
+        t: "explain",
+        head: { en: "Plan your talk: eight parts", ru: "План рассказа: восемь частей", uz: "Nutq rejasi: sakkiz qism" },
+        body: {
+          en: "A good talk about yourself has a plan. Go from easy to more difficult: name and age, family, home, your day, hobbies, what you can do, and last weekend. Each part uses a different piece of A1 grammar, so this talk is a great review. Say 1–2 sentences for each part: that is about one minute.",
+          ru: "Хороший рассказ о себе строится по плану. Идите от простого к сложному: имя и возраст, семья, дом, ваш день, увлечения, что вы умеете, прошлые выходные. В каждой части — своя грамматика A1, так что этот рассказ — отличное повторение. По 1–2 предложения на каждую часть — это примерно минута.",
+          uz: "O‘zingiz haqingizdagi yaxshi nutq reja asosida tuziladi. Oddiydan murakkabga boring: ism va yosh, oila, uy, kuningiz, qiziqishlar, nima qila olishingiz va o‘tgan dam olish kunlari. Har bir qismda A1 ning alohida grammatikasi bor, shuning uchun bu nutq — ajoyib takrorlash. Har bir qismga 1–2 gap — bu taxminan bir daqiqa.",
+        },
+        rules: [
+          { en: "Name, age: My name is… I'm sixteen (years old). — be", ru: "Имя, возраст: My name is… I'm sixteen (years old). — глагол be (НЕ I have 16 years).", uz: "Ism, yosh: My name is… I'm sixteen (years old). — be fe’li (I have 16 years — XATO)." },
+          { en: "Family: I've got one brother. My brother is a doctor. — have got, a/an", ru: "Семья: I've got one brother. My brother is a doctor. — have got, артикль a/an перед профессией.", uz: "Oila: I've got one brother. My brother is a doctor. — have got, kasbdan oldin a/an." },
+          { en: "Home, routine: We live in a flat. I get up at seven. — Present Simple, at/in/on", ru: "Дом, распорядок: We live in a flat. I get up at seven. — Present Simple, at/in/on.", uz: "Uy, kun tartibi: We live in a flat. I get up at seven. — Present Simple, at/in/on." },
+          { en: "Hobbies, abilities: I like drawing. I can swim, but I can't ski. — like + -ing, can", ru: "Увлечения, умения: I like drawing. I can swim, but I can't ski. — like + -ing, can.", uz: "Qiziqishlar, qobiliyatlar: I like drawing. I can swim, but I can't ski. — like + -ing, can." },
+          { en: "Last weekend: I visited my aunt. It was great. — Past Simple (-ed), was/were", ru: "Прошлые выходные: I visited my aunt. It was great. — Past Simple (-ed), was/were.", uz: "O‘tgan dam olish: I visited my aunt. It was great. — Past Simple (-ed), was/were." },
+        ],
+        pattern: "name → family → home → day → hobbies → can → last weekend → thank you",
+      },
+      {
+        t: "explain",
+        head: { en: "Linking phrases", ru: "Связующие фразы", uz: "Bog‘lovchi iboralar" },
+        body: {
+          en: "Linking phrases make your talk sound like a story, not a list. Use one phrase to start, short phrases between parts, and one phrase to finish. Join ideas with and, but, or and because. Speak slowly, look at the listener and don't read long lists of words.",
+          ru: "Связующие фразы превращают список в рассказ. Одна фраза для начала, короткие фразы между частями и одна для конца. Соединяйте мысли с помощью and, but, or и because. Говорите медленно, смотрите на слушателя и не перечисляйте длинные списки слов.",
+          uz: "Bog‘lovchi iboralar ro‘yxatni hikoyaga aylantiradi. Boshlash uchun bitta ibora, qismlar orasida qisqa iboralar va tugatish uchun bitta ibora ishlating. Fikrlarni and, but, or va because bilan bog‘lang. Sekin gapiring, tinglovchiga qarang va uzun so‘z ro‘yxatlarini sanamang.",
+        },
+        rules: [
+          { en: "Start: Hello! Let me introduce myself.", ru: "Начало: Hello! Let me introduce myself. (Позвольте представиться.)", uz: "Boshlanish: Hello! Let me introduce myself. (O‘zimni tanishtirsam.)" },
+          { en: "Middle: On weekdays I… · In my free time I… · I'm good at… · Last weekend I…", ru: "Середина: On weekdays I… (По будням я…) · In my free time I… (В свободное время я…) · I'm good at… (Я хорошо…) · Last weekend I…", uz: "O‘rta: On weekdays I… (Ish kunlari men…) · In my free time I… (Bo‘sh vaqtimda…) · I'm good at… (Men … yaxshi qilaman) · Last weekend I…" },
+          { en: "Join: and (more), but (different), or (choice), because (reason).", ru: "Соединяйте: and (и), but (но), or (или), because (потому что).", uz: "Bog‘lang: and (va), but (lekin), or (yoki), because (chunki)." },
+          { en: "Finish: That's all about me. Thank you for listening!", ru: "Конец: That's all about me. Thank you for listening! (Вот и всё обо мне. Спасибо, что выслушали!)", uz: "Yakun: That's all about me. Thank you for listening! (Men haqimda shu. Tinglaganingiz uchun rahmat!)" },
+        ],
+        pattern: "Let me introduce myself … and / but / because … That's all about me.",
+      },
+      {
+        t: "examples",
+        items: [
+          { en: "Hello! Let me introduce myself. My name is Timur.", tr: { ru: "Привет! Позвольте представиться. Меня зовут Тимур.", uz: "Salom! O‘zimni tanishtirsam. Ismim Temur." }, hl: "Let me introduce myself" },
+          { en: "I'm fifteen years old and I'm from Samarkand.", tr: { ru: "Мне пятнадцать лет, я из Самарканда.", uz: "Men o‘n besh yoshdaman va Samarqanddanman." }, hl: "I'm fifteen years old", note: { en: "Age uses be: I'm 15. NOT I have 15 years.", ru: "Возраст — с be: I'm 15. НЕ I have 15 years.", uz: "Yosh be bilan: I'm 15. I have 15 years — XATO." } },
+          { en: "I've got two sisters, but I haven't got a brother.", tr: { ru: "У меня две сестры, но нет брата.", uz: "Mening ikkita opam bor, lekin akam yo‘q." }, hl: "I've got two sisters" },
+          { en: "My father is a driver and my mother works in a hospital.", tr: { ru: "Мой папа водитель, а мама работает в больнице.", uz: "Otam haydovchi, onam esa kasalxonada ishlaydi." }, hl: "works" },
+          { en: "We live in a small house with a garden.", tr: { ru: "Мы живём в маленьком доме с садом.", uz: "Biz bog‘i bor kichik uyda yashaymiz." }, hl: "We live in" },
+          { en: "On weekdays I usually get up at half past six.", tr: { ru: "По будням я обычно встаю в половине седьмого.", uz: "Ish kunlari men odatda olti yarimda turaman." }, hl: "On weekdays" },
+          { en: "In my free time I like playing chess and reading.", tr: { ru: "В свободное время я люблю играть в шахматы и читать.", uz: "Bo‘sh vaqtimda shaxmat o‘ynash va kitob o‘qishni yaxshi ko‘raman." }, hl: "I like playing", note: { en: "like + verb-ing: I like playing, I like reading.", ru: "like + глагол с -ing: I like playing, I like reading.", uz: "like + fe’l-ing: I like playing, I like reading." } },
+          { en: "I can cook plov, but I can't drive.", tr: { ru: "Я умею готовить плов, но не умею водить машину.", uz: "Men palov pishira olaman, lekin mashina hayday olmayman." }, hl: "I can cook" },
+          { en: "Last weekend I visited my aunt in Bukhara. It was great!", tr: { ru: "В прошлые выходные я навестил тётю в Бухаре. Было здорово!", uz: "O‘tgan dam olish kunlari Buxorodagi xolamnikiga bordim. Juda zo‘r bo‘ldi!" }, hl: "visited" },
+          { en: "That's all about me. Thank you for listening!", tr: { ru: "Вот и всё обо мне. Спасибо, что выслушали!", uz: "Men haqimda shu. Tinglaganingiz uchun rahmat!" }, hl: "That's all about me" },
+        ],
+      },
+      {
+        t: "vocab",
+        words: [
+          { w: "introduce", ipa: "/ˌɪn.trəˈdjuːs/", pos: "verb", def: { en: "to tell people your name or someone's name for the first time", ru: "впервые назвать своё или чьё-то имя", uz: "birinchi marta o‘z yoki birovning ismini aytish" }, tr: { ru: "представлять", uz: "tanishtirmoq" }, ex: "Let me introduce my friend Sara.", exTr: { ru: "Позвольте представить мою подругу Сару.", uz: "Dugonam Sarani tanishtirsam." } },
+          { w: "hobby", ipa: "/ˈhɒb.i/", pos: "noun", def: { en: "something you like doing in your free time", ru: "то, что вы любите делать в свободное время", uz: "bo‘sh vaqtda qilishni yoqtiradigan ish" }, tr: { ru: "хобби, увлечение", uz: "qiziqish, xobbi" }, ex: "My hobby is taking photos.", exTr: { ru: "Моё хобби — фотографировать.", uz: "Mening qiziqishim — suratga olish." } },
+          { w: "free time", ipa: "/ˌfriː ˈtaɪm/", pos: "phrase", def: { en: "time when you don't work or study", ru: "время, когда вы не работаете и не учитесь", uz: "ishlamaydigan va o‘qimaydigan vaqt" }, tr: { ru: "свободное время", uz: "bo‘sh vaqt" }, ex: "What do you do in your free time?", exTr: { ru: "Что ты делаешь в свободное время?", uz: "Bo‘sh vaqtingda nima qilasan?" } },
+          { w: "weekday", ipa: "/ˈwiːk.deɪ/", pos: "noun", def: { en: "Monday, Tuesday, Wednesday, Thursday or Friday", ru: "с понедельника по пятницу", uz: "dushanbadan jumagacha bo‘lgan kun" }, tr: { ru: "будний день", uz: "ish kuni" }, ex: "On weekdays I get up early.", exTr: { ru: "По будням я встаю рано.", uz: "Ish kunlari erta turaman." } },
+          { w: "be good at", ipa: "/bi ˈɡʊd æt/", pos: "phrase", def: { en: "can do something well", ru: "хорошо что-то уметь", uz: "biror narsani yaxshi qila olish" }, tr: { ru: "хорошо уметь", uz: "…ga usta bo‘lmoq" }, ex: "I'm good at maths.", exTr: { ru: "Я хорошо знаю математику.", uz: "Men matematikani yaxshi bilaman." } },
+          { w: "favourite", ipa: "/ˈfeɪ.vər.ɪt/", pos: "adjective", def: { en: "the one you like the most", ru: "тот, который нравится больше всего", uz: "eng yoqadigan" }, tr: { ru: "любимый", uz: "sevimli" }, ex: "My favourite food is manti.", exTr: { ru: "Моя любимая еда — манты.", uz: "Mening sevimli taomim — manti." } },
+          { w: "only child", ipa: "/ˌəʊn.li ˈtʃaɪld/", pos: "phrase", def: { en: "a person with no brothers or sisters", ru: "человек без братьев и сестёр", uz: "aka-ukasi va opa-singlisi yo‘q odam" }, tr: { ru: "единственный ребёнок", uz: "yolg‘iz farzand" }, ex: "I'm an only child.", exTr: { ru: "Я единственный ребёнок в семье.", uz: "Men oilada yolg‘iz farzandman." } },
+          { w: "a bit of", ipa: "/ə ˈbɪt əv/", pos: "phrase", def: { en: "a little, not much", ru: "немного", uz: "ozgina" }, tr: { ru: "немного", uz: "biroz" }, ex: "I speak a bit of German.", exTr: { ru: "Я немного говорю по-немецки.", uz: "Men biroz nemischa gapiraman." } },
+          { w: "together", ipa: "/təˈɡeð.ə/", pos: "adverb", def: { en: "with other people, not alone", ru: "с другими людьми, не одному", uz: "boshqalar bilan, yolg‘iz emas" }, tr: { ru: "вместе", uz: "birga" }, ex: "We cooked dinner together.", exTr: { ru: "Мы вместе приготовили ужин.", uz: "Biz kechki ovqatni birga pishirdik." } },
+          { w: "listen", ipa: "/ˈlɪs.ən/", pos: "verb", def: { en: "to try to hear someone or something; the t is silent", ru: "слушать; буква t не читается", uz: "tinglamoq; t harfi o‘qilmaydi" }, tr: { ru: "слушать", uz: "tinglamoq" }, ex: "Thank you for listening.", exTr: { ru: "Спасибо, что выслушали.", uz: "Tinglaganingiz uchun rahmat." } },
+        ],
+      },
+      {
+        t: "listen",
+        title: "Dilnoza talks about herself",
+        intro: {
+          en: "Listen to Dilnoza's talk. It is a model for your own talk. Notice the eight parts and the linking phrases.",
+          ru: "Послушайте рассказ Дильнозы. Это образец для вашего рассказа. Обратите внимание на восемь частей и связующие фразы.",
+          uz: "Dilnozaning nutqini tinglang. Bu sizning nutqingiz uchun namuna. Sakkiz qism va bog‘lovchi iboralarga e’tibor bering.",
+        },
+        lines: [
+          { who: "Dilnoza", voice: "f", text: "Hello! Let me introduce myself. My name is Dilnoza and I'm sixteen years old. I'm from Bukhara, but now I live in Tashkent with my family.", tr: { ru: "Привет! Позвольте представиться. Меня зовут Дильноза, мне шестнадцать лет. Я из Бухары, но сейчас живу в Ташкенте с семьёй.", uz: "Salom! O‘zimni tanishtirsam. Ismim Dilnoza, o‘n olti yoshdaman. Men Buxorodanman, lekin hozir oilam bilan Toshkentda yashayman." } },
+          { who: "Dilnoza", voice: "f", text: "I've got one brother and one sister. My brother is a doctor and my sister is at university. We live in a flat on the fifth floor.", tr: { ru: "У меня один брат и одна сестра. Брат — врач, сестра учится в университете. Мы живём в квартире на пятом этаже.", uz: "Mening bitta akam va bitta opam bor. Akam shifokor, opam universitetda o‘qiydi. Biz beshinchi qavatdagi kvartirada yashaymiz." } },
+          { who: "Dilnoza", voice: "f", text: "On weekdays I get up at seven and go to school by bus. After school I usually do my homework, and in the evening I help my mother in the kitchen.", tr: { ru: "По будням я встаю в семь и еду в школу на автобусе. После школы обычно делаю уроки, а вечером помогаю маме на кухне.", uz: "Ish kunlari yettida turaman va maktabga avtobusda boraman. Maktabdan keyin odatda uy vazifamni qilaman, kechqurun esa oshxonada onamga yordam beraman." } },
+          { who: "Dilnoza", voice: "f", text: "In my free time I like drawing and playing volleyball. I can speak three languages: Uzbek, Russian and a bit of English. I can't swim, but I want to learn.", tr: { ru: "В свободное время я люблю рисовать и играть в волейбол. Я говорю на трёх языках: узбекском, русском и немного на английском. Я не умею плавать, но хочу научиться.", uz: "Bo‘sh vaqtimda rasm chizish va voleybol o‘ynashni yaxshi ko‘raman. Uch tilda gapira olaman: o‘zbek, rus va biroz ingliz tilida. Suzishni bilmayman, lekin o‘rganmoqchiman." } },
+          { who: "Dilnoza", voice: "f", text: "Last weekend I visited my grandparents. We cooked plov together and watched an old film. It was great! That's all about me. Thank you for listening.", tr: { ru: "В прошлые выходные я навестила бабушку и дедушку. Мы вместе приготовили плов и посмотрели старый фильм. Было здорово! Вот и всё обо мне. Спасибо, что выслушали.", uz: "O‘tgan dam olish kunlari buvim va bobomnikiga bordim. Birga palov pishirdik va eski film ko‘rdik. Juda zo‘r bo‘ldi! Men haqimda shu. Tinglaganingiz uchun rahmat." } },
+        ],
+      },
+      {
+        t: "mistakes",
+        items: [
+          {
+            wrong: "I have sixteen years.", right: "I'm sixteen years old.",
+            why: { en: "Age uses be, not have: I'm sixteen (years old). Russian «мне 16 лет» and Uzbek «16 yoshdaman» trick you here.", ru: "Возраст — с be, не с have: I'm sixteen (years old).", uz: "Yosh have bilan emas, be bilan aytiladi: I'm sixteen (years old)." },
+          },
+          {
+            wrong: "My mother is work in a bank.", right: "My mother works in a bank.",
+            why: { en: "Present Simple has no is: she works. Don't put be before a normal verb.", ru: "В Present Simple нет is: she works. Не ставьте be перед обычным глаголом.", uz: "Present Simple da is yo‘q: she works. Oddiy fe’ldan oldin be qo‘ymang." },
+          },
+          {
+            wrong: "I like play volleyball.", right: "I like playing volleyball.",
+            why: { en: "After like, use verb + -ing: I like playing.", ru: "После like — глагол с -ing: I like playing.", uz: "like dan keyin fe’l -ing bilan keladi: I like playing." },
+          },
+          {
+            wrong: "I can to swim.", right: "I can swim.",
+            why: { en: "After can, no to: I can swim, she can draw.", ru: "После can частица to не нужна: I can swim.", uz: "can dan keyin to kerak emas: I can swim." },
+          },
+          {
+            wrong: "Last weekend I visit my grandparents.", right: "Last weekend I visited my grandparents.",
+            why: { en: "Last weekend is the past, so add -ed: visited, cooked, watched.", ru: "Last weekend — прошлое, добавьте -ed: visited, cooked, watched.", uz: "Last weekend — o‘tgan zamon, -ed qo‘shing: visited, cooked, watched." },
+          },
+          {
+            wrong: "My brother is doctor.", right: "My brother is a doctor.",
+            why: { en: "Jobs need a or an: a doctor, an engineer.", ru: "Перед профессией нужен a/an: a doctor, an engineer.", uz: "Kasbdan oldin a/an kerak: a doctor, an engineer." },
+          },
+        ],
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-about-me-e1", kind: "listen", instr: LISTEN,
+          say: "My name is Dilnoza and I'm sixteen years old.",
+          prompt: "How old is Dilnoza?",
+          options: ["16", "60", "6"], answer: 0,
+          wrong: { 1: { en: "sixTEEN has the stress at the end: 16.", ru: "В sixTEEN ударение в конце: 16.", uz: "sixTEEN da urg‘u oxirida: 16." } },
+          hint: { en: "Listen to the stress.", ru: "Слушайте ударение.", uz: "Urg‘uga quloq soling." },
+          why: { en: "I'm sixteen years old — 16.", ru: "I'm sixteen years old — ей 16 лет.", uz: "I'm sixteen years old — u 16 yoshda." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-about-me-e2", kind: "listen", instr: LISTEN,
+          say: "I'm from Bukhara, but now I live in Tashkent with my family.",
+          prompt: "Where is Dilnoza from?",
+          options: ["Bukhara", "Tashkent", "Samarkand"], answer: 0,
+          wrong: { 1: { en: "She lives in Tashkent now, but she is from Bukhara.", ru: "Сейчас она живёт в Ташкенте, но родом из Бухары.", uz: "U hozir Toshkentda yashaydi, lekin Buxorodan." } },
+          hint: { en: "from = the place you were born.", ru: "from — откуда вы родом.", uz: "from — qayerdan ekaningiz." },
+          why: { en: "I'm from Bukhara, BUT now I live in Tashkent.", ru: "I'm from Bukhara, НО сейчас живу в Ташкенте.", uz: "I'm from Bukhara, LEKIN hozir Toshkentda yashayman." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-about-me-e3", kind: "listen", instr: LISTEN,
+          say: "I've got one brother and one sister. My brother is a doctor and my sister is at university.",
+          prompt: "What is her brother's job?",
+          options: ["He's a doctor.", "He's a student.", "He's a teacher."], answer: 0,
+          wrong: { 1: { en: "Her sister is at university, not her brother.", ru: "В университете учится сестра, а не брат.", uz: "Universitetda opasi o‘qiydi, akasi emas." } },
+          hint: { en: "Listen for “My brother is…”.", ru: "Слушайте My brother is…", uz: "My brother is… ni tinglang." },
+          why: { en: "My brother is a doctor.", ru: "My brother is a doctor — брат врач.", uz: "My brother is a doctor — akasi shifokor." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-about-me-e4", kind: "listen", instr: LISTEN,
+          say: "In my free time I like drawing and playing volleyball.",
+          prompt: "What are Dilnoza's hobbies?",
+          options: ["drawing and volleyball", "reading and football", "cooking and swimming"], answer: 0,
+          hint: { en: "Listen after “In my free time”.", ru: "Слушайте после In my free time.", uz: "In my free time dan keyin tinglang." },
+          why: { en: "I like drawing and playing volleyball.", ru: "Она любит рисовать и играть в волейбол.", uz: "U rasm chizish va voleybol o‘ynashni yaxshi ko‘radi." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-about-me-e5", kind: "listen", instr: LISTEN,
+          say: "I can speak three languages: Uzbek, Russian and a bit of English. I can't swim, but I want to learn.",
+          prompt: "What can't Dilnoza do?",
+          options: ["swim", "speak Russian", "speak English"], answer: 0,
+          wrong: { 2: { en: "She speaks a bit of English — she can.", ru: "Она немного говорит по-английски — значит, может.", uz: "U biroz inglizcha gapiradi — demak, qila oladi." } },
+          hint: { en: "Listen for can't.", ru: "Слушайте can't.", uz: "can't ni tinglang." },
+          why: { en: "I can't swim, but I want to learn.", ru: "I can't swim — она не умеет плавать, но хочет научиться.", uz: "I can't swim — u suzishni bilmaydi, lekin o‘rganmoqchi." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-about-me-e6", kind: "listen", instr: LISTEN,
+          say: "Last weekend I visited my grandparents. We cooked plov together and watched an old film.",
+          prompt: "What did Dilnoza do last weekend?",
+          options: ["She visited her grandparents.", "She went swimming.", "She played volleyball."], answer: 0,
+          hint: { en: "Listen for the -ed verbs.", ru: "Слушайте глаголы на -ed.", uz: "-ed li fe’llarni tinglang." },
+          why: { en: "visited my grandparents, cooked plov, watched a film.", ru: "Она навестила бабушку и дедушку, приготовила плов и посмотрела фильм.", uz: "U buvi-bobosinikiga bordi, palov pishirdi va film ko‘rdi." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-about-me-e7", kind: "match", instr: { en: "Match each phrase with its part of the talk.", ru: "Соедините фразу с частью рассказа.", uz: "Har bir iborani nutq qismi bilan moslang." },
+          pairs: [
+            { en: "Let me introduce myself.", m: { en: "the start", ru: "начало", uz: "boshlanish" } },
+            { en: "In my free time I…", m: { en: "hobbies", ru: "увлечения", uz: "qiziqishlar" } },
+            { en: "I can…, but I can't…", m: { en: "abilities", ru: "умения", uz: "qobiliyatlar" } },
+            { en: "Last weekend I…", m: { en: "the past", ru: "прошлое", uz: "o‘tgan zamon" } },
+            { en: "Thank you for listening.", m: { en: "the end", ru: "конец", uz: "yakun" } },
+          ],
+          hint: { en: "Think of the plan of the talk.", ru: "Вспомните план рассказа.", uz: "Nutq rejasini eslang." },
+          why: { en: "Start → hobbies → abilities → last weekend → end.", ru: "Начало → увлечения → умения → выходные → конец.", uz: "Boshlanish → qiziqishlar → qobiliyatlar → dam olish → yakun." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-about-me-e8", kind: "mc", instr: REPLY,
+          prompt: "Interviewer: “How old are you?”",
+          options: ["I'm seventeen years old.", "I have seventeen years.", "I'm seventeen years."], answer: 0,
+          wrong: {
+            1: { en: "Age uses be, not have.", ru: "Возраст — с be, а не с have.", uz: "Yosh have emas, be bilan aytiladi." },
+            2: { en: "Say I'm seventeen or I'm seventeen years old.", ru: "Говорят I'm seventeen или I'm seventeen years old.", uz: "I'm seventeen yoki I'm seventeen years old deyiladi." },
+          },
+          hint: { en: "be + number + years old.", ru: "be + число + years old.", uz: "be + son + years old." },
+          why: { en: "I'm seventeen years old. (or just I'm seventeen.)", ru: "I'm seventeen years old. (или просто I'm seventeen.)", uz: "I'm seventeen years old. (yoki shunchaki I'm seventeen.)" },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-about-me-e9", kind: "fill", instr: FILL_VERB,
+          prompt: "In my free time I like ___ (read) books about history.",
+          answer: ["reading"],
+          tr: { ru: "В свободное время я люблю читать книги по истории.", uz: "Bo‘sh vaqtimda tarix haqidagi kitoblarni o‘qishni yaxshi ko‘raman." },
+          hint: { en: "like + verb-ing.", ru: "like + глагол с -ing.", uz: "like + fe’l-ing." },
+          why: { en: "I like reading. After like we use -ing.", ru: "I like reading — после like глагол с -ing.", uz: "I like reading — like dan keyin fe’l -ing bilan." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-about-me-e10", kind: "fill", instr: FILL_VERB,
+          prompt: "Last weekend I ___ (watch) a football match with my dad.",
+          answer: ["watched"],
+          tr: { ru: "В прошлые выходные я смотрел футбольный матч с папой.", uz: "O‘tgan dam olish kunlari dadam bilan futbol o‘yinini tomosha qildim." },
+          hint: { en: "Last weekend = past. Regular verb + -ed.", ru: "Last weekend — прошлое. Правильный глагол + -ed.", uz: "Last weekend — o‘tgan zamon. To‘g‘ri fe’l + -ed." },
+          why: { en: "watch → watched.", ru: "watch → watched.", uz: "watch → watched." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-about-me-e11", kind: "fix", instr: FIX,
+          sentence: "My father work in a bank.", at: 2, answer: ["works"],
+          hint: { en: "My father = he.", ru: "My father = he.", uz: "My father = he." },
+          why: { en: "he/she → verb + -s: My father works in a bank.", ru: "he/she → глагол + -s: My father works in a bank.", uz: "he/she → fe’l + -s: My father works in a bank." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-about-me-e12", kind: "fix", instr: FIX,
+          sentence: "I can speaks three languages.", at: 2, answer: ["speak"],
+          hint: { en: "What form comes after can?", ru: "Какая форма после can?", uz: "can dan keyin qaysi shakl keladi?" },
+          why: { en: "After can: the base verb, no -s: I can speak.", ru: "После can — начальная форма без -s: I can speak.", uz: "can dan keyin -s siz asosiy shakl: I can speak." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-about-me-e13", kind: "mc", instr: CHOOSE,
+          prompt: "I can't swim, ___ I want to learn.",
+          options: ["but", "because", "or"], answer: 0,
+          wrong: { 1: { en: "because gives a reason. Here the two ideas are different.", ru: "because вводит причину. А здесь две противоположные мысли.", uz: "because sababni bildiradi. Bu yerda ikki fikr qarama-qarshi." } },
+          hint: { en: "Two different ideas: can't … want.", ru: "Две разные мысли: can't … want.", uz: "Ikki xil fikr: can't … want." },
+          why: { en: "but joins two different ideas.", ru: "but соединяет противоположные мысли.", uz: "but qarama-qarshi fikrlarni bog‘laydi." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-about-me-e14", kind: "multi", instr: CHOOSE_ALL,
+          prompt: "Which sentences are correct for your talk?",
+          options: ["I'm from Bukhara.", "I have 16 years.", "I like playing chess.", "Last weekend I visit my aunt.", "My sister is a nurse."], answer: [0, 2, 4],
+          hint: { en: "Check: age, like + -ing, past -ed, a/an.", ru: "Проверьте: возраст, like + -ing, прошедшее -ed, a/an.", uz: "Tekshiring: yosh, like + -ing, o‘tgan zamon -ed, a/an." },
+          why: { en: "Wrong: I have 16 years (→ I'm 16) and Last weekend I visit (→ visited).", ru: "Ошибки: I have 16 years (→ I'm 16) и Last weekend I visit (→ visited).", uz: "Xatolar: I have 16 years (→ I'm 16) va Last weekend I visit (→ visited)." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-about-me-e15", kind: "order", instr: ORDER,
+          words: ["I", "don't", "like", "getting", "up", "early."], extra: ["get"],
+          tr: { ru: "Я не люблю рано вставать.", uz: "Men erta turishni yoqtirmayman." },
+          hint: { en: "don't like + verb-ing. One word is extra.", ru: "don't like + глагол с -ing. Одно слово лишнее.", uz: "don't like + fe’l-ing. Bitta so‘z ortiqcha." },
+          why: { en: "I don't like getting up early. After like → getting, not get.", ru: "I don't like getting up early. После like → getting, а не get.", uz: "I don't like getting up early. like dan keyin → getting, get emas." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-about-me-e16", kind: "order", instr: ORDER_Q,
+          words: ["What", "languages", "can", "you", "speak?"],
+          tr: { ru: "На каких языках ты говоришь?", uz: "Qaysi tillarda gapira olasan?" },
+          hint: { en: "What + noun + can + you + verb?", ru: "What + существительное + can + you + глагол?", uz: "What + ot + can + you + fe’l?" },
+          why: { en: "What languages can you speak? — can comes before you in a question.", ru: "What languages can you speak? — в вопросе can стоит перед you.", uz: "What languages can you speak? — so‘roq gapda can you dan oldin keladi." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-about-me-e17", kind: "dict", instr: DICT,
+          say: "I've got one brother and one sister.",
+          answer: ["I've got one brother and one sister.", "I have got one brother and one sister."],
+          hint: { en: "I've got = I have got.", ru: "I've got = I have got.", uz: "I've got = I have got." },
+          why: { en: "I've got one brother and one sister.", ru: "I've got one brother and one sister. — У меня один брат и одна сестра.", uz: "I've got one brother and one sister. — Mening bitta akam va bitta opam bor." },
+        },
+      },
+      {
+        t: "speak", mode: "shadow",
+        prompt: {
+          en: "Listen and repeat Dilnoza's sentences. Then say each one again with your own information.",
+          ru: "Послушайте и повторите фразы Дильнозы. Потом скажите каждую ещё раз о себе.",
+          uz: "Dilnozaning gaplarini tinglang va takrorlang. Keyin har birini o‘zingiz haqingizda yana ayting.",
+        },
+        lines: [
+          { voice: "f", text: "Hello! Let me introduce myself. My name is Dilnoza.", tr: { ru: "Привет! Позвольте представиться. Меня зовут Дильноза.", uz: "Salom! O‘zimni tanishtirsam. Ismim Dilnoza." } },
+          { voice: "f", text: "I'm sixteen years old and I live in Tashkent.", tr: { ru: "Мне шестнадцать лет, я живу в Ташкенте.", uz: "Men o‘n olti yoshdaman va Toshkentda yashayman." } },
+          { voice: "f", text: "In my free time I like drawing and playing volleyball.", tr: { ru: "В свободное время я люблю рисовать и играть в волейбол.", uz: "Bo‘sh vaqtimda rasm chizish va voleybol o‘ynashni yaxshi ko‘raman." } },
+          { voice: "f", text: "I can't swim, but I want to learn.", tr: { ru: "Я не умею плавать, но хочу научиться.", uz: "Suzishni bilmayman, lekin o‘rganmoqchiman." } },
+          { voice: "f", text: "Last weekend I visited my grandparents. It was great!", tr: { ru: "В прошлые выходные я навестила бабушку и дедушку. Было здорово!", uz: "O‘tgan dam olish kunlari buvim va bobomnikiga bordim. Juda zo‘r bo‘ldi!" } },
+        ],
+      },
+      {
+        t: "speak", mode: "role",
+        prompt: {
+          en: "An interview for an English club. You are the Student: read the Student lines aloud, then answer again with true information about you.",
+          ru: "Собеседование в английский клуб. Вы — Student: читайте вслух его реплики, а потом ответьте ещё раз правдиво о себе.",
+          uz: "Ingliz tili klubiga suhbat. Siz — Student: uning gaplarini ovoz chiqarib o‘qing, keyin o‘zingiz haqingizda haqiqiy javob bering.",
+        },
+        lines: [
+          { who: "Teacher", voice: "m", text: "Hello! What's your name, and how old are you?", tr: { ru: "Здравствуй! Как тебя зовут и сколько тебе лет?", uz: "Salom! Isming nima va necha yoshdasan?" } },
+          { who: "Student", voice: "f", text: "My name is Madina. I'm fifteen years old.", tr: { ru: "Меня зовут Мадина. Мне пятнадцать лет.", uz: "Ismim Madina. O‘n besh yoshdaman." } },
+          { who: "Teacher", voice: "m", text: "Tell me about your family.", tr: { ru: "Расскажи о своей семье.", uz: "Oilang haqida gapirib ber." } },
+          { who: "Student", voice: "f", text: "I've got a little brother. My mother is a teacher and my father is a driver.", tr: { ru: "У меня есть младший брат. Мама — учитель, папа — водитель.", uz: "Mening ukam bor. Onam o‘qituvchi, otam haydovchi." } },
+          { who: "Teacher", voice: "m", text: "What do you like doing in your free time?", tr: { ru: "Что ты любишь делать в свободное время?", uz: "Bo‘sh vaqtingda nima qilishni yoqtirasan?" } },
+          { who: "Student", voice: "f", text: "I like reading and dancing. I can dance very well!", tr: { ru: "Я люблю читать и танцевать. Я очень хорошо танцую!", uz: "Kitob o‘qish va raqsga tushishni yaxshi ko‘raman. Juda yaxshi raqs tushaman!" } },
+          { who: "Teacher", voice: "m", text: "What did you do last weekend?", tr: { ru: "Что ты делала в прошлые выходные?", uz: "O‘tgan dam olish kunlari nima qilding?" } },
+          { who: "Student", voice: "f", text: "I stayed at home and cooked dinner with my mum.", tr: { ru: "Я была дома и готовила ужин с мамой.", uz: "Uyda qoldim va onam bilan kechki ovqat pishirdim." } },
+        ],
+      },
+      {
+        t: "write", min: 45,
+        prompt: {
+          en: "Write your talk “All about me” (45–60 words). Use the eight parts: name and age, family, home, your day, hobbies, can / can't, last weekend, and a polite ending. Then read it aloud and time yourself.",
+          ru: "Напишите свой рассказ «Всё обо мне» (45–60 слов). Используйте восемь частей: имя и возраст, семья, дом, ваш день, увлечения, can / can't, прошлые выходные и вежливое окончание. Потом прочитайте вслух и засеките время.",
+          uz: "«Men haqimda hammasi» nutqingizni yozing (45–60 so‘z). Sakkiz qismdan foydalaning: ism va yosh, oila, uy, kuningiz, qiziqishlar, can / can't, o‘tgan dam olish va xushmuomala yakun. Keyin ovoz chiqarib o‘qing va vaqtni o‘lchang.",
+        },
+        tips: [
+          { en: "One or two sentences for each part.", ru: "По одному-два предложения на каждую часть.", uz: "Har bir qismga bir-ikki gap." },
+          { en: "Use and, but and because to join ideas.", ru: "Соединяйте мысли с помощью and, but и because.", uz: "Fikrlarni and, but va because bilan bog‘lang." },
+          { en: "Check: I'm (age), like + -ing, can + verb, last weekend + -ed.", ru: "Проверьте: I'm (возраст), like + -ing, can + глагол, last weekend + -ed.", uz: "Tekshiring: I'm (yosh), like + -ing, can + fe’l, last weekend + -ed." },
+        ],
+        model: "Hello! Let me introduce myself. My name is Aziz and I'm seventeen. I'm from Samarkand. I've got two sisters, and we live in a big house with a garden. On weekdays I get up at seven and go to college. In my free time I like playing football because it's fun. I can cook, but I can't sing. Last weekend I visited my uncle and we watched a match together. That's all about me. Thank you!",
+        modelTr: {
+          ru: "Привет! Позвольте представиться. Меня зовут Азиз, мне семнадцать лет. Я из Самарканда. У меня две сестры, и мы живём в большом доме с садом. По будням я встаю в семь и иду в колледж. В свободное время я люблю играть в футбол, потому что это весело. Я умею готовить, но не умею петь. В прошлые выходные я навестил дядю, и мы вместе посмотрели матч. Вот и всё обо мне. Спасибо!",
+          uz: "Salom! O‘zimni tanishtirsam. Ismim Aziz, o‘n yetti yoshdaman. Men Samarqanddanman. Mening ikkita singlim bor, biz bog‘i bor katta uyda yashaymiz. Ish kunlari yettida turaman va kollejga boraman. Bo‘sh vaqtimda futbol o‘ynashni yaxshi ko‘raman, chunki bu qiziqarli. Ovqat pishira olaman, lekin qo‘shiq ayta olmayman. O‘tgan dam olish kunlari amakimnikiga bordim va birga o‘yin tomosha qildik. Men haqimda shu. Rahmat!",
+        },
+      },
+    ],
+    quiz: [
+      {
+        id: "a1-about-me-q1", kind: "mc", instr: CHOOSE_SENT,
+        prompt: "Which sentence is correct?",
+        options: ["I have fourteen years.", "I'm fourteen years old.", "I'm have fourteen."], answer: 1,
+        hint: { en: "Age uses be.", ru: "Возраст — с be.", uz: "Yosh be bilan." },
+        why: { en: "I'm fourteen years old.", ru: "I'm fourteen years old. — Мне четырнадцать лет.", uz: "I'm fourteen years old. — Men o‘n to‘rt yoshdaman." },
+      },
+      {
+        id: "a1-about-me-q2", kind: "fill", instr: FILL_VERB,
+        prompt: "My sister likes ___ (dance).",
+        answer: ["dancing"],
+        tr: { ru: "Моя сестра любит танцевать.", uz: "Singlim raqsga tushishni yaxshi ko‘radi." },
+        hint: { en: "like + -ing; dance loses its e.", ru: "like + -ing; у dance выпадает e.", uz: "like + -ing; dance da e tushib qoladi." },
+        why: { en: "dance → dancing (drop the e, add -ing).", ru: "dance → dancing (убираем e, добавляем -ing).", uz: "dance → dancing (e tushadi, -ing qo‘shiladi)." },
+      },
+      {
+        id: "a1-about-me-q3", kind: "fill", instr: FILL_VERB,
+        prompt: "Last Saturday we ___ (play) tennis in the park.",
+        answer: ["played"],
+        tr: { ru: "В прошлую субботу мы играли в теннис в парке.", uz: "O‘tgan shanba bog‘da tennis o‘ynadik." },
+        hint: { en: "Past: + -ed.", ru: "Прошлое: + -ed.", uz: "O‘tgan zamon: + -ed." },
+        why: { en: "play → played.", ru: "play → played.", uz: "play → played." },
+      },
+      {
+        id: "a1-about-me-q4", kind: "mc", instr: CHOOSE,
+        prompt: "Which phrase is good for the END of your talk?",
+        options: ["Let me introduce myself.", "That's all about me. Thank you for listening!", "In my free time I…"], answer: 1,
+        hint: { en: "Say thank you at the end.", ru: "В конце говорят спасибо.", uz: "Oxirida rahmat aytiladi." },
+        why: { en: "That's all about me. Thank you for listening! — a polite ending.", ru: "That's all about me. Thank you for listening! — вежливое окончание.", uz: "That's all about me. Thank you for listening! — xushmuomala yakun." },
+      },
+      {
+        id: "a1-about-me-q5", kind: "listen", instr: LISTEN,
+        say: "I can play the piano, but I can't sing.",
+        prompt: "What can't the speaker do?",
+        options: ["play the piano", "sing", "dance"], answer: 1,
+        hint: { en: "can't — the t is often quiet; listen for but.", ru: "В can't звук t слабый; слушайте после but.", uz: "can't da t sust eshitiladi; but dan keyin tinglang." },
+        why: { en: "I can play the piano, but I can't sing.", ru: "Играть на пианино умеет, а петь — нет.", uz: "Pianino chala oladi, lekin qo‘shiq ayta olmaydi." },
+      },
+    ],
+  },
+  {
+    id: "a1-review", level: "a1", unit: "a1-u16", title: "A1 review",
+    mins: 15, skills: ["grammar", "reading", "writing"],
+    goal: {
+      en: "You will review the key grammar of the whole A1 level and check that you are ready for A2.",
+      ru: "Вы повторите ключевую грамматику всего уровня A1 и проверите, готовы ли вы к A2.",
+      uz: "Siz butun A1 darajasining asosiy grammatikasini takrorlaysiz va A2 ga tayyorligingizni tekshirasiz.",
+    },
+    blocks: [
+      {
+        t: "explain",
+        head: { en: "People and things: be, have got, pronouns, nouns", ru: "Люди и вещи: be, have got, местоимения, существительные", uz: "Odamlar va narsalar: be, have got, olmoshlar, otlar" },
+        body: {
+          en: "This is the base of A1. Be tells who or what someone is. Have got tells what you own or your family. Possessives (my, his, her…) come before a noun, object pronouns (me, him, her…) come after a verb. Singular countable nouns need a or an; some plurals are irregular.",
+          ru: "Это основа A1. Be говорит, кто или что это. Have got — что у вас есть, какая семья. Притяжательные (my, his, her…) стоят перед существительным, объектные местоимения (me, him, her…) — после глагола. Исчисляемому существительному в единственном числе нужен a или an; некоторые формы множественного числа неправильные.",
+          uz: "Bu A1 ning asosi. Be kim yoki nima ekanini bildiradi. Have got — sizda nima borligini, oilangizni bildiradi. Egalik olmoshlari (my, his, her…) otdan oldin, obyekt olmoshlari (me, him, her…) fe’ldan keyin keladi. Birlikdagi sanaladigan otga a yoki an kerak; ba’zi ko‘plik shakllari noto‘g‘ri yasaladi.",
+        },
+        rules: [
+          { en: "be: I am · he/she/it is · we/you/they are · I'm not · Is she…? · was/were for the past.", ru: "be: I am · he/she/it is · we/you/they are · I'm not · Is she…? · в прошлом was/were.", uz: "be: I am · he/she/it is · we/you/they are · I'm not · Is she…? · o‘tgan zamonda was/were." },
+          { en: "have got: I/you/we/they have got · he/she/it has got · Have you got…? — Yes, I have.", ru: "have got: I/you/we/they have got · he/she/it has got · Have you got…? — Yes, I have.", uz: "have got: I/you/we/they have got · he/she/it has got · Have you got…? — Yes, I have." },
+          { en: "my/your/his/her/our/their + noun · me/you/him/her/us/them after a verb: I like her.", ru: "my/your/his/her/our/their + существительное · me/you/him/her/us/them после глагола: I like her.", uz: "my/your/his/her/our/their + ot · me/you/him/her/us/them fe’ldan keyin: I like her." },
+          { en: "a + consonant sound (a book), an + vowel sound (an apple) · the = a known thing · child → children, man → men, tooth → teeth, person → people.", ru: "a — перед согласным звуком (a book), an — перед гласным (an apple) · the — известный предмет · child → children, man → men, tooth → teeth, person → people.", uz: "a — undosh tovushdan oldin (a book), an — unli tovushdan oldin (an apple) · the — ma’lum narsa · child → children, man → men, tooth → teeth, person → people." },
+          { en: "There is + singular / uncountable · There are + plural · How many + plural · How much + uncountable · some (+) / any (− and ?).", ru: "There is + ед. число / неисчисляемое · There are + мн. число · How many + мн. число · How much + неисчисляемое · some (+) / any (− и ?).", uz: "There is + birlik / sanalmaydigan · There are + ko‘plik · How many + ko‘plik · How much + sanalmaydigan · some (+) / any (− va ?)." },
+        ],
+        pattern: "I am · she is · they are · she has got · There is / are · How much / many",
+      },
+      {
+        t: "explain",
+        head: { en: "Actions: Present Simple, Present Continuous, can, like + -ing", ru: "Действия: Present Simple, Present Continuous, can, like + -ing", uz: "Harakatlar: Present Simple, Present Continuous, can, like + -ing" },
+        body: {
+          en: "Use the Present Simple for habits and facts (every day, usually), and the Present Continuous for now (now, Look!, at the moment). Can and imperatives are followed by the base verb with no to. After like, love and hate use verb + -ing. Adverbs of frequency go before the main verb but after be.",
+          ru: "Present Simple — для привычек и фактов (every day, usually), Present Continuous — для того, что происходит сейчас (now, Look!, at the moment). После can и в повелительном наклонении — начальная форма глагола без to. После like, love, hate — глагол с -ing. Наречия частотности стоят перед основным глаголом, но после be.",
+          uz: "Present Simple — odatlar va faktlar uchun (every day, usually), Present Continuous — hozir bo‘layotgan ish uchun (now, Look!, at the moment). can dan keyin va buyruq gapda to siz asosiy fe’l keladi. like, love, hate dan keyin fe’l -ing bilan keladi. Takrorlanish ravishlari asosiy fe’ldan oldin, lekin be dan keyin keladi.",
+        },
+        rules: [
+          { en: "Present Simple: I work · she works · she doesn't work · Does she work?", ru: "Present Simple: I work · she works · she doesn't work · Does she work?", uz: "Present Simple: I work · she works · she doesn't work · Does she work?" },
+          { en: "Present Continuous: I am working · she is working · they aren't working · Is he working?", ru: "Present Continuous: I am working · she is working · they aren't working · Is he working?", uz: "Present Continuous: I am working · she is working · they aren't working · Is he working?" },
+          { en: "can + base verb: She can swim. Can you drive? · Imperative: Open the door. Don't run.", ru: "can + начальная форма: She can swim. Can you drive? · Повелительное: Open the door. Don't run.", uz: "can + asosiy fe’l: She can swim. Can you drive? · Buyruq: Open the door. Don't run." },
+          { en: "like + -ing: I like cooking. · He usually walks. · She is always late.", ru: "like + -ing: I like cooking. · He usually walks. · She is always late.", uz: "like + -ing: I like cooking. · He usually walks. · She is always late." },
+        ],
+        pattern: "habit → Present Simple · now → am/is/are + -ing · can / imperative + base verb",
+      },
+      {
+        t: "explain",
+        head: { en: "Time, place, past and wishes", ru: "Время, место, прошлое и желания", uz: "Vaqt, joy, o‘tgan zamon va istaklar" },
+        body: {
+          en: "Prepositions of time: at for clock times, on for days and dates, in for months, years and parts of the day. Prepositions of place: in, on, under, next to, between. For the past, use was/were and regular verbs + -ed. To talk about wishes use want to + verb or would like (I'd like) + noun or to + verb. English word order is fixed: subject + verb + object + place + time.",
+          ru: "Предлоги времени: at — с часами, on — с днями и датами, in — с месяцами, годами и частями дня. Предлоги места: in, on, under, next to, between. Для прошлого — was/were и правильные глаголы + -ed. Желания: want to + глагол или would like (I'd like) + существительное или to + глагол. Порядок слов в английском строгий: подлежащее + глагол + дополнение + место + время.",
+          uz: "Vaqt predloglari: at — soat bilan, on — kun va sanalar bilan, in — oylar, yillar va kun qismlari bilan. Joy predloglari: in, on, under, next to, between. O‘tgan zamon uchun was/were va to‘g‘ri fe’llar + -ed. Istaklar: want to + fe’l yoki would like (I'd like) + ot yoki to + fe’l. Ingliz tilida so‘z tartibi qat’iy: ega + fe’l + to‘ldiruvchi + joy + vaqt.",
+        },
+        rules: [
+          { en: "at 7 o'clock · on Monday · on 5 May · in May · in 2024 · in the morning · at night.", ru: "at 7 o'clock · on Monday · on 5 May · in May · in 2024 · in the morning · at night.", uz: "at 7 o'clock · on Monday · on 5 May · in May · in 2024 · in the morning · at night." },
+          { en: "Past: I was · we were · I wasn't · Were you…? · visit → visited, stay → stayed, study → studied.", ru: "Прошлое: I was · we were · I wasn't · Were you…? · visit → visited, stay → stayed, study → studied.", uz: "O‘tgan zamon: I was · we were · I wasn't · Were you…? · visit → visited, stay → stayed, study → studied." },
+          { en: "I want to be a doctor. · I'd like a coffee. · I'd like to visit London.", ru: "I want to be a doctor. · I'd like a coffee. · I'd like to visit London.", uz: "I want to be a doctor. · I'd like a coffee. · I'd like to visit London." },
+          { en: "Join ideas: and (more), but (different), or (choice), because (reason).", ru: "Соединяйте: and (и), but (но), or (или), because (потому что).", uz: "Bog‘lang: and (va), but (lekin), or (yoki), because (chunki)." },
+          { en: "Adjectives go before nouns and have no plural: a big house, two big houses.", ru: "Прилагательные стоят перед существительным и не имеют множественного числа: a big house, two big houses.", uz: "Sifatlar otdan oldin keladi va ko‘plik shakli yo‘q: a big house, two big houses." },
+        ],
+        pattern: "subject + verb + object + place + time · at / on / in",
+      },
+      {
+        t: "examples",
+        items: [
+          { en: "My parents are doctors and my sister is a student.", tr: { ru: "Мои родители — врачи, а сестра — студентка.", uz: "Ota-onam shifokor, opam esa talaba." }, hl: "are" },
+          { en: "Aziz has got two brothers, but he hasn't got a sister.", tr: { ru: "У Азиза два брата, но нет сестры.", uz: "Azizning ikkita akasi bor, lekin opasi yo‘q." }, hl: "has got" },
+          { en: "This is Olga. Do you know her?", tr: { ru: "Это Ольга. Ты её знаешь?", uz: "Bu Olga. Uni taniysanmi?" }, hl: "her" },
+          { en: "There are three children and two men in the room.", tr: { ru: "В комнате трое детей и двое мужчин.", uz: "Xonada uchta bola va ikkita erkak bor." }, hl: "children" },
+          { en: "How much sugar do you want? — Just a little.", tr: { ru: "Сколько тебе сахара? — Совсем немного.", uz: "Qancha shakar xohlaysan? — Ozgina." }, hl: "How much", note: { en: "sugar is uncountable → How much.", ru: "sugar неисчисляемое → How much.", uz: "sugar sanalmaydi → How much." } },
+          { en: "She usually walks to work, but today she is taking a taxi.", tr: { ru: "Обычно она ходит на работу пешком, но сегодня едет на такси.", uz: "U odatda ishga piyoda boradi, lekin bugun taksida ketyapti." }, hl: "is taking", note: { en: "usually → Present Simple; today / now → Present Continuous.", ru: "usually → Present Simple; today / now → Present Continuous.", uz: "usually → Present Simple; today / now → Present Continuous." } },
+          { en: "I can swim, but I can't ski.", tr: { ru: "Я умею плавать, но не умею кататься на лыжах.", uz: "Men suza olaman, lekin chang‘ida ucha olmayman." }, hl: "can't" },
+          { en: "My birthday is in May. The party is on Saturday at six.", tr: { ru: "Мой день рождения в мае. Праздник в субботу в шесть.", uz: "Tug‘ilgan kunim mayda. Bazm shanba kuni soat oltida." }, hl: "on Saturday at six" },
+          { en: "Yesterday we were at home and we watched a film.", tr: { ru: "Вчера мы были дома и смотрели фильм.", uz: "Kecha biz uyda edik va film ko‘rdik." }, hl: "were" },
+          { en: "I'd like to visit London because I want to practise my English.", tr: { ru: "Я бы хотел побывать в Лондоне, потому что хочу практиковать английский.", uz: "Londonga borishni xohlardim, chunki ingliz tilimni mashq qilmoqchiman." }, hl: "I'd like to visit" },
+        ],
+      },
+      {
+        t: "dialog",
+        lines: [
+          { who: "Tom", voice: "m", text: "Hi, Madina! Where were you last week?", tr: { ru: "Привет, Мадина! Где ты была на прошлой неделе?", uz: "Salom, Madina! O‘tgan hafta qayerda eding?" } },
+          { who: "Madina", voice: "f", text: "Hi, Tom! I was in Samarkand with my sister. We stayed in a small hotel near the Registan.", tr: { ru: "Привет, Том! Я была в Самарканде с сестрой. Мы жили в маленькой гостинице рядом с Регистаном.", uz: "Salom, Tom! Opam bilan Samarqandda edim. Registon yaqinidagi kichkina mehmonxonada turdik." } },
+          { who: "Tom", voice: "m", text: "Really? Did you like it?", tr: { ru: "Правда? Тебе понравилось?", uz: "Rostdanmi? Senga yoqdimi?" } },
+          { who: "Madina", voice: "f", text: "I loved it! There are so many beautiful buildings, and the food is great.", tr: { ru: "Очень понравилось! Там так много красивых зданий, и еда отличная.", uz: "Juda yoqdi! U yerda go‘zal binolar juda ko‘p, ovqati ham zo‘r." } },
+          { who: "Tom", voice: "m", text: "What are you doing now?", tr: { ru: "А что ты сейчас делаешь?", uz: "Hozir nima qilyapsan?" } },
+          { who: "Madina", voice: "f", text: "I'm waiting for Olga. We want to watch a film tonight. Would you like to come?", tr: { ru: "Жду Ольгу. Мы хотим сегодня вечером посмотреть фильм. Хочешь с нами?", uz: "Olgani kutyapman. Bugun kechqurun film ko‘rmoqchimiz. Biz bilan borasanmi?" } },
+          { who: "Tom", voice: "m", text: "Yes, please! But I can't stay late, because I usually get up at six.", tr: { ru: "Да, с удовольствием! Но я не могу допоздна, потому что обычно встаю в шесть.", uz: "Ha, albatta! Lekin kech qololmayman, chunki odatda oltida turaman." } },
+          { who: "Madina", voice: "f", text: "No problem. The film starts at seven and finishes at nine.", tr: { ru: "Без проблем. Фильм начинается в семь и заканчивается в девять.", uz: "Muammo yo‘q. Film yettida boshlanib, to‘qqizda tugaydi." } },
+        ],
+      },
+      {
+        t: "mistakes",
+        items: [
+          {
+            wrong: "I am agree with you.", right: "I agree with you.",
+            why: { en: "agree is a verb — no am. Russian «я согласен» and Uzbek «roziman» make people add am.", ru: "agree — глагол, am не нужно. Русское «я согласен» подталкивает добавить am.", uz: "agree — fe’l, am kerak emas. O‘zbekcha «roziman» am qo‘shishga undaydi." },
+          },
+          {
+            wrong: "She have got a cat.", right: "She has got a cat.",
+            why: { en: "he/she/it → has got.", ru: "he/she/it → has got.", uz: "he/she/it → has got." },
+          },
+          {
+            wrong: "There is many people in the park.", right: "There are many people in the park.",
+            why: { en: "people is plural → There are.", ru: "people — множественное число → There are.", uz: "people — ko‘plik → There are." },
+          },
+          {
+            wrong: "Yesterday I am at home.", right: "Yesterday I was at home.",
+            why: { en: "Yesterday = past → was / were.", ru: "Yesterday — прошлое → was / were.", uz: "Yesterday — o‘tgan zamon → was / were." },
+          },
+          {
+            wrong: "He is teacher.", right: "He is a teacher.",
+            why: { en: "A singular job needs a / an. Russian and Uzbek have no articles, so this is very common.", ru: "Перед профессией в ед. числе нужен a / an. В русском артиклей нет, поэтому ошибка очень частая.", uz: "Birlikdagi kasbdan oldin a / an kerak. O‘zbek tilida artikl yo‘q, shuning uchun bu xato juda ko‘p uchraydi." },
+          },
+          {
+            wrong: "I like very much football.", right: "I like football very much.",
+            why: { en: "Word order: verb + object, then very much at the end.", ru: "Порядок слов: глагол + дополнение, а very much — в конце.", uz: "So‘z tartibi: fe’l + to‘ldiruvchi, very much esa oxirida." },
+          },
+        ],
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-review-e1", kind: "mc", instr: CHOOSE,
+          prompt: "My parents ___ teachers.",
+          options: ["am", "is", "are"], answer: 2,
+          hint: { en: "My parents = they.", ru: "My parents = they.", uz: "My parents = they." },
+          why: { en: "they → are.", ru: "they → are.", uz: "they → are." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-review-e2", kind: "match", instr: { en: "Match the singular and the plural.", ru: "Соедините единственное и множественное число.", uz: "Birlik va ko‘plikni moslang." },
+          pairs: [
+            { en: "child", m: { en: "children", ru: "children (дети)", uz: "children (bolalar)" } },
+            { en: "man", m: { en: "men", ru: "men (мужчины)", uz: "men (erkaklar)" } },
+            { en: "tooth", m: { en: "teeth", ru: "teeth (зубы)", uz: "teeth (tishlar)" } },
+            { en: "person", m: { en: "people", ru: "people (люди)", uz: "people (odamlar)" } },
+            { en: "woman", m: { en: "women", ru: "women (женщины)", uz: "women (ayollar)" } },
+          ],
+          hint: { en: "These plurals have no -s.", ru: "У этих слов множественное число без -s.", uz: "Bu so‘zlarning ko‘pligi -s siz." },
+          why: { en: "Irregular plurals: children, men, teeth, people, women.", ru: "Неправильные формы: children, men, teeth, people, women.", uz: "Noto‘g‘ri ko‘plik: children, men, teeth, people, women." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-review-e3", kind: "mc", instr: CHOOSE,
+          prompt: "Sara ___ got a new phone.",
+          options: ["have", "has", "is"], answer: 1,
+          hint: { en: "Sara = she.", ru: "Sara = she.", uz: "Sara = she." },
+          why: { en: "she → has got.", ru: "she → has got.", uz: "she → has got." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-review-e4", kind: "fill", instr: ONE_WORD,
+          prompt: "This is my friend Anna. I see ___ every day at school.",
+          answer: ["her"],
+          tr: { ru: "Это моя подруга Анна. Я вижу её каждый день в школе.", uz: "Bu dugonam Anna. Men uni har kuni maktabda ko‘raman." },
+          hint: { en: "Anna after a verb: she → ?", ru: "Анна после глагола: she → ?", uz: "Anna fe’ldan keyin: she → ?" },
+          why: { en: "After a verb use the object pronoun: she → her.", ru: "После глагола — объектное местоимение: she → her.", uz: "Fe’ldan keyin obyekt olmoshi: she → her." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-review-e5", kind: "fill", instr: ONE_WORD,
+          prompt: "Can I have ___ apple, please?",
+          answer: ["an"],
+          tr: { ru: "Можно мне яблоко, пожалуйста?", uz: "Menga bitta olma bersangiz?" },
+          hint: { en: "apple starts with a vowel sound.", ru: "apple начинается с гласного звука.", uz: "apple unli tovush bilan boshlanadi." },
+          why: { en: "an + vowel sound: an apple.", ru: "an + гласный звук: an apple.", uz: "an + unli tovush: an apple." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-review-e6", kind: "mc", instr: CHOOSE,
+          prompt: "There ___ some eggs in the fridge.",
+          options: ["is", "are", "be"], answer: 1,
+          hint: { en: "eggs — singular or plural?", ru: "eggs — единственное или множественное?", uz: "eggs — birlikmi yoki ko‘plik?" },
+          why: { en: "eggs is plural → There are.", ru: "eggs — мн. число → There are.", uz: "eggs — ko‘plik → There are." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-review-e7", kind: "mc", instr: CHOOSE,
+          prompt: "How ___ water do you drink every day?",
+          options: ["many", "much", "some"], answer: 1,
+          wrong: { 0: { en: "many is for plural nouns you can count.", ru: "many — для исчисляемых во мн. числе.", uz: "many — sanaladigan ko‘plikdagi otlar uchun." } },
+          hint: { en: "Can you count water?", ru: "Можно ли посчитать воду?", uz: "Suvni sanash mumkinmi?" },
+          why: { en: "water is uncountable → How much.", ru: "water неисчисляемое → How much.", uz: "water sanalmaydi → How much." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-review-e8", kind: "fill", instr: ONE_WORD,
+          prompt: "Sorry, we haven't got ___ milk. Would you like some juice?",
+          answer: ["any"],
+          tr: { ru: "Извини, у нас нет молока. Хочешь сока?", uz: "Kechirasiz, sutimiz yo‘q. Sharbat ichasizmi?" },
+          hint: { en: "Negative sentence: some or any?", ru: "Отрицание: some или any?", uz: "Inkor gap: some yoki any?" },
+          why: { en: "any in negatives and questions; some in positive sentences and offers.", ru: "any — в отрицаниях и вопросах; some — в утверждениях и предложениях.", uz: "any — inkor va so‘roq gaplarda; some — bo‘lishli gaplarda va taklifda." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-review-e9", kind: "mc", instr: CHOOSE,
+          prompt: "My birthday is ___ July.",
+          options: ["in", "on", "at"], answer: 0,
+          wrong: { 1: { en: "on is for days and dates: on Monday, on 5 July.", ru: "on — для дней и дат: on Monday, on 5 July.", uz: "on — kun va sanalar uchun: on Monday, on 5 July." } },
+          hint: { en: "A month.", ru: "Месяц.", uz: "Oy." },
+          why: { en: "Months take in: in July.", ru: "С месяцами — in: in July.", uz: "Oylar bilan in: in July." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-review-e10", kind: "order", instr: ORDER,
+          words: ["He", "never", "eats", "meat."], extra: ["doesn't"],
+          tr: { ru: "Он никогда не ест мясо.", uz: "U hech qachon go‘sht yemaydi." },
+          hint: { en: "never before the verb; one negative only. One word is extra.", ru: "never перед глаголом; одно отрицание. Одно слово лишнее.", uz: "never fe’ldan oldin; faqat bitta inkor. Bitta so‘z ortiqcha." },
+          why: { en: "He never eats meat. never is already negative, so doesn't is not needed.", ru: "He never eats meat. never уже отрицание, doesn't не нужен.", uz: "He never eats meat. never o‘zi inkor, doesn't kerak emas." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-review-e11", kind: "fill", instr: FILL_VERB,
+          prompt: "My brother likes ___ (cook) for the family.",
+          answer: ["cooking"],
+          tr: { ru: "Мой брат любит готовить для семьи.", uz: "Akam oila uchun ovqat pishirishni yaxshi ko‘radi." },
+          hint: { en: "like + -ing.", ru: "like + -ing.", uz: "like + -ing." },
+          why: { en: "likes cooking — after like use verb + -ing.", ru: "likes cooking — после like глагол с -ing.", uz: "likes cooking — like dan keyin fe’l -ing bilan." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-review-e12", kind: "mc", instr: CHOOSE,
+          prompt: "Look! The children ___ in the garden.",
+          options: ["play", "plays", "are playing"], answer: 2,
+          wrong: { 0: { en: "Look! shows it is happening now → Present Continuous.", ru: "Look! — действие происходит сейчас → Present Continuous.", uz: "Look! — ish hozir bo‘lyapti → Present Continuous." } },
+          hint: { en: "Look! = now.", ru: "Look! = сейчас.", uz: "Look! = hozir." },
+          why: { en: "Now → am/is/are + -ing: The children are playing.", ru: "Сейчас → am/is/are + -ing: The children are playing.", uz: "Hozir → am/is/are + -ing: The children are playing." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-review-e13", kind: "fix", instr: FIX,
+          sentence: "At the moment I am read a book.", at: 5, answer: ["reading"],
+          hint: { en: "am + verb-?", ru: "am + глагол с …?", uz: "am + fe’l-?" },
+          why: { en: "Present Continuous: am reading.", ru: "Present Continuous: am reading.", uz: "Present Continuous: am reading." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-review-e14", kind: "mc", instr: CHOOSE,
+          prompt: "___ the window, please. It's cold.",
+          options: ["Close", "Closes", "Closing"], answer: 0,
+          hint: { en: "An instruction: the base verb.", ru: "Указание: начальная форма глагола.", uz: "Ko‘rsatma: asosiy fe’l." },
+          why: { en: "Imperative = base verb: Close the window, please.", ru: "Повелительное наклонение = начальная форма: Close the window, please.", uz: "Buyruq = asosiy fe’l: Close the window, please." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-review-e15", kind: "fill", instr: ONE_WORD,
+          prompt: "Yesterday my friends and I ___ at the cinema.",
+          answer: ["were"],
+          tr: { ru: "Вчера мы с друзьями были в кино.", uz: "Kecha do‘stlarim va men kinoteatrda edik." },
+          hint: { en: "my friends and I = we; yesterday = past.", ru: "my friends and I = we; yesterday — прошлое.", uz: "my friends and I = we; yesterday — o‘tgan zamon." },
+          why: { en: "we → were.", ru: "we → were.", uz: "we → were." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-review-e16", kind: "fill", instr: FILL_VERB,
+          prompt: "Last summer we ___ (stay) in a hotel in Bukhara.",
+          answer: ["stayed"],
+          tr: { ru: "Прошлым летом мы жили в гостинице в Бухаре.", uz: "O‘tgan yozda Buxorodagi mehmonxonada turdik." },
+          hint: { en: "Past: + -ed. stay ends in a vowel + y.", ru: "Прошлое: + -ed. stay оканчивается на гласную + y.", uz: "O‘tgan zamon: + -ed. stay unli + y bilan tugaydi." },
+          why: { en: "stay → stayed (vowel + y: just add -ed). Compare study → studied.", ru: "stay → stayed (гласная + y — просто -ed). Сравните study → studied.", uz: "stay → stayed (unli + y — faqat -ed). Solishtiring: study → studied." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-review-e17", kind: "mc", instr: CHOOSE,
+          prompt: "I'm hungry ___ I didn't have breakfast.",
+          options: ["because", "but", "or"], answer: 0,
+          hint: { en: "The second part is the reason.", ru: "Вторая часть — причина.", uz: "Ikkinchi qism — sabab." },
+          why: { en: "because gives a reason.", ru: "because вводит причину.", uz: "because sababni bildiradi." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-review-e18", kind: "multi", instr: CHOOSE_ALL,
+          prompt: "Which sentences are correct?",
+          options: ["I want to be a pilot.", "She don't like fish.", "I'd like a cup of tea, please.", "There is two cats in the garden.", "We have got a big red car."], answer: [0, 2, 4],
+          hint: { en: "Check: she → doesn't; two cats → are.", ru: "Проверьте: she → doesn't; two cats → are.", uz: "Tekshiring: she → doesn't; two cats → are." },
+          why: { en: "Wrong: She don't (→ doesn't) and There is two cats (→ There are).", ru: "Ошибки: She don't (→ doesn't) и There is two cats (→ There are).", uz: "Xatolar: She don't (→ doesn't) va There is two cats (→ There are)." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-review-e19", kind: "order", instr: ORDER_Q,
+          words: ["Why", "are", "you", "learning", "English?"], extra: ["do"],
+          tr: { ru: "Почему ты учишь английский?", uz: "Nega ingliz tilini o‘rganyapsan?" },
+          hint: { en: "Question word + are + you + verb-ing. One word is extra.", ru: "Вопросительное слово + are + you + глагол-ing. Одно слово лишнее.", uz: "So‘roq so‘z + are + you + fe’l-ing. Bitta so‘z ortiqcha." },
+          why: { en: "Present Continuous question: Why are you learning English? — Because I want to travel!", ru: "Вопрос в Present Continuous: Why are you learning English? — Because I want to travel!", uz: "Present Continuous so‘rog‘i: Why are you learning English? — Because I want to travel!" },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-review-e20", kind: "dict", instr: DICT,
+          say: "I would like to visit London next year.",
+          answer: ["I would like to visit London next year.", "I'd like to visit London next year."],
+          hint: { en: "would like + to + verb.", ru: "would like + to + глагол.", uz: "would like + to + fe’l." },
+          why: { en: "I would like (I'd like) to visit London next year.", ru: "I would like to visit London next year. — Я бы хотел побывать в Лондоне в следующем году.", uz: "I would like to visit London next year. — Kelasi yili Londonga borishni xohlardim." },
+        },
+      },
+      {
+        t: "speak", mode: "shadow",
+        prompt: {
+          en: "Listen and repeat. Each sentence has a different piece of A1 grammar. Say which one!",
+          ru: "Послушайте и повторите. В каждом предложении — своя грамматика A1. Назовите её!",
+          uz: "Tinglang va takrorlang. Har bir gapda A1 ning alohida grammatikasi bor. Qaysiligini ayting!",
+        },
+        lines: [
+          { voice: "f", text: "There are two beds and a big window in my room.", tr: { ru: "В моей комнате две кровати и большое окно.", uz: "Xonamda ikkita karavot va katta deraza bor." } },
+          { voice: "m", text: "She usually reads in the evening, but now she is cooking.", tr: { ru: "Обычно вечером она читает, но сейчас готовит.", uz: "U odatda kechqurun kitob o‘qiydi, lekin hozir ovqat pishiryapti." } },
+          { voice: "f2", text: "Yesterday was cold, so we stayed at home.", tr: { ru: "Вчера было холодно, поэтому мы остались дома.", uz: "Kecha sovuq edi, shuning uchun uyda qoldik." } },
+          { voice: "m2", text: "I can't drive, but I'd like to learn.", tr: { ru: "Я не умею водить, но хотел бы научиться.", uz: "Men mashina hayday olmayman, lekin o‘rganishni xohlardim." } },
+          { voice: "f", text: "How many brothers and sisters have you got?", tr: { ru: "Сколько у тебя братьев и сестёр?", uz: "Nechta aka-uka va opa-singling bor?" } },
+        ],
+      },
+      {
+        t: "write", min: 40,
+        prompt: {
+          en: "You are in a hotel in Samarkand. Write a message to a friend (40–60 words): where you are and what is in the hotel (there is / are), what you did yesterday (was / -ed), what you are doing now, and what you want to do tomorrow.",
+          ru: "Вы в гостинице в Самарканде. Напишите сообщение другу (40–60 слов): где вы и что есть в гостинице (there is / are), что вы делали вчера (was / -ed), что делаете сейчас и что хотите сделать завтра.",
+          uz: "Siz Samarqanddagi mehmonxonadasiz. Do‘stingizga xabar yozing (40–60 so‘z): qayerdasiz va mehmonxonada nima bor (there is / are), kecha nima qildingiz (was / -ed), hozir nima qilyapsiz va ertaga nima qilmoqchisiz.",
+        },
+        tips: [
+          { en: "Use four times: Present Simple, Present Continuous, Past Simple, want to.", ru: "Используйте четыре формы: Present Simple, Present Continuous, Past Simple, want to.", uz: "To‘rt shakldan foydalaning: Present Simple, Present Continuous, Past Simple, want to." },
+          { en: "Join ideas with and, but, because.", ru: "Соединяйте мысли с помощью and, but, because.", uz: "Fikrlarni and, but, because bilan bog‘lang." },
+          { en: "Check a/an, -s with he/she/it, and at/on/in.", ru: "Проверьте a/an, -s с he/she/it и at/on/in.", uz: "a/an, he/she/it bilan -s va at/on/in ni tekshiring." },
+        ],
+        model: "Hi Olga! I'm in Samarkand now. My hotel is small but nice. There is a garden and there are two cafés near it. Yesterday was sunny, so I visited the Registan and walked in the old city. Now I'm sitting in my room and I'm drinking green tea. Tomorrow I want to buy some presents. See you soon! Madina",
+        modelTr: {
+          ru: "Привет, Ольга! Я сейчас в Самарканде. Моя гостиница маленькая, но хорошая. Есть сад, а рядом два кафе. Вчера было солнечно, поэтому я сходила на Регистан и погуляла по старому городу. Сейчас я сижу в номере и пью зелёный чай. Завтра хочу купить подарки. До встречи! Мадина",
+          uz: "Salom, Olga! Hozir Samarqanddaman. Mehmonxonam kichkina, lekin yaxshi. Bog‘i bor, yaqinida ikkita kafe bor. Kecha quyoshli edi, shuning uchun Registonga bordim va eski shaharda sayr qildim. Hozir xonamda o‘tirib, ko‘k choy ichyapman. Ertaga sovg‘alar sotib olmoqchiman. Ko‘rishguncha! Madina",
+        },
+      },
+    ],
+    quiz: [
+      {
+        id: "a1-review-q1", kind: "mc", instr: CHOOSE,
+        prompt: "Where ___ you yesterday evening?",
+        options: ["was", "were", "are"], answer: 1,
+        hint: { en: "you + past of be.", ru: "you + прошедшее be.", uz: "you + be ning o‘tgan zamoni." },
+        why: { en: "you → were: Where were you yesterday evening?", ru: "you → were: Where were you yesterday evening?", uz: "you → were: Where were you yesterday evening?" },
+      },
+      {
+        id: "a1-review-q2", kind: "fill", instr: ONE_WORD,
+        prompt: "How ___ students are there in your class?",
+        answer: ["many"],
+        tr: { ru: "Сколько учеников в твоём классе?", uz: "Sinfingda nechta o‘quvchi bor?" },
+        hint: { en: "students — countable.", ru: "students — исчисляемое.", uz: "students — sanaladi." },
+        why: { en: "Countable plural → How many.", ru: "Исчисляемое во мн. числе → How many.", uz: "Sanaladigan ko‘plik → How many." },
+      },
+      {
+        id: "a1-review-q3", kind: "fix", instr: FIX,
+        sentence: "My uncle have got a big car.", at: 2, answer: ["has"],
+        hint: { en: "My uncle = he.", ru: "My uncle = he.", uz: "My uncle = he." },
+        why: { en: "he → has got.", ru: "he → has got.", uz: "he → has got." },
+      },
+      {
+        id: "a1-review-q4", kind: "order", instr: ORDER_Q,
+        words: ["Where", "does", "your", "sister", "work?"],
+        tr: { ru: "Где работает твоя сестра?", uz: "Opang qayerda ishlaydi?" },
+        hint: { en: "Question word + does + subject + verb.", ru: "Вопросительное слово + does + подлежащее + глагол.", uz: "So‘roq so‘z + does + ega + fe’l." },
+        why: { en: "Where does your sister work? — after does, no -s on work.", ru: "Where does your sister work? — после does у work нет -s.", uz: "Where does your sister work? — does dan keyin work -s siz." },
+      },
+      {
+        id: "a1-review-q5", kind: "mc", instr: CHOOSE,
+        prompt: "Timur usually ___ to school, but today he is going by bus.",
+        options: ["walks", "is walking", "walk"], answer: 0,
+        hint: { en: "usually = habit.", ru: "usually = привычка.", uz: "usually = odat." },
+        why: { en: "A habit with usually → Present Simple with -s: walks.", ru: "Привычка с usually → Present Simple с -s: walks.", uz: "usually bilan odat → -s bilan Present Simple: walks." },
+      },
+    ],
+  },
 ];

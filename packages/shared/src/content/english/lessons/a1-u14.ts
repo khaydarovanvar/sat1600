@@ -1499,5 +1499,384 @@ export const LESSONS: ELesson[] = [
       },
     ],
   },
-  //@@NEXT
+  {
+    id: "a1-word-order", level: "a1", unit: "a1-u14", title: "Word order in sentences",
+    mins: 20, skills: ["grammar", "writing"],
+    goal: {
+      en: "You will be able to put English words in the right order: subject – verb – object, place before time, adverbs of frequency, adjectives before nouns and questions.",
+      ru: "Вы сможете ставить английские слова в правильном порядке: подлежащее – глагол – дополнение, место перед временем, наречия частотности, прилагательные перед существительными и вопросы.",
+      uz: "Siz ingliz so‘zlarini to‘g‘ri tartibda qo‘ya olasiz: ega – fe’l – to‘ldiruvchi, joy vaqtdan oldin, takrorlanish ravishlari, sifat otdan oldin va so‘roq gaplar.",
+    },
+    blocks: [
+      {
+        t: "explain",
+        head: { en: "English has a fixed order: S – V – O", ru: "В английском порядок слов твёрдый: S – V – O", uz: "Ingliz tilida so‘z tartibi qat’iy: S – V – O" },
+        body: {
+          en: "In Russian you can say «Я люблю английский» or «Английский я люблю» — the meaning is the same. In Uzbek the verb usually comes at the end: «Men ingliz tilini yaxshi ko‘raman». English is different: the order is fixed, and the order shows the meaning. A normal sentence is Subject (who?) + Verb (what do they do?) + Object (what? whom?) + Place (where?) + Time (when?). So: I like English — not “I English like”. Every sentence needs a subject, even for the weather and time: It is cold. It is five o’clock. Adjectives come before the noun: a big house, a red car.",
+          ru: "По-русски можно сказать «Я люблю английский» или «Английский я люблю» — смысл тот же. По-узбекски глагол обычно в конце: «Men ingliz tilini yaxshi ko‘raman». В английском всё иначе: порядок твёрдый, и именно порядок показывает смысл. Обычное предложение: Подлежащее (кто?) + Глагол (что делает?) + Дополнение (что? кого?) + Место (где?) + Время (когда?). Поэтому: I like English, а не «I English like». В каждом предложении нужно подлежащее — даже о погоде и времени: It is cold. It is five o’clock. Прилагательное стоит перед существительным: a big house, a red car.",
+          uz: "Rus tilida so‘zlar o‘rnini almashtirsa ham, ma’no deyarli o‘zgarmaydi. O‘zbek tilida fe’l odatda oxirida keladi: «Men ingliz tilini yaxshi ko‘raman». Ingliz tili boshqacha: tartib qat’iy va ma’noni aynan tartib ko‘rsatadi. Oddiy gap: Ega (kim?) + Fe’l (nima qiladi?) + To‘ldiruvchi (nimani? kimni?) + Joy (qayerda?) + Vaqt (qachon?). Shuning uchun: I like English, “I English like” emas. Har bir gapda ega bo‘lishi shart — hatto ob-havo va vaqt haqida ham: It is cold. It is five o’clock. Sifat otdan oldin keladi: a big house, a red car.",
+        },
+        rules: [
+          { en: "Subject + Verb + Object: Aziz reads books. (NOT Aziz books reads.)", ru: "Подлежащее + Глагол + Дополнение: Aziz reads books. (НЕ Aziz books reads.)", uz: "Ega + Fe’l + To‘ldiruvchi: Aziz reads books. (Aziz books reads — XATO.)" },
+          { en: "Place before time: I go to school every day. We meet in the park on Sundays.", ru: "Место перед временем: I go to school every day. We meet in the park on Sundays.", uz: "Joy vaqtdan oldin: I go to school every day. We meet in the park on Sundays." },
+          { en: "Nothing between the verb and its object: I like football very much (NOT I like very much football).", ru: "Между глаголом и дополнением ничего не ставят: I like football very much (НЕ I like very much football).", uz: "Fe’l va to‘ldiruvchi orasiga hech narsa qo‘yilmaydi: I like football very much (I like very much football — XATO)." },
+          { en: "Always a subject: It is hot. (NOT Is hot.) · Adjective + noun: a new phone.", ru: "Подлежащее всегда есть: It is hot. (НЕ Is hot.) · Прилагательное + существительное: a new phone.", uz: "Ega doim bor: It is hot. (Is hot — XATO.) · Sifat + ot: a new phone." },
+        ],
+        pattern: "Subject + Verb + Object + Place + Time → Aziz reads books in the park every evening.",
+      },
+      {
+        t: "explain",
+        head: { en: "Adverbs of frequency and questions", ru: "Наречия частотности и вопросы", uz: "Takrorlanish ravishlari va so‘roq gaplar" },
+        body: {
+          en: "Adverbs of frequency (always, usually, often, sometimes, never) go before the main verb but after be: She always drinks tea. She is always happy. In questions the order changes. Put the helping verb (do / does / is / are / can) before the subject: Do you like tea? Is she a doctor? Can you swim? With a question word, it comes first: Question word + helping verb + subject + verb. Where do you live? What time does the lesson start? Don’t ask “Where you live?” — in English the question needs do / does.",
+          ru: "Наречия частотности (always, usually, often, sometimes, never) стоят перед основным глаголом, но после be: She always drinks tea. She is always happy. В вопросах порядок меняется. Вспомогательный глагол (do / does / is / are / can) ставится перед подлежащим: Do you like tea? Is she a doctor? Can you swim? Если есть вопросительное слово, оно идёт первым: Вопросительное слово + вспомогательный глагол + подлежащее + глагол. Where do you live? What time does the lesson start? Не спрашивайте «Where you live?» — в английском вопросе нужен do / does.",
+          uz: "Takrorlanish ravishlari (always, usually, often, sometimes, never) asosiy fe’ldan oldin, lekin be dan keyin keladi: She always drinks tea. She is always happy. So‘roq gapda tartib o‘zgaradi. Yordamchi fe’l (do / does / is / are / can) egadan oldin qo‘yiladi: Do you like tea? Is she a doctor? Can you swim? So‘roq so‘zi bo‘lsa, u birinchi keladi: So‘roq so‘zi + yordamchi fe’l + ega + fe’l. Where do you live? What time does the lesson start? “Where you live?” deb so‘ramang — ingliz tilidagi savolga do / does kerak.",
+        },
+        rules: [
+          { en: "Adverb before the main verb: I usually walk. · After be: I am usually late.", ru: "Наречие перед основным глаголом: I usually walk. · После be: I am usually late.", uz: "Ravish asosiy fe’ldan oldin: I usually walk. · be dan keyin: I am usually late." },
+          { en: "Yes/no question: Helping verb + subject + verb? → Does he work here?", ru: "Общий вопрос: Вспомогательный глагол + подлежащее + глагол? → Does he work here?", uz: "Ha/yo‘q savoli: Yordamchi fe’l + ega + fe’l? → Does he work here?" },
+          { en: "Wh- question: Question word + helping verb + subject + verb? → Where does he work?", ru: "Специальный вопрос: Вопросительное слово + вспомогательный глагол + подлежащее + глагол? → Where does he work?", uz: "Maxsus savol: So‘roq so‘zi + yordamchi fe’l + ega + fe’l? → Where does he work?" },
+          { en: "After does: the verb has no -s → Does she live…? (NOT Does she lives…?)", ru: "После does глагол без -s → Does she live…? (НЕ Does she lives…?)", uz: "does dan keyin fe’l -s siz → Does she live…? (Does she lives…? — XATO)" },
+        ],
+        pattern: "(Question word) + do / does / is / can + subject + verb … ?",
+      },
+      {
+        t: "examples",
+        items: [
+          {
+            en: "I like English.", tr: { ru: "Я люблю английский.", uz: "Men ingliz tilini yaxshi ko‘raman." }, hl: "like English",
+            note: { en: "The verb comes right after the subject — not at the end.", ru: "Глагол стоит сразу после подлежащего, а не в конце.", uz: "Fe’l egadan keyin darhol keladi, oxirida emas." },
+          },
+          { en: "Madina speaks English very well.", tr: { ru: "Мадина очень хорошо говорит по-английски.", uz: "Madina inglizcha juda yaxshi gapiradi." }, hl: "speaks English very well" },
+          {
+            en: "I go to school every day.", tr: { ru: "Я хожу в школу каждый день.", uz: "Men har kuni maktabga boraman." }, hl: "to school every day",
+            note: { en: "Place (to school), then time (every day).", ru: "Сначала место (to school), потом время (every day).", uz: "Avval joy (to school), keyin vaqt (every day)." },
+          },
+          { en: "We meet in the park on Sundays.", tr: { ru: "По воскресеньям мы встречаемся в парке.", uz: "Yakshanba kunlari parkda uchrashamiz." }, hl: "in the park on Sundays" },
+          { en: "My uncle has got a new car.", tr: { ru: "У моего дяди новая машина.", uz: "Amakimning yangi mashinasi bor." }, hl: "a new car" },
+          { en: "It is very cold today.", tr: { ru: "Сегодня очень холодно.", uz: "Bugun juda sovuq." }, hl: "It is" },
+          { en: "She always drinks green tea.", tr: { ru: "Она всегда пьёт зелёный чай.", uz: "U doim ko‘k choy ichadi." }, hl: "always drinks" },
+          { en: "He is often late.", tr: { ru: "Он часто опаздывает.", uz: "U tez-tez kechikadi." }, hl: "is often" },
+          { en: "Do you like football?", tr: { ru: "Ты любишь футбол?", uz: "Sen futbolni yaxshi ko‘rasanmi?" }, hl: "Do you like" },
+          {
+            en: "Where do you live?", tr: { ru: "Где ты живёшь?", uz: "Qayerda yashaysan?" }, hl: "Where do you live",
+            note: { en: "Question word + do + subject + verb.", ru: "Вопросительное слово + do + подлежащее + глагол.", uz: "So‘roq so‘zi + do + ega + fe’l." },
+          },
+          { en: "What time does the film start?", tr: { ru: "Во сколько начинается фильм?", uz: "Film soat nechada boshlanadi?" }, hl: "does the film start" },
+        ],
+      },
+      {
+        t: "vocab",
+        words: [
+          { w: "sentence", ipa: "/ˈsentəns/", pos: "noun", def: { en: "a group of words with a subject and a verb", ru: "группа слов с подлежащим и глаголом", uz: "egasi va fe’li bor so‘zlar guruhi" }, tr: { ru: "предложение", uz: "gap" }, ex: "Write a sentence about your family.", exTr: { ru: "Напишите предложение о своей семье.", uz: "Oilangiz haqida bitta gap yozing." } },
+          { w: "word order", ipa: "/ˈwɜːd ˌɔːdə/", pos: "noun", def: { en: "the order of the words in a sentence", ru: "порядок слов в предложении", uz: "gapdagi so‘zlar tartibi" }, tr: { ru: "порядок слов", uz: "so‘z tartibi" }, ex: "English word order is fixed.", exTr: { ru: "Порядок слов в английском твёрдый.", uz: "Ingliz tilida so‘z tartibi qat’iy." } },
+          { w: "subject", ipa: "/ˈsʌbdʒɪkt/", pos: "noun", def: { en: "the person or thing that does the action (who?)", ru: "тот, кто совершает действие (кто?)", uz: "harakatni bajaruvchi (kim?)" }, tr: { ru: "подлежащее", uz: "ega" }, ex: "In “Tom plays chess”, Tom is the subject.", exTr: { ru: "В «Tom plays chess» подлежащее — Tom.", uz: "“Tom plays chess” gapida ega — Tom." } },
+          { w: "verb", ipa: "/vɜːb/", pos: "noun", def: { en: "an action word: go, read, like", ru: "слово-действие: go, read, like", uz: "harakat so‘zi: go, read, like" }, tr: { ru: "глагол", uz: "fe’l" }, ex: "“Play” is a verb.", exTr: { ru: "«Play» — глагол.", uz: "“Play” — fe’l." } },
+          { w: "object", ipa: "/ˈɒbdʒɪkt/", pos: "noun", def: { en: "the person or thing after the verb (what? whom?)", ru: "то, что стоит после глагола (что? кого?)", uz: "fe’ldan keyingi narsa yoki shaxs (nimani? kimni?)" }, tr: { ru: "дополнение", uz: "to‘ldiruvchi" }, ex: "In “I like tea”, tea is the object.", exTr: { ru: "В «I like tea» дополнение — tea.", uz: "“I like tea” gapida to‘ldiruvchi — tea." } },
+          { w: "adjective", ipa: "/ˈædʒɪktɪv/", pos: "noun", def: { en: "a word that describes a noun: big, red, new", ru: "слово, описывающее существительное: big, red, new", uz: "otni tasvirlovchi so‘z: big, red, new" }, tr: { ru: "прилагательное", uz: "sifat" }, ex: "“Beautiful” is an adjective.", exTr: { ru: "«Beautiful» — прилагательное.", uz: "“Beautiful” — sifat." } },
+          { w: "noun", ipa: "/naʊn/", pos: "noun", def: { en: "a word for a person, place or thing: mother, city, book", ru: "слово, называющее человека, место или предмет: mother, city, book", uz: "shaxs, joy yoki narsa nomi: mother, city, book" }, tr: { ru: "существительное", uz: "ot" }, ex: "“City” is a noun.", exTr: { ru: "«City» — существительное.", uz: "“City” — ot." } },
+          { w: "question word", ipa: "/ˈkwestʃən ˌwɜːd/", pos: "noun", def: { en: "what, where, when, who, why, how", ru: "what, where, when, who, why, how", uz: "what, where, when, who, why, how" }, tr: { ru: "вопросительное слово", uz: "so‘roq so‘zi" }, ex: "“Where” is a question word.", exTr: { ru: "«Where» — вопросительное слово.", uz: "“Where” — so‘roq so‘zi." } },
+          { w: "place", ipa: "/pleɪs/", pos: "noun", def: { en: "where something happens: at home, in the park", ru: "где что-то происходит: at home, in the park", uz: "biror narsa qayerda bo‘lishi: at home, in the park" }, tr: { ru: "место", uz: "joy" }, ex: "Put the place before the time.", exTr: { ru: "Ставьте место перед временем.", uz: "Joyni vaqtdan oldin qo‘ying." } },
+          { w: "very much", ipa: "/ˌveri ˈmʌtʃ/", pos: "phrase", def: { en: "a lot; it goes after the object: I like it very much", ru: "очень; ставится после дополнения: I like it very much", uz: "juda; to‘ldiruvchidan keyin keladi: I like it very much" }, tr: { ru: "очень (сильно)", uz: "juda (ham)" }, ex: "I love my grandmother very much.", exTr: { ru: "Я очень люблю бабушку.", uz: "Men buvimni juda yaxshi ko‘raman." } },
+        ],
+      },
+      {
+        t: "dialog",
+        lines: [
+          { who: "Timur", voice: "m", text: "Miss Anna, is this sentence correct? “I football every day play.”", tr: { ru: "Мисс Анна, это предложение правильное? «I football every day play.»", uz: "Anna opa, bu gap to‘g‘rimi? “I football every day play.”" } },
+          { who: "Anna", voice: "f", text: "Not quite. In English the verb comes right after the subject: I play football.", tr: { ru: "Не совсем. В английском глагол идёт сразу после подлежащего: I play football.", uz: "Unchalik emas. Ingliz tilida fe’l egadan keyin darhol keladi: I play football." } },
+          { who: "Timur", voice: "m", text: "I play football every day?", tr: { ru: "I play football every day?", uz: "I play football every day?" } },
+          { who: "Anna", voice: "f", text: "Perfect! Subject, verb, object — and the time at the end.", tr: { ru: "Отлично! Подлежащее, глагол, дополнение — и время в конце.", uz: "Zo‘r! Ega, fe’l, to‘ldiruvchi — vaqt esa oxirida." } },
+          { who: "Timur", voice: "m", text: "And with a place? I play football in the park every day.", tr: { ru: "А с местом? I play football in the park every day.", uz: "Joy bilan-chi? I play football in the park every day." } },
+          { who: "Anna", voice: "f", text: "Yes! First the place, then the time. Well done, Timur.", tr: { ru: "Да! Сначала место, потом время. Молодец, Тимур.", uz: "Ha! Avval joy, keyin vaqt. Barakalla, Temur." } },
+        ],
+      },
+      {
+        t: "mistakes",
+        items: [
+          {
+            wrong: "I English like.", right: "I like English.",
+            why: { en: "In Uzbek the verb is at the end (ingliz tilini yaxshi ko‘raman). In English the verb comes right after the subject.", ru: "В узбекском глагол в конце, а в английском — сразу после подлежащего: I like English.", uz: "O‘zbek tilida fe’l oxirida (ingliz tilini yaxshi ko‘raman). Ingliz tilida fe’l egadan keyin darhol keladi." },
+          },
+          {
+            wrong: "I go every day to school.", right: "I go to school every day.",
+            why: { en: "Place comes before time: to school (place) → every day (time).", ru: "Место перед временем: to school (место) → every day (время).", uz: "Joy vaqtdan oldin: to school (joy) → every day (vaqt)." },
+          },
+          {
+            wrong: "I like very much football.", right: "I like football very much.",
+            why: { en: "Don’t put words between the verb and the object. Very much goes after the object.", ru: "Не ставьте слова между глаголом и дополнением. Very much идёт после дополнения.", uz: "Fe’l va to‘ldiruvchi orasiga so‘z qo‘ymang. Very much to‘ldiruvchidan keyin keladi." },
+          },
+          {
+            wrong: "She speaks very well English.", right: "She speaks English very well.",
+            why: { en: "The same rule: verb + object, then how (very well).", ru: "То же правило: глагол + дополнение, потом «как» (very well).", uz: "Xuddi shu qoida: fe’l + to‘ldiruvchi, keyin “qanday” (very well)." },
+          },
+          {
+            wrong: "Where you live?", right: "Where do you live?",
+            why: { en: "In Russian and Uzbek a question can have the same order as a statement. In English, add do / does after the question word.", ru: "В русском вопрос может иметь тот же порядок, что и утверждение. В английском после вопросительного слова нужен do / does.", uz: "O‘zbek tilida savol darak gap tartibida bo‘lishi mumkin. Ingliz tilida so‘roq so‘zidan keyin do / does kerak." },
+          },
+          {
+            wrong: "Is very cold today.", right: "It is very cold today.",
+            why: { en: "An English sentence always needs a subject. For weather and time, the subject is it.", ru: "В английском предложении всегда есть подлежащее. Для погоды и времени это it.", uz: "Ingliz tilidagi gapda doim ega bo‘ladi. Ob-havo va vaqt uchun ega — it." },
+          },
+        ],
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-word-order-e1", kind: "mc", instr: CHOOSE,
+          prompt: "Which sentence has the correct word order?",
+          options: ["I like English.", "I English like.", "English like I."], answer: 0,
+          wrong: {
+            1: { en: "The verb is at the end like in Uzbek. In English it comes right after the subject.", ru: "Глагол в конце, как в узбекском. В английском он сразу после подлежащего.", uz: "Fe’l o‘zbekchadagidek oxirida. Ingliz tilida u egadan keyin darhol keladi." },
+          },
+          hint: { en: "Subject + Verb + Object.", ru: "Подлежащее + Глагол + Дополнение.", uz: "Ega + Fe’l + To‘ldiruvchi." },
+          why: { en: "S + V + O: I (subject) like (verb) English (object).", ru: "S + V + O: I (подлежащее) like (глагол) English (дополнение).", uz: "S + V + O: I (ega) like (fe’l) English (to‘ldiruvchi)." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-word-order-e2", kind: "match",
+          instr: { en: "Aziz reads a book in the park every evening. Match each part with its job.", ru: "Aziz reads a book in the park every evening. Соедините каждую часть с её ролью.", uz: "Aziz reads a book in the park every evening. Har bir qismni vazifasi bilan moslang." },
+          pairs: [
+            { en: "Aziz", m: { en: "subject (who?)", ru: "подлежащее (кто?)", uz: "ega (kim?)" } },
+            { en: "reads", m: { en: "verb (what does he do?)", ru: "глагол (что делает?)", uz: "fe’l (nima qiladi?)" } },
+            { en: "a book", m: { en: "object (what?)", ru: "дополнение (что?)", uz: "to‘ldiruvchi (nimani?)" } },
+            { en: "in the park", m: { en: "place (where?)", ru: "место (где?)", uz: "joy (qayerda?)" } },
+            { en: "every evening", m: { en: "time (when?)", ru: "время (когда?)", uz: "vaqt (qachon?)" } },
+          ],
+          hint: { en: "Ask who? what does he do? what? where? when?", ru: "Задайте вопросы: кто? что делает? что? где? когда?", uz: "Savol bering: kim? nima qiladi? nimani? qayerda? qachon?" },
+          why: { en: "Subject + Verb + Object + Place + Time — the normal English order.", ru: "Подлежащее + Глагол + Дополнение + Место + Время — обычный английский порядок.", uz: "Ega + Fe’l + To‘ldiruvchi + Joy + Vaqt — oddiy inglizcha tartib." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-word-order-e3", kind: "order", instr: ORDER,
+          words: ["My", "sister", "speaks", "English", "very", "well."],
+          tr: { ru: "Моя сестра очень хорошо говорит по-английски.", uz: "Opam inglizcha juda yaxshi gapiradi." },
+          hint: { en: "Verb + object first, then very well.", ru: "Сначала глагол + дополнение, потом very well.", uz: "Avval fe’l + to‘ldiruvchi, keyin very well." },
+          why: { en: "Nothing between speaks and English: My sister speaks English very well.", ru: "Между speaks и English ничего не ставят: My sister speaks English very well.", uz: "speaks va English orasiga hech narsa qo‘yilmaydi: My sister speaks English very well." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-word-order-e4", kind: "mc", instr: CHOOSE,
+          prompt: "Which sentence is correct?",
+          options: ["I meet my friends in the park on Saturdays.", "I meet in the park my friends on Saturdays.", "I my friends meet in the park on Saturdays."], answer: 0,
+          wrong: {
+            1: { en: "The object (my friends) must come right after the verb.", ru: "Дополнение (my friends) должно стоять сразу после глагола.", uz: "To‘ldiruvchi (my friends) fe’ldan keyin darhol kelishi kerak." },
+            2: { en: "The verb must come right after the subject.", ru: "Глагол должен стоять сразу после подлежащего.", uz: "Fe’l egadan keyin darhol kelishi kerak." },
+          },
+          hint: { en: "S + V + O + place + time.", ru: "S + V + O + место + время.", uz: "S + V + O + joy + vaqt." },
+          why: { en: "I (S) meet (V) my friends (O) in the park (place) on Saturdays (time).", ru: "I (S) meet (V) my friends (O) in the park (место) on Saturdays (время).", uz: "I (S) meet (V) my friends (O) in the park (joy) on Saturdays (vaqt)." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-word-order-e5", kind: "mc", instr: CHOOSE,
+          prompt: "My uncle has got ___.",
+          options: ["a new car", "a car new", "new a car"], answer: 0,
+          wrong: { 1: { en: "In English the adjective comes before the noun.", ru: "В английском прилагательное стоит перед существительным.", uz: "Ingliz tilida sifat otdan oldin keladi." } },
+          hint: { en: "a + adjective + noun.", ru: "a + прилагательное + существительное.", uz: "a + sifat + ot." },
+          why: { en: "Article + adjective + noun: a new car.", ru: "Артикль + прилагательное + существительное: a new car.", uz: "Artikl + sifat + ot: a new car." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-word-order-e6", kind: "order", instr: ORDER,
+          words: ["My", "father", "drives", "an", "old", "car."],
+          tr: { ru: "Мой папа водит старую машину.", uz: "Dadam eski mashina haydaydi." },
+          hint: { en: "an + adjective + noun at the end.", ru: "В конце: an + прилагательное + существительное.", uz: "Oxirida: an + sifat + ot." },
+          why: { en: "S + V + O, with the adjective before the noun: My father drives an old car.", ru: "S + V + O, прилагательное перед существительным: My father drives an old car.", uz: "S + V + O, sifat otdan oldin: My father drives an old car." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-word-order-e7", kind: "mc", instr: CHOOSE,
+          prompt: "Which question is correct?",
+          options: ["Where do you live?", "Where you live?", "Where live you?"], answer: 0,
+          wrong: {
+            1: { en: "The question needs do after Where.", ru: "В вопросе нужно do после Where.", uz: "Savolda Where dan keyin do kerak." },
+            2: { en: "In English, normal verbs don’t go before the subject. Use do.", ru: "В английском обычный глагол не ставят перед подлежащим. Нужно do.", uz: "Ingliz tilida oddiy fe’l egadan oldin qo‘yilmaydi. do kerak." },
+          },
+          hint: { en: "Question word + do + subject + verb.", ru: "Вопросительное слово + do + подлежащее + глагол.", uz: "So‘roq so‘zi + do + ega + fe’l." },
+          why: { en: "Where (question word) + do + you + live?", ru: "Where (вопросительное слово) + do + you + live?", uz: "Where (so‘roq so‘zi) + do + you + live?" },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-word-order-e8", kind: "order", instr: ORDER_Q,
+          words: ["What", "time", "does", "the", "lesson", "start?"],
+          tr: { ru: "Во сколько начинается урок?", uz: "Dars soat nechada boshlanadi?" },
+          hint: { en: "What time + does + subject + verb?", ru: "What time + does + подлежащее + глагол?", uz: "What time + does + ega + fe’l?" },
+          why: { en: "What time (question words) + does + the lesson (subject) + start (verb)?", ru: "What time (вопрос) + does + the lesson (подлежащее) + start (глагол)?", uz: "What time (so‘roq) + does + the lesson (ega) + start (fe’l)?" },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-word-order-e9", kind: "fix", instr: FIX,
+          sentence: "Where does your sister lives?", at: 4, answer: ["live"],
+          hint: { en: "After does, the verb has no -s.", ru: "После does глагол без -s.", uz: "does dan keyin fe’l -s siz bo‘ladi." },
+          why: { en: "does already shows he / she, so the verb is in the base form: Where does your sister live?", ru: "does уже показывает he / she, поэтому глагол в начальной форме: Where does your sister live?", uz: "does allaqachon he / she ni ko‘rsatadi, shuning uchun fe’l asosiy shaklda: Where does your sister live?" },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-word-order-e10", kind: "fix", instr: FIX,
+          sentence: "Do she speak English?", at: 0, answer: ["Does"],
+          hint: { en: "she → do or does?", ru: "she → do или does?", uz: "she → do mi yoki does mi?" },
+          why: { en: "With he / she / it the question starts with Does: Does she speak English?", ru: "С he / she / it вопрос начинается с Does: Does she speak English?", uz: "he / she / it bilan savol Does bilan boshlanadi: Does she speak English?" },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-word-order-e11", kind: "mc", instr: CHOOSE,
+          prompt: "Which sentence is correct?",
+          options: ["She is always happy.", "She always is happy.", "Always she is happy."], answer: 0,
+          wrong: { 1: { en: "With be, the adverb comes AFTER the verb.", ru: "С be наречие стоит ПОСЛЕ глагола.", uz: "be bilan ravish fe’ldan KEYIN keladi." } },
+          hint: { en: "Adverb after be.", ru: "Наречие после be.", uz: "Ravish be dan keyin." },
+          why: { en: "be + adverb: She is always happy.", ru: "be + наречие: She is always happy.", uz: "be + ravish: She is always happy." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-word-order-e12", kind: "order", instr: ORDER,
+          words: ["She", "always", "drinks", "green", "tea."], extra: ["is"],
+          tr: { ru: "Она всегда пьёт зелёный чай.", uz: "U doim ko‘k choy ichadi." },
+          hint: { en: "always before a main verb. One word is extra.", ru: "always перед основным глаголом. Одно слово лишнее.", uz: "always asosiy fe’ldan oldin. Bitta so‘z ortiqcha." },
+          why: { en: "Adverb + main verb: She always drinks green tea. “is” is extra — drinks is the verb.", ru: "Наречие + основной глагол: She always drinks green tea. «is» лишнее — глагол здесь drinks.", uz: "Ravish + asosiy fe’l: She always drinks green tea. “is” ortiqcha — fe’l bu yerda drinks." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-word-order-e13", kind: "multi", instr: CHOOSE_ALL,
+          prompt: "Which sentences are correct?",
+          options: ["I like football very much.", "I like very much football.", "It is cold today.", "Is cold today."], answer: [0, 2],
+          hint: { en: "Verb + object together; every sentence needs a subject.", ru: "Глагол и дополнение рядом; в каждом предложении нужно подлежащее.", uz: "Fe’l va to‘ldiruvchi yonma-yon; har bir gapga ega kerak." },
+          why: { en: "I like football very much (very much after the object). It is cold today (subject it).", ru: "I like football very much (very much после дополнения). It is cold today (подлежащее it).", uz: "I like football very much (very much to‘ldiruvchidan keyin). It is cold today (ega — it)." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-word-order-e14", kind: "fill",
+          instr: { en: "Write the missing subject.", ru: "Впишите пропущенное подлежащее.", uz: "Tushib qolgan egani yozing." },
+          prompt: "___ is very hot in Tashkent in July.",
+          answer: ["It"],
+          tr: { ru: "В Ташкенте в июле очень жарко.", uz: "Iyulda Toshkentda juda issiq bo‘ladi." },
+          hint: { en: "The subject for weather.", ru: "Подлежащее для погоды.", uz: "Ob-havo uchun ega." },
+          why: { en: "English sentences need a subject; for weather we use it: It is very hot.", ru: "В английском нужно подлежащее; для погоды это it: It is very hot.", uz: "Ingliz tilida ega kerak; ob-havo uchun it: It is very hot." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-word-order-e15", kind: "listen", instr: LISTEN,
+          say: "On Sundays my family has lunch at my grandmother's house.",
+          prompt: "Where does the family have lunch on Sundays?",
+          options: ["at the grandmother's house", "in a café", "at school"], answer: 0,
+          hint: { en: "Listen for the place after lunch.", ru: "Слушайте место после lunch.", uz: "lunch dan keyingi joyni tinglang." },
+          why: { en: "…has lunch at my grandmother's house — the place comes after the object.", ru: "…has lunch at my grandmother's house — место идёт после дополнения.", uz: "…has lunch at my grandmother's house — joy to‘ldiruvchidan keyin keladi." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-word-order-e16", kind: "dict", instr: DICT,
+          say: "I usually have lunch at school.",
+          answer: ["I usually have lunch at school."],
+          hint: { en: "Six words. usually is before the verb.", ru: "Шесть слов. usually перед глаголом.", uz: "Olti so‘z. usually fe’ldan oldin." },
+          why: { en: "I usually have lunch at school. — S + adverb + V + O + place.", ru: "I usually have lunch at school. — подлежащее + наречие + глагол + дополнение + место.", uz: "I usually have lunch at school. — ega + ravish + fe’l + to‘ldiruvchi + joy." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-word-order-e17", kind: "mc", instr: CHOOSE,
+          prompt: "Which sentence is correct?",
+          options: ["We go to the gym on Mondays.", "We go on Mondays to the gym.", "We on Mondays go to the gym."], answer: 0,
+          wrong: {
+            1: { en: "Place first, then time.", ru: "Сначала место, потом время.", uz: "Avval joy, keyin vaqt." },
+            2: { en: "Don’t put the time between the subject and the verb.", ru: "Не ставьте время между подлежащим и глаголом.", uz: "Vaqtni ega va fe’l orasiga qo‘ymang." },
+          },
+          hint: { en: "Where? before When?", ru: "Где? — раньше, чем Когда?", uz: "Qayerda? — Qachon? dan oldin." },
+          why: { en: "Place (to the gym) before time (on Mondays).", ru: "Место (to the gym) перед временем (on Mondays).", uz: "Joy (to the gym) vaqtdan (on Mondays) oldin." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "a1-word-order-e18", kind: "order", instr: ORDER_Q,
+          words: ["How", "often", "do", "you", "play", "tennis?"],
+          tr: { ru: "Как часто ты играешь в теннис?", uz: "Qanchalik tez-tez tennis o‘ynaysan?" },
+          hint: { en: "How often + do + you + verb + object?", ru: "How often + do + you + глагол + дополнение?", uz: "How often + do + you + fe’l + to‘ldiruvchi?" },
+          why: { en: "Question words + do + subject + verb + object: How often do you play tennis?", ru: "Вопросительные слова + do + подлежащее + глагол + дополнение: How often do you play tennis?", uz: "So‘roq so‘zlari + do + ega + fe’l + to‘ldiruvchi: How often do you play tennis?" },
+        },
+      },
+      {
+        t: "speak", mode: "shadow",
+        prompt: {
+          en: "Listen and repeat. Feel the English order: who – does what – what – where – when.",
+          ru: "Послушайте и повторите. Почувствуйте английский порядок: кто – что делает – что – где – когда.",
+          uz: "Tinglang va takrorlang. Inglizcha tartibni his qiling: kim – nima qiladi – nimani – qayerda – qachon.",
+        },
+        lines: [
+          { voice: "f", text: "I like English very much.", tr: { ru: "Я очень люблю английский.", uz: "Men ingliz tilini juda yaxshi ko‘raman." } },
+          { voice: "m", text: "We play football in the park every Saturday.", tr: { ru: "Каждую субботу мы играем в футбол в парке.", uz: "Har shanba parkda futbol o‘ynaymiz." } },
+          { voice: "f2", text: "My mother always makes a big breakfast.", tr: { ru: "Мама всегда готовит большой завтрак.", uz: "Oyim doim katta nonushta tayyorlaydi." } },
+          { voice: "m2", text: "Where do you work?", tr: { ru: "Где вы работаете?", uz: "Qayerda ishlaysiz?" } },
+          { voice: "f", text: "What time does the shop open?", tr: { ru: "Во сколько открывается магазин?", uz: "Do‘kon soat nechada ochiladi?" } },
+        ],
+      },
+      {
+        t: "write", min: 30,
+        prompt: {
+          en: "Write 6–8 sentences about you and your week. Include: one sentence with a place and a time, one with an adverb of frequency, one with an adjective + noun, one with very much or very well, and two questions to a friend. Check the word order in every sentence.",
+          ru: "Напишите 6–8 предложений о себе и своей неделе. Включите: одно предложение с местом и временем, одно с наречием частотности, одно с прилагательным + существительным, одно с very much или very well и два вопроса другу. Проверьте порядок слов в каждом предложении.",
+          uz: "O‘zingiz va haftangiz haqida 6–8 ta gap yozing. Ular orasida: joy va vaqt bor bitta gap, takrorlanish ravishi bor bitta gap, sifat + ot bor bitta gap, very much yoki very well bor bitta gap va do‘stingizga ikkita savol bo‘lsin. Har bir gapda so‘z tartibini tekshiring.",
+        },
+        tips: [
+          { en: "Check: subject → verb → object → place → time.", ru: "Проверьте: подлежащее → глагол → дополнение → место → время.", uz: "Tekshiring: ega → fe’l → to‘ldiruvchi → joy → vaqt." },
+          { en: "Questions: (question word) + do / does + subject + verb?", ru: "Вопросы: (вопросительное слово) + do / does + подлежащее + глагол?", uz: "Savollar: (so‘roq so‘zi) + do / does + ega + fe’l?" },
+        ],
+        model: "My name is Dilnoza and I live in Bukhara. I study English at a language school on Mondays and Thursdays. I usually do my homework in the evening. My best friend has got a small white cat. I like my English lessons very much, and my teacher speaks English very well. What do you do at the weekend? Do you like music?",
+        modelTr: {
+          ru: "Меня зовут Дилноза, я живу в Бухаре. Я учу английский в языковой школе по понедельникам и четвергам. Обычно я делаю уроки вечером. У моей лучшей подруги есть маленькая белая кошка. Я очень люблю свои уроки английского, а мой учитель говорит по-английски очень хорошо. Что ты делаешь на выходных? Ты любишь музыку?",
+          uz: "Mening ismim Dilnoza, men Buxoroda yashayman. Dushanba va payshanba kunlari til maktabida ingliz tilini o‘qiyman. Odatda uy vazifamni kechqurun bajaraman. Eng yaqin dugonamning kichkina oq mushugi bor. Ingliz tili darslarimni juda yaxshi ko‘raman, o‘qituvchim esa inglizcha juda yaxshi gapiradi. Dam olish kunlari nima qilasan? Musiqani yoqtirasanmi?",
+        },
+      },
+    ],
+    quiz: [
+      {
+        id: "a1-word-order-q1", kind: "mc", instr: CHOOSE,
+        prompt: "Which sentence is correct?",
+        options: ["Timur plays chess with his father.", "Timur chess plays with his father.", "Timur with his father chess plays."], answer: 0,
+        hint: { en: "S + V + O.", ru: "S + V + O.", uz: "S + V + O." },
+        why: { en: "Timur (S) plays (V) chess (O) with his father.", ru: "Timur (подлежащее) plays (глагол) chess (дополнение) with his father.", uz: "Timur (ega) plays (fe’l) chess (to‘ldiruvchi) with his father." },
+      },
+      {
+        id: "a1-word-order-q2", kind: "mc", instr: CHOOSE,
+        prompt: "Which sentence is correct?",
+        options: ["I go to work every day.", "I go every day to work.", "Every day to work I go."], answer: 0,
+        hint: { en: "Place before time.", ru: "Место перед временем.", uz: "Joy vaqtdan oldin." },
+        why: { en: "to work (place) → every day (time).", ru: "to work (место) → every day (время).", uz: "to work (joy) → every day (vaqt)." },
+      },
+      {
+        id: "a1-word-order-q3", kind: "order", instr: ORDER_Q,
+        words: ["Where", "does", "your", "brother", "work?"],
+        tr: { ru: "Где работает твой брат?", uz: "Akang qayerda ishlaydi?" },
+        hint: { en: "Where + does + subject + verb?", ru: "Where + does + подлежащее + глагол?", uz: "Where + does + ega + fe’l?" },
+        why: { en: "Question word + does + subject + verb: Where does your brother work?", ru: "Вопросительное слово + does + подлежащее + глагол: Where does your brother work?", uz: "So‘roq so‘zi + does + ega + fe’l: Where does your brother work?" },
+      },
+      {
+        id: "a1-word-order-q4", kind: "fill",
+        instr: { en: "Write the missing subject.", ru: "Впишите пропущенное подлежащее.", uz: "Tushib qolgan egani yozing." },
+        prompt: "What time is ___? — It's half past four.",
+        answer: ["it"],
+        tr: { ru: "Который час? — Половина пятого.", uz: "Soat necha bo‘ldi? — To‘rt yarim." },
+        hint: { en: "The subject for time.", ru: "Подлежащее для времени.", uz: "Vaqt uchun ega." },
+        why: { en: "For time we use the subject it: What time is it?", ru: "Для времени используется подлежащее it: What time is it?", uz: "Vaqt uchun it egasi ishlatiladi: What time is it?" },
+      },
+      {
+        id: "a1-word-order-q5", kind: "multi", instr: CHOOSE_ALL,
+        prompt: "Which sentences are correct?",
+        options: ["She speaks English very well.", "She speaks very well English.", "We have got a big garden.", "We have got a garden big."], answer: [0, 2],
+        hint: { en: "Verb + object together; adjective before noun.", ru: "Глагол и дополнение рядом; прилагательное перед существительным.", uz: "Fe’l va to‘ldiruvchi yonma-yon; sifat otdan oldin." },
+        why: { en: "speaks English very well · a big garden.", ru: "speaks English very well · a big garden.", uz: "speaks English very well · a big garden." },
+      },
+    ],
+  },
 ];
