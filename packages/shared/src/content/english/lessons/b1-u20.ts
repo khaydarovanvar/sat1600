@@ -1541,3 +1541,388 @@ export const LESSONS: ELesson[] = [
       },
     ],
   },
+  {
+    id: "b1-review", level: "b1", unit: "b1-u20", title: "B1 review",
+    mins: 15, skills: ["grammar", "writing", "speaking"],
+    goal: {
+      en: "You will review the key grammar of the whole B1 level — perfect and narrative tenses, used to / be used to, future forms, the second conditional and wishes, the passive, reported speech, modals of deduction, relative clauses, verb patterns, although / despite and purpose clauses — and check that you are ready for B2.",
+      ru: "Вы повторите ключевую грамматику всего уровня B1 — перфектные и повествовательные времена, used to / be used to, формы будущего, второй тип условных и wish, страдательный залог, косвенную речь, модальные глаголы предположения, относительные придаточные, конструкции с глаголами, although / despite и придаточные цели — и проверите, готовы ли вы к B2.",
+      uz: "Siz butun B1 darajasining asosiy grammatikasini takrorlaysiz — perfekt va hikoya zamonlari, used to / be used to, kelasi zamon shakllari, ikkinchi tur shart gaplar va wish, majhul nisbat, o‘zlashtirma gap, taxmin modallari, nisbiy ergash gaplar, fe’l konstruksiyalari, although / despite va maqsad ergash gaplari — va B2 ga tayyorligingizni tekshirasiz.",
+    },
+    blocks: [
+      {
+        t: "explain",
+        head: { en: "Looking back: perfect tenses, narrative tenses, used to", ru: "Взгляд назад: перфектные времена, повествовательные времена, used to", uz: "Orqaga nazar: perfekt zamonlar, hikoya zamonlari, used to" },
+        body: {
+          en: "B1 gave you four ways to look back. The present perfect connects the past with now: experience, news, and unfinished time with for and since. The present perfect continuous stresses how long an activity has been going on and often explains a present result. In a story, the past simple carries the events, the past continuous paints the background, and the past perfect goes one step further back to what had happened before. Finally, used to + base verb describes a past habit that has stopped, while be used to + -ing means «this is normal for me now».",
+          ru: "Уровень B1 дал вам четыре способа смотреть в прошлое. Present Perfect связывает прошлое с настоящим: опыт, новости и незавершённый период с for и since. Present Perfect Continuous подчёркивает, как долго длится действие, и часто объясняет результат в настоящем. В рассказе Past Simple несёт события, Past Continuous рисует фон, а Past Perfect делает шаг ещё дальше назад — к тому, что произошло раньше. Наконец, used to + начальная форма — прошлая привычка, которой больше нет, а be used to + -ing значит «сейчас это для меня привычно».",
+          uz: "B1 sizga o‘tmishga qarashning to‘rt usulini berdi. Present Perfect o‘tmishni hozir bilan bog‘laydi: tajriba, yangilik va for hamda since bilan tugamagan davr. Present Perfect Continuous harakat qancha davom etayotganini ta’kidlaydi va ko‘pincha hozirgi natijani izohlaydi. Hikoyada Past Simple voqealarni olib boradi, Past Continuous fonni chizadi, Past Perfect esa bundan ham orqaga — avval sodir bo‘lganiga qaytadi. Nihoyat, used to + asosiy fe’l to‘xtagan o‘tmish odatini bildiradi, be used to + -ing esa «bu endi men uchun odatiy» degani.",
+        },
+        rules: [
+          { en: "I have lived here since 2019. · She has just finished. · Have you ever been to Khiva? — but I went there in 2022 (time given → past simple).", ru: "I have lived here since 2019. · She has just finished. · Have you ever been to Khiva? — но I went there in 2022 (время указано → Past Simple).", uz: "I have lived here since 2019. · She has just finished. · Have you ever been to Khiva? — lekin I went there in 2022 (vaqt aytilgan → Past Simple)." },
+          { en: "I've been studying for three hours — that's why I'm tired. (how long + present result)", ru: "I've been studying for three hours — вот почему я устал. (как долго + результат сейчас)", uz: "I've been studying for three hours — shuning uchun charchadim. (qancha vaqt + hozirgi natija)" },
+          { en: "Narrative: While I was walking home, I met Aziz. When we arrived, the film had already started.", ru: "Повествование: While I was walking home, I met Aziz. When we arrived, the film had already started.", uz: "Hikoya: While I was walking home, I met Aziz. When we arrived, the film had already started." },
+          { en: "used to live = a habit that stopped. be / get used to living = it feels normal now. Note the -ing after to.", ru: "used to live — привычка, которой больше нет. be / get used to living — сейчас это привычно. Обратите внимание на -ing после to.", uz: "used to live — to‘xtagan odat. be / get used to living — hozir bu odatiy. to dan keyingi -ing ga e’tibor bering." },
+        ],
+        pattern: "have + V3 · have been + V-ing · was -ing / V2 / had + V3 · used to + verb ≠ be used to + -ing",
+      },
+      {
+        t: "explain",
+        head: { en: "Looking forward: future, conditionals, wishes, deduction", ru: "Взгляд вперёд: будущее, условные, желания, предположения", uz: "Oldinga nazar: kelasi zamon, shart gaplar, orzular, taxmin" },
+        body: {
+          en: "For the future, will makes decisions, promises and predictions; be going to states plans and visible evidence; the present continuous fixes arrangements with other people; and the present simple runs timetables. The second conditional talks about an unreal present or an unlikely future: If + past simple, would + base verb. Wishes work the same way: I wish + past simple for the present, I wish + past perfect for regret about the past. For deduction, must means «I am sure it is true», can't means «I am sure it is not true», and might / may / could mean «perhaps».",
+          ru: "О будущем: will — решения, обещания и прогнозы; be going to — планы и видимые признаки; Present Continuous — договорённости с другими людьми; Present Simple — расписания. Второй тип условных говорит о нереальном настоящем или маловероятном будущем: If + Past Simple, would + начальная форма. Желания устроены так же: I wish + Past Simple о настоящем, I wish + Past Perfect о сожалении о прошлом. Для предположений: must — «я уверен, что это так», can't — «я уверен, что это не так», might / may / could — «возможно».",
+          uz: "Kelajak uchun: will — qaror, va’da va bashorat; be going to — reja va ko‘rinib turgan dalil; Present Continuous — boshqalar bilan kelishuv; Present Simple — jadval. Ikkinchi tur shart gap noreal hozir yoki ehtimoli kam kelajak haqida: If + Past Simple, would + asosiy fe’l. Orzular ham shunday: hozir haqida I wish + Past Simple, o‘tmishdagi afsus uchun I wish + Past Perfect. Taxmin uchun: must — «ishonchim komil, shunday», can't — «ishonchim komil, bunday emas», might / may / could — «balki».",
+        },
+        rules: [
+          { en: "I'll help you. (decision now) · I'm going to study medicine. (plan) · I'm meeting Olga at six. (arrangement) · The train leaves at 7.15. (timetable)", ru: "I'll help you. (решение сейчас) · I'm going to study medicine. (план) · I'm meeting Olga at six. (договорённость) · The train leaves at 7.15. (расписание)", uz: "I'll help you. (hozirgi qaror) · I'm going to study medicine. (reja) · I'm meeting Olga at six. (kelishuv) · The train leaves at 7.15. (jadval)" },
+          { en: "If I had more time, I would learn Arabic. · If I were you, I would apologise. (not «If I would have»)", ru: "If I had more time, I would learn Arabic. · If I were you, I would apologise. (не «If I would have»)", uz: "If I had more time, I would learn Arabic. · If I were you, I would apologise. («If I would have» emas)" },
+          { en: "I wish I had a car. (now) · I wish I could swim. · I wish I had studied harder. (past regret)", ru: "I wish I had a car. (сейчас) · I wish I could swim. · I wish I had studied harder. (сожаление о прошлом)", uz: "I wish I had a car. (hozir) · I wish I could swim. · I wish I had studied harder. (o‘tmishdagi afsus)" },
+          { en: "Deduction: She must be at home — the light is on. · That can't be Timur; he is in Moscow. · He might be asleep.", ru: "Предположение: She must be at home — свет горит. · That can't be Timur; он в Москве. · He might be asleep.", uz: "Taxmin: She must be at home — chiroq yoniq. · That can't be Timur; u Moskvada. · He might be asleep." },
+        ],
+        pattern: "will / going to / am -ing · If + past, would + verb · I wish + past · must / can't / might + be",
+      },
+      {
+        t: "explain",
+        head: { en: "Longer sentences: passive, reported speech, clauses", ru: "Длинные предложения: пассив, косвенная речь, придаточные", uz: "Uzun gaplar: majhul nisbat, o‘zlashtirma gap, ergash gaplar" },
+        body: {
+          en: "B1 also taught you to join ideas. The passive (be + past participle) moves the important thing to the front when the doer is unknown or unimportant. Reported speech moves the tense one step back and changes the pronouns: «I am tired» → She said that she was tired; remember tell somebody but say something. Relative clauses add information with who, which, that and whose. Verbs follow fixed patterns: enjoy / avoid / finish + -ing, decide / hope / manage + to. And you can contrast ideas with although + clause or despite + noun or -ing, and give a purpose with to, in order to or so that.",
+          ru: "На B1 вы также научились соединять мысли. Пассив (be + третья форма) выносит вперёд то, что важно, когда исполнитель неизвестен или неважен. Косвенная речь сдвигает время на шаг назад и меняет местоимения: «I am tired» → She said that she was tired; помните: tell somebody, но say something. Относительные придаточные добавляют информацию с who, which, that и whose. У глаголов есть устойчивые модели: enjoy / avoid / finish + -ing, decide / hope / manage + to. Противопоставлять можно через although + предложение или despite + существительное либо -ing, а цель выражать через to, in order to или so that.",
+          uz: "B1 sizga fikrlarni bog‘lashni ham o‘rgatdi. Majhul nisbat (be + uchinchi shakl) bajaruvchi noma’lum yoki muhim bo‘lmaganda muhim narsani oldinga chiqaradi. O‘zlashtirma gap zamonni bir qadam orqaga suradi va olmoshlarni o‘zgartiradi: «I am tired» → She said that she was tired; esda tuting: tell somebody, lekin say something. Nisbiy ergash gaplar who, which, that va whose bilan ma’lumot qo‘shadi. Fe’llarning qat’iy modellari bor: enjoy / avoid / finish + -ing, decide / hope / manage + to. Fikrlarni although + gap yoki despite + ot/-ing bilan qarama-qarshi qo‘yish, maqsadni esa to, in order to yoki so that bilan ifodalash mumkin.",
+        },
+        rules: [
+          { en: "Passive: The bridge was built in 1954. · English is spoken here. · My phone has been stolen.", ru: "Пассив: The bridge was built in 1954. · English is spoken here. · My phone has been stolen.", uz: "Majhul nisbat: The bridge was built in 1954. · English is spoken here. · My phone has been stolen." },
+          { en: "Reported: «I will call you» → He said that he would call me. · He told me that he was busy. (tell + person)", ru: "Косвенная речь: «I will call you» → He said that he would call me. · He told me that he was busy. (tell + человек)", uz: "O‘zlashtirma gap: «I will call you» → He said that he would call me. · He told me that he was busy. (tell + shaxs)" },
+          { en: "Relatives: the man who lives next door · the book which I bought · the woman whose car was stolen.", ru: "Относительные: the man who lives next door · the book which I bought · the woman whose car was stolen.", uz: "Nisbiylar: the man who lives next door · the book which I bought · the woman whose car was stolen." },
+          { en: "Contrast: Although it was raining, we walked. = Despite the rain, we walked. (despite + noun / -ing, never despite of)", ru: "Противопоставление: Although it was raining, we walked. = Despite the rain, we walked. (despite + существительное / -ing, никогда despite of)", uz: "Qarama-qarshilik: Although it was raining, we walked. = Despite the rain, we walked. (despite + ot / -ing, hech qachon despite of emas)" },
+          { en: "Purpose: She went to London to improve her English / in order to improve it / so that she could improve it.", ru: "Цель: She went to London to improve her English / in order to improve it / so that she could improve it.", uz: "Maqsad: She went to London to improve her English / in order to improve it / so that she could improve it." },
+        ],
+        pattern: "be + V3 · said that + past · who / which / whose · enjoy + -ing / decide + to · although + clause / despite + noun · to + verb",
+      },
+      {
+        t: "examples",
+        items: [
+          { en: "I have lived in this neighbourhood since 2019.", tr: { ru: "Я живу в этом районе с 2019 года.", uz: "Men bu mahallada 2019-yildan beri yashayman." }, hl: "have lived" },
+          { en: "She has been studying for three hours, so she needs a break.", tr: { ru: "Она занимается уже три часа, поэтому ей нужен перерыв.", uz: "U uch soatdan beri o‘qiyapti, shuning uchun unga tanaffus kerak." }, hl: "has been studying" },
+          {
+            en: "When we arrived at the cinema, the film had already started.", tr: { ru: "Когда мы приехали в кинотеатр, фильм уже начался.", uz: "Biz kinoteatrga yetib borganimizda, film allaqachon boshlangan edi." }, hl: "had already started",
+            note: { en: "Two past events: the film started FIRST, so it takes the past perfect.", ru: "Два события в прошлом: фильм начался РАНЬШЕ, поэтому здесь Past Perfect.", uz: "O‘tmishdagi ikki voqea: film AVVAL boshlangan, shuning uchun Past Perfect." },
+          },
+          { en: "I used to be afraid of dogs, but now I have two.", tr: { ru: "Раньше я боялся собак, а теперь у меня их две.", uz: "Ilgari itlardan qo‘rqardim, hozir esa ikkitasi bor." }, hl: "used to be" },
+          { en: "Dilnoza is not used to driving on the left yet.", tr: { ru: "Дилноза ещё не привыкла ездить по левой стороне.", uz: "Dilnoza hali chap tomonda haydashga ko‘nikmagan." }, hl: "used to driving" },
+          { en: "If I had more free time, I would learn Arabic.", tr: { ru: "Если бы у меня было больше свободного времени, я бы выучил арабский.", uz: "Bo‘sh vaqtim ko‘proq bo‘lganda, arab tilini o‘rganardim." }, hl: "would learn" },
+          {
+            en: "I wish I had studied harder before the exam.", tr: { ru: "Жаль, что я не занимался усерднее перед экзаменом.", uz: "Imtihon oldidan qattiqroq o‘qimaganimga afsuslanaman." }, hl: "had studied",
+            note: { en: "I wish + past perfect = regret about something that is finished.", ru: "I wish + Past Perfect = сожаление о том, что уже произошло.", uz: "I wish + Past Perfect = tugab bo‘lgan narsa haqidagi afsus." },
+          },
+          { en: "This bridge was built almost seventy years ago.", tr: { ru: "Этот мост построили почти семьдесят лет назад.", uz: "Bu ko‘prik qariyb yetmish yil oldin qurilgan." }, hl: "was built" },
+          { en: "Timur told me that he would call me after the lesson.", tr: { ru: "Тимур сказал мне, что позвонит после урока.", uz: "Temur menga darsdan keyin qo‘ng‘iroq qilishini aytdi." }, hl: "told me that" },
+          { en: "That can't be Olga — she is in Moscow this week.", tr: { ru: "Это не может быть Ольга — она на этой неделе в Москве.", uz: "Bu Olga bo‘lishi mumkin emas — u bu hafta Moskvada." }, hl: "can't be" },
+          { en: "The woman whose car was stolen called the police immediately.", tr: { ru: "Женщина, у которой угнали машину, сразу позвонила в полицию.", uz: "Mashinasi o‘g‘irlangan ayol darhol politsiyaga qo‘ng‘iroq qildi." }, hl: "whose car" },
+          { en: "Although it was raining, we walked to the museum.", tr: { ru: "Хотя шёл дождь, мы пошли в музей пешком.", uz: "Yomg‘ir yog‘ayotgan bo‘lsa-da, biz muzeyga piyoda bordik." }, hl: "Although" },
+          { en: "She moved to Tashkent in order to study at the conservatory.", tr: { ru: "Она переехала в Ташкент, чтобы учиться в консерватории.", uz: "U konservatoriyada o‘qish uchun Toshkentga ko‘chib keldi." }, hl: "in order to study" },
+        ],
+      },
+      {
+        t: "dialog",
+        lines: [
+          { who: "Tom", voice: "m", text: "Madina! I haven't seen you since the summer. What have you been doing?", tr: { ru: "Мадина! Я не видел тебя с лета. Чем ты занималась?", uz: "Madina! Seni yozdan beri ko‘rmadim. Nimalar qilding?" } },
+          { who: "Madina", voice: "f", text: "I've been preparing for my B1 exam. I took it on Monday and I passed!", tr: { ru: "Я готовилась к экзамену B1. Сдавала в понедельник — и сдала!", uz: "B1 imtihoniga tayyorlanyapgandim. Dushanba kuni topshirdim va o‘tdim!" } },
+          { who: "Tom", voice: "m", text: "Congratulations! You used to say that English grammar was impossible.", tr: { ru: "Поздравляю! Раньше ты говорила, что английская грамматика невозможна.", uz: "Tabriklayman! Ilgari ingliz grammatikasi imkonsiz deb aytarding." } },
+          { who: "Madina", voice: "f", text: "I did. But my teacher told me that I should read something in English every day, and it worked.", tr: { ru: "Говорила. Но учительница сказала мне, что нужно каждый день что-то читать по-английски, и это сработало.", uz: "Aytardim. Lekin o‘qituvchim har kuni ingliz tilida biror narsa o‘qishim kerakligini aytdi va bu ish berdi." } },
+          { who: "Tom", voice: "m", text: "That's good advice. Despite the hard work, you look happy.", tr: { ru: "Хороший совет. Несмотря на тяжёлую работу, ты выглядишь счастливой.", uz: "Yaxshi maslahat. Og‘ir mehnatga qaramay, baxtli ko‘rinasan." } },
+          { who: "Madina", voice: "f", text: "I am. If I had started reading a year earlier, I would have finished the level in the spring.", tr: { ru: "Так и есть. Если бы я начала читать на год раньше, я бы закончила уровень весной.", uz: "Shundayman. Bir yil oldinroq o‘qishni boshlaganimda, darajani bahorda tugatgan bo‘lardim." } },
+          { who: "Tom", voice: "m", text: "Never mind. So what are you going to do next — B2?", tr: { ru: "Ничего страшного. И что ты собираешься делать дальше — B2?", uz: "Zarari yo‘q. Xo‘sh, endi nima qilmoqchisan — B2mi?" } },
+          { who: "Madina", voice: "f", text: "Yes. I'm starting the new course in October so that I can apply to university next year.", tr: { ru: "Да. В октябре начинаю новый курс, чтобы в следующем году подать документы в университет.", uz: "Ha. Kelgusi yil universitetga hujjat topshirishim uchun oktabrda yangi kursni boshlayman." } },
+        ],
+      },
+      {
+        t: "mistakes",
+        items: [
+          {
+            wrong: "I am living in Tashkent since 2019.", right: "I have lived in Tashkent since 2019.",
+            why: { en: "With for and since, English uses the present perfect, not the present continuous: the period started in the past and is still open.", ru: "С for и since в английском используется Present Perfect, а не Present Continuous: период начался в прошлом и ещё не закрыт.", uz: "for va since bilan ingliz tilida Present Continuous emas, Present Perfect ishlatiladi: davr o‘tmishda boshlangan va hamon ochiq." },
+          },
+          {
+            wrong: "If I would have more time, I would travel.", right: "If I had more time, I would travel.",
+            why: { en: "would never appears in the if-part. The second conditional is If + past simple, would + base verb.", ru: "would никогда не стоит в части с if. Второй тип: If + Past Simple, would + начальная форма.", uz: "would hech qachon if qismida kelmaydi. Ikkinchi tur: If + Past Simple, would + asosiy fe’l." },
+          },
+          {
+            wrong: "He said me that he was tired.", right: "He told me that he was tired.",
+            why: { en: "say does not take a person directly: say something (to somebody) but tell somebody something.", ru: "say не берёт человека напрямую: say something (to somebody), но tell somebody something.", uz: "say shaxsni to‘g‘ridan to‘g‘ri olmaydi: say something (to somebody), lekin tell somebody something." },
+          },
+          {
+            wrong: "I am used to get up at six.", right: "I am used to getting up at six.",
+            why: { en: "In be / get used to, the word to is a preposition, so a verb after it takes -ing. Compare: I used to get up at six (a past habit).", ru: "В be / get used to слово to — предлог, поэтому глагол после него получает -ing. Сравните: I used to get up at six (прошлая привычка).", uz: "be / get used to dagi to — predlog, shuning uchun undan keyingi fe’l -ing oladi. Solishtiring: I used to get up at six (o‘tmish odati)." },
+          },
+          {
+            wrong: "Despite of the rain, we went out.", right: "Despite the rain, we went out.",
+            why: { en: "despite takes no of. Use despite / in spite of + noun or -ing, and although + a full clause.", ru: "После despite нет of. Используйте despite / in spite of + существительное или -ing и although + целое предложение.", uz: "despite dan keyin of kelmaydi. despite / in spite of + ot yoki -ing, although + to‘liq gap ishlating." },
+          },
+          {
+            wrong: "My phone was stole last week.", right: "My phone was stolen last week.",
+            why: { en: "The passive needs the third form (past participle), not the past simple: steal – stole – stolen.", ru: "Пассиву нужна третья форма (причастие), а не Past Simple: steal – stole – stolen.", uz: "Majhul nisbatga Past Simple emas, uchinchi shakl (sifatdosh) kerak: steal – stole – stolen." },
+          },
+        ],
+      },
+      {
+        t: "ex", ex: {
+          id: "b1-review-e1", kind: "mc", instr: CHOOSE,
+          prompt: "Choose the correct sentence.",
+          options: ["I have known Aziz since we were at school.", "I know Aziz since we were at school.", "I am knowing Aziz since we were at school."], answer: 0,
+          wrong: { 1: { en: "With since you need the present perfect: have known.", ru: "С since нужен Present Perfect: have known.", uz: "since bilan Present Perfect kerak: have known." } },
+          hint: { en: "since opens a period that is still going on.", ru: "since открывает период, который ещё продолжается.", uz: "since hamon davom etayotgan davrni ochadi." },
+          why: { en: "for and since + present perfect. know is a state verb, so no continuous form.", ru: "for и since + Present Perfect. know — глагол состояния, поэтому continuous не используется.", uz: "for va since + Present Perfect. know — holat fe’li, shuning uchun continuous ishlatilmaydi." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "b1-review-e2", kind: "fill", instr: FILL_VERB,
+          prompt: "Olga is exhausted. She ___ (work) in the garden all morning.",
+          answer: ["has been working", "'s been working"],
+          hint: { en: "How long + a visible result now.", ru: "Как долго + видимый результат сейчас.", uz: "Qancha vaqt + hozirgi ko‘rinib turgan natija." },
+          why: { en: "has been working: the present perfect continuous explains why she is tired now.", ru: "has been working: Present Perfect Continuous объясняет, почему она устала сейчас.", uz: "has been working: Present Perfect Continuous u nega hozir charchaganini izohlaydi." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "b1-review-e3", kind: "fill", instr: FILL_VERB,
+          prompt: "When we got to the station, the train ___ (already / leave).",
+          answer: ["had already left", "'d already left"],
+          hint: { en: "Which event happened first?", ru: "Какое событие произошло раньше?", uz: "Qaysi voqea avvalroq sodir bo‘lgan?" },
+          why: { en: "had already left — the past perfect marks the earlier of two past events.", ru: "had already left — Past Perfect отмечает более раннее из двух прошлых событий.", uz: "had already left — Past Perfect o‘tmishdagi ikki voqeadan avvalgisini belgilaydi." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "b1-review-e4", kind: "mc", instr: CHOOSE,
+          prompt: "Which sentence means «this is normal for me now»?",
+          options: ["I'm used to working at night.", "I used to work at night.", "I would work at night."], answer: 0,
+          wrong: { 1: { en: "That means it was a habit in the past and it has stopped.", ru: "Это значит, что раньше была привычка, а теперь её нет.", uz: "Bu ilgari odat bo‘lgan, endi esa yo‘q degani." } },
+          hint: { en: "Look for be + used to + -ing.", ru: "Ищите be + used to + -ing.", uz: "be + used to + -ing ni qidiring." },
+          why: { en: "be used to + -ing = the situation feels normal. used to + base verb = a finished past habit.", ru: "be used to + -ing — ситуация привычна. used to + начальная форма — завершившаяся прошлая привычка.", uz: "be used to + -ing — vaziyat odatiy. used to + asosiy fe’l — tugagan o‘tmish odati." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "b1-review-e5", kind: "fill", instr: FILL_VERB,
+          prompt: "Dilnoza has just moved to London and she isn't used to ___ (drive) on the left.",
+          answer: ["driving"],
+          hint: { en: "After the preposition to we need -ing.", ru: "После предлога to нужен -ing.", uz: "to predlogidan keyin -ing kerak." },
+          why: { en: "be used to + -ing: isn't used to driving. Compare didn't use to drive (a past habit).", ru: "be used to + -ing: isn't used to driving. Сравните didn't use to drive (прошлая привычка).", uz: "be used to + -ing: isn't used to driving. didn't use to drive (o‘tmish odati) bilan solishtiring." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "b1-review-e6", kind: "mc", instr: CHOOSE,
+          prompt: "Look at those black clouds! It ___ rain.",
+          options: ["is going to", "will", "is raining"], answer: 0,
+          wrong: { 1: { en: "will is for a prediction without evidence; here the evidence is in the sky.", ru: "will — прогноз без доказательств; здесь доказательство прямо в небе.", uz: "will — dalilsiz bashorat; bu yerda dalil osmonda turibdi." } },
+          hint: { en: "You can see the evidence right now.", ru: "Доказательство видно прямо сейчас.", uz: "Dalil hozirning o‘zida ko‘rinib turibdi." },
+          why: { en: "be going to is used when something you can see makes the future obvious.", ru: "be going to используется, когда будущее очевидно по тому, что вы видите.", uz: "Ko‘rib turgan narsa kelajakni aniq qilib tursa, be going to ishlatiladi." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "b1-review-e7", kind: "fill", instr: FILL_VERB,
+          prompt: "If I ___ (be) you, I would apologise to Timur.",
+          answer: ["were", "was"],
+          hint: { en: "Second conditional: the if-part is in the past form.", ru: "Второй тип: в части с if — прошедшая форма.", uz: "Ikkinchi tur: if qismida o‘tgan zamon shakli." },
+          why: { en: "If I were you… is the classic advice pattern. was is also heard in speech, but were is the safe written form.", ru: "If I were you… — классическая формула совета. was встречается в речи, но were — надёжная письменная форма.", uz: "If I were you… — maslahatning mumtoz shakli. Og‘zaki nutqda was ham uchraydi, lekin yozma shakli were ishonchli." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "b1-review-e8", kind: "fill", instr: FILL_VERB,
+          prompt: "I didn't revise enough. I wish I ___ (study) harder for this test.",
+          answer: ["had studied", "'d studied"],
+          hint: { en: "The test is over: this is a regret about the past.", ru: "Тест уже позади: это сожаление о прошлом.", uz: "Test tugadi: bu o‘tmishdagi afsus." },
+          why: { en: "I wish + past perfect for a past regret; I wish + past simple for a present wish.", ru: "I wish + Past Perfect — сожаление о прошлом; I wish + Past Simple — желание о настоящем.", uz: "I wish + Past Perfect — o‘tmishdagi afsus; I wish + Past Simple — hozirgi orzu." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "b1-review-e9", kind: "mc", instr: CHOOSE,
+          prompt: "Which sentence is a correct passive?",
+          options: ["The letters are delivered every morning.", "The letters are deliver every morning.", "The letters delivering every morning."], answer: 0,
+          hint: { en: "be + third form.", ru: "be + третья форма.", uz: "be + uchinchi shakl." },
+          why: { en: "The passive is be + past participle: are delivered, was built, has been stolen.", ru: "Пассив — это be + причастие: are delivered, was built, has been stolen.", uz: "Majhul nisbat — be + sifatdosh: are delivered, was built, has been stolen." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "b1-review-e10", kind: "fill", instr: FILL_VERB,
+          prompt: "The old bridge over the river ___ (build) in 1954.",
+          answer: ["was built"],
+          hint: { en: "We do not know or care who built it.", ru: "Мы не знаем или не важно, кто его построил.", uz: "Uni kim qurganini bilmaymiz yoki bu muhim emas." },
+          why: { en: "was built: past passive = was / were + past participle.", ru: "was built: пассив в прошедшем = was / were + причастие.", uz: "was built: o‘tgan zamon majhul nisbati = was / were + sifatdosh." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "b1-review-e11", kind: "fill", instr: FILL_VERB,
+          prompt: "«I am waiting for you outside.» → She said that she ___ (wait) for me outside.",
+          answer: ["was waiting"],
+          hint: { en: "In reported speech every tense steps back.", ru: "В косвенной речи каждое время сдвигается назад.", uz: "O‘zlashtirma gapda har bir zamon orqaga suriladi." },
+          why: { en: "am waiting → was waiting, and you → me. The tense and the pronouns both move.", ru: "am waiting → was waiting, а you → me. Сдвигаются и время, и местоимения.", uz: "am waiting → was waiting, you → me. Zamon ham, olmoshlar ham o‘zgaradi." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "b1-review-e12", kind: "mc", instr: CHOOSE,
+          prompt: "The lights are on and the car is outside. Somebody ___ be at home.",
+          options: ["must", "can't", "needn't"], answer: 0,
+          wrong: { 1: { en: "can't means you are sure it is NOT true, but the evidence says the opposite.", ru: "can't значит «уверен, что это НЕ так», а доказательства говорят об обратном.", uz: "can't «ishonchim komil, bunday EMAS» degani, dalillar esa teskarisini aytadi." } },
+          hint: { en: "The evidence makes you sure it IS true.", ru: "Доказательства убеждают, что это ТАК.", uz: "Dalillar bunday ekaniga ishontiradi." },
+          why: { en: "must + be = I am sure it is true. can't + be = I am sure it is not. might / could = perhaps.", ru: "must + be — уверен, что это так. can't + be — уверен, что нет. might / could — возможно.", uz: "must + be — shunday ekaniga ishonaman. can't + be — emasligiga ishonaman. might / could — balki." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "b1-review-e13", kind: "multi", instr: CHOOSE_ALL,
+          prompt: "Which sentences with relative clauses are correct?",
+          options: ["The man who lives next door is a photographer.", "The book which I bought yesterday is excellent.", "The woman which teaches us English is from Moscow.", "The city where I was born is very small.", "The student whose phone rang left the room."], answer: [0, 1, 3, 4],
+          hint: { en: "which is for things, who for people.", ru: "which — для предметов, who — для людей.", uz: "which — narsalar uchun, who — odamlar uchun." },
+          why: { en: "The woman WHO teaches us English… Use who or that for people, which or that for things, where for places and whose for possession.", ru: "The woman WHO teaches us English… Для людей — who или that, для предметов — which или that, для мест — where, для принадлежности — whose.", uz: "The woman WHO teaches us English… Odamlar uchun who yoki that, narsalar uchun which yoki that, joylar uchun where, egalik uchun whose." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "b1-review-e14", kind: "fill", instr: ONE_WORD,
+          prompt: "That is the neighbour ___ dog barks all night.",
+          answer: ["whose"],
+          tr: { ru: "Это тот сосед, чья собака лает всю ночь.", uz: "Bu — iti tun bo‘yi huradigan qo‘shni." },
+          hint: { en: "The dog belongs to the neighbour.", ru: "Собака принадлежит соседу.", uz: "It qo‘shnining iti." },
+          why: { en: "whose shows possession inside a relative clause: the neighbour whose dog…", ru: "whose показывает принадлежность внутри относительного придаточного: the neighbour whose dog…", uz: "whose nisbiy ergash gap ichida egalikni ko‘rsatadi: the neighbour whose dog…" },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "b1-review-e15", kind: "match", instr: MATCH,
+          pairs: [
+            { en: "I enjoy", m: { en: "+ -ing: I enjoy reading in the evening.", ru: "+ -ing: I enjoy reading in the evening.", uz: "+ -ing: I enjoy reading in the evening." } },
+            { en: "I decided", m: { en: "+ to: I decided to change my job.", ru: "+ to: I decided to change my job.", uz: "+ to: I decided to change my job." } },
+            { en: "I'm good at", m: { en: "preposition + -ing: I'm good at swimming.", ru: "предлог + -ing: I'm good at swimming.", uz: "predlog + -ing: I'm good at swimming." } },
+            { en: "My parents let me", m: { en: "+ base verb: They let me stay out late.", ru: "+ начальная форма: They let me stay out late.", uz: "+ asosiy fe’l: They let me stay out late." } },
+            { en: "I managed", m: { en: "+ to for a difficult success: I managed to finish on time.", ru: "+ to для трудного успеха: I managed to finish on time.", uz: "+ to qiyin erishilgan natija uchun: I managed to finish on time." } },
+          ],
+          hint: { en: "Each verb has a fixed pattern you simply learn.", ru: "У каждого глагола своя устойчивая модель, её надо просто запомнить.", uz: "Har bir fe’lning qat’iy modeli bor, uni shunchaki yod olish kerak." },
+          why: { en: "enjoy / avoid / finish + -ing · decide / hope / manage + to · let / make somebody + base verb · preposition + -ing.", ru: "enjoy / avoid / finish + -ing · decide / hope / manage + to · let / make somebody + начальная форма · предлог + -ing.", uz: "enjoy / avoid / finish + -ing · decide / hope / manage + to · let / make somebody + asosiy fe’l · predlog + -ing." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "b1-review-e16", kind: "fix", instr: FIX,
+          sentence: "Although the heavy rain, the match continued.", at: 0, answer: ["Despite"],
+          hint: { en: "although needs a subject and a verb; here there is only a noun phrase.", ru: "после although нужны подлежащее и сказуемое; здесь только именная группа.", uz: "although dan keyin ega va kesim kerak; bu yerda esa faqat ot birikmasi bor." },
+          why: { en: "Despite the heavy rain, the match continued. Use despite / in spite of + noun, but although + subject + verb (although it was raining). Never write despite of.", ru: "Despite the heavy rain, the match continued. despite / in spite of + существительное, а although + подлежащее + сказуемое (although it was raining). И никогда не пишите despite of.", uz: "Despite the heavy rain, the match continued. despite / in spite of + ot, although esa + ega + kesim (although it was raining). Hech qachon despite of deb yozmang." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "b1-review-e17", kind: "fix", instr: FIX,
+          sentence: "Aziz said me that he had forgotten his notebook.", at: 1, answer: ["told"],
+          hint: { en: "Which reporting verb takes a person straight after it?", ru: "Какой глагол речи берёт человека сразу после себя?", uz: "Qaysi nutq fe’li o‘zidan keyin darhol shaxsni oladi?" },
+          why: { en: "Aziz told me that he had forgotten his notebook. tell somebody something, but say something to somebody.", ru: "Aziz told me that he had forgotten his notebook. tell somebody something, но say something to somebody.", uz: "Aziz told me that he had forgotten his notebook. tell somebody something, lekin say something to somebody." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "b1-review-e18", kind: "order", instr: ORDER,
+          words: ["She", "went", "to", "London", "to", "improve", "her", "English."],
+          tr: { ru: "Она поехала в Лондон, чтобы улучшить свой английский.", uz: "U ingliz tilini yaxshilash uchun Londonga bordi." },
+          hint: { en: "The purpose comes after the main action.", ru: "Цель идёт после основного действия.", uz: "Maqsad asosiy harakatdan keyin keladi." },
+          why: { en: "She went to London to improve her English. to + base verb answers the question «why?».", ru: "She went to London to improve her English. to + начальная форма отвечает на вопрос «зачем?».", uz: "She went to London to improve her English. to + asosiy fe’l «nima uchun?» savoliga javob beradi." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "b1-review-e19", kind: "order", instr: ORDER,
+          words: ["Although", "it", "was", "raining,", "we", "walked", "to", "the", "museum."],
+          tr: { ru: "Хотя шёл дождь, мы пошли в музей пешком.", uz: "Yomg‘ir yog‘ayotgan bo‘lsa-da, biz muzeyga piyoda bordik." },
+          hint: { en: "Although + clause, then the main clause after the comma.", ru: "Although + придаточное, затем после запятой — главное предложение.", uz: "Although + ergash gap, verguldan keyin esa bosh gap." },
+          why: { en: "Although it was raining, we walked to the museum. Although is followed by a subject and a verb, not by a noun.", ru: "Although it was raining, we walked to the museum. После although идут подлежащее и сказуемое, а не существительное.", uz: "Although it was raining, we walked to the museum. Although dan keyin ot emas, ega va kesim keladi." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "b1-review-e20", kind: "dict", instr: DICT,
+          say: "I have been learning English for three years and I have just passed my exam.",
+          answer: ["I have been learning English for three years and I have just passed my exam.", "I've been learning English for three years and I've just passed my exam."],
+          hint: { en: "Two perfect forms: one continuous, one simple.", ru: "Две перфектные формы: одна длительная, одна простая.", uz: "Ikkita perfekt shakl: biri davomli, biri oddiy." },
+          why: { en: "have been learning for three years (how long) + have just passed (news). Both connect the past with now.", ru: "have been learning for three years (как долго) + have just passed (новость). Обе формы связывают прошлое с настоящим.", uz: "have been learning for three years (qancha vaqt) + have just passed (yangilik). Ikkalasi ham o‘tmishni hozir bilan bog‘laydi." },
+        },
+      },
+      {
+        t: "speak", mode: "shadow",
+        prompt: {
+          en: "Say these six sentences aloud. Each one uses a different B1 structure — stress the grammar word in the middle of the sentence.",
+          ru: "Произнесите эти шесть предложений вслух. В каждом — своя грамматическая конструкция уровня B1; выделяйте голосом грамматическое слово в середине предложения.",
+          uz: "Bu oltita gapni ovoz chiqarib ayting. Har birida B1 darajasining boshqa konstruksiyasi bor — gap o‘rtasidagi grammatik so‘zni ohang bilan ajrating.",
+        },
+        lines: [
+          { voice: "f", text: "I have been learning English since I was twelve.", tr: { ru: "Я учу английский с двенадцати лет.", uz: "Men o‘n ikki yoshimdan beri ingliz tilini o‘rganaman." } },
+          { voice: "m", text: "When I arrived, everybody had already gone home.", tr: { ru: "Когда я пришёл, все уже ушли домой.", uz: "Men kelganimda, hamma allaqachon uyiga ketgan edi." } },
+          { voice: "f2", text: "If I lived in London, I would speak English every day.", tr: { ru: "Если бы я жил в Лондоне, я бы говорил по-английски каждый день.", uz: "Londonda yashaganimda, har kuni ingliz tilida gapirardim." } },
+          { voice: "m2", text: "This mosque was built more than five hundred years ago.", tr: { ru: "Эта мечеть была построена более пятисот лет назад.", uz: "Bu masjid besh yuz yildan ko‘proq vaqt oldin qurilgan." } },
+          { voice: "f", text: "She told me that she would call me after the lesson.", tr: { ru: "Она сказала мне, что позвонит после урока.", uz: "U menga darsdan keyin qo‘ng‘iroq qilishini aytdi." } },
+          { voice: "m", text: "Although the exam was difficult, I managed to pass it.", tr: { ru: "Хотя экзамен был трудным, мне удалось его сдать.", uz: "Imtihon qiyin bo‘lsa-da, uni topshira oldim." } },
+        ],
+      },
+      {
+        t: "write", min: 120,
+        prompt: {
+          en: "Write about your year of learning English (120–150 words). Use at least six different B1 structures and underline them: a present perfect, a past perfect, used to or be used to, a second conditional or a wish, a passive, reported speech, a relative clause, although or despite, and a purpose clause.",
+          ru: "Напишите о своём годе изучения английского (120–150 слов). Используйте не меньше шести разных конструкций уровня B1 и подчеркните их: Present Perfect, Past Perfect, used to или be used to, второй тип условного или wish, пассив, косвенную речь, относительное придаточное, although или despite и придаточное цели.",
+          uz: "Ingliz tilini o‘rgangan yilingiz haqida yozing (120–150 so‘z). B1 darajasining kamida oltita turli konstruksiyasidan foydalaning va ularni tagiga chizing: Present Perfect, Past Perfect, used to yoki be used to, ikkinchi tur shart gap yoki wish, majhul nisbat, o‘zlashtirma gap, nisbiy ergash gap, although yoki despite va maqsad ergash gapi.",
+        },
+        tips: [
+          { en: "Start with the present perfect: I have been studying English for…", ru: "Начните с Present Perfect: I have been studying English for…", uz: "Present Perfect bilan boshlang: I have been studying English for…" },
+          { en: "Add one sentence with although or despite — it instantly makes your writing sound B1.", ru: "Добавьте предложение с although или despite — текст сразу зазвучит на уровне B1.", uz: "although yoki despite bilan bitta gap qo‘shing — matn darhol B1 darajasida eshitiladi." },
+          { en: "Finish with a purpose clause: I am starting B2 so that I can…", ru: "Закончите придаточным цели: I am starting B2 so that I can…", uz: "Maqsad ergash gapi bilan yakunlang: I am starting B2 so that I can…" },
+        ],
+        model: "I have been learning English seriously for about a year. Before that I used to think that grammar was a wall that nobody could climb. When I started this level, I had already forgotten most of the irregular verbs, so the first month was hard. My teacher told me that I should read one short article every day, and I am now used to reading in English before I go to sleep. The exercise that helped me most was dictation, because it was corrected immediately. Although I still make mistakes with articles, I can understand films without subtitles. If I had more free time, I would also join a speaking club. Next month I am starting the B2 course so that I can apply to a university abroad.",
+        modelTr: {
+          ru: "Я серьёзно учу английский уже около года. До этого я считал, что грамматика — это стена, на которую никто не может забраться. Когда я начал этот уровень, я уже забыл большинство неправильных глаголов, поэтому первый месяц был трудным. Преподаватель сказал мне, что надо каждый день читать по одной короткой статье, и теперь я привык читать по-английски перед сном. Больше всего мне помогли диктанты, потому что их сразу проверяли. Хотя я всё ещё ошибаюсь в артиклях, я понимаю фильмы без субтитров. Если бы у меня было больше свободного времени, я бы ещё записался в разговорный клуб. В следующем месяце я начинаю курс B2, чтобы подать документы в зарубежный университет.",
+          uz: "Men ingliz tilini bir yilcha vaqtdan beri jiddiy o‘rganyapman. Undan oldin grammatikani hech kim chiqa olmaydigan devor deb o‘ylardim. Bu darajani boshlaganimda, noto‘g‘ri fe’llarning ko‘pini allaqachon unutgan edim, shuning uchun birinchi oy og‘ir kechdi. O‘qituvchim menga har kuni bitta qisqa maqola o‘qishim kerakligini aytdi va endi uxlashdan oldin ingliz tilida o‘qishga ko‘nikib qoldim. Menga eng ko‘p yordam bergan mashq — diktant, chunki u darhol tekshirilardi. Artikllarda hamon xato qilsam-da, filmlarni subtitrlarsiz tushunaman. Bo‘sh vaqtim ko‘proq bo‘lganda, suhbat klubiga ham yozilardim. Kelgusi oy chet el universitetiga hujjat topshirishim uchun B2 kursini boshlayman.",
+        },
+      },
+    ],
+    quiz: [
+      {
+        id: "b1-review-q1", kind: "mc", instr: CHOOSE,
+        prompt: "Choose the correct sentence.",
+        options: ["If I were rich, I would travel around the world.", "If I would be rich, I would travel around the world.", "If I am rich, I would travel around the world."], answer: 0,
+        hint: { en: "The if-part of the second conditional uses a past form.", ru: "В части с if второго типа — прошедшая форма.", uz: "Ikkinchi turdagi if qismida o‘tgan zamon shakli bo‘ladi." },
+        why: { en: "If + past simple, would + base verb. would never goes inside the if-clause.", ru: "If + Past Simple, would + начальная форма. would никогда не ставится внутри придаточного с if.", uz: "If + Past Simple, would + asosiy fe’l. would hech qachon if ergash gapi ichiga qo‘yilmaydi." },
+      },
+      {
+        id: "b1-review-q2", kind: "fill", instr: FILL_VERB,
+        prompt: "My bicycle ___ (steal) last night, and I have not found it yet.",
+        answer: ["was stolen"],
+        hint: { en: "We do not know who did it.", ru: "Мы не знаем, кто это сделал.", uz: "Buni kim qilganini bilmaymiz." },
+        why: { en: "was stolen: past passive = was + past participle. steal – stole – stolen.", ru: "was stolen: пассив в прошедшем = was + причастие. steal – stole – stolen.", uz: "was stolen: o‘tgan zamon majhuli = was + sifatdosh. steal – stole – stolen." },
+      },
+      {
+        id: "b1-review-q3", kind: "fix", instr: FIX,
+        sentence: "Madina said me that she had passed the exam.", at: 1, answer: ["told"],
+        hint: { en: "say or tell before a person?", ru: "say или tell перед человеком?", uz: "Shaxsdan oldin say yoki tell?" },
+        why: { en: "Madina told me that she had passed the exam. tell + person; say + (to) person.", ru: "Madina told me that she had passed the exam. tell + человек; say + (to) человек.", uz: "Madina told me that she had passed the exam. tell + shaxs; say + (to) shaxs." },
+      },
+      {
+        id: "b1-review-q4", kind: "multi", instr: CHOOSE_ALL,
+        prompt: "Which sentences are correct?",
+        options: ["I'm used to getting up at five.", "I enjoy to read before bed.", "Despite the noise, I slept well.", "She managed to finish the report.", "Although of the rain, we went out."], answer: [0, 2, 3],
+        hint: { en: "Check the pattern after each word: used to, enjoy, despite, manage, although.", ru: "Проверьте модель после каждого слова: used to, enjoy, despite, manage, although.", uz: "Har bir so‘zdan keyingi modelni tekshiring: used to, enjoy, despite, manage, although." },
+        why: { en: "enjoy + -ing (enjoy reading) and although + a clause (although it was raining). The other three are correct as they stand.", ru: "enjoy + -ing (enjoy reading) и although + предложение (although it was raining). Остальные три верны.", uz: "enjoy + -ing (enjoy reading) va although + gap (although it was raining). Qolgan uchtasi to‘g‘ri." },
+      },
+      {
+        id: "b1-review-q5", kind: "order", instr: ORDER,
+        words: ["I", "have", "never", "been", "to", "Khiva,", "but", "my", "sister", "has."],
+        tr: { ru: "Я никогда не был в Хиве, а моя сестра была.", uz: "Men hech qachon Xivada bo‘lmaganman, lekin singlim bo‘lgan." },
+        hint: { en: "never goes between have and the past participle.", ru: "never стоит между have и причастием.", uz: "never have bilan sifatdosh orasida turadi." },
+        why: { en: "I have never been to Khiva, but my sister has. The short answer has avoids repeating been to Khiva.", ru: "I have never been to Khiva, but my sister has. Краткий ответ has позволяет не повторять been to Khiva.", uz: "I have never been to Khiva, but my sister has. Qisqa javob has been to Khiva ni takrorlamaslikka imkon beradi." },
+      },
+    ],
+  },
+];

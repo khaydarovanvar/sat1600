@@ -1,6 +1,6 @@
 /* English Academy · unit b1-u19 — lesson content, loaded on demand. */
 import type { ELesson } from "../../../english";
-import { CHOOSE, CHOOSE_ALL, ORDER, ORDER_Q, FIX, LISTEN, DICT } from "./shared";
+import { CHOOSE, CHOOSE_ALL, ORDER_Q, FIX, LISTEN, DICT } from "./shared";
 
 export const LESSONS: ELesson[] = [
   {
@@ -1592,6 +1592,418 @@ export const LESSONS: ELesson[] = [
         answer: [0, 2, 4],
         hint: { en: "Conjunctions, prepositions and auxiliary verbs.", ru: "Союзы, предлоги и вспомогательные глаголы.", uz: "Bog‘lovchilar, predloglar va yordamchi fe’llar." },
         why: { en: "and /ən/, for /fə/ and was /wəz/ are weak forms. house and beautiful are content words and always carry a beat.", ru: "and /ən/, for /fə/ и was /wəz/ — слабые формы. house и beautiful — знаменательные слова и всегда несут удар.", uz: "and /ən/, for /fə/ va was /wəz/ — kuchsiz shakllar. house va beautiful — mazmunli so‘zlar va doim zarb oladi." },
+      },
+    ],
+  },
+  {
+    id: "b1-connected", level: "b1", unit: "b1-u19", title: "Connected speech: gonna, wanna",
+    mins: 15, skills: ["pronunciation", "listening", "speaking"],
+    goal: {
+      en: "You will be able to recognise the reduced forms of fast speech — gonna, wanna, gotta, kinda, dunno, would've, didja, whaddaya — understand films and songs much better, and know exactly when you must NOT write them.",
+      ru: "Вы научитесь узнавать сокращённые формы быстрой речи — gonna, wanna, gotta, kinda, dunno, would've, didja, whaddaya, — намного лучше понимать фильмы и песни и будете точно знать, когда писать их НЕЛЬЗЯ.",
+      uz: "Siz tez nutqdagi qisqargan shakllarni — gonna, wanna, gotta, kinda, dunno, would've, didja, whaddaya — tanishni o‘rganasiz, film va qo‘shiqlarni ancha yaxshi tushunasiz hamda ularni qachon yozish MUMKIN EMASLIGINI aniq bilib olasiz.",
+    },
+    blocks: [
+      {
+        t: "explain",
+        head: { en: "Fast speech melts words together", ru: "Быстрая речь сплавляет слова", uz: "Tez nutq so‘zlarni eritib yuboradi" },
+        body: {
+          en: "In relaxed speech, groups of weak words melt into a single sound: going to → gonna, want to → wanna, got to → gotta, kind of → kinda, out of → outta, give me → gimme, let me → lemme, don't know → dunno. These are not slang or lazy English: every native speaker produces them, in Britain and in America, in a chat with friends and in a relaxed interview. They exist because the words are all unstressed, and English squeezes everything between two strong beats. If you have never studied them, fast English sounds like one long noise and you keep asking people to repeat. The good news is that you only need to RECOGNISE them — your own pronunciation can stay slow and clear.",
+          ru: "В непринуждённой речи группы безударных слов сливаются в один звук: going to → gonna, want to → wanna, got to → gotta, kind of → kinda, out of → outta, give me → gimme, let me → lemme, don't know → dunno. Это не сленг и не «ленивый» английский: так говорят все носители — и в Британии, и в Америке, и в разговоре с друзьями, и в спокойном интервью. Эти формы появляются потому, что все эти слова безударные, а английский сжимает всё, что стоит между двумя сильными ударами. Если вы их никогда не изучали, быстрая речь звучит как сплошной шум, и вам постоянно приходится просить повторить. Хорошая новость: вам нужно только УЗНАВАТЬ их на слух — говорить вы можете по-прежнему медленно и чётко.",
+          uz: "Erkin nutqda urg‘usiz so‘z guruhlari bitta tovushga aylanib ketadi: going to → gonna, want to → wanna, got to → gotta, kind of → kinda, out of → outta, give me → gimme, let me → lemme, don't know → dunno. Bu jargon yoki “dangasa” ingliz tili emas: bunday shakllarni barcha ona tili sohiblari — Britaniyada ham, Amerikada ham, do‘stlar bilan suhbatda ham, erkin intervyuda ham — ishlatadi. Ular shuning uchun paydo bo‘ladiki, bu so‘zlarning hammasi urg‘usiz, ingliz tili esa ikki kuchli zarb orasidagi hamma narsani siqadi. Agar ularni hech o‘rganmagan bo‘lsangiz, tez nutq yaxlit shovqinday eshitiladi va doim qaytarishni so‘rashga to‘g‘ri keladi. Yaxshi xabar: sizga ularni faqat TANISH kerak — o‘z talaffuzingiz sekin va aniq qolishi mumkin.",
+        },
+        rules: [
+          { en: "going to + verb → gonna /ˈɡənə/: I'm gonna call you later.", ru: "going to + глагол → gonna /ˈɡənə/: I'm gonna call you later.", uz: "going to + fe’l → gonna /ˈɡənə/: I'm gonna call you later." },
+          { en: "want to → wanna /ˈwɒnə/ · got to → gotta /ˈɡɒtə/ · have to → hafta.", ru: "want to → wanna /ˈwɒnə/ · got to → gotta /ˈɡɒtə/ · have to → hafta.", uz: "want to → wanna /ˈwɒnə/ · got to → gotta /ˈɡɒtə/ · have to → hafta." },
+          { en: "kind of → kinda · sort of → sorta · out of → outta · a lot of → a lotta.", ru: "kind of → kinda · sort of → sorta · out of → outta · a lot of → a lotta.", uz: "kind of → kinda · sort of → sorta · out of → outta · a lot of → a lotta." },
+          { en: "give me → gimme · let me → lemme · don't know → dunno.", ru: "give me → gimme · let me → lemme · don't know → dunno.", uz: "give me → gimme · let me → lemme · don't know → dunno." },
+        ],
+        pattern: "going to → gonna · want to → wanna · got to → gotta",
+      },
+      {
+        t: "explain",
+        head: { en: "Hear them, but do not write them", ru: "Слышать — да, писать — нет", uz: "Eshiting, lekin yozmang" },
+        body: {
+          en: "Reduced forms belong to SPEECH. In an exam, an essay, a letter or an email you always write the full forms: I am going to call you, I want to learn, I have got to go. A teacher will mark gonna as a mistake in writing, even though the same teacher says it ten times a day. There are two more traps. First, gonna replaces going to only before a VERB: I'm gonna visit London is fine, but I'm going to London (a place) can never become “I'm gonna London”. Second, wanna and gonna do not work after he, she or it, because those forms need an -s: she wants to go, he is going to help — never “she wanna go”. And after gonna or wanna you never add another to: I'm gonna call, not “I'm gonna to call”.",
+          ru: "Сокращённые формы принадлежат УСТНОЙ речи. На экзамене, в эссе, письме или электронном письме всегда пишите полные формы: I am going to call you, I want to learn, I have got to go. Преподаватель засчитает gonna в письменной работе как ошибку, хотя сам говорит так десять раз в день. Есть ещё две ловушки. Во-первых, gonna заменяет going to только перед ГЛАГОЛОМ: I'm gonna visit London — нормально, а I'm going to London (место) никогда не превращается в «I'm gonna London». Во-вторых, wanna и gonna не работают после he, she, it, потому что этим формам нужно -s: she wants to go, he is going to help — но не «she wanna go». И после gonna или wanna никогда не добавляется ещё одно to: I'm gonna call, а не «I'm gonna to call».",
+          uz: "Qisqargan shakllar OG‘ZAKI nutqqa tegishli. Imtihonda, inshoda, xatda yoki elektron xatda doim to‘liq shaklni yozasiz: I am going to call you, I want to learn, I have got to go. O‘qituvchi yozma ishda gonna ni xato deb belgilaydi, garchi o‘zi kuniga o‘n marta shunday aytsa ham. Yana ikki tuzoq bor. Birinchidan, gonna going to ni faqat FE’L oldidan almashtiradi: I'm gonna visit London to‘g‘ri, lekin I'm going to London (joy) hech qachon “I'm gonna London” ga aylanmaydi. Ikkinchidan, wanna va gonna he, she, it dan keyin ishlamaydi, chunki bu shakllarga -s kerak: she wants to go, he is going to help — “she wanna go” emas. Va gonna yoki wanna dan keyin hech qachon yana bitta to qo‘shilmaydi: I'm gonna call, “I'm gonna to call” emas.",
+        },
+        rules: [
+          { en: "Writing, always: going to, want to, got to, kind of, don't know.", ru: "На письме всегда: going to, want to, got to, kind of, don't know.", uz: "Yozuvda doim: going to, want to, got to, kind of, don't know." },
+          { en: "gonna only before a verb: I'm gonna leave. NOT “I'm gonna the shop.”", ru: "gonna только перед глаголом: I'm gonna leave. НЕ «I'm gonna the shop».", uz: "gonna faqat fe’l oldidan: I'm gonna leave. “I'm gonna the shop” EMAS." },
+          { en: "No wanna / gonna after he, she, it: she wants to go, he's going to help.", ru: "После he, she, it нет wanna / gonna: she wants to go, he's going to help.", uz: "he, she, it dan keyin wanna / gonna yo‘q: she wants to go, he's going to help." },
+          { en: "Never add to after them: “gonna to call” and “wanna to learn” are always wrong.", ru: "Не добавляйте после них to: «gonna to call» и «wanna to learn» всегда ошибка.", uz: "Ulardan keyin to qo‘shmang: “gonna to call” va “wanna to learn” har doim xato." },
+        ],
+        pattern: "speech: I'm gonna go ↔ writing: I am going to go",
+      },
+      {
+        t: "explain",
+        head: { en: "Questions, would've and missing sounds", ru: "Вопросы, would've и исчезающие звуки", uz: "Savollar, would've va yo‘qolgan tovushlar" },
+        body: {
+          en: "Questions melt too, because the auxiliary and the pronoun are both weak: did you → /ˈdɪdʒə/ (didja), don't you → /ˈdəʊntʃə/, what do you → /ˈwɒdəjə/ (whaddaya), what are you → /ˈwɒtəjə/. Perfect modals do the same: would have → would've /ˈwʊdəv/, should have → should've, could have → could've. Because would've sounds exactly like “would of”, even native speakers write “should of” — it is always wrong: the word is have. Finally, remember elision, the sound that disappears: a /t/ or /d/ between two consonants is usually dropped — next door sounds like “neks door”, last night like “las night”, old man like “ol man”. Add linking from the previous lesson and you can see why fast English has so few clear edges: an hour, pick it up, go out.",
+          ru: "Вопросы тоже сплавляются, потому что и вспомогательный глагол, и местоимение безударны: did you → /ˈdɪdʒə/ (didja), don't you → /ˈdəʊntʃə/, what do you → /ˈwɒdəjə/ (whaddaya), what are you → /ˈwɒtəjə/. То же происходит с перфектными модальными: would have → would've /ˈwʊdəv/, should have → should've, could have → could've. Поскольку would've звучит точно как «would of», даже носители пишут «should of» — это всегда ошибка: нужное слово — have. И наконец, помните об элизии, исчезновении звука: /t/ или /d/ между двумя согласными обычно выпадает — next door звучит как «neks door», last night как «las night», old man как «ol man». Добавьте сюда связывание из прошлого урока — и станет ясно, почему в быстрой английской речи почти нет чётких границ: an hour, pick it up, go out.",
+          uz: "Savollar ham eriydi, chunki yordamchi fe’l ham, olmosh ham urg‘usiz: did you → /ˈdɪdʒə/ (didja), don't you → /ˈdəʊntʃə/, what do you → /ˈwɒdəjə/ (whaddaya), what are you → /ˈwɒtəjə/. Perfekt modallar ham shunday: would have → would've /ˈwʊdəv/, should have → should've, could have → could've. would've aynan “would of” kabi eshitilgani uchun hatto ona tili sohiblari ham “should of” deb yozadi — bu har doim xato: kerakli so‘z — have. Nihoyat, eliziyani — tovushning yo‘qolishini — eslang: ikki undosh orasidagi /t/ yoki /d/ odatda tushib qoladi: next door “neks door”, last night “las night”, old man “ol man” kabi eshitiladi. Bunga o‘tgan darsdagi bog‘lashni qo‘shing va tez nutqda nega aniq chegaralar deyarli yo‘qligi tushunarli bo‘ladi: an hour, pick it up, go out.",
+        },
+        rules: [
+          { en: "did you → didja · don't you → doncha · what do you → whaddaya.", ru: "did you → didja · don't you → doncha · what do you → whaddaya.", uz: "did you → didja · don't you → doncha · what do you → whaddaya." },
+          { en: "would have → would've /ˈwʊdəv/. Write have or 've, never “of”.", ru: "would have → would've /ˈwʊdəv/. Пишите have или 've, но никогда «of».", uz: "would have → would've /ˈwʊdəv/. have yoki 've yozing, hech qachon “of” emas." },
+          { en: "Elision: next door, last night, old man lose the /t/ or /d/ in the middle.", ru: "Элизия: в next door, last night, old man выпадает /t/ или /d/ в середине.", uz: "Eliziya: next door, last night, old man da o‘rtadagi /t/ yoki /d/ tushib qoladi." },
+          { en: "Strategy: catch the strong beats first; the melted parts carry almost no meaning.", ru: "Стратегия: сначала ловите сильные удары; сплавленные части почти не несут смысла.", uz: "Strategiya: avval kuchli zarblarni ilg‘ang; erib ketgan qismlar deyarli ma’no tashimaydi." },
+        ],
+        pattern: "would have → would've ≠ “would of”",
+      },
+      {
+        t: "examples",
+        items: [
+          {
+            en: "I'm gonna call you after work.", tr: { ru: "Я позвоню тебе после работы.", uz: "Ishdan keyin senga qo‘ng‘iroq qilaman." }, hl: "gonna",
+            note: { en: "In writing: I am going to call you after work.", ru: "На письме: I am going to call you after work.", uz: "Yozuvda: I am going to call you after work." },
+          },
+          { en: "Do you wanna come with us on Saturday?", tr: { ru: "Хочешь пойти с нами в субботу?", uz: "Shanba kuni biz bilan borishni xohlaysanmi?" }, hl: "wanna" },
+          { en: "Sorry, I've gotta go now.", tr: { ru: "Извини, мне пора идти.", uz: "Kechirasan, endi ketishim kerak." }, hl: "gotta" },
+          { en: "It's kinda cold in here, isn't it?", tr: { ru: "Тут как-то холодно, правда?", uz: "Bu yer biroz sovuqqa o‘xshaydi, shunday emasmi?" }, hl: "kinda" },
+          { en: "I dunno where she lives now.", tr: { ru: "Я не знаю, где она сейчас живёт.", uz: "Hozir u qayerda yashashini bilmayman." }, hl: "dunno" },
+          { en: "I would've helped you, but nobody called me.", tr: { ru: "Я бы помог тебе, но мне никто не позвонил.", uz: "Yordam berardim, lekin menga hech kim qo‘ng‘iroq qilmadi." }, hl: "would've" },
+          {
+            en: "We're going to Bukhara on Sunday.", tr: { ru: "В воскресенье мы едем в Бухару.", uz: "Yakshanba kuni Buxoroga boramiz." }, hl: "going to",
+            note: { en: "Bukhara is a place, not a verb, so gonna is impossible here.", ru: "Бухара — место, а не глагол, поэтому gonna здесь невозможно.", uz: "Buxoro — joy, fe’l emas, shuning uchun bu yerda gonna bo‘lmaydi." },
+          },
+          {
+            en: "She wants to study medicine in Moscow.", tr: { ru: "Она хочет изучать медицину в Москве.", uz: "U Moskvada tibbiyotni o‘rganmoqchi." }, hl: "wants to",
+            note: { en: "After she the verb needs -s, so wanna is impossible.", ru: "После she глагол требует -s, поэтому wanna невозможно.", uz: "she dan keyin fe’lga -s kerak, shuning uchun wanna bo‘lmaydi." },
+          },
+          {
+            en: "Did you see the message I sent last night?", tr: { ru: "Ты видел сообщение, которое я отправил вчера вечером?", uz: "Kecha kechqurun yuborgan xabarimni ko‘rdingmi?" }, hl: "Did you",
+            note: { en: "In fast speech this sounds like “didja”, and last night loses its /t/.", ru: "В быстрой речи это звучит как «didja», а в last night пропадает /t/.", uz: "Tez nutqda bu “didja” kabi eshitiladi, last night da esa /t/ yo‘qoladi." },
+          },
+          { en: "The bakery is next door to the bank.", tr: { ru: "Пекарня находится рядом с банком.", uz: "Nonvoyxona bank yonida joylashgan." }, hl: "next door" },
+          { en: "In the exam, write I want to improve my English.", tr: { ru: "На экзамене пишите I want to improve my English.", uz: "Imtihonda I want to improve my English deb yozing." }, hl: "want to" },
+          { en: "Whaddaya want for dinner tonight?", tr: { ru: "Что ты хочешь на ужин сегодня?", uz: "Bugun kechki ovqatga nima xohlaysan?" }, hl: "Whaddaya" },
+        ],
+      },
+      {
+        t: "vocab",
+        words: [
+          { w: "gonna", ipa: "/ˈɡənə/", pos: "informal form", def: { en: "the spoken form of going to before a verb", ru: "разговорная форма going to перед глаголом", uz: "fe’l oldidagi going to ning og‘zaki shakli" }, tr: { ru: "собираюсь (разг.)", uz: "-moqchiman (so‘zlashuv)" }, ex: "I'm gonna tell you a secret.", exTr: { ru: "Я расскажу тебе секрет.", uz: "Senga bir sir aytaman." } },
+          { w: "wanna", ipa: "/ˈwɒnə/", pos: "informal form", def: { en: "the spoken form of want to", ru: "разговорная форма want to", uz: "want to ning og‘zaki shakli" }, tr: { ru: "хочу (разг.)", uz: "xohlayman (so‘zlashuv)" }, ex: "I wanna see that film.", exTr: { ru: "Я хочу посмотреть этот фильм.", uz: "Men o‘sha filmni ko‘rmoqchiman." } },
+          { w: "gotta", ipa: "/ˈɡɒtə/", pos: "informal form", def: { en: "the spoken form of (have) got to, meaning must", ru: "разговорная форма (have) got to со значением «должен»", uz: "(have) got to ning og‘zaki shakli, “kerak” ma’nosida" }, tr: { ru: "надо (разг.)", uz: "kerak (so‘zlashuv)" }, ex: "We gotta be there by six.", exTr: { ru: "Нам надо быть там к шести.", uz: "Biz u yerda oltigacha bo‘lishimiz kerak." } },
+          { w: "kinda", ipa: "/ˈkaɪndə/", pos: "informal form", def: { en: "the spoken form of kind of: a little, rather", ru: "разговорная форма kind of: немного, вроде как", uz: "kind of ning og‘zaki shakli: biroz, bir qadar" }, tr: { ru: "как бы", uz: "biroz" }, ex: "The film was kinda boring.", exTr: { ru: "Фильм был скучноватый.", uz: "Film biroz zerikarli edi." } },
+          { w: "dunno", ipa: "/dəˈnəʊ/", pos: "informal form", def: { en: "the spoken form of (I) don't know", ru: "разговорная форма (I) don't know", uz: "(I) don't know ning og‘zaki shakli" }, tr: { ru: "не знаю", uz: "bilmayman" }, ex: "Dunno. Ask Timur.", exTr: { ru: "Не знаю. Спроси у Тимура.", uz: "Bilmayman. Temurdan so‘ra." } },
+          { w: "gimme", ipa: "/ˈɡɪmi/", pos: "informal form", def: { en: "the spoken form of give me", ru: "разговорная форма give me", uz: "give me ning og‘zaki shakli" }, tr: { ru: "дай мне", uz: "menga ber" }, ex: "Gimme a minute, please.", exTr: { ru: "Дай мне минуту, пожалуйста.", uz: "Menga bir daqiqa vaqt ber." } },
+          { w: "would've", ipa: "/ˈwʊdəv/", pos: "contraction", def: { en: "would have; it sounds like “would of”, but of is never correct", ru: "would have; звучит как «would of», но of здесь никогда не верно", uz: "would have; “would of” kabi eshitiladi, lekin of hech qachon to‘g‘ri emas" }, tr: { ru: "бы (сделал)", uz: "qilgan bo‘lardim" }, ex: "I would've come, but I was ill.", exTr: { ru: "Я бы пришёл, но я болел.", uz: "Kelardim, lekin kasal edim." } },
+          { w: "informal", ipa: "/ɪnˈfɔːml/", pos: "adjective", def: { en: "relaxed and friendly; not for exams or official letters", ru: "неформальный, дружеский; не для экзаменов и официальных писем", uz: "erkin, do‘stona; imtihon va rasmiy xatlar uchun emas" }, tr: { ru: "неформальный", uz: "norasmiy" }, ex: "Gonna is informal, so keep it out of your essay.", exTr: { ru: "Gonna — неформальная форма, не используйте её в эссе.", uz: "Gonna norasmiy, shuning uchun uni inshoyingizga kiritmang." } },
+          { w: "reduced form", ipa: "/rɪˈdjuːst fɔːm/", pos: "phrase", def: { en: "a group of words pronounced as one short sound", ru: "сокращённая форма: группа слов, произносимая как один короткий звук", uz: "qisqargan shakl: bitta qisqa tovush kabi aytiladigan so‘zlar guruhi" }, tr: { ru: "сокращённая форма", uz: "qisqargan shakl" }, ex: "Wanna is a reduced form of want to.", exTr: { ru: "Wanna — сокращённая форма от want to.", uz: "Wanna — want to ning qisqargan shakli." } },
+          { w: "elision", ipa: "/ɪˈlɪʒn/", pos: "noun", def: { en: "when a sound disappears completely, like the t in next door", ru: "элизия: полное выпадение звука, как t в next door", uz: "eliziya: tovushning butunlay tushib qolishi, next door dagi t kabi" }, tr: { ru: "выпадение звука", uz: "tovush tushishi" }, ex: "Elision makes last night sound like las night.", exTr: { ru: "Из-за элизии last night звучит как las night.", uz: "Eliziya tufayli last night las night kabi eshitiladi." } },
+        ],
+      },
+      {
+        t: "listen", title: "Weekend plans",
+        intro: {
+          en: "Timur and Olga are making plans. They speak fast and use reduced forms. Listen for the strong beats and try to hear the full words behind them.",
+          ru: "Тимур и Ольга строят планы. Они говорят быстро и используют сокращённые формы. Слушайте сильные доли и старайтесь услышать за ними полные слова.",
+          uz: "Temur va Olga reja tuzishyapti. Ular tez gapiradi va qisqargan shakllardan foydalanadi. Kuchli zarblarga quloq soling va ular ortidagi to‘liq so‘zlarni eshitishga harakat qiling.",
+        },
+        lines: [
+          { who: "Timur", voice: "m", text: "Hey, what are you gonna do this weekend?", tr: { ru: "Привет, что ты собираешься делать на выходных?", uz: "Salom, bu dam olish kunlari nima qilmoqchisan?" } },
+          { who: "Olga", voice: "f", text: "I dunno yet. I wanna finish my project first.", tr: { ru: "Пока не знаю. Сначала хочу закончить проект.", uz: "Hali bilmayman. Avval loyihamni tugatmoqchiman." } },
+          { who: "Timur", voice: "m", text: "You've gotta take a break sometimes, you know.", tr: { ru: "Знаешь, иногда нужно делать перерыв.", uz: "Bilasanmi, ba’zan dam olish kerak." } },
+          { who: "Olga", voice: "f", text: "I know. It's kinda hard to stop once you start.", tr: { ru: "Знаю. Трудновато остановиться, когда начал.", uz: "Bilaman. Boshlagandan keyin to‘xtash biroz qiyin." } },
+          { who: "Timur", voice: "m", text: "Did you see the message about the picnic?", tr: { ru: "Ты видела сообщение про пикник?", uz: "Piknik haqidagi xabarni ko‘rdingmi?" } },
+          { who: "Olga", voice: "f", text: "Yes. I would've answered, but my phone was dead.", tr: { ru: "Да. Я бы ответила, но у меня разрядился телефон.", uz: "Ha. Javob berardim, lekin telefonim o‘chib qolgan edi." } },
+        ],
+      },
+      {
+        t: "mistakes",
+        items: [
+          {
+            wrong: "Dear Mr Karimov, I wanna apply for the job.", right: "Dear Mr Karimov, I would like to apply for the job.",
+            why: { en: "Reduced forms never appear in a formal letter. Even want to can sound too direct here; would like to is the safe choice.", ru: "Сокращённые формы недопустимы в официальном письме. Даже want to звучит слишком прямо; безопасный вариант — would like to.", uz: "Qisqargan shakllar rasmiy xatda ishlatilmaydi. Hatto want to ham bu yerda juda to‘g‘ridan to‘g‘ri eshitiladi; xavfsiz variant — would like to." },
+          },
+          {
+            wrong: "I'm gonna to call you tonight.", right: "I'm gonna call you tonight.",
+            why: { en: "gonna already contains to (going TO). Adding another to doubles it.", ru: "В gonna уже есть to (going TO). Второе to — лишнее.", uz: "gonna ichida allaqachon to bor (going TO). Yana bitta to qo‘shish uni takrorlaydi." },
+          },
+          {
+            wrong: "I'm gonna London next week.", right: "I'm going to London next week.",
+            why: { en: "gonna works only before a verb. Before a place, going to is a real preposition phrase and cannot be reduced.", ru: "gonna возможно только перед глаголом. Перед местом going to — настоящее сочетание с предлогом, и сократить его нельзя.", uz: "gonna faqat fe’l oldidan ishlaydi. Joy nomidan oldin going to haqiqiy predlogli birikma bo‘lib, uni qisqartirib bo‘lmaydi." },
+          },
+          {
+            wrong: "She wanna go home early.", right: "She wants to go home early.",
+            why: { en: "wanna can only stand for want to. After she / he / it the verb needs -s, so the reduced form is impossible.", ru: "wanna заменяет только want to. После she / he / it глагол требует -s, поэтому сокращённая форма невозможна.", uz: "wanna faqat want to o‘rnida keladi. she / he / it dan keyin fe’lga -s kerak, shuning uchun qisqargan shakl mumkin emas." },
+          },
+          {
+            wrong: "I should of listened to you.", right: "I should have listened to you.",
+            why: { en: "should've sounds like “should of”, but of is a preposition and cannot follow a modal. The word is always have.", ru: "should've звучит как «should of», но of — предлог и не может стоять после модального глагола. Нужное слово — have.", uz: "should've “should of” kabi eshitiladi, lekin of — predlog va modal fe’ldan keyin kela olmaydi. Kerakli so‘z — have." },
+          },
+        ],
+      },
+      {
+        t: "ex", ex: {
+          id: "b1-connected-e1", kind: "match",
+          instr: { en: "Match each reduced form with its full form.", ru: "Соедините каждую сокращённую форму с её полной формой.", uz: "Har bir qisqargan shaklni to‘liq shakli bilan moslang." },
+          pairs: [
+            { en: "gonna", m: { en: "going to (+ verb)", ru: "going to (+ глагол)", uz: "going to (+ fe’l)" } },
+            { en: "wanna", m: { en: "want to", ru: "want to", uz: "want to" } },
+            { en: "gotta", m: { en: "(have) got to", ru: "(have) got to", uz: "(have) got to" } },
+            { en: "kinda", m: { en: "kind of", ru: "kind of", uz: "kind of" } },
+            { en: "dunno", m: { en: "(I) don't know", ru: "(I) don't know", uz: "(I) don't know" } },
+          ],
+          hint: { en: "Say each form slowly and the two original words appear.", ru: "Произнесите каждую форму медленно — и проявятся два исходных слова.", uz: "Har bir shaklni sekin ayting — ikkita asl so‘z ko‘rinadi." },
+          why: { en: "Each reduced form is two unstressed words squeezed into one: going to, want to, got to, kind of, don't know.", ru: "Каждая сокращённая форма — это два безударных слова, сжатых в одно: going to, want to, got to, kind of, don't know.", uz: "Har bir qisqargan shakl — bittaga siqilgan ikki urg‘usiz so‘z: going to, want to, got to, kind of, don't know." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "b1-connected-e2", kind: "mc", instr: CHOOSE,
+          prompt: "Which sentence is right for a formal email?",
+          options: ["I wanna apply for the job.", "I would like to apply for the job.", "I'm gonna apply for the job."],
+          answer: 1,
+          wrong: {
+            0: { en: "wanna is spoken English only; in writing it looks like a mistake.", ru: "wanna — только устная форма; на письме выглядит как ошибка.", uz: "wanna faqat og‘zaki shakl; yozuvda xatodek ko‘rinadi." },
+            2: { en: "gonna is also too informal for a letter to a company.", ru: "gonna тоже слишком неформально для письма в компанию.", uz: "gonna ham kompaniyaga yozilgan xat uchun juda norasmiy." },
+          },
+          hint: { en: "Which form would you see in a business letter?", ru: "Какую форму вы увидели бы в деловом письме?", uz: "Ish xatida qaysi shaklni ko‘rardingiz?" },
+          why: { en: "In formal writing use full forms, and would like to instead of want to: I would like to apply for the job.", ru: "В официальном письме — полные формы и would like to вместо want to: I would like to apply for the job.", uz: "Rasmiy yozuvda to‘liq shakllar va want to o‘rniga would like to: I would like to apply for the job." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "b1-connected-e3", kind: "mc", instr: CHOOSE,
+          prompt: "Which sentence is possible in spoken English?",
+          options: ["I'm gonna London tomorrow.", "I'm gonna visit London tomorrow.", "I'm gonna to London tomorrow."],
+          answer: 1,
+          wrong: {
+            0: { en: "London is a place, not a verb, so going to cannot be reduced here.", ru: "London — место, а не глагол, поэтому going to здесь не сокращается.", uz: "London — joy, fe’l emas, shuning uchun bu yerda going to qisqarmaydi." },
+            2: { en: "gonna already contains to, so a second to is impossible.", ru: "В gonna уже есть to, поэтому второе to невозможно.", uz: "gonna ichida allaqachon to bor, shuning uchun ikkinchi to mumkin emas." },
+          },
+          hint: { en: "What comes directly after gonna?", ru: "Что идёт сразу после gonna?", uz: "gonna dan keyin bevosita nima keladi?" },
+          why: { en: "gonna + base verb: I'm gonna visit London. With a place you must say I'm going to London.", ru: "gonna + инфинитив: I'm gonna visit London. С местом нужно I'm going to London.", uz: "gonna + fe’lning asosiy shakli: I'm gonna visit London. Joy bilan I'm going to London deyish kerak." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "b1-connected-e4", kind: "mc", instr: CHOOSE,
+          prompt: "She ___ go home early today.",
+          options: ["wanna", "wants to", "want to"],
+          answer: 1,
+          wrong: {
+            0: { en: "wanna cannot follow she, because the verb needs -s.", ru: "wanna не может идти после she: глаголу нужно -s.", uz: "wanna she dan keyin kela olmaydi, chunki fe’lga -s kerak." },
+            2: { en: "Third person singular always takes -s: wants.", ru: "В третьем лице единственного числа всегда -s: wants.", uz: "Uchinchi shaxs birlikda doim -s qo‘shiladi: wants." },
+          },
+          hint: { en: "she + verb + ?", ru: "she + глагол + ?", uz: "she + fe’l + ?" },
+          why: { en: "She wants to go home early. Reduced forms do not work with he, she or it.", ru: "She wants to go home early. Сокращённые формы не работают с he, she, it.", uz: "She wants to go home early. Qisqargan shakllar he, she, it bilan ishlamaydi." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "b1-connected-e5", kind: "fill",
+          instr: { en: "Rewrite the reduced form in full (two words).", ru: "Запишите сокращённую форму полностью (два слова).", uz: "Qisqargan shaklni to‘liq yozing (ikki so‘z)." },
+          prompt: "Speech: I'm gonna help you. → Writing: I'm ___ help you.",
+          answer: ["going to"],
+          tr: { ru: "Устно: I'm gonna help you. → На письме: I'm going to help you.", uz: "Og‘zaki: I'm gonna help you. → Yozuvda: I'm going to help you." },
+          hint: { en: "gonna hides a verb and a preposition.", ru: "В gonna спрятаны глагол и предлог.", uz: "gonna ichida fe’l va predlog yashiringan." },
+          why: { en: "gonna = going to. In writing always use the full form: I'm going to help you.", ru: "gonna = going to. На письме всегда полная форма: I'm going to help you.", uz: "gonna = going to. Yozuvda doim to‘liq shakl: I'm going to help you." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "b1-connected-e6", kind: "fill",
+          instr: { en: "Rewrite the reduced form in full (two words).", ru: "Запишите сокращённую форму полностью (два слова).", uz: "Qisqargan shaklni to‘liq yozing (ikki so‘z)." },
+          prompt: "Speech: I've gotta leave now. → Writing: I've ___ leave now.",
+          answer: ["got to"],
+          tr: { ru: "Устно: I've gotta leave now. → На письме: I've got to leave now.", uz: "Og‘zaki: I've gotta leave now. → Yozuvda: I've got to leave now." },
+          hint: { en: "The meaning is the same as must.", ru: "Значение то же, что у must.", uz: "Ma’nosi must bilan bir xil." },
+          why: { en: "gotta = got to: I've got to leave now. In more formal writing: I have to leave now.", ru: "gotta = got to: I've got to leave now. В более официальном стиле: I have to leave now.", uz: "gotta = got to: I've got to leave now. Rasmiyroq uslubda: I have to leave now." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "b1-connected-e7", kind: "fill",
+          instr: { en: "Correct the spelling with one word.", ru: "Исправьте написание одним словом.", uz: "Imloni bitta so‘z bilan tuzating." },
+          prompt: "Wrong: I should of called her. → Right: I should ___ called her.",
+          answer: ["have", "'ve"],
+          tr: { ru: "Неверно: I should of called her. → Верно: I should have called her.", uz: "Noto‘g‘ri: I should of called her. → To‘g‘ri: I should have called her." },
+          hint: { en: "of is a preposition and cannot follow should.", ru: "of — предлог, он не может стоять после should.", uz: "of — predlog va should dan keyin kela olmaydi." },
+          why: { en: "should've /ˈʃʊdəv/ sounds like “should of”, but the word is have: I should have called her.", ru: "should've /ˈʃʊdəv/ звучит как «should of», но слово — have: I should have called her.", uz: "should've /ˈʃʊdəv/ “should of” kabi eshitiladi, lekin so‘z — have: I should have called her." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "b1-connected-e8", kind: "multi", instr: CHOOSE_ALL,
+          prompt: "Which sentences are acceptable in an exam essay?",
+          options: [
+            "I want to learn Russian.",
+            "I wanna learn Russian.",
+            "I am going to learn Russian.",
+            "I'm gonna learn Russian.",
+          ],
+          answer: [0, 2],
+          hint: { en: "Reduced forms are for speech only.", ru: "Сокращённые формы — только для устной речи.", uz: "Qisqargan shakllar faqat og‘zaki nutq uchun." },
+          why: { en: "want to and am going to are standard written English. wanna and gonna would both be marked as mistakes.", ru: "want to и am going to — стандартный письменный английский. wanna и gonna засчитают как ошибки.", uz: "want to va am going to — standart yozma ingliz tili. wanna va gonna xato deb belgilanadi." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "b1-connected-e9", kind: "multi",
+          instr: { en: "Choose all the sentences you might really hear in fast, friendly speech.", ru: "Выберите все предложения, которые реально можно услышать в быстрой дружеской речи.", uz: "Tez, do‘stona nutqda haqiqatan eshitilishi mumkin bo‘lgan barcha gaplarni tanlang." },
+          prompt: "Which sentences are possible in natural speech?",
+          options: ["I'm gonna be late.", "She wanna help us.", "We've gotta hurry.", "It's kinda late.", "He gonna come later."],
+          answer: [0, 2, 3],
+          hint: { en: "Check the subject and the auxiliary verb in each one.", ru: "Проверьте в каждом подлежащее и вспомогательный глагол.", uz: "Har birida ega va yordamchi fe’lni tekshiring." },
+          why: { en: "She wanna needs wants to, and He gonna needs He's gonna — the verb be cannot disappear. The other three are normal spoken English.", ru: "She wanna требует wants to, а He gonna — He's gonna: глагол be не может исчезнуть. Остальные три — обычная устная речь.", uz: "She wanna da wants to, He gonna da esa He's gonna kerak — be fe’li yo‘qola olmaydi. Qolgan uchtasi — odatiy og‘zaki nutq." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "b1-connected-e10", kind: "fix", instr: FIX,
+          sentence: "I wanna to learn Korean next year.", at: 1, answer: ["want"],
+          hint: { en: "There is already a to in the sentence, so the first word must change.", ru: "В предложении уже есть to, поэтому должно измениться первое слово.", uz: "Gapda allaqachon to bor, shuning uchun birinchi so‘z o‘zgarishi kerak." },
+          why: { en: "Either I want to learn Korean (writing) or I wanna learn Korean (speech) — but never both to's.", ru: "Либо I want to learn Korean (письменно), либо I wanna learn Korean (устно) — но не два to сразу.", uz: "Yo I want to learn Korean (yozuvda), yo I wanna learn Korean (og‘zaki) — lekin ikkita to birga emas." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "b1-connected-e11", kind: "fix", instr: FIX,
+          sentence: "What are you gonna doing tonight?", at: 4, answer: ["do"],
+          hint: { en: "What form always follows gonna?", ru: "Какая форма всегда идёт после gonna?", uz: "gonna dan keyin doim qaysi shakl keladi?" },
+          why: { en: "gonna = going to, and to is followed by a base verb: What are you gonna do tonight?", ru: "gonna = going to, а после to идёт инфинитив: What are you gonna do tonight?", uz: "gonna = going to, to dan keyin esa fe’lning asosiy shakli keladi: What are you gonna do tonight?" },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "b1-connected-e12", kind: "fix", instr: FIX,
+          sentence: "You should of seen his face!", at: 2, answer: ["have"],
+          hint: { en: "Which word really sounds like /əv/ after a modal?", ru: "Какое слово на самом деле звучит как /əv/ после модального глагола?", uz: "Modal fe’ldan keyin aslida /əv/ kabi eshitiladigan so‘z qaysi?" },
+          why: { en: "You should have seen his face! — should've /ˈʃʊdəv/ is have, never of.", ru: "You should have seen his face! — в should've /ˈʃʊdəv/ стоит have, а не of.", uz: "You should have seen his face! — should've /ˈʃʊdəv/ ichida have bor, of emas." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "b1-connected-e13", kind: "listen", instr: LISTEN,
+          say: "I'm gonna call you after the lesson.",
+          prompt: "What does the speaker mean?",
+          options: ["I am going to call you after the lesson.", "I want you to call me after the lesson.", "I called you after the lesson."],
+          answer: 0,
+          wrong: { 2: { en: "gonna always talks about the future, never the past.", ru: "gonna всегда о будущем, никогда о прошлом.", uz: "gonna doim kelajak haqida, hech qachon o‘tmish haqida emas." } },
+          hint: { en: "Listen for a short /ɡənə/ between I'm and call.", ru: "Слушайте короткое /ɡənə/ между I'm и call.", uz: "I'm va call orasidagi qisqa /ɡənə/ ga quloq soling." },
+          why: { en: "gonna = going to, so this is a plan for the near future: I am going to call you.", ru: "gonna = going to, значит это план на ближайшее будущее: I am going to call you.", uz: "gonna = going to, demak bu yaqin kelajak uchun reja: I am going to call you." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "b1-connected-e14", kind: "listen", instr: LISTEN,
+          say: "I dunno where she lives now.",
+          prompt: "What does dunno mean here?",
+          options: ["I don't know", "I do now", "I didn't know"],
+          answer: 0,
+          hint: { en: "Three words melt into two syllables.", ru: "Три слова сливаются в два слога.", uz: "Uch so‘z ikki bo‘g‘inga aylanadi." },
+          why: { en: "dunno = (I) don't know. It is extremely common in speech and never written in formal English.", ru: "dunno = (I) don't know. Очень частая форма в речи, но в официальном письме не пишется.", uz: "dunno = (I) don't know. Nutqda juda ko‘p uchraydi, rasmiy yozuvda esa hech qachon yozilmaydi." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "b1-connected-e15", kind: "listen", instr: LISTEN,
+          say: "I would've answered, but my phone was dead.",
+          prompt: "Why didn't Olga answer the message?",
+          options: ["Her phone had no battery.", "She was asleep.", "She was angry with Timur."],
+          answer: 0,
+          hint: { en: "Listen to the words after but.", ru: "Слушайте слова после but.", uz: "but dan keyingi so‘zlarga quloq soling." },
+          why: { en: "would've /ˈwʊdəv/ = would have: she wanted to answer, but her phone was dead.", ru: "would've /ˈwʊdəv/ = would have: она хотела ответить, но телефон разрядился.", uz: "would've /ˈwʊdəv/ = would have: u javob bermoqchi edi, lekin telefoni o‘chib qolgandi." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "b1-connected-e16", kind: "dict", instr: DICT,
+          say: "I want to finish my project first.",
+          answer: ["I want to finish my project first.", "I want to finish my project first"],
+          hint: { en: "Write the FULL form, even if you hear a short /ˈwɒnə/.", ru: "Пишите ПОЛНУЮ форму, даже если слышите короткое /ˈwɒnə/.", uz: "Qisqa /ˈwɒnə/ eshitsangiz ham, TO‘LIQ shaklni yozing." },
+          why: { en: "You hear wanna but you write want to — that is the whole rule of this lesson.", ru: "Слышите wanna, а пишете want to — в этом и состоит всё правило урока.", uz: "wanna eshitasiz, lekin want to deb yozasiz — shu darsning butun qoidasi shunda." },
+        },
+      },
+      {
+        t: "ex", ex: {
+          id: "b1-connected-e17", kind: "order", instr: ORDER_Q,
+          words: ["What", "are", "you", "going", "to", "do", "tomorrow?"],
+          tr: { ru: "Что ты собираешься делать завтра?", uz: "Ertaga nima qilmoqchisan?" },
+          hint: { en: "This is the written version of “Whaddaya gonna do tomorrow?”", ru: "Это письменный вариант фразы «Whaddaya gonna do tomorrow?»", uz: "Bu “Whaddaya gonna do tomorrow?” iborasining yozma varianti." },
+          why: { en: "What are you going to do tomorrow? — in fast speech the first four words melt into /ˈwɒdəjə ˈɡənə/.", ru: "What are you going to do tomorrow? — в быстрой речи первые четыре слова сливаются в /ˈwɒdəjə ˈɡənə/.", uz: "What are you going to do tomorrow? — tez nutqda dastlabki to‘rt so‘z /ˈwɒdəjə ˈɡənə/ ga aylanadi." },
+        },
+      },
+      {
+        t: "speak", mode: "shadow",
+        prompt: {
+          en: "Listen and repeat twice: first the relaxed version as you hear it, then the full written version. Notice how much shorter the weak parts are.",
+          ru: "Послушайте и повторите дважды: сначала разговорный вариант, как слышите, потом полный письменный. Обратите внимание, насколько короче слабые части.",
+          uz: "Tinglang va ikki marta takrorlang: avval eshitganingizdek erkin variantni, keyin to‘liq yozma variantni. Kuchsiz qismlar qanchalik qisqaligiga e’tibor bering.",
+        },
+        lines: [
+          { voice: "m", text: "I'm gonna call you later. I am going to call you later.", tr: { ru: "Я тебе потом позвоню. (разговорный и полный вариант)", uz: "Keyinroq qo‘ng‘iroq qilaman. (erkin va to‘liq variant)" } },
+          { voice: "f", text: "Do you wanna come? Do you want to come?", tr: { ru: "Хочешь пойти? (разговорный и полный вариант)", uz: "Borishni xohlaysanmi? (erkin va to‘liq variant)" } },
+          { voice: "m2", text: "We gotta hurry. We have got to hurry.", tr: { ru: "Нам надо поторопиться. (разговорный и полный вариант)", uz: "Shoshilishimiz kerak. (erkin va to‘liq variant)" } },
+          { voice: "f2", text: "I dunno. I don't know.", tr: { ru: "Не знаю. (разговорный и полный вариант)", uz: "Bilmayman. (erkin va to‘liq variant)" } },
+          { voice: "f", text: "I would've told you, but I forgot.", tr: { ru: "Я бы тебе сказала, но забыла.", uz: "Aytardim, lekin esimdan chiqdi." } },
+        ],
+      },
+      {
+        t: "write", min: 100,
+        prompt: {
+          en: "Write two short texts about the same weekend plan (100–140 words in total). Text A: a message to a close friend, where you may write gonna, wanna, gotta and kinda. Text B: the same information in an email to your teacher, with every form written out in full. Compare the two and count the differences.",
+          ru: "Напишите два коротких текста об одном и том же плане на выходные (100–140 слов всего). Текст A: сообщение близкому другу, где можно писать gonna, wanna, gotta и kinda. Текст B: та же информация в письме преподавателю, со всеми формами полностью. Сравните тексты и посчитайте различия.",
+          uz: "Bitta dam olish kunlari rejasi haqida ikkita qisqa matn yozing (jami 100–140 so‘z). A matn: yaqin do‘stingizga xabar, unda gonna, wanna, gotta va kinda yozishingiz mumkin. B matn: xuddi shu ma’lumot o‘qituvchingizga yozilgan xatda, barcha shakllar to‘liq yozilgan holda. Ikkalasini solishtiring va farqlarni sanang.",
+        },
+        tips: [
+          { en: "In Text B check every gonna → going to, wanna → want to, gotta → have to, kinda → rather or a little.", ru: "В тексте B проверьте каждое gonna → going to, wanna → want to, gotta → have to, kinda → rather или a little.", uz: "B matnda har bir gonna → going to, wanna → want to, gotta → have to, kinda → rather yoki a little ekanini tekshiring." },
+          { en: "Remember: before a place you always write going to — I'm going to Samarkand.", ru: "Помните: перед названием места всегда going to — I'm going to Samarkand.", uz: "Esda tuting: joy nomidan oldin doim going to — I'm going to Samarkand." },
+          { en: "Never write “would of” or “should of”. The word is have.", ru: "Никогда не пишите «would of» или «should of». Нужное слово — have.", uz: "Hech qachon “would of” yoki “should of” deb yozmang. Kerakli so‘z — have." },
+        ],
+        model: "Text A: Hey Aziz! What are you gonna do on Saturday? I wanna go to the new cinema near the market, but I've gotta finish my homework first. It's kinda long, so maybe we can meet at six. Lemme know! Text B: Dear Mr Usmanov, I am writing about Saturday. I am going to visit the new cinema in the centre with a friend, but I have to finish my homework first, and it is rather long. For that reason I would like to meet the group at six o'clock instead of four. I would have written earlier, but I only saw your message this morning. Thank you very much.",
+        modelTr: {
+          ru: "Текст A: Привет, Азиз! Что ты делаешь в субботу? Хочу сходить в новый кинотеатр рядом с рынком, но сначала надо доделать домашку. Её довольно много, так что, может, встретимся в шесть. Напиши! Текст B: Уважаемый господин Усманов, пишу по поводу субботы. Я собираюсь сходить с другом в новый кинотеатр в центре, но сначала мне нужно закончить домашнее задание, а оно довольно объёмное. Поэтому я хотел бы встретиться с группой в шесть часов, а не в четыре. Я бы написал раньше, но увидел ваше сообщение только сегодня утром. Большое спасибо.",
+          uz: "A matn: Salom, Aziz! Shanba kuni nima qilmoqchisan? Bozor yonidagi yangi kinoteatrga bormoqchiman, lekin avval uy vazifamni tugatishim kerak. U ancha uzun, shuning uchun soat oltida uchrashsak ham bo‘ladi. Xabar ber! B matn: Hurmatli Usmonov janoblari, shanba kuni haqida yozyapman. Do‘stim bilan markazdagi yangi kinoteatrga bormoqchiman, lekin avval uy vazifamni tugatishim kerak, u esa ancha hajmli. Shu sababli guruh bilan soat to‘rtda emas, oltida uchrashishni xohlardim. Ertaroq yozgan bo‘lardim, lekin xabaringizni faqat bugun ertalab ko‘rdim. Katta rahmat.",
+        },
+      },
+    ],
+    quiz: [
+      {
+        id: "b1-connected-q1", kind: "mc", instr: CHOOSE,
+        prompt: "What is the full form of gonna?",
+        options: ["going to", "go to", "gone to"],
+        answer: 0,
+        hint: { en: "It always appears before a verb and talks about the future.", ru: "Оно всегда стоит перед глаголом и говорит о будущем.", uz: "U doim fe’l oldida keladi va kelajak haqida gapiradi." },
+        why: { en: "gonna = going to: I'm gonna wait here = I am going to wait here.", ru: "gonna = going to: I'm gonna wait here = I am going to wait here.", uz: "gonna = going to: I'm gonna wait here = I am going to wait here." },
+      },
+      {
+        id: "b1-connected-q2", kind: "fill",
+        instr: { en: "Write the missing word of the full form.", ru: "Напишите недостающее слово полной формы.", uz: "To‘liq shaklning tushib qolgan so‘zini yozing." },
+        prompt: "wanna = ___ to",
+        answer: ["want"],
+        tr: { ru: "wanna = want to", uz: "wanna = want to" },
+        hint: { en: "It is a verb of desire.", ru: "Это глагол желания.", uz: "Bu xohish fe’li." },
+        why: { en: "wanna = want to. After he, she or it you must say wants to, with no reduced form.", ru: "wanna = want to. После he, she, it нужно wants to, без сокращённой формы.", uz: "wanna = want to. he, she, it dan keyin wants to deyish kerak, qisqargan shaklsiz." },
+      },
+      {
+        id: "b1-connected-q3", kind: "fix", instr: FIX,
+        sentence: "He is gonna to buy a new laptop.",
+        at: 2, answer: ["going"],
+        hint: { en: "There is a to after the word, so the reduced form cannot stay.", ru: "После слова стоит to, поэтому сокращённая форма остаться не может.", uz: "So‘zdan keyin to turibdi, shuning uchun qisqargan shakl qola olmaydi." },
+        why: { en: "He is going to buy a new laptop. — gonna already contains to, so with to you need the full going.", ru: "He is going to buy a new laptop. — в gonna уже есть to, поэтому при наличии to нужна полная форма going.", uz: "He is going to buy a new laptop. — gonna ichida to bor, shuning uchun to bilan to‘liq going kerak." },
+      },
+      {
+        id: "b1-connected-q4", kind: "mc", instr: CHOOSE,
+        prompt: "Which sentence would a teacher mark as wrong in an essay?",
+        options: ["I am going to describe two problems.", "I'm gonna describe two problems.", "I want to describe two problems."],
+        answer: 1,
+        hint: { en: "Which one belongs to speech only?", ru: "Какое из них только для устной речи?", uz: "Qaysi biri faqat og‘zaki nutq uchun?" },
+        why: { en: "gonna is a spoken reduced form. In writing it must be going to.", ru: "gonna — сокращённая устная форма. На письме нужно going to.", uz: "gonna — og‘zaki qisqargan shakl. Yozuvda going to bo‘lishi kerak." },
+      },
+      {
+        id: "b1-connected-q5", kind: "multi",
+        instr: { en: "Choose all the forms you should never write in an exam.", ru: "Выберите все формы, которые нельзя писать на экзамене.", uz: "Imtihonda yozib bo‘lmaydigan barcha shakllarni tanlang." },
+        prompt: "Which forms belong to speech only?",
+        options: ["gonna", "going", "wanna", "want", "gotta"],
+        answer: [0, 2, 4],
+        hint: { en: "Three of them are two words squeezed into one.", ru: "Три из них — это два слова, сжатые в одно.", uz: "Ulardan uchtasi — bittaga siqilgan ikki so‘z." },
+        why: { en: "gonna, wanna and gotta are reduced spoken forms; going and want are ordinary words you can write anywhere.", ru: "gonna, wanna и gotta — сокращённые устные формы; going и want — обычные слова, их можно писать везде.", uz: "gonna, wanna va gotta — og‘zaki qisqargan shakllar; going va want — oddiy so‘zlar, ularni hamma joyda yozish mumkin." },
       },
     ],
   },
