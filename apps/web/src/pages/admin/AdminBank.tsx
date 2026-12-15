@@ -3,7 +3,8 @@
  * call again (content staff may change things, analysts and instructors may look) and logs imports. */
 import { useEffect, useRef, useState } from "react";
 import { toast } from "sonner";
-import { CheckCircle2, Database, Download, Eye, FileUp, Loader2, Search, Upload } from "lucide-react";
+import { CheckCircle2, Database, Download, Eye, FileUp, Flag, Loader2, Paperclip, RotateCcw, Search, Upload, XCircle } from "lucide-react";
+import { admReports, admReportSet, bankErr, reportFileUrl, type ReportRow } from "@/lib/bank";
 import { useT, useTitle } from "@/lib/hooks";
 import { cloudOn, useCloud } from "@/lib/cloud";
 import {
@@ -34,10 +35,11 @@ export default function AdminBank() {
       <AdminHead title={t("ab_t")} sub={t("ab_s")} crumb={t("adn_bank")} />
       {!cloudOn || !session ? <Note>{t("ab_signin")}</Note> : (
         <Tabs defaultValue="import">
-          <TabsList><TabsTrigger value="import"><Upload />{t("ab_tab_import")}</TabsTrigger><TabsTrigger value="questions"><Database />{t("ab_tab_q")}</TabsTrigger><TabsTrigger value="tests"><CheckCircle2 />{t("ab_tab_tests")}</TabsTrigger></TabsList>
+          <TabsList><TabsTrigger value="import"><Upload />{t("ab_tab_import")}</TabsTrigger><TabsTrigger value="questions"><Database />{t("ab_tab_q")}</TabsTrigger><TabsTrigger value="tests"><CheckCircle2 />{t("ab_tab_tests")}</TabsTrigger><TabsTrigger value="reports"><Flag />{t("ab_tab_reports")}</TabsTrigger></TabsList>
           <TabsContent value="import" className="mt-4"><ImportTab /></TabsContent>
           <TabsContent value="questions" className="mt-4"><QuestionsTab /></TabsContent>
           <TabsContent value="tests" className="mt-4"><TestsTab /></TabsContent>
+          <TabsContent value="reports" className="mt-4"><ReportsTab /></TabsContent>
         </Tabs>
       )}
     </Guard>
@@ -249,6 +251,69 @@ function TestsTab() {
           </tbody>
         </table>
       </div>
+    </Card>
+  );
+}
+
+/** Problems students reported with questions (0016): read them, open attachments, mark fixed or rejected. */
+function ReportsTab() {
+  const { t } = useT();
+  const { can } = useAdmin();
+  const [st, setSt] = useState<"open" | "fixed" | "rejected" | "all">("open");
+  const [page, setPage] = useState(0);
+  const [data, setData] = useState<{ total: number; open: number; rows: ReportRow[] } | null>(null), [err, setErr] = useState("");
+  const [busy, setBusy] = useState("");
+  const load = () => { setData(null); setErr(""); admReports(st, 25, page * 25).then(setData, (e) => setErr(t("mk_err_" + bankErr(e), { defaultValue: t("mk_err_error") }))); };
+  useEffect(load, [st, page]); // eslint-disable-line react-hooks/exhaustive-deps
+  const set = async (id: string, status: "open" | "fixed" | "rejected") => {
+    setBusy(id);
+    try { await admReportSet(id, status); toast.success(t("ab_rep_saved")); load(); }
+    catch (e) { toast.error(t("mk_err_" + bankErr(e), { defaultValue: t("mk_err_error") })); } finally { setBusy(""); }
+  };
+  const open = async (path: string) => {
+    try { window.open(await reportFileUrl(path), "_blank", "noopener"); } catch { toast.error(t("mk_err_error")); }
+  };
+  return (
+    <Card className="p-4">
+      <div className="flex flex-wrap items-center gap-2">
+        {(["open", "fixed", "rejected", "all"] as const).map((k) => (
+          <Button key={k} size="sm" variant={st === k ? "default" : "outline"} onClick={() => { setSt(k); setPage(0); }}>
+            {t("ab_rep_" + k)}{k === "open" && data ? ` (${data.open})` : ""}</Button>
+        ))}
+      </div>
+      {err ? <p className="mt-3 text-sm text-err">{err}</p> : !data ? (
+        <div className="grid place-items-center py-10"><Loader2 className="size-6 animate-spin text-ink-2" aria-label={t("loading")} /></div>
+      ) : !data.rows.length ? <p className="mt-4 text-sm text-ink-2">{t("ab_rep_none")}</p> : (
+        <ul className="mt-3 grid gap-3">
+          {data.rows.map((r) => (
+            <li key={r.id} className="rounded-xl border border-line p-3.5">
+              <div className="flex flex-wrap items-center gap-2">
+                <b className="text-[15px]">{r.title}</b>
+                <Badge variant="outline">{t("rq_c_" + r.category)}</Badge>
+                <Badge variant={r.status === "open" ? "warn" : r.status === "fixed" ? "default" : "muted"}>{t("ab_rep_" + r.status)}</Badge>
+                <span className="ml-auto text-xs text-ink-2">{new Date(r.created_at).toLocaleString()}</span>
+              </div>
+              <p className="mt-1 text-xs text-ink-2">{r.who || "—"} · {t(r.place === "mock" ? "rq_src_mock" : "rq_src_bank")}{r.num ? ` · Q${r.num}` : ""} · <code>{r.qid}</code></p>
+              {r.stem && <p className="mt-1 line-clamp-2 text-xs text-ink-2">{r.stem}</p>}
+              {r.details && <p className="mt-2 whitespace-pre-wrap text-sm">{r.details}</p>}
+              {!!r.files.length && (
+                <div className="mt-2 flex flex-wrap gap-1.5">
+                  {r.files.map((f, i) => <Button key={f} size="sm" variant="outline" onClick={() => void open(f)}><Paperclip />{t("ab_rep_file", { n: i + 1 })}</Button>)}
+                </div>
+              )}
+              {can("content.edit") && (
+                <div className="mt-3 flex flex-wrap gap-2">
+                  {r.status === "open" ? (<>
+                    <Button size="sm" disabled={busy === r.id} onClick={() => void set(r.id, "fixed")}><CheckCircle2 />{t("ab_rep_mark_fixed")}</Button>
+                    <Button size="sm" variant="outline" disabled={busy === r.id} onClick={() => void set(r.id, "rejected")}><XCircle />{t("ab_rep_mark_rejected")}</Button>
+                  </>) : <Button size="sm" variant="outline" disabled={busy === r.id} onClick={() => void set(r.id, "open")}><RotateCcw />{t("ab_rep_reopen")}</Button>}
+                </div>
+              )}
+            </li>
+          ))}
+        </ul>
+      )}
+      {data && data.total > 25 && <Pager n={data.total} pg={page} per={25} setPage={setPage} />}
     </Card>
   );
 }

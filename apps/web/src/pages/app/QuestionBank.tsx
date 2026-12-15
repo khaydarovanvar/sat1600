@@ -41,6 +41,8 @@ export default function QuestionBank() {
 
 const MINS_PER_Q = 1.2;
 const SIZES = [5, 10, 15, 20, 25, 30, 40, 50, 75, 100];
+/** "All" in the size list: every matching question, up to the server's 2000 per set. */
+const ALL = 0, MAX_SET = 2000;
 const diffKey = (d: Diff | "") => (d === "hard" ? "diff_h" : d === "medium" ? "diff_m" : d === "easy" ? "diff_e" : "mk_all_levels");
 const DOT: Record<string, string> = { easy: "bg-[#2FA35B]", medium: "bg-[#F2B233]", hard: "bg-[#E5484D]", "": "bg-green" };
 /** One skill inside one domain. */
@@ -118,7 +120,7 @@ function Bank() {
 
   const n = avail ?? 0;
   const inRange = n ? range[1] - range[0] + 1 : 0;
-  const willBe = Math.min(size, inRange);
+  const willBe = Math.min(size === ALL ? MAX_SET : size, inRange);
   const mins = Math.max(1, Math.round(willBe * MINS_PER_Q));
   const secName = t(section === "math" ? "math" : "rw_long");
   const pickedDomains = tree.filter((d) => d.skills.some((s) => sel.has(keyOf(s)))).map((d) => domainLabel(t, d.d));
@@ -327,7 +329,8 @@ function Bank() {
               <dd className="relative">
                 <select id="qb-size" value={size} onChange={(e) => setSize(+e.target.value)}
                   className="h-9 appearance-none rounded-lg border border-line bg-surface pl-3 pr-8 text-right font-bold tabular-nums focus-visible:outline focus-visible:outline-2 focus-visible:outline-green">
-                  {SIZES.map((s) => <option key={s} value={s}>{s}</option>)}
+                  {SIZES.filter((s) => s < inRange || s === size).map((s) => <option key={s} value={s}>{s}</option>)}
+                  <option value={ALL}>{t("qb_size_all", { n: Math.min(inRange, MAX_SET) })}</option>
                 </select>
                 <ChevronDown className="pointer-events-none absolute right-2 top-1/2 size-4 -translate-y-1/2 text-ink-2" />
               </dd>

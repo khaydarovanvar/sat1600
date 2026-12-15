@@ -3,7 +3,7 @@
 import { sb } from "./cloud";
 import type { Ans, BankQ, Checked, Diff } from "./mocks";
 
-const CODES = /(signin|not_found|locked|bad_answer|limit|bad_id)/;
+const CODES = /(signin|not_found|locked|bad_answer|limit|bad_id|bad_files|bad_title|forbidden)/;
 export const bankErr = (e: unknown) => (e instanceof Error ? e.message : "error");
 async function rpc<T>(fn: string, args?: Record<string, unknown>): Promise<T> {
   if (!sb) throw new Error("off");
@@ -31,7 +31,7 @@ export interface BankFilter {
 }
 export interface SourceCount { source: string; section: Sec; n: number }
 export interface TopicsResult { topics: Topic[]; inTests: number; sources?: SourceCount[]; marked?: number }
-export type SetState = Record<string, { correct: boolean | null; saved: boolean; marked: boolean }>;
+export type SetState = Record<string, { correct: boolean | null; saved: boolean; marked: boolean; difficulty?: Diff | null }>;
 export interface BankItem { id: string; section: Sec; domain: string; skill: string; difficulty: Diff | null; qtype: "mc" | "spr"; preview: string; figure: boolean; saved: boolean; status: "new" | "right" | "wrong" }
 export interface PracticeQ extends BankQ {
   domain: string; skill: string; difficulty: Diff | null;
@@ -70,9 +70,49 @@ export interface BankSet {
   section?: Sec; topic?: string;
   /** Milliseconds left when the timer was paused; the clock is stopped while this is set. */
   pausedLeft?: number;
+  /** Untimed sets: milliseconds of practice so far when the stopwatch was paused. */
+  pausedEl?: number;
   /** Questions answered in this session: id -> answered correctly. */
   res?: Record<string, boolean>;
 }
 const SET_KEY = "sat1600.bankset";
 export const saveSet = (s: BankSet) => { try { sessionStorage.setItem(SET_KEY, JSON.stringify(s)); } catch { /* ignore */ } };
 export const loadSet = (): BankSet | null => { try { return JSON.parse(sessionStorage.getItem(SET_KEY) || "null"); } catch { return null; } };
+
+// ---------- reporting a problem with a question (0016) ----------
+export type ReportCat = "answer" | "typo" | "math" | "figure" | "meta" | "other";
+export const REPORT_CATS: ReportCat[] = ["answer", "typo", "math", "figure", "meta", "other"];
+export const REPORT_TYPES = ["image/jpeg", "image/png", "image/webp", "image/gif", "video/mp4", "video/webm", "video/quicktime"];
+export const REPORT_MAX_FILES = 10, REPORT_MAX_BYTES = 50 * 1024 * 1024;
+const REPORT_BUCKET = "question-reports";
+
+/** Uploads one attachment into the student's own folder of the private report bucket; returns its path. */
+export async function uploadReportFile(file: File): Promise<string> {
+  if (!sb) throw new Error("off");
+  const { data: u } = await sb.auth.getUser();
+  if (!u.user) throw new Error("signin");
+  if (!REPORT_TYPES.includes(file.type) || file.size > REPORT_MAX_BYTES) throw new Error("bad_files");
+  const ext = (file.name.split(".").pop() || "bin").toLowerCase().replace(/[^a-z0-9]/g, "").slice(0, 5) || "bin";
+  const path = `${u.user.id}/${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}.${ext}`;
+  const { error } = await sb.storage.from(REPORT_BUCKET).upload(path, file, { contentType: file.type, upsert: false });
+  if (error) throw new Error(/fetch|network/i.test(error.message) ? "network" : "upload");
+  return path;
+}
+export const bankReport = (r: { qid: string; title: string; category: ReportCat; details: string; files: string[]; place: "bank" | "mock"; num?: number }) =>
+  rpc<{ id: string }>("bank_report", { p_qid: r.qid, p_title: r.title, p_category: r.category, p_details: r.details, p_files: r.files, p_place: r.place, p_num: r.num ?? null });
+
+export interface ReportRow {
+  id: string; qid: string; place: "bank" | "mock"; num: number | null; title: string; category: ReportCat; details: string; files: string[];
+  status: "open" | "fixed" | "rejected"; note: string | null; created_at: string; closed_at: string | null; who: string | null; section: Sec | null; stem: string | null;
+}
+export const admReports = (status: "open" | "fixed" | "rejected" | "all", limit = 50, offset = 0) =>
+  rpc<{ total: number; open: number; rows: ReportRow[] }>("adm_bank_reports", { p_status: status, p_limit: limit, p_offset: offset });
+export const admReportSet = (id: string, status: "open" | "fixed" | "rejected", note?: string) =>
+  rpc<{ ok: boolean }>("adm_bank_report_set", { p_id: id, p_status: status, p_note: note ?? null });
+/** A short-lived link an admin can open to see an attachment. */
+export async function reportFileUrl(path: string): Promise<string> {
+  if (!sb) throw new Error("off");
+  const { data, error } = await sb.storage.from(REPORT_BUCKET).createSignedUrl(path, 600);
+  if (error || !data) throw new Error("error");
+  return data.signedUrl;
+}
