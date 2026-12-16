@@ -29,7 +29,17 @@ export type LcBlock =
   /** Common mistakes: what students do, and what to do instead. */
   | { t: "traps"; items: { wrong: L3; right: L3 }[] }
   /** Quick check inside the lesson. choices are math/plain text, or L3 when they contain words; answer is the index, or the exact value for a typed answer. */
-  | { t: "try"; id: string; q: L3; choices?: (string | L3)[]; answer: number | string; why: L3; hint?: L3 };
+  | { t: "try"; id: string; q: L3 | string; choices?: (string | L3)[]; answer: number | string; why: L3; hint?: L3;
+      /** Reading & Writing: an SAT-style text shown above the question (English, like the test). */
+      passage?: string; table?: LcTable }
+  /** Reading & Writing: an SAT-style text (always English, like the real test). __words__ are underlined. */
+  | { t: "passage"; text: string; src?: string; label?: L3 }
+  /** A data table (English, like the test) for quantitative evidence. */
+  | ({ t: "table" } & LcTable)
+  /** Reading walkthrough: an SAT-style question (English) solved step by step, then why each wrong choice fails
+   *  (wrong[i] explains choice i; null for the correct one). The student may try first. */
+  | { t: "walk"; passage: string; src?: string; table?: LcTable; q: string; choices: string[]; answer: number; steps: L3[]; wrong: (L3 | null)[] };
+export interface LcTable { title: string; cols: string[]; rows: (string | number)[][]; note?: L3 }
 export interface LcSection { h: L3; blocks: LcBlock[] }
 export interface LcLesson { id: string; skill: string; goals: L3[]; sections: LcSection[]; summary: L3[] }
 

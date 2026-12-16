@@ -6873,5 +6873,9 @@
  "lcva_err": "Saqlab bo‘lmadi. 0017 ma’lumotlar bazasi yangilanishi bajarilganmi?",
  "lcx_ai_signin": "AI repetitordan foydalanish uchun qaytadan kiring.",
  "lcx_ai_limit": "Bugungi AI xabarlari tugadi. Ular 00:00 UTC da yangilanadi.",
- "lcx_ai_busy": "AI repetitor hozir band. Bir necha daqiqadan so‘ng urinib ko‘ring."
+ "lcx_ai_busy": "AI repetitor hozir band. Bir necha daqiqadan so‘ng urinib ko‘ring.",
+ "lcb_passage": "Matn",
+ "lcb_walk": "Tahlil: SAT uslubidagi savol",
+ "lcb_walk_show": "Mulohazani ko‘rsatish",
+ "lcb_walk_wrong": "Nega boshqa variantlar noto‘g‘ri"
 }

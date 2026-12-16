@@ -142,13 +142,26 @@ export const LC_SKILLS: LcSkillDef[] = [
   /* ───── Reading and Writing ───── */
   { id: "i1", dom: "ii", sec: "rw", bank: "Central Ideas and Details", bankDomain: "Information and Ideas", methods: ["strategy", "worked"], pre: [],
     name: T("Central ideas and details", "Главная мысль и детали", "Asosiy g‘oya va tafsilotlar"), desc: T("Identify what a text is mainly about and which details support it.", "Определять, о чём главным образом текст и какие детали это подтверждают.", "Matn asosan nima haqida ekanini va buni qaysi tafsilotlar tasdiqlashini aniqlash."),
-    lessons: [L("i1-l1", 12, "strategy", T("Finding the main idea", "Как найти главную мысль", "Asosiy g‘oyani qanday topish"))] },
+    lessons: [
+      L("i1-l1", 13, "concept", T("What a central idea is", "Что такое главная мысль", "Asosiy g‘oya nima"), true),
+      L("i1-l2", 13, "method", T("Details: what the text actually says", "Детали: что на самом деле сказано в тексте", "Tafsilotlar: matnda aslida nima deyilgan"), true),
+      L("i1-l3", 14, "strategy", T("Central ideas in stories and poems", "Главная мысль в рассказах и стихах", "Hikoya va she’rlarda asosiy g‘oya"), true),
+    ] },
   { id: "i2", dom: "ii", sec: "rw", bank: "Command of Evidence", bankDomain: "Information and Ideas", methods: ["strategy", "worked"], pre: ["i1"],
     name: T("Command of evidence", "Работа с доказательствами", "Dalillar bilan ishlash"), desc: T("Choose the quotation or the data that best supports a claim.", "Выбирать цитату или данные, которые лучше всего подтверждают утверждение.", "Da’voni eng yaxshi tasdiqlaydigan iqtibos yoki ma’lumotni tanlash."),
-    lessons: [L("i2-l1", 13, "strategy", T("Textual evidence", "Доказательства из текста", "Matndan dalillar")), L("i2-l2", 13, "strategy", T("Quantitative evidence: tables and graphs", "Числовые доказательства: таблицы и графики", "Raqamli dalillar: jadval va grafiklar"))] },
+    lessons: [
+      L("i2-l1", 14, "method", T("Findings that support or weaken a claim", "Данные, которые подтверждают или ослабляют утверждение", "Da’voni tasdiqlaydigan yoki zaiflashtiradigan dalillar"), true),
+      L("i2-l2", 13, "strategy", T("Quotations that illustrate a claim", "Цитаты, иллюстрирующие утверждение", "Da’voni ko‘rsatib beradigan iqtiboslar"), true),
+      L("i2-l3", 14, "method", T("Reading tables and graphs", "Как читать таблицы и графики", "Jadval va grafiklarni o‘qish"), true),
+      L("i2-l4", 14, "strategy", T("Data that completes the claim: traps", "Данные, завершающие утверждение: ловушки", "Da’voni yakunlaydigan ma’lumotlar: tuzoqlar"), true),
+    ] },
   { id: "i3", dom: "ii", sec: "rw", bank: "Inferences", bankDomain: "Information and Ideas", methods: ["strategy", "worked"], pre: ["i1"],
     name: T("Inferences", "Логические выводы", "Mantiqiy xulosalar"), desc: T("Complete a text with the most logical conclusion.", "Завершать текст самым логичным выводом.", "Matnni eng mantiqiy xulosa bilan yakunlash."),
-    lessons: [L("i3-l1", 13, "strategy", T("Logical completions", "Логичное завершение", "Mantiqiy yakunlash"))] },
+    lessons: [
+      L("i3-l1", 13, "concept", T("What makes a completion logical", "Что делает вывод логичным", "Xulosani nima mantiqiy qiladi"), true),
+      L("i3-l2", 14, "method", T("Build the chain of reasoning", "Выстраиваем цепочку рассуждений", "Mulohaza zanjirini quramiz"), true),
+      L("i3-l3", 14, "strategy", T("Too strong, off topic, opposite: inference traps", "Слишком сильно, не по теме, наоборот: ловушки выводов", "Juda kuchli, mavzudan tashqari, teskari: xulosa tuzoqlari"), true),
+    ] },
   { id: "c1", dom: "cs", sec: "rw", bank: "Words in Context", bankDomain: "Craft and Structure", methods: ["strategy", "worked"], pre: [],
     name: T("Words in context", "Слова в контексте", "Kontekstdagi so‘zlar"), desc: T("Choose the most precise word for the context.", "Выбирать самое точное слово для контекста.", "Kontekstga eng aniq mos so‘zni tanlash."),
     lessons: [L("c1-l1", 12, "strategy", T("Predict, then match", "Сначала предскажи, потом выбери", "Avval taxmin qil, keyin tanla")), L("c1-l2", 12, "words", T("High-value SAT words", "Важные слова SAT", "SAT uchun muhim so‘zlar"))] },
@@ -184,6 +197,7 @@ export const lcWeight = (skill: string) => { const s = LC_SKILL[skill]; const d 
 /* Lesson content, one file per skill, loaded on first use. */
 const FILES: Record<string, () => Promise<{ LESSONS: LcLesson[] }>> = {
   a1: () => import("./a1"), a2: () => import("./a2"), a3: () => import("./a3"), a4: () => import("./a4"), a5: () => import("./a5"),
+  i1: () => import("./i1"), i2: () => import("./i2"), i3: () => import("./i3"),
 };
 const cache: Record<string, LcLesson> = {};
 const loading: Record<string, Promise<void> | undefined> = {};

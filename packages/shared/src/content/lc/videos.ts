@@ -1,7 +1,7 @@
 /* Default lesson videos (free Khan Academy videos on YouTube, in English). An admin can replace any of them
    per language from Admin → Lesson videos; those overrides live in Supabase (lc_videos). */
 export interface LcVideo { yt: string; title: string; ch: string; mins: number }
-const K = "Khan Academy";
+const K = "Khan Academy", KS = "Khan Academy SAT";
 export const LC_VIDEOS: Record<string, LcVideo> = {
   "a1-l1": { yt: "5FBDqY41GjU", title: "Why we do the same thing to both sides of equations", ch: K, mins: 3 },
   "a1-l2": { yt: "f15zA0PhSek", title: "Solving an equation with variables on both sides", ch: K, mins: 9 },
@@ -22,6 +22,16 @@ export const LC_VIDEOS: Record<string, LcVideo> = {
   "a5-l1": { yt: "xOxvyeSl0uA", title: "Multi-step inequalities", ch: K, mins: 8 },
   "a5-l2": { yt: "unSBFwK881s", title: "Introduction to graphing inequalities", ch: K, mins: 8 },
   "a5-l3": { yt: "ysdY1iX_XCs", title: "Two-variable inequalities word problem", ch: K, mins: 4 },
+  "i1-l1": { yt: "4swFGRhQoMI", title: "What is a main idea?", ch: K, mins: 5 },
+  "i1-l2": { yt: "BIMk-BG9bRI", title: "Central ideas and details: quick example", ch: KS, mins: 3 },
+  "i1-l3": { yt: "6TBFyybgsws", title: "Central ideas and details: worked example", ch: KS, mins: 5 },
+  "i2-l1": { yt: "_w6_0EXrxDc", title: "Command of evidence: textual (scientific)", ch: KS, mins: 5 },
+  "i2-l2": { yt: "blztLTjoRHI", title: "Command of evidence: textual (literary)", ch: KS, mins: 5 },
+  "i2-l3": { yt: "r-CT9GdChZA", title: "Command of evidence: quantitative, quick example", ch: KS, mins: 3 },
+  "i2-l4": { yt: "LjyPfd5p4pg", title: "Command of evidence: quantitative, worked example", ch: KS, mins: 4 },
+  "i3-l1": { yt: "Fu2gUTrd4Ow", title: "How to make inferences", ch: K, mins: 4 },
+  "i3-l2": { yt: "tKh_FDpJotk", title: "Inferences: quick example", ch: KS, mins: 7 },
+  "i3-l3": { yt: "GlOvyox3KSw", title: "Inferences: worked example", ch: KS, mins: 6 },
 };
 /** The 11-character video id from a YouTube link (watch, youtu.be, shorts, embed, live) or a bare id. */
 export function ytId(s: string): string | null {

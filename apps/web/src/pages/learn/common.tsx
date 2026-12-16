@@ -1,10 +1,10 @@
 /* Learning Center (real): shared helpers — progress hook, labels, rich text, lesson blocks. */
 import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { Link } from "react-router-dom";
-import { AlertTriangle, ArrowRight, Check, CheckCircle2, Lightbulb, ListChecks, Sparkles, XCircle } from "lucide-react";
+import { AlertTriangle, ArrowRight, BookOpenText, Check, CheckCircle2, Eye, Lightbulb, ListChecks, Sparkles, Table2, XCircle } from "lucide-react";
 import {
   LC_DOM, LC_SKILL, LC_SLOT, lcMastery, lcState, lcTry, loadLcLesson,
-  type L3, type LcBlock, type LcExpr, type LcLesson, type LcLevel, type LcState,
+  type L3, type LcBlock, type LcExpr, type LcLesson, type LcLevel, type LcState, type LcTable,
 } from "@sat1600/shared";
 import { useEngine } from "@/lib/store";
 import { useT } from "@/lib/hooks";
@@ -43,7 +43,7 @@ export const domPath = (d: string) => `/learn/d/${d}`;
 
 /** Lesson text to MathText markup: HTML outside math is escaped except bare <b> <i> <u> <br>; **bold** and line breaks kept; math stays raw for KaTeX. */
 export const fmt = (x: string) => x.split(/(\\\(.+?\\\))/s).map((part, i) => (i % 2 ? part
-  : part.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/&lt;(\/?)(b|i|u|br)&gt;/g, "<$1$2>").replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/\n/g, "<br>"))).join("");
+  : part.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/&lt;(\/?)(b|i|u|br)&gt;/g, "<$1$2>").replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/_{3,}/g, (m) => "\u0001".repeat(m.length)).replace(/__(.+?)__/g, "<u>$1</u>").replace(/\u0001/g, "_").replace(/\n/g, "<br>"))).join("");
 
 /** Paragraphs separated by blank lines, **bold**, and \( \) math. Only our own lesson content. */
 export function Rich({ text, className }: { text: string; className?: string }) {
@@ -128,6 +128,9 @@ export function Block({ b, lessonId, k }: { b: LcBlock; lessonId: string; k: str
       </div>
     );
     case "try": return <TryIt b={b} lessonId={lessonId} />;
+    case "passage": return <Passage text={b.text} src={b.src} label={b.label ? l3(b.label) : undefined} />;
+    case "table": return <DataTable tb={b} />;
+    case "walk": return <Walk b={b} />;
   }
 }
 
@@ -155,7 +158,9 @@ function TryIt({ b, lessonId }: { b: Extract<LcBlock, { t: "try" }>; lessonId: s
     <Card className="min-w-0 border-[#2563EB]/30 p-4 max-sm:p-3.5">
       <p className="mb-2 flex flex-wrap items-center gap-2 text-[13px] font-bold uppercase tracking-wide text-[#2563EB] dark:text-[#8fb4ff]">{t("lcb_try")}
         {prev != null && res == null && <Tag tone={prev ? "mint" : "gray"}>{t(prev ? "lcb_done_before" : "lcb_tried_before")}</Tag>}</p>
-      <MathText as="div" text={fmt(l3(b.q))} className="text-[16px] leading-relaxed" />
+      {b.table && <div className="mb-3"><DataTable tb={b.table} /></div>}
+      {b.passage && <div className="mb-3"><Passage text={b.passage} /></div>}
+      <MathText as="div" text={fmt(l3(b.q))} className={cn("text-[16px] leading-relaxed", b.passage && "font-semibold")} />
       {b.choices ? (
         <div role="radiogroup" className="mt-3 grid gap-2">
           {b.choices.map((c, i) => {
@@ -223,5 +228,96 @@ export function Crumb({ items }: { items: { to?: string; label: ReactNode }[] })
     <nav aria-label="breadcrumb" className="mb-3 flex min-w-0 flex-wrap items-center gap-1 text-[13px] text-ink-2">
       {items.map((it, i) => <span key={i} className="flex min-w-0 items-center gap-1">{i > 0 && <span aria-hidden>/</span>}{it.to ? <Link to={it.to} className="hover:text-green-ink hover:underline">{it.label}</Link> : <span className="truncate text-ink">{it.label}</span>}</span>)}
     </nav>
+  );
+}
+
+/* ───────── Reading & Writing blocks ───────── */
+/** An SAT-style text in a Bluebook-like card. English, like the test. */
+export function Passage({ text, src, label }: { text: string; src?: string; label?: string }) {
+  const { t } = useT();
+  const paras = text.split(/\n{2,}/).map((p) => p.trim()).filter(Boolean);
+  return (
+    <figure className="min-w-0 rounded-2xl border border-line bg-surface px-5 py-4 max-sm:px-4">
+      <figcaption className="mb-2 flex items-center gap-1.5 text-[12px] font-bold uppercase tracking-wide text-ink-2"><BookOpenText className="size-4" />{label || t("lcb_passage")}</figcaption>
+      <div className="grid gap-3 font-serif text-[16.5px] leading-[1.7] text-ink [font-family:Georgia,'Times_New_Roman',serif]">
+        {paras.map((p, i) => <MathText key={i} as="p" text={fmt(p)} />)}
+      </div>
+      {src && <p className="mt-2 text-[12.5px] italic text-ink-2">{src}</p>}
+    </figure>
+  );
+}
+
+export function DataTable({ tb }: { tb: LcTable }) {
+  const { l3 } = useT();
+  return (
+    <figure className="min-w-0">
+      <figcaption className="mb-2 flex items-center gap-1.5 text-[14px] font-bold"><Table2 className="size-4 text-green-ink" />{tb.title}</figcaption>
+      <div className="overflow-x-auto rounded-xl border border-line">
+        <table className="w-full border-collapse text-[14.5px]">
+          <thead><tr className="bg-canvas">{tb.cols.map((c, i) => <th key={i} scope="col" className="border-b border-line px-3 py-2 text-left font-semibold">{c}</th>)}</tr></thead>
+          <tbody>{tb.rows.map((r, i) => <tr key={i} className="odd:bg-surface even:bg-canvas/40">{r.map((c, j) => j === 0
+            ? <th key={j} scope="row" className="border-b border-line/60 px-3 py-2 text-left font-medium">{c}</th>
+            : <td key={j} className="border-b border-line/60 px-3 py-2 tabular-nums">{c}</td>)}</tr>)}</tbody>
+        </table>
+      </div>
+      {tb.note && <Rich text={l3(tb.note)} className="mt-2 text-[13.5px] text-ink-2" />}
+    </figure>
+  );
+}
+
+/** Reading walkthrough: try the question first (optional), then the steps and why each wrong choice fails. */
+function Walk({ b }: { b: Extract<LcBlock, { t: "walk" }> }) {
+  const { t, l3 } = useT();
+  const [pick, setPick] = useState<number | null>(null), [open, setOpen] = useState(false);
+  return (
+    <div className="grid min-w-0 gap-3">
+      <p className="text-[13px] font-bold uppercase tracking-wide text-green-ink">{t("lcb_walk")}</p>
+      {b.table && <DataTable tb={b.table} />}
+      <Passage text={b.passage} src={b.src} />
+      <MathText as="p" text={fmt(b.q)} className="text-[16px] font-semibold leading-relaxed" />
+      <div role="radiogroup" aria-label={t("mk_choices")} className="grid gap-2">
+        {b.choices.map((c, i) => {
+          const on = pick === i, right = open && i === b.answer, wrong = open && on && i !== b.answer;
+          return (
+            <button key={i} role="radio" aria-checked={on} disabled={open} onClick={() => setPick(i)}
+              className={cn("flex min-w-0 items-start gap-3 rounded-xl border px-3 py-2.5 text-left text-[15px] transition",
+                right ? "border-green bg-mint" : wrong ? "border-err-line bg-err-bg" : on ? "border-[#2563EB] bg-[#EAF0FF] dark:bg-[#1d2c44]" : "border-line hover:border-ink-2/40", open && "cursor-default")}>
+              <span className={cn("grid size-7 shrink-0 place-items-center rounded-full border text-[13px] font-bold", on || right ? "border-transparent bg-ink text-surface" : "border-line")}>{String.fromCharCode(65 + i)}</span>
+              <MathText text={fmt(c)} className="min-w-0 pt-0.5" />
+            </button>
+          );
+        })}
+      </div>
+      {!open ? (
+        <div className="flex flex-wrap gap-2">
+          <Button size="sm" className="rounded-full" disabled={pick == null} onClick={() => setOpen(true)}><Check />{t("mk_check")}</Button>
+          <Button size="sm" variant="outline" className="rounded-full" onClick={() => setOpen(true)}><Eye />{t("lcb_walk_show")}</Button>
+        </div>
+      ) : (
+        <div className="grid gap-3">
+          {pick != null && (
+            <p role="status" className={cn("flex items-center gap-2 rounded-xl px-3.5 py-2.5 font-bold", pick === b.answer ? "bg-mint text-green-ink" : "bg-err-bg text-err")}>
+              {pick === b.answer ? <CheckCircle2 className="size-5" /> : <XCircle className="size-5" />}{t(pick === b.answer ? "mk_right" : "mk_wrong")}
+              <span className="font-normal">· {t("lcx_answer_is")} {String.fromCharCode(65 + b.answer)}</span>
+            </p>
+          )}
+          <ol className="grid gap-2">{b.steps.map((st, i) => (
+            <li key={i} className="flex min-w-0 items-start gap-3 rounded-2xl border border-line bg-surface px-3.5 py-3">
+              <span className="grid size-7 shrink-0 place-items-center rounded-full bg-green text-[13px] font-bold text-white">{i + 1}</span>
+              <Rich text={l3(st)} className="min-w-0 flex-1 text-[15px]" />
+            </li>))}
+          </ol>
+          <div className="grid gap-2 rounded-2xl bg-canvas p-3.5">
+            <p className="flex items-center gap-2 text-[14px] font-bold"><AlertTriangle className="size-4 text-err" />{t("lcb_walk_wrong")}</p>
+            {b.wrong.map((w, i) => w && (
+              <div key={i} className="flex min-w-0 items-start gap-2.5 text-[14.5px]">
+                <span className="grid size-6 shrink-0 place-items-center rounded-full border border-err-line bg-err-bg text-[12px] font-bold text-err">{String.fromCharCode(65 + i)}</span>
+                <Rich text={l3(w)} className="min-w-0 flex-1" />
+              </div>))}
+          </div>
+          <div><Button size="sm" variant="ghost" className="rounded-full" onClick={() => { setOpen(false); setPick(null); }}>{t("qb_try_again")}</Button></div>
+        </div>
+      )}
+    </div>
   );
 }
