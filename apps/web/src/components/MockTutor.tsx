@@ -17,7 +17,7 @@ import { cn } from "@/lib/utils";
 export type ChatMsg = { r: "me" | "ai"; text: string; off?: boolean };
 
 /** Splits an explanation into at most 12 steps of at most 2,000 characters (the tutor function's limits). */
-function stepsOf(r: string | null | undefined): string[] {
+export function stepsOf(r: string | null | undefined): string[] {
   const parts = (r || "").split(/\n+/).map((s) => s.trim()).filter(Boolean);
   const out: string[] = [];
   for (const p of parts) for (let i = 0; i < p.length; i += 1900) out.push(p.slice(i, i + 1900));

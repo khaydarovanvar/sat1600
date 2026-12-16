@@ -1,7 +1,7 @@
 /* Lesson player: sections with explanations, Desmos, worked examples and checks; notes, saving, finish. */
 import { useEffect, useRef, useState } from "react";
 import { Link, Navigate, useParams } from "react-router-dom";
-import { ArrowLeft, ArrowRight, Bookmark, BookmarkCheck, Check, CheckCircle2, ClipboardCheck, Dumbbell, Loader2, NotebookPen, Target, Trophy } from "lucide-react";
+import { ArrowLeft, ArrowRight, Bookmark, BookmarkCheck, Check, CheckCircle2, ClipboardCheck, Dumbbell, FileQuestion, Loader2, NotebookPen, Target, Trophy } from "lucide-react";
 import { LC_SKILL, LC_SLOT, lcFinishLesson, lcOpenSection, lcSetNote, lcToggleSaved } from "@sat1600/shared";
 import { useT, useTitle } from "@/lib/hooks";
 import { Button } from "@/components/ui/button";
@@ -11,6 +11,7 @@ import { Confetti } from "@/components/reaction";
 import { cn } from "@/lib/utils";
 import { Panel, Tag } from "../lc/kit";
 import { MathText } from "@/components/MathText";
+import { LessonVideo, RealExamples } from "./media";
 import { Block, Crumb, Rich, fmt, domOf, domPath, lessonPath, skillPath, useLc, useLessonContent } from "./common";
 
 export default function LcLesson() {
@@ -28,7 +29,8 @@ export default function LcLesson() {
   const top = useRef<HTMLDivElement>(null);
 
   useEffect(() => { setSec(s.les[id]?.sec ?? 0); setFinished(false); setNote(s.notes[id]?.text ?? ""); }, [id]); // eslint-disable-line react-hooks/exhaustive-deps
-  const n = les?.sections.length ?? 0, onSummary = !!les && sec >= n;
+  // parts: the lesson sections, then "Real SAT examples" (index n), then the summary (n + 1)
+  const n = les?.sections.length ?? 0, onEx = !!les && sec === n, onSummary = !!les && sec > n;
   useEffect(() => { if (les && sec < n) lcOpenSection(E, id, sec); }, [les, sec, id]); // eslint-disable-line react-hooks/exhaustive-deps
   // save the note shortly after typing stops
   useEffect(() => { const h = setTimeout(() => { if ((s.notes[id]?.text ?? "") !== note) lcSetNote(E, id, note); }, 600); return () => clearTimeout(h); }, [note]); // eslint-disable-line react-hooks/exhaustive-deps
@@ -76,7 +78,7 @@ export default function LcLesson() {
   if (!les) return <div className="grid min-w-0 gap-5">{head}<div className="grid place-items-center py-20"><Loader2 className="size-7 animate-spin text-ink-2" aria-label={t("loading")} /></div></div>;
 
   const seen = new Set(rec?.seen || []);
-  const progress = Math.round((100 * Math.min(sec, n)) / n);
+  const progress = Math.round((100 * Math.min(sec, n + 1)) / (n + 1));
 
   return (
     <div className="grid min-w-0 gap-5">
@@ -94,7 +96,10 @@ export default function LcLesson() {
                     <MathText text={fmt(l3(x.h))} className="min-w-0 flex-1 lg:line-clamp-2" />
                   </button>
                 </li>))}
-              <li className="max-lg:shrink-0"><button onClick={() => go(n)} aria-current={onSummary ? "step" : undefined}
+              <li className="max-lg:shrink-0"><button onClick={() => go(n)} aria-current={onEx ? "step" : undefined}
+                className={cn("flex w-full items-center gap-2 rounded-xl px-2.5 py-2 text-left text-[13.5px] transition max-lg:whitespace-nowrap", onEx ? "bg-mint font-bold text-green-ink" : "hover:bg-canvas")}>
+                <span className={cn("grid size-6 shrink-0 place-items-center rounded-full", onEx || onSummary ? "bg-green text-white" : "bg-canvas text-ink-2")}><FileQuestion className="size-3.5" /></span>{t("lcx_t")}</button></li>
+              <li className="max-lg:shrink-0"><button onClick={() => go(n + 1)} aria-current={onSummary ? "step" : undefined}
                 className={cn("flex w-full items-center gap-2 rounded-xl px-2.5 py-2 text-left text-[13.5px] transition max-lg:whitespace-nowrap", onSummary ? "bg-mint font-bold text-green-ink" : "hover:bg-canvas")}>
                 <span className={cn("grid size-6 shrink-0 place-items-center rounded-full", done ? "bg-green text-white" : "bg-canvas text-ink-2")}><Trophy className="size-3.5" /></span>{t("lcl_summary")}</button></li>
             </ol>
@@ -108,7 +113,20 @@ export default function LcLesson() {
         </aside>
 
         <main className="grid min-w-0 content-start gap-5">
-          {!onSummary ? (
+          {onEx ? (
+            <>
+              <Card className="grid min-w-0 gap-5 p-6 max-sm:p-4">
+                <p className="text-[13px] font-bold uppercase tracking-wide text-green-ink">{t("lcl_part", { i: n + 1, n: n + 1 })}</p>
+                <h2 className="-mt-3 font-display text-[22px] font-extrabold leading-tight">{t("lcx_t")}</h2>
+                <RealExamples skill={sk.bank} lessonId={id} />
+              </Card>
+              <div className="flex flex-wrap items-center gap-3">
+                <Button variant="outline" className="rounded-full" onClick={() => go(n - 1)}><ArrowLeft />{t("lcl_prev")}</Button>
+                <span className="flex-1" />
+                <Button className="rounded-full" onClick={() => go(n + 1)}>{t("lcl_to_summary")}<ArrowRight /></Button>
+              </div>
+            </>
+          ) : !onSummary ? (
             <>
               {sec === 0 && (
                 <Card className="p-4 lg:hidden">
@@ -116,15 +134,16 @@ export default function LcLesson() {
                   <ul className="grid gap-1.5">{les.goals.map((g, i) => <li key={i} className="flex gap-2 text-[14px]"><Check className="mt-0.5 size-4 shrink-0 text-green-ink" /><Rich text={l3(g)} /></li>)}</ul>
                 </Card>
               )}
+              {sec === 0 && <LessonVideo id={id} />}
               <Card className="grid min-w-0 gap-5 p-6 max-sm:p-4">
-                <p className="text-[13px] font-bold uppercase tracking-wide text-green-ink">{t("lcl_part", { i: sec + 1, n })}</p>
+                <p className="text-[13px] font-bold uppercase tracking-wide text-green-ink">{t("lcl_part", { i: sec + 1, n: n + 1 })}</p>
                 <h2 className="-mt-3 font-display text-[22px] font-extrabold leading-tight"><MathText text={fmt(l3(les.sections[sec].h))} /></h2>
                 {les.sections[sec].blocks.map((b, k) => <Block key={`${id}-${sec}-${k}`} b={b} lessonId={id} k={`${id.replace(/\W/g, "")}_${sec}_${k}`} />)}
               </Card>
               <div className="flex flex-wrap items-center gap-3">
                 <Button variant="outline" className="rounded-full" disabled={sec === 0} onClick={() => go(sec - 1)}><ArrowLeft />{t("lcl_prev")}</Button>
                 <span className="flex-1" />
-                <Button className="rounded-full" onClick={() => go(sec + 1)}>{t(sec === n - 1 ? "lcl_to_summary" : "lcl_next")}<ArrowRight /></Button>
+                <Button className="rounded-full" onClick={() => go(sec + 1)}>{t(sec === n - 1 ? "lcx_next" : "lcl_next")}<ArrowRight /></Button>
               </div>
             </>
           ) : (
