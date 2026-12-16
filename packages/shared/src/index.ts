@@ -33,3 +33,4 @@ export * from "./english";
 export * from "./content/english";
 export * from "./englishstudy";
 export * from "./xpreport";
+export * from "./lc";
