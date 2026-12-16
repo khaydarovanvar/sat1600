@@ -4,7 +4,7 @@ import { useEffect, useState, type ReactNode } from "react";
 import { Link, Outlet, useLocation, useNavigate } from "react-router-dom";
 import { accountLabel, cloudOn, signOut, useCloud } from "@/lib/cloud";
 import { toast } from "sonner";
-import {AudioLines, Activity, Network, GitCompare, Gauge, ShieldAlert, Plug, LayoutTemplate, ListChecks, ArrowLeft, BarChart3, Bot, Calculator, Megaphone, Settings, BookmarkPlus, BookOpen, Clapperboard, Database, ClipboardList, CreditCard, FileQuestion, FolderTree, Home, Info, KeyRound, Languages, LifeBuoy, MessagesSquare, LayoutDashboard, Lock, LogOut, Menu, PanelLeftClose, PanelLeftOpen, Receipt, ScrollText, ShieldCheck, UserCog, Users} from "lucide-react";
+import {AudioLines, Activity, Network, GitCompare, Gauge, ShieldAlert, Plug, LayoutTemplate, ListChecks, ArrowLeft, BarChart3, Bot, Calculator, Megaphone, Settings, BookmarkPlus, BookOpen, Clapperboard, Database, ClipboardList, CreditCard, FileQuestion, FolderTree, Home, Info, KeyRound, Languages, LifeBuoy, MessagesSquare, LayoutDashboard, Lock, LogOut, Menu, PanelLeftClose, PanelLeftOpen, Receipt, ScrollText, ShieldCheck, UserCog, Users, MonitorPlay } from "lucide-react";
 import { adminState, canE, ROLES, saveAdmin, saveView, type AdminRole, type Perm } from "@sat1600/shared";
 import { useT } from "@/lib/hooks";
 import { kv, useEngine } from "@/lib/store";
@@ -26,6 +26,7 @@ export const ADMIN_NAV: { to: string; key: string; icon: ReactNode; perm: Perm }
   { to: "/admin/courses", key: "adn_courses", icon: <FolderTree />, perm: "content.view" },
   { to: "/admin/lessons", key: "adn_lessons", icon: <BookOpen />, perm: "content.view" },
   { to: "/admin/videos", key: "adn_videos", icon: <Clapperboard />, perm: "content.view" },
+  { to: "/admin/lc-videos", key: "adn_lcvideos", icon: <MonitorPlay />, perm: "content.view" },
   { to: "/admin/translations", key: "adn_translations", icon: <Languages />, perm: "content.view" },
   { to: "/admin/en-audio", key: "adn_enaudio", icon: <AudioLines />, perm: "content.view" },
   { to: "/admin/mock-tests", key: "adn_mocks", icon: <ClipboardList />, perm: "exams.view" },

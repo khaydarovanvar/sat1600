@@ -195,3 +195,4 @@ export async function loadLcLesson(id: string): Promise<LcLesson | undefined> {
   await (loading[s.skill] ||= FILES[s.skill]().then((m) => { for (const l of m.LESSONS) cache[l.id] ||= l; }, () => { delete loading[s.skill]; }));
   return cache[id];
 }
+export * from "./videos";
