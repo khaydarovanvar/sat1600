@@ -6873,5 +6873,9 @@
  "lcva_err": "Couldn't save. Has the database update 0017 been run?",
  "lcx_ai_signin": "Sign in again to use the AI tutor.",
  "lcx_ai_limit": "You've used today's AI messages. They reset at 00:00 UTC.",
- "lcx_ai_busy": "The AI tutor is busy right now. Please try again in a few minutes."
+ "lcx_ai_busy": "The AI tutor is busy right now. Please try again in a few minutes.",
+ "lcb_passage": "Text",
+ "lcb_walk": "Worked example: SAT-style question",
+ "lcb_walk_show": "Show the reasoning",
+ "lcb_walk_wrong": "Why the other choices are wrong"
 }
