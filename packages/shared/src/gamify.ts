@@ -1,6 +1,7 @@
 /* Gamification: XP, levels, achievements, leaderboard, competitions and battles.
  * Your own numbers always come from your recorded learning. Other students, teams and
  * past competition results are labelled samples until accounts and a database exist. */
+import { lcXpItems } from "./lc";
 import type { Engine } from "./engine";
 import { DAY, LES, SKILL, dkey, secEst } from "./engine";
 import { BANK } from "./content/questions";
@@ -38,6 +39,7 @@ export function xpEvents(E: Engine): XpEvent[] {
   for (const m of E.get<{ at: number }[]>("mocks", [])) ev.push({ at: m.at, xp: XP.mock, kind: "mock" });
   const les = E.get<Record<string, { done: boolean; at?: number }>>("les", {});
   for (const id in les) if (les[id].done) ev.push({ at: les[id].at || Date.now(), xp: XP.lesson, kind: "lesson", sub: SKILL[LES[id]?.skill]?.sub });
+  for (const i of lcXpItems(E)) ev.push({ at: i.at, xp: XP.lesson, kind: "lesson", sub: i.sub });
   const vr = E.get<Record<string, number>>("vrev", {});
   for (const d in vr) ev.push({ at: new Date(d + "T12:00:00").getTime(), xp: vr[d] * XP.vocab, kind: "vocab", sub: "rw" });
   for (const b of battles(E)) ev.push({ at: b.at, xp: b.you > b.them ? XP.battleWin : b.you === b.them ? XP.battleDraw : XP.battleLoss, kind: "battle" });

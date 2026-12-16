@@ -1,6 +1,6 @@
 import { lazy, Suspense, useEffect } from "react";
 import { RouteError } from "@/components/RouteError";
-import { createHashRouter, Navigate, RouterProvider, useLocation, Outlet } from "react-router-dom";
+import { createHashRouter, Navigate, RouterProvider, useLocation, useParams, Outlet } from "react-router-dom";
 import { Toaster } from "sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { AppShell } from "@/layouts/AppShell";
@@ -68,10 +68,15 @@ const BattlePlay = lazy(() => import("@/pages/game/BattlePlay"));
 const GameResult = lazy(() => import("@/pages/game/GameResult"));
 const ArenaPlay = lazy(() => import("@/pages/game/ArenaPlay"));
 const ArenaResult = lazy(() => import("@/pages/game/ArenaResult"));
-const Learn = lazy(() => import("@/pages/app/Learn"));
-const Course = lazy(() => import("@/pages/app/Course"));
-const Topic = lazy(() => import("@/pages/app/Topic"));
-const Lesson = lazy(() => import("@/pages/app/Lesson"));
+const LcHome = lazy(() => import("@/pages/learn/Home"));
+const LcDomain = lazy(() => import("@/pages/learn/Domain"));
+const LcSkill = lazy(() => import("@/pages/learn/Skill"));
+const LcLesson = lazy(() => import("@/pages/learn/Lesson"));
+const LcPractice = lazy(() => import("@/pages/learn/Practice"));
+const LcLibrary = lazy(() => import("@/pages/learn/Library"));
+/** Old Learning Center links: /topic/:skill and /lesson/:id (a1-1 style) now open the skill page. */
+function OldTopic() { const { skill = "" } = useParams(); return <Navigate to={`/learn/s/${skill}`} replace />; }
+function OldLesson() { const { id = "" } = useParams(); return <Navigate to={`/learn/s/${id.split("-")[0]}`} replace />; }
 const Practice = lazy(() => import("@/pages/app/Practice"));
 const Solution = lazy(() => import("@/pages/app/Solution"));
 const Mistakes = lazy(() => import("@/pages/app/Mistakes"));
@@ -190,10 +195,15 @@ const router = createHashRouter([
           { path: "/lc-design", element: <AdminGate><LcGallery /></AdminGate> },
           { path: "/lc-design/:id", element: <AdminGate><LcScreen /></AdminGate> },
           { path: "/dashboard", element: <Dashboard /> },
-          { path: "/learn", element: <Learn /> },
-          { path: "/learn/:sub", element: <Course /> },
-          { path: "/topic/:skill", element: <Topic /> },
-          { path: "/lesson/:id", element: <Lesson /> },
+          { path: "/learn", element: <LcHome /> },
+          { path: "/learn/library", element: <LcLibrary /> },
+          { path: "/learn/d/:dom", element: <LcDomain /> },
+          { path: "/learn/s/:skill", element: <LcSkill /> },
+          { path: "/learn/l/:id", element: <LcLesson /> },
+          { path: "/learn/p/:skill/:mode", element: <LcPractice /> },
+          { path: "/learn/:sub", element: <Navigate to="/learn" replace /> },
+          { path: "/topic/:skill", element: <OldTopic /> },
+          { path: "/lesson/:id", element: <OldLesson /> },
           { path: "/practice", element: <Practice /> },
           { path: "/solution", element: <Solution /> },
           { path: "/mistakes", element: <Mistakes /> },

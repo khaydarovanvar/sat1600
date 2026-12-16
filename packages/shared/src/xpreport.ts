@@ -1,6 +1,7 @@
 /* What a signed-in student reports to the server for leaderboards. The server, not the app,
  * decides the XP for each item, counts each one once and caps XP per day. Battles and
  * competitions are left out here: they will be scored on the server. Sample data never counts. */
+import { lcXpItems } from "./lc";
 import type { Engine } from "./engine";
 import { LES, SKILL, dkey } from "./engine";
 import { BANK } from "./content/questions";
@@ -21,6 +22,7 @@ export function xpReport(E: Engine): XpItem[] {
   for (const m of E.get<{ at: number; id?: string }[]>("mocks", [])) out.push({ kind: "mock", id: safe(m.id || String(m.at)), at: m.at });
   const les = E.get<Record<string, { done: boolean; at?: number }>>("les", {});
   for (const id in les) if (les[id].done && les[id].at) out.push({ kind: "lesson", id: safe(id), sub: SKILL[LES[id]?.skill]?.sub, at: les[id].at! });
+  for (const i of lcXpItems(E)) out.push({ ...i, id: safe(i.id) });
   const vr = E.get<Record<string, number>>("vrev", {});
   const today = dkey(Date.now()); // today's count is still growing: report it tomorrow
   for (const d in vr) if (vr[d] > 0 && d !== today) out.push({ kind: "vocab", n: vr[d], at: new Date(d + "T12:00:00").getTime() });

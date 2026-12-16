@@ -7,6 +7,7 @@ import { MathText } from "@/components/MathText";
 import { Button } from "@/components/ui/button";
 import type { DesmosCalculator, DesmosExpr } from "@/lib/desmos";
 import { cn } from "@/lib/utils";
+import { useT } from "@/lib/hooks";
 import { Seg, Tag } from "./kit";
 
 export type Bounds = { left: number; right: number; bottom: number; top: number };
@@ -14,10 +15,11 @@ const GREEN = "#078443", BLUE = "#2563EB", GOLD = "#D97706", PURPLE = "#7C3AED";
 export const DC = { GREEN, BLUE, GOLD, PURPLE };
 
 /** Desmos with the lesson toolbar: reset, show/hide expression list, fullscreen. */
-export function DesmosWorkspace({ id, exprs, bounds, className, height = 360, title = "Desmos graph", note, onReady, showList = true }: {
+export function DesmosWorkspace({ id, exprs, bounds, className, height = 360, title, note, onReady, showList = true }: {
   id: string; exprs: DesmosExpr[]; bounds?: Bounds; className?: string; height?: number; title?: string; note?: ReactNode; onReady?: (c: DesmosCalculator) => void;
   /** Start with the expression list open. Off where the lesson already shows the algebra beside the graph. */ showList?: boolean;
 }) {
+  const { t } = useT();
   const calc = useRef<DesmosCalculator | null>(null);
   const [list, setList] = useState(showList), [full, setFull] = useState(false);
   const listRef = useRef(list); listRef.current = list;
@@ -34,14 +36,14 @@ export function DesmosWorkspace({ id, exprs, bounds, className, height = 360, ti
   return (
     <div className={cn("min-w-0 overflow-hidden rounded-2xl border border-line bg-surface", full && "fixed inset-3 z-[80] flex flex-col shadow-2xl", className)}>
       <div className="flex flex-wrap items-center gap-1.5 border-b border-line px-3 py-2">
-        <span className="mr-auto flex items-center gap-2 text-[14px] font-bold"><LineChart className="size-4 text-[#2563EB]" />{title}</span>
-        <Button size="sm" variant="ghost" onClick={() => calc.current && load(calc.current)}><RotateCcw />Reset</Button>
-        <Button size="sm" variant="ghost" onClick={() => setList((v) => !v)} aria-pressed={!list}>{list ? <EyeOff /> : <Eye />}{list ? "Hide list" : "Show list"}</Button>
-        <Button size="sm" variant="ghost" onClick={() => setFull((v) => !v)} aria-label={full ? "Exit full screen" : "Full screen"}>{full ? <Minimize2 /> : <Maximize2 />}</Button>
+        <span className="mr-auto flex items-center gap-2 text-[14px] font-bold"><LineChart className="size-4 text-[#2563EB]" />{title ?? t("lcm_graph")}</span>
+        <Button size="sm" variant="ghost" onClick={() => calc.current && load(calc.current)}><RotateCcw />{t("lcm_reset")}</Button>
+        <Button size="sm" variant="ghost" onClick={() => setList((v) => !v)} aria-pressed={!list}>{list ? <EyeOff /> : <Eye />}{t(list ? "lcm_hide_list" : "lcm_show_list")}</Button>
+        <Button size="sm" variant="ghost" onClick={() => setFull((v) => !v)} aria-label={t(full ? "lcm_exit_full" : "lcm_full")}>{full ? <Minimize2 /> : <Maximize2 />}</Button>
       </div>
       <div className={cn("min-w-0", full && "flex-1")} style={full ? undefined : { height }}>
         <DesmosCalc id={id} className="h-full" onReady={load}
-          fallback={<p className="p-4 text-sm text-ink-2">Desmos is unavailable right now. The algebraic solution still teaches every step.</p>} />
+          fallback={<p className="p-4 text-sm text-ink-2">{t("lcm_no_desmos")}</p>} />
       </div>
       {note && <div className="border-t border-line bg-canvas px-4 py-2.5 text-[13px] text-ink-2">{note}</div>}
     </div>
@@ -55,6 +57,7 @@ const readView = (): View => { try { const v = localStorage.getItem(VIEW_KEY); r
 
 /** Algebraic Solution / Desmos Visualization / Split View; selecting a step changes the graph. */
 export function SplitSolution({ id, steps, bounds, approx, verify }: { id: string; steps: SolStep[]; bounds: Bounds; approx?: boolean; verify?: ReactNode }) {
+  const { t } = useT();
   const [view, setView] = useState<View>(readView);
   const [i, setI] = useState(0);
   const calc = useRef<DesmosCalculator | null>(null);
@@ -77,7 +80,7 @@ export function SplitSolution({ id, steps, bounds, approx, verify }: { id: strin
             <span className={cn("grid size-7 shrink-0 place-items-center rounded-full text-[13px] font-bold", k <= i ? "bg-green text-white" : "bg-canvas text-ink-2")}>{k < i ? <Check className="size-4" /> : k + 1}</span>
             <span className="min-w-0 flex-1">
               <MathText text={`\\(${s.tex}\\)`} className="block overflow-x-auto text-[17px]" />
-              <span className="mt-1 block text-[13.5px] text-ink-2">{s.say}</span>
+              <MathText text={s.say} className="mt-1 block text-[13.5px] text-ink-2" />
             </span>
           </button>
         </li>
@@ -87,25 +90,25 @@ export function SplitSolution({ id, steps, bounds, approx, verify }: { id: strin
   const graph = (
     <div className="grid min-w-0 gap-2">
       <DesmosWorkspace id={id} exprs={steps.slice(0, i + 1).flatMap((s) => s.graph)} bounds={bounds} onReady={ready} height={380} showList={false}
-        title={`Graph · step ${i + 1} of ${steps.length}`}
-        note={cur.insight ? <span className="flex items-start gap-2"><Lightbulb className="mt-0.5 size-4 shrink-0 text-gold" /><span><b className="text-ink">Key insight: </b>{cur.insight}</span></span> : undefined} />
-      {approx && <p className="flex items-start gap-2 rounded-xl bg-warn-bg px-3 py-2 text-[13px]"><AlertTriangle className="mt-0.5 size-4 shrink-0" />Desmos shows a decimal approximation. Confirm the exact value algebraically before you choose an answer.</p>}
+        title={t("lcm_graph_step", { i: i + 1, n: steps.length })}
+        note={cur.insight ? <span className="flex items-start gap-2"><Lightbulb className="mt-0.5 size-4 shrink-0 text-gold" /><span><b className="text-ink">{t("lcm_insight")} </b>{cur.insight}</span></span> : undefined} />
+      {approx && <p className="flex items-start gap-2 rounded-xl bg-warn-bg px-3 py-2 text-[13px]"><AlertTriangle className="mt-0.5 size-4 shrink-0" />{t("lcm_approx")}</p>}
     </div>
   );
   return (
     <div className="grid min-w-0 gap-4">
       <div className="flex flex-wrap items-center gap-3">
-        <Seg value={view} onChange={pick} items={[["alg", <><Sigma />Algebraic Solution</>], ["graph", <><LineChart />Desmos Visualization</>], ["split", <><SplitSquareHorizontal />Split View</>]]} />
-        <Tag tone="gray">Your choice is remembered</Tag>
+        <Seg value={view} onChange={pick} items={[["alg", <><Sigma />{t("lcm_v_alg")}</>], ["graph", <><LineChart />{t("lcm_v_graph")}</>], ["split", <><SplitSquareHorizontal />{t("lcm_v_split")}</>]]} />
+        <Tag tone="gray" className="max-sm:hidden">{t("lcm_remembered")}</Tag>
       </div>
       <div className={cn("grid min-w-0 gap-4", view === "split" && "lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)]")}>
         {view !== "graph" && alg}
         {view !== "alg" && graph}
       </div>
       <div className="flex flex-wrap items-center gap-2">
-        <Button variant="outline" className="rounded-full" disabled={i === 0} onClick={() => setI(i - 1)}>Previous step</Button>
-        <Button className="rounded-full" disabled={i === steps.length - 1} onClick={() => setI(i + 1)}>Next step</Button>
-        <span className="text-[13px] text-ink-2">Step {i + 1} of {steps.length}</span>
+        <Button variant="outline" className="rounded-full" disabled={i === 0} onClick={() => setI(i - 1)}>{t("lcm_prev_step")}</Button>
+        <Button className="rounded-full" disabled={i === steps.length - 1} onClick={() => setI(i + 1)}>{t("lcm_next_step")}</Button>
+        <span className="text-[13px] text-ink-2">{t("lcm_step_of", { i: i + 1, n: steps.length })}</span>
       </div>
       {verify && i === steps.length - 1 && <div className="rounded-2xl border border-green/40 bg-mint/50 px-4 py-3 text-[14px]">{verify}</div>}
     </div>
@@ -123,18 +126,18 @@ export const SYSTEM_STEPS: SolStep[] = [
 
 /** y = mx + b slider explorer with guided challenges. */
 export function SliderExplorer({ id }: { id: string }) {
+  const { t } = useT();
   const [m, setM] = useState(1), [b, setB] = useState(2);
   const calc = useRef<DesmosCalculator | null>(null);
   useEffect(() => { calc.current?.setExpression({ id: "line", latex: `y=${m}x+${b}`.replace("+-", "-"), color: GREEN }); calc.current?.setExpression({ id: "yi", latex: `(0,${b})`, color: PURPLE }); }, [m, b]);
   const ready = useCallback((c: DesmosCalculator) => { calc.current = c; c.setBlank(); c.setMathBounds({ left: -10, right: 10, bottom: -10, top: 10 }); c.setExpression({ id: "line", latex: `y=${m}x+${b}`, color: GREEN }); c.setExpression({ id: "yi", latex: `(0,${b})`, color: PURPLE }); }, []); // eslint-disable-line react-hooks/exhaustive-deps
-  const slope = m > 0 ? "rises from left to right" : m < 0 ? "falls from left to right" : "is horizontal";
-  const steep = Math.abs(m) >= 3 ? "steep" : Math.abs(m) <= 0.5 && m !== 0 ? "gentle" : "moderate";
   const challenges = [
-    { q: "Make the line pass through (0, −3).", ok: b === -3 },
-    { q: "Make the line horizontal.", ok: m === 0 },
-    { q: "Make it parallel to y = −2x + 5.", ok: m === -2 },
-    { q: "Pass through (2, 7) with slope 2.", ok: m === 2 && b === 3 },
+    { q: t("lcm_ch1"), ok: b === -3 },
+    { q: t("lcm_ch2"), ok: m === 0 },
+    { q: t("lcm_ch3"), ok: m === -2 },
+    { q: t("lcm_ch4"), ok: m === 2 && b === 3 },
   ];
+  const desc = m === 0 ? t("lcm_flat", { b }) : t(m > 0 ? "lcm_rises" : "lcm_falls", { s: t(Math.abs(m) >= 3 ? "lcm_steep" : Math.abs(m) <= 0.5 ? "lcm_gentle" : "lcm_moderate"), m: Math.abs(m), b });
   const Sl = ({ label, v, set, min, max, step }: { label: ReactNode; v: number; set: (n: number) => void; min: number; max: number; step: number }) => (
     <label className="grid gap-1.5 text-[14px]">
       <span className="flex items-center justify-between"><b>{label}</b><output className="rounded-lg bg-canvas px-2 py-0.5 font-mono tabular-nums">{v}</output></span>
@@ -145,28 +148,29 @@ export function SliderExplorer({ id }: { id: string }) {
     <div className="grid min-w-0 gap-4 lg:grid-cols-[minmax(0,320px)_minmax(0,1fr)]">
       <div className="grid min-w-0 content-start gap-4 rounded-2xl border border-line bg-surface p-4">
         <MathText text={`\\(y = ${m}x ${b < 0 ? "-" : "+"} ${Math.abs(b)}\\)`} className="block text-[22px]" />
-        <Sl label={<>Slope <i>m</i></>} v={m} set={setM} min={-5} max={5} step={0.5} />
-        <Sl label={<>y-intercept <i>b</i></>} v={b} set={setB} min={-8} max={8} step={1} />
-        <p className="rounded-xl bg-mint/60 px-3 py-2 text-[13.5px]">The line {slope}{m !== 0 && <>, with a {steep} slope: for every 1 unit right it moves {Math.abs(m)} {m > 0 ? "up" : "down"}</>}. It crosses the y-axis at (0, {b}).</p>
+        <Sl label={<>{t("lcm_slope")} <i>m</i></>} v={m} set={setM} min={-5} max={5} step={0.5} />
+        <Sl label={<>{t("lcm_yint")} <i>b</i></>} v={b} set={setB} min={-8} max={8} step={1} />
+        <p className="rounded-xl bg-mint/60 px-3 py-2 text-[13.5px]">{desc}</p>
         <div>
-          <p className="mb-2 text-[13px] font-bold uppercase tracking-wide text-ink-2">Guided challenges</p>
+          <p className="mb-2 text-[13px] font-bold uppercase tracking-wide text-ink-2">{t("lcm_challenges")}</p>
           <ul className="grid gap-1.5">{challenges.map((c) => (
             <li key={c.q} className={cn("flex items-center gap-2 rounded-xl border px-3 py-2 text-[13.5px]", c.ok ? "border-green bg-mint/50" : "border-line")}>
               <span className={cn("grid size-5 shrink-0 place-items-center rounded-full", c.ok ? "bg-green text-white" : "border border-line")}>{c.ok && <Check className="size-3.5" />}</span>{c.q}
             </li>))}</ul>
         </div>
       </div>
-      <DesmosWorkspace id={id} exprs={[]} onReady={ready} height={420} title="Interactive graph" showList={false} />
+      <DesmosWorkspace id={id} exprs={[]} onReady={ready} height={420} title={t("lcm_interactive")} showList={false} />
     </div>
   );
 }
 
 /** "Explore in Desmos" button that opens a small graph sheet for a formula. */
-export function ExploreDesmos({ id, exprs, bounds, label = "Explore in Desmos" }: { id: string; exprs: DesmosExpr[]; bounds?: Bounds; label?: string }) {
+export function ExploreDesmos({ id, exprs, bounds, label }: { id: string; exprs: DesmosExpr[]; bounds?: Bounds; label?: string }) {
+  const { t } = useT();
   const [open, setOpen] = useState(false);
   return (
     <>
-      <Button size="sm" variant="outline" className="rounded-full border-[#2563EB]/40 text-[#2563EB] dark:text-[#8fb4ff]" onClick={() => setOpen((v) => !v)} aria-expanded={open}><Calculator />{open ? "Close graph" : label}</Button>
+      <Button size="sm" variant="outline" className="rounded-full border-[#2563EB]/40 text-[#2563EB] dark:text-[#8fb4ff]" onClick={() => setOpen((v) => !v)} aria-expanded={open}><Calculator />{open ? t("lcm_close_graph") : label ?? t("lcm_explore")}</Button>
       {open && <DesmosWorkspace id={id} exprs={exprs} bounds={bounds} height={300} className="mt-3" />}
     </>
   );

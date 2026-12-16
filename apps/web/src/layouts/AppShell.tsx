@@ -10,7 +10,7 @@ import {
 } from "lucide-react";
 import { markRead, notices, readMap, upcomingWindow } from "@sat1600/shared";
 import { Avatar, useNoticeText, useWhen } from "@/components/account";
-import { LESSONS, SKILL, VOCAB } from "@sat1600/shared";
+import { LC_SKILLS, VOCAB } from "@sat1600/shared";
 import { cn } from "@/lib/utils";
 import { examFor, type Exam } from "@/lib/examctx";
 import { ieltsSetup, enState } from "@sat1600/shared";
@@ -228,8 +228,8 @@ function GlobalSearch() {
     const s = q.trim().toLowerCase();
     if (s.length < 2) return [];
     const out: { to: string; label: string; kind: string }[] = [];
-    Object.values(SKILL).forEach((k) => k.name.toLowerCase().includes(s) && out.push({ to: `/topic/${k.id}`, label: k.name, kind: t("skill") }));
-    LESSONS.forEach((l) => !l.soon && l3(l.title).toLowerCase().includes(s) && out.push({ to: `/lesson/${l.id}`, label: l3(l.title), kind: t("lesson") }));
+    LC_SKILLS.forEach((k) => (l3(k.name).toLowerCase().includes(s) || k.bank.toLowerCase().includes(s)) && out.push({ to: `/learn/s/${k.id}`, label: l3(k.name), kind: t("skill") }));
+    LC_SKILLS.forEach((k) => k.lessons.forEach((l) => l.ready && l3(l.title).toLowerCase().includes(s) && out.push({ to: `/learn/l/${l.id}`, label: l3(l.title), kind: t("lesson") })));
     VOCAB.forEach((v) => v.w.includes(s) && out.push({ to: `/vocabulary?q=${v.w}`, label: v.w, kind: t("vocab") }));
     return out.slice(0, 8);
   }, [q, t, l3]);
