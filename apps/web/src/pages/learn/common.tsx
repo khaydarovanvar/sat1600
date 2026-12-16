@@ -43,7 +43,7 @@ export const domPath = (d: string) => `/learn/d/${d}`;
 
 /** Lesson text to MathText markup: HTML outside math is escaped except bare <b> <i> <u> <br>; **bold** and line breaks kept; math stays raw for KaTeX. */
 export const fmt = (x: string) => x.split(/(\\\(.+?\\\))/s).map((part, i) => (i % 2 ? part
-  : part.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/&lt;(\/?)(b|i|u|br)&gt;/g, "<$1$2>").replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/__(.+?)__/g, "<u>$1</u>").replace(/\n/g, "<br>"))).join("");
+  : part.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/&lt;(\/?)(b|i|u|br)&gt;/g, "<$1$2>").replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/_{3,}/g, (m) => "\u0001".repeat(m.length)).replace(/__(.+?)__/g, "<u>$1</u>").replace(/\u0001/g, "_").replace(/\n/g, "<br>"))).join("");
 
 /** Paragraphs separated by blank lines, **bold**, and \( \) math. Only our own lesson content. */
 export function Rich({ text, className }: { text: string; className?: string }) {
