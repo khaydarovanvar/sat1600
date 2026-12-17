@@ -92,6 +92,29 @@ function Workspace({ ready }: { ready: boolean }) {
     return typeof window !== "undefined" && window.innerWidth >= 1024 ? "ai" : null;
   });
   const setPanel = (p: Panel) => { setPanelS(p); ls.set("sat1600.ps.panel", p ?? "none"); };
+  // side panel width on large screens, dragged with the divider, remembered per panel
+  const [panelW, setPanelW] = useState<Record<"ai" | "calc", number>>(() => ({
+    ai: Number(ls.get("sat1600.ps.w.ai")) || 380, calc: Number(ls.get("sat1600.ps.w.calc")) || 460 }));
+  const clampW = (w: number) => Math.round(Math.min(Math.max(w, 320), Math.max(360, window.innerWidth * 0.7)));
+  const sizePanel = (w: number) => {
+    if (!panel) return;
+    const v = clampW(w);
+    setPanelW((x) => ({ ...x, [panel]: v }));
+    ls.set("sat1600.ps.w." + panel, String(v));
+  };
+  const dragPanel = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (!panel) return;
+    e.preventDefault();
+    const handle = e.currentTarget;
+    handle.setPointerCapture(e.pointerId);
+    document.body.style.cursor = "col-resize"; document.body.style.userSelect = "none";
+    const move = (ev: PointerEvent) => sizePanel(window.innerWidth - ev.clientX);
+    const up = () => {
+      handle.removeEventListener("pointermove", move); handle.removeEventListener("pointerup", up); handle.removeEventListener("pointercancel", up);
+      document.body.style.cursor = ""; document.body.style.userSelect = "";
+    };
+    handle.addEventListener("pointermove", move); handle.addEventListener("pointerup", up); handle.addEventListener("pointercancel", up);
+  };
   const [annot, setAnnot] = useState(false), [hlKey, setHlKey] = useState(0);
   const [exprs, setExprs] = useState<string[]>([""]);
   const [info, setInfo] = useState<Record<string, Info>>({});
@@ -326,10 +349,23 @@ function Workspace({ ready }: { ready: boolean }) {
         {/* ---------- side panel: AI tutor or calculator ---------- */}
         {panel && (
           <aside aria-label={t(panel === "ai" ? "ps_ai" : "ps_calc")}
-            className={cn("flex min-w-0 shrink-0 flex-col border-l border-line bg-surface",
-              panel === "calc" ? "lg:w-[440px]" : "lg:w-[380px]",
+            style={{ ["--pw" as string]: `${panelW[panel]}px` }}
+            className={cn("relative flex min-w-0 shrink-0 flex-col border-l border-line bg-surface lg:w-[var(--pw)]",
               "lg:sticky lg:top-[68px] lg:h-[calc(100dvh-68px-76px)] lg:self-start",
               "max-lg:fixed max-lg:inset-x-0 max-lg:bottom-0 max-lg:z-50 max-lg:h-[78dvh] max-lg:rounded-t-3xl max-lg:border-t max-lg:shadow-[0_-12px_40px_rgba(0,0,0,.22)]")}>
+            <div role="separator" aria-orientation="vertical" aria-label={t("ex_divider")} tabIndex={0}
+              aria-valuenow={panelW[panel]} aria-valuemin={320} aria-valuemax={Math.round(window.innerWidth * 0.7)}
+              onPointerDown={dragPanel} onDoubleClick={() => sizePanel(panel === "calc" ? 460 : 380)}
+              onKeyDown={(e) => {
+                if (e.key === "ArrowLeft") { e.preventDefault(); sizePanel(panelW[panel] + 40); }
+                else if (e.key === "ArrowRight") { e.preventDefault(); sizePanel(panelW[panel] - 40); }
+              }}
+              className="group absolute inset-y-0 -left-2 z-10 hidden w-4 cursor-col-resize touch-none items-center justify-center outline-none lg:flex">
+              <span className="h-full w-[3px] rounded-full bg-transparent transition group-hover:bg-[#324DC7]/40 group-focus-visible:bg-[#324DC7]/60" />
+              <span className="absolute grid h-14 w-3.5 place-items-center rounded-full border border-line bg-surface shadow-sm transition group-hover:border-[#324DC7] group-focus-visible:border-[#324DC7]">
+                <span className="flex gap-[3px]"><span className="h-6 w-[2px] rounded-full bg-ink-2/60" /><span className="h-6 w-[2px] rounded-full bg-ink-2/60" /></span>
+              </span>
+            </div>
             <div className="flex items-center gap-2 border-b border-line px-4 py-2.5">
               <span className="flex items-center gap-2 font-bold [&_svg]:size-5">{panel === "ai" ? <Bot /> : <Calculator />}{t(panel === "ai" ? "ps_ai" : "ps_calc")}</span>
               <span className="flex-1" />

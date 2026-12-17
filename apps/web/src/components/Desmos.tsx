@@ -46,6 +46,15 @@ export function DesmosCalc({ id, className, fallback, onChange, onReady, compact
   }, [id, compact, allowed]);
 
   useEffect(() => { calc.current?.updateSettings({ language: desmosLang(lang) }); }, [lang, st]);
+  // keep the graph filling its box when a panel is dragged wider or narrower
+  useEffect(() => {
+    const box = el.current;
+    if (!box || st !== "ok" || typeof ResizeObserver === "undefined") return;
+    let raf = 0;
+    const ro = new ResizeObserver(() => { cancelAnimationFrame(raf); raf = requestAnimationFrame(() => calc.current?.resize()); });
+    ro.observe(box);
+    return () => { cancelAnimationFrame(raf); ro.disconnect(); };
+  }, [st]);
   useEffect(() => { calc.current?.updateSettings({ invertedColors: dark }); }, [dark, st]);
 
   if (!allowed) return (

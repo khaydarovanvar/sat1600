@@ -215,8 +215,9 @@ function Runner({ init }: { init: Stage }) {
   const drag = (e: React.PointerEvent) => {
     const box = paneRef.current?.getBoundingClientRect(); if (!box) return;
     (e.target as HTMLElement).setPointerCapture(e.pointerId);
-    const move = (ev: PointerEvent) => setPref({ split: Math.min(0.75, Math.max(0.35, (ev.clientX - box.left) / box.width)) });
-    const up = () => { window.removeEventListener("pointermove", move); window.removeEventListener("pointerup", up); };
+    const move = (ev: PointerEvent) => setPref({ split: Math.min(0.78, Math.max(0.3, (ev.clientX - box.left) / box.width)) });
+    document.body.style.cursor = "col-resize"; document.body.style.userSelect = "none";
+    const up = () => { window.removeEventListener("pointermove", move); window.removeEventListener("pointerup", up); document.body.style.cursor = ""; document.body.style.userSelect = ""; };
     window.addEventListener("pointermove", move); window.addEventListener("pointerup", up);
   };
 
@@ -280,10 +281,14 @@ function Runner({ init }: { init: Stage }) {
             </div>
           </Card>
           {panel && <>
-            <div role="separator" aria-orientation="vertical" aria-label={t("ex_divider")} aria-valuemin={35} aria-valuemax={75} aria-valuenow={Math.round(pref.split * 100)} tabIndex={0}
-              onPointerDown={drag} onKeyDown={(e) => { if (e.key === "ArrowLeft") setPref({ split: Math.max(0.35, pref.split - 0.05) }); if (e.key === "ArrowRight") setPref({ split: Math.min(0.75, pref.split + 0.05) }); }}
-              className="group hidden w-4 shrink-0 cursor-col-resize touch-none items-center justify-center self-stretch lg:flex focus-visible:outline-none">
-              <span className="h-16 w-1.5 rounded-full bg-line group-hover:bg-green group-focus-visible:bg-green" />
+            <div role="separator" aria-orientation="vertical" aria-label={t("ex_divider")} aria-valuemin={30} aria-valuemax={78} aria-valuenow={Math.round(pref.split * 100)} tabIndex={0}
+              onPointerDown={drag} onKeyDown={(e) => { if (e.key === "ArrowLeft") setPref({ split: Math.max(0.3, pref.split - 0.05) }); if (e.key === "ArrowRight") setPref({ split: Math.min(0.78, pref.split + 0.05) }); }}
+              onDoubleClick={() => setPref({ split: 0.6 })}
+              className="group relative hidden w-5 shrink-0 cursor-col-resize touch-none items-center justify-center self-stretch lg:flex focus-visible:outline-none">
+              <span className="absolute inset-y-2 w-[3px] rounded-full bg-transparent transition group-hover:bg-[#324DC7]/35 group-focus-visible:bg-[#324DC7]/55" />
+              <span className="sticky top-[45vh] grid h-14 w-3.5 place-items-center rounded-full border border-line bg-surface shadow-sm transition group-hover:border-[#324DC7] group-focus-visible:border-[#324DC7]">
+                <span className="flex gap-[3px]"><span className="h-6 w-[2px] rounded-full bg-ink-2/60" /><span className="h-6 w-[2px] rounded-full bg-ink-2/60" /></span>
+              </span>
             </div>
             <Card className="flex min-w-0 flex-col overflow-hidden lg:sticky lg:top-[84px] lg:h-[calc(100dvh-180px)] lg:flex-1">
               <div className="flex items-center justify-between gap-2 border-b border-line px-5 py-3 font-bold">
